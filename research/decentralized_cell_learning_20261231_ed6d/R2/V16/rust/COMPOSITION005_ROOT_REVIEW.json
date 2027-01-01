@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.root.review.composition005.execution.v1",
+  "source_blob": "0498e36a727ccff4b3e47142fecab199480749ea",
+  "monitor_blob": "47300474419235ee5372ad803dfdc329dc1dc837",
+  "scan_blob": "d09759ca74f8b6a047a0a9387b6b00eb8583bf47",
+  "prior_failure_blob": "db170b3d5db0eb38591492fe70362ad365b091a8",
+  "full_original_error_read": true,
+  "three_test_files_and_two_Cargo_manifests_read": true,
+  "full_new_installer_read": true,
+  "monitor_core_previously_fully_reviewed": "c15d4cddb778048e37e5c14c418aaaa6c76d3437",
+  "all_identity_changed_lines_read": true,
+  "checks": {
+    "resource": true,
+    "controller": true,
+    "env": true,
+    "toolchain": true,
+    "applicable_agents": true,
+    "stage_commands": true,
+    "RUNNER004.py": true,
+    "WORKLOAD004.py": true,
+    "exact48": true
+  },
+  "changed_from004": [
+    "codex-rs/hepta-infer-worker-host/src/native_turn_history_tests.rs"
+  ],
+  "plan_sha256": "450eaf32826c3fd8443482803445b8d38095130783bb27fcd902efb100721554",
+  "next_execution": {
+    "materialization_key": "hepta-source-score-composition005-materialize-001-ed6d",
+    "gate_key": "hepta-source-score-project-tests-004-ed6d",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/hepta-source-score-combined-ed6d/monitor004-continuation002/RUNNER004.py",
+      "project-tests-004"
+    ],
+    "cwd": "/home/alex/work/hepta-source-score-combined-ed6d",
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 10,
+    "timeout_seconds": 5700,
+    "prerequisite": "Await root explicit approval after full original error, three test-only import diffs, complete two-crate import scan and mechanical monitor/plan identities; then exact materialization+AST and real resources admission. No test004 has been started."
+  },
+  "decision": "Approve exact source005 materialization; only after successful full source/lock/prerequisite/readback checks approve one project-tests-004 using the frozen unchanged resource and full two-project selectors. Actual or unknown failure stops dependent fix/fmt. No repeat under another key.",
+  "qualification": "not executed or passed by this approval"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.r19.reset-four-state.independent-source-review.v1",
+  "reviewer": "chain_audit",
+  "candidate": "001",
+  "decision": "no_blocking_source_or_math_defect_found_for_original_unique_root_execution",
+  "review_scope": "Full 24255-byte source, protocol, README, frozen status and manifest; fixed R19 and reset-bridge theory; no candidate evaluation",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "bundle_blob": "eb0bb57c60704aa4182644c67db3f3fd9de13605",
+  "source": {
+    "git_blob": "e41905304ed70480046de13e7ebb68d1051dcfbd",
+    "sha256": "0d13c55626d92803430bb588bb8a8072e15616643920c254926fc48d6f4b34d4",
+    "bytes": 24255
+  },
+  "protocol": {
+    "git_blob": "3d18d36b0b9fdb0c4d913812b4143caa8d54ecce",
+    "sha256": "3949efa3d030940d1269546560c3727e103a80a695f21b79ed09a8bc7b864d92",
+    "bytes": 10151
+  },
+  "review": {
+    "git_blob": "bc08626b886a7dabfbc9c56e18069e9bae2ce874",
+    "sha256": "8552f235ba42b331b16bd322945d18efe5d3cc0f9ee4f6a416b017986c1f9989",
+    "bytes": 11403
+  },
+  "review_activity": {
+    "scientific_runs": 0,
+    "factory_evaluations": 0,
+    "syntax_parser_invocations": 0,
+    "formatting": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "owner_writes": 0,
+    "ref_updates": 0,
+    "candidate_source_changes": 0
+  },
+  "verified_by_static_math": {
+    "reset_probability": "1/2",
+    "chord_amplitude": "31/59",
+    "v_minor": "-466/9765",
+    "reference_first_row_minor": "-233/312480",
+    "baseline_Q0": "all 16 entries independently substituted from Green and renewal formulas",
+    "six_groups": true,
+    "independent_green_and_renewal_paths": true,
+    "stationary_solver_paths_separate": true
+  },
+  "static_expected_semantic_counts": {
+    "candidate_coefficient_builds": 1,
+    "candidate_matrix_builds": 4,
+    "candidate_scan_calls": 16,
+    "candidate_scan_cell_updates": 128,
+    "reference_matrix_builds": 4,
+    "reference_green_cell_integrals": 60,
+    "reference_elementary_integrals": 128,
+    "reference_renewal_solves": 16,
+    "reference_stationary_solves": 4,
+    "reference_gauss_jordan_solves": 20,
+    "candidate_anchor_solves": 1,
+    "candidate_stationary_updates": 2,
+    "note": "16 renewal systems comprise 12 scalar and 4 two-dimensional systems; 4 stationary systems have dimension 4. Rational primitive and assertion counts are measured, not asserted to be equal to physical work."
+  },
+  "static_expected_assertions": {
+    "per_group": [
+      19,
+      353,
+      38,
+      60,
+      5,
+      45
+    ],
+    "semantic_count_checks": 12,
+    "completion_check": 1,
+    "total": 533,
+    "not_an_execution_result": true
+  },
+  "nonblocking_scope_clarifications": [
+    {
+      "id": "grid_cardinality",
+      "detail": "Matrices are dimension <=4 and scans use 4 cells, while Green tables use 5 grid/query knots. The protocol loops wording dimension<=4 must not be used to claim only 4 query knots."
+    },
+    {
+      "id": "partial_case_retention",
+      "detail": "Only already appended cases are retained after a failure. Local intermediate values inside an incomplete candidate/reference case are not automatically serialized."
+    },
+    {
+      "id": "software_limits",
+      "detail": "Date.now and after-formation BigInt checks are software controls, not monotonic-wall/CPU/RSS/OS memory qualification."
+    }
+  ],
+  "execution_requirements": [
+    "Root records original START before the one factory evaluation and one run call.",
+    "No recreation, parameter change, extra cases, retry or reuse of original seven-group Markov results.",
+    "Keep failures and source identities; infrastructure loss before return remains UNKNOWN."
+  ],
+  "environment_at_review": "executor offline; source and artifact access through Git API/V8 orchestration only",
+  "new_scientific_result": null
+}

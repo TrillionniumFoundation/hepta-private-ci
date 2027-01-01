@@ -1,0 +1,13 @@
+tree 02ba0f861234e4b64b73bee64d87ea7c51887204
+parent da387fceece424812818a3b11823d46e37bf9356
+author HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000
+committer HeptaRuntime <102159240+ProfHepta@users.noreply.github.com> 1798714226 +0000
+
+Bind C28 checkpoint lifetime fixes to exact source evidence
+
+Preserve all 52 historical manifest and review envelopes byte for byte.
+Bind nine changed source paths and 835 cumulative reviewed entries to
+the exact C27 child containing checkpoint bounds and PID-aware RAII locks.
+Record the exact committed-source 90-test run and isolated fork result,
+while retaining original failures and intermediate candidate identities.
+Keep every production and migration qualification flag false.

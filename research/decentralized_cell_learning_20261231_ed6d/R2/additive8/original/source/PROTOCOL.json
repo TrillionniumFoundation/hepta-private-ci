@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.circuit-direct-edit.fraction-protocol.v1",
+  "status": "source_only_pending_root_independent_review",
+  "groups": 8,
+  "arithmetic": "Original Python standard-library Fraction and integer arithmetic only",
+  "fixed_inputs": true,
+  "randomness": false,
+  "automatic_retries": 0,
+  "execution_profile": "One new Linux Python process and a new --output directory; no run is authorized by the existence of this file.",
+  "limits": {
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 25,
+    "wall_seconds": 30,
+    "address_space_bytes": 536870912,
+    "per_file_bytes": 4194304
+  },
+  "object": "Known fixed finite contraction x=A*x+b+U*delta, fixed C and lambda>0; quadratic output objective with additive parameter cost.",
+  "candidate_methods": [
+    "forward elimination plus back substitution for state and sensitivity",
+    "exact LDL for positive definite ridge normal system"
+  ],
+  "independent_reference": "separate direct KKT system with Gauss-Jordan elimination, without first constructing R or Z",
+  "controls": [
+    {
+      "id": 1,
+      "name": "direct_vs_independent_kkt",
+      "inputs": "two-cell triangular and signed three-cell contraction; exact fixed inputs in source"
+    },
+    {
+      "id": 2,
+      "name": "local_zero_global_credit",
+      "inputs": "two-cell local zero target/equation error, global target 1, lambda=1/4"
+    },
+    {
+      "id": 3,
+      "name": "reachability_and_regularization",
+      "inputs": "three-cell half-weight chain, Z=(1/2,1/4); orthogonal (1,-2) and reachable (1,1/2) targets"
+    },
+    {
+      "id": 4,
+      "name": "coupling_and_completion_of_square",
+      "inputs": "two injected coordinates; 9 fixed {-1/2,0,1/2}^2 perturbations and independent coordinate optima"
+    },
+    {
+      "id": 5,
+      "name": "neumann_and_adjoint_dual_norm",
+      "inputs": "q=1/2,3/4,7/8,15/16; T=0,1,2,4,8,16,32; a weighted two-cell adjoint counterexample"
+    },
+    {
+      "id": 6,
+      "name": "approximate_edit_certificate",
+      "inputs": "scalar q=3/4,b=1/8,lambda=1/2,r=1; T=0,1,2,4,8; parameter perturbation 0 or 1/256"
+    },
+    {
+      "id": 7,
+      "name": "precision_and_round_budget",
+      "inputs": "q=1-2^-k,k=1,4,8; actual updates T=1,4,16,64; epsilon=1/16; exact threshold loops"
+    },
+    {
+      "id": 8,
+      "name": "nonlinear_finite_edit_not_optimum",
+      "inputs": "two fixed known scalar quadratic maps; exact rational fixed states and derivative counterexample"
+    }
+  ],
+  "work_count_scope": {
+    "affine_operator_evaluations": "Every call to the full synthetic affine state map, including constraint checks.",
+    "state_coordinates_updated": "Sum of dimensions of those actual affine map calls.",
+    "synthetic_nonzero_edge_scalar_contributions": "Nonzero A entries counted only in actual Neumann/perturbed recurrence updates; a theoretical scalar contribution count, never a measured network count.",
+    "linear_system_calls_total": "Actual calls to forward elimination, LDL, and independent KKT solvers, separated by purpose; closed-form scalar arithmetic is not called a solver invocation.",
+    "nonlinear_operator_evaluations": "Actual calls to the two known synthetic polynomial maps, not model executions.",
+    "bound_iterations": "Actual rational threshold-loop iterations, not affine network updates."
+  },
+  "outputs": [
+    "STARTED.json",
+    "group_01.json through group_08.json only for groups actually attempted",
+    "RESULTS.json including raw rational records, exceptions, per-group times and counts, source hashes before/after"
+  ],
+  "failure_policy": "Stop after first failed group; preserve original record and do not automatically rerun.",
+  "scope_restrictions": [
+    "No production changes, owner adoption, ledger, payment, native build, real user data, model evaluation or training.",
+    "No claim that R18/R19 Markov operators already satisfy this finite strict-contraction interface.",
+    "No numeric result exists before root review and a separately observed execution."
+  ],
+  "real_users": 0,
+  "model_runs": 0,
+  "training_runs": 0,
+  "native_compilations": 0,
+  "network_calls": 0
+}

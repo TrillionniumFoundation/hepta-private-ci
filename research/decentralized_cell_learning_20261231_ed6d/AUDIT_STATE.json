@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.decentralized-learning.audit-state.ed6d.v1",
+  "date": "2026-12-31",
+  "timezone": "America/New_York",
+  "evidence_only": true,
+  "hepta_semantic_audit_base": "f7b7fde8da1ef3c96ef904e51eeef686faf538b6",
+  "hepta_patched_test_base": "cd0a961152013bdd93da42261c04750ce4fcb0ea",
+  "hepta_snapshot_executor_base": "9d03b7c178fcf250395dbb5757f7f0ed87511952",
+  "chain_native_test_base": "264ee88493062598a507d50c68f8c590554a4cf8",
+  "chain_checkpoint_test_base": "8ec1f0edb1258f0a66386e58aba0ddc1a3df585c",
+  "chain_new_parent_observed": "789696240ca79e80c703f76a939fa8a83385c29a",
+  "validation": {
+    "neuron_crate": {
+      "passed": 400,
+      "skipped": 0
+    },
+    "initial_neuron_crate": {
+      "passed": 394,
+      "skipped": 0,
+      "focused_passed": 8,
+      "focused_filtered": 386
+    },
+    "native_v2": {
+      "passed": 21,
+      "skipped": 0
+    },
+    "checkpoint_crate": {
+      "passed": 88,
+      "cold_recovery_subset": 15,
+      "baseline_cold_passed": 14,
+      "baseline_cold_failed": 1
+    },
+    "math_controls": {
+      "runs": 64,
+      "checks_passed": 7
+    },
+    "matched_autodiff": {
+      "new_processes": 12,
+      "all_converged": true,
+      "development_accuracy_regressed": true,
+      "development_is_new_holdout": false
+    },
+    "qr_bridge": {
+      "training_rows": 8,
+      "future_parent": [
+        3,
+        6
+      ],
+      "future_candidate": [
+        6,
+        6
+      ],
+      "retention_regressions": 0,
+      "selected_next_use": [
+        4,
+        4
+      ],
+      "parent_next_use": null
+    },
+    "online_decay": {
+      "fraction_controls": 7,
+      "all_passed": true,
+      "native_v1_modified": false,
+      "scientific_runs": 1
+    },
+    "circuit_delta": {
+      "fixed_originals": 28,
+      "exact_controls": 6,
+      "all_passed": true,
+      "scientific_runs": 1,
+      "real_system_stability_qualified": false
+    },
+    "chain_final_source": {
+      "commit": "da387fceece424812818a3b11823d46e37bf9356",
+      "rust_harness_passed": 90,
+      "failed": 0,
+      "ignored": 0,
+      "separate_fork_control_passed": true,
+      "cold_recovery_included": 15,
+      "complete_cargo_command_runs": 1,
+      "clippy": true,
+      "rustfmt": true,
+      "source_negative_controls": 44,
+      "project_boundary_controls": 191,
+      "metadata_original_hooks_passed": true,
+      "remote_required_ci_completed": false
+    },
+    "latest_upstream_posterior": {
+      "read_not_rerun": true,
+      "independent_seed_mirror_pairs": 768,
+      "episodes": 1536,
+      "high_hazard_hcsn_q_difference_pp": -4.6875,
+      "high_hazard_ewma_q_difference_pp": -3.125,
+      "per_family_budget_pp": 2,
+      "both_combined_task_gates_failed": true
+    },
+    "remote_ci_followup": {
+      "observed_at_utc": "2026-12-31T11:16:39Z",
+      "same_failure_on_parent": true,
+      "failing_run": 52952929124,
+      "baseline_failing_run": 52938106882,
+      "cargo_lock_pinned_bytes": 41856,
+      "cargo_lock_actual_bytes": 41908,
+      "named_roster_expected": 77,
+      "static_defined_tests": 80,
+      "chain_source_modified_for_this_followup": false,
+      "actions_rerun": false,
+      "blocker_closed": false
+    }
+  },
+  "publication": {
+    "hepta_branch": "feature/hepta-decentral-learning-20261231-ed6d",
+    "hepta_confirmed_commits": [
+      "65e8aea640f2a9ea0a8ed3cc47fe1255e8dd7804",
+      "c11e5a31c51f688de59a91bc46a6e7c8e63283ce",
+      "ea8dfede54de185a02de4a142547855f3b6158b3",
+      "9d0f386f4cfa63ba74c176f9fefca8fb11240162",
+      "acd694ebd5aef3379d5f8abf69baf7c4855ebb95",
+      "5b4fe122d222bc04c5deb9b405e08dbd6df6b5eb",
+      "b97ec57a90fcad62c7e338c6f07d994715f008df",
+      "012b1b9d8e87f3f1f6018fdd12b5fe18f834369b"
+    ],
+    "hepta_native_pr": 8904,
+    "hepta_native_pr_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8904",
+    "hepta_merged_to_main": false,
+    "chain_branch": "feature/chain-native-cluster-review-20261227-f83",
+    "chain_source_commit": "da387fceece424812818a3b11823d46e37bf9356",
+    "chain_metadata_commit": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+    "chain_pr": 1120,
+    "chain_normal_fast_forward_confirmed": true,
+    "chain_merged_to_main": false,
+    "final_report_commit_receipt": "outside this self-contained prepublication snapshot"
+  },
+  "still_open": [
+    "inherited_ci_source_pin_and_named_roster_continuation",
+    "ordinary_external_agent_trajectory_ingress",
+    "independent_operator_custody_and_current_permissions",
+    "full_training_lineage_owner",
+    "cross_source_category_future_net_utility",
+    "global_risk_owner_and_all_costs",
+    "large_scale_neural_circuit_quality",
+    "general_BP_replacement",
+    "foundation_model_capability"
+  ],
+  "production_activated": false,
+  "all_blockers_closed": false,
+  "twenty_hours_continuous_research_claimed": false,
+  "hepta_latest_delta_commit": "488f4f49a2ad08048acdfdf19df843ce93eea4c5",
+  "hepta_latest_delta_commits": 27,
+  "hepta_latest_delta_changed_files": 171,
+  "chain_final_source": "da387fceece424812818a3b11823d46e37bf9356",
+  "chain_final_metadata": "ee99419a7c773f9d1ca1d940faf5bd7b0031915a",
+  "historical_snapshot_only": true,
+  "current_status_path": "R2/CURRENT_STATUS.json",
+  "current_report_path": "Hepta_Decentralized_Learning_Audit_20261231_ZH.md"
+}

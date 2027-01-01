@@ -1,0 +1,44 @@
+diff --git a/trillionnium/crates/trnm-checkpoint-store/src/lib.rs b/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
+index ab59bae..1b3b756 100644
+--- a/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
++++ b/trillionnium/crates/trnm-checkpoint-store/src/lib.rs
+@@ -264,6 +264,15 @@ impl ExternalCheckpointAuthorityV2 {
+         log_path: impl AsRef<Path>,
+         expected: ExternalJournalCheckpointV1,
+     ) -> Result<Self, ExternalCheckpointAuthorityErrorV2> {
++        // Reject an impossible external count before any path or lock access.
++        // Include the extra byte used to bound pinned replay and detect a tail.
++        expected
++            .record_count()
++            .checked_mul(LOG_RECORD_BYTES_V2 as u64)
++            .and_then(|length| length.checked_add(1))
++            .ok_or(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
++                "external journal checkpoint length overflow",
++            ))?;
+         Self::open_selected_v2(
+             log_path.as_ref(),
+             AuthorityOpenModeV2::ExistingPinned(expected.into()),
+diff --git a/trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs b/trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs
+index 542b4e8..ab2ce17 100644
+--- a/trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs
++++ b/trillionnium/crates/trnm-checkpoint-store/tests/cold_recovery.rs
+@@ -333,6 +333,19 @@ fn impossible_external_count_is_rejected_without_replay_or_repair() {
+     ));
+     assert_eq!(fs::read(log).unwrap(), before_log);
+     assert_eq!(fs::read(anchor).unwrap(), before_anchor);
++
++    // The count is invalid independently of whether the storage path exists.
++    let absent_parent = directory.path().join("not-enrolled");
++    assert!(matches!(
++        ExternalCheckpointAuthorityV2::reopen_with_external_checkpoint(
++            absent_parent.join("checkpoint.log"),
++            oversized,
++        ),
++        Err(ExternalCheckpointAuthorityErrorV2::InvalidConfig(
++            "external journal checkpoint length overflow"
++        ))
++    ));
++    assert!(!absent_parent.exists());
+ }
+ 
+ #[test]

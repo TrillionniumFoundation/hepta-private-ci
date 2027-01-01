@@ -1,0 +1,516 @@
+{
+  "schema": "hepta.rust196.mac-archives.complete-handoff.v1",
+  "state": "SIX_PINNED_UPSTREAM_ARCHIVES_COMPLETE; NO_INSTALLATION_OR_EXISTING_CACHE_WRITE",
+  "host": "rog",
+  "root": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001",
+  "job_id": "1a2d161483e-5600-bad",
+  "idempotency_key": "hepta-rust196-mac-archives-rog001-ed6d",
+  "source_report_blob": "5af4006cd0131f93691af8960c99a5f899d049de",
+  "source_bundle_blob": "e64eb63ff15ca505c5739fb0c9fc59a156649750",
+  "request_blob": "89ea29efd3212d8a37514c075b3392d2e2e4d647",
+  "raw_evidence": {
+    "blob": "b8d13d053ef203395c0bdc8bb267ddd1e9ffe711",
+    "bytes": 43320,
+    "sha256": "c49910fd6a3f7fb4f9cdc3ac8840fa3b802e8b66fba0ad9ad8328c5c5b2cb4e0",
+    "files": 28,
+    "original_file_bytes": 34806,
+    "all_embedded_length_sha256_git_verified": true,
+    "source_equals_frozen": true
+  },
+  "archives": [
+    {
+      "path": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/cargo-1.96.0-aarch64-apple-darwin.tar.xz",
+      "bytes": 8865716,
+      "sha256": "c042858192b7b6d66fe59b3bbbbd0f6e3cac6e8a478dc4cc091cde9eddea3c8b",
+      "curl_exit": 0,
+      "accepted": true,
+      "direct_child_reaped": true,
+      "wall_ns": 16642115613
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/clippy-1.96.0-aarch64-apple-darwin.tar.xz",
+      "bytes": 3032836,
+      "sha256": "5ebcd03b05f70b0ffc330fd884b24e34189281ab6cc8b4c9ac5f1e32b0fdd85c",
+      "curl_exit": 0,
+      "accepted": true,
+      "direct_child_reaped": true,
+      "wall_ns": 6812428665
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rust-analyzer-1.96.0-aarch64-apple-darwin.tar.xz",
+      "bytes": 8142668,
+      "sha256": "d56937b461f05ced2d15cb25ae426575f85f5b89e3af2d1b82eb1fd77605dc48",
+      "curl_exit": 0,
+      "accepted": true,
+      "direct_child_reaped": true,
+      "wall_ns": 7017524412
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rust-std-1.96.0-aarch64-apple-darwin.tar.xz",
+      "bytes": 27477148,
+      "sha256": "439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8",
+      "curl_exit": 0,
+      "accepted": true,
+      "direct_child_reaped": true,
+      "wall_ns": 38682878187
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rustc-1.96.0-aarch64-apple-darwin.tar.xz",
+      "bytes": 67773712,
+      "sha256": "1bb7b0bad1d2a42fc4173ede6dd460de2774fc1858a8369329d3e081e4e3426c",
+      "curl_exit": 0,
+      "accepted": true,
+      "direct_child_reaped": true,
+      "wall_ns": 65937518582
+    },
+    {
+      "path": "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rustfmt-1.96.0-aarch64-apple-darwin.tar.xz",
+      "bytes": 1508164,
+      "sha256": "54812707d3e5d5af99070b524d27c10b204d23e81ef397c80b3a9bf2ddc1d1d7",
+      "curl_exit": 0,
+      "accepted": true,
+      "direct_child_reaped": true,
+      "wall_ns": 5411773181
+    }
+  ],
+  "archive_bytes": 116800244,
+  "local_cost": {
+    "wall_ns": 73268208633,
+    "self_cpu_seconds": 0.163122,
+    "child_cpu_seconds": 0.287211,
+    "self_maxrss_platform_units": 24604,
+    "children_maxrss_platform_units": 24604
+  },
+  "cross_task_cost": "This operation has exactly six single-attempt curl invocations. The independent Mac Bazel 023 task may have transferred the same Cargo content concurrently. No global zero-duplicate-traffic claim is made; its costs remain separate.",
+  "scope": {
+    "archive_requests": 6,
+    "curl_version_probes": 1,
+    "source_ast_parses_before_launch": 1,
+    "installation": false,
+    "existing_cache_modified": false,
+    "source_or_ref_modified": false,
+    "scientific_model": false,
+    "hia_generator": false,
+    "compilation": false,
+    "native_tests": false
+  },
+  "limits": {
+    "curl_wall_seconds_each": 180,
+    "outer_request_seconds": 450,
+    "controller_alarm_seconds": 420,
+    "concurrency": 3,
+    "per_archive_bytes": 268435456,
+    "aggregate_budget_bytes": 1073741824,
+    "aggregate_snapshot_bytes_after_final_receipt": 116835050,
+    "requested_cgroup_memory_bytes": 536870912,
+    "requested_cpu_quota_percent": 100,
+    "aggregate_cgroup_peak_or_oom_measurement_claimed": false
+  },
+  "transport_handoff": "The six original tar.xz archives remain on ROG at the listed absolute paths. Mac transfer must use the existing authorized connection and verify each SHA again before cache admission. They were not installed or copied into any pre-existing cache by this task.",
+  "authoritative_status": {
+    "at_unix_ms": 1798809216970,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2d161483e-5600-bad",
+    "launch_nonce": "c0d1f906fdc9284f62b719c0ad40e982",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 117,
+        "stored": 117
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_job_logs": {
+    "audit_recorded": true,
+    "job_id": "1a2d161483e-5600-bad",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226f7574707574223a20222f686f6d652f7169616e2d71692f776f726b2f68657074612d727573743139362d6d61632d61726368697665732d656436642d303031222c20226163636570746564223a20747275652c20227265717565737473223a20362c2022617474656d707473223a20367d0a",
+      "eof": true,
+      "next_offset": 117,
+      "offset": 0,
+      "size": 117,
+      "text": "{\"output\": \"/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001\", \"accepted\": true, \"requests\": 6, \"attempts\": 6}\n"
+    }
+  },
+  "readonly_receipt_collection": {
+    "job_id": "1a2d165ead9-5600-c10",
+    "key": "hepta-rust196-mac-archives-rog001-receipt-ed6d",
+    "status": {
+      "at_unix_ms": 1798809447598,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2d165ead9-5600-c10",
+      "launch_nonce": "47fde7e6386cc06453e1b94182599504",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 43320,
+          "stored": 43320
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_bytes": 43320,
+    "chunks": [
+      0,
+      16384,
+      32768
+    ],
+    "complete_eof": true,
+    "archive_body_not_retransmitted": true
+  },
+  "original_actual_result": {
+    "schema": "hepta.rust196.mac-archives.actual.v1",
+    "accepted": true,
+    "archive_requests": 6,
+    "installed": false,
+    "existing_cache_modified": false,
+    "source_modified": false,
+    "ref_modified": false,
+    "cross_task_duplicate_transfer_possible": true,
+    "attempts": [
+      {
+        "index": 0,
+        "archive": "cargo-1.96.0-aarch64-apple-darwin.tar.xz",
+        "expected_sha256": "c042858192b7b6d66fe59b3bbbbd0f6e3cac6e8a478dc4cc091cde9eddea3c8b",
+        "argv": [
+          "/usr/bin/curl",
+          "--fail",
+          "--location",
+          "--silent",
+          "--show-error",
+          "--proto",
+          "=https",
+          "--proto-redir",
+          "=https",
+          "--connect-timeout",
+          "20",
+          "--max-time",
+          "180",
+          "--retry",
+          "0",
+          "--max-filesize",
+          "268435456",
+          "--output",
+          "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/cargo-1.96.0-aarch64-apple-darwin.tar.xz.part",
+          "--write-out",
+          "%{http_code}\n%{url_effective}\n%{size_download}\n%{time_total}\n",
+          "https://static.rust-lang.org/dist/cargo-1.96.0-aarch64-apple-darwin.tar.xz"
+        ],
+        "start_ns": 45136293468770,
+        "accepted": true,
+        "pid": 2048200,
+        "returncode": 0,
+        "reaped": true,
+        "wall_ns": 16642115613,
+        "file": {
+          "bytes": 8865716,
+          "sha256": "c042858192b7b6d66fe59b3bbbbd0f6e3cac6e8a478dc4cc091cde9eddea3c8b"
+        },
+        "stdout": {
+          "bytes": 97,
+          "sha256": "8f27c074275f086624b0dc285de01a9a7cd5f4c0a850fb849d586c48d2d283a5"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "index": 1,
+        "archive": "clippy-1.96.0-aarch64-apple-darwin.tar.xz",
+        "expected_sha256": "5ebcd03b05f70b0ffc330fd884b24e34189281ab6cc8b4c9ac5f1e32b0fdd85c",
+        "argv": [
+          "/usr/bin/curl",
+          "--fail",
+          "--location",
+          "--silent",
+          "--show-error",
+          "--proto",
+          "=https",
+          "--proto-redir",
+          "=https",
+          "--connect-timeout",
+          "20",
+          "--max-time",
+          "180",
+          "--retry",
+          "0",
+          "--max-filesize",
+          "268435456",
+          "--output",
+          "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/clippy-1.96.0-aarch64-apple-darwin.tar.xz.part",
+          "--write-out",
+          "%{http_code}\n%{url_effective}\n%{size_download}\n%{time_total}\n",
+          "https://static.rust-lang.org/dist/clippy-1.96.0-aarch64-apple-darwin.tar.xz"
+        ],
+        "start_ns": 45136294971767,
+        "accepted": true,
+        "pid": 2048201,
+        "returncode": 0,
+        "reaped": true,
+        "wall_ns": 6812428665,
+        "file": {
+          "bytes": 3032836,
+          "sha256": "5ebcd03b05f70b0ffc330fd884b24e34189281ab6cc8b4c9ac5f1e32b0fdd85c"
+        },
+        "stdout": {
+          "bytes": 97,
+          "sha256": "19ce780dfedcec699ee6624c292dbbd3f7d3419a064734541edfeb3d5c370890"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "index": 2,
+        "archive": "rust-analyzer-1.96.0-aarch64-apple-darwin.tar.xz",
+        "expected_sha256": "d56937b461f05ced2d15cb25ae426575f85f5b89e3af2d1b82eb1fd77605dc48",
+        "argv": [
+          "/usr/bin/curl",
+          "--fail",
+          "--location",
+          "--silent",
+          "--show-error",
+          "--proto",
+          "=https",
+          "--proto-redir",
+          "=https",
+          "--connect-timeout",
+          "20",
+          "--max-time",
+          "180",
+          "--retry",
+          "0",
+          "--max-filesize",
+          "268435456",
+          "--output",
+          "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rust-analyzer-1.96.0-aarch64-apple-darwin.tar.xz.part",
+          "--write-out",
+          "%{http_code}\n%{url_effective}\n%{size_download}\n%{time_total}\n",
+          "https://static.rust-lang.org/dist/rust-analyzer-1.96.0-aarch64-apple-darwin.tar.xz"
+        ],
+        "start_ns": 45136296432555,
+        "accepted": true,
+        "pid": 2048203,
+        "returncode": 0,
+        "reaped": true,
+        "wall_ns": 7017524412,
+        "file": {
+          "bytes": 8142668,
+          "sha256": "d56937b461f05ced2d15cb25ae426575f85f5b89e3af2d1b82eb1fd77605dc48"
+        },
+        "stdout": {
+          "bytes": 104,
+          "sha256": "6b4c127c2ed7e6cf144cd5a8ed8d4c892a2ca59af21508318fd9dceb7661d60e"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "index": 3,
+        "archive": "rust-std-1.96.0-aarch64-apple-darwin.tar.xz",
+        "expected_sha256": "439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8",
+        "argv": [
+          "/usr/bin/curl",
+          "--fail",
+          "--location",
+          "--silent",
+          "--show-error",
+          "--proto",
+          "=https",
+          "--proto-redir",
+          "=https",
+          "--connect-timeout",
+          "20",
+          "--max-time",
+          "180",
+          "--retry",
+          "0",
+          "--max-filesize",
+          "268435456",
+          "--output",
+          "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rust-std-1.96.0-aarch64-apple-darwin.tar.xz.part",
+          "--write-out",
+          "%{http_code}\n%{url_effective}\n%{size_download}\n%{time_total}\n",
+          "https://static.rust-lang.org/dist/rust-std-1.96.0-aarch64-apple-darwin.tar.xz"
+        ],
+        "start_ns": 45143310985759,
+        "accepted": true,
+        "pid": 2048249,
+        "returncode": 0,
+        "reaped": true,
+        "wall_ns": 38682878187,
+        "file": {
+          "bytes": 27477148,
+          "sha256": "439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8"
+        },
+        "stdout": {
+          "bytes": 101,
+          "sha256": "7f96eaaa90905aa7223c2bb71d83f775f0daa9a07643838eed30f9c647f1155a"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "index": 4,
+        "archive": "rustc-1.96.0-aarch64-apple-darwin.tar.xz",
+        "expected_sha256": "1bb7b0bad1d2a42fc4173ede6dd460de2774fc1858a8369329d3e081e4e3426c",
+        "argv": [
+          "/usr/bin/curl",
+          "--fail",
+          "--location",
+          "--silent",
+          "--show-error",
+          "--proto",
+          "=https",
+          "--proto-redir",
+          "=https",
+          "--connect-timeout",
+          "20",
+          "--max-time",
+          "180",
+          "--retry",
+          "0",
+          "--max-filesize",
+          "268435456",
+          "--output",
+          "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rustc-1.96.0-aarch64-apple-darwin.tar.xz.part",
+          "--write-out",
+          "%{http_code}\n%{url_effective}\n%{size_download}\n%{time_total}\n",
+          "https://static.rust-lang.org/dist/rustc-1.96.0-aarch64-apple-darwin.tar.xz"
+        ],
+        "start_ns": 45143520531796,
+        "accepted": true,
+        "pid": 2048254,
+        "returncode": 0,
+        "reaped": true,
+        "wall_ns": 65937518582,
+        "file": {
+          "bytes": 67773712,
+          "sha256": "1bb7b0bad1d2a42fc4173ede6dd460de2774fc1858a8369329d3e081e4e3426c"
+        },
+        "stdout": {
+          "bytes": 98,
+          "sha256": "e49ae9097f40bb3cf51ac741183db690a90691201480a33d62594b16563502df"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "index": 5,
+        "archive": "rustfmt-1.96.0-aarch64-apple-darwin.tar.xz",
+        "expected_sha256": "54812707d3e5d5af99070b524d27c10b204d23e81ef397c80b3a9bf2ddc1d1d7",
+        "argv": [
+          "/usr/bin/curl",
+          "--fail",
+          "--location",
+          "--silent",
+          "--show-error",
+          "--proto",
+          "=https",
+          "--proto-redir",
+          "=https",
+          "--connect-timeout",
+          "20",
+          "--max-time",
+          "180",
+          "--retry",
+          "0",
+          "--max-filesize",
+          "268435456",
+          "--output",
+          "/home/qian-qi/work/hepta-rust196-mac-archives-ed6d-001/rustfmt-1.96.0-aarch64-apple-darwin.tar.xz.part",
+          "--write-out",
+          "%{http_code}\n%{url_effective}\n%{size_download}\n%{time_total}\n",
+          "https://static.rust-lang.org/dist/rustfmt-1.96.0-aarch64-apple-darwin.tar.xz"
+        ],
+        "start_ns": 45153142934244,
+        "accepted": true,
+        "pid": 2048848,
+        "returncode": 0,
+        "reaped": true,
+        "wall_ns": 5411773181,
+        "file": {
+          "bytes": 1508164,
+          "sha256": "54812707d3e5d5af99070b524d27c10b204d23e81ef397c80b3a9bf2ddc1d1d7"
+        },
+        "stdout": {
+          "bytes": 98,
+          "sha256": "f78503c42bbfd13f6c94072c8075ad2972aaebc5609d6ad2c7b68f760d16183a"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "wall_ns": 73268208633,
+    "self_cpu_seconds": 0.163122,
+    "child_cpu_seconds": 0.287211,
+    "self_maxrss_platform_units": 24604,
+    "children_maxrss_platform_units": 24604,
+    "stored_bytes_before_receipt": 116825929
+  }
+}

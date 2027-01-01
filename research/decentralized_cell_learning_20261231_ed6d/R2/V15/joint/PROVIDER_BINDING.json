@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.joint-readout.direct001.provider-binding.v1",
+  "selected_provider": "x230",
+  "selection_reason": "Root workspace is offline with explicit pre-dispatch 502 failures; no scientific call was attempted there. This is the sole first scientific provider, selected after all static reviews.",
+  "scientific_attempts_before_binding": 0,
+  "root_static_review_git": "d702c646e411c376ad9f45e32110fa482e8c0521",
+  "independent_peer_review_git": "44efc6a9a877ea4761bd9598fd5f9b364de3bbed",
+  "source_bundle_git": "942e651e7a64404248407cf0d3aa1ac382c6cb36",
+  "plan_sha256": "5f5048c874cc66aaf74930de2f0ef8f8f39f0cb58ac70f425ce3f8f489ecbac8",
+  "materialization_job": "1a2cf893d4f-17916-198",
+  "materialization_terminal": {
+    "at_unix_ms": 1798778208477,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2cf893d4f-17916-198",
+    "launch_nonce": "9da14889cdbb1c1a811a901db119e705",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4930,
+        "stored": 4930
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "materialization_receipt_sha256": "702f8a2b7654612e48a4edfb089e0f45dd4a56d45bd1be3fd203ddbad4a91b52",
+  "materialization": {
+    "automatic_science_start": false,
+    "candidate_imports": 0,
+    "disk_free_after": 96153894912,
+    "machine": "x86_64",
+    "output": "/tmp/hepta_ed6d_joint_direct001_x230_20270101/execution001",
+    "pid": 32617,
+    "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python_executable": "/usr/bin/python3.12",
+    "python_executable_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "schema": "hepta.joint-direct001.provider-materialization.v1",
+    "science_entries": 0,
+    "source": "/tmp/hepta_ed6d_joint_direct001_x230_20270101/source",
+    "source_bundle_git": "942e651e7a64404248407cf0d3aa1ac382c6cb36",
+    "source_bundle_sha256": "d99dd541c5413671a94695c41d0eff64c1a977745780fb37fafe9fe0900645b8",
+    "source_files": [
+      {
+        "bytes": 4246,
+        "path": "AUTHORING_RECEIPT.json",
+        "sha256": "d3e82d42eb3e5b2296ec7dccce37aed6997f2b3bd7c28bfb9ac97030f3bbd8f8"
+      },
+      {
+        "bytes": 4752,
+        "path": "DESIGN_ZH.md",
+        "sha256": "571127d086475a6335bc6df2ea1a2e1d9bc7485ed82fcab869f5e15df54a831d"
+      },
+      {
+        "bytes": 27099,
+        "path": "DIRECT.py",
+        "sha256": "1ebf858edfc99d232be3456092a748ee3384f3ac4f401aef97e0bc60a6ea3d0d"
+      },
+      {
+        "bytes": 20542,
+        "path": "DIRECT_TAIL.txt",
+        "sha256": "2e3cba6c7b899b5cde28cd6d1cac65a338b725de251e6975ece8aea09d485405"
+      },
+      {
+        "bytes": 3838,
+        "path": "EXECUTION_PLAN.json",
+        "sha256": "5f5048c874cc66aaf74930de2f0ef8f8f39f0cb58ac70f425ce3f8f489ecbac8"
+      },
+      {
+        "bytes": 5883,
+        "path": "OUTER_PROTOCOL.json",
+        "sha256": "caeb6da0806831b645c9e24c18468336fb7e416616ea6c15fb84c653eab56477"
+      },
+      {
+        "bytes": 41277,
+        "path": "OUTER_VS_DIRECT005.patch",
+        "sha256": "cb539de37e9465df2746881856ab6eec0472d12ec4adc1d6edddc821f85d9396"
+      },
+      {
+        "bytes": 2378,
+        "path": "PRIMARY_ORIGINAL_PINS.json",
+        "sha256": "5dfd8e81259a8010b4f959ac4c2a9295c5b0258227621c587ed23e12b14b8b9f"
+      },
+      {
+        "bytes": 529,
+        "path": "authoring_history/AST001_FAILURE.json",
+        "sha256": "5fabb3ea010388f89e6597e85729f9043b671978433d0576939ff4ced550679b"
+      },
+      {
+        "bytes": 3838,
+        "path": "authoring_history/revision001_EXECUTION_PLAN.json",
+        "sha256": "7b3c5f36e71d0a82a8b48995deb1aa6efccdfbc2fed2cb5accef0d8579c41504"
+      },
+      {
+        "bytes": 21862,
+        "path": "authoring_history/revision001_reference_adapter.py",
+        "sha256": "97872702afe4f9a79fefba2d21801d2ba95e8bf83ef888ed43c0989cd053ee8e"
+      },
+      {
+        "bytes": 6705,
+        "path": "owned_io.py",
+        "sha256": "ef0cd0706f224c5d0aad6fb2c5f5413ff0529ffc907f795bb706238f23d291d1"
+      },
+      {
+        "bytes": 12310,
+        "path": "primary/CASES.json",
+        "sha256": "eeb0fdcb6733a6b09a333d25a2b211cffc1cd3d614c2c0a39033e3af546f5953"
+      },
+      {
+        "bytes": 568,
+        "path": "primary/CURRENT_SOURCE_STATE.json",
+        "sha256": "267c181ee09d8adf97cc8f7db863be66f260a563e58790e502e15fe03d4c1ade"
+      },
+      {
+        "bytes": 37906,
+        "path": "primary/DATASETS.json",
+        "sha256": "f6696a4bb414decda041203267d63c7fcf70396d6fae981d547d62f35c29138b"
+      },
+      {
+        "bytes": 6737,
+        "path": "primary/PROTOCOL.json",
+        "sha256": "529d4aee14d97d3125074069bd9681a68b93a1962e363634d97a53f76a6ddd81"
+      },
+      {
+        "bytes": 9038,
+        "path": "primary/README_ZH.md",
+        "sha256": "ae96b18019d950a0e0b7082313be371e8361c948fd539ed12c981adfea570862"
+      },
+      {
+        "bytes": 3414,
+        "path": "primary/SOURCE_MANIFEST.json",
+        "sha256": "c14e06f599dce058158ee142ba1f9503973970718e82628934192013fd0ea9e2"
+      },
+      {
+        "bytes": 18168,
+        "path": "primary/THEORY_ZH.md",
+        "sha256": "af9ac8ed5d1bb2364a8b18bc6547dc848d8176644041d5dcf458fb5a3dec357b"
+      },
+      {
+        "bytes": 8159,
+        "path": "primary/bounded_rational.py",
+        "sha256": "709ca3b03062fb6ca03b7c9a2cabc73c2e5b2e18346b0eed4e0c8ac1ece94ec3"
+      },
+      {
+        "bytes": 6652,
+        "path": "primary/candidate_controls.py",
+        "sha256": "dd2675e4445713a165ff289900860bb0006a9a6c5d9965ef5b23c6d9582a3b37"
+      },
+      {
+        "bytes": 3966,
+        "path": "primary/controls_common.py",
+        "sha256": "9d939a20b2e3adfaaedbcea165993f072c2dd50e37ba56019fa52fc9e17c878d"
+      },
+      {
+        "bytes": 9610,
+        "path": "primary/controls_encoding_guards.py",
+        "sha256": "bf106c52b4dd9d39df97c872a49f183e684cc0786b150732ac2afad915b65513"
+      },
+      {
+        "bytes": 8946,
+        "path": "primary/controls_merge_stream.py",
+        "sha256": "c89bfd6fbc6966fbd7cd1065d6c774d6d825d65b09b7442b41c157a53b643a74"
+      },
+      {
+        "bytes": 8599,
+        "path": "primary/controls_schur_epoch.py",
+        "sha256": "510568706db3b96e9b396fe75b09fb904d2e61a560d34f8f41c975c4a16155c3"
+      },
+      {
+        "bytes": 11487,
+        "path": "primary/joint_readout.py",
+        "sha256": "38d32839834c2d25ad18022b3b2bf0234eda40854b9be2c94618afa9cadda36f"
+      },
+      {
+        "bytes": 8876,
+        "path": "primary/joint_stats.py",
+        "sha256": "35cf0d24d0e8988fbdf6aabca69847a525bef2e1aa21c5fe34f4c5eb6956608d"
+      },
+      {
+        "bytes": 5253,
+        "path": "primary/linear_encoding.py",
+        "sha256": "4f5d3624cea436b5735925c83b6d840ac37416cc2cec8761fc12104b1fcb63e3"
+      },
+      {
+        "bytes": 9993,
+        "path": "reference/independent_reference.py",
+        "sha256": "5471ee9e77333d71e61ae8992a6de8cfa1104a504af761aae5efd21a1f853939"
+      },
+      {
+        "bytes": 21863,
+        "path": "reference_adapter.py",
+        "sha256": "5474606bf127498c670acb297a6722705b60892530d836fa44da73fcb44a2857"
+      },
+      {
+        "bytes": 4949,
+        "path": "MANIFEST.json",
+        "sha256": "54a2a9ae7bc548ba819bef8373277e497961e36667669dd3b4744cab010e6eb2"
+      }
+    ],
+    "utc_epoch_ns": 1798778208424130600
+  },
+  "scientific_argv": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/tmp/hepta_ed6d_joint_direct001_x230_20270101/source/DIRECT.py",
+    "--plan-sha256",
+    "5f5048c874cc66aaf74930de2f0ef8f8f39f0cb58ac70f425ce3f8f489ecbac8",
+    "--output",
+    "/tmp/hepta_ed6d_joint_direct001_x230_20270101/execution001"
+  ],
+  "scientific_idempotency_key": "hepta-ed6d-joint-direct001-x230-science001-20270101",
+  "external_timeout_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "automatic_retry": false,
+  "automatic_failover": false
+}

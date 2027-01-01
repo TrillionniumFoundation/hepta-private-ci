@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.circuit-direct-edit.independent-ci-static-review.v1",
+  "reviewed_git_blobs": [
+    {
+      "name": "source",
+      "git_blob": "b3536fc5fff624a99c6ee796c2a2ee175eb4d939",
+      "bytes": 31783,
+      "sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c",
+      "expected_sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c"
+    },
+    {
+      "name": "protocol",
+      "git_blob": "81a551bf97a05e5bd895b37b00746e2544319cdc",
+      "bytes": 4135,
+      "sha256": "8b2d313fac80ada7eb5bfaec26b667279f47ec805e9edc981e669c42b73a47a4",
+      "expected_sha256": "8b2d313fac80ada7eb5bfaec26b667279f47ec805e9edc981e669c42b73a47a4"
+    },
+    {
+      "name": "theory",
+      "git_blob": "40ec0ea5deeb734b8b366d4d0c852a0f42fddedd",
+      "bytes": 18653,
+      "sha256": "b0df36e0035db4e5b3cba00e20ca30c4fbc03e60cb9d6d9457c2f061f2519813",
+      "expected_sha256": "b0df36e0035db4e5b3cba00e20ca30c4fbc03e60cb9d6d9457c2f061f2519813"
+    },
+    {
+      "name": "wrapper",
+      "git_blob": "4adf8408b1aacc503b79ea237620d9eadcfe87a1",
+      "bytes": 5212,
+      "sha256": "fd0af53114e913171bf06c7483b4af000dcca61c03e6420a80e781d32ccdae71",
+      "expected_sha256": null
+    },
+    {
+      "name": "workflow",
+      "git_blob": "bbd7c58fe7ab11e19508424ee2c325b87e6f4527",
+      "bytes": 1732,
+      "sha256": "abb0533a5d443649c4fcda2d98ee7e46b3a657ee7b603d4c0ae4d568a90f5cb2",
+      "expected_sha256": null
+    }
+  ],
+  "scientific_processes_started_by_reviewer": 0,
+  "native_executions": 0,
+  "source_changes": 0,
+  "checks": {
+    "frozen_source_protocol_theory_sha256_match": true,
+    "one_popen_no_retry": true,
+    "first_workflow_attempt_guard": true,
+    "child_timeout_kill_and_wait": true,
+    "frozen_science_no_child_processes": true,
+    "linux_rlimits_match_protocol": true,
+    "workflow_total_minutes": 5,
+    "sparse_checkout_directory_contains_required_inputs": true,
+    "exact_github_sha_checkout": true,
+    "read_only_repo_permissions": true,
+    "output_outside_checkout_in_runner_temp": true,
+    "source_before_after_pins": true,
+    "original_library_ci_unchanged": true
+  },
+  "requested_output_contract_check": [
+    "Require result.schema == hepta.circuit-direct-edit.fraction-results.v1.",
+    "Require result.real_users/model_runs/training_runs/native_compilations/network_calls == 0, rather than only copying these values into summary."
+  ],
+  "required_bundle_file": "ROOT_STATIC_REVIEW.json must be committed beside the wrapper because it is copied before Popen.",
+  "scope_notes": [
+    "run_attempt==1 is per workflow run, not a repository-global exactly-once guarantee.",
+    "40 seconds caps the child wait; the entire workflow job is capped at five minutes.",
+    "Science network_calls=0 excludes Actions checkout/upload.",
+    "Receipt CPU/wall intervals are explicitly internal measurements, not whole-runner startup-to-exit cost."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.codespell.remaining-ci-repair.handoff.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "original_failure": {
+    "pr": 8937,
+    "head": "d87eaa1322cce022c5a15dcdfe265c1d236f4b92",
+    "merge": "613f0fc48683c36ea47289194d517aecb94a505f",
+    "run": 53121482123,
+    "job": 164497672775,
+    "log_blob": "a95da1d777442c1ce18d885b26ae3a896b90fbdd"
+  },
+  "artifacts": [
+    {
+      "name": "FINAL_CANDIDATE_PAYLOAD.json",
+      "bytes": 227213,
+      "sha256": "3e0e535390a657e28e6d52332838b2ab1e05a54f1d8bf942635811b316678267",
+      "git_blob": "aa3f1ac5a5f6dcc4706ee649a5acf7621b5da7c7",
+      "git_full_readback_equal": true
+    },
+    {
+      "name": "candidate.patch",
+      "bytes": 107999,
+      "sha256": "9a58a5bfc2cd061eeb89e6fb28caa01d6e0c4b855a9fd3299b082f69a4d24742",
+      "git_blob": "44813f9a1957dd51427c9589c0a8886da232664d",
+      "git_full_readback_equal": true,
+      "scope": "text changes only; apply payload binary additions and deletion entries as well"
+    },
+    {
+      "name": "REPORT_ZH.md",
+      "bytes": 9082,
+      "sha256": "5afe3bcc3c7283a03d196b7097b549d2a74574fa620b725c61dda40eb5f40796",
+      "git_blob": "aec39a05de5be62aecc0abff7372c39a4a61e4bd",
+      "git_full_readback_equal": true
+    },
+    {
+      "name": "EVIDENCE_BUNDLE.json",
+      "bytes": 3292499,
+      "sha256": "e674b5a00674953e79fb1d664e12330e65b8c0fbee325d142f62d2fb93711b0b",
+      "git_blob": "cac998694f63c40a9396f008292c14870d66e0f2",
+      "git_full_readback_equal": true,
+      "evidence_files": 71
+    }
+  ],
+  "candidate_source_blobs": [
+    {
+      "path": "research/source_score_composition_20270101_ed6d/README_ZH.md",
+      "bytes": 5544,
+      "sha256": "9d6dc2c05424b438443c9ed133155fa363891eaf3953811740233c1d322b291e",
+      "git_blob": "63f3b4f94500fffddab12fef256b47376ba06628",
+      "encoding": "utf-8",
+      "created": true,
+      "full_git_readback_equal": true
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/STDERR_STORAGE_MANIFEST.json",
+      "bytes": 2079,
+      "sha256": "8af31710fed9f979a4667fa3dbed773a31fc5e0b62deb83716370e7372bf4ef0",
+      "git_blob": "11e4c33e1d099ec882981e72e27483b7748c19d8",
+      "encoding": "utf-8",
+      "created": true,
+      "full_git_readback_equal": true
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/project-tests-003/stderr.log.gz",
+      "bytes": 5389,
+      "sha256": "9567382931009aac4334bfe63553a091926a8277dd70314bec60faf14108cfd3",
+      "git_blob": "5aa58c4ceec309ec6529bfff34b76d2bf3470842",
+      "encoding": "base64",
+      "created": true
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/project-tests-004/stderr.log.gz",
+      "bytes": 22615,
+      "sha256": "fa86ae4f57d06ffe04a27381da5491c8266efba361404fc9c1024a9948a81e89",
+      "git_blob": "0cadde66081421fe816a66f49c21a0602749428f",
+      "encoding": "base64",
+      "created": true
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/scoped-fix-001/stderr.log.gz",
+      "bytes": 18182,
+      "sha256": "2500bbe986c184cecc9a085efd7de754d45aa762addef6af01ae4a3dfd2c3ea7",
+      "git_blob": "914026460d3a81192638126a6d660abe436add27",
+      "encoding": "base64",
+      "created": true
+    },
+    {
+      "path": "scripts/check_codespell_evidence.py",
+      "bytes": 26834,
+      "sha256": "9b0cdf3220b58d9d73423931cf55c5f52170cf7d9771a840115e2bd5b8995c10",
+      "git_blob": "f7b4931477ab9c402488e833dcfbfe5cf02d9fb4",
+      "encoding": "utf-8",
+      "created": true,
+      "full_git_readback_equal": true
+    },
+    {
+      "path": "scripts/codespell_c35_scan_review.json",
+      "bytes": 88686,
+      "sha256": "c8499d40baaf13011d72c96a9127d119c164edc6f6358c3a7a2014433898a343",
+      "git_blob": "09a0b46019cefbfb6af0d7eb0d8fd0812d9944f8",
+      "encoding": "utf-8",
+      "created": true,
+      "full_git_readback_equal": true
+    },
+    {
+      "path": "scripts/test_codespell_evidence.py",
+      "bytes": 28290,
+      "sha256": "a3374a0164b0a72af573ea71690a7f22371427b1c2a57667534ca0e9f2a113a3",
+      "git_blob": "3d0f3107b9b8c9cc10ee1d0aa953296364c5fb26",
+      "encoding": "utf-8",
+      "created": true,
+      "full_git_readback_equal": true
+    }
+  ],
+  "deletions": [
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/project-tests-003/stderr.log",
+      "before_git_blob": "a6ecd3bfea3caf24728501b2232bc54dd40046a6",
+      "before_sha256": "917b951d9c4b84db738bcaa242418f19c74e3e629299f6175c6ac7bdb467c1b8",
+      "bytes": 34233,
+      "replacement_path": "research/source_score_composition_20270101_ed6d/actual/project-tests-003/stderr.log.gz",
+      "reason": "lossless gzip of original stderr"
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/project-tests-004/stderr.log",
+      "before_git_blob": "dd72307146fba2d19cd57bd226206a101813ef5c",
+      "before_sha256": "8b385b1ed81a801dd0e6015d9571487becd6108c2dc2b02a392d4963981d884f",
+      "bytes": 122173,
+      "replacement_path": "research/source_score_composition_20270101_ed6d/actual/project-tests-004/stderr.log.gz",
+      "reason": "lossless gzip of original stderr"
+    },
+    {
+      "path": "research/source_score_composition_20270101_ed6d/actual/scoped-fix-001/stderr.log",
+      "before_git_blob": "cba369f570907a121f117d4a6b7cbe8bf6fae1c7",
+      "before_sha256": "9976965995a752c681fed4e00625a8563dfd50b83e6d442e510f2bd898369f62",
+      "bytes": 100204,
+      "replacement_path": "research/source_score_composition_20270101_ed6d/actual/scoped-fix-001/stderr.log.gz",
+      "reason": "lossless gzip of original stderr"
+    }
+  ],
+  "actual": {
+    "unit_methods_passed": 35,
+    "unit_methods_skipped": 0,
+    "old_methods": 29,
+    "new_methods": 6,
+    "limited_scan_paths": 135,
+    "scanner": "codespell 2.4.3",
+    "raw_scanner_exit": 65,
+    "accepted_findings": 428,
+    "accepted_warning_pairs": 13,
+    "new_exact_diagnostic_paths": 115,
+    "old_current_findings": 130,
+    "old_current_warning_pairs": 3,
+    "old_current_files": 29,
+    "expected_combined_current_findings": 558,
+    "expected_combined_current_warning_pairs": 16,
+    "full_repo_scan": false,
+    "format": "just fmt",
+    "format_exit": 0,
+    "format_wall_ns": 10444754991,
+    "post_format_ast_equal": true,
+    "tests_after_format": 0,
+    "science_calls": 0,
+    "refs_modified": false
+  },
+  "preservation": {
+    "unique_reviewed_source_objects": 87,
+    "unique_source_bytes": 59046802,
+    "complete_archive_members": 160,
+    "complete_archive_bytes": 21992538,
+    "complete_archive_sha256": "4142de1b090b2ad7dba5fb5f188ac39c5707e65a4cc3247751b283bb05903f56",
+    "complete_archive_full_readback": true,
+    "original_files_unchanged": true,
+    "library": [
+      {
+        "name": "PR8937_Codespell_440_13_Review_ZH.md",
+        "library_file_id": "libfile_fde3_f-9ad7b4eae4e881919349fe4054c07da7_8da960a3c0b48191a74898256d846263",
+        "bytes": 9082,
+        "version": 0,
+        "metadata_verified": true
+      },
+      {
+        "name": "PR8937_Codespell_440_13_Evidence.json.gz",
+        "library_file_id": "libfile_fde3_f-8789c2c98fe481918306b2119171d016_8da960a3c0b48191a74898256d846263",
+        "bytes": 611393,
+        "version": 0,
+        "metadata_verified": true
+      },
+      {
+        "name": "hepta-pr8937-codespell-remaining001-complete.tar.gz",
+        "library_file_id": "libfile_fde3_f-0325737a7cc88191bd3c6570d79621b3_8da960a3c0b48191a74898256d846263",
+        "bytes": 21992538,
+        "version": 0,
+        "metadata_verified": true
+      }
+    ]
+  },
+  "local_directory": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_codespell_remaining001",
+  "remaining": "Parent ordinary batch merge and actual full CI; future Cargo.lock source bindings require original refresh tools.",
+  "publication_transport_note": "An initial local JavaScript large-array spread overflowed before any Git creation in that call. Re-reading fixed local evidence into a bounded typed array succeeded; no lint test or scan was repeated."
+}

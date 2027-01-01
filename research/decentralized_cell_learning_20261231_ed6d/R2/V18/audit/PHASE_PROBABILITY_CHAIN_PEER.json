@@ -1,0 +1,94 @@
+{
+  "schema": "phase-domain-chain-peer-v1",
+  "review": "# Phase-type 严格概率准入候选001：独立静态审阅\n\n## 结论与范围\n\n未发现本两路径最小修复的实质静态阻断。固定来源为 c35d156a427628d229815809c625285c86841741；审阅的是不可变包 069bd2fb2edb7bd5c60b24efbf819f6af465d541。包内13项文件的字节数与 SHA256 全部核对相同。将三处精确替换应用于包内原 model.py，所得全文与候选15543字节逐字相等。没有修改源、导入候选、运行 AST、科学案例、单元测试、冷进程或 HIA 算术。\n\n全文阅读：DESIGN_ZH.md、FINITE_PLAN.json、candidate.patch、完整候选 model.py、完整新增 test_probability_contract.py、原 native.py、原 test_model.py 与 SOURCE_REVIEW.json。其余包内文件仅作身份核对；不将此报告描述为所有13件全文审阅。\n\n## 数值合同\n\n1. 对 State.__post_init__ 已冻结为连续 binary64 的四维数组，Model.validate 与原 NativePhaseStep.advance 先验准入现在均要求有限、逐分量位于 [0,1]，并用同一 NumPy binary64 四项求和比较 |sum−1|≤64·eps=2^-46。只改总质量界不足以拒绝 [1+2^-52,0,0,0]；新增逐分量上界正好补上这一缺口。\n2. evidence 检查上界同为 1+2^-46，且严格大于0。最小正 subnormal 2^-1074 是合法标量边界；本片没有由该标量接受条件推出任意真实模型都能生成该 evidence。\n3. .25±2^-46 及超界构造中的二进制幂在 binary64 中明确可表示，不依赖十进制打印的四舍五入作资格。±(2^-46+2^-52) 确实在所声明质量界外。这里的“just outside”是固定有限构造，并非穷尽所有浮点相邻数。\n4. Model 状态保存负零；native 仅在其新复制的内部数组中把零 canonicalize 为正零。两者均接受该分量，不代表完整 bit-level 执行路径等价。输入字节不变控制与此行为相符。\n5. 本次没有改 transition、发射矩阵、权重格式、HIA 算术或 native tolerance。forecast 中既有归一化仍存在；“不静默修复”应理解为无效传入状态先拒绝，不是声称整个既有模型从不做 Bayes/forecast 归一化。\n\n## 六个新增方法的辨识力\n\n- 包含质量边界、四个角点和负零的 checkpoint/restore 字节保持。\n- 四个严格越界先验以及两个分量非法先验同时走 model 的真实检查和 unchanged native 的真实 pre-entry。native 接收者仅具有两个计数器；没有 CDLL 或算术函数，若误越过拒绝边界会以非期望 AttributeError 失败。因此它验证拒绝前缀，不能算成功 native forward。\n- 七个状态消费入口的拒绝覆盖 validate/forecast/advance/observe/observe_many/checkpoint/restore；最后一个通过实际 canonical JSON 状态入口，不是绕过 restore。\n- evidence 的包含边界与严格超界控制对应生产比较。\n- 旧源 SHA256 runtime_id 被显式拒绝；权重 identity 的加载回读保持。RUNTIME_ID 本来取整个 model.py 字节，因此任何未来格式变化也会形成新 runtime 身份；不能把本次任务或旧6000轨迹的资格转贴到另一源码身份。\n- 原13方法未改，其中真正冷进程方法仍是 subprocess，不是假替身。13+6=19 是源中方法集合；本审阅没有执行或独立验收作者后来报告的19/19。\n\n## 资格边界\n\n这是 host binary64 概率准入交集的有限修复；不证明全部 Python/native 对象 API、矩阵输入、状态授权和错误类型完全等价。原 native 的 transition、likelihood、posterior 等检查仍独立存在。新增测试不装载 native 库，不复用或重新标记旧成功 HIA / 6000 episode 结果。实际执行/格式/发布结果须分别附其真实来源和退出状态。\n\n## 身份与实际活动\n\n候选 model.py SHA256：50a5746c71183e3bdb04aac4aa5039a5df25922e926f42be08a16ba9fb142d70。\n新测试 SHA256：d435588c4465429e1c9b56eddf10c7722ac0008e2d6fd55ae663aa400eebb554。\n未改 native.py SHA256：3a7493689f7c62b33733de20beb672677a71d8a4b0f83b5963daf10a012c377a。\n实际活动仅 Git 原件读取、字节/摘要核对、三处字符串重建与静态阅读。0 Python AST，0候选导入，0测试，0 native，0模型任务，0 ref 变更。\n",
+  "source_bundle": "069bd2fb2edb7bd5c60b24efbf819f6af465d541",
+  "identity_checks": [
+    {
+      "path": "DESIGN_ZH.md",
+      "bytes": 5634,
+      "sha256": "41e5a1cbe761f00efae8a58241ec78bb9686da2aa502daeada29dd65d922a086",
+      "match": true
+    },
+    {
+      "path": "FINITE_PLAN.json",
+      "bytes": 6655,
+      "sha256": "59fb44d585886a55850e11ca98646ce98c216ce3604acc54c135402f12177e54",
+      "match": true
+    },
+    {
+      "path": "candidate.patch",
+      "bytes": 6813,
+      "sha256": "f12ae1f0b12a5ea9c2f3b34ba965028d29166f6b71f3c56ec2312a68c32af364",
+      "match": true
+    },
+    {
+      "path": "candidate/tools/hcsn/phase_type_stem_20270101/model.py",
+      "bytes": 15543,
+      "sha256": "50a5746c71183e3bdb04aac4aa5039a5df25922e926f42be08a16ba9fb142d70",
+      "match": true
+    },
+    {
+      "path": "candidate/tools/hcsn/phase_type_stem_20270101/test_probability_contract.py",
+      "bytes": 5176,
+      "sha256": "d435588c4465429e1c9b56eddf10c7722ac0008e2d6fd55ae663aa400eebb554",
+      "match": true
+    },
+    {
+      "path": "upstream/tools/hcsn/phase_type_stem_20270101/model.py",
+      "bytes": 15329,
+      "sha256": "ae7d31f0a71ad8734af39e203930b322a46202cba63d5969a0d4e8aba5e0facd",
+      "match": true
+    },
+    {
+      "path": "upstream/tools/hcsn/phase_type_stem_20270101/native.py",
+      "bytes": 9862,
+      "sha256": "3a7493689f7c62b33733de20beb672677a71d8a4b0f83b5963daf10a012c377a",
+      "match": true
+    },
+    {
+      "path": "upstream/tools/hcsn/phase_type_stem_20270101/test_model.py",
+      "bytes": 11243,
+      "sha256": "54ccc1cdd4d8ca933a6f5e21428ae5017dc9c090cc1289aab551d4659e5ba7fd",
+      "match": true
+    },
+    {
+      "path": "upstream/tools/hcsn/phase_type_stem_20270101/qualify.py",
+      "bytes": 10151,
+      "sha256": "550c716a4274050ac651a5e372ac12f96964cc60aad9b8b5b923642b239e8f22",
+      "match": true
+    },
+    {
+      "path": "upstream/AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "match": true
+    },
+    {
+      "path": "SOURCE_REVIEW.json",
+      "bytes": 1723,
+      "sha256": "5cb053d270c5a62f20b72a1299949267ae062e81fada454930a2673581eed013",
+      "match": true
+    },
+    {
+      "path": "upstream/EVIDENCE_README.md",
+      "bytes": 4839,
+      "sha256": "11fb0846c876aae74781adb47047eee93075163f5336837ff5fa305c77075861",
+      "match": true
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 3188,
+      "sha256": "8e509fc2899a959c83999353686711403cfed438bc4eb3c8e67d5cf5b6ebf505",
+      "match": true
+    }
+  ],
+  "three_production_hunks_reconstruct_exact": true,
+  "activities": {
+    "ast": 0,
+    "imports": 0,
+    "tests": 0,
+    "native": 0,
+    "model_tasks": 0,
+    "ref_updates": 0
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "wsp-request-tid-phase-design-review-v1",
+  "fixed_reviewed_ref": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "status": "existing-observer-reuse-design-and-readonly-statistics-complete",
+  "scope": "Non-cryptographic runtime observation, scheduling clocks and functional deadline/cost readback only.",
+  "runtime_source_modified": false,
+  "native_thread_probe_implemented": false,
+  "new_runtime_or_pressure_run": false,
+  "old_extractor_or_frozen_v31_modified": false,
+  "qualification_promoted": false,
+  "implemented": [
+    "Strict new reader for five disjoint native/sample wall intervals, original worker scopes, reserve sleeps, Host call buckets and persistence substeps.",
+    "Read both retained CI reports: 22 pages, 87 selected phase edges; missing OS TID/scheduler/per-thread throttle fields remain null.",
+    "11 reader controls passed with exact before/after source hashes and original stderr retained.",
+    "Verified all prior audited confirmation artifacts retain their previously reviewed hashes."
+  ],
+  "new_findings": [
+    {
+      "id": "A1",
+      "fact": "Enabled pressure first page cpu_wait has 95098574 ns after the last kernel sample but before native phase end.",
+      "cause": "unknown; do not label this Host computation, I/O or per-thread throttling"
+    },
+    {
+      "id": "A2",
+      "fact": "Enabled baseline final page work has a 78357927 ns analogous tail.",
+      "cause": "unknown; source/data identify the boundary gap only"
+    }
+  ],
+  "existing_components_to_reuse": [
+    "PublicRequestObserver/ConnectionObservation and existing worker entered/returned scope",
+    "TaskObservation/PhaseRecorder/SubmitPhaseGuard, fixed phase slots and ThreadCpuStamp",
+    "HistoryImportObserver, HostGuard owner-phase classification and NativeAttribution",
+    "KernelCpuSidecar same-native-parent binding and existing sample brackets",
+    "process_cpu_ns helper; preserve PhaseCost fixed four boundaries"
+  ],
+  "minimal_design": [
+    "Optional History invocation context and local actual-thread registry; bind owner TID at import entry, not observer construction.",
+    "Use the existing single phase-boundary attachment. Add companion runtime sampling inside it with independently tracked begin/end states; do not install a second OnceLock subscriber.",
+    "Preserve original kernel 51 intervals / 102 samples. Runtime profile uses those phases plus page epoch-close: at most 52 intervals / 104 samples.",
+    "Bound Host thread buckets, preserving owner-phase-context labeling; no scheduler/proc read per Host checkpoint.",
+    "Keep thread-local, group-parent and full-process counters separate; preserve original deadline and every fresh Host authority check.",
+    "Use explicit same-process clock origin and optional external trace clock/namespace anchors; process endpoint sampling yields bounds when not simultaneous."
+  ],
+  "remaining": [
+    "Native Rust proposal has not been implemented, compiled or qualified.",
+    "Old traces cannot reconstruct OS TIDs, per-thread runqueue delay or per-thread throttling.",
+    "Scheduler event coverage and exact request/clock identity are needed to classify observed tail gaps.",
+    "No evidence here closes the original four-second confirmation target."
+  ],
+  "validation_summary": {
+    "tests_run": 11,
+    "skipped": 0,
+    "source_unchanged": true,
+    "pages": 22,
+    "selected_edges": 87
+  },
+  "artifacts": {
+    "REQUEST_TID_PHASE_DESIGN_ZH.md": {
+      "bytes": 21100,
+      "sha256": "ab0701f9d4c479cec9a62941be01f2801846cf25fbb7fd7b3e9545faca13e6ac"
+    },
+    "SOURCES.json": {
+      "bytes": 5311,
+      "sha256": "c6524e7fec2fecf0fc13a0dd5d5b035a54fb310d26b8b82495470c23d17158e6"
+    },
+    "analyze_existing_phase_edges.py": {
+      "bytes": 10366,
+      "sha256": "99c9222beb1d845aca65cfb552cfacda367e8ea16fcd90c22a66000e03ac7c03"
+    },
+    "test_existing_phase_edges.py": {
+      "bytes": 3267,
+      "sha256": "152a0af5106f8a800b29e99ee055084fbf79303f0ffa7a80dddc5faa15488ff5"
+    },
+    "existing_phase_edges.json": {
+      "bytes": 588073,
+      "sha256": "3f77c736ebdcf3cc968f7739b2c82232c2099638ab12f23021ff1e72219b6fa2"
+    },
+    "existing_phase_edges.json.gz": {
+      "bytes": 36610,
+      "sha256": "b5ae10333d4292dfe0840d4ca607fe266914230286fd9308be0c9182ef16d041"
+    },
+    "PUBLICATION_FORMAT.json": {
+      "bytes": 596,
+      "sha256": "65ebcf796795839f39baaadca90c3dc72b6afe7b6bf423f92eff539ea2cf68b6"
+    },
+    "VALIDATION.json": {
+      "bytes": 1840,
+      "sha256": "d411bb0b86b521a1a5b04ed69abbc3487279ac61af0707e295d14e7d7b901b7f"
+    },
+    "unit_tests.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unit_tests.stderr.log": {
+      "bytes": 1466,
+      "sha256": "ef8376e8e1dd2c09888be0eb52c014946e5381dfa7a6815fcda65149001944d1"
+    }
+  }
+}

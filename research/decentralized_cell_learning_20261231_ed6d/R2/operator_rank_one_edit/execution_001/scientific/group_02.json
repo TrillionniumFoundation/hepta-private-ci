@@ -1,0 +1,211 @@
+{
+  "group": 2,
+  "name": "control_02_explicit_stability_and_positive_denominator",
+  "passed": true,
+  "details": {
+    "contract": {
+      "I": [
+        {
+          "numerator": "-1",
+          "denominator": "4"
+        },
+        {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      ],
+      "J": [
+        {
+          "numerator": "-1",
+          "denominator": "6"
+        },
+        {
+          "numerator": "1",
+          "denominator": "2"
+        }
+      ],
+      "ell": {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      "gamma": {
+        "numerator": "1",
+        "denominator": "4"
+      },
+      "q": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "q_bar": {
+        "numerator": "3",
+        "denominator": "4"
+      },
+      "denominator_lower": {
+        "numerator": "1",
+        "denominator": "2"
+      }
+    },
+    "points": [
+      {
+        "t": {
+          "numerator": "-1",
+          "denominator": "4"
+        },
+        "z": {
+          "numerator": "-1",
+          "denominator": "6"
+        },
+        "denominator": {
+          "numerator": "3",
+          "denominator": "2"
+        }
+      },
+      {
+        "t": {
+          "numerator": "-3",
+          "denominator": "16"
+        },
+        "z": {
+          "numerator": "-3",
+          "denominator": "22"
+        },
+        "denominator": {
+          "numerator": "11",
+          "denominator": "8"
+        }
+      },
+      {
+        "t": {
+          "numerator": "-1",
+          "denominator": "8"
+        },
+        "z": {
+          "numerator": "-1",
+          "denominator": "10"
+        },
+        "denominator": {
+          "numerator": "5",
+          "denominator": "4"
+        }
+      },
+      {
+        "t": {
+          "numerator": "-1",
+          "denominator": "16"
+        },
+        "z": {
+          "numerator": "-1",
+          "denominator": "18"
+        },
+        "denominator": {
+          "numerator": "9",
+          "denominator": "8"
+        }
+      },
+      {
+        "t": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "z": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "denominator": {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      },
+      {
+        "t": {
+          "numerator": "1",
+          "denominator": "16"
+        },
+        "z": {
+          "numerator": "1",
+          "denominator": "14"
+        },
+        "denominator": {
+          "numerator": "7",
+          "denominator": "8"
+        }
+      },
+      {
+        "t": {
+          "numerator": "1",
+          "denominator": "8"
+        },
+        "z": {
+          "numerator": "1",
+          "denominator": "6"
+        },
+        "denominator": {
+          "numerator": "3",
+          "denominator": "4"
+        }
+      },
+      {
+        "t": {
+          "numerator": "3",
+          "denominator": "16"
+        },
+        "z": {
+          "numerator": "3",
+          "denominator": "10"
+        },
+        "denominator": {
+          "numerator": "5",
+          "denominator": "8"
+        }
+      },
+      {
+        "t": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "z": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "denominator": {
+          "numerator": "1",
+          "denominator": "2"
+        }
+      }
+    ],
+    "pole_rejection": "rank-one pole",
+    "reference_singularity_rejection": "singular reference",
+    "conservative_budget_rejection": "parameter outside frozen interval"
+  },
+  "assertions": 39,
+  "actual_counts": {
+    "dot_products": 1,
+    "matrix_vector_products": 0,
+    "matrix_matrix_products": 0,
+    "norm_evaluations": 13,
+    "linear_system_calls_total": 2,
+    "baseline_state_solves": 0,
+    "baseline_direction_solves": 1,
+    "joint_small_solves": 0,
+    "alternative_order_solves": 0,
+    "negative_order_solves": 0,
+    "cached_inverse_column_solves": 0,
+    "reference_matrix_solves": 1,
+    "rank_one_state_evaluations": 0,
+    "joint_state_evaluations": 0,
+    "full_affine_map_evaluations": 0,
+    "inverse_update_evaluations": 0,
+    "parameter_map_evaluations": 21,
+    "weighted_quadratic_evaluations": 0,
+    "raw_parameter_objective_evaluations": 0,
+    "raw_parameter_derivative_evaluations": 0,
+    "stationarity_polynomial_evaluations": 0,
+    "projection_optimizations": 0,
+    "psd_validations": 0,
+    "protection_intersections": 0,
+    "state_penalty_coefficient_evaluations": 0,
+    "expected_rejection_checks": 3
+  },
+  "cpu_ns": 0,
+  "wall_ns": 262326
+}

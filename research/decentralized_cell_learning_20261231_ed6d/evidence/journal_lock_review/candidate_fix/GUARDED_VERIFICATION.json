@@ -1,0 +1,192 @@
+{
+  "base_source_commit": "b0e4002dcdc7274b67ccb2c98a410d47d1390f75",
+  "source_state": "uncommitted guarded candidate recorded in CANDIDATE_SOURCES.json",
+  "whole_crate_invocation_cap_here": 2,
+  "third_whole_crate_invocation_reserved_for": "chain_audit exact committed integration source",
+  "commands": [
+    {
+      "name": "preflight-guarded",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "start_utc": "2026-12-31T10:34:03.146896+00:00",
+      "elapsed_wall_seconds": 0.062390206003328785,
+      "exit_code": 0,
+      "log_bytes": 164,
+      "log_sha256": "47903f453f49acc73b28a2160ce85c82205182323e465ab33252bf829bc3f24b",
+      "rust_harness_counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 0
+    },
+    {
+      "name": "targeted-alias-after",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "-p",
+        "trnm-checkpoint-store",
+        "--lib",
+        "tests::authority_drop_releases_namespace_with_retained_descriptor_alias",
+        "--",
+        "--exact"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "start_utc": "2026-12-31T10:34:03.209429+00:00",
+      "elapsed_wall_seconds": 1.6997876539826393,
+      "exit_code": 0,
+      "log_bytes": 547,
+      "log_sha256": "fc8162fb409f689fc8791eff9ceb37e45d9780eb0aaf30a75decadb743997876",
+      "rust_harness_counts": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 0
+    },
+    {
+      "name": "targeted-fork-after",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "-p",
+        "trnm-checkpoint-store",
+        "--test",
+        "fork_drop_owner"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "start_utc": "2026-12-31T10:34:04.909380+00:00",
+      "elapsed_wall_seconds": 0.5646296010236256,
+      "exit_code": 0,
+      "log_bytes": 415,
+      "log_sha256": "9e59a2965c6f5aba1851a56bef564cfd3fea853effda6903aeb4597e161103d4",
+      "rust_harness_counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 1
+    },
+    {
+      "name": "crate-after-01",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "-p",
+        "trnm-checkpoint-store"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "start_utc": "2026-12-31T10:34:05.474230+00:00",
+      "elapsed_wall_seconds": 0.5768398200161755,
+      "exit_code": 0,
+      "log_bytes": 9678,
+      "log_sha256": "154611481b28f67e8f9e7e8f61801c4f9ae74a72e28b2667a209687bca2973d4",
+      "rust_harness_counts": {
+        "passed": 89,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 1
+    },
+    {
+      "name": "crate-after-02",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "-p",
+        "trnm-checkpoint-store"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "start_utc": "2026-12-31T10:34:06.051259+00:00",
+      "elapsed_wall_seconds": 0.1981911410111934,
+      "exit_code": 0,
+      "log_bytes": 9543,
+      "log_sha256": "305e0f5ab8167bcfd1f34e435d69ca7a6274cced4cb27237e2e6677c5a83bc2d",
+      "rust_harness_counts": {
+        "passed": 89,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 1
+    },
+    {
+      "name": "strict-clippy",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "clippy",
+        "--locked",
+        "-p",
+        "trnm-checkpoint-store",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "start_utc": "2026-12-31T10:34:06.249641+00:00",
+      "elapsed_wall_seconds": 1.5974529579980299,
+      "exit_code": 0,
+      "log_bytes": 879,
+      "log_sha256": "77f9749487a5b7741598376adc630afb1b446810e212c2ee25cb707f2e817c42",
+      "rust_harness_counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 0
+    },
+    {
+      "name": "final-format",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "fmt",
+        "--check",
+        "-p",
+        "trnm-checkpoint-store"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium",
+      "start_utc": "2026-12-31T10:34:07.847287+00:00",
+      "elapsed_wall_seconds": 0.0912710869743023,
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rust_harness_counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 0
+    },
+    {
+      "name": "final-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/work/chain-journal-diagnostic-ed6d",
+      "start_utc": "2026-12-31T10:34:07.938796+00:00",
+      "elapsed_wall_seconds": 0.024811682000290602,
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rust_harness_counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      "standalone_fork_probe_pass_markers": 0
+    }
+  ],
+  "status": "PASS_FOR_RECORDED_CANDIDATE",
+  "whole_crate_invocations_completed": 2
+}

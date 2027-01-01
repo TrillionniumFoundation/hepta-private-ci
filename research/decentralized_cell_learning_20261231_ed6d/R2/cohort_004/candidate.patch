@@ -1,0 +1,1088 @@
+diff --git a/codex-rs/app-server-protocol/src/protocol/common.rs b/codex-rs/app-server-protocol/src/protocol/common.rs
+index 9743b1b0..b38fb45f 100644
+--- a/codex-rs/app-server-protocol/src/protocol/common.rs
++++ b/codex-rs/app-server-protocol/src/protocol/common.rs
+@@ -1899,6 +1899,8 @@ server_notification_definitions! {
+     RawResponseItemCompleted => "rawResponseItem/completed" (v2::RawResponseItemCompletedNotification),
+     /// This event is internal-only. Used by clients that need exact upstream usage.
+     RawResponseCompleted => "rawResponse/completed" (v2::RawResponseCompletedNotification),
++    #[experimental("toolCohort/observed")]
++    VisibleToolCohort => "toolCohort/observed" (v2::VisibleToolCohortNotification),
+     AgentMessageDelta => "item/agentMessage/delta" (v2::AgentMessageDeltaNotification),
+     /// EXPERIMENTAL - proposed plan streaming deltas for plan items.
+     PlanDelta => "item/plan/delta" (v2::PlanDeltaNotification),
+diff --git a/codex-rs/app-server-protocol/src/protocol/v2/thread.rs b/codex-rs/app-server-protocol/src/protocol/v2/thread.rs
+index 61ea73a2..07eca559 100644
+--- a/codex-rs/app-server-protocol/src/protocol/v2/thread.rs
++++ b/codex-rs/app-server-protocol/src/protocol/v2/thread.rs
+@@ -153,6 +153,11 @@ pub struct ThreadStartParams {
+     #[experimental("thread/start.experimentalRawEvents")]
+     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+     pub experimental_raw_events: bool,
++    /// Opt into bounded tool-response cohort metadata for this connection only.
++    /// No raw bodies, input-consumption proof, or execution/learning authority.
++    #[experimental("thread/start.observableToolCohorts")]
++    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
++    pub observable_tool_cohorts: bool,
+ }
+ 
+ #[derive(Serialize, Deserialize, Debug, Default, Clone, PartialEq, JsonSchema, TS)]
+@@ -1807,6 +1812,15 @@ pub struct ThreadTokenUsageUpdatedNotification {
+     pub token_usage: ThreadTokenUsage,
+ }
+ 
++/// Live sampling metadata. A missing start/member/close, stream gap, revocation,
++/// or unavailable phase leaves the cohort incomplete. Input consumption is unknown.
++#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
++#[serde(rename_all = "camelCase")]
++#[ts(export_to = "v2/")]
++pub struct VisibleToolCohortNotification {
++    pub cohort: codex_protocol::protocol::VisibleToolCohortEvent,
++}
++
+ /// Internal-only notification containing the exact usage from one upstream
+ /// Responses API completion.
+ #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
+diff --git a/codex-rs/app-server/README.md b/codex-rs/app-server/README.md
+index 693e30a6..eb4b3444 100644
+--- a/codex-rs/app-server/README.md
++++ b/codex-rs/app-server/README.md
+@@ -2739,3 +2739,33 @@ background behavior after a connection closes; connection IDs do not establish a
+ lease. The owner remains responsible for current consent and revocation. Fixed errors
+ protect the import progress/analytics path; this interface does not change the process's
+ panic hook or claim to suppress its stderr.
++
++### Experimental visible tool cohorts
++
++An experimental client may set `thread/start.observableToolCohorts: true` to receive
++`toolCohort/observed` notifications on its existing connection and event stream.
++The default is false. This is a live subscription for the creating connection;
++other subscribers and resumed/reconnected clients do not inherit it. Unsubscribe,
++disconnect, thread teardown, and listener shutdown revoke future recipient selection.
++The cut occurs when the subscription is removed under the thread-state lock. A
++frame selected before that cut can still be queued or delivered afterwards, even
++after the unsubscribe response; that ACK is not a metadata-drain barrier. Clients
++requiring a strict local cut must reject later frames, and must not use a late
++terminal to repair an incomplete cohort.
++
++The actual sampling loop emits a local cohort ID before processing a returned
++response stream, whitelisted call IDs before local tool dispatch, and a completion
++only after the upstream response completes. Completion binds the actual response
++ID and member count. A cohort is incomplete after a gap, cancellation, missing
++frame, or `unavailable` phase; a later terminal cannot supply missing members.
++Consumers must keep all members in the same cohort rather than add an early
++tool reply to the input of a later member. The start is an observation boundary,
++not proof of the model's input boundary.
++
++Each ID is limited to 128 UTF-8 bytes, with at most 64 members and 64 KiB of
++encoded cohort notifications per response, including their JSON envelope. These
++are new metadata limits, not whole-stream or upstream parser memory limits.
++No arguments, results, raw response bodies, or reasoning are copied into these
++notifications. `inputConsumption` is always `unknown`: no admitted final-use
++input receipt is installed. Tool permissions, approval policy, model-only worker
++restrictions, and all training/adoption/settlement authority remain unchanged.
+diff --git a/codex-rs/app-server/src/bespoke_event_handling.rs b/codex-rs/app-server/src/bespoke_event_handling.rs
+index e15d859c..c06e8685 100644
+--- a/codex-rs/app-server/src/bespoke_event_handling.rs
++++ b/codex-rs/app-server/src/bespoke_event_handling.rs
+@@ -1100,6 +1100,8 @@ pub(crate) async fn apply_bespoke_event_handling(
+             )
+             .await;
+         }
++        // Only the listener's explicit connection scope may forward cohort metadata.
++        EventMsg::VisibleToolCohort(_) => {}
+         EventMsg::RawResponseCompleted(raw_response_completed_event) => {
+             let notification = RawResponseCompletedNotification {
+                 thread_id: conversation_id.to_string(),
+diff --git a/codex-rs/app-server/src/request_processors/thread_lifecycle.rs b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs
+index debe83f1..4a731b56 100644
+--- a/codex-rs/app-server/src/request_processors/thread_lifecycle.rs
++++ b/codex-rs/app-server/src/request_processors/thread_lifecycle.rs
+@@ -313,6 +313,22 @@ pub(super) async fn ensure_listener_task_running(
+                         }
+                     };
+ 
++                    if let EventMsg::VisibleToolCohort(cohort) = &event.msg {
++                        // This single listener forwards only to the explicit creator subscription.
++                        if cohort.thread_id == conversation_id.to_string() && cohort.turn_id == event.id {
++                            let recipients = thread_state_manager
++                                .visible_tool_cohort_connection_ids(conversation_id).await;
++                            let thread_outgoing = ThreadScopedOutgoingMessageSender::new(
++                                outgoing_for_task.clone(), recipients, conversation_id,
++                            );
++                            thread_outgoing.send_server_notification(
++                                codex_app_server_protocol::ServerNotification::VisibleToolCohort(
++                                    codex_app_server_protocol::VisibleToolCohortNotification { cohort: cohort.clone() }
++                                )
++                            ).await;
++                        }
++                        continue;
++                    }
+                     if let Some(worker) = &turn_cost_worker {
+                         worker.observe_event(
+                             conversation_id,
+diff --git a/codex-rs/app-server/src/request_processors/thread_processor.rs b/codex-rs/app-server/src/request_processors/thread_processor.rs
+index 2f83785c..df88244f 100644
+--- a/codex-rs/app-server/src/request_processors/thread_processor.rs
++++ b/codex-rs/app-server/src/request_processors/thread_processor.rs
+@@ -1400,6 +1400,7 @@ impl ThreadRequestProcessor {
+             selected_capability_roots,
+             mock_experimental_field: _mock_experimental_field,
+             experimental_raw_events,
++            observable_tool_cohorts,
+             personality,
+             multi_agent_mode: _multi_agent_mode,
+             ephemeral,
+@@ -1500,6 +1501,7 @@ impl ThreadRequestProcessor {
+                 service_name,
+                 allow_provider_model_fallback,
+                 experimental_raw_events,
++                observable_tool_cohorts,
+                 request_trace,
+                 initial_config_warnings,
+             )
+@@ -1582,6 +1584,7 @@ impl ThreadRequestProcessor {
+         service_name: Option<String>,
+         allow_provider_model_fallback: bool,
+         experimental_raw_events: bool,
++        observable_tool_cohorts: bool,
+         request_trace: Option<W3cTraceContext>,
+         initial_config_warnings: Arc<Vec<ConfigWarningNotification>>,
+     ) -> Result<(), JSONRPCErrorError> {
+@@ -1771,6 +1774,9 @@ impl ThreadRequestProcessor {
+         )
+         .await?;
+ 
++        let visible_tool_cohort_scope = observable_tool_cohorts.then(||
++            thread.thread_extension_data().get_or_init(codex_core::VisibleToolCohortScope::default)
++        );
+         let instruction_sources = thread.legacy_instruction_sources().await;
+         let config_snapshot = thread
+             .config_snapshot()
+@@ -1807,6 +1813,11 @@ impl ThreadRequestProcessor {
+             "thread",
+         );
+ 
++        if let Some(scope) = visible_tool_cohort_scope {
++            listener_task_context.thread_state_manager.enable_visible_tool_cohorts(
++                thread_id, request_id.connection_id, scope,
++            ).await;
++        }
+         listener_task_context
+             .thread_watch_manager
+             .upsert_thread_silently(&thread.id)
+diff --git a/codex-rs/app-server/src/thread_state.rs b/codex-rs/app-server/src/thread_state.rs
+index 3795638c..45c7d442 100644
+--- a/codex-rs/app-server/src/thread_state.rs
++++ b/codex-rs/app-server/src/thread_state.rs
+@@ -291,10 +291,20 @@ mod tests {
+     }
+ }
+ 
++struct VisibleToolCohortSubscription {
++    connection_id: ConnectionId,
++    scope: Arc<codex_core::VisibleToolCohortScope>,
++}
++
++impl Drop for VisibleToolCohortSubscription {
++    fn drop(&mut self) { self.scope.revoke(); }
++}
++
+ struct ThreadEntry {
+     state: Arc<Mutex<ThreadState>>,
+     connection_ids: HashSet<ConnectionId>,
+     has_connections_watcher: watch::Sender<bool>,
++    visible_tool_cohorts: Option<VisibleToolCohortSubscription>,
+ }
+ 
+ impl Default for ThreadEntry {
+@@ -303,6 +313,7 @@ impl Default for ThreadEntry {
+             state: Arc::new(Mutex::new(ThreadState::default())),
+             connection_ids: HashSet::new(),
+             has_connections_watcher: watch::channel(false).0,
++            visible_tool_cohorts: None,
+         }
+     }
+ }
+@@ -401,6 +412,28 @@ impl ThreadStateManager {
+             .unwrap_or_default()
+     }
+ 
++    pub(crate) async fn enable_visible_tool_cohorts(
++        &self, thread_id: ThreadId, connection_id: ConnectionId,
++        scope: Arc<codex_core::VisibleToolCohortScope>,
++    ) -> bool {
++        let mut state = self.state.lock().await;
++        if !state.live_connections.contains_key(&connection_id) { return false; }
++        let Some(entry) = state.threads.get_mut(&thread_id) else { return false; };
++        if !entry.connection_ids.contains(&connection_id)
++            || entry.visible_tool_cohorts.is_some() || !scope.activate()
++        { return false; }
++        entry.visible_tool_cohorts = Some(VisibleToolCohortSubscription { connection_id, scope });
++        true
++    }
++
++    pub(crate) async fn visible_tool_cohort_connection_ids(&self, thread_id: ThreadId) -> Vec<ConnectionId> {
++        let state = self.state.lock().await;
++        state.threads.get(&thread_id)
++            .and_then(|entry| entry.visible_tool_cohorts.as_ref())
++            .map(|subscription| vec![subscription.connection_id])
++            .unwrap_or_default()
++    }
++
+     pub(crate) async fn thread_state(&self, thread_id: ThreadId) -> Arc<Mutex<ThreadState>> {
+         let mut state = self.state.lock().await;
+         state.threads.entry(thread_id).or_default().state.clone()
+@@ -465,11 +498,14 @@ impl ThreadStateManager {
+ 
+     pub(crate) async fn clear_all_listeners(&self) {
+         let thread_states = {
+-            let state = self.state.lock().await;
++            let mut state = self.state.lock().await;
+             state
+                 .threads
+-                .iter()
+-                .map(|(thread_id, thread_entry)| (*thread_id, thread_entry.state.clone()))
++                .iter_mut()
++                .map(|(thread_id, thread_entry)| {
++                    thread_entry.visible_tool_cohorts.take();
++                    (*thread_id, thread_entry.state.clone())
++                })
+                 .collect::<Vec<_>>()
+         };
+ 
+@@ -514,6 +550,9 @@ impl ThreadStateManager {
+             }
+             if let Some(thread_entry) = state.threads.get_mut(&thread_id) {
+                 thread_entry.connection_ids.remove(&connection_id);
++                if thread_entry.visible_tool_cohorts.as_ref()
++                    .is_some_and(|subscription| subscription.connection_id == connection_id)
++                { thread_entry.visible_tool_cohorts.take(); }
+                 thread_entry.update_has_connections();
+             }
+         };
+@@ -592,6 +631,9 @@ impl ThreadStateManager {
+             for thread_id in &thread_ids {
+                 if let Some(thread_entry) = state.threads.get_mut(thread_id) {
+                     thread_entry.connection_ids.remove(&connection_id);
++                    if thread_entry.visible_tool_cohorts.as_ref()
++                        .is_some_and(|subscription| subscription.connection_id == connection_id)
++                    { thread_entry.visible_tool_cohorts.take(); }
+                     thread_entry.update_has_connections();
+                 }
+             }
+@@ -618,3 +660,7 @@ impl ThreadStateManager {
+             .map(|thread_entry| thread_entry.has_connections_watcher.subscribe())
+     }
+ }
++
++#[cfg(test)]
++#[path = "visible_tool_cohort_subscription_tests.rs"]
++mod visible_tool_cohort_subscription_tests;
+diff --git a/codex-rs/app-server/src/visible_tool_cohort_subscription_tests.rs b/codex-rs/app-server/src/visible_tool_cohort_subscription_tests.rs
+new file mode 100644
+index 00000000..823674f8
+--- /dev/null
++++ b/codex-rs/app-server/src/visible_tool_cohort_subscription_tests.rs
+@@ -0,0 +1,113 @@
++use super::*;
++use codex_core::VisibleToolCohortScope;
++use pretty_assertions::assert_eq;
++
++#[tokio::test]
++async fn cohort_opt_in_requires_a_live_subscriber_and_is_connection_specific() {
++    let manager = ThreadStateManager::new();
++    let thread = ThreadId::from_string("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap();
++    let owner = ConnectionId(1);
++    let other = ConnectionId(2);
++    let scope = Arc::new(VisibleToolCohortScope::default());
++    assert!(!manager.enable_visible_tool_cohorts(thread, owner, Arc::clone(&scope)).await);
++    for connection in [owner, other] {
++        manager.connection_initialized(connection, ConnectionCapabilities::default()).await;
++    }
++    assert!(!manager.enable_visible_tool_cohorts(thread, owner, Arc::clone(&scope)).await);
++    for connection in [owner, other] {
++        assert!(manager.try_ensure_connection_subscribed(thread, connection, /*experimental_raw_events*/ false).await.is_some());
++    }
++    assert_eq!(manager.visible_tool_cohort_connection_ids(thread).await, Vec::<ConnectionId>::new());
++    assert!(manager.enable_visible_tool_cohorts(thread, owner, Arc::clone(&scope)).await);
++    assert_eq!(manager.visible_tool_cohort_connection_ids(thread).await, vec![owner]);
++    assert!(manager.unsubscribe_connection_from_thread(thread, owner).await);
++    assert_eq!(manager.visible_tool_cohort_connection_ids(thread).await, Vec::<ConnectionId>::new());
++    assert!(!scope.activate());
++    assert_eq!(manager.subscribed_connection_ids(thread).await, vec![other]);
++}
++
++#[tokio::test]
++async fn disconnect_teardown_and_listener_shutdown_revoke_cohort_scope() {
++    for operation in 0..3 {
++        let manager = ThreadStateManager::new();
++        let thread = ThreadId::from_string("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap();
++        let connection = ConnectionId(1);
++        let scope = Arc::new(VisibleToolCohortScope::default());
++        manager.connection_initialized(connection, ConnectionCapabilities::default()).await;
++        manager.try_ensure_connection_subscribed(thread, connection, /*experimental_raw_events*/ false).await.unwrap();
++        assert!(manager.enable_visible_tool_cohorts(thread, connection, Arc::clone(&scope)).await);
++        match operation {
++            0 => { manager.remove_connection(connection).await; }
++            1 => manager.remove_thread_state(thread).await,
++            2 => manager.clear_all_listeners().await,
++            _ => unreachable!(),
++        }
++        assert_eq!(manager.visible_tool_cohort_connection_ids(thread).await, Vec::<ConnectionId>::new());
++        assert!(!scope.activate());
++    }
++}
++
++#[tokio::test]
++async fn selected_cohort_frame_can_follow_unsubscribe_ack_queueing() {
++    use crate::outgoing_message::OutgoingEnvelope;
++    use crate::outgoing_message::OutgoingMessage;
++    use crate::outgoing_message::OutgoingMessageSender;
++    use crate::outgoing_message::ThreadScopedOutgoingMessageSender;
++    use codex_app_server_protocol::ServerNotification;
++    use codex_app_server_protocol::ThreadUnsubscribeResponse;
++    use codex_app_server_protocol::ThreadUnsubscribeStatus;
++    use codex_app_server_protocol::VisibleToolCohortNotification;
++    use codex_protocol::protocol::VisibleInputConsumption;
++    use codex_protocol::protocol::VisibleToolCohortEvent;
++    use codex_protocol::protocol::VisibleToolCohortPhase;
++
++    let manager = ThreadStateManager::new();
++    let thread = ThreadId::new();
++    let connection = ConnectionId(1);
++    let scope = Arc::new(VisibleToolCohortScope::default());
++    manager.connection_initialized(connection, ConnectionCapabilities::default()).await;
++    manager.try_ensure_connection_subscribed(thread, connection, /*experimental_raw_events*/ false).await.unwrap();
++    assert!(manager.enable_visible_tool_cohorts(thread, connection, scope).await);
++    let (tx, mut rx) = mpsc::channel(4);
++    let outgoing = Arc::new(OutgoingMessageSender::new(tx, codex_analytics::AnalyticsEventsClient::disabled()));
++    let notification = ServerNotification::VisibleToolCohort(VisibleToolCohortNotification {
++        cohort: VisibleToolCohortEvent {
++            thread_id: thread.to_string(), turn_id: "turn".into(), cohort_id: "pre-cut-cohort".into(),
++            input_consumption: VisibleInputConsumption::Unknown,
++            phase: VisibleToolCohortPhase::Started,
++        },
++    });
++    // Deterministically pause after the listener's recipient snapshot and before send.
++    let selected = ThreadScopedOutgoingMessageSender::new(Arc::clone(&outgoing),
++        manager.visible_tool_cohort_connection_ids(thread).await, thread);
++    let (release, held) = oneshot::channel();
++    let pending_notification = notification.clone();
++    let pending = tokio::spawn(async move {
++        held.await.expect("release selected notification");
++        selected.send_server_notification(pending_notification).await;
++    });
++
++    assert!(manager.unsubscribe_connection_from_thread(thread, connection).await);
++    assert!(manager.visible_tool_cohort_connection_ids(thread).await.is_empty());
++    // Exercise the same response queue used after thread_unsubscribe_response_inner.
++    outgoing.send_response(ConnectionRequestId { connection_id: connection, request_id: RequestId::Integer(7) },
++        ThreadUnsubscribeResponse { status: ThreadUnsubscribeStatus::Unsubscribed }).await;
++    let ack = tokio::time::timeout(std::time::Duration::from_secs(1), rx.recv()).await.unwrap().unwrap();
++    assert!(matches!(ack, OutgoingEnvelope::ToConnection {
++        connection_id, message: OutgoingMessage::Response(response), ..
++    } if connection_id == connection && response.id == RequestId::Integer(7)));
++    release.send(()).unwrap();
++    pending.await.unwrap();
++    let late = tokio::time::timeout(std::time::Duration::from_secs(1), rx.recv()).await.unwrap().unwrap();
++    let OutgoingEnvelope::ToConnection {
++        connection_id, message: OutgoingMessage::AppServerNotification(envelope), ..
++    } = late else { panic!("expected the previously selected notification"); };
++    assert_eq!(connection_id, connection);
++    assert_eq!(envelope.notification, notification);
++
++    // A fresh post-cut snapshot is empty; the scoped sender must not broadcast.
++    ThreadScopedOutgoingMessageSender::new(outgoing,
++        manager.visible_tool_cohort_connection_ids(thread).await, thread)
++        .send_server_notification(notification).await;
++    assert!(matches!(rx.try_recv(), Err(mpsc::error::TryRecvError::Empty | mpsc::error::TryRecvError::Disconnected)));
++}
+diff --git a/codex-rs/core/src/lib.rs b/codex-rs/core/src/lib.rs
+index 3933dff6..26e57781 100644
+--- a/codex-rs/core/src/lib.rs
++++ b/codex-rs/core/src/lib.rs
+@@ -16,6 +16,8 @@ mod responses_metadata;
+ mod responses_retry;
+ pub(crate) mod session;
+ mod user_message_admission;
++mod visible_tool_cohort;
++pub use visible_tool_cohort::VisibleToolCohortScope;
+ pub use codex_protocol::turn_input::NotSubmittedReason;
+ pub use codex_protocol::turn_input::RecoverTurnRequest;
+ pub use codex_protocol::turn_input::StartIfIdleSubmission;
+diff --git a/codex-rs/core/src/session/turn.rs b/codex-rs/core/src/session/turn.rs
+index cc1997a8..a85117c5 100644
+--- a/codex-rs/core/src/session/turn.rs
++++ b/codex-rs/core/src/session/turn.rs
+@@ -2310,6 +2310,7 @@ pub(super) fn realtime_text_for_event(msg: &EventMsg) -> Option<(String, Option<
+         | EventMsg::ExitedReviewMode(_)
+         | EventMsg::RawResponseItem(_)
+         | EventMsg::RawResponseCompleted(_)
++        | EventMsg::VisibleToolCohort(_)
+         | EventMsg::ItemStarted(_)
+         | EventMsg::HookStarted(_)
+         | EventMsg::HookCompleted(_)
+@@ -2752,6 +2753,16 @@ async fn try_run_sampling_request(
+         .instrument(trace_span!("stream_request"))
+         .or_cancel(&cancellation_token)
+         .await??;
++    let mut visible_tool_cohort = sess.services.thread_extension_data
++        .get::<crate::VisibleToolCohortScope>()
++        .and_then(|scope| crate::visible_tool_cohort::VisibleToolCohort::new(
++            scope, &sess.thread_id.to_string(), &turn_context.sub_id,
++        ));
++    if let Some(cohort) = visible_tool_cohort.as_mut()
++        && let Some(event) = cohort.started()
++    {
++        sess.send_event(&turn_context, EventMsg::VisibleToolCohort(event)).await;
++    }
+     let mut in_flight: FuturesOrdered<BoxFuture<'static, CodexResult<ResponseInputItem>>> =
+         FuturesOrdered::new();
+     let mut needs_follow_up = false;
+@@ -2857,6 +2868,12 @@ async fn try_run_sampling_request(
+             ResponseEvent::Created => {}
+             ResponseEvent::OutputItemDone(mut item) => {
+                 assign_missing_streamed_response_item_id(&mut item, active_item.as_ref());
++                // Membership precedes local tool dispatch; later replies cannot change this cohort.
++                if let Some(cohort) = visible_tool_cohort.as_mut()
++                    && let Some(event) = cohort.observe_output(&item)
++                {
++                    sess.send_event(&turn_context, EventMsg::VisibleToolCohort(event)).await;
++                }
+                 if analytics_tool_call_ids.len() < MAX_ANALYTICS_TOOL_CALL_IDS_PER_RESPONSE {
+                     let call_id = match &item {
+                         ResponseItem::FunctionCall { call_id, .. }
+@@ -3104,6 +3121,11 @@ async fn try_run_sampling_request(
+                 token_usage,
+                 end_turn,
+             } => {
++                if let Some(cohort) = visible_tool_cohort.as_mut()
++                    && let Some(event) = cohort.completed(&response_id)
++                {
++                    sess.send_event(&turn_context, EventMsg::VisibleToolCohort(event)).await;
++                }
+                 sess.services
+                     .analytics_events_client
+                     .track_code_mode_tool_call(
+diff --git a/codex-rs/core/src/visible_tool_cohort.rs b/codex-rs/core/src/visible_tool_cohort.rs
+new file mode 100644
+index 00000000..33238691
+--- /dev/null
++++ b/codex-rs/core/src/visible_tool_cohort.rs
+@@ -0,0 +1,157 @@
++//! Opt-in, transient response membership. No request bodies or reasoning are read.
++
++use codex_protocol::models::ResponseItem;
++use codex_protocol::protocol::VisibleInputConsumption;
++use codex_protocol::protocol::VisibleToolCohortEvent;
++use codex_protocol::protocol::VisibleToolCohortPhase;
++use codex_protocol::protocol::VisibleToolCohortUnavailableReason;
++use std::sync::Arc;
++use std::sync::atomic::AtomicU8;
++use std::sync::atomic::Ordering;
++use uuid::Uuid;
++
++const MAX_CALLS: usize = 64;
++const MAX_ID_BYTES: usize = 128;
++const MAX_NOTIFICATION_BYTES: usize = 64 * 1024;
++// Covers method/params/cohort and emittedAtMs (including u64::MAX), not transport framing.
++const NOTIFICATION_ENVELOPE_BYTES: usize = 128;
++
++/// Explicit transient observation scope attached to a thread by its host.
++/// Default is dormant; revocation is irreversible. This grants no execution or
++/// learning authority, and never enables raw response bodies.
++#[derive(Debug, Default)]
++pub struct VisibleToolCohortScope {
++    state: AtomicU8,
++}
++
++impl VisibleToolCohortScope {
++    pub fn activate(&self) -> bool {
++        self.state.compare_exchange(0, 1, Ordering::AcqRel, Ordering::Acquire).is_ok()
++    }
++
++    pub fn revoke(&self) {
++        self.state.store(2, Ordering::Release);
++    }
++
++    fn is_active(&self) -> bool {
++        self.state.load(Ordering::Acquire) == 1
++    }
++}
++
++pub(crate) struct VisibleToolCohort {
++    scope: Arc<VisibleToolCohortScope>,
++    frame: VisibleToolCohortEvent,
++    call_ids: Vec<String>,
++    used_bytes: usize,
++    unavailable_bytes: usize,
++    finished: bool,
++}
++
++impl VisibleToolCohort {
++    pub(crate) fn new(scope: Arc<VisibleToolCohortScope>, thread_id: &str, turn_id: &str) -> Option<Self> {
++        if !scope.is_active() || !valid_id(thread_id) || !valid_id(turn_id) {
++            return None;
++        }
++        let mut frame = VisibleToolCohortEvent {
++            thread_id: thread_id.to_string(),
++            turn_id: turn_id.to_string(),
++            cohort_id: Uuid::new_v4().to_string(),
++            input_consumption: VisibleInputConsumption::Unknown,
++            phase: VisibleToolCohortPhase::Unavailable {
++                reason: VisibleToolCohortUnavailableReason::InvalidIdentity,
++            },
++        };
++        // InvalidIdentity is the longest failure reason; reserve its exact frame.
++        let unavailable_bytes = serde_json::to_vec(&frame).ok()?.len() + NOTIFICATION_ENVELOPE_BYTES;
++        frame.phase = VisibleToolCohortPhase::Started;
++        Some(Self { scope, frame, call_ids: Vec::new(), used_bytes: 0, unavailable_bytes, finished: false })
++    }
++
++    pub(crate) fn started(&mut self) -> Option<VisibleToolCohortEvent> {
++        self.emit(VisibleToolCohortPhase::Started)
++    }
++
++    pub(crate) fn observe_output(&mut self, item: &ResponseItem) -> Option<VisibleToolCohortEvent> {
++        let call_id = match item {
++            ResponseItem::FunctionCall { call_id, .. }
++            | ResponseItem::CustomToolCall { call_id, .. } => Some(call_id.as_str()),
++            ResponseItem::ToolSearchCall { call_id, .. }
++            | ResponseItem::LocalShellCall { call_id, .. } => call_id.as_deref(),
++            ResponseItem::WebSearchCall { id, .. }
++            | ResponseItem::ImageGenerationCall { id, .. } => id.as_ref().map(codex_protocol::ResponseItemId::as_str),
++            ResponseItem::Message { .. }
++            | ResponseItem::AgentMessage { .. }
++            | ResponseItem::Reasoning { .. }
++            | ResponseItem::AdditionalTools { .. }
++            | ResponseItem::FunctionCallOutput { .. }
++            | ResponseItem::CustomToolCallOutput { .. }
++            | ResponseItem::ToolSearchOutput { .. }
++            | ResponseItem::Compaction { .. }
++            | ResponseItem::CompactionTrigger { .. }
++            | ResponseItem::ContextCompaction { .. } => return None,
++            ResponseItem::Other => {
++                return self.emit(VisibleToolCohortPhase::Unavailable {
++                    reason: VisibleToolCohortUnavailableReason::InvalidIdentity,
++                });
++            }
++        };
++        let reason = match call_id {
++            Some(id) if !valid_id(id) => Some(VisibleToolCohortUnavailableReason::InvalidIdentity),
++            Some(id) if self.call_ids.iter().any(|seen| seen == id) => Some(VisibleToolCohortUnavailableReason::DuplicateCall),
++            Some(_) if self.call_ids.len() == MAX_CALLS => Some(VisibleToolCohortUnavailableReason::Capacity),
++            None => Some(VisibleToolCohortUnavailableReason::InvalidIdentity),
++            Some(_) => None,
++        };
++        if let Some(reason) = reason {
++            return self.emit(VisibleToolCohortPhase::Unavailable { reason });
++        }
++        let id = call_id?.to_string();
++        let event = self.emit(VisibleToolCohortPhase::Member { call_id: id.clone() })?;
++        if matches!(event.phase, VisibleToolCohortPhase::Member { .. }) {
++            self.call_ids.push(id);
++        }
++        Some(event)
++    }
++
++    pub(crate) fn completed(&mut self, response_id: &str) -> Option<VisibleToolCohortEvent> {
++        if !valid_id(response_id) {
++            return self.emit(VisibleToolCohortPhase::Unavailable {
++                reason: VisibleToolCohortUnavailableReason::InvalidIdentity,
++            });
++        }
++        self.emit(VisibleToolCohortPhase::Completed {
++            response_id: response_id.to_string(),
++            member_count: self.call_ids.len() as u32,
++        })
++    }
++
++    fn emit(&mut self, phase: VisibleToolCohortPhase) -> Option<VisibleToolCohortEvent> {
++        if self.finished || !self.scope.is_active() {
++            return None;
++        }
++        let terminal = matches!(phase, VisibleToolCohortPhase::Completed { .. } | VisibleToolCohortPhase::Unavailable { .. });
++        let mut frame = self.frame.clone();
++        frame.phase = phase;
++        let bytes = serde_json::to_vec(&frame).ok()?.len() + NOTIFICATION_ENVELOPE_BYTES;
++        let limit = MAX_NOTIFICATION_BYTES - if terminal { 0 } else { self.unavailable_bytes };
++        if self.used_bytes + bytes > limit {
++            frame.phase = VisibleToolCohortPhase::Unavailable {
++                reason: VisibleToolCohortUnavailableReason::Capacity,
++            };
++            self.finished = true;
++            self.used_bytes += serde_json::to_vec(&frame).ok()?.len() + NOTIFICATION_ENVELOPE_BYTES;
++        } else {
++            self.used_bytes += bytes;
++            self.finished = terminal;
++        }
++        Some(frame)
++    }
++}
++
++fn valid_id(id: &str) -> bool {
++    !id.is_empty() && id.len() <= MAX_ID_BYTES
++}
++
++#[cfg(test)]
++#[path = "visible_tool_cohort_tests.rs"]
++mod tests;
+diff --git a/codex-rs/core/src/visible_tool_cohort_tests.rs b/codex-rs/core/src/visible_tool_cohort_tests.rs
+new file mode 100644
+index 00000000..ad30b6e2
+--- /dev/null
++++ b/codex-rs/core/src/visible_tool_cohort_tests.rs
+@@ -0,0 +1,112 @@
++use super::*;
++use pretty_assertions::assert_eq;
++use serde_json::json;
++
++fn cohort(turn: &str) -> VisibleToolCohort {
++    let scope = Arc::new(VisibleToolCohortScope::default());
++    assert!(scope.activate());
++    VisibleToolCohort::new(scope, "thread", turn).expect("active bounded scope")
++}
++
++fn call(id: &str) -> ResponseItem {
++    serde_json::from_value(json!({
++        "type": "function_call", "call_id": id, "name": "echo",
++        "arguments": "{\"message\":\"ordinary-argument-not-copied\"}"
++    })).expect("function call fixture")
++}
++
++#[test]
++fn dormant_and_revoked_scopes_do_not_produce_metadata() {
++    let scope = Arc::new(VisibleToolCohortScope::default());
++    assert!(VisibleToolCohort::new(Arc::clone(&scope), "thread", "turn").is_none());
++    assert!(scope.activate());
++    let mut capture = VisibleToolCohort::new(Arc::clone(&scope), "thread", "turn").unwrap();
++    assert!(capture.started().is_some());
++    scope.revoke();
++    assert!(!scope.activate());
++    assert!(capture.observe_output(&call("call")).is_none());
++    assert!(capture.completed("actual-response").is_none());
++    assert!(VisibleToolCohort::new(scope, "thread", "turn").is_none());
++}
++
++#[test]
++fn actual_completion_binds_one_shared_cohort_without_copying_arguments() {
++    let mut capture = cohort("turn");
++    let started = capture.started().unwrap();
++    let members = ["first", "second"].map(|id| capture.observe_output(&call(id)).unwrap());
++    let completed = capture.completed("actual-response").unwrap();
++    let expected = |phase| VisibleToolCohortEvent { phase, ..started.clone() };
++    assert_eq!(members, [
++        expected(VisibleToolCohortPhase::Member { call_id: "first".into() }),
++        expected(VisibleToolCohortPhase::Member { call_id: "second".into() }),
++    ]);
++    assert_eq!(completed, expected(VisibleToolCohortPhase::Completed {
++        response_id: "actual-response".into(), member_count: 2,
++    }));
++    assert_eq!(completed.input_consumption, VisibleInputConsumption::Unknown);
++    assert!(!serde_json::to_string(&members).unwrap().contains("ordinary-argument-not-copied"));
++    assert!(capture.observe_output(&call("late")).is_none());
++    assert!(capture.completed("late-response").is_none());
++}
++
++#[test]
++fn invalid_or_duplicate_ids_make_the_cohort_incomplete() {
++    for id in ["".to_string(), "界".repeat(43)] {
++        let mut capture = cohort("turn");
++        capture.started().unwrap();
++        let rejected = capture.observe_output(&call(&id)).unwrap();
++        assert_eq!(rejected.phase, VisibleToolCohortPhase::Unavailable {
++            reason: VisibleToolCohortUnavailableReason::InvalidIdentity,
++        });
++        assert!(capture.completed("response").is_none());
++    }
++    let mut capture = cohort("turn");
++    capture.started().unwrap();
++    capture.observe_output(&call("same")).unwrap();
++    assert_eq!(capture.observe_output(&call("same")).unwrap().phase,
++        VisibleToolCohortPhase::Unavailable { reason: VisibleToolCohortUnavailableReason::DuplicateCall });
++    assert!(capture.completed("response").is_none());
++}
++
++#[test]
++fn call_and_encoded_notification_budgets_fail_closed_without_truncation() {
++    let mut capture = cohort("turn");
++    capture.started().unwrap();
++    for i in 0..MAX_CALLS {
++        assert!(matches!(capture.observe_output(&call(&format!("call-{i}"))).unwrap().phase,
++            VisibleToolCohortPhase::Member { .. }));
++    }
++    assert_eq!(capture.observe_output(&call("excess")).unwrap().phase,
++        VisibleToolCohortPhase::Unavailable { reason: VisibleToolCohortUnavailableReason::Capacity });
++    assert!(capture.completed("response").is_none());
++
++    let mut capture = cohort(&"\u{1}".repeat(MAX_ID_BYTES));
++    let mut events = vec![capture.started().unwrap()];
++    for i in 0..MAX_CALLS {
++        let event = capture.observe_output(&call(&format!("{i:03}{}", "\u{1}".repeat(125)))).unwrap();
++        let ended = matches!(event.phase, VisibleToolCohortPhase::Unavailable { .. });
++        events.push(event);
++        if ended { break; }
++    }
++    assert!(matches!(events.last().unwrap().phase, VisibleToolCohortPhase::Unavailable { .. }));
++    let encoded: usize = events.iter().map(|event|
++        serde_json::to_vec(&json!({"method": "toolCohort/observed", "params": {"cohort": event}, "emittedAtMs": u64::MAX})).unwrap().len()
++    ).sum();
++    assert!(encoded <= MAX_NOTIFICATION_BYTES);
++    assert!(capture.used_bytes <= MAX_NOTIFICATION_BYTES);
++    assert!(capture.completed("response").is_none());
++}
++
++#[test]
++fn absent_or_invalid_response_completion_never_becomes_complete() {
++    let mut first = cohort("turn");
++    let first_id = first.started().unwrap().cohort_id;
++    first.observe_output(&call("reused-on-another-stream")).unwrap();
++    drop(first); // A lost/cancelled stream does not manufacture a closure.
++    let mut second = cohort("turn");
++    assert_ne!(second.started().unwrap().cohort_id, first_id);
++    second.observe_output(&call("reused-on-another-stream")).unwrap();
++    assert_eq!(second.completed("").unwrap().phase,
++        VisibleToolCohortPhase::Unavailable { reason: VisibleToolCohortUnavailableReason::InvalidIdentity });
++    assert!(second.completed("later-terminal-cannot-repair").is_none());
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs
+index a8b0ca43..d97bd0e9 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_mcp_capture_integration_tests.rs
+@@ -214,11 +214,39 @@ async fn native_model_only_worker_rejects_mcp_and_preserves_empty_settled_captur
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_without_native_publication()
+ -> Result<()> {
++    exercise_ordinary_cohort_path(CohortObservationCase::Disabled).await
++}
++
++#[cfg(unix)]
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn ordinary_sampling_owner_cohorts_reach_the_same_visible_transport() -> Result<()> {
++    exercise_ordinary_cohort_path(CohortObservationCase::Enabled).await
++}
++
++#[cfg(unix)]
++enum CohortObservationCase { Disabled, Enabled }
++
++#[cfg(unix)]
++async fn exercise_ordinary_cohort_path(cohort_scope: CohortObservationCase) -> Result<()> {
++    use codex_protocol::protocol::VisibleInputConsumption;
++    use codex_protocol::protocol::VisibleToolCohortEvent;
++    use codex_protocol::protocol::VisibleToolCohortPhase;
++    const SECOND_CALL_ID: &str = "native-visible-mcp-call-second";
++    let enabled = matches!(cohort_scope, CohortObservationCase::Enabled);
+     const REQUEST_ID: &str = "ordinary-client-visible-mcp";
+     let temporary = tempfile::tempdir()?;
+     let (mut mcp_server, address) = start_http_fixture(temporary.path()).await?;
+     let server = responses::start_mock_server().await;
+-    let model_requests = responses::mount_sse_sequence(&server, model_replies()).await;
++    let mut replies = model_replies();
++    replies[0] = responses::sse(vec![
++        responses::ev_response_created("response-visible-mcp-call"),
++        responses::ev_function_call_with_namespace(CALL_ID, "mcp__observed_fixture", "echo",
++            &json!({"message": MESSAGE}).to_string()),
++        responses::ev_function_call_with_namespace(SECOND_CALL_ID, "mcp__observed_fixture", "echo",
++            &json!({"message": format!("{MESSAGE} second")}).to_string()),
++        responses::ev_completed("response-visible-mcp-call"),
++    ]);
++    let model_requests = responses::mount_sse_sequence(&server, replies).await;
+     let host = CognitiveTestHost::start(
+         temporary.path().join("h"),
+         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?,
+@@ -268,6 +296,7 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+                 approval_policy: Some(AskForApproval::Never),
+                 sandbox: Some(SandboxMode::ReadOnly),
+                 ephemeral: Some(true),
++                observable_tool_cohorts: enabled,
+                 environments: Some(Vec::new()),
+                 ..Default::default()
+             },
+@@ -334,6 +363,7 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+     let deadline = Instant::now() + Duration::from_secs(30);
+     let mut starts = 0;
+     let mut completions = 0;
++    let mut cohort_events: Vec<VisibleToolCohortEvent> = Vec::new();
+     let terminal = loop {
+         let event = tokio::time::timeout_at(deadline, client.next_observed_event())
+             .await?
+@@ -342,17 +372,49 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+         trace.observe(&event)?;
+         match event.event() {
+             AppServerEvent::ServerNotification(notification) => match notification.as_ref() {
++                ServerNotification::VisibleToolCohort(notification) => {
++                    assert!(enabled, "default-disabled connection received cohort metadata");
++                    let cohort = &notification.cohort;
++                    assert_eq!(cohort.thread_id, binding.intent.thread_id.as_str());
++                    assert_eq!(cohort.turn_id, binding.turn_id.as_str());
++                    assert_eq!(cohort.input_consumption, VisibleInputConsumption::Unknown);
++                    match &cohort.phase {
++                        VisibleToolCohortPhase::Started => assert!(!cohort_events.iter().any(|prior| prior.cohort_id == cohort.cohort_id)),
++                        VisibleToolCohortPhase::Member { call_id } => {
++                            assert!(cohort_events.iter().any(|prior| prior.cohort_id == cohort.cohort_id
++                                && matches!(prior.phase, VisibleToolCohortPhase::Started)));
++                            assert!(!cohort_events.iter().any(|prior| prior.cohort_id == cohort.cohort_id
++                                && matches!(&prior.phase, VisibleToolCohortPhase::Member { call_id: seen } if seen == call_id)));
++                        }
++                        VisibleToolCohortPhase::Completed { member_count, .. } => {
++                            assert!(cohort_events.iter().any(|prior| prior.cohort_id == cohort.cohort_id
++                                && matches!(prior.phase, VisibleToolCohortPhase::Started)));
++                            let members = cohort_events.iter().filter(|prior| prior.cohort_id == cohort.cohort_id
++                                && matches!(prior.phase, VisibleToolCohortPhase::Member { .. })).count();
++                            assert_eq!(*member_count as usize, members);
++                        }
++                        VisibleToolCohortPhase::Unavailable { .. } => return Err("bounded fixture unexpectedly lost cohort metadata".into()),
++                    }
++                    cohort_events.push(cohort.clone());
++                }
++                ServerNotification::RawResponseItemCompleted(_)
++                | ServerNotification::RawResponseCompleted(_) => return Err("cohort scope enabled raw responses".into()),
+                 ServerNotification::ItemStarted(item)
+                     if item.thread_id == binding.intent.thread_id.as_str()
+                         && item.turn_id == binding.turn_id.as_str()
+-                        && matches!(&item.item, ThreadItem::McpToolCall { id, .. } if id == CALL_ID) =>
++                        && matches!(&item.item, ThreadItem::McpToolCall { id, .. } if id == CALL_ID || id == SECOND_CALL_ID) =>
+                 {
++                    if enabled && let ThreadItem::McpToolCall { id, .. } = &item.item {
++                        assert!(cohort_events.iter().any(|prior|
++                            matches!(&prior.phase, VisibleToolCohortPhase::Member { call_id } if call_id == id)),
++                            "actual MCP start preceded its sampling-owner membership");
++                    }
+                     starts += 1;
+                 }
+                 ServerNotification::ItemCompleted(item)
+                     if item.thread_id == binding.intent.thread_id.as_str()
+                         && item.turn_id == binding.turn_id.as_str()
+-                        && matches!(&item.item, ThreadItem::McpToolCall { id, .. } if id == CALL_ID) =>
++                        && matches!(&item.item, ThreadItem::McpToolCall { id, .. } if id == CALL_ID || id == SECOND_CALL_ID) =>
+                 {
+                     completions += 1;
+                 }
+@@ -375,7 +437,22 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+             }
+         }
+     };
+-    assert_eq!((starts, completions), (1, 1));
++    assert_eq!((starts, completions), (2, 2));
++    if enabled {
++        let completed: Vec<_> = cohort_events.iter().filter_map(|event| match &event.phase {
++            VisibleToolCohortPhase::Completed { response_id, member_count } => Some((response_id.as_str(), *member_count)),
++            _ => None,
++        }).collect();
++        assert_eq!(completed, vec![("response-visible-mcp-call", 2), ("response-visible-mcp-done", 0)]);
++        let members: Vec<_> = cohort_events.iter().filter_map(|event| match &event.phase {
++            VisibleToolCohortPhase::Member { call_id } => Some((call_id.as_str(), event.cohort_id.as_str())),
++            _ => None,
++        }).collect();
++        assert_eq!(members.iter().map(|(id, _)| *id).collect::<Vec<_>>(), vec![CALL_ID, SECOND_CALL_ID]);
++        assert_eq!(members[0].1, members[1].1);
++    } else {
++        assert!(cohort_events.is_empty());
++    }
+     let terminal_receipt = adapt_observed_event(&binding.intent, &binding.turn_id, &terminal)?
+         .ok_or("missing exact transport terminal")?;
+     assert_eq!(terminal_receipt.status, AdapterStatus::Succeeded);
+@@ -388,7 +465,7 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+     ]);
+     let selected = pending.finish(inspection_parent, 64 * 1024)?;
+     assert!(owner.get(REQUEST_ID)?.is_none());
+-    assert_eq!(selected.call_count(), 1);
++    assert_eq!(selected.call_count(), 2);
+     assert_eq!(selected.request_context_digest(), payload_digest);
+     assert_eq!(
+         selected.authority(),
+@@ -396,7 +473,7 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+     );
+     let selected_payload: serde_json::Value = serde_json::from_slice(selected.payload())?;
+     let ordinary_artifact = trace.finish()?;
+-    assert_eq!(ordinary_artifact.call_count(), 1);
++    assert_eq!(ordinary_artifact.call_count(), 2);
+     assert_eq!(
+         ordinary_artifact.source_terminal(),
+         codex_hepta_codex_adapter::TerminalOutcome::Completed
+@@ -413,7 +490,8 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+         payload_digest.to_string()
+     );
+     assert_eq!(ordinary_payload["turnId"], binding.turn_id.as_str());
+-    let call = &selected_payload["calls"][0];
++    let call = selected_payload["calls"].as_array().unwrap().iter()
++        .find(|call| call["preAction"]["callId"] == CALL_ID).unwrap();
+     assert_eq!(
+         call["preAction"]["threadId"],
+         binding.intent.thread_id.as_str()
+@@ -438,6 +516,8 @@ async fn ordinary_app_server_events_reach_public_trace_and_private_collector_wit
+             .to_string()
+             .contains(&format!("ECHOING: {MESSAGE}"))
+     );
++    assert!(requests[1].function_call_output(SECOND_CALL_ID).to_string()
++        .contains(&format!("ECHOING: {MESSAGE} second")));
+     client.shutdown().await?;
+     host.shutdown().await;
+     mcp_server.kill().await?;
+diff --git a/codex-rs/mcp-server/src/codex_tool_runner.rs b/codex-rs/mcp-server/src/codex_tool_runner.rs
+index e8c04b96..7a75dde8 100644
+--- a/codex-rs/mcp-server/src/codex_tool_runner.rs
++++ b/codex-rs/mcp-server/src/codex_tool_runner.rs
+@@ -341,6 +341,7 @@ async fn run_codex_tool_session_inner(
+                     | EventMsg::ViewImageToolCall(_)
+                     | EventMsg::RawResponseItem(_)
+                     | EventMsg::RawResponseCompleted(_)
++        | EventMsg::VisibleToolCohort(_)
+                     | EventMsg::EnteredReviewMode(_)
+                     | EventMsg::ItemStarted(_)
+                     | EventMsg::ItemCompleted(_)
+diff --git a/codex-rs/protocol/src/lib.rs b/codex-rs/protocol/src/lib.rs
+index 3a5abc9c..bff073fc 100644
+--- a/codex-rs/protocol/src/lib.rs
++++ b/codex-rs/protocol/src/lib.rs
+@@ -45,3 +45,4 @@ pub mod security_risk;
+ pub mod shell_environment;
+ pub mod turn_input;
+ pub mod user_input;
++mod visible_tool_cohort;
+diff --git a/codex-rs/protocol/src/protocol.rs b/codex-rs/protocol/src/protocol.rs
+index 90b686e7..376ee70f 100644
+--- a/codex-rs/protocol/src/protocol.rs
++++ b/codex-rs/protocol/src/protocol.rs
+@@ -106,6 +106,10 @@ pub use crate::permissions::RawFileSystemSandboxPolicy;
+ use crate::permissions::default_read_only_subpaths_for_writable_root;
+ pub use crate::request_permissions::RequestPermissionsArgs;
+ pub use crate::request_user_input::RequestUserInputEvent;
++pub use crate::visible_tool_cohort::VisibleInputConsumption;
++pub use crate::visible_tool_cohort::VisibleToolCohortEvent;
++pub use crate::visible_tool_cohort::VisibleToolCohortPhase;
++pub use crate::visible_tool_cohort::VisibleToolCohortUnavailableReason;
+ 
+ /// Open/close tags for special context blocks. Used across crates to avoid duplicated hardcoded
+ /// strings.
+@@ -1478,6 +1482,8 @@ pub enum EventMsg {
+ 
+     RawResponseItem(RawResponseItemEvent),
+     RawResponseCompleted(RawResponseCompletedEvent),
++    /// Opt-in, whitelisted sampling membership; never a model-input receipt.
++    VisibleToolCohort(VisibleToolCohortEvent),
+ 
+     ItemStarted(ItemStartedEvent),
+     ItemCompleted(ItemCompletedEvent),
+diff --git a/codex-rs/protocol/src/visible_tool_cohort.rs b/codex-rs/protocol/src/visible_tool_cohort.rs
+new file mode 100644
+index 00000000..98a6ca91
+--- /dev/null
++++ b/codex-rs/protocol/src/visible_tool_cohort.rs
+@@ -0,0 +1,57 @@
++//! Whitelisted transient metadata from the actual sampling loop.
++//! These observations grant no tool, training, settlement, or adoption authority.
++
++use schemars::JsonSchema;
++use serde::Deserialize;
++use serde::Serialize;
++use ts_rs::TS;
++
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
++#[serde(rename_all = "camelCase")]
++#[ts(rename_all = "camelCase", export_to = "v2/")]
++pub struct VisibleToolCohortEvent {
++    pub thread_id: String,
++    pub turn_id: String,
++    /// Local correlation for one returned response stream, not an input receipt.
++    pub cohort_id: String,
++    pub input_consumption: VisibleInputConsumption,
++    pub phase: VisibleToolCohortPhase,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
++#[serde(rename_all = "camelCase")]
++#[ts(rename_all = "camelCase", export_to = "v2/")]
++pub enum VisibleInputConsumption {
++    /// No admitted final-use input-consumption evidence is attached.
++    Unknown,
++}
++
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
++#[serde(tag = "type", rename_all = "camelCase")]
++#[ts(tag = "type", rename_all = "camelCase", export_to = "v2/")]
++pub enum VisibleToolCohortPhase {
++    Started,
++    Member {
++        #[serde(rename = "callId")]
++        #[ts(rename = "callId")]
++        call_id: String,
++    },
++    Completed {
++        #[serde(rename = "responseId")]
++        #[ts(rename = "responseId")]
++        response_id: String,
++        #[serde(rename = "memberCount")]
++        #[ts(rename = "memberCount")]
++        member_count: u32,
++    },
++    Unavailable { reason: VisibleToolCohortUnavailableReason },
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, TS)]
++#[serde(rename_all = "camelCase")]
++#[ts(rename_all = "camelCase", export_to = "v2/")]
++pub enum VisibleToolCohortUnavailableReason {
++    InvalidIdentity,
++    DuplicateCall,
++    Capacity,
++}
+diff --git a/codex-rs/rollout-trace/src/protocol_event.rs b/codex-rs/rollout-trace/src/protocol_event.rs
+index 2ceabc1b..24a819c3 100644
+--- a/codex-rs/rollout-trace/src/protocol_event.rs
++++ b/codex-rs/rollout-trace/src/protocol_event.rs
+@@ -420,6 +420,7 @@ pub(crate) fn tool_runtime_trace_event(event: &EventMsg) -> Option<ToolRuntimeTr
+         | EventMsg::ExitedReviewMode(_)
+         | EventMsg::RawResponseItem(_)
+         | EventMsg::RawResponseCompleted(_)
++        | EventMsg::VisibleToolCohort(_)
+         | EventMsg::ItemStarted(_)
+         | EventMsg::ItemCompleted(_)
+         | EventMsg::HookStarted(_)
+@@ -497,6 +498,7 @@ pub(crate) fn wrapped_protocol_event_type(event: &EventMsg) -> Option<&'static s
+         | EventMsg::ExitedReviewMode(_)
+         | EventMsg::RawResponseItem(_)
+         | EventMsg::RawResponseCompleted(_)
++        | EventMsg::VisibleToolCohort(_)
+         | EventMsg::ItemStarted(_)
+         | EventMsg::ItemCompleted(_)
+         | EventMsg::HookStarted(_)
+diff --git a/codex-rs/rollout/src/policy.rs b/codex-rs/rollout/src/policy.rs
+index fb577c80..433466b1 100644
+--- a/codex-rs/rollout/src/policy.rs
++++ b/codex-rs/rollout/src/policy.rs
+@@ -159,6 +159,7 @@ pub fn should_persist_event_msg(ev: &EventMsg, history_mode: ThreadHistoryMode)
+         | EventMsg::AgentReasoningSectionBreak(_)
+         | EventMsg::RawResponseItem(_)
+         | EventMsg::RawResponseCompleted(_)
++        | EventMsg::VisibleToolCohort(_)
+         | EventMsg::SessionConfigured(_)
+         | EventMsg::EnvironmentConnected(_)
+         | EventMsg::EnvironmentDisconnected(_)
+diff --git a/codex-rs/tui/src/app/app_server_event_targets.rs b/codex-rs/tui/src/app/app_server_event_targets.rs
+index 19bb5db2..afc3e195 100644
+--- a/codex-rs/tui/src/app/app_server_event_targets.rs
++++ b/codex-rs/tui/src/app/app_server_event_targets.rs
+@@ -100,6 +100,9 @@ pub(super) fn server_notification_thread_target(
+         ServerNotification::RawResponseCompleted(notification) => {
+             Some(notification.thread_id.as_str())
+         }
++        ServerNotification::VisibleToolCohort(notification) => {
++            Some(notification.cohort.thread_id.as_str())
++        }
+         ServerNotification::AgentMessageDelta(notification) => {
+             Some(notification.thread_id.as_str())
+         }
+diff --git a/codex-rs/tui/src/chatwidget/protocol.rs b/codex-rs/tui/src/chatwidget/protocol.rs
+index 8d81edbe..04e4bc27 100644
+--- a/codex-rs/tui/src/chatwidget/protocol.rs
++++ b/codex-rs/tui/src/chatwidget/protocol.rs
+@@ -219,6 +219,7 @@ impl ChatWidget {
+             | ServerNotification::ThreadUnarchived(_)
+             | ServerNotification::RawResponseItemCompleted(_)
+             | ServerNotification::RawResponseCompleted(_)
++            | ServerNotification::VisibleToolCohort(_)
+             | ServerNotification::CommandExecOutputDelta(_)
+             | ServerNotification::ProcessOutputDelta(_)
+             | ServerNotification::ProcessExited(_)

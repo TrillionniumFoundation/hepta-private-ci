@@ -1,0 +1,91 @@
+{
+  "schema": "wsp-runtime-attribution-source-catalog-v1",
+  "reviewed_ref": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "review_date": "2026-12-31",
+  "scope": "Runtime observations, threading, scheduling clocks and functional deadline behavior only.",
+  "sources": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs",
+      "blob": "267409774539a2daf48ae264b4e47eaed2af9880",
+      "scope": "TaskObservation, PhaseBoundaryObserver, PhaseRecorder, RequestWorkerObservation, ThreadCpuStamp",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs",
+      "blob": "5f0ef618735f83ebeb195f41a3e330be4c6c51ae",
+      "scope": "HistoryImportObserver, bounded packet slots, HostGuard and owner-phase Host buckets",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution.rs",
+      "blob": "65576f2f040627333923f1b8f59239135e3f2cb7",
+      "scope": "CpuWaitGuard, epoch and persistence attribution",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress/history_import/attribution.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
+      "blob": "7003cde98f6d2e6fed7ff592419317acf483ebfb",
+      "scope": "KernelCpuSidecar, Slot, BoundarySample and same-parent read brackets",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+      "blob": "fe85c94528147a37f827388bc5d57531cb7aa7ae",
+      "scope": "Existing queued task worker entry/return and request observations",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/phase_cost.rs",
+      "blob": "89c9b6fda6d2ab6c464b45862aaa9a7517deced4",
+      "scope": "Fixed four-boundary process cost envelope; mark cannot accept extra boundaries",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/phase_cost.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "blob": "84868c9c31a02d1420597a37b4f7328754e857f7",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+      "blob": "e36f35f34172363ae0ee4367bb565f350f159c03",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+      "blob": "bb8906796d51a8fc96b2365fd5378bc012fd31bc",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
+      "blob": "904f60887022357f37f188288cb27d35cdcbd3f0",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/720d318ed183b0fd8cc5da7d19731a9f8021a954/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs"
+    }
+  ],
+  "primary_os_docs": [
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-stats.html",
+      "scope": "schedstat runtime/runqueue/timeslice counter meanings"
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/sysctl/kernel.html#sched-schedstats",
+      "scope": "Scheduler-statistics enable state and its overhead"
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "scope": "Aggregate CPU usage and bandwidth counters; target kernel feature/state must be captured"
+    },
+    {
+      "url": "https://docs.kernel.org/filesystems/proc.html",
+      "scope": "Per-task proc observations, PID reuse and namespace limits"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html",
+      "scope": "Task start-time identity discriminator"
+    },
+    {
+      "url": "https://docs.kernel.org/trace/ftrace.html",
+      "scope": "Optional trace clock and bounded scheduler-event correlation"
+    }
+  ],
+  "runtime_patch_applied": false
+}

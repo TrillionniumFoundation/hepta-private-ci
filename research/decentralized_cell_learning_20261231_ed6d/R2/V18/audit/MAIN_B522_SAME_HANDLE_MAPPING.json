@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.b522.same_handle_snapshot.readonly_review.v1",
+  "source_commit": "b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc",
+  "source_root_tree": "098685a02a38a36cfa90196d225ed3c22c50c9e5",
+  "status": "STATIC_INTERFACE_MAPPING_ONLY",
+  "scope": {
+    "current_b38_batch_modified": false,
+    "source_modified": false,
+    "compiler_runs": 0,
+    "native_test_runs": 0,
+    "model_runs": 0,
+    "ref_changes": 0
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_belief_clone_tests.rs",
+      "bytes": 15205,
+      "sha256": "dc5271786e6e452b98f07ef6335a65e3d8d2c2e7b68ba697e4714dc72117f4d4",
+      "git_blob": "cc481026975805d6c5054caaad2ac1bacb20dad3"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal_lock.rs",
+      "bytes": 2047,
+      "sha256": "0cd0d1c1ad1daba27f6cdab16035c2167309e1aed693fd87a8c864537bcf8b71",
+      "git_blob": "9907afef716cfb3379efdc7a1c7608463d8fd7c4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "bytes": 21448,
+      "sha256": "c2e8df2b7baefde05a3fd149c8ae64b9c82d597c0dec6c7d57b1458265064dab",
+      "git_blob": "b1ce54332cfcccf8b5de474eb38bd4469cd26faa"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "bytes": 24330,
+      "sha256": "8a5c31c688c463345cc19df2e6bf1c77287ce3e2374cd0ef8d605896e6f86a06",
+      "git_blob": "7cc0d52f9286bdc3d29090ef3d5bb24ed2e65db3"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+      "bytes": 9731,
+      "sha256": "fa38ebe3f8be75e2a9da3c0aef1feabf65c7e6b6cad8b99dcbcb5bca1393ae12",
+      "git_blob": "087d9eaa32ca8b7f37e48c211293e68aecf8f5e9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 20033,
+      "sha256": "534af63158f0b1472c9b155916929f5b0f81f256e1de503809cb831b5d9f2483",
+      "git_blob": "8c39e16539b2ea50622326322da332660066e5f7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness.rs",
+      "bytes": 8556,
+      "sha256": "14539dd8fac058287d06a978c10320a8ca950de41789b5f5e70ae0ae70f3ac33",
+      "git_blob": "e9e4e7301a7a244c54afc681befd8796b23e496b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness_tests.rs",
+      "bytes": 4789,
+      "sha256": "44a706ea03dfa28db804c696aeeb2ba5baaddefc2e3d60d24977e5a7001ed4fe",
+      "git_blob": "3929ffb851bae4aae25afd3d094aab642e911cbe"
+    }
+  ],
+  "semantic_read_scope": {
+    "complete": [
+      "cell_phase_belief_clone_tests.rs",
+      "cell_phase_belief_journal_tests.rs",
+      "journal_lock.rs",
+      "witness.rs",
+      "witness_tests.rs",
+      "lib.rs"
+    ],
+    "selected": [
+      {
+        "path": "cell_journal.rs",
+        "lines": "1-180; 641-644",
+        "purpose": "owned handles, locking, and test registration"
+      },
+      {
+        "path": "cell_journal_tests.rs",
+        "lines": "1-130",
+        "purpose": "fixture and generic same-handle helper"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "finding": "Both exact-byte snapshot primitives already exist in this fixed cut; no production unlock, new File handle, or new public API is needed for the live-owner fixture reads.",
+      "anchors": [
+        {
+          "path": "codex-rs/hepta-neuron/src/journal_lock.rs",
+          "lines": "59-74",
+          "api": "#[cfg(test)] pub(crate) fn snapshot_bytes(&mut File) -> io::Result<Vec<u8>>",
+          "behavior": "Reads using the owned handle; preserves the starting cursor on success; attempts cursor restoration after read_to_end even if that read errors."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+          "lines": "112-116",
+          "api": "fn journal_bytes<W: AnchorWitnessStore, K: CellKernelV1>(&mut CellOwnerJournalV1<W,K>) -> Vec<u8>",
+          "behavior": "Passes the journal's existing LockedFile to the primitive."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/witness.rs",
+          "lines": "72-76",
+          "api": "#[cfg(test)] FileAnchorWitnessStore::snapshot_bytes(&mut self) -> io::Result<Vec<u8>>",
+          "behavior": "Passes the independent witness's existing WitnessLockedFile to the same primitive."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "finding": "The clone helper retained(&Fixture) at lines 63-68 reads both paths with fs::read, including calls made while parent/child owners are live. Those calls do not use the existing owned handles. Windows qualification therefore remains open; no new Windows execution was performed.",
+      "examples": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_belief_clone_tests.rs",
+          "lines": "89,115,124,127-132,164-165,182",
+          "description": "Parent is live at its first and repeated retained calls; child owner is live when saved_bytes is read before drop(owner)."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "finding": "The same registered parent test also has a live-owner journal path read at lines 194 and 198 of cell_phase_belief_journal_tests.rs. The second method's path reads after drop(journal), and after failed constructors have returned, are a distinct closed-owner case. This report does not assert when these lines first entered main.",
+      "anchors": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+          "lines": "194-198"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+          "lines": "235-250"
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "finding": "Test registration is cfg(test), with no unix-only condition along cell_journal -> tests -> phase_belief -> warm_clone. The relevant clone tests are therefore not source-excluded from Windows.",
+      "anchors": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "lines": "641-643"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+          "lines": "43-44"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+          "lines": "25-26"
+        }
+      ]
+    }
+  ],
+  "minimal_followup_not_implemented": {
+    "live_owner": "A test-local helper taking &mut Journal can use super::super::journal_bytes(journal) plus checked(journal.witness.snapshot_bytes()). These are sequential reads through the existing owner handles; mutable owner bindings are needed at call sites currently declared immutable.",
+    "closed_owner": "Keep path-based readback only where the owner has already dropped or the failed constructor has released its handles. Do not remove byte-equality assertions or skip witness bytes.",
+    "visibility": "The tests are descendants of cell_journal, so its file/witness fields remain accessible to those tests under the existing Rust module privacy rules; witness exposes its cfg(test) crate-visible helper without exposing its private file.",
+    "invariants": "No lock release/reacquire, handle cloning, production API change, semantic state replacement, scope/fence relaxation, or test disabling is required by this mapping.",
+    "limits": "Sequential journal and witness reads are not a general cross-file atomic-snapshot service. Existing in-process fixture serialization remains a condition. This is a source proposal only, with no compile or Windows result."
+  },
+  "separation": "Do not add this b522 follow-up to the frozen b38 final33 dependency/fmt/HIA batch. The prior b38 six Os33 CI failures and their accepted four-file fixture candidate remain separate.",
+  "source_identity_note": "The initial abbreviated commits/b522 lookup returned 422; the successful reads used the complete fixed commit supplied by chain_audit. No moving main ref was used."
+}

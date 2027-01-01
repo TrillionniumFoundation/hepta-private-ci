@@ -1,0 +1,76 @@
+warning: patch `imbl v6.1.0 (/home/qian-qi/work/hepta-decentral-native-ed6d/snapshot/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.106
+   Compiling typenum v1.20.0
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.45
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.19
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.229
+   Compiling cpufeatures v0.2.17
+   Compiling syn v3.0.3
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling itoa v1.0.17
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/work/hepta-decentral-native-ed6d/snapshot/codex-rs/hepta-types)
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling pretty_assertions v1.4.1
+   Compiling serde_derive v1.0.229
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/work/hepta-decentral-native-ed6d/snapshot/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/work/hepta-decentral-native-ed6d/snapshot/codex-rs/hepta-neuron)
+warning: field `0` is never read
+   --> hepta-neuron/src/memory_head_edit.rs:342:20
+    |
+342 |     CandidateBytes(&'a [u8]),
+    |     -------------- ^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+342 -     CandidateBytes(&'a [u8]),
+342 +     CandidateBytes(()),
+    |
+
+warning: field `0` is never read
+   --> hepta-neuron/src/memory_head_edit.rs:343:15
+    |
+343 |     HeadBound(&'a MemoryCellHeadEditBoundV1),
+    |     --------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+343 -     HeadBound(&'a MemoryCellHeadEditBoundV1),
+343 +     HeadBound(()),
+    |
+
+warning: field `0` is never read
+   --> hepta-neuron/src/memory_head_edit.rs:344:16
+    |
+344 |     IntegerRow(&'a MemoryCellIntegerConstraintV1),
+    |     ---------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |     |
+    |     field in this variant
+    |
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+344 -     IntegerRow(&'a MemoryCellIntegerConstraintV1),
+344 +     IntegerRow(()),
+    |
+
+warning: `codex-hepta-neuron` (lib) generated 3 warnings
+    Finished `dev` profile [unoptimized] target(s) in 7.84s

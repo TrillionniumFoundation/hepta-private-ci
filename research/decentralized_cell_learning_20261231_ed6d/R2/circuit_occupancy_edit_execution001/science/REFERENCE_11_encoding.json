@@ -1,0 +1,288 @@
+{
+  "candidate_qualified": false,
+  "case_id": "11_encoding",
+  "checks": [
+    {
+      "field": "11_encoding.status",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.policy[0][0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.policy[0][1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.policy[1][0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.policy[1][1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[0].integers[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[0].integers[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[0].denominator",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[0].tv",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[1].integers[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[1].integers[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[1].denominator",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rows[1].tv",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.stationary[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.stationary[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.mean_time",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.rate",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.cost_rates[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.bias[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.bias[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.occupancy[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.occupancy[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.occupancy[2]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.occupancy[3]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.p[0][0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.p[0][1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.p[1][0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.p[1][1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.t[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.t[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.r[0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.r[1]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.c[0][0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.readback.c[1][0]",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.rate_error_bound",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.actual_rate_difference",
+      "passed": true
+    },
+    {
+      "field": "11_encoding.all_rate_resources_fit",
+      "passed": true
+    }
+  ],
+  "expected": {
+    "actual_rate_difference": "8/766958445725",
+    "all_rate_resources_fit": false,
+    "policy": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "1227133513/4294967296",
+        "3067833783/4294967296"
+      ]
+    ],
+    "rate_error_bound": "1/26843545600",
+    "readback": {
+      "bias": [
+        "0",
+        "-4908534052/30678337829"
+      ],
+      "c": [
+        [
+          "0"
+        ],
+        [
+          "3067833783/4294967296"
+        ]
+      ],
+      "cost_rates": [
+        "6135667566/30678337829"
+      ],
+      "mean_time": "30678337829/18407002697",
+      "occupancy": [
+        "9817068105/30678337829",
+        "0",
+        "2454267026/30678337829",
+        "6135667566/30678337829"
+      ],
+      "p": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "9817068105/17179869184",
+          "7362801079/17179869184"
+        ]
+      ],
+      "r": [
+        "2",
+        "19634136211/4294967296"
+      ],
+      "rate": "58902408632/30678337829",
+      "stationary": [
+        "9817068105/18407002697",
+        "8589934592/18407002697"
+      ],
+      "t": [
+        "1",
+        "5215317431/2147483648"
+      ]
+    },
+    "rows": [
+      {
+        "denominator": 4294967296,
+        "integers": [
+          4294967296,
+          0
+        ],
+        "tv": "0"
+      },
+      {
+        "denominator": 4294967296,
+        "integers": [
+          1227133513,
+          3067833783
+        ],
+        "tv": "1/30064771072"
+      }
+    ],
+    "status": "encoded_resource_rejected"
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "9ee904820fabcc03e354227b33a8b78dd9c6943bb4109dfd2fed8117f24bb7be",
+  "oracle_kind": "independent_closed_formula",
+  "primary_case_sha256": "d6657306ad44f9677324e68fb32c7aac2aecf2345037afda294e1eaf86650dec",
+  "status": "passed",
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028354999999999998,
+      "user_seconds": 0.257654
+    },
+    "system_cpu_seconds": 8.999999999998592e-06,
+    "user_cpu_seconds": 0.007682999999999995,
+    "wall_nanoseconds": 7708986
+  },
+  "work": {
+    "attempted": 261,
+    "completed": 261,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 81,
+      "closed_two_state_evaluation": 2,
+      "divide": 25,
+      "independent_two_action_rounding": 1,
+      "input_rational": 60,
+      "integer_floor": 1,
+      "multiply": 77,
+      "reference_case_finished": 1,
+      "subtract": 13
+    },
+    "unmeasured_control": [
+      "Python comparison and container overhead"
+    ],
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

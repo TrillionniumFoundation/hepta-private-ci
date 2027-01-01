@@ -1,0 +1,350 @@
+{
+  "schema": "hepta.regime-em.independent-reference-plan.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "independence": "A different implementation enumerates all hidden sign paths with Fraction. It must not import the EM primary or BP recurrence.",
+  "input_schema": "Each parameter and expected quantity is an exact rational string; observations are literal +/-1 integer sequences. Hidden sign order [+1,-1]. T[next,previous]. The first observation has no transition. Episodes reset their prior separately to [1/2,1/2].",
+  "e_step_cases": [
+    {
+      "id": "single_plus",
+      "group": 1,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "id": "single_minus",
+      "group": 1,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "two_same",
+      "group": 2,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "two_different",
+      "group": 2,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          1,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "three",
+      "group": 3,
+      "parameters": {
+        "h": "1/8",
+        "p": "3/4"
+      },
+      "sequences": [
+        [
+          1,
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "six",
+      "group": 4,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "six_mirror",
+      "group": 4,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "two_episodes",
+      "group": 5,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "concatenated",
+      "group": 5,
+      "parameters": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "sequences": [
+        [
+          1,
+          1,
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "corner_low_low",
+      "group": 6,
+      "parameters": {
+        "h": "1/64",
+        "p": "33/64"
+      },
+      "sequences": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "corner_low_high",
+      "group": 6,
+      "parameters": {
+        "h": "1/64",
+        "p": "63/64"
+      },
+      "sequences": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "corner_high_low",
+      "group": 6,
+      "parameters": {
+        "h": "31/64",
+        "p": "33/64"
+      },
+      "sequences": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "corner_high_high",
+      "group": 6,
+      "parameters": {
+        "h": "31/64",
+        "p": "63/64"
+      },
+      "sequences": [
+        [
+          1,
+          -1,
+          1,
+          -1,
+          1
+        ]
+      ]
+    }
+  ],
+  "checks_per_e_step_case": [
+    "Direct joint evidence per episode and total product",
+    "All normalized gamma and xi entries; xi previous/next marginals",
+    "Expected flips F, expected matches C, observations O, transitions T",
+    "Float primary scaled messages compared with exact posteriors using absolute tolerance 1e-10",
+    "Float per-observation NLL compared with log of exact evidence using absolute tolerance 1e-12, only a floating diagnostic",
+    "One exact clipped M step and exact rational new likelihood >= old likelihood",
+    "Primary M output versus exact M step, absolute tolerance 1e-10"
+  ],
+  "group7_m_step_algebra_cases": [
+    {
+      "id": "low_count_boundary",
+      "observations": 4,
+      "transitions": 3,
+      "expected_flips": "0",
+      "expected_matches": "0",
+      "previous": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "expected": {
+        "h": "1/64",
+        "p": "33/64"
+      }
+    },
+    {
+      "id": "high_count_boundary",
+      "observations": 4,
+      "transitions": 3,
+      "expected_flips": "3",
+      "expected_matches": "4",
+      "previous": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "expected": {
+        "h": "31/64",
+        "p": "63/64"
+      }
+    },
+    {
+      "id": "interior",
+      "observations": 8,
+      "transitions": 4,
+      "expected_flips": "1",
+      "expected_matches": "6",
+      "previous": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "expected": {
+        "h": "1/4",
+        "p": "3/4"
+      }
+    },
+    {
+      "id": "no_transition",
+      "observations": 4,
+      "transitions": 0,
+      "expected_flips": "0",
+      "expected_matches": "3",
+      "previous": {
+        "h": "6882/65536",
+        "p": "49152/65536"
+      },
+      "expected": {
+        "h": "6882/65536",
+        "p": "3/4"
+      }
+    }
+  ],
+  "group7_scope": "These are fixed auxiliary-function algebra cases, not claims that all count extremes arise from a positive-model posterior.",
+  "group8_quantization": {
+    "float_inputs_as_exact_rationals": [
+      "1/64",
+      "31/64",
+      "33/64",
+      "63/64",
+      "13765/131072",
+      "98305/131072"
+    ],
+    "expected_raw": [
+      1024,
+      31744,
+      33792,
+      64512,
+      6883,
+      49153
+    ],
+    "rounding": "Nearest; positive halfway rounds upward. Reference derives thresholds independently from the encoded binary-float rational; all six values here are exactly representable.",
+    "likelihood_decrease_counterexample": {
+      "sequences": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "continuous": {
+        "h": "11/54",
+        "p": "7/8"
+      },
+      "quantized": {
+        "h_raw": 13350,
+        "p_raw": 57344,
+        "denominator": 65536
+      },
+      "exact_continuous_r": "1/3",
+      "exact_quantized_r": "87381/262144",
+      "exact_continuous_joint_likelihood": "1/54",
+      "expected_relation": "quantized likelihood < continuous likelihood; retain numeric signed difference"
+    }
+  },
+  "static_operation_budget": {
+    "groups": 8,
+    "e_step_cases": 13,
+    "maximum_episode_length": 6,
+    "maximum_episodes_in_one_case": 2,
+    "old_parameter_hidden_path_terms": 300,
+    "new_parameter_hidden_path_terms": 300,
+    "quantization_counterexample_path_terms": 24,
+    "total_hidden_path_terms": 624,
+    "random_draws": 0,
+    "training_fits": 0,
+    "original_actor_calls": 0
+  },
+  "failure_rule": "Keep every actual case, exact values and failure; stop after the frozen bounded run. No new seeds, altered tolerance, extra posterior options or automatic rerun.",
+  "execution": "A source-reviewed single-use outer and independent reference source are still required; this plan has not run."
+}

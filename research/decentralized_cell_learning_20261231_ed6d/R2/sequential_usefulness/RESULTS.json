@@ -1,0 +1,354 @@
+{
+  "database_writes": 0,
+  "groups": [
+    {
+      "adaptive_uncapped_asymptotic_log_growth_lower_bound": [
+        1,
+        400000000
+      ],
+      "empirical_or_finite_cap_growth_claim": false,
+      "fixed_rows": [
+        {
+          "bet": [
+            1,
+            2
+          ],
+          "expected_log_growth_upper_bound": [
+            -1249,
+            10000
+          ]
+        },
+        {
+          "bet": [
+            1,
+            4
+          ],
+          "expected_log_growth_upper_bound": [
+            -39,
+            1250
+          ]
+        },
+        {
+          "bet": [
+            1,
+            8
+          ],
+          "expected_log_growth_upper_bound": [
+            -623,
+            80000
+          ]
+        },
+        {
+          "bet": [
+            1,
+            16
+          ],
+          "expected_log_growth_upper_bound": [
+            -621,
+            320000
+          ]
+        },
+        {
+          "bet": [
+            1,
+            32
+          ],
+          "expected_log_growth_upper_bound": [
+            -617,
+            1280000
+          ]
+        },
+        {
+          "bet": [
+            1,
+            64
+          ],
+          "expected_log_growth_upper_bound": [
+            -609,
+            5120000
+          ]
+        },
+        {
+          "bet": [
+            1,
+            128
+          ],
+          "expected_log_growth_upper_bound": [
+            -593,
+            20480000
+          ]
+        }
+      ],
+      "id": "weak_positive_mean_all_seven_fixed_bets_have_negative_log_growth_bound",
+      "iid_score_law": {
+        "minus_one_probability": [
+          9999,
+          20000
+        ],
+        "plus_one_probability": [
+          10001,
+          20000
+        ]
+      },
+      "passed": true
+    },
+    {
+      "claim_actual_random_histories_cannot_cross_by_4096": false,
+      "constructed_history_only": true,
+      "id": "predictable_dyadic_floor_and_its_limit",
+      "passed": true,
+      "rows": [
+        {
+          "bet": [
+            0,
+            1
+          ],
+          "constructed_score_sum": [
+            0,
+            1
+          ],
+          "denominator": 2,
+          "previous_count": 0,
+          "rounding_error": null
+        },
+        {
+          "bet": [
+            0,
+            1
+          ],
+          "constructed_score_sum": [
+            1,
+            500
+          ],
+          "denominator": 32,
+          "previous_count": 20,
+          "rounding_error": [
+            1,
+            20000
+          ]
+        },
+        {
+          "bet": [
+            0,
+            1
+          ],
+          "constructed_score_sum": [
+            256,
+            625
+          ],
+          "denominator": 8192,
+          "previous_count": 4096,
+          "rounding_error": [
+            1,
+            20000
+          ]
+        },
+        {
+          "bet": [
+            1,
+            32768
+          ],
+          "constructed_score_sum": [
+            2,
+            1
+          ],
+          "denominator": 32768,
+          "previous_count": 20000,
+          "rounding_error": [
+            399,
+            20480000
+          ]
+        },
+        {
+          "bet": [
+            13,
+            262144
+          ],
+          "constructed_score_sum": [
+            100,
+            1
+          ],
+          "denominator": 1048576,
+          "previous_count": 1000000,
+          "rounding_error": [
+            67,
+            163840000
+          ]
+        }
+      ]
+    },
+    {
+      "alpha": [
+        1,
+        40
+      ],
+      "beta": [
+        1,
+        20
+      ],
+      "exp_3_partial_lower": [
+        7205850259,
+        358758400
+      ],
+      "exp_6_partial_lower": [
+        2822867,
+        7007
+      ],
+      "failure_of_sufficient_bound_is_not_empirical_power_failure": true,
+      "fixed_bet": [
+        1,
+        32
+      ],
+      "id": "finite_sample_sufficient_power_bound_at_4096_and_16384",
+      "mean_lower_bound": [
+        1,
+        16
+      ],
+      "passed": true,
+      "rows": [
+        {
+          "clusters": 4096,
+          "fixed_account_log_capital_lower": [
+            -29,
+            32
+          ],
+          "sqrt_upper": 157,
+          "sufficient_for_mixture_threshold": false
+        },
+        {
+          "clusters": 16384,
+          "fixed_account_log_capital_lower": [
+            99,
+            16
+          ],
+          "sqrt_upper": 314,
+          "sufficient_for_mixture_threshold": true
+        }
+      ],
+      "source_cap_changed": false
+    },
+    {
+      "alternative_sign_mean": [
+        1,
+        10000
+      ],
+      "any_valid_test_power_upper": [
+        28201,
+        1000000
+      ],
+      "clusters": 4096,
+      "exact_analytic_upper_bound_not_a_simulation": true,
+      "id": "any_valid_4096_cluster_test_has_low_power_for_the_frozen_weak_alternative",
+      "likelihood_ratio_variance_upper": [
+        16,
+        390609
+      ],
+      "null_rejection_probability_upper": [
+        1,
+        40
+      ],
+      "null_sign_mean": [
+        0,
+        1
+      ],
+      "passed": true,
+      "total_variation_upper": [
+        3201,
+        1000000
+      ]
+    },
+    {
+      "allocated_64": [
+        16,
+        325
+      ],
+      "allocations": [
+        {
+          "alpha": [
+            1,
+            40
+          ],
+          "ordinal": 1
+        },
+        {
+          "alpha": [
+            1,
+            120
+          ],
+          "ordinal": 2
+        },
+        {
+          "alpha": [
+            1,
+            1440
+          ],
+          "ordinal": 8
+        },
+        {
+          "alpha": [
+            1,
+            83200
+          ],
+          "ordinal": 64
+        },
+        {
+          "alpha": [
+            1,
+            20000020000000
+          ],
+          "ordinal": 1000000
+        }
+      ],
+      "eight_independent_exact_alpha_tests_union_probability": [
+        1201590739519,
+        6553600000000
+      ],
+      "global_risk_owner_implemented": false,
+      "id": "candidate_alpha_budget_and_independent_restart_non_equivalence",
+      "passed": true,
+      "restart_probability_is_a_statistical_example_not_a_ledger_execution": true
+    },
+    {
+      "combined_mean": [
+        -2,
+        3
+      ],
+      "early_capital": [
+        3486784401,
+        1048576
+      ],
+      "early_count": 20,
+      "early_score": [
+        1,
+        1
+      ],
+      "fixed_bet": [
+        1,
+        2
+      ],
+      "future_distribution_stability_established": false,
+      "id": "past_crossing_does_not_establish_future_positive_mean",
+      "later_count": 100,
+      "later_score": [
+        -1,
+        1
+      ],
+      "not_a_counterexample_to_the_conditional_null_theorem": true,
+      "passed": true,
+      "threshold": [
+        40,
+        1
+      ]
+    }
+  ],
+  "groups_passed": 6,
+  "model_calls": 0,
+  "new_cluster_observations": 0,
+  "production_usefulness_proven": false,
+  "program_sha256": "d908ee3fd4ca7b972a7f6d3ec1b3a086bde2db8918b1ab71df36c6573ddf9d19",
+  "protocol_sha256": "5f857446dcd84a8f7b7293ac0050865438f7bacb53f598579c884742f69efd04",
+  "schema": "hepta-sequential-usefulness-growth-result-v1",
+  "source_executions": 0,
+  "source_sha256": "43176e0abee08ff01d51229e953e1002384d0f198809112c60f1bea90d8af42d",
+  "training_runs": 0
+}

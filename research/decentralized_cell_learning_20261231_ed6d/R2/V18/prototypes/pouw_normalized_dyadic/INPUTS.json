@@ -1,0 +1,1669 @@
+{
+  "schema": "ed6d.dyadic.inputs.v1",
+  "normalizers": [
+    {
+      "id": "unit",
+      "m": 134217728,
+      "e": -27,
+      "a": 1,
+      "d": 1,
+      "expected_k": 0,
+      "zero": false
+    },
+    {
+      "id": "generic_k_minus33",
+      "m": 134217728,
+      "e": -27,
+      "a": 1,
+      "d": 8589934592,
+      "expected_k": -33,
+      "zero": false
+    },
+    {
+      "id": "factor_two",
+      "m": 134217728,
+      "e": -27,
+      "a": 2,
+      "d": 1,
+      "expected_k": 1,
+      "zero": false
+    },
+    {
+      "id": "tiny_remainder",
+      "m": 134217731,
+      "e": -500,
+      "a": 1,
+      "d": 8589934591,
+      "expected_k": -33,
+      "zero": false
+    },
+    {
+      "id": "three_halves",
+      "m": 134217728,
+      "e": -27,
+      "a": 3,
+      "d": 2,
+      "expected_k": 0,
+      "zero": false
+    },
+    {
+      "id": "below_power",
+      "m": 268435455,
+      "e": -27,
+      "a": 1,
+      "d": 2,
+      "expected_k": -1,
+      "zero": false
+    },
+    {
+      "id": "half_round",
+      "m": 134217728,
+      "e": -27,
+      "a": 268435457,
+      "d": 268435456,
+      "expected_k": 0,
+      "zero": false
+    },
+    {
+      "id": "five_thirds",
+      "m": 134217729,
+      "e": -27,
+      "a": 5,
+      "d": 3,
+      "expected_k": 0,
+      "zero": false
+    },
+    {
+      "id": "largest_safe_product",
+      "m": 268435455,
+      "e": -27,
+      "a": 17179869184,
+      "d": 8589934592,
+      "expected_k": 1,
+      "zero": false
+    },
+    {
+      "id": "exponent_floor_exact",
+      "m": 134217728,
+      "e": -4611686018427387871,
+      "a": 1,
+      "d": 8589934592,
+      "expected_k": -33,
+      "zero": false
+    },
+    {
+      "id": "exponent_floor_unit",
+      "m": 134217728,
+      "e": -4611686018427387904,
+      "a": 1,
+      "d": 1,
+      "expected_k": 0,
+      "zero": false
+    },
+    {
+      "id": "exponent_upper_exact",
+      "m": 134217728,
+      "e": 9223372036854775806,
+      "a": 2,
+      "d": 1,
+      "expected_k": 1,
+      "zero": false
+    },
+    {
+      "id": "true_zero_factor",
+      "m": 134217728,
+      "e": -27,
+      "a": 0,
+      "d": 1,
+      "expected_k": null,
+      "zero": false
+    },
+    {
+      "id": "absorbed_zero",
+      "m": 0,
+      "e": 0,
+      "a": 2,
+      "d": 1,
+      "expected_k": null,
+      "zero": true
+    }
+  ],
+  "score_patterns": [
+    {
+      "id": "zero_gain_neutral",
+      "z": 0,
+      "r": 0
+    },
+    {
+      "id": "negative",
+      "z": -65536,
+      "r": 0
+    },
+    {
+      "id": "positive",
+      "z": 65536,
+      "r": 0
+    },
+    {
+      "id": "max_gain_negative",
+      "z": -65536,
+      "r": 65536
+    },
+    {
+      "id": "reachable_k_minus17",
+      "z": -65535,
+      "r": 65536
+    },
+    {
+      "id": "max_gain_mid",
+      "z": 0,
+      "r": 65536
+    },
+    {
+      "id": "max_gain_neutral",
+      "z": 65536,
+      "r": 65536
+    },
+    {
+      "id": "fractional_score",
+      "z": 12345,
+      "r": 2345
+    }
+  ],
+  "readouts": [
+    {
+      "id": "initial",
+      "m": 134217728,
+      "e": -27,
+      "zero": false,
+      "expected": 1048576
+    },
+    {
+      "id": "subunit",
+      "m": 134217728,
+      "e": -48,
+      "zero": false,
+      "expected": 0
+    },
+    {
+      "id": "just_below_read_unit",
+      "m": 268435455,
+      "e": -48,
+      "zero": false,
+      "expected": 0
+    },
+    {
+      "id": "read_unit",
+      "m": 134217728,
+      "e": -47,
+      "zero": false,
+      "expected": 1
+    },
+    {
+      "id": "largest_left_shift",
+      "m": 134217728,
+      "e": -6,
+      "zero": false,
+      "expected": 2199023255552
+    },
+    {
+      "id": "largest_component",
+      "m": 268435455,
+      "e": -6,
+      "zero": false,
+      "expected": 4398046494720
+    },
+    {
+      "id": "deep_exponent",
+      "m": 134217728,
+      "e": -4611686018427387904,
+      "zero": false,
+      "expected": 0
+    },
+    {
+      "id": "zero",
+      "m": 0,
+      "e": 0,
+      "zero": true,
+      "expected": 0
+    }
+  ],
+  "mixtures": [
+    {
+      "id": "exact_threshold",
+      "trial": 64,
+      "states": [
+        {
+          "m": 191692800,
+          "e": -7,
+          "zero": false
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        }
+      ],
+      "expected": true
+    },
+    {
+      "id": "below_threshold",
+      "trial": 64,
+      "states": [
+        {
+          "m": 191692799,
+          "e": -7,
+          "zero": false
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        }
+      ],
+      "expected": false
+    },
+    {
+      "id": "downward_readout_rejects_exact_raw_threshold",
+      "trial": 64,
+      "states": [
+        {
+          "m": 191692799,
+          "e": -7,
+          "zero": false
+        },
+        {
+          "m": 268419072,
+          "e": -35,
+          "zero": false
+        },
+        {
+          "m": 134217728,
+          "e": -48,
+          "zero": false
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        }
+      ],
+      "expected": false
+    },
+    {
+      "id": "above_threshold",
+      "trial": 64,
+      "states": [
+        {
+          "m": 191692801,
+          "e": -7,
+          "zero": false
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        },
+        {
+          "m": 0,
+          "e": 0,
+          "zero": true
+        }
+      ],
+      "expected": true
+    }
+  ],
+  "streams": [
+    {
+      "id": "positive_trial1",
+      "trial": 1,
+      "r": 0,
+      "limit": 32,
+      "scores": [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ],
+      "expected_status": "accepted"
+    },
+    {
+      "id": "positive_trial64",
+      "trial": 64,
+      "r": 0,
+      "limit": 64,
+      "scores": [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ],
+      "expected_status": "accepted"
+    },
+    {
+      "id": "negative_64",
+      "trial": 64,
+      "r": 0,
+      "limit": 64,
+      "scores": [
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536
+      ],
+      "expected_status": "budget_exhausted"
+    },
+    {
+      "id": "neutral_32",
+      "trial": 17,
+      "r": 0,
+      "limit": 32,
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_status": "budget_exhausted"
+    },
+    {
+      "id": "negative49_recovery",
+      "trial": 1,
+      "r": 0,
+      "limit": 177,
+      "scores": [
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        -65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ],
+      "expected_status": "accepted"
+    },
+    {
+      "id": "alternating_64",
+      "trial": 64,
+      "r": 0,
+      "limit": 64,
+      "scores": [
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536,
+        -65536,
+        65536
+      ],
+      "expected_status": "budget_exhausted"
+    },
+    {
+      "id": "max_gain_neutral8",
+      "trial": 64,
+      "r": 65536,
+      "limit": 8,
+      "scores": [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ],
+      "expected_status": "budget_exhausted"
+    },
+    {
+      "id": "mixed16",
+      "trial": 64,
+      "r": 1,
+      "limit": 16,
+      "scores": [
+        -65535,
+        65536,
+        0,
+        12345,
+        -65535,
+        65536,
+        0,
+        12345,
+        -65535,
+        65536,
+        0,
+        12345,
+        -65535,
+        65536,
+        0,
+        12345
+      ],
+      "expected_status": "budget_exhausted"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "low_m",
+      "kind": "normalize",
+      "args": {
+        "m": 134217727,
+        "e": -27,
+        "a": 1,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "mantissa"
+    },
+    {
+      "id": "high_m",
+      "kind": "normalize",
+      "args": {
+        "m": 268435456,
+        "e": -27,
+        "a": 1,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "mantissa"
+    },
+    {
+      "id": "bool_m",
+      "kind": "normalize",
+      "args": {
+        "m": true,
+        "e": -27,
+        "a": 1,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "mantissa"
+    },
+    {
+      "id": "low_e",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -4611686018427387905,
+        "a": 1,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "exponent"
+    },
+    {
+      "id": "high_e",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": 9223372036854775808,
+        "a": 1,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "exponent"
+    },
+    {
+      "id": "negative_a",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -27,
+        "a": -1,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "numerator"
+    },
+    {
+      "id": "large_a",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -27,
+        "a": 3,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "numerator"
+    },
+    {
+      "id": "bool_a",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -27,
+        "a": true,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "numerator"
+    },
+    {
+      "id": "zero_d",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -27,
+        "a": 1,
+        "d": 0,
+        "zero": false
+      },
+      "expected_code": "denominator"
+    },
+    {
+      "id": "large_d",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -27,
+        "a": 1,
+        "d": 8589934593,
+        "zero": false
+      },
+      "expected_code": "denominator"
+    },
+    {
+      "id": "bool_d",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -27,
+        "a": 1,
+        "d": true,
+        "zero": false
+      },
+      "expected_code": "denominator"
+    },
+    {
+      "id": "floor_exhausted",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": -4611686018427387904,
+        "a": 1,
+        "d": 8589934592,
+        "zero": false
+      },
+      "expected_code": "exponent_floor"
+    },
+    {
+      "id": "upper_overflow",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": 9223372036854775807,
+        "a": 2,
+        "d": 1,
+        "zero": false
+      },
+      "expected_code": "i64_intermediate"
+    },
+    {
+      "id": "bad_zero",
+      "kind": "normalize",
+      "args": {
+        "m": 134217728,
+        "e": 0,
+        "a": 1,
+        "d": 1,
+        "zero": true
+      },
+      "expected_code": "zero_encoding"
+    },
+    {
+      "id": "low_score",
+      "kind": "factor",
+      "args": {
+        "z": -65537,
+        "r": 0,
+        "b": 1
+      },
+      "expected_code": "score"
+    },
+    {
+      "id": "high_score",
+      "kind": "factor",
+      "args": {
+        "z": 65537,
+        "r": 0,
+        "b": 1
+      },
+      "expected_code": "score"
+    },
+    {
+      "id": "bool_score",
+      "kind": "factor",
+      "args": {
+        "z": true,
+        "r": 0,
+        "b": 1
+      },
+      "expected_code": "score"
+    },
+    {
+      "id": "low_gain",
+      "kind": "factor",
+      "args": {
+        "z": 0,
+        "r": -1,
+        "b": 1
+      },
+      "expected_code": "gain"
+    },
+    {
+      "id": "high_gain",
+      "kind": "factor",
+      "args": {
+        "z": 0,
+        "r": 65537,
+        "b": 1
+      },
+      "expected_code": "gain"
+    },
+    {
+      "id": "low_bet",
+      "kind": "factor",
+      "args": {
+        "z": 0,
+        "r": 0,
+        "b": -1
+      },
+      "expected_code": "bet"
+    },
+    {
+      "id": "high_bet",
+      "kind": "factor",
+      "args": {
+        "z": 0,
+        "r": 0,
+        "b": 65537
+      },
+      "expected_code": "bet"
+    },
+    {
+      "id": "float_bet",
+      "kind": "factor",
+      "args": {
+        "z": 0,
+        "r": 0,
+        "b": 1.0
+      },
+      "expected_code": "bet"
+    },
+    {
+      "id": "readout_large_exponent",
+      "kind": "readout",
+      "args": {
+        "m": 134217728,
+        "e": -5,
+        "zero": false
+      },
+      "expected_code": "readout_exponent"
+    },
+    {
+      "id": "limit_zero",
+      "kind": "budget",
+      "args": {
+        "n": 0,
+        "limit": 0
+      },
+      "expected_code": "step_limit"
+    },
+    {
+      "id": "limit_exceeds_i64_budget",
+      "kind": "budget",
+      "args": {
+        "n": 0,
+        "limit": 139748061164466300
+      },
+      "expected_code": "step_limit"
+    },
+    {
+      "id": "negative_count",
+      "kind": "budget",
+      "args": {
+        "n": -1,
+        "limit": 1
+      },
+      "expected_code": "step_count"
+    },
+    {
+      "id": "count_after_limit",
+      "kind": "budget",
+      "args": {
+        "n": 2,
+        "limit": 1
+      },
+      "expected_code": "step_count"
+    },
+    {
+      "id": "trial_zero",
+      "kind": "threshold",
+      "args": {
+        "trial": 0
+      },
+      "expected_code": "trial"
+    },
+    {
+      "id": "trial65",
+      "kind": "threshold",
+      "args": {
+        "trial": 65
+      },
+      "expected_code": "trial"
+    },
+    {
+      "id": "bool_trial",
+      "kind": "threshold",
+      "args": {
+        "trial": true
+      },
+      "expected_code": "trial"
+    },
+    {
+      "id": "mix_short",
+      "kind": "mixture",
+      "args": {
+        "trial": 64,
+        "states": [
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          },
+          {
+            "m": 0,
+            "e": 0,
+            "zero": true
+          }
+        ]
+      },
+      "expected_code": "mixture_shape"
+    },
+    {
+      "id": "mix_aggregate_too_large",
+      "kind": "mixture",
+      "args": {
+        "trial": 64,
+        "states": [
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          },
+          {
+            "m": 268435455,
+            "e": -6,
+            "zero": false
+          }
+        ]
+      },
+      "expected_code": "mixture_bound"
+    }
+  ],
+  "negative_half_prefix_steps": 256,
+  "scope": "Frozen synthetic finite controls; no random draw, real task or owner evidence"
+}

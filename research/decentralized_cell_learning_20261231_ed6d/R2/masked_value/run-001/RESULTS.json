@@ -1,0 +1,468 @@
+{
+  "experiment_class": "synthetic_exact_fraction_selected_action_value_controls",
+  "rational_encoding": "Fraction strings; count fields remain JSON integers",
+  "external_data_read": false,
+  "model_or_bp_executed": false,
+  "production_rust_or_dense_v1_changed": false,
+  "source_sha256": {
+    "masked_value_reference.py": "e760d06f091686efd90630020211bc46005267fe3835dded954cb61acddf2b4c",
+    "run_controls.py": "f287b52a26b1a3424c54332327785a73adc4434ce466c3f701a64a3fc8ad5f78"
+  },
+  "python": "3.12.16",
+  "selective_counterexample": {
+    "synthetic_rows": 100,
+    "h": [
+      "1"
+    ],
+    "ridge": "1",
+    "moments": {
+      "A": {
+        "selected_count": 90,
+        "observed_count": 90,
+        "gram": [
+          [
+            "90"
+          ]
+        ],
+        "rhs": [
+          "90"
+        ],
+        "target_energy": "90"
+      },
+      "B": {
+        "selected_count": 10,
+        "observed_count": 10,
+        "gram": [
+          [
+            "10"
+          ]
+        ],
+        "rhs": [
+          "20"
+        ],
+        "target_energy": "40"
+      },
+      "C": {
+        "selected_count": 0,
+        "observed_count": 0,
+        "gram": [
+          [
+            "0"
+          ]
+        ],
+        "rhs": [
+          "0"
+        ],
+        "target_energy": "0"
+      }
+    },
+    "masked_fit": {
+      "A": {
+        "status": "fit_to_observed_outcomes",
+        "observed_count": 90,
+        "weights": [
+          "90/91"
+        ]
+      },
+      "B": {
+        "status": "fit_to_observed_outcomes",
+        "observed_count": 10,
+        "weights": [
+          "20/11"
+        ]
+      },
+      "C": {
+        "status": "unlearned_no_observed_outcomes",
+        "observed_count": 0,
+        "weights": null
+      }
+    },
+    "masked_ranking": [
+      "B",
+      "A"
+    ],
+    "incorrect_zero_filled_fit": {
+      "A": [
+        "90/101"
+      ],
+      "B": [
+        "20/101"
+      ]
+    },
+    "incorrect_ranking": [
+      "A",
+      "B"
+    ],
+    "conditional_empirical_rewards": {
+      "A": "1",
+      "B": "2"
+    }
+  },
+  "centralized_sharded_objective": {
+    "contract": {
+      "representation_id": "synthetic.frozen-affine-h.v1",
+      "feature_units": [
+        "dimensionless",
+        "dimensionless"
+      ],
+      "outcome_unit": "reward-unit",
+      "actions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "ridge": "3/2",
+      "prior": [
+        [
+          "1/3",
+          "-1/2"
+        ],
+        [
+          "-1/4",
+          "2/3"
+        ],
+        [
+          "2",
+          "-1"
+        ]
+      ]
+    },
+    "raw_synthetic_rows": [
+      {
+        "event_id": "affine-0",
+        "selected_action": "A",
+        "features": [
+          "1",
+          "-2"
+        ],
+        "outcome": "-1"
+      },
+      {
+        "event_id": "affine-1",
+        "selected_action": "B",
+        "features": [
+          "1",
+          "-1"
+        ],
+        "outcome": "3"
+      },
+      {
+        "event_id": "affine-2",
+        "selected_action": "A",
+        "features": [
+          "1",
+          "0"
+        ],
+        "outcome": "1"
+      },
+      {
+        "event_id": "affine-3",
+        "selected_action": "B",
+        "features": [
+          "1",
+          "1"
+        ],
+        "outcome": "-1"
+      },
+      {
+        "event_id": "affine-4",
+        "selected_action": "A",
+        "features": [
+          "1",
+          "3"
+        ],
+        "outcome": "4"
+      },
+      {
+        "event_id": "affine-5",
+        "selected_action": "B",
+        "features": [
+          "1",
+          "2"
+        ],
+        "outcome": "-5/2"
+      },
+      {
+        "event_id": "affine-6",
+        "selected_action": "A",
+        "features": [
+          "1",
+          "-1"
+        ],
+        "outcome": "0"
+      },
+      {
+        "event_id": "affine-7",
+        "selected_action": "A",
+        "features": [
+          "1",
+          "5"
+        ],
+        "outcome": null
+      },
+      {
+        "event_id": "affine-8",
+        "selected_action": "C",
+        "features": [
+          "1",
+          "1"
+        ],
+        "outcome": null
+      }
+    ],
+    "shards": [
+      [
+        "affine-0",
+        "affine-3",
+        "affine-6"
+      ],
+      [
+        "affine-1",
+        "affine-4",
+        "affine-7"
+      ],
+      [
+        "affine-2",
+        "affine-5",
+        "affine-8"
+      ]
+    ],
+    "central_moments": {
+      "A": {
+        "selected_count": 5,
+        "observed_count": 4,
+        "gram": [
+          [
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "14"
+          ]
+        ],
+        "rhs": [
+          "4",
+          "14"
+        ],
+        "target_energy": "18"
+      },
+      "B": {
+        "selected_count": 3,
+        "observed_count": 3,
+        "gram": [
+          [
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "6"
+          ]
+        ],
+        "rhs": [
+          "-1/2",
+          "-9"
+        ],
+        "target_energy": "65/4"
+      },
+      "C": {
+        "selected_count": 1,
+        "observed_count": 0,
+        "gram": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "rhs": [
+          "0",
+          "0"
+        ],
+        "target_energy": "0"
+      }
+    },
+    "exact_merge_permutations_checked": 6,
+    "associativity_and_empty_shard_checked": true,
+    "fits": {
+      "A": {
+        "status": "fit_to_observed_outcomes",
+        "observed_count": 4,
+        "weights": [
+          "9/11",
+          "53/62"
+        ]
+      },
+      "B": {
+        "status": "fit_to_observed_outcomes",
+        "observed_count": 3,
+        "weights": [
+          "151/476",
+          "-137/119"
+        ]
+      },
+      "C": {
+        "status": "unlearned_no_observed_outcomes",
+        "observed_count": 0,
+        "weights": null
+      }
+    },
+    "absolute_objectives": {
+      "A": {
+        "at_fit_or_unlearned_prior": "7229/2046",
+        "at_fixed_probe": "5207/288"
+      },
+      "B": {
+        "at_fit_or_unlearned_prior": "46141/5712",
+        "at_fixed_probe": "30613/2400"
+      },
+      "C": {
+        "at_fit_or_unlearned_prior": "0",
+        "at_fixed_probe": "15/2"
+      }
+    },
+    "raw_row_and_moment_objectives_equal_at_fit_and_probe": true,
+    "incorrect_sum_of_three_regularized_normal_equations": {
+      "A": [
+        "11/17",
+        "47/74"
+      ],
+      "B": [
+        "-81/1196",
+        "-167/299"
+      ]
+    },
+    "prior_added_once_in_correct_solver": true
+  },
+  "missing_outcome_and_observed_zero": {
+    "rows": [
+      {
+        "event_id": "missing-A",
+        "selected_action": "A",
+        "features": [
+          "1"
+        ],
+        "outcome": null
+      },
+      {
+        "event_id": "observed-zero-A",
+        "selected_action": "A",
+        "features": [
+          "1"
+        ],
+        "outcome": "0"
+      },
+      {
+        "event_id": "missing-B",
+        "selected_action": "B",
+        "features": [
+          "1"
+        ],
+        "outcome": null
+      }
+    ],
+    "moments": {
+      "A": {
+        "selected_count": 2,
+        "observed_count": 1,
+        "gram": [
+          [
+            "1"
+          ]
+        ],
+        "rhs": [
+          "0"
+        ],
+        "target_energy": "0"
+      },
+      "B": {
+        "selected_count": 1,
+        "observed_count": 0,
+        "gram": [
+          [
+            "0"
+          ]
+        ],
+        "rhs": [
+          "0"
+        ],
+        "target_energy": "0"
+      },
+      "C": {
+        "selected_count": 0,
+        "observed_count": 0,
+        "gram": [
+          [
+            "0"
+          ]
+        ],
+        "rhs": [
+          "0"
+        ],
+        "target_energy": "0"
+      }
+    },
+    "fits": {
+      "A": {
+        "status": "fit_to_observed_outcomes",
+        "observed_count": 1,
+        "weights": [
+          "3/2"
+        ]
+      },
+      "B": {
+        "status": "unlearned_no_observed_outcomes",
+        "observed_count": 0,
+        "weights": null
+      },
+      "C": {
+        "status": "unlearned_no_observed_outcomes",
+        "observed_count": 0,
+        "weights": null
+      }
+    }
+  },
+  "target_energy_necessity": {
+    "same_gram_rhs_count_and_fit": true,
+    "target_energies": [
+      "4",
+      "2"
+    ],
+    "fit": [
+      "2/3"
+    ],
+    "absolute_objectives": [
+      "8/3",
+      "2/3"
+    ]
+  },
+  "rejections": {
+    "duplicate_rejections": {
+      "inside_shard": "empty or duplicate event identity",
+      "across_shards": "overlapping event identities",
+      "missing_outcome_event_replayed": "overlapping event identities",
+      "same_id_changed_outcome": "overlapping event identities"
+    },
+    "contract_rejections": {
+      "representation": "frozen representation/unit/action/prior contract mismatch",
+      "feature_units": "frozen representation/unit/action/prior contract mismatch",
+      "outcome_units": "frozen representation/unit/action/prior contract mismatch",
+      "prior": "frozen representation/unit/action/prior contract mismatch",
+      "ridge": "frozen representation/unit/action/prior contract mismatch",
+      "action_order": "frozen representation/unit/action/prior contract mismatch",
+      "width": "frozen representation/unit/action/prior contract mismatch"
+    },
+    "invalid_row_rejections": {
+      "unknown_action": "selected action is outside the contract",
+      "feature_width": "vector width/type mismatch",
+      "inexact_float_outcome": "only exact int/Fraction inputs are accepted"
+    },
+    "inputs_unchanged_after_rejection": true
+  },
+  "all_controls_passed": true,
+  "elapsed_seconds_inside_script": 0.00575409200246213
+}

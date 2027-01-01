@@ -1,0 +1,53 @@
+[
+  {
+    "name": "sparse-checkout-focused",
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "scripts",
+      "config",
+      "trillionnium",
+      "docs/development",
+      "docs/security"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "populate-new-worktree",
+    "argv": [
+      "git",
+      "read-tree",
+      "-mu",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "preflight-after-population",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "initial-populated-status",
+    "argv": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0
+  },
+  {
+    "name": "initial-populated-identity",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "HEAD^{tree}"
+    ],
+    "returncode": 0
+  }
+]

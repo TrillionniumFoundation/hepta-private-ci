@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.latest-a884.incremental-review.v1",
+  "commit": "a884f135ec66e39cb191aa7ca4790d348af0cab0",
+  "base": "03a87690ba42eeaea82d5db907806a641bb57f43",
+  "commits": 83,
+  "compare_files_returned": 300,
+  "compare_files_used_as_complete_inventory": false,
+  "inventory": {
+    "schema": "hepta.full-recursive-inventory.v1",
+    "commit": "a884f135ec66e39cb191aa7ca4790d348af0cab0",
+    "root_tree": "d37076842e5c1b5d1f2634cc5b244554e26c2041",
+    "prior_commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "entries": 51914,
+    "blob_files": 44500,
+    "tree_entries": 7414,
+    "logical_blob_bytes": 1082859020,
+    "gitlinks": 0,
+    "unique_trees": 6695,
+    "tree_paths_verified": 7415,
+    "tree_hash_mismatches": 0,
+    "query_count": 13,
+    "all_query_truncated_false": true,
+    "delta_entries": 1264,
+    "delta_blob_entries": 958,
+    "full_jsonl_bytes": 10371096,
+    "full_jsonl_sha256": "4455cc3ccb801c887967344f5958be9eeda4570350190aaab2d66b7019b99868",
+    "gzip_bytes": 1903171,
+    "gzip_sha256": "6bca449f60cb62205879a393347e6ad200b10613f6590c6b95c7b1f73736bcb8",
+    "reconstruction_wall_ns": 1716582131,
+    "full_source_contents_read": false,
+    "scientific_execution": 0
+  },
+  "inventory_evidence": {
+    "MANIFEST.json": {
+      "bytes": 885,
+      "sha256": "835ad1d6e0ccab824d78b7d530e38420178641fca4bd4bd09cca722e92121f34"
+    },
+    "DELTA_FROM_03.json": {
+      "bytes": 692142,
+      "sha256": "e9a8939d975e8720674183bd60215103de5f49399ac40762524f850249829086"
+    },
+    "TREE_HASH_PROOF.json": {
+      "bytes": 1518998,
+      "sha256": "ceeb88c875553f84edaa182329ca7fe63420884d529b4051e7dcff2f5bbffe73"
+    },
+    "TREE_QUERIES.json": {
+      "bytes": 526230,
+      "sha256": "58cca8949235bcda49afffd4812eede40fb568c578c6614dc70730893dc6e759"
+    },
+    "reconstruct.py": {
+      "bytes": 5060,
+      "sha256": "620f0e8846b16ea9e4c73bc074b70a1cf22e3b3781c3398eed5944329d257bbd"
+    }
+  },
+  "production_change": {
+    "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+    "before_git_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f",
+    "after_git_blob": "515dfec7c198890178e1f4c65ed1effe0dfe77fe",
+    "added": 2,
+    "removed": 2,
+    "meaning": "equivalent PoisonError::into_inner method references"
+  },
+  "review_new_execution": {
+    "science": 0,
+    "model": 0,
+    "training": 0,
+    "rust": 0,
+    "ref_writes": 0,
+    "read_only_metadata_hash_reconstruction": true
+  },
+  "report": {
+    "equal": true,
+    "bytes": 8743,
+    "sha256": "cce61bbf1530615a81c3597ff910414d15600e57358a19941a0b0af9dd71e7bd",
+    "git_blob": "98e09bb4b0800c70b5a047f204ec7f4e9c2a36c9"
+  },
+  "rsi": {
+    "checks_passed": 46,
+    "source_hashes_equal_stdout": true,
+    "stdout_hash_equal_terminal": true,
+    "child_exit": 0,
+    "inner_seconds": 0.23765818399988348,
+    "outer_seconds": 0.432715430000826,
+    "new_agent_tasks": 0,
+    "native_hia_calls": 0,
+    "adoptions": 0,
+    "independence_verified_by_arithmetic": false,
+    "optional_stopping_supported": false,
+    "unlimited_RSI_established": false
+  },
+  "native_bridge_r2": {
+    "source_commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+    "job": "1a2cef85a16-13a23-6215",
+    "reference_step_limit": 10000000,
+    "observed_step_failure": 10000001,
+    "normally_completed_reference_cases": 0,
+    "candidate_reference_started": false,
+    "native_calls": 0,
+    "exit": 1,
+    "outer_seconds": 19.354855492,
+    "outer_timeout": false,
+    "explicit_service_journal_close_receipt": false,
+    "archive_personally_redownloaded": false
+  },
+  "ordinary_suites": [
+    {
+      "name": "robust9",
+      "passed": 9,
+      "unittest_seconds": 0.483,
+      "supervisor_seconds": 0.6946564649988431,
+      "terminal_git_blob": "ea6305e3f23f6b12b5ad2b20ed9014e136553ec7"
+    },
+    {
+      "name": "bridge11",
+      "passed": 11,
+      "unittest_seconds": 0.737,
+      "supervisor_seconds": 1.0480856249996577,
+      "terminal_git_blob": "e0f51cd326daa96a46b469767f17970bd4dd8742"
+    },
+    {
+      "name": "is12",
+      "passed": 12,
+      "unittest_seconds": 0.06,
+      "supervisor_seconds": 0.23573871899861842,
+      "terminal_git_blob": "bf3bfcd38bdd6538c7ed1d67ff51d688d4f199ca"
+    },
+    {
+      "name": "pstar8",
+      "passed": 8,
+      "unittest_seconds": 1.038,
+      "supervisor_seconds": 1.2877561540008173,
+      "terminal_git_blob": "26472ed8489be6b612e00f7e20ce77fbdd589eb0"
+    },
+    {
+      "name": "two-pass9",
+      "passed": 9,
+      "unittest_seconds": 0.453,
+      "supervisor_seconds": 0.6638787619995128,
+      "terminal_git_blob": "8a9d94dd1d87c1cfd9f53fd267ab30f860fa153f"
+    },
+    {
+      "name": "h36seven",
+      "passed": 7,
+      "unittest_seconds": 0.311,
+      "supervisor_seconds": 0.9262431280003511,
+      "terminal_git_blob": "ba1eac1ea2444b0657c7156219401a57eba25d03"
+    }
+  ],
+  "ordinary_boundaries": {
+    "methods_total": 56,
+    "new_model_calls": 0,
+    "new_training": 0,
+    "new_native_calls": 0,
+    "dynamic_aggregate_call_instrumentation": false,
+    "existing_work_counter_assertions_present": true,
+    "two_pass_static_work_upper": 78814264,
+    "full_h36_family_executed": false,
+    "full_h36_graph_optimized": false,
+    "benchmark_speedup_established": false,
+    "aggregate_cgroup_memory_enforcement_established": false
+  },
+  "historical_readout": {
+    "normal_git_blob": "7ca1e3d831ac591484ab963acafffa8af211f726",
+    "receipt_git_blob": "97d4e57c732b6453f43fa3902cc4a810592bc3dc",
+    "both_already_in_base_inventory": true,
+    "new_copy_is_new_science": false,
+    "normal_slots": 36,
+    "completed_modalities": [
+      "text",
+      "image",
+      "speech"
+    ],
+    "normal_neural_calls": 20,
+    "normal_events": 171,
+    "normal_dense_macs": 2532864,
+    "normal_output_bytes": 19536,
+    "normal_native_setup_launches": 1,
+    "full_qualification_ndu_invocations": 3,
+    "full_qualification_seconds": 13.712519341002917,
+    "full_exit": 0,
+    "whole_tree_memory_max_bytes": 2147483648,
+    "training_updates": 0,
+    "tail_recovery_coverage_complete": false,
+    "private_tensor_content_in_public_archive": false
+  },
+  "c1_format": {
+    "prior_fix_exit": 0,
+    "prior_wrapper_exit": 1,
+    "new_format_exit": 0,
+    "new_format_seconds": 3.3056909581646323,
+    "new_tests": 0,
+    "original_12_tested_bytes_unchanged": true,
+    "final_paths": 13,
+    "clean_main_integration_qualified": false
+  }
+}

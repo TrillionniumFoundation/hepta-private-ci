@@ -1,0 +1,111 @@
+{
+  "schema": "fixed-protobuf-cache012-actual-v1",
+  "source_blob": "36157c3377f392313543fc7eb27c6472277d9cc0",
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import pathlib,os,sys,json,hashlib,stat,time,subprocess,signal,resource,shutil\nroot=pathlib.Path(\"/Users/qianqi/hepta-zbus0752-d87-ed6d\")\nev=root/\"protobuf-rog-cache-transfer012\";os.umask(0o077)\ntotal=7036742;expected=\"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\"\nsource=\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/\"+expected+\"/file\"\nr={\"schema\":\"fixed-protobuf-verified-existing-cache-transfer012-v1\",\"source_host\":\"rog\",\"source_path\":source,\"source_version\":\"66306:28368573:7036742:1798777296364572869:1798777296366572864\",\"started_unix\":time.time(),\"external_downloads\":0,\"repository_writes\":0,\"cache_writes\":0,\"archive_execution\":0,\"retries\":0}\nchild=None\ndef ident(p):\n h=hashlib.sha256();n=0\n with p.open(\"rb\") as f:\n  while b:=f.read(1048576):h.update(b);n+=len(b)\n return {\"bytes\":n,\"sha256\":h.hexdigest()}\ndef limits():resource.setrlimit(resource.RLIMIT_FSIZE,(total,total))\ntry:\n st=root.lstat()\n if not stat.S_ISDIR(st.st_mode) or st.st_uid!=os.getuid():raise RuntimeError(\"owned task root required\")\n ev.mkdir(exist_ok=False)\n raw=sys.stdin.buffer.read(65537)\n if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=\"312ecdf6b5ed0a8ebe6a578b0bf6749f734d02e6435f3100c216a28df9196323\":raise RuntimeError(\"source evidence differs\")\n (ev/\"SOURCE_EVIDENCE.json\").write_bytes(raw)\n r[\"disk_before\"]=shutil.disk_usage(root)._asdict()\n if r[\"disk_before\"][\"free\"]<512*1024**2:raise RuntimeError(\"disk below512MiB\")\n tmp=ev/\"archive.download\";out=ev/\"protobuf-34.0.bazel.tar.gz\"\n argv=[\"/usr/bin/scp\",\"-q\",\"-oBatchMode=yes\",\"-oStrictHostKeyChecking=yes\",\"-oConnectTimeout=15\",\"rog-ts:\"+source,str(tmp)]\n r[\"argv\"]=argv;r[\"source_transport\"]=\"existing previously verified Mac SSH alias rog-ts\"\n t=time.monotonic();u0=resource.getrusage(resource.RUSAGE_CHILDREN)\n with (ev/\"scp.stdout\").open(\"xb\") as fo,(ev/\"scp.stderr\").open(\"xb\") as fe:\n  child=subprocess.Popen(argv,cwd=ev,stdin=subprocess.DEVNULL,stdout=fo,stderr=fe,start_new_session=True,preexec_fn=limits)\n  try:child.wait(timeout=180);timed=False\n  except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait();timed=True\n u1=resource.getrusage(resource.RUSAGE_CHILDREN);r[\"returncode\"]=child.returncode;r[\"timed_out\"]=timed;r[\"child_reaped\"]=child.returncode is not None;r[\"wall_seconds\"]=time.monotonic()-t;r[\"waited_child_user_cpu\"]=u1.ru_utime-u0.ru_utime;r[\"waited_child_system_cpu\"]=u1.ru_stime-u0.ru_stime\n r[\"scp_stdout\"]=ident(ev/\"scp.stdout\");r[\"scp_stderr\"]=ident(ev/\"scp.stderr\")\n if tmp.exists():r[\"actual\"]=ident(tmp)\n if child.returncode!=0 or timed:raise RuntimeError(\"existing-alias transfer failed\")\n st=tmp.lstat()\n if not stat.S_ISREG(st.st_mode) or st.st_uid!=os.getuid() or st.st_nlink!=1:raise RuntimeError(\"regular owned unique archive required\")\n if ident(tmp)!={\"bytes\":total,\"sha256\":expected}:raise RuntimeError(\"whole destination identity differs\")\n tmp.rename(out);out.chmod(0o400)\n r[\"verified_archive\"]={\"path\":str(out),**ident(out)};r[\"result\"]=\"verified_same_archive\"\nexcept BaseException as e:r[\"result\"]=\"failed\";r[\"error_type\"]=type(e).__name__;r[\"error\"]=str(e)\nfinally:\n if child is not None and child.poll() is None:\n  os.killpg(child.pid,signal.SIGKILL);child.wait();r[\"forced_final_cleanup\"]=True\nr[\"ended_unix\"]=time.time()\nif ev.exists():\n with (ev/\"RESULT.json\").open(\"x\") as f:f.write(json.dumps(r,indent=2)+\"\\n\")\nprint(json.dumps({\"result\":r[\"result\"],\"error\":r.get(\"error\"),\"artifact\":r.get(\"verified_archive\"),\"receipt\":str(ev/\"RESULT.json\")}),flush=True)\nsys.exit(0 if r[\"result\"]==\"verified_same_archive\" else 1)\n"
+    ],
+    "created_unix_ms": 1798806334713,
+    "cwd": "/Users/qianqi",
+    "env_keys": [],
+    "executable": "/opt/homebrew/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a2d1366cf9-5600-8df",
+    "idempotency_key": "hepta-fixed-protobuf-rog-cache-transfer012-ed6d",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2d1366cf9-5600-8df",
+    "request_digest": "5c8e8826b4b63d4bfab02a4054634218639787eca4495705c3aa4a16a6998cc9",
+    "request_fingerprint": 6669417798004260000,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2d1366cf9-5600-8df"
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798806335399,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2d1366cf9-5600-8df\",\n  \"launch_nonce\": \"986042650800955230d63a0311254c07\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 363,\n      \"stored\": 363\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "files": [
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/RESULT.json",
+      "sha256": "1f3f692f85022101c11a2830d21ba020cd48a3e482d38be4a643349c6230f692",
+      "size": 1910,
+      "text": "{\n  \"schema\": \"fixed-protobuf-verified-existing-cache-transfer012-v1\",\n  \"source_host\": \"rog\",\n  \"source_path\": \"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca/file\",\n  \"source_version\": \"66306:28368573:7036742:1798777296364572869:1798777296366572864\",\n  \"started_unix\": 1798806335.080665,\n  \"external_downloads\": 0,\n  \"repository_writes\": 0,\n  \"cache_writes\": 0,\n  \"archive_execution\": 0,\n  \"retries\": 0,\n  \"disk_before\": {\n    \"total\": 994610155520,\n    \"used\": 818204958720,\n    \"free\": 176405196800\n  },\n  \"argv\": [\n    \"/usr/bin/scp\",\n    \"-q\",\n    \"-oBatchMode=yes\",\n    \"-oStrictHostKeyChecking=yes\",\n    \"-oConnectTimeout=15\",\n    \"rog-ts:/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca/file\",\n    \"/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/archive.download\"\n  ],\n  \"source_transport\": \"existing previously verified Mac SSH alias rog-ts\",\n  \"returncode\": 0,\n  \"timed_out\": false,\n  \"child_reaped\": true,\n  \"wall_seconds\": 0.2580214999616146,\n  \"waited_child_user_cpu\": 0.0033369999999999997,\n  \"waited_child_system_cpu\": 0.008013,\n  \"scp_stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"scp_stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"actual\": {\n    \"bytes\": 7036742,\n    \"sha256\": \"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\"\n  },\n  \"verified_archive\": {\n    \"path\": \"/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/protobuf-34.0.bazel.tar.gz\",\n    \"bytes\": 7036742,\n    \"sha256\": \"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\"\n  },\n  \"result\": \"verified_same_archive\",\n  \"ended_unix\": 1798806335.3490849\n}\n",
+      "version": "16777232:914997022:1910:1798806335349273927:1798806335349273927"
+    },
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/scp.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "16777232:914997005:0:1798806335081306251:1798806335081306251"
+    },
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/scp.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "16777232:914997006:0:1798806335081335959:1798806335081335959"
+    },
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/SOURCE_EVIDENCE.json",
+      "sha256": "312ecdf6b5ed0a8ebe6a578b0bf6749f734d02e6435f3100c216a28df9196323",
+      "size": 1953,
+      "text": "{\n  \"schema\": \"fixed-protobuf-existing-donor-source-v1\",\n  \"fixed_module_lock_blob\": \"2fa19b3133a920b1f616368b021094c8b656383e\",\n  \"source_json\": {\n    \"source_json_blob\": \"3ed160e6d54916c5601f009b63c719e7dde552ba\",\n    \"source_json_sha256\": \"fc174b3d6215aa14197d1bd779f98bb72d9fd666ee5ec0d6bba6ae986baa4535\",\n    \"sha256\": \"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\",\n    \"url\": \"https://github.com/protocolbuffers/protobuf/releases/download/v34.0/protobuf-34.0.bazel.tar.gz\",\n    \"strip_prefix\": \"protobuf-34.0\",\n    \"content\": \"{\\n    \\\"integrity\\\": \\\"sha256-eOgZl7iaPxRBp9KV9cOd/oEIZvLndeARxLIlYYdX8Mo=\\\",\\n    \\\"strip_prefix\\\": \\\"protobuf-34.0\\\",\\n    \\\"url\\\": \\\"https://github.com/protocolbuffers/protobuf/releases/download/v34.0/protobuf-34.0.bazel.tar.gz\\\",\\n    \\\"patch_strip\\\": 1,\\n    \\\"patches\\\": {\\n        \\\"load.patch\\\": \\\"sha256-sQRSWsCAjaZ0HUT4jrEBDQiEu3CkOQ3K/FjYthcZv0k=\\\"\\n    },\\n    \\\"overlay\\\": {\\n        \\\"MODULE.bazel\\\": \\\"sha256-dOVBsLqHeBPaeGoRcH1OOUQzwVeEHVERo2vg1EuQeTE=\\\"\\n    }\\n}\\n\"\n  },\n  \"request\": {\n    \"host\": \"rog\",\n    \"path\": \"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca/file\"\n  },\n  \"response\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"metadata\\\":{\\\"acl_sha256\\\":\\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\",\\\"gid\\\":1000,\\\"link_count\\\":1,\\\"metadata_platform\\\":\\\"linux\\\",\\\"mode\\\":420,\\\"uid\\\":1000,\\\"xattr_names\\\":[],\\\"xattr_sha256\\\":{}},\\\"mode\\\":420,\\\"path\\\":\\\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca/file\\\",\\\"sha256\\\":\\\"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\\\",\\\"size\\\":7036742,\\\"version\\\":\\\"66306:28368573:7036742:1798777296364572869:1798777296366572864\\\"}\"\n      }\n    ],\n    \"structuredContent\": null,\n    \"isError\": false\n  }\n}\n",
+      "version": "16777232:914997004:1953:1798806335081265084:1798806335081265084"
+    }
+  ],
+  "source_before": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":420,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":420,\"path\":\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca/file\",\"sha256\":\"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\",\"size\":7036742,\"version\":\"66306:28368573:7036742:1798777296364572869:1798777296366572864\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_after": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":420,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":420,\"path\":\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca/file\",\"sha256\":\"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\",\"size\":7036742,\"version\":\"66306:28368573:7036742:1798777296364572869:1798777296366572864\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "destination": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":20,\"link_count\":1,\"metadata_platform\":\"darwin\",\"mode\":256,\"uid\":501,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":256,\"path\":\"/Users/qianqi/hepta-zbus0752-d87-ed6d/protobuf-rog-cache-transfer012/protobuf-34.0.bazel.tar.gz\",\"sha256\":\"78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca\",\"size\":7036742,\"version\":\"16777232:914997009:7036742:1798806335274921623:1798806335346042965\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "registry_pinning": {
+    "source_json_blob": "3ed160e6d54916c5601f009b63c719e7dde552ba",
+    "source_json_sha256": "fc174b3d6215aa14197d1bd779f98bb72d9fd666ee5ec0d6bba6ae986baa4535",
+    "sha256": "78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca",
+    "url": "https://github.com/protocolbuffers/protobuf/releases/download/v34.0/protobuf-34.0.bazel.tar.gz",
+    "strip_prefix": "protobuf-34.0"
+  },
+  "active_operation_untouched": "bazel-distdir011 uses its original only-V8 distdir; this separate archive directory is not an active input",
+  "external_downloads": 0,
+  "repository_writes": 0
+}

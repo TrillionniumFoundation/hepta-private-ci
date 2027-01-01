@@ -1,0 +1,911 @@
+{
+  "schema": "hepta.cell-budget.frozen-inputs.v1",
+  "selection": "All nine cases fixed by original plan; no data-driven tuning.",
+  "synthetic_cost_units": true,
+  "independence": "Independent latent round draws within each Cell. Shared draws across Cells create allowed cross-Cell correlation. The copy and adaptive fixtures intentionally violate the fixed-quota within-Cell contract.",
+  "cases": [
+    {
+      "id": "01_heterogeneous_exact",
+      "kind": "continuous",
+      "v": [
+        "1",
+        "4"
+      ],
+      "c": [
+        "1",
+        "4"
+      ],
+      "budget": "10",
+      "quota": [
+        "2",
+        "2"
+      ],
+      "tail": "0",
+      "expected": {
+        "risk": "5/2",
+        "cost": "10",
+        "continuous": "5/2",
+        "leftover": "0"
+      }
+    },
+    {
+      "id": "02_heterogeneous_floor",
+      "kind": "floor",
+      "v": [
+        "1",
+        "4"
+      ],
+      "c": [
+        "1",
+        "1"
+      ],
+      "budget": "10",
+      "quota": [
+        "3",
+        "6"
+      ],
+      "tail": "0",
+      "expected": {
+        "risk": "1",
+        "cost": "9",
+        "continuous": "9/10",
+        "twice_bound": "9/5",
+        "leftover": "1"
+      }
+    },
+    {
+      "id": "03_homogeneous_remainder",
+      "kind": "balanced",
+      "v": [
+        "1",
+        "1",
+        "1"
+      ],
+      "c": [
+        "1",
+        "1",
+        "1"
+      ],
+      "budget": "11",
+      "quota": [
+        "4",
+        "4",
+        "3"
+      ],
+      "tail": "0",
+      "expected": {
+        "risk": "5/6",
+        "cost": "11",
+        "continuous": "9/11",
+        "gap": "1/66",
+        "leftover": "0"
+      }
+    },
+    {
+      "id": "04_useless_expansion",
+      "kind": "expansion",
+      "budget": "12",
+      "theta_new": "0",
+      "expected": {
+        "old": "1/12",
+        "new": "1/3",
+        "gain": "-1/4"
+      }
+    },
+    {
+      "id": "05_useful_expansion",
+      "kind": "expansion",
+      "budget": "12",
+      "theta_new": "1",
+      "expected": {
+        "old": "13/12",
+        "new": "1/3",
+        "gain": "3/4"
+      }
+    },
+    {
+      "id": "06_adaptive_stop",
+      "kind": "adaptive",
+      "p": "1/4",
+      "expected": {
+        "mean": "11/32",
+        "mse": "3/16",
+        "fixed_formula_misuse": "15/128",
+        "bias": "3/32",
+        "variance": "183/1024",
+        "risk_gap": "9/128"
+      }
+    },
+    {
+      "id": "07_duplicate_observation",
+      "kind": "copy",
+      "expected": {
+        "copied": "1",
+        "independent": "1/2"
+      }
+    },
+    {
+      "id": "08_proxy_is_not_lower_bound",
+      "kind": "proxy",
+      "theta": "1/3",
+      "n": 4,
+      "proxy_variance": "1",
+      "expected": {
+        "risk": "0",
+        "proxy_lower": "1/4"
+      }
+    },
+    {
+      "id": "09_integer_envelope_equality",
+      "kind": "envelope",
+      "s": 1,
+      "B": "1",
+      "V": "1",
+      "budget": "16",
+      "m": 2,
+      "quota": [
+        8,
+        8
+      ],
+      "tail": "1/4",
+      "expected": {
+        "m_star": "2",
+        "envelope": "1/2",
+        "variance": "1/4",
+        "risk": "1/2",
+        "generic_bound": "3/2"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "01_joint_2x2",
+      "group": "01_heterogeneous_exact",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1/4",
+        "1/4",
+        "3/4",
+        "3/4"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1/2",
+          "-9/4"
+        ],
+        [
+          "3/2",
+          "7/4"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 2,
+      "observation_maps": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected_risk": "5/2"
+    },
+    {
+      "id": "02_joint_3x6",
+      "group": "02_heterogeneous_floor",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1/4",
+        "1/4",
+        "3/4",
+        "3/4"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1/2",
+          "-9/4"
+        ],
+        [
+          "3/2",
+          "7/4"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 6,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected_risk": "1"
+    },
+    {
+      "id": "03_joint_4x4x3",
+      "group": "03_homogeneous_remainder",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1",
+        "-1/2",
+        "3/2",
+        "0"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "-1",
+          "1",
+          "-1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1/2",
+          "-5/4",
+          "-1/4"
+        ],
+        [
+          "3/2",
+          "3/4",
+          "7/4"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 4,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "expected_risk": "5/6"
+    },
+    {
+      "id": "04_old",
+      "group": "04_useless_expansion",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 12,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "expected_risk": "1/12"
+    },
+    {
+      "id": "04_new",
+      "group": "04_useless_expansion",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 6,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected_risk": "1/3"
+    },
+    {
+      "id": "05_old",
+      "group": "05_useful_expansion",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1",
+        "1",
+        "-1",
+        "-1"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 12,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "expected_risk": "13/12"
+    },
+    {
+      "id": "05_new",
+      "group": "05_useful_expansion",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1",
+        "1",
+        "-1",
+        "-1"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 6,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "expected_risk": "1/3"
+    },
+    {
+      "id": "06_stopped_bernoulli",
+      "group": "06_adaptive_stop",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "weights": [
+        "3/4",
+        "1/4"
+      ],
+      "steps": 2,
+      "observation_maps": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expected_risk": "3/16",
+      "selection": "first_one_stops"
+    },
+    {
+      "id": "07_copy",
+      "group": "07_duplicate_observation",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 1,
+      "observation_maps": [
+        [
+          0,
+          0
+        ]
+      ],
+      "expected_risk": "1"
+    },
+    {
+      "id": "07_independent",
+      "group": "07_duplicate_observation",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 2,
+      "observation_maps": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expected_risk": "1/2"
+    },
+    {
+      "id": "08_deterministic",
+      "group": "08_proxy_is_not_lower_bound",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1/3",
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "1/3"
+        ]
+      ],
+      "weights": [
+        "1"
+      ],
+      "steps": 4,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected_risk": "0"
+    },
+    {
+      "id": "09_attained_tail",
+      "group": "09_integer_envelope_equality",
+      "population_weights": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "target": [
+        "1/2",
+        "-1/2",
+        "1/2",
+        "-1/2"
+      ],
+      "features": [
+        [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "-1",
+          "-1"
+        ]
+      ],
+      "outcomes": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "weights": [
+        "1/2",
+        "1/2"
+      ],
+      "steps": 8,
+      "observation_maps": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "expected_risk": "1/2"
+    }
+  ],
+  "quota_oracles": [
+    {
+      "id": "01_integer_quota_grid",
+      "budget": 10,
+      "costs": [
+        1,
+        4
+      ],
+      "variances": [
+        1,
+        4
+      ],
+      "ranges": [
+        10,
+        2
+      ],
+      "expected_minimum": "5/2",
+      "expected_minimizers": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected_visited": 20,
+      "expected_feasible": 8
+    },
+    {
+      "id": "03_integer_quota_grid",
+      "budget": 11,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "variances": [
+        1,
+        1,
+        1
+      ],
+      "ranges": [
+        11,
+        11,
+        11
+      ],
+      "expected_minimum": "5/6",
+      "expected_minimizers": [
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          3
+        ]
+      ],
+      "expected_visited": 1331,
+      "expected_feasible": 165
+    }
+  ],
+  "expected_semantic_counts": {
+    "primary_groups": 9,
+    "reference_fixtures": 12,
+    "reference_histories": 8671,
+    "population_loss_evaluations": 34684,
+    "quota_vectors_visited": 1351,
+    "quota_vectors_feasible": 173
+  },
+  "maximum_dimensions": {
+    "cells": 3,
+    "population_points": 4,
+    "elementary_joint_outcomes": 2,
+    "latent_rounds": 12
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.hmm.independent-reference.root-admission.v1",
+  "source_blob": "8d6270b20d9d065960f85583d386b94c258799b4",
+  "source_full_readback": true,
+  "primary_job": "1a2cfc36e93-17916-42c",
+  "primary_original_complete": true,
+  "primary_direct_receipt_sha256": "d50ed049bfea9c794d4f5496e9d9bfbfc1cad4e79ca72b1b95be00783571ac79",
+  "primary_study_full_bytes_recovered_and_verified": true,
+  "preparation_job": "1a2cfd22ad0-17916-4a5",
+  "preparation_result_sha256": "5dfb055fd294b6e13de37d8ddad0c82667d1c8abed2bb14984efc173fb9464b6",
+  "read_scope": "Full frozen exact reference modules reviewed previously; full new 366-line owner and create-only materializer reviewed; actual NPZ prior/readout layout checked independently without scientific execution.",
+  "limits": "One reference entry only; all 9 controls + auxiliary refusals + 2 fresh counts + 2 fresh inverse + 6 short exact enumerations share existing ExactWork counters, CPU20/25 wall30 AS512MiB. No primary fitting/actor/data generation rerun. Outputs and original inputs fully pinned.",
+  "request": {
+    "host": "x230",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-B",
+      "-S",
+      "/home/qian/work/hepta-hmm-reference001-ed6d-20270101/source/RUN_REFERENCE.py",
+      "e27b14ae8fe2566a022c66b90a9b8590d8796e4c2e98c2d28a6a172733f8a763"
+    ],
+    "idempotency_key": "hepta-ed6d-hmm-independent-reference-once001-20270101",
+    "timeout_seconds": 40,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "decision": "Admit first bounded independent reference run; actual outcome, all costs and readback remain required; no failure retry under another key."
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.phase-belief.ctmc-em.independent-static-review.v1",
+  "theory": {
+    "bytes": 8409,
+    "sha256": "2ba814b7230c13571516f93063bad7ae2c4ad882f2343abc889ed8e6cb0fa99b",
+    "git_blob": "06bad9d23236e82d3e4bbe59737cc2e13d95e0c9"
+  },
+  "source": {
+    "path": "codex-rs/hepta-neuron/src/phase_belief_cell.rs",
+    "bytes": 13482,
+    "sha256": "bfd957067c55ae07f6f1cfdfe0938bdd5339121be277ab1f21194ef26c107a62",
+    "git_blob": "bc3725afb1c61390913a7df9aafb7b0d2d975569"
+  },
+  "reviewed_theory_full": true,
+  "reviewed_fixed_source_full": true,
+  "mandatory_mathematical_blockers": [],
+  "conditional_findings": [
+    "Uniform rounding theorem requires probability prior; source normalized transport can be compared through p/sum(p).",
+    "7 squarings means at most 128 convolution power, not 128 actual convolution calls.",
+    "F32 complement grid equivalence depends on the specified lower/upper bounds and exact F64 sum.",
+    "Discrete GEM compares actual complete-data Q and assumes a common feasible parameter set."
+  ],
+  "no_execution": {
+    "ast": 0,
+    "kernel": 0,
+    "model": 0,
+    "em": 0,
+    "training": 0,
+    "compiler": 0,
+    "vm": 0,
+    "native": 0
+  },
+  "review": "# PhaseBelief 四循环 CTMC / 受限 EM / 截断界独立静审\n\n## 身份和范围\n\n全文读根推导06bad9d23236e82d3e4bbe59737cc2e13d95e0c9（8409 B），以及固定hepta-private-ci@7026d578211b64b042a3f3f02b930129f1b0693f的完整codex-rs/hepta-neuron/src/phase_belief_cell.rs，blob bc3725afb1c61390913a7df9aafb7b0d2d975569（13482 B，SHA256 bfd957067c55ae07f6f1cfdfe0938bdd5339121be277ab1f21194ef26c107a62）。\n本审阅0数值程序、0kernel/模型、0E步/M步、0训练、0编译/VM/native/测试执行。只做源阅读、符号推导和文本身份核对。未审其他warm-clone/journal实现，未移借旧两状态EM或已完成PoUW资格。\n\n结论：未发现必须阻止该理论交付的公式、阈值、网格或EM逻辑错误。下面明确结论所需条件及不能推出的实现资格。\n\n## 1. 四循环闭式与均匀分支\n\n单位根滤波给w_k(a)=1/4[1+(-1)^k exp(-2a)+2 exp(-a) cos(a-kπ/2)]，符号和k方向正确，对应源码P_ij=w_(j-i mod4)。对非负且精确总和1的prior，偏差按prior加权后仍≤exp(-a)/2+exp(-2a)/4。\n\n稿内无程序粗界正确：e>8/3可由前五项65/24>64/24证明；(3/8)^10<2^-14等价于3^10<2^16。因此a≥40时exp(-a)<2^-56，代入后总偏差仍严格<2^-56。binary64的1/4正好是binade边界：下侧间距2^-55、上侧2^-54，对应最近舍入中点距离2^-56/2^-55。严格更小的偏差保证理想实数在RNE下舍入为1/4。\n\n这不是所有机器误差都已覆盖。若比较的是未归一原始向量pP，mass=m≠1时还存在|m-1|/4项。固定源码的非零间隔propagate最终normalize(prediction)，因此其理想模型应比较normalize(pP)=(p/m)P；只要m>0，该归一后的prior可使用上述界。不能把raw posterior允许1e-12质量容差直接当成精确sum=1，也不能把这点误报为源码漏掉归一化。a的浮点构造、normalize舍入和其他操作仍分开验证。\n\n## 2. 正项Taylor截断与平方系数\n\n令T=Σ_(n≥33)b^n/n!，0≤b≤1/2。从n=33以后相邻比值≤b/34，故T≤(b^33/33!)/(1-b/34)。截断四余数向量的归一化误差更精确为L1≤2 exp(-b)T≤2T；这里T是未乘exp(-b)的指数级数尾，不应混淆其定义。\n\n循环卷积对概率核的L1是非扩张的，逐项替换得到N阶卷积误差≤N·起始误差。实际至多7次平方意味着N=2^q≤128阶卷积幂，故最终L1≤256T。不能将此写成128次实际卷积调用。任意概率prior左乘不扩大该界。\n\n稿内256T<2^-96的保守纯符号界成立：16至33共18个因子都≥16，所以33!≥16^18=2^72；再用b^33≤2^-33以及1/(1-b/34)<2，指数总和8−33−72+1=−96。该界仅为理想实数截断，不是累计F64 roundoff界，更不是长期滤波/任务收益证明。\n\n## 3. 隐藏跳转计数\n\n对a>0、k=(j−i) mod4，Σ_(n mod4=k)n e^-a a^n/n! = a w_(k−1)(a)，所以条件均值a w_(k−1)/w_k正确，分母此时严格为正。完整四圈的不可见跳转必须保留，不能替换成端点距离k。\n\n用当前固定参数θ_old的端点smoothing ξ_ij加权，确得完整路径期望总跳数。要求观测只依赖相应端点状态，以及稿内已声明的可忽略时间/缺失机制；不能将未建模的区间内事件信息同样忽略。若批处理多episode，ξ和ΣΔ应只覆盖各自episode内真实相邻事件，不添加跨episode间隔。数学a=0的扩展须跳过不可能端点，不能算0/0；当前正文正速率和正间隔已排除该扩展，实际浮点仍须稳定求比率。\n\n## 4. 连续M步及GEM前提\n\n同一常数速率单向四循环的完整路径项是N logλ−λΣΔ，故T>0时连续约束极大值为clip(Nbar/T,L,U)，Nbar=0取L；T=0保持旧值正确。初次事件前没有声明的时长，不能加入exposure；预测horizon也不是训练间隔。\n\n各sensor完整数据项是E_s logε+(O_s−E_s)log(1−ε)，对应当前完整后验的期望错误计数及该sensor自身非缺失数。clip(E_s/O_s)及无观测保持均正确，两路观测同时出现只贡献各自发射项，不额外生成转移。\n\n精确E步、同一固定数据/时间/观察合同、共同隐路径支撑以及不降低实际Q的M/GEM步骤，才给同批观测likelihood非降。正λ与严格内部emission满足共同支撑要求。固定uniform initial prior不随参数变化，也没有遗漏其导数。精确EM非全局最优、不保证测试收益或完整权重训练优势。\n\n## 5. 精确互补的F32配对等于Q24网格\n\n源码确实先将每个F32概率精确转换为F64，要求两项均在[2^-24,1−2^-24]，且在F64相加精确等1，再核两正相位/两负相位和正负对称的bit ties。\n\n在上述区间，每个binary32值都是2^-47的整数倍；两数之和<2，可用不多于48位二进制有效位表示，故binary64（53位）加法没有舍入损失。因此sum==1在这个限定域内确实等价于实数互补。没有该下界时，不能泛化这个等价。\n\n互补两数的较大项在[1/2,1)，是2^-24整数倍，其补数亦然。反向每个j/2^24（1≤j≤2^24−1）及其补数具有不多于24个有效位，都能被F32精确表示。故正文Q24网格结论正确。\n\nQ_s和Q_λ在连续极大值两侧单调。对实际合法有序网格，只需比较连续最优两侧相邻合法点及有效边界；按真实Q选择可得离散全局M步极大值。保留旧合法点保证至少不下降的候选存在。它不是最近距离/任意舍入保证。λ的F32网格不均匀也不影响这个单调论证；L/U须先按源码实际F32字面类型解释。旧参数必须属于同一可行域，且若增加跨sensor/参数耦合约束，不能再把这些独立一维优化直接拼接。\n\n## 6. 实际实现与结论边界\n\n源码核对了rate finite/F32范围、F32配对、1e-12 state质量门、首事件均匀prior、missing=0、正实际间隔、最多7次平方、32正项与最后normalize、只读horizon。本文没有运行它们或证明全部F64操作误差。\n\n正Taylor/均匀cutoff所定义的实际机器目标与完整精确Poisson隐路径目标不逐式相同；用解析E/M产生候选后，仍须针对真实冻结父版本与候选重评声明的实际likelihood和独立任务指标。不同参数的子Cell需要独立模型采用与状态转移合同；本文没有提供该权限或迁移资格。\n\n可选文字补强仅是把“多episode不跨边界累积Δ/ξ”和“均匀界比较归一后的概率prior”再显式写一句；当前给定模型和第7节范围已足以成立，不把这些提示登记成已执行缺陷或强制修复。\n"
+}

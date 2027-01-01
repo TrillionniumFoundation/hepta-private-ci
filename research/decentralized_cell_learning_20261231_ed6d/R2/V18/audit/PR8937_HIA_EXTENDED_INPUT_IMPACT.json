@@ -1,0 +1,416 @@
+{
+  "schema": "hepta.hia.final-batch-impact.revision2.v1",
+  "source_commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "reason": "Root adds Worker BUILD two mappings and three Memory fixture/manifest paths to the pending final batch.",
+  "proposed_inputs": [
+    "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+    "codex-rs/hepta-agentd/src/memory_cell_run_tests.rs",
+    "codex-rs/hepta-agentd/src/state.rs",
+    "codex-rs/hepta-agentd/src/objective_runtime.rs",
+    "codex-rs/hepta-control-plane/src/embodiment/cart_native.rs",
+    "codex-rs/hepta-control-plane/src/embodiment/cart_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport.rs",
+    "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_memory_history_provider.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture_state.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs",
+    "codex-rs/hepta-kg/src/generation.rs",
+    "codex-rs/hepta-kg/src/support_normalization_native.rs",
+    "codex-rs/hepta-kg/src/support_normalization_native_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_native.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_native_tests.rs",
+    "codex-rs/utils/hia-native/src/knowledge_support_normalize.rs",
+    "codex-rs/utils/hia-native/src/ndu_coefficient_profile.rs",
+    "codex-rs/Cargo.lock",
+    "MODULE.bazel.lock",
+    "codex-rs/hepta-memory/src/cognitive_test_support.rs",
+    "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
+    "codex-rs/hepta-memory/Cargo.toml",
+    "codex-rs/hepta-infer-worker-host/BUILD.bazel"
+  ],
+  "direct_hits": [
+    {
+      "path": "hia/agent_run_context.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-agentd/src/state.rs"
+      ]
+    },
+    {
+      "path": "hia/cognitive_learned_order.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/compact_loss_accounting.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_candidate_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_cart.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-control-plane/src/embodiment/cart_native.rs",
+        "codex-rs/hepta-control-plane/src/embodiment/cart_native_tests.rs",
+        "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport.rs",
+        "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs"
+      ]
+    },
+    {
+      "path": "hia/control_collect_snapshot.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_finalize.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_grant_request_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_grant_requests.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_journal_anchor.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_ndu_binding.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_ndu_evaluation_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_owner_set_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_plan_receipt_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_planner_journal.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_prepare_plan.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_prepared_plan_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_snapshot_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/control_state_apply.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/example_validation.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/knowledge_query_rules.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-kg/src/generation.rs"
+      ]
+    },
+    {
+      "path": "hia/knowledge_support_normalize.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/utils/hia-native/src/knowledge_support_normalize.rs",
+        "codex-rs/hepta-kg/src/generation.rs",
+        "codex-rs/hepta-kg/src/support_normalization_native.rs",
+        "codex-rs/hepta-kg/src/support_normalization_native_tests.rs",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/memory_compact_replay.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/memory_engram_active_confidence.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/memory_engram_path_compare.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/memory_engram_resource_budget.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/memory_projection_digest.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/model_cache_freshness.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/model_metadata_lookup.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/ndu_aggregation.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/ndu_coefficient_profile.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-ndu/src/coefficient_profile_native.rs",
+        "codex-rs/hepta-ndu/src/coefficient_profile_native_tests.rs",
+        "codex-rs/utils/hia-native/src/ndu_coefficient_profile.rs"
+      ]
+    },
+    {
+      "path": "hia/neuron_temporal_trace.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/objective_timestamp.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-agentd/src/objective_runtime.rs"
+      ]
+    },
+    {
+      "path": "hia/operations_owner_handoff.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/production_authority_validation.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/hepta-memory/src/cognitive_test_support.rs"
+      ]
+    },
+    {
+      "path": "hia/production_cognitive_receipt_validation.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/production_final_use_dispatch_binding.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/production_lease_head.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/production_queued_receipt_binding.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/production_reconciliation_batch.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml"
+      ]
+    },
+    {
+      "path": "hia/prompt_local_shadow.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/sqlite_reconcile_transaction.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-memory/Cargo.toml",
+        "codex-rs/hepta-memory/src/cognitive_test_support.rs"
+      ]
+    },
+    {
+      "path": "hia/timestamp_arithmetic.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/timestamp_calendar.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/timestamp_deadline.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/timestamp_epoch.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/timestamp_format.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    },
+    {
+      "path": "hia/timestamp_validation.buffer_contract.json",
+      "changed_inputs": [
+        "codex-rs/Cargo.lock"
+      ]
+    }
+  ],
+  "predicted_transitive_nodes": [
+    "hia/agent_run_context.buffer_contract.json",
+    "hia/cognitive_learned_order.buffer_contract.json",
+    "hia/compact_loss_accounting.buffer_contract.json",
+    "hia/control_candidate_digest.buffer_contract.json",
+    "hia/control_cart.buffer_contract.json",
+    "hia/control_collect_snapshot.buffer_contract.json",
+    "hia/control_finalize.buffer_contract.json",
+    "hia/control_grant_request_digest.buffer_contract.json",
+    "hia/control_grant_requests.buffer_contract.json",
+    "hia/control_journal_anchor.buffer_contract.json",
+    "hia/control_ndu_binding.buffer_contract.json",
+    "hia/control_ndu_evaluation_digest.buffer_contract.json",
+    "hia/control_owner_set_digest.buffer_contract.json",
+    "hia/control_plan_receipt_digest.buffer_contract.json",
+    "hia/control_planner_journal.buffer_contract.json",
+    "hia/control_prepare_plan.buffer_contract.json",
+    "hia/control_prepared_plan_digest.buffer_contract.json",
+    "hia/control_snapshot_digest.buffer_contract.json",
+    "hia/control_state_apply.buffer_contract.json",
+    "hia/example_validation.buffer_contract.json",
+    "hia/knowledge_query_rules.buffer_contract.json",
+    "hia/knowledge_support_normalize.buffer_contract.json",
+    "hia/memory_compact_replay.buffer_contract.json",
+    "hia/memory_engram_active_confidence.buffer_contract.json",
+    "hia/memory_engram_path_compare.buffer_contract.json",
+    "hia/memory_engram_resource_budget.buffer_contract.json",
+    "hia/memory_projection_digest.buffer_contract.json",
+    "hia/model_cache_freshness.buffer_contract.json",
+    "hia/model_metadata_lookup.buffer_contract.json",
+    "hia/ndu_aggregation.buffer_contract.json",
+    "hia/ndu_coefficient_profile.buffer_contract.json",
+    "hia/neuron_temporal_trace.buffer_contract.json",
+    "hia/objective_timestamp.buffer_contract.json",
+    "hia/operations_owner_handoff.buffer_contract.json",
+    "hia/production_authority_validation.buffer_contract.json",
+    "hia/production_cognitive_receipt_validation.buffer_contract.json",
+    "hia/production_final_use_dispatch_binding.buffer_contract.json",
+    "hia/production_lease_head.buffer_contract.json",
+    "hia/production_queued_receipt_binding.buffer_contract.json",
+    "hia/production_reconciliation_batch.buffer_contract.json",
+    "hia/prompt_local_shadow.buffer_contract.json",
+    "hia/prompt_local_shadow_encoding.buffer_contract.json",
+    "hia/sqlite_reconcile_transaction.buffer_contract.json",
+    "hia/timestamp_arithmetic.buffer_contract.json",
+    "hia/timestamp_calendar.buffer_contract.json",
+    "hia/timestamp_deadline.buffer_contract.json",
+    "hia/timestamp_epoch.buffer_contract.json",
+    "hia/timestamp_format.buffer_contract.json",
+    "hia/timestamp_validation.buffer_contract.json",
+    "hia/tests/fixtures/example_validation/default_projection.json",
+    "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
+    "hia/tests/fixtures/timestamp_validation/default_projection.json",
+    "hia/tests/fixtures/timestamp_deadline/default_projection.json",
+    "hia/tests/fixtures/timestamp_arithmetic/default_projection.json",
+    "hia/tests/fixtures/timestamp_epoch/default_projection.json",
+    "hia/tests/fixtures/timestamp_format/default_projection.json",
+    "hia/tests/fixtures/timestamp_calendar/default_projection.json"
+  ],
+  "not_actual_changes": true,
+  "executions": 0,
+  "final_formatted_sources_and_locks_pending": true
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "fixed-v8-x230008-actual-failure-evidence-v1",
+  "source_blob": "e19199f5df65d731759d133957e7824f629a6360",
+  "job": "1a2d1224562-5600-805",
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798805614583,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2d1224562-5600-805\",\n  \"launch_nonce\": \"ed9a7ffd9ea3bec946d8e613558a79fb\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 157,\n      \"stored\": 157\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "stdout_stderr": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2d1224562-5600-805\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22726573756c74223a20226661696c6564222c20226572726f72223a20226f6666696369616c207472616e73666572206661696c6564222c20226172746966616374223a206e756c6c2c202272656365697074223a20222f686f6d652f7169616e2f776f726b2f68657074612d76382d617263686976652d7265636f766572792d783233303030382d656436642f524553554c542e6a736f6e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 157,\n    \"offset\": 0,\n    \"size\": 157,\n    \"text\": \"{\\\"result\\\": \\\"failed\\\", \\\"error\\\": \\\"official transfer failed\\\", \\\"artifact\\\": null, \\\"receipt\\\": \\\"/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/RESULT.json\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "files": [
+    {
+      "eof": true,
+      "path": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/RESULT.json",
+      "sha256": "2eeff0871b163b1618bd48c0f706fa22a8c6e7facdc131e370a4361b3a3a998b",
+      "size": 3090,
+      "text": "{\n  \"schema\": \"fixed-v8-alternate-authorized-host008-v1\",\n  \"host\": \"x230\",\n  \"official_url\": \"https://github.com/v8/v8/archive/refs/tags/15.0.245.2.tar.gz\",\n  \"expected_sha256\": \"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\",\n  \"expected_bytes\": 32838188,\n  \"previous_mac_attempt\": \"hepta-zbus0752-official-v8-archive-recovery005-ed6d\",\n  \"previous_mac_range\": \"hepta-zbus0752-fixed-v8-one-byte-range-support007-ed6d\",\n  \"retries\": 0,\n  \"repository_writes\": 0,\n  \"cache_writes\": 0,\n  \"archive_execution\": 0,\n  \"started_unix\": 1798805014.3100219,\n  \"cache_observations\": [\n    {\n      \"path\": \"/home/qian/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\",\n      \"present\": false\n    },\n    {\n      \"path\": \"/home/qian/.cache/bazel/_bazel_qian/cache/repos/v1/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\",\n      \"present\": false\n    }\n  ],\n  \"download_started\": true,\n  \"python\": \"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]\",\n  \"platform\": \"linux\",\n  \"uid\": 1000,\n  \"disk_before\": {\n    \"total\": 234621349888,\n    \"used\": 120755326976,\n    \"free\": 101873356800\n  },\n  \"curl_path\": \"/usr/bin/curl\",\n  \"curl_version_exit\": 0,\n  \"argv\": [\n    \"/usr/bin/curl\",\n    \"-q\",\n    \"--fail\",\n    \"--location\",\n    \"--proto\",\n    \"=https\",\n    \"--proto-redir\",\n    \"=https\",\n    \"--connect-timeout\",\n    \"30\",\n    \"--max-time\",\n    \"600\",\n    \"--max-filesize\",\n    \"32838188\",\n    \"--retry\",\n    \"0\",\n    \"--silent\",\n    \"--show-error\",\n    \"--dump-header\",\n    \"/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/headers.txt\",\n    \"--output\",\n    \"/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/archive.download\",\n    \"--write-out\",\n    \"{\\\"http_code\\\":%{http_code},\\\"url_effective\\\":\\\"%{url_effective}\\\",\\\"size_download\\\":%{size_download},\\\"time_total\\\":%{time_total},\\\"exitcode\\\":%{exitcode}}\",\n    \"https://github.com/v8/v8/archive/refs/tags/15.0.245.2.tar.gz\"\n  ],\n  \"returncode\": 28,\n  \"timed_out\": false,\n  \"child_reaped\": true,\n  \"wall_seconds\": 600.1561361849999,\n  \"waited_child_user_cpu\": 0.6709080000000001,\n  \"waited_child_system_cpu\": 0.437495,\n  \"curl_version.stdout\": {\n    \"bytes\": 573,\n    \"sha256\": \"3e95d5d4111a764998c1a5565df5a7752c61e0d1b4bca7a0d3d7c75f06a4eb13\"\n  },\n  \"curl_version.stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"curl.stdout\": {\n    \"bytes\": 159,\n    \"sha256\": \"0ec1be936c7dbdb32394dd973a5a1c8a5dc03af45072cf66acb6a66175384747\"\n  },\n  \"curl.stderr\": {\n    \"bytes\": 85,\n    \"sha256\": \"32ae78581b1fd876360127d1c5e0657eaa74b3e67da5de8e5d0bb7d1c28bce9d\"\n  },\n  \"headers.txt\": {\n    \"bytes\": 5562,\n    \"sha256\": \"2ddd13dcb51e299c63c8bed51453515ded8ca8396dff47d0000cf6eb44dcc387\"\n  },\n  \"actual\": {\n    \"bytes\": 7678945,\n    \"sha256\": \"be49cdd5d86ab16c59a2de6c27b9bdee11e404e050f11651b9d1d868202aed92\"\n  },\n  \"result\": \"failed\",\n  \"error_type\": \"RuntimeError\",\n  \"error\": \"official transfer failed\",\n  \"ended_unix\": 1798805614.5581663\n}\n",
+      "version": "2053:2404145:3090:1798805614557919887:1798805614557919887"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/curl.stdout",
+      "sha256": "0ec1be936c7dbdb32394dd973a5a1c8a5dc03af45072cf66acb6a66175384747",
+      "size": 159,
+      "text": "{\"http_code\":200,\"url_effective\":\"https://codeload.github.com/v8/v8/tar.gz/refs/tags/15.0.245.2\",\"size_download\":7678945,\"time_total\":600.132543,\"exitcode\":28}",
+      "version": "2053:2404141:159:1798805614479920028:1798805614479920028"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/curl.stderr",
+      "sha256": "32ae78581b1fd876360127d1c5e0657eaa74b3e67da5de8e5d0bb7d1c28bce9d",
+      "size": 85,
+      "text": "curl: (28) Operation timed out after 596854 milliseconds with 7678945 bytes received\n",
+      "version": "2053:2404142:85:1798805614474920037:1798805614474920037"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/headers.txt",
+      "sha256": "2ddd13dcb51e299c63c8bed51453515ded8ca8396dff47d0000cf6eb44dcc387",
+      "size": 5562,
+      "text": "HTTP/2 302 \r\ndate: Fri, 01 Jan 2027 12:03:37 GMT\r\ncontent-type: text/html; charset=utf-8\r\nvary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With\r\nlocation: https://codeload.github.com/v8/v8/tar.gz/refs/tags/15.0.245.2\r\ncache-control: max-age=0, private\r\nstrict-transport-security: max-age=31536000; includeSubdomains; preload\r\nx-frame-options: deny\r\nx-content-type-options: nosniff\r\nx-xss-protection: 0\r\nreferrer-policy: no-referrer-when-downgrade\r\ncontent-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net productionresultssa30.blob.core.windows.net productionresultssa31.blob.core.windows.net productionresultssa32.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://*.wps.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com wss://production-copilot-host-centralus.webpubsub.azure.com wss://production-copilot-host-centralus-02.webpubsub.azure.com wss://production-copilot-host-westus.webpubsub.azure.com wss://production-copilot-host-westus3.webpubsub.azure.com wss://production-copilot-host-eastasia.webpubsub.azure.com wss://production-copilot-host-austriaeast.webpubsub.azure.com api.github.com/cmc_internal/api/; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com *.googleusercontent.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com; script-src github.githubassets.com; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/\r\nserver: github.com\r\ncontent-length: 0\r\nx-github-request-id: 2AA6:1996BA:1FBA931:316E2D9:6B379618\r\nx-github-edge-region: westus3\r\n\r\nHTTP/2 200 \r\naccess-control-allow-origin: https://render.githubusercontent.com\r\ncontent-disposition: attachment; filename=v8-15.0.245.2.tar.gz\r\ncontent-security-policy: default-src 'none'; style-src 'unsafe-inline'; sandbox\r\ncontent-type: application/x-gzip\r\ncross-origin-resource-policy: cross-origin\r\netag: \"16d24b7d73d21ea4eefc1f646e205618951fc831c4fce3ef23bf2a84681b3a7a\"\r\nstrict-transport-security: max-age=31536000\r\nvary: Authorization,Accept-Encoding\r\nx-content-type-options: nosniff\r\nx-frame-options: deny\r\nx-xss-protection: 1; mode=block\r\ndate: Fri, 01 Jan 2027 12:03:38 GMT\r\nx-github-request-id: 0929:24597:278934:42CABB:6B37961A\r\nx-github-edge-region: westus3\r\n\r\n",
+      "version": "2053:2404143:5562:1798805019153986514:1798805019153986514"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/curl_version.stdout",
+      "sha256": "3e95d5d4111a764998c1a5565df5a7752c61e0d1b4bca7a0d3d7c75f06a4eb13",
+      "size": 573,
+      "text": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10\nRelease-Date: 2023-12-06, security patched: 8.5.0-2ubuntu10.18\nProtocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp\nFeatures: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets zstd\n",
+      "version": "2053:2404139:573:1798805014334994988:1798805014334994988"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/curl_version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "2053:2404140:0:1798805014334994988:1798805014334994988"
+    }
+  ],
+  "partial_archive_retained_at": "/home/qian/work/hepta-v8-archive-recovery-x230008-ed6d/archive.download",
+  "qualification": {
+    "complete_archive": false,
+    "mac_transfer": false,
+    "bazel": false,
+    "format": false
+  },
+  "additional_static_observation": null
+}

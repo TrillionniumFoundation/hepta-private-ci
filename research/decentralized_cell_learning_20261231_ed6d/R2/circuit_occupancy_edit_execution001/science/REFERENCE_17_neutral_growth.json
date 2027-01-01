@@ -1,0 +1,129 @@
+{
+  "candidate_qualified": false,
+  "case_id": "17_neutral_growth",
+  "checks": [
+    {
+      "field": "17_neutral_growth.status",
+      "passed": true
+    },
+    {
+      "field": "17_neutral_growth.objective",
+      "passed": true
+    },
+    {
+      "field": "17_neutral_growth.x[0]",
+      "passed": true
+    },
+    {
+      "field": "17_neutral_growth.x[1]",
+      "passed": true
+    },
+    {
+      "field": "17_neutral_growth.x[2]",
+      "passed": true
+    },
+    {
+      "field": "17_neutral_growth.x[3]",
+      "passed": true
+    },
+    {
+      "field": "17_neutral_growth.x[4]",
+      "passed": true
+    }
+  ],
+  "closed_form_details": {
+    "cycles": [
+      {
+        "destination": 1,
+        "index": 0,
+        "rate": "2",
+        "reward": "4",
+        "time": "2"
+      },
+      {
+        "destination": 1,
+        "index": 1,
+        "rate": "9/10",
+        "reward": "9",
+        "time": "10"
+      },
+      {
+        "destination": 2,
+        "index": 2,
+        "rate": "0",
+        "reward": "0",
+        "time": "2"
+      }
+    ],
+    "objective": "2",
+    "selected_cycle": 0,
+    "status": "finite_model_optimum",
+    "x": [
+      "1/2",
+      "0",
+      "0",
+      "1/2",
+      "0"
+    ]
+  },
+  "expected": {
+    "objective": "2",
+    "status": "finite_model_optimum",
+    "x": [
+      "1/2",
+      "0",
+      "0",
+      "1/2",
+      "0"
+    ]
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "7aa273226af0dee030d2f7fcfaad7071f63ddbc5c149d0c4c4cafaea2bfa3716",
+  "oracle_kind": "independent_closed_formula",
+  "primary_case_sha256": "5a2e6fad98587f7eca4fb7973ed06a19017c3bb390dd2aa6b141e14753dea96b",
+  "status": "passed",
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.034062999999999996,
+      "user_seconds": 0.26705
+    },
+    "system_cpu_seconds": 0.0001250000000000001,
+    "user_cpu_seconds": 0.0009860000000000424,
+    "wall_nanoseconds": 1119507
+  },
+  "work": {
+    "attempted": 44,
+    "completed": 44,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 15,
+      "closed_return_cycle": 3,
+      "divide": 4,
+      "input_rational": 21,
+      "reference_case_finished": 1
+    },
+    "unmeasured_control": [
+      "Python comparison and container overhead"
+    ],
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

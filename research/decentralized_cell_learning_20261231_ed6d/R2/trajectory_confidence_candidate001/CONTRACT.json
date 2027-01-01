@@ -1,0 +1,94 @@
+{
+  "schema": "trajectory-confidence-circuit-contract-v1",
+  "status": "THEORY_ONLY_NO_EXECUTION",
+  "model_calls": 0,
+  "native_runs": 0,
+  "solver_runs": 0,
+  "production_adoption": false,
+  "input_scope": {
+    "finite_catalog": true,
+    "sufficient_state_assumption": true,
+    "predictable_column_selection": true,
+    "fixed_joint_kernel_for_collection_and_deployment": true,
+    "all_model_encoder_objective_epoch_pins": true,
+    "predeclared_bounded_ranges": true,
+    "complete_actual_information_filtration": true,
+    "within_event_reward_time_transition_correlation_allowed": true,
+    "unconditional_independence_required": false
+  },
+  "counts": {
+    "unit": "one complete distinct authorized underlying action observation satisfying the filtration contract",
+    "by": "ordered state-action column",
+    "zero_count": "UNKNOWN_DATA; no empirical point estimate",
+    "duplicate_policy": "existing authoritative owner; never one vote per copied file or user ID"
+  },
+  "confidence": {
+    "D": "state_count + 2 + resource_count",
+    "alpha_column_coordinate_n": "delta_epoch / (M * D * n * (n+1))",
+    "radius": "range_width * sqrt(log(2*M*D*n*(n+1)/delta_epoch)/(2*n))",
+    "all_logs": "natural logarithms",
+    "time_uniform": true,
+    "simultaneous_columns_coordinates": true,
+    "raw_outlier": "statistical epoch contract invalid; never drop or clip the row and continue using the old guarantee",
+    "unresolved_eligible_record": "block certified reveal-prefix advancement; no outcome-dependent skipping",
+    "measurement_interval": "only if it truly encloses the full metric; systematic width persists",
+    "rounding": "certified outward interval or exact rational upper bound"
+  },
+  "transition": {
+    "complete_probability_mass": true,
+    "unknown_successor": "reject catalog mismatch or open new model",
+    "terminal": "explicit state or separate episodic contract; no missing mass",
+    "TV_bound": "min(1, 0.5 * sum_j max(p_hat_j-L_j,U_j-p_hat_j))"
+  },
+  "structural_gates": {
+    "all_used_columns_observed_or_independently_known": true,
+    "nominal_zero_flow_fallback_included": true,
+    "positive_time": true,
+    "robust_return": "V_i - p_hat_ia*V - eP_ia*span(V) >= eta>0 for every retained action at i != rho",
+    "V_nonnegative": true,
+    "V_rho": 0,
+    "decoded_policy_rows": "exactly nonnegative and sum to one"
+  },
+  "certificate": {
+    "residual": "rho = r_hat - lambda_hat*t_hat + P_hat*h - h",
+    "reward_bound": "max_i(abs(rho_i)+eR_i+abs(lambda_hat)*eT_i+eP_i*span(h))/t_lower",
+    "resource_bound": "separate cost rate, cost bias and residual for each resource",
+    "improvement_lower": "lambda_hat_candidate-lambda_hat_baseline-B_candidate-B_baseline",
+    "resource_upper": "C_hat_candidate_k+B_candidate_k",
+    "accept_condition": "positive declared improvement threshold and every unchanged resource cap; mathematical candidate only",
+    "data_dependent_policy_bias_allowed": true,
+    "objective_or_encoder_postselection_not_allowed": true
+  },
+  "finite_horizon": {
+    "N": "positive integer fixed before future outcomes, may depend on prior data",
+    "initial": "fixed or declared random distribution",
+    "quantity": "ratio of expected cumulative reward to expected cumulative holding time",
+    "endpoint_penalty": "span(h)/(N*t_lower)",
+    "not_covered": [
+      "expectation of a random ratio",
+      "arbitrary outcome-dependent stopping",
+      "unfinished fixed-wall-clock cycle",
+      "unmeasured editing/communication cost"
+    ]
+  },
+  "drift": {
+    "arbitrary_drift_covered": false,
+    "valid_external_drift_bounds": "add to statistical errors and recheck all structural/cost gates",
+    "otherwise": "new epoch with separately allocated risk; old source remains historical"
+  },
+  "integration": {
+    "new_global_ledger": false,
+    "authoritative_selection": false,
+    "CURRENT_permission": false,
+    "settlement_permission": false,
+    "new_runtime": false,
+    "interface": "read-only source-linked statistical candidate for existing owners"
+  },
+  "implementation_status": {
+    "pseudocode_only": true,
+    "confidence_band_implementation": 0,
+    "root_source_unchanged": true,
+    "actual_samples_collected": 0
+  },
+  "theorem_claim": "Conditional on declared fixed-model sampling/measurement assumptions, one probability >=1-delta coverage event makes all passing same-epoch certificates sound. This is not posterior conditional success probability on each observed acceptance."
+}

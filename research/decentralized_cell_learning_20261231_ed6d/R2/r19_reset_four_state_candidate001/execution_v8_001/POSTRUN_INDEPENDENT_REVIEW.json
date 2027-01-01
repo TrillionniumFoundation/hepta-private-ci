@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.r19.reset-four-state.independent-postrun-readback.v1",
+  "reviewer": "chain_audit",
+  "execution_id": "r19_reset_four_state_candidate001/functions_v8_001",
+  "decision": "accepted_artifact_identity_and_recorded_results_consistent_with_frozen_source_review",
+  "method": "Read original Git blobs, hash original UTF-8 bytes, parse saved JSON and compare saved fields. No factory evaluation, scientific invocation, solver or model rerun.",
+  "artifacts": [
+    {
+      "role": "START",
+      "git_blob": "2aec8a7437624ff09ebc5001a866e4745bc5daf4",
+      "sha256": "2b8d4b8337cf619a54ee34246bdcd4024cc308e57cea5aed9f0c0b940966b567",
+      "bytes": 1290
+    },
+    {
+      "role": "RESULT",
+      "git_blob": "5ffb8c87f7e5f0a566ded160856c96d8e5eae3ff",
+      "sha256": "0fd2aa0efbdf392aeb5b481fc4c38a8e695c5be5651947d50be4d0bfe3fe4f0b",
+      "bytes": 87205
+    },
+    {
+      "role": "OUTER",
+      "git_blob": "8c320131e7400699386aa03b23aaf317a0e2d88c",
+      "sha256": "111fe706e427bb69bcfe880f321fd241fceeca3d70bbe83bd955f165a83a8e57",
+      "bytes": 991
+    }
+  ],
+  "source_git_blob": "e41905304ed70480046de13e7ebb68d1051dcfbd",
+  "source_sha256": "0d13c55626d92803430bb588bb8a8072e15616643920c254926fc48d6f4b34d4",
+  "protocol_git_blob": "3d18d36b0b9fdb0c4d913812b4143caa8d54ecce",
+  "pre_execution_peer_review_git_blob": "bc08626b886a7dabfbc9c56e18069e9bae2ce874",
+  "data_checks": {
+    "source_identity_link": true,
+    "protocol_identity_link": true,
+    "same_execution_id": true,
+    "all_groups_passed": true,
+    "all_533_checks_passed": true,
+    "expected_counts_match": true,
+    "case_matrix_pairs_equal": true,
+    "retained_cases_complete": true,
+    "rank_one_matches_frozen": true,
+    "midpoint_matches_pre_execution_review": true,
+    "mixture_matches_pre_execution_review": true
+  },
+  "observed_result": {
+    "accepted": true,
+    "groups": [
+      {
+        "id": "g1_fixed_physical_parameters_and_positive_scan_coefficients",
+        "passed": true,
+        "status": "passed",
+        "checks": 19
+      },
+      {
+        "id": "g2_scan_vs_direct_green_and_independent_renewal",
+        "passed": true,
+        "status": "passed",
+        "checks": 353
+      },
+      {
+        "id": "g3_true_endpoint_rank_one_and_mass",
+        "passed": true,
+        "status": "passed",
+        "checks": 38
+      },
+      {
+        "id": "g4_independent_stationary_reference_and_endpoint_update",
+        "passed": true,
+        "status": "passed",
+        "checks": 60
+      },
+      {
+        "id": "g5_real_midpoint_is_not_any_endpoint_chord",
+        "passed": true,
+        "status": "passed",
+        "checks": 5
+      },
+      {
+        "id": "g6_explicit_random_reset_extension_and_probability_map",
+        "passed": true,
+        "status": "passed",
+        "checks": 45
+      }
+    ],
+    "counts": {
+      "rational_constructions": 5755,
+      "arithmetic_calls": 4414,
+      "gcd_iterations": 20911,
+      "candidate_coefficient_builds": 1,
+      "candidate_matrix_builds": 4,
+      "candidate_scan_calls": 16,
+      "candidate_scan_cell_updates": 128,
+      "reference_matrix_builds": 4,
+      "reference_green_cell_integrals": 60,
+      "reference_elementary_integrals": 128,
+      "reference_renewal_solves": 16,
+      "reference_stationary_solves": 4,
+      "reference_gauss_jordan_solves": 20,
+      "candidate_anchor_solves": 1,
+      "candidate_stationary_updates": 2,
+      "checks_attempted": 533,
+      "checks_passed": 533
+    },
+    "qualifications": {
+      "this_control_invocations": 1,
+      "original_R19_program_calls": 0,
+      "native_calls": 0,
+      "model_calls": 0,
+      "training_calls": 0,
+      "owner_writes": 0,
+      "production_adoptions": 0,
+      "fixed_T_simulations": 0,
+      "real_user_trajectories": 0
+    },
+    "rank_one": {
+      "u": [
+        "1/8",
+        "1/32",
+        "1/64",
+        "1/2"
+      ],
+      "v": [
+        "-176/651",
+        "97/186",
+        "5/62",
+        "-72/217"
+      ],
+      "v_mid": [
+        "-4/105",
+        "1/4",
+        "1/60",
+        "-8/35"
+      ],
+      "declared_safe_chord_domain": [
+        "0/1",
+        "1/1"
+      ],
+      "domain_reason": "both endpoint matrices entrywise strictly positive; convex combinations remain positive"
+    },
+    "midpoint_minor": "-466/9765",
+    "independent_matrix_minor": "-233/312480",
+    "random_reset": {
+      "p": "1/2",
+      "s": "31/59",
+      "recovered_p": "1/2"
+    },
+    "timing": {
+      "date_now_elapsed_ms": 11,
+      "scope": "run entry through wire conversion; excludes final JSON length check, return, factory evaluation and orchestration",
+      "clock_monotonic_guarantee": false
+    },
+    "outer_date_now_elapsed_ms": 13
+  },
+  "scope": [
+    "This is one fixed symbolic finite R19 resolvent projection and an explicitly different random-reset extension.",
+    "No original R19 machine-format/runtime, fixed-T, continuous-state stationary-law, owner, training, real-user or useful-work qualification.",
+    "11ms run and 13ms outer are recorded Date.now elapsed times with different declared boundaries; neither is CPU/RSS or monotonic-clock certification.",
+    "The frozen pre-execution candidate and its zero-execution record remain unchanged; actual execution is separately bound by START/RESULT/OUTER."
+  ],
+  "review_activity": {
+    "factory_evaluations": 0,
+    "scientific_runs": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "source_changes": 0,
+    "ref_updates": 0
+  },
+  "new_failures_observed": [],
+  "status_of_external_unknown_jobs": "unchanged; not restarted or polled"
+}

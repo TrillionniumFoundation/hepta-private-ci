@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import pathlib,subprocess,os,sys,json,hashlib,time,resource\nroot=pathlib.Path(\"/home/qian-qi/work/hepta-decentral-native-ed6d/trainer-bridge-v1\")\nfrozen=pathlib.Path(\"/home/qian-qi/work/chain-decentral-native-ed6d/trainer-bridge-v1/frozen\")\nchain=pathlib.Path(\"/home/qian-qi/work/chain-decentral-native-ed6d/repository/scripts\")\ntraining=frozen/\"partitions/training.jsonl\";parent=frozen/\"parent.json\";spec=frozen/\"trainer-contract.json\"\npaths=[training,parent,spec,root/\"fit_cell_head.py\",root/\"mergeable_readout.py\",chain/\"dev_native_head_evaluation.py\",chain/\"dev_owned_evaluation.py\"]\nsha=lambda b:hashlib.sha256(b).hexdigest()\nbefore={str(p):sha(p.read_bytes()) for p in paths}\nenv=os.environ.copy();env.update({\"OPENBLAS_NUM_THREADS\":\"1\",\"OMP_NUM_THREADS\":\"1\"})\nreceipt={\"profile\":\"hepta.research.cellhead-bridge.external-execution.v1\",\"input_and_source_sha256_before\":before,\"environment\":{\"OPENBLAS_NUM_THREADS\":\"1\",\"OMP_NUM_THREADS\":\"1\"},\"steps\":[]}\ndef invoke(name,train,out):\n argv=[\"/usr/bin/python3\",\"-B\",str(root/\"fit_cell_head.py\"),\"--training\",str(train),\"--parent\",str(parent),\"--spec\",str(spec),\"--solver\",str(root/\"mergeable_readout.py\"),\"--chain-scripts\",str(chain),\"--output\",str(out)]\n t=time.perf_counter_ns()\n with (root/(name+\".stdout.log\")).open(\"xb\") as stdout,(root/(name+\".stderr.log\")).open(\"xb\") as stderr:\n  child=subprocess.Popen(argv,cwd=root,env=env,stdout=stdout,stderr=stderr)\n  _,status,usage=os.wait4(child.pid,0);child.returncode=os.waitstatus_to_exitcode(status)\n step={\"name\":name,\"argv\":argv,\"cwd\":str(root),\"exit_code\":child.returncode,\"wall_ns\":time.perf_counter_ns()-t,\"owned_user_seconds\":usage.ru_utime,\"owned_system_seconds\":usage.ru_stime,\"owned_peak_rss_kib\":usage.ru_maxrss,\"stdout_sha256\":sha((root/(name+\".stdout.log\")).read_bytes()),\"stderr_sha256\":sha((root/(name+\".stderr.log\")).read_bytes())}\n receipt[\"steps\"].append(step);(root/\"EXTERNAL_EXECUTION.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\");print(json.dumps(step),flush=True)\n print((root/(name+\".stdout.log\")).read_text(),flush=True); print((root/(name+\".stderr.log\")).read_text(),flush=True)\n return child.returncode\nfor name in [\"run-001\",\"run-002\"]:\n code=invoke(name,training,root/name)\n if code:raise SystemExit(code)\nfirst=(root/\"run-001/candidate.json\").read_bytes();second=(root/\"run-002/candidate.json\").read_bytes()\nassert first==second,\"candidate bytes differ across fresh processes\"\nassert (root/\"run-001/mapped_training.json\").read_bytes()==(root/\"run-002/mapped_training.json\").read_bytes(),\"mapped numerical records differ\"\nreceipt[\"replay\"]={\"candidate_bytes_identical\":True,\"candidate_sha256\":sha(first),\"mapped_numerics_identical\":True,\"processes\":2}\nsys.path.insert(0,str(chain));import dev_native_head_evaluation as native\nrows=[]\nfor index,(x,label) in enumerate([(-1,\"read\"),(1,\"search\")]):\n features=[x,0]\n rows.append({\"task_id\":\"overflow:task:\"+str(index),\"cluster_id\":\"overflow:cluster:\"+str(index),\"source_event_sha256\":sha((\"overflow:event:\"+str(index)).encode()),\"outcome_receipt_sha256\":sha((\"overflow:outcome:\"+str(index)).encode()),\"features_q24\":features,\"feature_digest\":native.feature_digest(features),\"expected_action_id\":label})\nnegative=root/\"overflow-training.jsonl\";negative.write_bytes(b\"\".join(native.canonical(row)+b\"\\n\" for row in rows))\ncode=invoke(\"overflow-control\",negative,root/\"overflow-output\")\nerr=(root/\"overflow-control.stderr.log\").read_text()\nassert code!=0 and \"fitted Q24 coefficients exceed CellHead range\" in err,\"overflow control did not reject in intended gate\"\nassert not (root/\"overflow-output\").exists(),\"overflow control published an output\"\nreceipt[\"overflow_control\"]={\"rejected\":True,\"failure_gate\":\"fitted Q24 coefficients exceed CellHead range\",\"candidate_published\":False,\"input_sha256\":sha(negative.read_bytes())}\nreceipt[\"input_and_source_sha256_after\"]={str(p):sha(p.read_bytes()) for p in paths}\nassert receipt[\"input_and_source_sha256_after\"]==before,\"source or frozen input changed\"\nreceipt[\"source_and_input_unchanged\"]=True\n(root/\"EXTERNAL_EXECUTION.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\")\nprint(json.dumps({\"complete\":True,\"receipt\":receipt}),flush=True)\n"
+    ],
+    "created_unix_ms": 1798709295647,
+    "cwd": "/home/qian-qi",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cb6dba1f-13a23-302a",
+    "idempotency_key": "hepta-ed6d-thin-trainer-two-runs-overflow-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cb6dba1f-13a23-302a",
+    "request_digest": "d0b7bac98aec1a88ee0033ad2eb6440c3a081e32f8086982a1249faac917ad69",
+    "request_fingerprint": 15039694855408982000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cb6dba1f-13a23-302a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cb6dba1f-13a23-302a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

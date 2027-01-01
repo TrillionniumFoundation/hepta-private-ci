@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.r19.reset-four-state.exact-v8.protocol.v1",
+  "protocol_id": "r19-reset-four-state-exact-v8-candidate001",
+  "status_at_freeze": "source_only_unexecuted",
+  "scientific_runs_at_freeze": 0,
+  "factory_evaluations_at_freeze": 0,
+  "authorization": "Root and peer full source/protocol review required before the unique scientific invocation",
+  "source": {
+    "file": "R19_RESET_FOUR_STATE_EXACT_V8.js",
+    "git_blob": "e41905304ed70480046de13e7ebb68d1051dcfbd",
+    "sha256": "0d13c55626d92803430bb588bb8a8072e15616643920c254926fc48d6f4b34d4",
+    "bytes": 24255,
+    "encoding": "ASCII/UTF-8",
+    "form": "self-contained expression returning frozen {run}; do not evaluate before approval"
+  },
+  "immutable_sources": [
+    {
+      "role": "R19 complete resolvent and positive constant-clock scans; Eqs 2,4-11",
+      "commit": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
+      "path": "tools/hcsn/stateful_linear_operator_20261231_r19/THEORY_ZH.md",
+      "git_blob": "25a0e409b27d01750916501f776e905643a69628"
+    },
+    {
+      "role": "R18 full activity/refractory state and reset contract",
+      "commit": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
+      "path": "tools/hcsn/stateful_resolvent_20261231_r18/STATEFUL_RESOLVENT_ZH.md",
+      "git_blob": "0f387b0d38d78d73595c796fe69a029cdcade303"
+    },
+    {
+      "role": "independently reviewed reset endpoint rank-one bridge",
+      "git_blob": "29e4794efe45c4107e3f7e1716758242b8642fbd"
+    },
+    {
+      "role": "independently reviewed finite Markov stationary update",
+      "git_blob": "3a405a0d0e36473b5f000f53a00842f1af9b1195"
+    }
+  ],
+  "frozen_physical_inputs": {
+    "D": "1",
+    "beta": "1",
+    "clock_s": "1",
+    "clock_theta": "0",
+    "q": "2",
+    "gamma": "3",
+    "a_minus": "1",
+    "a_plus": "2",
+    "c": "3",
+    "h": "ln(2)",
+    "activity_partition": [
+      "[0,2ln(2))",
+      "[2ln(2),4ln(2))",
+      "[4ln(2),infinity)"
+    ],
+    "age_partition": [
+      "[0,ln(2))"
+    ],
+    "nodes": [
+      "A:ln(2)",
+      "A:3ln(2)",
+      "A:4ln(2)",
+      "R:ln(2)/2"
+    ],
+    "original_reset_endpoints": [
+      "ln(2)",
+      "3ln(2)"
+    ],
+    "true_deterministic_midpoint": "2ln(2)",
+    "random_reset_extension_probability": "1/2",
+    "random_reset_scope": "An explicitly different conditional model: independently choose a0/a1 after every completed refractory period. Not an installed original deterministic-reset contract."
+  },
+  "representation": {
+    "rational": "Normalized BigInt numerator and positive denominator, exact equality",
+    "symbolic_coordinates": "Coordinate integers/rationals multiply exact ln(2); no numeric evaluation of ln, exp or sqrt",
+    "exponents": "All used exp coefficients are exact integer powers of 2. Integral antiderivatives divide by physical exponent rates; no extra ln(2) factor.",
+    "complete_tail": "The full [4ln(2),infinity) constant reconstruction is integrated; no truncated-mass renormalization.",
+    "input_basis": "Four canonical piecewise-constant readouts, last is constant on the entire refractory age interval.",
+    "comparison_domain": "Common labelled activity x>0 and age 0<=z<h plus fixed finite sampling/reconstruction; no identification of different reset quotient C0 spaces.",
+    "finite_projection": "Q_a=q R_q^(a) Pi; finite projected chain, not a fitted CTMC or exact continuous-state stationary distribution",
+    "fixed_T_scope": false,
+    "numerical_format_scope": "BigInt rational identities for this symbolic fixture; no floating-point coefficient enclosure or original machine-format qualification"
+  },
+  "algorithms": {
+    "candidate": "R19 positive prefix/suffix scans on inserted grid 0,ln2,2ln2,3ln2,4ln2; full tail; complete reset scalar; full existing-age branch; multiply by q",
+    "reference": "Direct piecewise integration of Eq (6) killed Green kernel, split at each query x; no scan routine or scan coefficients. Independent renewal systems: scalar for deterministic reset; 2x2 for random reset.",
+    "stationary_reference": "Fresh Gauss-Jordan solve of three stationary equations plus normalization for each of the four matrices; original equations checked afterwards",
+    "stationary_candidate": "Baseline pi0 is explicit input from independent baseline reference. Separately solve (I-Q0+1*pi0)^T h^T=v by forward elimination/back-substitution. Compare pi0+[s(pi0*u)/(1-s*h*u)]h with fresh endpoint and mixture references.",
+    "shared_components": "Only rational arithmetic, fixed parameters and standard array operations. Physical reference uses the same declared R19 model, not independent observed physical data.",
+    "materialization_cost": "4x4 dense matrices assembled by four basis applications for comparison. This does not measure or establish the O(N+M) runtime claim on large fields."
+  },
+  "groups": [
+    {
+      "id": "g1_fixed_physical_parameters_and_positive_scan_coefficients",
+      "checks": "gamma identity/positive branch; decay rates; qh and existing-age coefficients; four positive C coefficients; full tail and domain"
+    },
+    {
+      "id": "g2_scan_vs_direct_green_and_independent_renewal",
+      "checks": "Four fixed matrices including explicit mixture extension; exact equality; all 64 entries strictly positive; 16 exact row sums; killed mass; all input basis/intermediate coefficients; hand-derived baseline matrix"
+    },
+    {
+      "id": "g3_true_endpoint_rank_one_and_mass",
+      "checks": "Q1-Q0=u v^T; u positive; v nonzero; v*1=0; exact expected u/v/vMid; endpoint positivity supplies safe chord s in [0,1]"
+    },
+    {
+      "id": "g4_independent_stationary_reference_and_endpoint_update",
+      "checks": "Four independent stationary systems; normalization, positivity, zero stationarity residuals; anchored equation and zero-sum response; exact endpoint update"
+    },
+    {
+      "id": "g5_real_midpoint_is_not_any_endpoint_chord",
+      "checks": "Fixed noncollinearity minor -466/9765, independently visible in matrix first-row differences; true deterministic midpoint differs from entire affine endpoint line, not merely from s=1/2"
+    },
+    {
+      "id": "g6_explicit_random_reset_extension_and_probability_map",
+      "checks": "B0=7/8 B1=31/32 Bp=59/64; p=1/2 maps to s=31/59; inverse recovers p; independent 2x2 renewal agrees with chord and stationary update; naive p=s rejected by exact inequality"
+    }
+  ],
+  "expected_semantic_counts": {
+    "candidate_coefficient_builds": 1,
+    "candidate_matrix_builds": 4,
+    "candidate_scan_calls": 16,
+    "candidate_scan_cell_updates": 128,
+    "reference_matrix_builds": 4,
+    "reference_green_cell_integrals": 60,
+    "reference_elementary_integrals": 128,
+    "reference_renewal_solves": 16,
+    "reference_stationary_solves": 4,
+    "reference_gauss_jordan_solves": 20,
+    "candidate_anchor_solves": 1,
+    "candidate_stationary_updates": 2,
+    "note": "16 renewal systems comprise 12 scalar and 4 two-dimensional systems; 4 stationary systems have dimension 4. Rational primitive and assertion counts are measured, not asserted to be equal to physical work."
+  },
+  "execution_policy": {
+    "environment": "functions isolated JavaScript/V8 only",
+    "max_factory_evaluations": 1,
+    "max_run_calls": 1,
+    "max_new_scientific_attempts": 1,
+    "internal_once_flag": "Consumed before numeric work. A second run() throws SINGLE_RUN_ALREADY_CONSUMED even if the first attempt failed.",
+    "external_once_requirement": "Caller records START identity before factory evaluation. Recreating the factory is not an authorized workaround.",
+    "source_access": "Scientific expression contains no tools, network, file, process, import or model calls.",
+    "loops": "All matrix/grid/case loops are fixed and dimension <=4. GCD loop has a global bounded iteration counter.",
+    "software_limits": {
+      "wall_ms": 10000,
+      "rational_bits": 1024,
+      "intermediate_bits": 4096,
+      "rational_constructions": 150000,
+      "arithmetic_calls": 150000,
+      "gcd_iterations": 1000000,
+      "checks": 1024,
+      "output_ascii_bytes": 1000000,
+      "power_exponent_absolute": 32
+    },
+    "memory_note": "Intermediate arithmetic from bounded operands is checked after formation; this is not an OS memory cap. No Linux CPU/AS/cgroup guarantee.",
+    "wall_note": "Only Date.now milliseconds measured. Not monotonic-clock certification; no CPU/RSS measurement. Outer factory/orchestration time must be separately labelled.",
+    "runtime_failure": "Keep failed group/checks, counters, partial cases and error; no tuning or automatic retry. Infrastructure loss without return remains UNKNOWN.",
+    "output_overflow": "Return explicit OUTPUT_ASCII_LIMIT with exact encoded length, all bounded checks/groups/counters; bulk numeric notes omitted only under this predeclared cap and acceptance remains false.",
+    "no_broadening": "No new seeds/data, no refits, no extra scientific groups, no modification of prior seven Markov groups or frozen MCP/native candidates."
+  },
+  "outputs": {
+    "schema": "hepta.r19.reset-rank-one.exact-controls.v1",
+    "required": [
+      "accepted",
+      "protocol_id",
+      "groups",
+      "checks",
+      "counts",
+      "cases",
+      "notes",
+      "qualifications",
+      "resources",
+      "timing"
+    ],
+    "retained": "Every input basis, scan P/S/F, all scan coefficients, Green table coefficients, renewal systems/solutions, all four matrices, stationary systems/solutions, anchor, u/v and midpoint witness, probability map and scope",
+    "pass": "accepted true; all six groups passed; all checks passed; semantic counts exact; no budget/refusal/unexpected error",
+    "zero_qualifications": [
+      "original_R19_program_calls",
+      "native_calls",
+      "model_calls",
+      "training_calls",
+      "owner_writes",
+      "production_adoptions",
+      "fixed_T_simulations",
+      "real_user_trajectories"
+    ],
+    "interpretation": "At most exact controls for one declared symbolic finite projection and its explicit random-reset extension. No useful-work reward, general learning superiority, original runtime, continuity/owner/adoption or fixed-T qualification."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.cell-budget.exact-control.protocol.v1",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "original_theory_git_blob": "878826a3ffa6e73485c1d4100dd733fc70528134",
+  "original_review_and_plan_git_blob": "36bec662b7bcac0bb0b3648f475b9e6780c2dd09",
+  "authorization": "Root task explicitly authorizes one new finite exact-control execution after source/input freeze; historical source-only plan remains unchanged.",
+  "maximum_execution_attempts": 1,
+  "groups": 9,
+  "reference_fixtures": 12,
+  "primary_then_reference": true,
+  "independent_reference": {
+    "algorithm": "Literal joint-history enumeration plus four-point population squared loss; separate code without primary import or risk decomposition for risk.",
+    "authorship": "Same agent authored both modules. Mathematical theorem was independently reviewed earlier. No double-blind or independent-author claim.",
+    "quota_oracle": "Complete bounded positive integer grid, independent of allocation implementation."
+  },
+  "expected_counts": {
+    "reference_histories": 8671,
+    "population_loss_evaluations": 34684,
+    "quota_vectors_visited": 1351,
+    "quota_vectors_feasible": 173
+  },
+  "scope": {
+    "synthetic_finite_distributions": true,
+    "maximum_cells": 3,
+    "population_points": 4,
+    "maximum_elementary_joint_outcomes": 2,
+    "maximum_latent_rounds": 12,
+    "model_runs": 0,
+    "native_runs": 0,
+    "real_users": 0,
+    "network_experiments": 0,
+    "training_system_changes": 0,
+    "cryptographic_work": 0
+  },
+  "cost_meaning": "c_j are declared synthetic per-coefficient observation costs, including when latent draws are correlated across cells. They are not measured service, communication, or shared encoder costs.",
+  "limits": {
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 25,
+    "wall_alarm_seconds": 30,
+    "address_space_bytes": 268435456,
+    "file_bytes": 8388608,
+    "aggregate_owned_json_bytes": 16777216,
+    "core_bytes": 0,
+    "dumpable": 0,
+    "external_exec_initial_yield_ms": 10000,
+    "external_exec_timeout_claim": "None: exec_command has no advertised hard timeout field; the owned in-process 30s alarm and CPU limits are the actual bounds."
+  },
+  "lifecycle": "Single process. No internal fork/exec/Popen. Hard resource limits apply from guard installation, not Python/provider startup. Create-only run directory and outputs; no automatic retry. External terminal and output custody required in addition to FINAL.",
+  "output_budget": "At most 8671 histories; each literal row has <=12 draw digits, <=3 estimates, 4 squared losses and small rational denominators. A conservative 512 bytes/row is below 4.5 MiB; quota records and all summaries remain within 16 MiB total. Per-file 8 MiB enforced. This is a static plan, not a timing trial.",
+  "failure_policy": "Preserve completed case files and failure record. No reference import before primary seal. Unexpected failure stops this attempt; no parameter changes/retry.",
+  "count_scope": "Counters enumerate explicit semantic objects and assertions, not every implicit Fraction operation; whole-process CPU/wall/RSS measure computational cost.",
+  "qualification": "Finite checks support these explicit cases only. They do not prove the general theorem, representation quality, real user independence, production learning, or net economic benefit."
+}

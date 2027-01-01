@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.ci.local-candidate-publication-evidence.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_main": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
+  "unchanged_feature": "e939fd249d8ecef67492aa97ed8513358523fc69",
+  "authorized_action": "Create four candidate Git blob objects and an evidence-summary blob only; no ref, branch, PR, main or deployment mutation by this agent.",
+  "source_blobs": [
+    {
+      "path": ".codespellrc",
+      "mode": "100644",
+      "baseline_blob": "a5ead6554ef995d6561ec33f8c064f4473b72462",
+      "expected_blob": "6e8ad3e194ef477ed0613d12fa7f9d8f1c82eefa",
+      "actual_blob": "6e8ad3e194ef477ed0613d12fa7f9d8f1c82eefa",
+      "bytes": 467,
+      "equal": true
+    },
+    {
+      "path": ".github/workflows/bazel.yml",
+      "mode": "100644",
+      "baseline_blob": "da1e9a49afde2bed77b226d65c0d24927e8df1cc",
+      "expected_blob": "ec79326286111d1a57f681e263cabd3c10017063",
+      "actual_blob": "ec79326286111d1a57f681e263cabd3c10017063",
+      "bytes": 29149,
+      "equal": true
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "mode": "100644",
+      "baseline_blob": "5bef4cdb1721deb0a2997ba982bba427ca642260",
+      "expected_blob": "b134f227be50cce7fa69a0e19c52240748a92cc1",
+      "actual_blob": "b134f227be50cce7fa69a0e19c52240748a92cc1",
+      "bytes": 4715,
+      "equal": true
+    },
+    {
+      "path": ".github/workflows/hepta-windows-scope-lane-wal.yml",
+      "mode": "100644",
+      "baseline_blob": "788a79c88b483730c93407cb214bf992d327bc68",
+      "expected_blob": "3effa6fd0e161cdf35c0078528cbce9d18b7977c",
+      "actual_blob": "3effa6fd0e161cdf35c0078528cbce9d18b7977c",
+      "bytes": 2349,
+      "equal": true
+    }
+  ],
+  "actual_tested_patch_sha256": "1ba3bdfb5204246764b236833a8341e2edc8481ea0d525c948dc7c618b3d7b57",
+  "diff_summary": {
+    "files": 4,
+    "additions": 37,
+    "deletions": 1
+  },
+  "observed_local_execution_summary": {
+    "schema": "hepta.ci.observed-local-execution-summary.v1",
+    "source": "Previously returned successful exec_command completions, before the environment became offline; this summary does not reconstruct the unavailable full receipt stdout/stderr or timings.",
+    "main": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
+    "feature": "e939fd249d8ecef67492aa97ed8513358523fc69",
+    "candidate_generation": {
+      "argv": [
+        "python3",
+        "/workspace/scratch/a705026a31dd/hepta_audit/ci_followup/build_candidates.py"
+      ],
+      "exit_code": 0,
+      "observed_stdout": "{\"files\": 4, \"windows_jobs\": 6, \"git_apply_check\": 0, \"patch_sha256\": \"1ba3bdfb5204246764b236833a8341e2edc8481ea0d525c948dc7c618b3d7b57\"}\n",
+      "assertions_executed": [
+        "Four input Git blobs equal exact source snapshot",
+        "Four feature source blobs equal main source blobs",
+        "All six added Windows steps immediately precede checkout",
+        "Explicit Windows-only condition, pwsh shell, runner.temp working directory",
+        "Removing exactly the added steps makes parsed YAML equal original YAML",
+        "Codespell change is only append ,*.pdf to existing skip line",
+        "git apply --check succeeds against exact baseline"
+      ]
+    },
+    "functional_probe": {
+      "argv": [
+        "python3",
+        "/workspace/scratch/a705026a31dd/hepta_audit/ci_followup/run_local_probes.py"
+      ],
+      "exit_code": 0,
+      "observed_stdout": "{\"codespell_cases\": [{\"name\": \"baseline_binary_pdf_fixture\", \"exit_code\": 65}, {\"name\": \"candidate_binary_pdf_fixture\", \"exit_code\": 0}, {\"name\": \"candidate_preserves_source_markdown_json_failures\", \"exit_code\": 65}], \"v8_commands\": [[\"just\", \"test\", \"--locked\", \"-p\", \"codex-v8-poc\"], [\"just\", \"test\", \"--locked\", \"--workspace\"]], \"longpaths_config_value\": \"true\"}\n",
+      "codespell_version": "2.4.3",
+      "historical_pdf_bytes_replayed": false,
+      "pdf_fixture": "Synthetic binary-format fixture, explicitly labeled as a small config regression rather than actual repository PDF replay.",
+      "source_typo_negative_paths": [
+        "source.py",
+        "README.md",
+        "request.json"
+      ],
+      "v8_current_command_builder_executed": true,
+      "v8_native_binary_executed": false,
+      "git_configuration_probe": "Exact git config --global core.longpaths true command with GIT_CONFIG_GLOBAL redirected to a temporary scratch file; readback true. No actual user global config mutation.",
+      "windows_native_checkout_executed": false,
+      "full_repository_codespell_executed": false
+    },
+    "pre_offline_files": [
+      "/workspace/scratch/a705026a31dd/hepta_audit/ci_followup/CI_MINIMAL_CANDIDATE.patch",
+      "/workspace/scratch/a705026a31dd/hepta_audit/ci_followup/CI_CANDIDATE_MANIFEST.json",
+      "/workspace/scratch/a705026a31dd/hepta_audit/ci_followup/LOCAL_FUNCTIONAL_RECEIPT.json",
+      "/workspace/scratch/a705026a31dd/hepta_audit/ci_followup/CI_SOURCE_SNAPSHOT.json"
+    ],
+    "recovered_candidate_source": {
+      "store_key": "ci_candidate_recovered_sources",
+      "method": "Same exact stored GitHub source bodies and deterministic text transforms used by the successfully executed build_candidates.py. Original Git blob hashes cross-checked; SHA1 known-vector verification; new blob IDs computed without filesystem access.",
+      "full_original_receipt_reloaded_after_offline": false
+    },
+    "sandbox_or_assertion_changed": false,
+    "remote_mutation": false
+  },
+  "source_recovery_after_offline": {
+    "basis": "Exact pinned source bodies remained in functions.store. The same deterministic text transformations as the successful pre-offline build_candidates.py were applied. Original Git blob IDs were verified; new candidate IDs match GitHub's independently returned blob IDs.",
+    "windows_step": "      - name: Enable long paths before Windows checkout\n        if: runner.os == 'Windows'\n        shell: pwsh\n        working-directory: ${{ runner.temp }}\n        run: git config --global core.longpaths true\n\n",
+    "windows_jobs": {
+      ".github/workflows/bazel.yml": [
+        "test-windows-shard",
+        "test-windows-native-main",
+        "clippy",
+        "verify-release-build"
+      ],
+      ".github/workflows/repo-checks.yml": [
+        "native-paths"
+      ],
+      ".github/workflows/hepta-windows-scope-lane-wal.yml": [
+        "windows-crash-tail"
+      ]
+    },
+    "codespell_change": "Append literal ,*.pdf to the existing skip = line; no other configuration bytes or text-source exclusions change.",
+    "full_receipt_reconstructed": false
+  },
+  "upstream_checked": {
+    "checkout_commit": "de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+    "git_auth_helper_blob": "e67db148a2f47c508d5d072ed410ee7056f1760e",
+    "finding": "configureTempGlobalConfig copies the existing global .gitconfig into the temporary HOME before checkout.",
+    "codespell_action_commit": "8f01853be192eb0f849a5c7d721450e7a467c579",
+    "codespell_entrypoint_blob": "10b5a43e59cf8aea45fcc384f3f8b3badb4e447a",
+    "codespell_implementation_ref": "v2.4.3",
+    "codespell_implementation_blob": "994c5c4a662950b9eaf51ae2fb1ca2831d7dc59d",
+    "codespell_skip_semantics": "--skip appends; configuration and action CLI skip lists are combined. Actual local probes used the workflow's CLI skip list.",
+    "git_for_windows_primary_reference": "https://gitforwindows.org/git-cannot-create-a-file-or-directory-with-a-long-path.html"
+  },
+  "independent_ci_patch_review": "Not yet complete; reviewer initially could not read offline files. These blob IDs enable direct read-only review.",
+  "limits": {
+    "windows_native_checkout_qualified": false,
+    "full_repository_codespell_passed": false,
+    "v8_changed": false,
+    "v8_native_fix_qualified": false,
+    "frozen_callback_six_files_modified": false,
+    "full_receipt_stdout_stderr_reloaded_after_offline": false
+  }
+}

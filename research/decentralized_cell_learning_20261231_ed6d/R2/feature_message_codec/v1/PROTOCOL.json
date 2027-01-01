@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.exposed-feature-message.protocol.v1",
+  "request": "Frozen midpoint feature-message codec on an already exposed reflected-checkpoint batch",
+  "source_root": "/Users/qianqi/hepta-profile-function-ed6d/publication_002",
+  "rows": 5249,
+  "split_rows": {
+    "fit": 256,
+    "development": 1495,
+    "official_test": 3498
+  },
+  "data_status": "All 5249 rows already exposed. Global ranges use this entire fixed batch. Not holdout evidence.",
+  "weights": {
+    "all_166_unchanged": true,
+    "used_feature_major_weight_indices": "76+i*10+c",
+    "used_bias_indices": "156+c",
+    "features": 8,
+    "classes": 10
+  },
+  "range_rule": "Per-feature min and max from the entire fixed 5249-row reflected rf0..rf7 batch; algorithm frozen before this run",
+  "delta_denominators": [
+    4,
+    16,
+    64
+  ],
+  "bit_min": 0,
+  "bit_max": 16,
+  "allocation": "Deterministic same-cost maximum-next-error-reduction greedy on max_c abs(W_ic)*(range_i)/2 with budget delta minus uniform binary64 head roundoff; lowest feature index breaks ties",
+  "selection_uses_labels": false,
+  "selection_uses_original_logits": false,
+  "compression_gate": "Exact rational reconstructed head has strict top margin > 2*fixed delta",
+  "fallback": "64-byte little-endian original binary64 features on failed margin, out-of-range features, or infeasible fixed bit budget",
+  "unsupported_mask": "Reject missing/partial mask; do not synthesize zero",
+  "decoder_arithmetic": "Exact Fraction for compressed features/head; sequential binary64 for raw baseline/fallback",
+  "original_oracle": "Read rl0..rl9/reflected_prediction only after all streams and ENCODING_SEAL are durably written; labels never parsed",
+  "wire": {
+    "context": "8-byte magic + 4-byte length + full canonical JSON",
+    "row_header_bytes": 46,
+    "header_fields": [
+      "magic",
+      "version",
+      "mode",
+      "split",
+      "complete-feature-mask",
+      "sample-id",
+      "full-context-sha256",
+      "payload-length"
+    ],
+    "raw_feature_bytes": 64,
+    "compressed_feature_bytes": "ceil(sum(bits)/8)",
+    "all_context_header_mode_fallback_bytes_counted": true,
+    "hash_is_authentication": false
+  },
+  "expected_synthetic_controls": 12,
+  "scientific_attempts": 1,
+  "no_automatic_retry": true,
+  "resource_limits": {
+    "cpu_soft_seconds": 120,
+    "cpu_hard_seconds": 130,
+    "wall_seconds": 150,
+    "per_file_bytes": 4194304,
+    "aggregate_output_bytes": 33554432
+  },
+  "memory_contract": "No RLIMIT_AS claim on Mac due prior recorded refusal. Finite pinned input count/bytes; actual child RSS recorded.",
+  "max_batch_exact_head_evaluations": 36743,
+  "max_batch_binary64_head_evaluations": 26245,
+  "max_batch_total_head_evaluations": 47241,
+  "body_forwards": 0,
+  "training_steps": 0,
+  "parameter_writes": 0,
+  "new_official_data_reads": 0,
+  "native_compilations": 0,
+  "network_messages": 0,
+  "qualifications_excluded": [
+    "native/HIA codec",
+    "measured network speedup",
+    "model quality improvement",
+    "fresh test generalization",
+    "owner authority",
+    "reward or useful-work qualification",
+    "compression of recurrent feedback states",
+    "changed-model adoption"
+  ],
+  "failure_rule": "Keep all results, failed gates, original byte identities, logs, partial events and output; no post-observation threshold/arm/profile/weight changes."
+}

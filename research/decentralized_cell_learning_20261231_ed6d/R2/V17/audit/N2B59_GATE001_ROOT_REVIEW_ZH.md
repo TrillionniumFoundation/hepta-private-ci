@@ -1,0 +1,13 @@
+# N2b59 实际格式化与唯一组合门：根最终审阅
+
+根已全文审阅原593行 gate runner、格式器500行和适用固定 AGENTS/justfile；严格重放原运行器替换并核14908B监督块。实际 format001 job 1a2d03cc41a-17916-b4a succeeded/exit0，16个阶段全部exit0/完整输出/无其他原进程组成员且原leader已reap。原10803源与Git库存前后逐值相同。
+
+实际3697B差分的六个hunk已全文检查，均为六个测试文件的空白换行。根独立无fuzz重放后，59/59后像长度、SHA256和Git blob与实际FORMAT_RESULT吻合，53件不变。原格式后capsule尚有不完整远端传输；本次明确使用原输入+实际完整patch+59实际后像身份构成的派生transport，不冒称已读回完整原capsule。
+
+新review71fffeef8c1c84f36a25878b36dc44bab7b5b2eb六件全部身份吻合，transport ff2732c1aef43a07510255c0c40da48842afe0a7逐件等于根独立后像，全部before保持。新协议相对已全文读的pending协议仅填写实际格式化绑定/描述；commands、资源、监督、55 mandatory、两完整capture及依赖一字未改。runner39772B/8916ce7c341988569666477346129e52b13770f599236f0ccffd55d5165f09e2未改。
+
+根重组raw stdin为1045680B，SHA256 c523536865920fdb42d672062a692941f8959548865bb7b03f4801bda99a643e，小于原1048576B界。pretty包装的原超界只是派发前内存检查，compact包装语义相同；没有远端失败后重试。
+
+授权原唯一 hepta-n2b59-ed6d-gate001 首次运行：原7200/7185秒、80GiB、两编译job/两test线程、16MiB日志、零retry，先两个同源可执行构建，再五个完整lib和两完整capture，最后原just fix/fmt。若后修复改变已测源码，整体不合格且不自动重测；FAILURE、UNKNOWN、原部分JUnit和进程清理事实全部保留。
+
+此门绑定固定57a/独立10803源，不是2027-01-01新合并main c35d156的测试。原57门失败继续保留，不预告新门成功，不继承另一个48源门。此审阅形成时新gate编译/测试入口为0。

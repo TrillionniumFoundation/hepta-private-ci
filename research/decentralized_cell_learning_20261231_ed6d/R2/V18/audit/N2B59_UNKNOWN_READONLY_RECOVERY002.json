@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.n2b59.readiness-original-key.recovery-observation.v2",
+  "source_of_host": "Original diagnostic001/EXECUTION_PLAN.json and UNKNOWN_LAUNCH.json both say host=mac; no host inferred from aliases.",
+  "host": "mac",
+  "original_idempotency_key": "hepta-n2b59-readiness-diagnostic001-ed6d",
+  "original_plan_bundle": "b8a3d3a133f60afe5626f0b1ca5e638ae9f9e4ab",
+  "original_source_bundle": "c94a709b3487ff68a77c63a7b8e377bf996319c5",
+  "original_launch_receipt_blob": "7b1f39e22970a0babcc150efea25a0c89a5d11d4",
+  "original_stdin": {
+    "bytes": 88951,
+    "sha256": "50b8774bc2fd7e4c333088d8800c9a1afe31ad7b45fb4eaddfd17994f6b08256"
+  },
+  "query": {
+    "schema": "hepta.n2b59.readiness-original-key.readonly-recovery-query.v1",
+    "host": "mac",
+    "idempotency_key": "hepta-n2b59-readiness-diagnostic001-ed6d",
+    "known_job_id": null,
+    "original_plan_path": "recovery/n2b59_readiness_recovery001/diagnostic001/EXECUTION_PLAN.json",
+    "original_launch_path": "recovery/n2b59_readiness_recovery001/UNKNOWN_LAUNCH.json",
+    "tool": "h.process_list_page",
+    "arguments": {
+      "host": "mac",
+      "limit": 128
+    },
+    "bounds": {
+      "max_page_calls": 8,
+      "elapsed_target_seconds": 90
+    },
+    "policy": "Only existing inventory metadata, then authoritative status/read if the exact original key yields an ID. No process_start, no execute replay, no alternative key. Incomplete or absent lookup retains UNKNOWN."
+  },
+  "observation_clock_utc": {
+    "before": "2027-01-01 12:41:48 UTC",
+    "after": "2027-01-01 12:42:20 UTC",
+    "note": "Clock tool observations, second-resolution; no independent precise wall/CPU measurement claimed."
+  },
+  "actual_calls": [
+    {
+      "tool": "h.process_list_page",
+      "arguments": {
+        "host": "mac",
+        "limit": 128
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"has_more\":true,\"inventory_complete\":false,\"jobs\":[],\"lease\":null,\"next_cursor\":\"pending:bca32f3966e85f8dce1163e6331da83430ae6dc1fbf7836db124f323e966ee29:0\",\"observation_atomic\":false,\"observation_deadline_seconds\":30,\"observation_started_unix_ms\":null,\"observer_mode\":\"continuous_background\",\"snapshot_semantics\":\"registry_metadata_at_observation\",\"snapshot_sha256\":null,\"status_authoritative\":false,\"total\":null,\"validation_pending\":true}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "tool": "h.process_list_page",
+      "arguments": {
+        "host": "mac",
+        "limit": 128,
+        "cursor": "pending:bca32f3966e85f8dce1163e6331da83430ae6dc1fbf7836db124f323e966ee29:0"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "durable inventory source time budget exceeded; no partial inventory returned"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "state_after": "UNKNOWN",
+  "authoritative_job_id_recovered": null,
+  "authoritative_terminal_recovered": null,
+  "actual_new_process_start_calls": 0,
+  "actual_diagnostic_redispatches": 0,
+  "actual_new_native_or_test_invocations_in_this_observation": 0,
+  "original_diagnostic_native_or_test_execution": null,
+  "conclusion_zh": "本次只读清单恢复先返回pending/validation_pending、inventory_complete=false、status_authoritative=false；沿同一cursor继续后返回durable inventory source time budget exceeded; no partial inventory returned。没有任何可判定原key存在或不存在的完整清单，也没有权威job/终态。原UNKNOWN保持，不能将缺项解释为历史未运行或执行失败。此次查询不改变原门795 pass/3 fail/2 skipped的记录，不声称诊断通过或失败。",
+  "preservation": "Original source, launch and earlier UNKNOWN records remain unchanged. No new execution key, replacement diagnostic, shell launch, host mutation or ref operation was issued."
+}

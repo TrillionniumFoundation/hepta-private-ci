@@ -1,0 +1,9 @@
+# C32 revision002固定功能资格
+
+固定基线720d318ed183b0fd8cc5da7d19731a9f8021a954。7份固定源，18个新增功能方法原job1a2cef51a3e-13a23-6200通过；两次原编译328.925/125.750秒，clippy -D warnings 29.769秒，fmt/preflight/diff原门通过。
+
+原observer7与kernel17合计24个既有方法另在job1a2cf03820a-13a23-626d正常exit0，完整stdout11139B、stderr0，源与锁前后未变。request digest7175192e204a1f48a078e42e28432571d6a2366f62a2f667cc040f914235b729，原status、完整stream、14原文件及回执都保留于REGRESSION24_COMPLETE_ORIGINAL.json。
+
+18新增与24回归分别记账；没有把旧native方法重跑当新科学。原811254B功能包248成员/247内容清单全部逐字核对。完整包与原18方法receipt一并发布。
+
+此资格不等于完整v31发布、精确request CPU归属或16-worker/4秒压力门通过。原压力HOLD_NO_GO、原PhaseCost、容量/截止/最终资格门保持。新的12路径source→两metadata子节点封装另行执行自己的普通boundary/source门。

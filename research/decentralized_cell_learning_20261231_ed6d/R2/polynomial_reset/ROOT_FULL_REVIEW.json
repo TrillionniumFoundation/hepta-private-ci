@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.polynomial-reset.root-independent-review.v1",
+  "source_blob": "0f9389f22c38f747488e705bfd752b3481bbac62",
+  "source_bytes": 23184,
+  "reviewer": "root",
+  "full_text_read": true,
+  "decision": "No required mathematical correction found within the fixed common-denominator, common-real-exponent, bounded-reward, polynomial-target contract",
+  "checks": [
+    "Clearing T^d yields exp(j*b*a) polynomial blocks of degree at most d-j, including lower-degree monomials and zero blocks.",
+    "H=T*N'-d*kappa*N has q0 degree at most d-1 and qj degree at most d-j+1 for j>=1; the complete containing-space dimension is d*(d+5)/2.",
+    "The repeated-Rolle proof removes the lowest real exponential block; transformed remaining polynomial leading coefficients stay nonzero. Endpoint multiplicities and identically-zero degeneracies are correctly separated.",
+    "The general nonflat bound is d*(d+5)/2-1. The d=1 tighter one-root result uses H'=T*R'' rather than borrowing an arbitrary dimension argument.",
+    "All expanded mean-minus-variance coefficients and the dimensions 2+3+2 were checked algebraically. The variance is stationary state-observable variance, not cumulative-reward asymptotic variance.",
+    "The fixed physical tail indicator gives p=exp(-1)*(exp(a)-1)/(1+a). Its derivative is positive; the endpoint inequalities establish the formal interior minimum, two-stationary-point cubic example and tangent-only feasible constraint without numerical solving.",
+    "Closed bounded feasible sets, nonflat stationary roots, feasible partition/protection boundaries and one feasible representative per flat cell suffice mathematically. Machine root isolation, coefficient identities and actual encoded feasibility remain separate.",
+    "The moment/coefficient error propagation uses a containing box and does not assume independent errors; all arithmetic and protection-polynomial errors still need bounds.",
+    "The sparse monomial expansion and dense binomial count are formal named-algorithm bounds, not measured runtime; complete tail/source/precision/isolation/failed-attempt costs are retained."
+  ],
+  "limits": [
+    "No numerical root, coefficient-zero or multiplicity solver was executed.",
+    "No external reviewer identity is inferred from the source's brief prose attribution; this record supplies the current root review.",
+    "No finite-state original experiment was rerun or transferred to this continuous polynomial family.",
+    "No general neural NDU, adaptive representation, unknown-reward learning, owner adoption or universal BP-replacement conclusion."
+  ],
+  "activity": {
+    "scientific_runs": 0,
+    "native_runs": 0,
+    "models": 0,
+    "training": 0,
+    "owner_writes": 0,
+    "ref_updates": 0
+  }
+}

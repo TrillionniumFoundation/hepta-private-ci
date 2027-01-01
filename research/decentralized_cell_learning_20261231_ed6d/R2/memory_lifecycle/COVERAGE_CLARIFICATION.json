@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.memory-q12-profile.static-coverage-clarification.v1",
+  "candidate": "memory_q12_profile001",
+  "immutable_bundle_git_blob": "10095f9373579e4d5af438c15dd2835ee8c301c2",
+  "root_review_git_blob": "74dc07808be56f21bce060983e6b13f0c7d95ac7",
+  "peer_review_git_blob": "3ea72a59b6bd45c7d5a94676d0e3809e0d1c9b7b",
+  "original_source_modified": false,
+  "declared_methods": {
+    "new_profile": 4,
+    "inherited_materializer": 5,
+    "total": 9
+  },
+  "actual_native": {
+    "compilation_attempts": 0,
+    "methods_run": 0,
+    "methods_passed": 0,
+    "model_adoptions": 0
+  },
+  "scope": [
+    {
+      "case": "half-grid delta",
+      "declared_source_path": [
+        "preflight rejection",
+        "original V3 generation/verification",
+        "original V2 proposal/verification",
+        "materializer rejection"
+      ],
+      "actually_executed": false
+    },
+    {
+      "case": "non-grid clamp endpoint",
+      "declared_source_path": [
+        "preflight rejection"
+      ],
+      "original_v3_generation_asserted_in_this_branch": false,
+      "original_v2_asserted_in_this_branch": false,
+      "materializer_rejection_asserted_in_this_branch": false,
+      "actually_executed": false
+    }
+  ],
+  "clarification_zh": "第3方法的half-grid分支拟覆盖完整原V3→V2→materializer拒绝；non-grid clamp分支只拟覆盖preflight拒绝。四个新方法与五个继承方法均未运行，静审不能写作原生控制通过。此勘误仅校准覆盖表述，不修改已冻结源、测试、理论或清单。",
+  "lifecycle_review_cuts": {
+    "baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+    "comparison": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
+    "locator_only": "bbe8fdf9236934a1c8a708f7db6d6cb7bb884acc"
+  }
+}

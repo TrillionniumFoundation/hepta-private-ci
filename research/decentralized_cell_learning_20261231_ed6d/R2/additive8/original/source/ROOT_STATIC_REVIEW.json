@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.circuit-direct-edit.root-static-review.v1",
+  "source_sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c",
+  "theory_sha256": "b0df36e0035db4e5b3cba00e20ca30c4fbc03e60cb9d6d9457c2f061f2519813",
+  "protocol_sha256": "8b2d313fac80ada7eb5bfaec26b667279f47ec805e9edc981e669c42b73a47a4",
+  "reviewer": "root",
+  "full_theory_and_control_source_read": true,
+  "checked": [
+    "KKT block construction and negative adjoint multiplier",
+    "Independent forward elimination/LDL versus Gauss-Jordan reference",
+    "Absolute weighted row norm and adjoint dual norm",
+    "Operator, assembly and actual residual error bounds",
+    "Local/global counterexamples and exact objective values",
+    "Invariant nonlinear rectangles and 64/125 remainder coefficient",
+    "Exclusive output, process limits, first failure retention and actual work counts"
+  ],
+  "local_attempt": {
+    "stage": "apply_patch of wrapper",
+    "status": "failed_before_scientific_exec_dispatch",
+    "scientific_processes_started": 0
+  },
+  "authorized_execution": "One fixed Linux scientific process via immediate push-triggered GitHub CI. This is not native owner qualification, a model training run, or a recurring task.",
+  "protocol_unchanged": true,
+  "automatic_retry": false,
+  "expected_success_not_prefilled": true,
+  "independent_review_blob": "b2c9319e6b096365c4659eac07c48f027119b3a7",
+  "independent_review_correction": "Explicitly require the exact RESULTS schema and integer zero counts for real_users, model_runs, training_runs, native_compilations and network_calls.",
+  "execution_scope_notes": [
+    "run_attempt==1 is the first attempt of this workflow run; path-filtered source changes can trigger a future independent run.",
+    "40 seconds is the scientific child wait limit, not full wrapper wall time.",
+    "network_calls==0 covers the scientific script; checkout and artifact upload use network."
+  ]
+}

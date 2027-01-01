@@ -1,0 +1,536 @@
+{
+  "schema": "chain-c32-scoped-functional-execution-v1",
+  "base": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "source_revision": "002-public-type-reexports",
+  "source": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+      "bytes": 27912,
+      "sha256": "8a1bf8266ad6848376c5828d0a3dd8a238ddd5a4f76730a886b1c84521e4fac8",
+      "git_blob": "2fb9d04fcdc55424241fb26d4653ca1ec8d9788e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs",
+      "bytes": 38313,
+      "sha256": "c451e13fd0cc2835e06b0e3e00c729dba7ccbf41d8d41317089ca0218cf5570d",
+      "git_blob": "988e0a62004560c8dc410c27dd898ab644ef89e1"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
+      "bytes": 38285,
+      "sha256": "02c1c6d424075bbb4b1e94757dc858892a653176a145959f4ddafb40c603f660",
+      "git_blob": "9d634ebf93284c05f8bcd2c5a88261311736d4ca"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs",
+      "bytes": 13753,
+      "sha256": "eec048ee0b0502e618167292fdf1251ce3033d5bee86a8f01a273ce877e68830",
+      "git_blob": "15e12a6e6694cf0469c1db1c2014074a2e0ab51d"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
+      "bytes": 80725,
+      "sha256": "bd11e53bbd47b47cfe7c560570f215581c765188350bb0c8da7f90e59b936ac4",
+      "git_blob": "af362c380409fbd5922a5bf823272d0c7f8ddc21"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs",
+      "bytes": 18226,
+      "sha256": "5cd5c3c8c664b1f894ebe46b24815e7fb4987198f22c3819cf702407726ec457",
+      "git_blob": "1f8101a37b284c1c2cc7e10d1645262ba51aabe2"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "bytes": 224162,
+      "sha256": "074e5f76b63e0df2922fdeed5b8a770833cb604026489938fb40b32c93a81ea0",
+      "git_blob": "05007ffaa38d9d188039e94bb182250e0f4ff36c"
+    }
+  ],
+  "commands": [
+    {
+      "name": "head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 1582909,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
+      "stdout_sha256": "b718f36671e22562d997335e1d7467c276a27de6109f654c5b477ce86a5c29ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 63810411,
+      "stdout_bytes": 162,
+      "stderr_bytes": 0,
+      "stdout_sha256": "800ae5e4191e3fca33411b377ffa50aba426449cc60b0b0e7931b96ed53c8a40",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rustc-version",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "rustc",
+        "-Vv"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 7590692,
+      "stdout_bytes": 196,
+      "stderr_bytes": 0,
+      "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cargo-version",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "-V"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 7533715,
+      "stdout_bytes": 36,
+      "stderr_bytes": 0,
+      "stdout_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cargo-metadata-locked",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "metadata",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--format-version",
+        "1"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 114158202,
+      "stdout_bytes": 867808,
+      "stderr_bytes": 0,
+      "stdout_sha256": "32d00dba1d652a0c72f4de56c3f3bcba77b6445b3acb0da8653d42bb15018b7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-lib",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "--no-run"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 328925272637,
+      "stdout_bytes": 0,
+      "stderr_bytes": 470,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7122803a3875c1d11e6c95882950f7108b7e77d0f32d66f83cf7f10ff90370df"
+    },
+    {
+      "name": "compile-request-test",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--test",
+        "public_v3_from_zero",
+        "--no-run"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 125750274964,
+      "stdout_bytes": 0,
+      "stderr_bytes": 342,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "08bb7048932016de5bec3950d563f54c45c3ee7ed4b26b1351cc02e4f9847ea3"
+    },
+    {
+      "name": "list-history_runtime_clock",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "runtime_clock_tests::",
+        "--",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 114269278,
+      "stdout_bytes": 377,
+      "stderr_bytes": 205,
+      "stdout_sha256": "2ac289b8ec8c249657d39bfaa9b7901c25572ea4b75629c5a094cc136db63cbc",
+      "stderr_sha256": "2925c81d35d12c65398d1eacc46146fa2e92ac705fc99c189d4da6cddf24321a"
+    },
+    {
+      "name": "test-history_runtime_clock",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "runtime_clock_tests::",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 114380195,
+      "stdout_bytes": 511,
+      "stderr_bytes": 205,
+      "stdout_sha256": "ffddd0c9a7c69de08b11a80ce25d1d7df687af38a6c798d593075ff26e9e43b5",
+      "stderr_sha256": "2925c81d35d12c65398d1eacc46146fa2e92ac705fc99c189d4da6cddf24321a"
+    },
+    {
+      "name": "list-saved_phase_sample_readback",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "runtime_coverage_readback_tests::",
+        "--",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 64358825,
+      "stdout_bytes": 150,
+      "stderr_bytes": 205,
+      "stdout_sha256": "7cc4cb1d9bfaa15f9cff2d78bd0de3035aadb342efda9906c3799ee324096c96",
+      "stderr_sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582"
+    },
+    {
+      "name": "test-saved_phase_sample_readback",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "runtime_coverage_readback_tests::",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 63839244,
+      "stdout_bytes": 271,
+      "stderr_bytes": 205,
+      "stdout_sha256": "e32642a5ba19fb1adcbbbeefbef6f2d331658d92cb053d648588ea16549c1d61",
+      "stderr_sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582"
+    },
+    {
+      "name": "list-reported_clock_partition",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "sample_coverage::tests::",
+        "--",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 63782518,
+      "stdout_bytes": 514,
+      "stderr_bytes": 205,
+      "stdout_sha256": "888c94e9f2b75f05fe30b1a39f4b573831134fb229293422184328f8f45a5f40",
+      "stderr_sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582"
+    },
+    {
+      "name": "test-reported_clock_partition",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "sample_coverage::tests::",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 64238410,
+      "stdout_bytes": 660,
+      "stderr_bytes": 205,
+      "stdout_sha256": "2db743f85c472675d4dd6830eb827ca3b307af450e6f22ac07bee9336a25eab0",
+      "stderr_sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582"
+    },
+    {
+      "name": "list-synchronous_process_window",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--test",
+        "public_v3_from_zero",
+        "request_cost::tests::",
+        "--",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 63891682,
+      "stdout_bytes": 791,
+      "stderr_bytes": 219,
+      "stdout_sha256": "03fef4b2e435c4213425ba12fea4495dabd276d32469f6e74583a4bd4de1c680",
+      "stderr_sha256": "098ddfc7032ae55b0805a166f4f93b9ef8303e40e745eeece722448cf808d0e8"
+    },
+    {
+      "name": "test-synchronous_process_window",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "test",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--test",
+        "public_v3_from_zero",
+        "request_cost::tests::",
+        "--",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 64148763,
+      "stdout_bytes": 959,
+      "stderr_bytes": 498,
+      "stdout_sha256": "a6ed865559b3263d0f4931e0c356e4b6aa30f0477ad958be3803db0fcd03d7b7",
+      "stderr_sha256": "f022c910313527dfe1928261f066d2e301bb4dfdeb9c0581b51652e236a92596"
+    },
+    {
+      "name": "clippy-scoped",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustup",
+        "run",
+        "1.95.0",
+        "cargo",
+        "clippy",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "--test",
+        "public_v3_from_zero",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 29768866503,
+      "stdout_bytes": 0,
+      "stderr_bytes": 3716,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1110bdbdfa71317afd127acd2bee006c1e0a6bf3323d093fceafa1a67eb19ec8"
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "wall_ns": 15994123,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "compile_attempts": 2,
+  "functional_groups": [
+    {
+      "group": "history_runtime_clock",
+      "selected_methods": [
+        "ingress::history_import::observation::runtime_clock_tests::future_epoch_is_visible_as_missing_clock_not_a_zero_offset",
+        "ingress::history_import::observation::runtime_clock_tests::legacy_snapshot_shape_has_no_new_clock_or_runtime_fields",
+        "ingress::history_import::observation::runtime_clock_tests::shared_constructor_uses_actual_caller_epoch_and_measured_creation"
+      ],
+      "expected_count": 3,
+      "execution_started": true,
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "saved_phase_sample_readback",
+      "selected_methods": [
+        "ingress::history_import::kernel_cpu_observation::runtime_coverage_readback_tests::coverage_readback_does_not_resample_or_change_original_result"
+      ],
+      "expected_count": 1,
+      "execution_started": true,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "reported_clock_partition",
+      "selected_methods": [
+        "ingress::history_import::sample_coverage::tests::long_tail_partitions_the_measured_window",
+        "ingress::history_import::sample_coverage::tests::missing_reversed_and_inconsistent_windows_are_unknown",
+        "ingress::history_import::sample_coverage::tests::reader_widths_make_zero_outer_gaps_partial",
+        "ingress::history_import::sample_coverage::tests::reported_clock_coincidence_never_qualifies_request_cpu",
+        "ingress::history_import::sample_coverage::tests::unfinished_or_unqualified_samples_are_unknown"
+      ],
+      "expected_count": 5,
+      "execution_started": true,
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "group": "synchronous_process_window",
+      "selected_methods": [
+        "request_cost::tests::action_unwind_is_not_changed_into_completed_observation",
+        "request_cost::tests::enclosing_counter_reads_bound_only_the_reported_process_increment",
+        "request_cost::tests::equal_endpoints_are_only_endpoint_evidence_and_reuse_is_distinct",
+        "request_cost::tests::future_epoch_fails_measurement_without_replacing_action",
+        "request_cost::tests::incomplete_inside_and_reversed_sample_brackets_do_not_become_zero",
+        "request_cost::tests::inline_action_runs_once_and_original_error_is_preserved",
+        "request_cost::tests::task_starttime_handles_parenthesized_comm_and_rejects_mismatch",
+        "request_cost::tests::thread_link_is_real_pid_task_tid_shape_not_a_rust_thread_id",
+        "request_cost::tests::unavailable_rewound_or_different_process_counter_is_unknown"
+      ],
+      "expected_count": 9,
+      "execution_started": true,
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "functional_execution_attempts": 4,
+  "expected_methods": 18,
+  "native_platform": "Linux",
+  "resource_limits": {
+    "cargo_jobs": 2,
+    "h_cpu_quota_percent": 200,
+    "h_memory_max_bytes": 8589934592
+  },
+  "unfiltered_harness_executions": 0,
+  "scientific_or_pressure_executions": 0,
+  "lock_before_sha256": "6827df52a5e8fe2e3ec721f603ec8dbca97ea29310bc9ededb09908688f2adde",
+  "result": "SCOPED_18_METHODS_AND_CLIPPY_PASS",
+  "source_unchanged": true,
+  "lock_unchanged": true,
+  "full_publication_qualification": false,
+  "production_qualification": false
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "hepta-v18-prefinal-research-independent-review-v1",
+  "reviewer": "chain_audit",
+  "verdict": "ACCEPT_WITH_THREE_CONDITION_RESTATEMENTS_AND_ONE_WORDING_CORRECTION",
+  "source": {
+    "path": "/workspace/scratch/ed6d7ac40131/deliverables/Hepta_V18_PreFinal_Research_Review_20270101_ZH.md",
+    "bytes": 80087,
+    "sha256": "70761e74e4fc37b5ed6280cb80b61c4d425f62da6d178ce00ca82cd07067853f",
+    "git_blob_sha_computed": "f247dc551c5958199cdf5a5cbdc427d6c9507035",
+    "source_blob_creation_not_claimed": true,
+    "full_text_read": true,
+    "line_ranges": [
+      [
+        1,
+        128
+      ],
+      [
+        129,
+        262
+      ],
+      [
+        263,
+        449
+      ],
+      [
+        450,
+        558
+      ]
+    ]
+  },
+  "full_proof_sources": [
+    {
+      "role": "feedback",
+      "git_blob": "5af6397a4db21b41a4bb8c3036838676ce1dff3f",
+      "bytes": 8579,
+      "sha256": "8f942033f70c327728af9281b60cf3104c73f18c0205dd320f09c7ec042b8349",
+      "full_text_read": true
+    },
+    {
+      "role": "overhead",
+      "git_blob": "cd42fd67684233cfe32fc8c80c23c24c00ef2e21",
+      "bytes": 5709,
+      "sha256": "9b74a7f4ac339cde45f64eeffdfd8d4520471b3e1a7796668d96db39717bcf36",
+      "full_text_read": true
+    }
+  ],
+  "must_clarify": [
+    {
+      "id": "R1",
+      "section": "7.4",
+      "lines": [
+        392,
+        403
+      ],
+      "kind": "restore explicit mathematical hypotheses",
+      "issue": "残差上界使用 1/(1-q0)，但摘要目前仅写 w>0、Cw≤q0w，没有显式限制 q0<1。旧 rho(C)<1 不保证任意给定 q0<1。",
+      "exact_fix": "在该句补明“w>0、Cw≤q0w、0≤q0<1”；在首次定义块矩阵时明列 A、B、C、D 均非负。",
+      "paper_counterexample": "取 C=1/2，w=a=b=1，d=0，k=0，q0=2，满足 Cw≤q0w 且 rho(C)<1；真实 sigma=2，而所写 U0=-1，不能作上界。q0=1 还会直接使分母为零。",
+      "underlying_full_theory": "正确；5af6397a 的第1节和第4节已明确包含非负性及 0≤q0<1。无需改该原定理或新增实验。"
+    },
+    {
+      "id": "R2",
+      "section": "6.1 fixed overhead",
+      "lines": [
+        330,
+        337
+      ],
+      "kind": "restore old feasibility condition",
+      "issue": "新增开销段显式列了 H+h≥0、C-h>0，但应同时重述旧 H≥0、C=B-H>0；否则这段单独阅读可允许旧预算 C=0 而公式分母和旧风险无定义。",
+      "exact_fix": "改为“总预算 B、预先固定且同单位的 H≥0、C=B-H>0；新增后 H+h≥0 且 C-h>0”。保持固定表示、旧 v/c 不变及可加成本条件。",
+      "underlying_full_theory": "正确；cd42fd67 适用对象明确给出旧 C>0、H≥0、成本单位和冻结窗口条件。公式和31/48→32/48反例无错误。"
+    },
+    {
+      "id": "R3",
+      "section": "6.1 scaling",
+      "lines": [
+        306,
+        308
+      ],
+      "kind": "bound minimizer scope",
+      "issue": "m*=(sBC/V)^(1/(2s+2)) 应明确沿用同质 c_j=1、v_j=V>0，且在只有 T_m≤B m^(-2s) 时，它最小化该风险上包络，不必是实际风险的最优 Cell 数。",
+      "exact_fix": "写成“在同质 c_j=1、v_j=V>0、B>0、s>0 下，优化上包络 Bm^(-2s)+Vm²/C 的连续规模为 m*=...”，再保留原可行内点、整数化及 n*≥2 限定。",
+      "paper_counterexample": "若真实 T_m=0 而仍选用正 B 的有效上界，实际 Vm²/C 随 m 增长；上包络给出的 m* 不能据此称实际风险最优规模。",
+      "qualification": "这不否定报告所述 O(C^(-s/(s+1))) 可实施上界，也不影响旧九组精确控制。"
+    }
+  ],
+  "wording_correction": {
+    "id": "R4",
+    "section": "6.1 table",
+    "line": 321,
+    "current": "风险仍1；两独立观测均值为1/2",
+    "replacement": "风险仍1；两独立观测均值的风险为1/2",
+    "reason": "1/2 是均值估计器的风险，不是观测均值本身。仅补足名词，不改原结果。"
+  },
+  "accepted_scope_checks": [
+    {
+      "section": "2.2.3",
+      "finding": "旧 common-core 56989 检查/285 entered 与当前精确时长820/34 entered的源码身份分开；Gaussian compiler-only的0VM/native未覆盖后继793/23实际结果。"
+    },
+    {
+      "section": "2.2.3 Gaussian custody",
+      "finding": "完整29,269,170B ZIP已恢复，2395成员及23inputs+2370outputs+2manifest全部核验；447块、145块旧partial对照、八次历史读取错误与旧Library保留准确。恢复未计作新科学。",
+      "original_sha256": "b3390f57c3a75e2c1377e45704b62b9476ae5dc332bbf5c4830ac58fd2979fc2",
+      "recovery_report_git_blob": "8503cc08851fd37dfc8dd7ed3543470294ff01fb",
+      "recovery_bundle_git_blob": "6cd31f2d02a162883a7a7ff202d5abf4ecee76a6"
+    },
+    {
+      "section": "6.1",
+      "finding": "连续配额、整数配额、九组实际控制、新开销代数推论分别记账；31/48旧风险、16/48无开销新风险、32/48有开销新风险一致。"
+    },
+    {
+      "section": "7.4",
+      "finding": "在原全文非负块/旧rho(C)<1条件下，rho(G)<1 iff rho(D+AKB)<1成立。97/80、11/10与切换乘积rho=4一致；比较界拒绝未被写成实际系统发散。"
+    },
+    {
+      "section": "8.1",
+      "finding": "核对当前公开工具元数据：单tensor1–1024精确F32/F16/BF16编辑、2GiB源上限、restore新产物与完整父摘要、F32单层Linear的64/4096/1048576/16777216限制均对应合同。没有执行这些工具或把接口存在写成采用资格。"
+    },
+    {
+      "section": "11 and engineering",
+      "finding": "blocker表保留fresh feedback、owner、真实域与常数、当前源码build/test/format/dependency/native及C32 UNKNOWN等开放项。锁/fmt/HIA pending按阶段状态判断，不作为诚信缺陷，也未据旧局部成绩改写为通过。"
+    },
+    {
+      "section": "4.6–4.7",
+      "finding": "旧固定精度37向量/3880分量、旧HIA750比较与新规范化财富8主组/7参考分开。200000是条件功效理论预算，不是实际样本运行。"
+    }
+  ],
+  "limitations": [
+    "全文阅读固定报告并核对指定新证明；没有为审阅重跑任何科学、数学控制、模型、项目门或生成器。",
+    "没有重新读取每一份历史实验原始日志或逐篇验证第9节外部论文；该部分仍依赖报告已列的原独立审阅。",
+    "没有把尚待统一提交的全部R2相对链接逐个做远端存在性验收；最终manifest和CURRENT_STATUS仍须由根在发布时绑定。",
+    "源报告未修改，远端ref未改变。最终HIA实际后像尚未在本审阅中取得，不能将本报告审阅替代该后像验收。"
+  ],
+  "activity": {
+    "scientific_executions": 0,
+    "native_executions": 0,
+    "model_runs": 0,
+    "project_tests": 0,
+    "generator_runs": 0,
+    "original_report_mutations": 0,
+    "remote_ref_mutations": 0
+  }
+}

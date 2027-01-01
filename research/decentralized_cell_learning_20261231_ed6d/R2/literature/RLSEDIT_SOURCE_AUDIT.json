@@ -1,0 +1,25 @@
+{
+  "repository": "Euphoria040201/RLSEdit",
+  "commit": "6688b89e1ea03a9e788ec8f940f4b658e36d1848",
+  "paper": "https://arxiv.org/abs/2601.15686",
+  "source_files": [
+    {
+      "path": "RLSEdit/RLSEdit_main.py",
+      "blob": "00336947e0a1867db3c20f074434b41296adf48e"
+    },
+    {
+      "path": "RLSEdit/compute_z.py",
+      "blob": "23a80e5f7ca8d0f328ce324ed6f5b0141ff39275"
+    },
+    {
+      "path": "hparams/RLSEdit/Llama3-8B.json",
+      "blob": "72fecf095b04171f8abf0359d2a3f29534a5b8be"
+    }
+  ],
+  "observed": [
+    "compute_z optimizes a requires_grad delta with Adam, backward and step.",
+    "The Llama3-8B configuration specifies 25 target-activation gradient steps.",
+    "Recursive layer weight updates do not make the complete pipeline gradient-free."
+  ],
+  "model_reproductions": 0
+}

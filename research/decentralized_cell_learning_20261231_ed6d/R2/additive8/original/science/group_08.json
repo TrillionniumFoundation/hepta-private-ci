@@ -1,0 +1,177 @@
+{
+  "group": 8,
+  "name": "control_08_nonlinear_finite_edit_not_optimum",
+  "passed": true,
+  "assertions": 39,
+  "details": {
+    "parameter_nonlinearity": {
+      "delta": {
+        "numerator": "1",
+        "denominator": "9"
+      },
+      "actual_x": {
+        "numerator": "37",
+        "denominator": "162"
+      },
+      "affine_x": {
+        "numerator": "2",
+        "denominator": "9"
+      },
+      "eps_y": {
+        "numerator": "1",
+        "denominator": "162"
+      },
+      "baseline": {
+        "numerator": "1",
+        "denominator": "32"
+      },
+      "affine_objective": {
+        "numerator": "1",
+        "denominator": "288"
+      },
+      "actual_objective": {
+        "numerator": "697",
+        "denominator": "209952"
+      },
+      "objective_error_bound": {
+        "numerator": "5",
+        "denominator": "26244"
+      },
+      "actual_gradient_at_affine_optimum": {
+        "numerator": "29",
+        "denominator": "2916"
+      }
+    },
+    "state_nonlinearity": [
+      {
+        "state": {
+          "numerator": "-1",
+          "denominator": "8"
+        },
+        "delta": {
+          "numerator": "-49",
+          "denominator": "512"
+        },
+        "linear_prediction": {
+          "numerator": "-49",
+          "denominator": "384"
+        },
+        "actual_remainder": {
+          "numerator": "1",
+          "denominator": "384"
+        },
+        "certified_remainder": {
+          "numerator": "2401",
+          "denominator": "512000"
+        }
+      },
+      {
+        "state": {
+          "numerator": "-1",
+          "denominator": "16"
+        },
+        "delta": {
+          "numerator": "-97",
+          "denominator": "2048"
+        },
+        "linear_prediction": {
+          "numerator": "-97",
+          "denominator": "1536"
+        },
+        "actual_remainder": {
+          "numerator": "1",
+          "denominator": "1536"
+        },
+        "certified_remainder": {
+          "numerator": "9409",
+          "denominator": "8192000"
+        }
+      },
+      {
+        "state": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "delta": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "linear_prediction": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "actual_remainder": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "certified_remainder": {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      },
+      {
+        "state": {
+          "numerator": "1",
+          "denominator": "16"
+        },
+        "delta": {
+          "numerator": "95",
+          "denominator": "2048"
+        },
+        "linear_prediction": {
+          "numerator": "95",
+          "denominator": "1536"
+        },
+        "actual_remainder": {
+          "numerator": "1",
+          "denominator": "1536"
+        },
+        "certified_remainder": {
+          "numerator": "361",
+          "denominator": "327680"
+        }
+      },
+      {
+        "state": {
+          "numerator": "1",
+          "denominator": "8"
+        },
+        "delta": {
+          "numerator": "47",
+          "denominator": "512"
+        },
+        "linear_prediction": {
+          "numerator": "47",
+          "denominator": "384"
+        },
+        "actual_remainder": {
+          "numerator": "1",
+          "denominator": "384"
+        },
+        "certified_remainder": {
+          "numerator": "2209",
+          "denominator": "512000"
+        }
+      }
+    ],
+    "only_known_synthetic_polynomials": true
+  },
+  "cpu_ns": 0,
+  "wall_ns": 233324,
+  "actual_counts": {
+    "affine_operator_evaluations": 0,
+    "state_coordinates_updated": 0,
+    "neumann_rounds": 0,
+    "quantized_affine_rounds": 0,
+    "synthetic_nonzero_edge_scalar_contributions": 0,
+    "matrix_vector_products": 0,
+    "linear_system_calls_total": 0,
+    "state_equation_solves": 0,
+    "sensitivity_column_solves": 0,
+    "ridge_normal_solves": 0,
+    "adjoint_equation_solves": 0,
+    "reference_kkt_solves": 0,
+    "nonlinear_operator_evaluations": 14,
+    "bound_iterations": 0
+  }
+}

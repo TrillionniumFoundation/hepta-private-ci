@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.windows-lock4.root-source-review.v1",
+  "candidate_blob": "abc7d00646ab724b2bd790d4c93dafc0b4191d24",
+  "full_patch_read": true,
+  "full_afterimages_read": 4,
+  "verified_before_after_identities": 8,
+  "source_only": true,
+  "project_tests": 0,
+  "windows_runs": 0,
+  "findings": [
+    "Owner lifetime reads are moved between ownership epochs, using the existing resume/reopen APIs with the same scope and fence.",
+    "Final registry/anchor/journal/witness whole-byte comparisons remain after orderly cancellation, join and owner drop.",
+    "The empty owner.lock remains in the file map and is required to be a regular nonsymlink zero-byte file; no payload file is skipped.",
+    "All six original failing methods and their negative/bounds/authority checks remain; a new actual Windows CI run is still needed."
+  ],
+  "independent_peer": "pending"
+}

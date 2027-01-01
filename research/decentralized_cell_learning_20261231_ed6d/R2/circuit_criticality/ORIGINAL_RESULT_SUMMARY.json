@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.criticality.original-result-readback-summary.v1",
+  "scope": "Exact previously captured summary of the original completed run; full 172368-byte result is retained in the linked complete original archive. No new execution.",
+  "result": {
+    "schema": "hepta.circuit-memory-switching.fraction-controls.v1",
+    "passed": true,
+    "groups": 15,
+    "groups_passed": 15,
+    "assertions": 2164,
+    "source_before": {
+      "fraction_controls.py": "dbe73668620dbe7aa6e520b698d94b0f63e7f4eabd89bf8c0f9bd6b51288e12f",
+      "PROTOCOL.json": "6175b147e9235ba482831f4ad93fe572be574047570943cd58a2d50192d1bd45",
+      "CIRCUIT_MEMORY_COMMUNICATION_ZH.md": "b73ece00e5de25327346b0bd121d34b2f0ad0311ac97f0254c460a658f817eb6"
+    },
+    "source_after": {
+      "fraction_controls.py": "dbe73668620dbe7aa6e520b698d94b0f63e7f4eabd89bf8c0f9bd6b51288e12f",
+      "PROTOCOL.json": "6175b147e9235ba482831f4ad93fe572be574047570943cd58a2d50192d1bd45",
+      "CIRCUIT_MEMORY_COMMUNICATION_ZH.md": "b73ece00e5de25327346b0bd121d34b2f0ad0311ac97f0254c460a658f817eb6"
+    },
+    "source_unchanged": true,
+    "wall_ns": 461204795,
+    "cpu_ns": 449832239,
+    "maxrss": 14720,
+    "maxrss_unit": "KiB on this required Linux execution profile",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "limits": {
+      "cpu_soft_seconds": 20,
+      "cpu_hard_seconds": 25,
+      "wall_seconds": 30,
+      "address_space_bytes": 536870912,
+      "per_file_bytes": 4194304
+    },
+    "attempts": 1,
+    "model_runs": 0,
+    "training_runs": 0,
+    "native_compilations": 0,
+    "network_calls": 0,
+    "experiments_reproducing_external_papers": 0
+  },
+  "groups": [
+    {
+      "number": 1,
+      "name": "control_01_geometric_stepwise",
+      "passed": true,
+      "assertions": 192,
+      "wall_ns": 15767954
+    },
+    {
+      "number": 2,
+      "name": "control_02_all_signed_disturbances",
+      "passed": true,
+      "assertions": 1029,
+      "wall_ns": 29093416
+    },
+    {
+      "number": 3,
+      "name": "control_03_minimum_bits_and_finite_violation",
+      "passed": true,
+      "assertions": 48,
+      "wall_ns": 155997823
+    },
+    {
+      "number": 4,
+      "name": "control_04_memory_horizon",
+      "passed": true,
+      "assertions": 12,
+      "wall_ns": 702203
+    },
+    {
+      "number": 5,
+      "name": "control_05_positive_resolvent",
+      "passed": true,
+      "assertions": 342,
+      "wall_ns": 29551116
+    },
+    {
+      "number": 6,
+      "name": "control_06_unobserved_slow_mode",
+      "passed": true,
+      "assertions": 36,
+      "wall_ns": 765497
+    },
+    {
+      "number": 7,
+      "name": "control_07_nonnormal_nilpotent",
+      "passed": true,
+      "assertions": 15,
+      "wall_ns": 322324
+    },
+    {
+      "number": 8,
+      "name": "control_08_switching_nilpotents",
+      "passed": true,
+      "assertions": 39,
+      "wall_ns": 876070
+    },
+    {
+      "number": 9,
+      "name": "control_09_signed_false_admission",
+      "passed": true,
+      "assertions": 12,
+      "wall_ns": 218902
+    },
+    {
+      "number": 10,
+      "name": "control_10_dwell_exact_and_sufficient",
+      "passed": true,
+      "assertions": 41,
+      "wall_ns": 6039299
+    },
+    {
+      "number": 11,
+      "name": "control_11_versioned_affine_envelope",
+      "passed": true,
+      "assertions": 241,
+      "wall_ns": 8851658
+    },
+    {
+      "number": 12,
+      "name": "control_12_changing_norm_hides_growth",
+      "passed": true,
+      "assertions": 63,
+      "wall_ns": 397134
+    },
+    {
+      "number": 13,
+      "name": "control_13_rectangular_state_map",
+      "passed": true,
+      "assertions": 31,
+      "wall_ns": 640803
+    },
+    {
+      "number": 14,
+      "name": "control_14_critical_boundary_and_bit_cap",
+      "passed": true,
+      "assertions": 57,
+      "wall_ns": 183255124
+    },
+    {
+      "number": 15,
+      "name": "control_15_minimum_recovery_steps",
+      "passed": true,
+      "assertions": 6,
+      "wall_ns": 163561
+    }
+  ],
+  "original_result": {
+    "result_bytes": 172368,
+    "sha256": "2a14f3cda671f3148202e4c3a7495a110ca7acfb606e19a40fcf212aac5dba38",
+    "total_output_bytes": 377621
+  },
+  "archive": {
+    "bytes": 89758,
+    "sha256": "f567463f137f4cabea1a6fc33ad7701ddaf0f9f81a0543712723fc135fd00a2c",
+    "library_file_id": "libfile_fde3_f-7f377af4e8b8819191a4aaeaa88b9a59_8da960a3c0b48191a74898256d846263"
+  }
+}

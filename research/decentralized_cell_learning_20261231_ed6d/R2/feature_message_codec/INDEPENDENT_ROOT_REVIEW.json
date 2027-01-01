@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.feature-message.independent-root-review.v1",
+  "reviewer": "/root",
+  "source_manifest_sha256": "85bfd6faa4d7d97330277226feaea7ddb15180d010ab3e46e9aeae5e4cd23e6f",
+  "source_directory": "/Users/qianqi/hepta-feature-message-codec-ed6d/v1",
+  "files_read": [
+    "codec_core.py",
+    "run_feature_codec.py",
+    "run_owned_feature_codec.py",
+    "PROTOCOL.json",
+    "INPUT_PINS.json",
+    "METHOD_ZH.md",
+    "SOURCE_REVIEW_ZH.md",
+    "MANIFEST.json"
+  ],
+  "original_sources_reread": [
+    "publication_002/inputs/network.rs",
+    "publication_002/inputs/data.rs"
+  ],
+  "reviewed_conditions": [
+    "Whole-range per-multiply/per-add eta includes the half-subnormal mu term and conservative overflow conditions.",
+    "Bit allocation budget is fixed delta minus uniform binary64 roundoff.",
+    "Compressed decoding/head uses exact Fraction and the action gate is strictly greater than 2*delta.",
+    "All four complete streams are flushed/fsynced and sealed before consulting original logits/predictions.",
+    "Raw payload remains bit-identical and head replay uses the original sequential binary64 order and first-max convention.",
+    "All 46-byte row headers, complete context, mode, padding and 64-byte fallback payloads are charged.",
+    "Batch exact-head upper bound 7*N, binary64-head bound 5*N, joint bound 9*N.",
+    "No native/HIA, BP replacement, new-sample or network-acceleration qualification is inferred."
+  ],
+  "blocking_findings": [],
+  "authorization": {
+    "first_scientific_execution": true,
+    "maximum_attempts": 1,
+    "wrapper": "run_owned_feature_codec.py",
+    "output": "/Users/qianqi/hepta-feature-message-codec-ed6d/run-001",
+    "control": "/Users/qianqi/hepta-feature-message-codec-ed6d/owned-001",
+    "h_timeout_seconds": 240,
+    "no_new_address_space_limit": true,
+    "no_unknown_task_replay": true,
+    "preserve_all_failure_prefixes": true
+  },
+  "basis": "Explicit parent message authorizing first and only run of the unchanged frozen source after complete independent review.",
+  "seven_frozen_sources_modified": false,
+  "science_executions_before_this_review": 0
+}

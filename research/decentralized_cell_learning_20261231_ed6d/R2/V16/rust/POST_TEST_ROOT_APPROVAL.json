@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.source-score.post-test-root-review.v1",
+  "utc": "2027-01-01 06:19:48 UTC",
+  "evidence_blob": "d5513b9eb40f6ae88a941513b3b9de0c1c9a3ea0",
+  "evidence_sha256": "a1adc01b51b987d8a99ec21998b7773097b0582f952167dc93edab1692801061",
+  "all_12_file_identities_match": true,
+  "full_post_test_request_and_plan_read": true,
+  "test_pass_lines": 566,
+  "nextest_reported_skips": 6,
+  "binaries": 29,
+  "original_native_exit": 0,
+  "original_native_reaped": true,
+  "source_before_after_exact": true,
+  "decision": "APPROVED_SCOPED_FIX_ONCE_THEN_FMT_ONCE_CONDITIONAL_ON_REAL_SUCCESS",
+  "request": {
+    "schema": "hepta.source-score.post-test-request.v1",
+    "source_monitor_bundle": "47300474419235ee5372ad803dfdc329dc1dc837",
+    "source_manifest_sha256": "c0bbd7e6b7eb8eab86a3514e69c0a47f17298d91f044fadc09aa2ffff777641f",
+    "source_recovery_blob": "0498e36a727ccff4b3e47142fecab199480749ea",
+    "successful_test": {
+      "job_id": "1a2cfd2eea4-17916-4a9",
+      "result_sha256": "524b703105b20b4a49b49f1ebb7f8dd8d6c983a0fdfdfa25ef771d3ea8de4ec2",
+      "stderr_sha256": "8b385b1ed81a801dd0e6015d9571487becd6108c2dc2b02a392d4963981d884f",
+      "passed": 566,
+      "skipped": 6,
+      "sources_unchanged": 48,
+      "locks_unchanged": true
+    },
+    "runner_change": "none",
+    "plan_change": "none; original frozen stages already present",
+    "resource": {
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 100,
+      "cargo_jobs": 1,
+      "nextest_test_threads": 1,
+      "admission_available_memory_bytes": 6442450944,
+      "admission_free_disk_bytes": 42949672960,
+      "free_disk_stop_bytes": 21474836480,
+      "owned_cache_budget_bytes": 85899345920,
+      "monitor_interval_seconds": 1,
+      "cache_check_interval_seconds": 30
+    },
+    "controller": {
+      "memory_max_bytes": 134217728,
+      "cpu_quota_percent": 10,
+      "outer_wall_margin_seconds": 240,
+      "h_supervisor_timeout_margin_seconds": 300,
+      "controlled_cgroup_caps_sum_bytes": 4429185024,
+      "controlled_cgroup_cpu_quota_sum_percent": 110,
+      "systemd_manager_and_unrelated_host_cost": "not covered by the two cgroup caps"
+    },
+    "stages": [
+      {
+        "stage": "scoped-fix-001",
+        "original_native_stage": {
+          "id": "scoped-fix-001",
+          "command": [
+            "/home/alex/.cargo/bin/just",
+            "fix",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "-p",
+            "codex-hepta-infer-worker-host"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 3600,
+          "purpose": "Required scoped Clippy fixes after tests; preserve exact changes.",
+          "requires_result": "project-tests-004"
+        },
+        "launch": {
+          "host": "pocket4",
+          "executable": "/usr/bin/python3",
+          "args": [
+            "-I",
+            "-B",
+            "/home/alex/work/hepta-source-score-combined-ed6d/monitor004-continuation002/RUNNER004.py",
+            "scoped-fix-001"
+          ],
+          "cwd": "/home/alex/work/hepta-source-score-combined-ed6d",
+          "idempotency_key": "hepta-source-score-scoped-fix-001-ed6d",
+          "memory_max_bytes": 134217728,
+          "cpu_quota_percent": 10,
+          "timeout_seconds": 3900
+        },
+        "currently_launched": false
+      },
+      {
+        "stage": "fmt-001",
+        "original_native_stage": {
+          "id": "fmt-001",
+          "command": [
+            "/home/alex/.cargo/bin/just",
+            "fmt"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 1200,
+          "purpose": "Original formatter; retain diff and final source identity, no subsequent tests.",
+          "requires_result": "scoped-fix-001"
+        },
+        "launch": {
+          "host": "pocket4",
+          "executable": "/usr/bin/python3",
+          "args": [
+            "-I",
+            "-B",
+            "/home/alex/work/hepta-source-score-combined-ed6d/monitor004-continuation002/RUNNER004.py",
+            "fmt-001"
+          ],
+          "cwd": "/home/alex/work/hepta-source-score-combined-ed6d",
+          "idempotency_key": "hepta-source-score-fmt-001-ed6d",
+          "memory_max_bytes": 134217728,
+          "cpu_quota_percent": 10,
+          "timeout_seconds": 1500
+        },
+        "currently_launched": false
+      }
+    ],
+    "dependency_rule": "After root quick review, one scoped-fix launch. Only actual success and complete evidence permit one formatter launch. Any failure or UNKNOWN stops downstream; no new key replay.",
+    "postconditions": "Retain all raw logs, final hashes, full formatter/fix diff and resource windows. Tests qualify composition005 pre-fix. No tests after formatting; mechanical equivalence must be reviewed separately.",
+    "scientific_runs": 0
+  },
+  "qualifies_tested_source_only": true,
+  "resource_note": "Preserve actual memory.peak 4296011776 vs configured max4294967296 and max events97509; OOM0. Controller separate; no strict aggregate4GiB claim.",
+  "failure": "Any failure or unknown blocks dependent dispatch. Inspect original identity; no automatic retry/new key.",
+  "publication": "Retain complete mutations and final source identity; never relabel formatted source as exact test bytes."
+}

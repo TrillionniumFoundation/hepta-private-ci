@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.em.source.root-review.v1",
+  "source_bundle": "b5d4ac13ba5979c923b5788795e5255ed39753d6",
+  "primary_blob": "f1807e4dc48919fe12cf7d4057a8611ef2ec9976",
+  "protocol_revision": "821b46a68a65771ab9863a57aa5f6712923814e0",
+  "independent_static_review": "ee8472a27fb142c7c7751c3bddf642b0d458ab50",
+  "full_primary_lines_read": 405,
+  "all_six_file_hashes_checked": true,
+  "root_findings": [
+    "Forward first-observation convention and scaled backward indices match the declared two-state model.",
+    "Gamma/xi expected counts, episode boundaries, box-constrained M step and signed EM-gap identity were fully read and independently checked algebraically.",
+    "Fixed 32 rounds, original observed-NLL target, no hidden-label access and final Q16 loss recomputation remain explicit.",
+    "Primary scalar code does not replace the original 12-block actor; actual loaded tied transition/emission arrays, marginal sign prior and old checkpoint pins must be checked by the outer.",
+    "Revision002 reuses saved training observations and old checkpoints; only EM fits, and evaluation data use a frozen new seed roster within the two existing families.",
+    "Sample generation, oracle, fit and actor are not authorized by this source review."
+  ],
+  "execution_authorized": false,
+  "pending": [
+    "Complete independent Fraction oracle source and comparators",
+    "Exact original projection/checkpoint/dependency pins",
+    "Full evaluation-only driver with candidate sealing before test generation/scoring",
+    "Full resource/source/input envelope and unique process request"
+  ],
+  "science_calls": 0
+}

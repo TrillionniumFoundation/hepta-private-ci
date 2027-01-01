@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.pr8937.bazel-owner-crate-identity.independent-review.v1",
+  "status": "ACCEPTED_SOURCE_ONLY",
+  "reviewer": "hepta_audit",
+  "source_commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "bundle": {
+    "git_blob": "552b8b57f0fce6f6daad542daeff46d5e5e6feed",
+    "bytes": 79155,
+    "sha256": "fb092b8948c9a3c27a37875f6ba20b5313422254b87d4dccdc44a87ca7d448d4"
+  },
+  "candidate": {
+    "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+    "before_git_blob": "c04aad645cdc2d12b680924b07c59bb40926a6b9",
+    "after": {
+      "bytes": 2427,
+      "sha256": "e73ca065b2bc03d16a39a5bcf38b771735f02b44211024bacc4d89b2a68b345d",
+      "git_blob": "ef0533e2805bcf0567b35d86d7a021d1bff6d43d"
+    }
+  },
+  "read_scope": [
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "bytes": 10106,
+      "sha256": "73a2f2298020d40acbfc83c17af3b1abad89b423741f3475d2e012818e1b2042",
+      "git_blob": "f10f2d6777824de6deca2d25e78f35738dcdaebf"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "bytes": 2213,
+      "sha256": "0b0f675e2eb2749719cddd1e2cfd5e5dd2a33c849b9004260ab830322c66e1c7",
+      "git_blob": "c04aad645cdc2d12b680924b07c59bb40926a6b9"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/BUILD.bazel",
+      "bytes": 1053,
+      "sha256": "37f287184ffad9527cc5a46e6e0db76c8f4481ac5c0ac308eede63543d4c6286",
+      "git_blob": "ce203f8169d75948e854cb306d0e68a0f3037ed4"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/BUILD.bazel",
+      "bytes": 539,
+      "sha256": "845c544657adff3adf179d64538559642a78428727de481e391a68842e3ca802",
+      "git_blob": "e1dd35a3698a0dd9d25e08cccf99cd462e04e850"
+    },
+    {
+      "path": "bazel/rules/testing/rust_test_dependencies.bzl",
+      "bytes": 1590,
+      "sha256": "b64c9972a9e8d75f3442ed79e1095db1e45c84a62e96c05c7356c04521178074",
+      "git_blob": "140bde6995e31f11dcafaee0484e01baecb99d6c"
+    },
+    {
+      "path": "bazel/rules/crate_aliases.bzl",
+      "bytes": 3835,
+      "sha256": "3cce18ff93a248d35f0eacea7689645ae5e28cbcb9835dda334ed200618f5e6d",
+      "git_blob": "99f9d8619aab81de027daf4c139eff95294bfbcd"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "bytes": 2791,
+      "sha256": "592e06602c351bc6e4896bddd22ebf00625c620844a1d8802f5d6e63f6cd8728",
+      "git_blob": "0e47b250a3b29d2bac43e259cf2d04c0c83a4911"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2076,
+      "sha256": "c686612e15155d2932eaa29a02371f553c8ce6357daf855e01ae847ad0bb940f",
+      "git_blob": "50e8000debcc2938e0a20d6a43593400c1e965dd"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_memory_history_provider.rs",
+      "bytes": 9912,
+      "sha256": "8eadbb43bd6627217c97d80f41893563101aeace36c7a6558a10d3b471a28a95",
+      "git_blob": "7c89c50fbd5758b4a7ae9491770de4859086ea9f"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_memory_history_input.rs",
+      "bytes": 7497,
+      "sha256": "8296f7aef7fe8964646f0b2c3da2fb07907bdfed71768d20bf4554c158f88385",
+      "git_blob": "f78427c6a336308cb1d14395c308e1713d381f89"
+    }
+  ],
+  "checks": [
+    {
+      "id": "identity",
+      "result": "All ten complete source files and candidate afterimage match declared byte length, SHA256 and Git blob."
+    },
+    {
+      "id": "minimality",
+      "result": "Removing exactly the two added mapping lines restores the entire original BUILD.bazel byte-for-byte."
+    },
+    {
+      "id": "direct-dependencies",
+      "result": "Worker Cargo declares both codex-hepta-learning-ledger and codex-hepta-intelligence as ordinary direct dependencies. Agentd test variant already maps those owners to qualification-lib and test-lib respectively."
+    },
+    {
+      "id": "type-crossing",
+      "result": "Full native_memory_history_provider/input sources exchange RunStartRecordV1, CanonicalIntelligenceRunRequestV1 and LegalActionCandidateSetRequestV1 across the Worker/Agentd boundary. The original ten E0053/E0308 diagnostics match distinct physical ledger/intelligence crate identities, not an authorization failure."
+    },
+    {
+      "id": "aliases-and-deps",
+      "result": "Both crate_aliases(replacements=...) and rust_test_dependencies(...) use the same expanded mapping. The latter normalizes workspace Labels, retains external Cargo selects and replaces only selected workspace edges; the former applies identical replacements to alias targets."
+    },
+    {
+      "id": "test-only-boundary",
+      "result": "Only hepta-infer-worker-host-agentd-test-lib changes its dependency selection. testonly=True, Agentd-only visibility, crate_features=[], source list and production codex_rust_crate invocation remain byte-identical."
+    },
+    {
+      "id": "existing-test-variants",
+      "result": "The selected intelligence test variant already uses the ledger qualification variant, matching Agentd's declared unit-test mapping. No new owner permission or production legacy-write feature is added."
+    },
+    {
+      "id": "HIA-impact",
+      "result": "The changed Worker BUILD.bazel path is absent from all 2353 fixed b38 current HIA input rows; it adds no direct binding hit. It will still be retained as an explicit final overlay input."
+    }
+  ],
+  "boundaries": [
+    "No Bazel, Rust, tests, formatting or source generator executed by this review.",
+    "The two dependency replacements address the recorded type identity errors; they do not prove a future Windows build or fix the independent memory/SQLite failure.",
+    "Normal final formatting and CI remain required; no existing native success transfers to a new head."
+  ],
+  "executions": {
+    "bazel": 0,
+    "rust": 0,
+    "tests": 0,
+    "formatting": 0,
+    "ref_writes": 0
+  }
+}

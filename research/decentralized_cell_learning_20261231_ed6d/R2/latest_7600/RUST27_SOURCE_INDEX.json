@@ -1,0 +1,343 @@
+{
+  "schema": "hepta.readonly-rust7600-owner-review.v1",
+  "base": "325d08350a779e25d7b0089fd6dd7ace603ce958",
+  "head": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
+  "scope": {
+    "new_rust_paths": 27,
+    "old_modified_versions": 17,
+    "additional_context": 8,
+    "published_stage_docs": 6,
+    "new_builds": 0,
+    "new_tests": 0,
+    "new_model_forwards": 0,
+    "new_fits": 0,
+    "ref_updates": 0
+  },
+  "verification": {
+    "all_44_git_blob_identities_checked": true,
+    "current_source_manifests": [
+      {
+        "path": "research/hcsn_authored_stopping_publication_20261231/SOURCE_MANIFEST.json",
+        "checked": 21,
+        "mismatches": 0
+      },
+      {
+        "path": "research/hcsn_selection_time_bridge_20261231/SOURCE_MANIFEST.json",
+        "checked": 6,
+        "mismatches": 0
+      }
+    ],
+    "method": "Local read-only byte hashing and source comparison; no Rust or model execution. Published original log summaries were read; private full log bodies were not fetched during this review."
+  },
+  "source": [
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping.rs",
+      "git_blob": "ce5ed9e6d5f77bb4de70062b378afd297b706d8b",
+      "sha256": "27d44114eeba86e7682e88ab114e2949b64a482aff8206431c98dea0242c0329",
+      "bytes": 12102
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping_cli_tests.rs",
+      "git_blob": "c7406e97245becb1e58902a2fc5366f708302bc5",
+      "sha256": "0fcd98d7267b4c09189c99600c3a65a8d7971335a4715a2ab145d75cd071a8e2",
+      "bytes": 14549
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping_test_support.rs",
+      "git_blob": "0591df45fdfd242223eba877a409be6b65213680",
+      "sha256": "93067bdf2426ca172ca80b12917992531796557f17d413d82227fa98362f869a",
+      "bytes": 6674
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping_tests.rs",
+      "git_blob": "7024bbbdf2b9fb2c8b87bc1b974fcb57bdb20eb0",
+      "sha256": "d8624a315de2c127fcfc0f03da8129d015e2979bed2fa60888c0714b0787ab90",
+      "bytes": 13882
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping_wire.rs",
+      "git_blob": "cc97a8624b5e26fc3117ced7bc22d86e24e568cf",
+      "sha256": "b411d170a6c7ceb603710c882f9f7abae65fc94eb78348e30f747e9f7981dc24",
+      "bytes": 7181
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_cli_tests.rs",
+      "git_blob": "8918946607d434eb7b59f6060b0d3e35ef4b9e9c",
+      "sha256": "5f0234b6f763b59411034ca483d484052475f1a5b59b2439f296b15fa6a2c45d",
+      "bytes": 13784
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_cli_tests.rs",
+      "git_blob": "9e17e692c2a4a0bce73a7a78859d36b009b8e1d4"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_model.rs",
+      "git_blob": "c805165d230d6fa9210de32dce707051b8e149b0",
+      "sha256": "63dde22161d83d114bb66e3eaf9f99165cc457c59df1df015f3e336e318ce76e",
+      "bytes": 9293
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_model.rs",
+      "git_blob": "628f85fb8f95f8d99dca9a88f1a8cfa172ae4a85"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_runtime_tests.rs",
+      "git_blob": "0be0e93c4044727a07cf9893c25d69238bc55a23",
+      "sha256": "7e15af11906c79ef3902f44f4bd95edeeaa0714e69db281736bb5f45c05c59a3",
+      "bytes": 6854
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_runtime_tests.rs",
+      "git_blob": "4b4f761e46e000032441deaa245c764516c4cfbe"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/hcsn_stopping_pair_test_support.rs",
+      "git_blob": "0c42d486510bffbc37e067f4a4a4acab05259296",
+      "sha256": "0b192505c3a8235f374037b8283d2381bc67136786b3555d5da4c94173f2f149",
+      "bytes": 8797
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/hcsn_stopping_pair_test_support.rs",
+      "git_blob": "01bb571330e1686565dd283db29822c44d42e24b"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "37b1fcadfb63b0aa0f50493212eb0a98b0b92a09",
+      "sha256": "4c84a896c876f26b840b206f136144a3e43468c3bd14eef9cabde9b5475ec748",
+      "bytes": 18671
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "1c7218a21d4c98fee88d01d2bf7ce4badb667aec"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs",
+      "git_blob": "0bff02d26643e23c95bfcd4baffebe9c9243b31a",
+      "sha256": "46eb70079b5ab71acdde193b024d2265ffa92dd246692673914d19674eadc3c8",
+      "bytes": 10557
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs",
+      "git_blob": "f995393738e0425fe4b97d1d84a9f39c74dfe89c"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_ledger_tests.rs",
+      "git_blob": "7028b8f89a096ae1eaa1c8d75c0278b1a4b0723f",
+      "sha256": "f1387309544a77c4201e12fe3d8dd214247366e08dc4b693be00b2d7422a6ad2",
+      "bytes": 9980
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_ledger_tests.rs",
+      "git_blob": "f987c6755ecbca230a869046a60e0e3c67208d30"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "git_blob": "de15ee8a1892855533087fc1b3e4b7c52a62ddca",
+      "sha256": "06799bea98a50a90043eb4ef9d26a77011b57328067b368fee52207bfc07b015",
+      "bytes": 25613
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "git_blob": "a477fb9cc4869b7e39ab7df70d62de4abc52aa60"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "git_blob": "497ce3313a0ca045f1551d7ad952a43b29426892",
+      "sha256": "73155f0a163e8d13d7b48488c555efa7930fdb556147f35f994ad5feea2a0ef2",
+      "bytes": 14842
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "git_blob": "58ced84074be8960dd2a1d5353265116e54c2b01"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "git_blob": "dc82b933962d928295bc4d6f5578c19bed131aae",
+      "sha256": "3d849ee6f732a125c94e6126cf5d79d3cd9623c9d5d5a72e864e9d646e646bf9",
+      "bytes": 11294
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "git_blob": "c6a3092df3194d2cc4d54f32c08d43ca0f8428a1"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-infer-worker-host/src/authored_stopping.rs",
+      "git_blob": "f697c991f4e6890d8c5949f973d40880f039c77e",
+      "sha256": "6a504ef06cbc5aadd19309316e804a336a73bd4a0283b9385c9a96b0f62c493b",
+      "bytes": 2910
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "git_blob": "e728cae6dc13e40f974b3eaf96bd810d50b654c4",
+      "sha256": "c1612754b6b7d1f39414cc32e33c42f0809fbf15e5f3ce7a04aa4064128dd269",
+      "bytes": 6644
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "git_blob": "928d68c5a5033ae0de541ec89966ec444aaa5ac7"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "git_blob": "d4c3ee866c7bf6c8c11032ea34c0d92f9bd5e481",
+      "sha256": "9febc81f805f4fb88ac4ecedb752b7e6854b07e2c7f524e6a6466e8e79bd4d0c",
+      "bytes": 9462
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "git_blob": "55baa6bb3dfa060fc70cc1c87a3f0abf6af28078"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "git_blob": "cfe863cbb894da9742ff06d5240823bdb303e6a3",
+      "sha256": "d537f1f06f7d80a4cb301f2cd55137f7b0c6425256ad4daebfbc19f146bcd096",
+      "bytes": 12062
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "git_blob": "e0477229dcd5ca5be02bdacc714cbc0c3bf44db3"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_authored.rs",
+      "git_blob": "acc503d7a015a089cabbf11e08bfc723b04a8824",
+      "sha256": "e4cf34df4e678054148271b2907adabecbf4908e434664409b92c172d9296ab2",
+      "bytes": 8847
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli_authored_tests.rs",
+      "git_blob": "9990edc26524301edc1c1847d93a767d259b8ed2",
+      "sha256": "f707d5b492f3bd9b0082ae0f707680045f79161f4704431057a66a2048aa9006",
+      "bytes": 1746
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "git_blob": "46156b2e189f408c7d9abfeed8c0a0dbc2f6a22b",
+      "sha256": "c7a082e22d6011e6ede0f84ae758227873985047deae405b825b4feedba30d73",
+      "bytes": 16420
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "git_blob": "3856b0fbe10c4a49a4a47ee704a910d59c2f821e"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
+      "git_blob": "f4dc5a274ad5fd628ff603e2385f6626a14eca58",
+      "sha256": "d823fd15a722f2465360c0eac25c7f55dd6bdaf2e3e10b11573db3877cc472a4",
+      "bytes": 8383
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time.rs",
+      "git_blob": "a75053280ae55e6329eab4276034cbfebb8d23b3"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
+      "git_blob": "e91c72381e928aebdea3ddce78d955bdc618a215",
+      "sha256": "fb347927751f8b4bfc71ef48c091b2256afda6bbc8b7f49d4d2107d5e7b0fa03",
+      "bytes": 10910
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-intelligence-eval/src/longitudinal_time_tests.rs",
+      "git_blob": "a0475e5638f7602ed235b49c911e3341583dfb1f"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+      "git_blob": "2585721a265e6d6bbc9c82144377d12522f1e725",
+      "sha256": "f87afccf56a51f19dad06f43225b572efc82569df898524acf036aeef596666a",
+      "bytes": 24302
+    },
+    {
+      "version": "rust325d",
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+      "git_blob": "e2c1e434b0a68973056d1fc34f20af23354c0aa0"
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_time.rs",
+      "git_blob": "3931d4170c411dad5957979ce55806a247dbb6cf",
+      "sha256": "2d2841dbc438044a09b075106ae3473a38d272b3d18592f3dcd2b9b409827a1c",
+      "bytes": 3374
+    },
+    {
+      "version": "rust7600",
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_time_tests.rs",
+      "git_blob": "17815613a0a3c7714ca5f6a56a1f10a7ea940a52",
+      "sha256": "8c8e9cf3c83a42933453192855e084a63128ad81b1feb7b22c37ee8ab5946592",
+      "bytes": 12748
+    }
+  ],
+  "context": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "git_blob": "cf41ee70b14473f8c590e3b593b0021642268709"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_lattice_runtime.rs",
+      "git_blob": "77de5257e41a433a77820e52d63ac35de74603b3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_stopping_runtime.rs",
+      "git_blob": "55ee3df13ca8f1224d2ed56a17be986219c86f06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_parameter_plasticity.rs",
+      "git_blob": "8e39beb3d97ec8a03f99c4ee94f0c041dc0159c5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_lattice_stopping.rs",
+      "git_blob": "b88afd335c0bbcb4a893c276b2a67dfe3ae7b4b5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_three_step_stopping.rs",
+      "git_blob": "04b0913e731943760aa4b316470943e3422bbb0b"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+      "git_blob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+      "git_blob": "3d1386a8eeacd7580a955bf365c3e01b5df90792"
+    }
+  ],
+  "local_write_status": "Cloud apply_patch failed when executor went offline. Report text retained in tool session and independently stored as Git blob; original source bytes remain in pinned repository."
+}

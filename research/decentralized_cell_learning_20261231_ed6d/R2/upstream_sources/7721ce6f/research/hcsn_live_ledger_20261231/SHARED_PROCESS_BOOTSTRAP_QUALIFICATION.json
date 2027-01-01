@@ -1,0 +1,116 @@
+{
+  "schema": "hcsn.shared-terminal-process.qualification.v1",
+  "source_base": "3d4e85ef23ef785549ba0b5240ee56a51b41bd15",
+  "workspace_checkout_base": "f25c2162f232cf465fdef2f5d3611442e92595ec",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+      "sha256": "4470394ede91581d20b6b7e4f33556e962d4479d0b9f9bea8bcbc6cef87374a3",
+      "bytes": 6790
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_pins.rs",
+      "sha256": "1b9505f77fcc89ed331be4b4666d4e336fa7ed467c652773cbfe4499dce3c5ec",
+      "bytes": 1624
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "sha256": "f8adc47ed2bb4fe95f55b553e9e32173b0deb3f30a421d6a06ac93406a7c42c2",
+      "bytes": 27317
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "sha256": "de74a4923ce6373e3a4819ba48e48ac24c563ff3125304f121f151a608570ad2",
+      "bytes": 22498
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "a4bb930770e1e58c396aa0bc3850e38c039ba7403bc0004097417f363dd88ae3",
+      "bytes": 17323
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "sha256": "8b9d3cf71c5ded1f2a9ae064489a76d9e0f745e599eccce5eb0f39c06f69faca",
+      "bytes": 11497
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_ledger.rs",
+      "sha256": "e1bf6b82008e9d10b65e885ba970b4ee95d1cc7fdf8c311795d1d5b0bc4f05d7",
+      "bytes": 6177
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_artifacts.rs",
+      "sha256": "e5bfa58013f1721a1e8056e87c6cbf235a975db7b694cca7819597072bdaef8e",
+      "bytes": 3226
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_ledger_tests.rs",
+      "sha256": "a010fc4ecd308c8f17131f5b2c2c132cab09e937728345be38e82f132713335e",
+      "bytes": 9946
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_artifact_tests.rs",
+      "sha256": "b1afdf4606727cf715e1d74ef02dc3468f75216337b07d48d60769e578c0854c",
+      "bytes": 11617
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+      "sha256": "cb762a0669c2fed2ccda5577c7e7e95ccca1f78a95baafba832df7fd7e1219f5",
+      "bytes": 8591
+    }
+  ],
+  "workspace_members": 190,
+  "toolchain": "1.96.0",
+  "test_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "--offline",
+    "--locked",
+    "--test-threads=1",
+    "-E",
+    "test(plasticity_runtime) | test(plasticity_host) | test(plasticity_owner_evidence) | test(shared_terminal_runtime_tests) | test(shared_terminal_process_)"
+  ],
+  "tests": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 246,
+    "binaries": 1,
+    "nextest_run_id": "545a9fcb-60a4-4098-b42a-939f58b8e614"
+  },
+  "fix_command": [
+    "just",
+    "fix",
+    "-p",
+    "codex-hepta-agentd",
+    "--offline",
+    "--locked",
+    "--bin",
+    "codex-hepta-agentd"
+  ],
+  "candidate_unchanged": true,
+  "manifests_unchanged": true,
+  "prior_unchanged": true,
+  "log_hashes": {
+    "test": "241d523dc5b26a0af12f2e12e06b477fc397f24087c2437ace4acbf4e8d7562b",
+    "fix": "cb0abf2efb3a1fe2acb9605003046238b4ed6739ffb9ddee645d54e00b51c30b",
+    "first_failed_test": "0dc91c202b699dc6f76f8de4f1b9e360112139a47ca5349b3626e38bf8d0f230"
+  },
+  "previous_attempt": {
+    "passed": 49,
+    "failed": 3,
+    "skipped": 246,
+    "reason": "The new fixture used an empty acknowledged frontier, which the original durable recovery correctly rejected as InvalidAnchor. The fixture now appends an original signed Decision and retains its exact acknowledged frontier; production checks were not relaxed."
+  },
+  "boundaries": [
+    "Actual Agentd main/config/runtime wiring is present and the main binary is explicitly compiled by scoped just fix --bin codex-hepta-agentd. The full external daemon/model workflow was not executed.",
+    "The positive test restores a real signed historical Decision, composes one owner with the same live local Memory Arc and exercises pre-ready rejection, original snapshot and supervised owner cancellation.",
+    "Activation delivers a process-local handle only; the existing runtime still checks readiness/generation on every request.",
+    "The acknowledged learning loader requires pre-existing nonempty acknowledged history; it creates no ledger genesis or credentials.",
+    "Product pins retain original meanings; providing a model digest is not registration, byte loading, selection or adoption.",
+    "Ordinary worker CLI composition, a real original Decision handoff, parameter resources, current external refresh and independent production outcomes remain subsequent work.",
+    "All test signing material is synthetic qualification data. No external production authority or outcome was created."
+  ]
+}

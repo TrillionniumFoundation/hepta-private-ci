@@ -1,0 +1,288 @@
+{
+  "candidate_qualified": false,
+  "case_id": "09_encoding",
+  "checks": [
+    {
+      "field": "09_encoding.status",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.policy[0][0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.policy[0][1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.policy[1][0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.policy[1][1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[0].integers[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[0].integers[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[0].denominator",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[0].tv",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[1].integers[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[1].integers[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[1].denominator",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rows[1].tv",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.stationary[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.stationary[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.mean_time",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.rate",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.cost_rates[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.bias[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.bias[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.occupancy[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.occupancy[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.occupancy[2]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.occupancy[3]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.p[0][0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.p[0][1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.p[1][0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.p[1][1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.t[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.t[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.r[0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.r[1]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.c[0][0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.readback.c[1][0]",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.rate_error_bound",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.actual_rate_difference",
+      "passed": true
+    },
+    {
+      "field": "09_encoding.all_rate_resources_fit",
+      "passed": true
+    }
+  ],
+  "expected": {
+    "actual_rate_difference": "8/725",
+    "all_rate_resources_fit": false,
+    "policy": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "1/4",
+        "3/4"
+      ]
+    ],
+    "rate_error_bound": "1/25",
+    "readback": {
+      "bias": [
+        "0",
+        "-4/29"
+      ],
+      "c": [
+        [
+          "0"
+        ],
+        [
+          "3/4"
+        ]
+      ],
+      "cost_rates": [
+        "6/29"
+      ],
+      "mean_time": "29/17",
+      "occupancy": [
+        "9/29",
+        "0",
+        "2/29",
+        "6/29"
+      ],
+      "p": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "9/16",
+          "7/16"
+        ]
+      ],
+      "r": [
+        "2",
+        "19/4"
+      ],
+      "rate": "56/29",
+      "stationary": [
+        "9/17",
+        "8/17"
+      ],
+      "t": [
+        "1",
+        "5/2"
+      ]
+    },
+    "rows": [
+      {
+        "denominator": 8,
+        "integers": [
+          8,
+          0
+        ],
+        "tv": "0"
+      },
+      {
+        "denominator": 8,
+        "integers": [
+          2,
+          6
+        ],
+        "tv": "1/28"
+      }
+    ],
+    "status": "encoded_resource_rejected"
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "c7d6deb5edac2db4e6679c23992d3b3d3352fdfd77f4896436baa5dfe49d9f3b",
+  "oracle_kind": "independent_closed_formula",
+  "primary_case_sha256": "e020e1cd58b5b480b127775743f0d0a2aec40db21d796bb10f8d79f79f1798a7",
+  "status": "passed",
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028346,
+      "user_seconds": 0.24392899999999998
+    },
+    "system_cpu_seconds": 0.0,
+    "user_cpu_seconds": 0.0013199999999999878,
+    "wall_nanoseconds": 1325591
+  },
+  "work": {
+    "attempted": 261,
+    "completed": 261,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 81,
+      "closed_two_state_evaluation": 2,
+      "divide": 25,
+      "independent_two_action_rounding": 1,
+      "input_rational": 60,
+      "integer_floor": 1,
+      "multiply": 77,
+      "reference_case_finished": 1,
+      "subtract": 13
+    },
+    "unmeasured_control": [
+      "Python comparison and container overhead"
+    ],
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

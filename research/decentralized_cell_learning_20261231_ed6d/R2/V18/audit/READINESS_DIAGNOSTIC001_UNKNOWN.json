@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.n2b59.readiness-diagnostic.launch-observation.v1",
+  "observed_at": "2027-01-01 09:01:38 UTC",
+  "host": "mac",
+  "key": "hepta-n2b59-readiness-diagnostic001-ed6d",
+  "plan_bundle": "b8a3d3a133f60afe5626f0b1ca5e638ae9f9e4ab",
+  "source_bundle": "c94a709b3487ff68a77c63a7b8e377bf996319c5",
+  "stdin": {
+    "bytes": 88951,
+    "sha256": "50b8774bc2fd7e4c333088d8800c9a1afe31ad7b45fb4eaddfd17994f6b08256"
+  },
+  "tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "job_id": null,
+  "status": "UNKNOWN_after_process_start_tool_timeout",
+  "confirmed_native_started": null,
+  "confirmed_tests_run": null,
+  "retries": 0,
+  "policy": "No second key or replacement launch; recover original controller-local metadata if available."
+}

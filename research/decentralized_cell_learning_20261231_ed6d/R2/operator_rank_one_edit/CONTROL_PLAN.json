@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.operator-rank-one.control-authoring-plan.v1",
+  "status": "source_only_pending_root_full_review",
+  "actual_execution_attempts": 0,
+  "planned_groups": 9,
+  "arithmetic": "Python standard-library Fraction and integers; original standalone controls",
+  "stability_norm": "matrix induced infinity norm, vector infinity norm and vector one-norm dual",
+  "protection_norm": "output infinity norm, fixed before all controls",
+  "independent_reference": "Gauss-Jordan directly on I-A(t); it does not call rank_state, z_map, joint_state or inverse-update formula",
+  "candidate_baseline_solver": "separate forward elimination and back substitution",
+  "cases": [
+    {
+      "id": 1,
+      "scope": "3 scalar/signed two-cell/signed three-cell fixtures, each 3 parameters; exact changed-matrix references and fixed-point residuals"
+    },
+    {
+      "id": 2,
+      "scope": "9 values in the sufficient interval, positive denominator and order, explicit pole + singular reference rejection, physically stable point outside the frozen conservative budget rejected"
+    },
+    {
+      "id": 3,
+      "scope": "5 weighted/scalar target cases, 9 points each, exact endpoint/interior optimality conditions and completion identity; state-cost eta equivalence and negative eta rejection"
+    },
+    {
+      "id": 4,
+      "scope": "2 inputs with one shared lambda, duplicate-penalty counterexample, 2 protection inputs, zero-width strict protection, zero-response protection and negative tolerance rejection"
+    },
+    {
+      "id": 5,
+      "scope": "beta=0, Cp=0, weighted null direction with actual output change, and zero rank direction"
+    },
+    {
+      "id": 6,
+      "scope": "response-coordinate versus raw-parameter penalty; 5 exact derivative/polynomial/reference checks; an improving rational raw-t candidate; constant and degree-reduced polynomials, no root solver"
+    },
+    {
+      "id": 7,
+      "scope": "stable opposite-edge response interference and separate diagonal-M shared-target objective interference"
+    },
+    {
+      "id": 8,
+      "scope": "4 diagonal-response updates including zero entries; 2 noncommuting cases including singular D, correct push-through identity and deliberately wrong matrix-order negative control"
+    },
+    {
+      "id": 9,
+      "scope": "2 sequential inverse updates against independent full inverses; stale base identity and relabeled stale inverse residual rejected"
+    }
+  ],
+  "work_count_semantics": {
+    "counts_are_actual_function_calls_when_run": true,
+    "counts_are_not_machine_instructions_or_floating_point_operations": true,
+    "nested_counters_are_not_additive_cost_units": true,
+    "solver_calls_include_expected_singular_reference_attempt": true,
+    "categories": [
+      "baseline state/direction solves",
+      "small joint/alternative/negative-order solves",
+      "full reference and cached-inverse column solves",
+      "rank-one/joint/full affine and inverse-update evaluations",
+      "parameter maps, weighted/raw objectives and derivatives",
+      "stationary polynomial evaluations, projections, PSD checks and norm/dot/matrix operations",
+      "protection intersections, state-penalty coefficient evaluations and expected rejections"
+    ],
+    "current_actual_counts": null,
+    "current_actual_counts_reason": "Source-only; no scientific function has run."
+  },
+  "timing_scope": "Future internal CPU/wall starts after initial source hashes and protocol checks, includes per-group result writes, and ends before final RESULTS serialization. Root's outer wrapper must record whole-process time separately.",
+  "source_reuse": {
+    "origin": "same-author circuit_direct_edit/fraction_controls.py",
+    "sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c",
+    "reused": "basic exact vector/matrix helpers, forward elimination, separate Gauss-Jordan, with explicit new counters",
+    "scientific_module_imports": 0,
+    "qualification_inherited": false
+  },
+  "resource_profile": {
+    "host": "Linux",
+    "cpu_seconds": 20,
+    "wall_seconds": 30,
+    "address_space_bytes": 536870912,
+    "aggregate_output_bytes": 4194304,
+    "new_output_directory": true,
+    "automatic_retry": false
+  },
+  "nonclaims": [
+    "No quartic root isolation was run or qualified.",
+    "No owner, encoder, live version, or authorization integration was implemented; cache controls bind synthetic matrix identity only.",
+    "No model, real user, training, network, native build, deployment or production adoption."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.agentd.memory-cell-next-run.independent-review.v1",
+  "reviewer": "chain_audit",
+  "candidate": "004",
+  "baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+  "bundle": {
+    "git_blob": "d7f2d8d4c350299ae7d3a8ecbc908ee300eaee25",
+    "bytes": 391920,
+    "sha256": "ac73b6d47b439428ef68089f2299c198fc71b633bcde25fb8454254c17f3a2d6"
+  },
+  "review": {
+    "git_blob": "b7801a6256f928de8c4fc2bebf7ec99cedd850c1",
+    "bytes": 11687
+  },
+  "predecessor_review_git_blob": "f88ea440a4c26379df4499d7c693bd41dc43f5b8",
+  "status": "HOLD_SOURCE_ONLY",
+  "decision": "Three original static defects repaired in source; no additional blocking source defect found; no native qualification granted",
+  "coverage": {
+    "bundle_members_verified": 22,
+    "source_files": 17,
+    "predecessor_source_files_byte_identical": 8,
+    "predecessor_source_files_changed": 7,
+    "new_BUILD_files": 2,
+    "delta_bytes_fully_read": 25187,
+    "new_authored_methods_relative_to_baseline": 8,
+    "new_methods_relative_to_candidate003": 2,
+    "full_native_tests": 0
+  },
+  "resolved_original_findings": [
+    {
+      "id": "F1_output_bias_slot",
+      "status": "source_repaired_unexecuted",
+      "file": "codex-rs/hepta-agentd/src/memory_cell_run_test_support.rs",
+      "change": "move bias from parameter5 hidden-to-bit1 weight to parameter6 bit0 bias; retain original Q24+Q24/4 expectation"
+    },
+    {
+      "id": "F2_port_reentry",
+      "status": "source_repaired_unexecuted",
+      "file": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "change": "as_ref retains selected Arc across collect failure; added two-call actual port control preserving untouched Sparse slots"
+    },
+    {
+      "id": "F3_canonical_legal_binding",
+      "status": "source_repaired_unexecuted",
+      "files": [
+        "codex-rs/hepta-agentd/src/memory_cell_run_binding.rs",
+        "codex-rs/hepta-agentd/src/memory_cell_run.rs"
+      ],
+      "change": "Original builder digest enters support/frontier v2, invocation recomputation and stage comparison; same IDs with changed grammar/support are authored negative variants"
+    }
+  ],
+  "call_signature_checks": {
+    "binding_constructor_sites_updated": 3,
+    "explicit_source_frontier_sites_updated": 2,
+    "original_state_hook_preserved": true,
+    "original_CanonicalOwnerPorts_trait_in_scope": true,
+    "config_type_blob": "ad160594c32d80025bbeb9fa122b098d2c043aa3",
+    "resource_budget_blob": "0f27a264473039867d32c83f387b6cd0cd2d0d74",
+    "fleet_paths_blob": "30d3a88e199578ace3e2fb0387e86d0c467e3806",
+    "canonical_builder_blob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
+  },
+  "unclosed": [
+    "Recover tests",
+    "Global original run-to-journal/witness host mapping",
+    "Already-open witness namespace validation",
+    "Per-use selector expiry revalidation",
+    "Durable original pending model-output readback",
+    "Actual MCP trajectory/input ownership",
+    "Logits-to-intuition scoring",
+    "Real daemon/AuthBus/Fleet path",
+    "Bazel lock generation and actual lock diff",
+    "Cargo/Bazel/native tests and formatting/project gates",
+    "Compliant executable split commits"
+  ],
+  "activity": {
+    "scientific_runs": 0,
+    "factory_evaluations": 0,
+    "rust_builds": 0,
+    "bazel_builds": 0,
+    "tests": 0,
+    "formatting": 0,
+    "model_calls": 0,
+    "owner_writes": 0,
+    "ref_updates": 0,
+    "unknown_job_restarts": 0
+  },
+  "runtime_replacement": "Prior successful artifact identity/source inspection results retained in conversation; store replaced during final report authoring. Original candidate blobs unchanged. No unknown scientific execution."
+}

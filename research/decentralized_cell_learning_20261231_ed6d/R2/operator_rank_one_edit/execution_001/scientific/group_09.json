@@ -1,0 +1,219 @@
+{
+  "group": 9,
+  "name": "control_09_same_base_rank_one_inverse_update",
+  "passed": true,
+  "details": {
+    "A0": [
+      [
+        {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        {
+          "numerator": "1",
+          "denominator": "8"
+        }
+      ],
+      [
+        {
+          "numerator": "-1",
+          "denominator": "8"
+        },
+        {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      ]
+    ],
+    "R0": [
+      [
+        {
+          "numerator": "48",
+          "denominator": "37"
+        },
+        {
+          "numerator": "8",
+          "denominator": "37"
+        }
+      ],
+      [
+        {
+          "numerator": "-8",
+          "denominator": "37"
+        },
+        {
+          "numerator": "48",
+          "denominator": "37"
+        }
+      ]
+    ],
+    "A1": [
+      [
+        {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      ],
+      [
+        {
+          "numerator": "-1",
+          "denominator": "8"
+        },
+        {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      ]
+    ],
+    "R1": [
+      [
+        {
+          "numerator": "24",
+          "denominator": "19"
+        },
+        {
+          "numerator": "8",
+          "denominator": "19"
+        }
+      ],
+      [
+        {
+          "numerator": "-4",
+          "denominator": "19"
+        },
+        {
+          "numerator": "24",
+          "denominator": "19"
+        }
+      ]
+    ],
+    "A2": [
+      [
+        {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      ],
+      [
+        {
+          "numerator": "-3",
+          "denominator": "16"
+        },
+        {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      ]
+    ],
+    "R2": [
+      [
+        {
+          "numerator": "16",
+          "denominator": "13"
+        },
+        {
+          "numerator": "16",
+          "denominator": "39"
+        }
+      ],
+      [
+        {
+          "numerator": "-4",
+          "denominator": "13"
+        },
+        {
+          "numerator": "16",
+          "denominator": "13"
+        }
+      ]
+    ],
+    "reference_R1": [
+      [
+        {
+          "numerator": "24",
+          "denominator": "19"
+        },
+        {
+          "numerator": "8",
+          "denominator": "19"
+        }
+      ],
+      [
+        {
+          "numerator": "-4",
+          "denominator": "19"
+        },
+        {
+          "numerator": "24",
+          "denominator": "19"
+        }
+      ]
+    ],
+    "reference_R2": [
+      [
+        {
+          "numerator": "16",
+          "denominator": "13"
+        },
+        {
+          "numerator": "16",
+          "denominator": "39"
+        }
+      ],
+      [
+        {
+          "numerator": "-4",
+          "denominator": "13"
+        },
+        {
+          "numerator": "16",
+          "denominator": "13"
+        }
+      ]
+    ],
+    "stale_rejections": [
+      "base matrix identity mismatch",
+      "cached inverse residual mismatch"
+    ],
+    "scope": "synthetic exact matrix identity and residual only; no owner, encoder, authority, or live provenance qualification"
+  },
+  "assertions": 6,
+  "actual_counts": {
+    "dot_products": 46,
+    "matrix_vector_products": 4,
+    "matrix_matrix_products": 9,
+    "norm_evaluations": 3,
+    "linear_system_calls_total": 6,
+    "baseline_state_solves": 0,
+    "baseline_direction_solves": 0,
+    "joint_small_solves": 0,
+    "alternative_order_solves": 0,
+    "negative_order_solves": 0,
+    "cached_inverse_column_solves": 2,
+    "reference_matrix_solves": 4,
+    "rank_one_state_evaluations": 0,
+    "joint_state_evaluations": 0,
+    "full_affine_map_evaluations": 0,
+    "inverse_update_evaluations": 2,
+    "parameter_map_evaluations": 2,
+    "weighted_quadratic_evaluations": 0,
+    "raw_parameter_objective_evaluations": 0,
+    "raw_parameter_derivative_evaluations": 0,
+    "stationarity_polynomial_evaluations": 0,
+    "projection_optimizations": 0,
+    "psd_validations": 0,
+    "protection_intersections": 0,
+    "state_penalty_coefficient_evaluations": 0,
+    "expected_rejection_checks": 2
+  },
+  "cpu_ns": 2133642,
+  "wall_ns": 515338
+}

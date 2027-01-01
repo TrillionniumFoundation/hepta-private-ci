@@ -1,0 +1,142 @@
+{
+  "schema": "wsp-independent-confirmation-review-v1",
+  "status": "failure_stage_and_existing_wait_cost_evidence_localized_not_closed",
+  "read_only": true,
+  "new_pressure_run": false,
+  "frozen_v31_package_modified": false,
+  "original_deadline_ns": 4000000000,
+  "qualification_promoted": false,
+  "findings": [
+    {
+      "id": "CT1",
+      "kind": "diagnostic_omission",
+      "detail": "Prior derived independent_page_replay is empty; original independent_history_page_replay arrays already exist. New strict additive extractor retains them; missing field fails explicitly."
+    },
+    {
+      "id": "CT2",
+      "kind": "observed_failure_stage",
+      "detail": "Pressure lanes have seven on-time submit ACKs. Enabled accepts two replay pages then a native deadline at 4086690690 ns; disabled accepts four then a native deadline at 4000590106 ns. Neither invokes final independent confirmation."
+    },
+    {
+      "id": "CT3",
+      "kind": "observed_wait_and_throttling",
+      "detail": "First page native reserve attribution has 112 / 156 budget refusals and 398797456 / 399410392 ns wall. Fixed parent has 0.25 CPU average quota. First pressure work intervals have 4/4 and 5/5 throttled periods. These are whole-parent scoped observations, not actor cost attribution."
+    },
+    {
+      "id": "CT4",
+      "kind": "cost_scope_boundary",
+      "detail": "Existing Host checkpoint buckets already localize calls. Their CPU spans include invoking worker threads while native caller CPU excludes scoped workers. Nested wall/CPU measures cannot be summed or compared as complete physical cost."
+    },
+    {
+      "id": "CT5",
+      "kind": "deadline_semantics_preserved",
+      "detail": "Enabled third packet import completes before page cleanup crosses the original end; outward deadline refusal remains correct. Partial commit and ACK are not independent confirmation. No justification was established for bypassing validation, changing deadlines or caching stale Host permission."
+    },
+    {
+      "id": "CT6",
+      "kind": "production_blocker_open",
+      "detail": "No runtime source change or new pressure run was made. Closure still requires actual independent confirmation within the original envelope and correctly scoped complete cost evidence."
+    }
+  ],
+  "timeline_summary": [
+    {
+      "lane": "enabled",
+      "mode": "attack-free-baseline",
+      "business_started_ns": 156953,
+      "confirmed": true,
+      "submission_acknowledgements": 7,
+      "last_submission_ack_ended_ns": 267003107,
+      "history_response_count": 7,
+      "successful_page_replays": 7,
+      "failed_page_replays": 0,
+      "last_replay_ended_ns": 1889275483,
+      "history_rpc_wall_ns_sum": 29780800,
+      "page_replay_wall_ns_sum": 1590960702,
+      "page_replay_caller_cpu_ns_sum": 277108888,
+      "independent_final_confirmation_invoked": true
+    },
+    {
+      "lane": "enabled",
+      "mode": "from-zero-pressure",
+      "business_started_ns": 86584726,
+      "confirmed": false,
+      "submission_acknowledgements": 7,
+      "last_submission_ack_ended_ns": 1494305250,
+      "history_response_count": 3,
+      "successful_page_replays": 2,
+      "failed_page_replays": 1,
+      "last_replay_ended_ns": 4086690690,
+      "history_rpc_wall_ns_sum": 287363288,
+      "page_replay_wall_ns_sum": 2303722586,
+      "page_replay_caller_cpu_ns_sum": 141658053,
+      "independent_final_confirmation_invoked": false
+    },
+    {
+      "lane": "disabled",
+      "mode": "attack-free-baseline",
+      "business_started_ns": 151598,
+      "confirmed": true,
+      "submission_acknowledgements": 7,
+      "last_submission_ack_ended_ns": 195054693,
+      "history_response_count": 7,
+      "successful_page_replays": 7,
+      "failed_page_replays": 0,
+      "last_replay_ended_ns": 2701540864,
+      "history_rpc_wall_ns_sum": 27135751,
+      "page_replay_wall_ns_sum": 2478130900,
+      "page_replay_caller_cpu_ns_sum": 471892037,
+      "independent_final_confirmation_invoked": true
+    },
+    {
+      "lane": "disabled",
+      "mode": "from-zero-pressure",
+      "business_started_ns": 7070231,
+      "confirmed": false,
+      "submission_acknowledgements": 7,
+      "last_submission_ack_ended_ns": 799319079,
+      "history_response_count": 5,
+      "successful_page_replays": 4,
+      "failed_page_replays": 1,
+      "last_replay_ended_ns": 4000590106,
+      "history_rpc_wall_ns_sum": 195267800,
+      "page_replay_wall_ns_sum": 3005220997,
+      "page_replay_caller_cpu_ns_sum": 277834453,
+      "independent_final_confirmation_invoked": false
+    }
+  ],
+  "remaining_evidence": [
+    "Request/phase-linked TID runnable/on-CPU/throttle attribution inside original window.",
+    "Exact traffic-epoch and four-second-end cost samples with fixed membership, separately retained setup and cleanup. Energy/physical bytes remain missing for full physical cost.",
+    "An actual unchanged-policy candidate evaluation including negative expiry/resource controls and on-time final independent confirmation."
+  ],
+  "artifacts": {
+    "CONFIRMATION_DIAGNOSIS_ZH.md": {
+      "sha256": "924142f09489926589fdf8fba60b85058f3d65a88401241f4679af8d8ee5bbca",
+      "bytes": 8125
+    },
+    "confirmation_timeline.json": {
+      "sha256": "b8de2d991a701fd9c88bdc5f6d1547a34fe79b1c41c0e7723d01d68a0d089358",
+      "bytes": 771084
+    },
+    "source_correspondence.json": {
+      "sha256": "df118c4a1db1372b991cac73f776c25190b3d37df6207e15260ad06bf40dfe3d",
+      "bytes": 2895
+    },
+    "extract_confirmation_timeline.py": {
+      "sha256": "34e7862a06612aa3ee9ebf16c0952400adcb00f57735b8c72555adc4ab5a4f4c",
+      "bytes": 9292
+    },
+    "extractor_validation.json": {
+      "sha256": "1b6b8a304096e16b4c53c3168e0e6ecff5b124008aa64db1944b60f71164050f",
+      "bytes": 309
+    }
+  },
+  "validation": {
+    "checks": [
+      "enabled: original source, first business link, ACK/replay/deadline/confirmation counts checked",
+      "disabled: original source, first business link, ACK/replay/deadline/confirmation counts checked",
+      "missing required replay field fails explicitly"
+    ],
+    "new_pressure_run": false
+  }
+}

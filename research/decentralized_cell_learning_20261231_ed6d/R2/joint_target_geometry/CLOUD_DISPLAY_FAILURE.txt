@@ -1,0 +1,12 @@
+Post-execution summary formatting failure; no original control, solver or training was rerun.
+Command type: read existing RESULTS.json and create compact outward-rounded display summaries.
+Tool execution exit code: 1.
+Recorded error:
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "<stdin>", line 6, in up
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/fractions.py", line 241, in __new__
+    numerator = int(m.group('num') or '0')
+ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 7318 digits; use sys.set_int_max_str_digits() to increase the limit
+
+The original successful 275960-byte RESULTS.json was read-only and unchanged. No compact output was produced by this attempt. The subsequent formatter explicitly uses a 100000-digit parsing ceiling for the already-pinned finite Fraction inputs, matching the control script's declared ceiling. This is not a scientific rerun or a tolerance change.

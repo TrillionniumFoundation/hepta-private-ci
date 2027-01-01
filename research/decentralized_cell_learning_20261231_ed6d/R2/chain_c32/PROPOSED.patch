@@ -1,0 +1,1146 @@
+diff --git a/trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs b/trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs
+--- a/trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs
++++ b/trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs
+@@ -12,8 +12,12 @@
+ pub(crate) use attribution::{AdmissionGuard, HistoryAdmissionSubstep, NativeAttribution};
+ mod kernel_cpu_observation;
+ mod observation;
++mod sample_coverage;
+ pub(super) use observation::{observe_host, HistoryHostPhase};
+-pub use observation::{HistoryImportObservationSnapshot, HistoryImportObserver};
++pub use observation::{
++    HistoryImportObservationSnapshot, HistoryImportObserver, HistoryObservationClockBindingV1,
++    HistoryRuntimeAttributionSnapshotV1,
++};
+ use std::{
+     sync::{Mutex, TryLockError},
+     thread,
+diff --git a/trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs b/trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs
+--- a/trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs
++++ b/trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs
+@@ -1,6 +1,8 @@
+ //! Optional local import measurements. No resource, proof or owner authority.
+ use super::attribution::{HistoryNativeAttributionSnapshot, NativeAttribution};
+-use super::kernel_cpu_observation::{HistoryKernelCpuObservationSnapshot, KernelCpuSidecar};
++use super::kernel_cpu_observation::{
++    HistoryKernelCpuObservationSnapshot, HistoryPhaseSampleCoverageSnapshotV1, KernelCpuSidecar,
++};
+ use crate::ingress::public_v3::{
+     request_observation::{TaskObservation, ThreadCpuStamp},
+     SubmitPhase, SubmitPhaseObservation,
+@@ -122,6 +124,7 @@
+ /// CPU account or a prior failure. Construct another observer for another page.
+ pub struct HistoryImportObserver {
+     epoch: Instant,
++    shared_clock_binding: Option<HistoryObservationClockBindingV1>,
+     page: TaskObservation,
+     packets: [TaskObservation; MAX_HISTORY_IMPORT_OBSERVATION_PACKETS],
+     active_packet: AtomicUsize,
+@@ -131,6 +134,26 @@
+     page_attribution: NativeAttribution,
+     packet_attribution: [NativeAttribution; MAX_HISTORY_IMPORT_OBSERVATION_PACKETS],
+     kernel_cpu: Option<KernelCpuSidecar>,
++}
++
++/// Local clock provenance only; not a cross-process clock or an authority token.
++#[derive(Clone, Copy, Debug, Serialize)]
++pub struct HistoryObservationClockBindingV1 {
++    pub schema: &'static str,
++    pub source: &'static str,
++    pub observer_created_ns: Option<u64>,
++    pub external_clock_join_qualified: bool,
++}
++
++/// Opt-in wrapper. The retained native observation schema is not extended.
++#[derive(Clone, Debug, Serialize)]
++pub struct HistoryRuntimeAttributionSnapshotV1 {
++    pub schema: &'static str,
++    pub clock_binding: Option<HistoryObservationClockBindingV1>,
++    pub native: HistoryImportObservationSnapshot,
++    pub phase_sample_coverage: Option<HistoryPhaseSampleCoverageSnapshotV1>,
++    pub exact_request_cpu_ns: Option<u64>,
++    pub qualification: bool,
+ }
+ 
+ #[derive(Clone, Debug, Serialize)]
+@@ -197,8 +220,31 @@
+         Self::with_kernel_cpu(true)
+     }
+ 
++    /// Explicitly reuse the caller's existing process-local Instant epoch.
++    /// This changes only diagnostic coordinates, never the original deadline.
++    /// The creation offset is measured here, not copied from replay_started_ns.
++    pub fn new_with_kernel_cpu_observation_at(epoch: Instant) -> Self {
++        let observer_created_ns = Instant::now()
++            .checked_duration_since(epoch)
++            .and_then(|elapsed| u64::try_from(elapsed.as_nanos()).ok());
++        let binding = HistoryObservationClockBindingV1 {
++            schema: "pon-history-shared-instant-epoch-v1",
++            source: "caller_supplied_process_local_instant",
++            observer_created_ns,
++            external_clock_join_qualified: false,
++        };
++        Self::with_epoch(true, epoch, Some(binding))
++    }
++
+     fn with_kernel_cpu(enabled: bool) -> Self {
+-        let epoch = Instant::now();
++        Self::with_epoch(enabled, Instant::now(), None)
++    }
++
++    fn with_epoch(
++        enabled: bool,
++        epoch: Instant,
++        shared_clock_binding: Option<HistoryObservationClockBindingV1>,
++    ) -> Self {
+         let page = TaskObservation::local(epoch);
+         let packets = std::array::from_fn(|_| TaskObservation::local(epoch));
+         let kernel_cpu = enabled.then(|| KernelCpuSidecar::new(epoch));
+@@ -207,6 +253,7 @@
+         }
+         Self {
+             epoch,
++            shared_clock_binding,
+             page,
+             packets,
+             active_packet: AtomicUsize::new(MAX_HISTORY_IMPORT_OBSERVATION_PACKETS),
+@@ -225,6 +272,22 @@
+     ) {
+         if let Some(sidecar) = &self.kernel_cpu {
+             sidecar.bind(kernel);
++        }
++    }
++
++    /// Read the original completed snapshot and a separate coverage assessment.
++    /// No new parent sample is taken and no original qualification is changed.
++    pub fn snapshot_with_runtime_attribution(&self) -> HistoryRuntimeAttributionSnapshotV1 {
++        let native = self.snapshot();
++        let phase_sample_coverage = self.kernel_cpu.as_ref()
++            .map(|sidecar| sidecar.native_coverage(&native));
++        HistoryRuntimeAttributionSnapshotV1 {
++            schema: "pon-local-history-runtime-attribution-v1",
++            clock_binding: self.shared_clock_binding,
++            native,
++            phase_sample_coverage,
++            exact_request_cpu_ns: None,
++            qualification: false,
+         }
+     }
+ 
+@@ -856,3 +919,44 @@
+         assert!(row.wall_ns.is_some());
+     }
+ }
++
++#[cfg(test)]
++mod runtime_clock_tests {
++    use super::*;
++
++    #[test]
++    fn legacy_snapshot_shape_has_no_new_clock_or_runtime_fields() {
++        let observer = HistoryImportObserver::new();
++        let value = serde_json::to_value(observer.snapshot()).unwrap();
++        assert!(value.get("clock_binding").is_none());
++        assert!(value.get("phase_sample_coverage").is_none());
++        assert!(observer.shared_clock_binding.is_none());
++    }
++
++    #[test]
++    fn shared_constructor_uses_actual_caller_epoch_and_measured_creation() {
++        let epoch = Instant::now();
++        let observer = HistoryImportObserver::new_with_kernel_cpu_observation_at(epoch);
++        assert_eq!(observer.epoch, epoch);
++        let created = observer.shared_clock_binding.unwrap().observer_created_ns.unwrap();
++        observer.page().phase(SubmitPhase::Context).finish(true);
++        let wrapper = observer.snapshot_with_runtime_attribution();
++        let phase = &wrapper.native.phases[SubmitPhase::Context as usize];
++        assert_eq!(wrapper.native.phases.len(), 19);
++        assert!(phase.started_ns.unwrap() >= created);
++        assert!(!wrapper.clock_binding.unwrap().external_clock_join_qualified);
++        assert_eq!(wrapper.exact_request_cpu_ns, None);
++        assert!(!wrapper.qualification);
++    }
++
++    #[test]
++    fn future_epoch_is_visible_as_missing_clock_not_a_zero_offset() {
++        let epoch = Instant::now().checked_add(std::time::Duration::from_secs(60)).unwrap();
++        let observer = HistoryImportObserver::new_with_kernel_cpu_observation_at(epoch);
++        assert_eq!(observer.shared_clock_binding.unwrap().observer_created_ns, None);
++        observer.page().phase(SubmitPhase::Context).finish(true);
++        let snapshot = observer.snapshot();
++        assert_eq!(snapshot.phases[SubmitPhase::Context as usize].started_ns, None);
++        assert_eq!(snapshot.phases[SubmitPhase::Context as usize].ended_ns, None);
++    }
++}
+diff --git a/trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs b/trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs
+--- a/trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs
++++ b/trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs
+@@ -861,3 +861,139 @@
+         assert_eq!(snapshot.records[0].native_accepted, Some(false));
+     }
+ }
++
++#[derive(Clone, Debug, Serialize)]
++pub struct HistoryPhaseSampleCoverageRecordV1 {
++    pub packet_index: Option<usize>,
++    pub phase: SubmitPhase,
++    pub coverage: super::sample_coverage::NativeSampleCoverageV1,
++}
++
++#[derive(Clone, Debug, Serialize)]
++pub struct HistoryPhaseSampleCoverageSnapshotV1 {
++    pub schema: &'static str,
++    pub interval_capacity: usize,
++    pub sample_capacity: usize,
++    pub expected_intervals: usize,
++    pub records: Vec<HistoryPhaseSampleCoverageRecordV1>,
++    pub snapshot_errors: Vec<&'static str>,
++    pub exact_request_cpu_ns: Option<u64>,
++    pub qualification: bool,
++}
++
++impl KernelCpuSidecar {
++    /// Read only stored rows. This method performs no parent/CPU/OS sample,
++    /// changes no original qualification, and owns no second boundary callback.
++    pub(super) fn native_coverage(
++        &self,
++        native: &HistoryImportObservationSnapshot,
++    ) -> HistoryPhaseSampleCoverageSnapshotV1 {
++        use super::sample_coverage::{partition, NativeWindow, SampleWindow};
++
++        fn window(sample: &BoundarySample) -> Option<SampleWindow> {
++            Some(SampleWindow {
++                started_ns: sample.sample_started_ns?,
++                ended_ns: sample.sample_ended_ns?,
++                wall_ns: sample.sample_wall_ns?,
++            })
++        }
++
++        let expected_intervals = native.phases.iter()
++            .chain(native.packets.iter().flat_map(|packet| packet.phases.iter()))
++            .filter(|phase| phase.started && SELECTED.contains(&phase.phase))
++            .count();
++        let mut records = Vec::with_capacity(TASKS * SELECTED.len());
++        let mut snapshot_errors = Vec::with_capacity(TASKS + 1);
++        for (slot_index, slot) in self.slots.iter().enumerate() {
++            let rows = match slot.rows.try_lock() {
++                Ok(rows) => rows.clone(),
++                Err(_) => {
++                    snapshot_errors.push("coverage_slot_snapshot_unavailable");
++                    continue;
++                }
++            };
++            for (index, row) in rows.into_iter().enumerate() {
++                if !row.started {
++                    continue;
++                }
++                let phase = if slot_index == 0 {
++                    Some(&native.phases[index_of_phase(SELECTED[index])])
++                } else {
++                    native.packets.iter()
++                        .find(|packet| packet.packet_index == slot_index - 1)
++                        .map(|packet| &packet.phases[index_of_phase(SELECTED[index])])
++                };
++                let native_window = match phase {
++                    Some(phase) => NativeWindow {
++                        started_ns: phase.started_ns,
++                        ended_ns: phase.ended_ns,
++                        wall_ns: phase.wall_ns,
++                        completed: phase.started && phase.completed && row.native_returned
++                            && phase.phase == SELECTED[index]
++                            && phase.accepted == row.native_accepted,
++                    },
++                    None => NativeWindow {
++                        started_ns: None, ended_ns: None, wall_ns: None, completed: false,
++                    },
++                };
++                let qualified = native.measurement_failures == 0
++                    && qualified_delta(&row).is_ok();
++                let coverage = partition(
++                    native_window,
++                    row.before.as_ref().and_then(window),
++                    row.after.as_ref().and_then(window),
++                    qualified,
++                );
++                records.push(HistoryPhaseSampleCoverageRecordV1 {
++                    packet_index: slot_index.checked_sub(1),
++                    phase: SELECTED[index],
++                    coverage,
++                });
++            }
++        }
++        if records.len() != expected_intervals {
++            snapshot_errors.push("coverage_native_interval_count_mismatch");
++        }
++        HistoryPhaseSampleCoverageSnapshotV1 {
++            schema: "pon-local-history-phase-sample-coverage-v1",
++            interval_capacity: TASKS * SELECTED.len(),
++            sample_capacity: TASKS * SELECTED.len() * 2,
++            expected_intervals,
++            records,
++            snapshot_errors,
++            exact_request_cpu_ns: None,
++            qualification: false,
++        }
++    }
++}
++
++#[cfg(test)]
++mod runtime_coverage_readback_tests {
++    use super::*;
++    use super::super::observation::HistoryImportObserver;
++
++    #[test]
++    fn coverage_readback_does_not_resample_or_change_original_result() {
++        let observer = HistoryImportObserver::new_with_kernel_cpu_observation_at(Instant::now());
++        // Merely a phase label: no business Work primitive is invoked.
++        observer.page().phase(SubmitPhase::Work).finish(false);
++        let before = observer.snapshot();
++        let wrapper = observer.snapshot_with_runtime_attribution();
++        let after = observer.snapshot();
++        assert_eq!(
++            serde_json::to_value(&before.kernel_cpu_observation).unwrap(),
++            serde_json::to_value(&after.kernel_cpu_observation).unwrap(),
++        );
++        assert_eq!(
++            serde_json::to_value(&before.kernel_cpu_observation).unwrap(),
++            serde_json::to_value(&wrapper.native.kernel_cpu_observation).unwrap(),
++        );
++        let coverage = wrapper.phase_sample_coverage.unwrap();
++        assert_eq!(coverage.interval_capacity, 51);
++        assert_eq!(coverage.sample_capacity, 102);
++        assert_eq!(coverage.records.len(), 1);
++        assert!(coverage.records[0].coverage.error.is_some());
++        assert_eq!(coverage.exact_request_cpu_ns, None);
++        assert!(!coverage.qualification);
++    }
++}
+diff --git a/trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs b/trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs
+new file mode 100644
+--- /dev/null
++++ b/trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs
+@@ -0,0 +1,341 @@
++//! Coverage in reported harness-clock coordinates, never request CPU attribution.
++//! Equal timestamps do not prove physical simultaneity or cgroup continuity.
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub(super) struct NativeWindow {
++    pub(super) started_ns: Option<u64>,
++    pub(super) ended_ns: Option<u64>,
++    pub(super) wall_ns: Option<u64>,
++    pub(super) completed: bool,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub(super) struct SampleWindow {
++    pub(super) started_ns: u64,
++    pub(super) ended_ns: u64,
++    pub(super) wall_ns: u64,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum NativeSampleCoverageStateV1 {
++    Unknown,
++    Partial,
++    ReportedClockEdgesCoincide,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum NativeSampleCoverageErrorV1 {
++    NativeActionIncomplete,
++    OriginalSamplesUnqualified,
++    MissingNativeStart,
++    MissingNativeEnd,
++    MissingNativeWall,
++    MissingBeforeSample,
++    MissingAfterSample,
++    ReversedNativeWindow,
++    InvalidSampleOrder,
++    NativeWallMismatch,
++    BeforeWallMismatch,
++    AfterWallMismatch,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum NativeRequestCpuCauseV1 {
++    Unknown,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq, serde::Serialize)]
++pub struct NativeSampleCoverageV1 {
++    pub schema: &'static str,
++    pub status: NativeSampleCoverageStateV1,
++    pub error: Option<NativeSampleCoverageErrorV1>,
++    pub native_wall_ns: Option<u64>,
++    pub prefix_ns: Option<u64>,
++    pub before_read_ns: Option<u64>,
++    pub interior_ns: Option<u64>,
++    pub after_read_ns: Option<u64>,
++    pub tail_ns: Option<u64>,
++    pub possible_uncovered_prefix_ns: Option<u64>,
++    pub possible_uncovered_tail_ns: Option<u64>,
++    pub counter_separation_min_ns: Option<u64>,
++    pub counter_separation_max_ns: Option<u64>,
++    pub reported_clock_edges_coincide: Option<bool>,
++    pub exact_request_cpu_ns: Option<u64>,
++    pub qualification: bool,
++    pub cause: NativeRequestCpuCauseV1,
++}
++
++impl NativeSampleCoverageV1 {
++    fn unknown(error: NativeSampleCoverageErrorV1) -> Self {
++        Self {
++            schema: "pon-native-sample-wall-coverage-v1",
++            status: NativeSampleCoverageStateV1::Unknown,
++            error: Some(error),
++            native_wall_ns: None,
++            prefix_ns: None,
++            before_read_ns: None,
++            interior_ns: None,
++            after_read_ns: None,
++            tail_ns: None,
++            possible_uncovered_prefix_ns: None,
++            possible_uncovered_tail_ns: None,
++            counter_separation_min_ns: None,
++            counter_separation_max_ns: None,
++            reported_clock_edges_coincide: None,
++            exact_request_cpu_ns: None,
++            qualification: false,
++            cause: NativeRequestCpuCauseV1::Unknown,
++        }
++    }
++}
++
++/// The caller must establish the common harness epoch and retain original
++/// sample qualification. This helper cannot authenticate clocks or CPU owners.
++pub(super) fn partition(
++    native: NativeWindow,
++    before: Option<SampleWindow>,
++    after: Option<SampleWindow>,
++    original_samples_qualified: bool,
++) -> NativeSampleCoverageV1 {
++    use NativeSampleCoverageErrorV1 as Error;
++    if !native.completed {
++        return NativeSampleCoverageV1::unknown(Error::NativeActionIncomplete);
++    }
++    if !original_samples_qualified {
++        return NativeSampleCoverageV1::unknown(Error::OriginalSamplesUnqualified);
++    }
++    let Some(s) = native.started_ns else {
++        return NativeSampleCoverageV1::unknown(Error::MissingNativeStart);
++    };
++    let Some(e) = native.ended_ns else {
++        return NativeSampleCoverageV1::unknown(Error::MissingNativeEnd);
++    };
++    let Some(wall) = native.wall_ns else {
++        return NativeSampleCoverageV1::unknown(Error::MissingNativeWall);
++    };
++    let Some(before) = before else {
++        return NativeSampleCoverageV1::unknown(Error::MissingBeforeSample);
++    };
++    let Some(after) = after else {
++        return NativeSampleCoverageV1::unknown(Error::MissingAfterSample);
++    };
++    if e < s {
++        return NativeSampleCoverageV1::unknown(Error::ReversedNativeWindow);
++    }
++    if s > before.started_ns
++        || before.started_ns > before.ended_ns
++        || before.ended_ns > after.started_ns
++        || after.started_ns > after.ended_ns
++        || after.ended_ns > e
++    {
++        return NativeSampleCoverageV1::unknown(Error::InvalidSampleOrder);
++    }
++    if wall != e - s {
++        return NativeSampleCoverageV1::unknown(Error::NativeWallMismatch);
++    }
++    if before.wall_ns != before.ended_ns - before.started_ns {
++        return NativeSampleCoverageV1::unknown(Error::BeforeWallMismatch);
++    }
++    if after.wall_ns != after.ended_ns - after.started_ns {
++        return NativeSampleCoverageV1::unknown(Error::AfterWallMismatch);
++    }
++    let edges_coincide = before.started_ns == s
++        && before.ended_ns == s
++        && after.started_ns == e
++        && after.ended_ns == e;
++    // All differences are nonnegative after the complete ordering checks.
++    NativeSampleCoverageV1 {
++        schema: "pon-native-sample-wall-coverage-v1",
++        status: if edges_coincide {
++            NativeSampleCoverageStateV1::ReportedClockEdgesCoincide
++        } else {
++            NativeSampleCoverageStateV1::Partial
++        },
++        error: None,
++        native_wall_ns: Some(wall),
++        prefix_ns: Some(before.started_ns - s),
++        before_read_ns: Some(before.ended_ns - before.started_ns),
++        interior_ns: Some(after.started_ns - before.ended_ns),
++        after_read_ns: Some(after.ended_ns - after.started_ns),
++        tail_ns: Some(e - after.ended_ns),
++        possible_uncovered_prefix_ns: Some(before.ended_ns - s),
++        possible_uncovered_tail_ns: Some(e - after.started_ns),
++        counter_separation_min_ns: Some(after.started_ns - before.ended_ns),
++        counter_separation_max_ns: Some(after.ended_ns - before.started_ns),
++        reported_clock_edges_coincide: Some(edges_coincide),
++        exact_request_cpu_ns: None,
++        qualification: false,
++        cause: NativeRequestCpuCauseV1::Unknown,
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn native(start: u64, end: u64) -> NativeWindow {
++        NativeWindow {
++            started_ns: Some(start),
++            ended_ns: Some(end),
++            wall_ns: Some(end - start),
++            completed: true,
++        }
++    }
++
++    fn sample(start: u64, end: u64) -> SampleWindow {
++        SampleWindow {
++            started_ns: start,
++            ended_ns: end,
++            wall_ns: end - start,
++        }
++    }
++
++    fn assert_no_attribution(value: &NativeSampleCoverageV1) {
++        assert_eq!(value.schema, "pon-native-sample-wall-coverage-v1");
++        assert_eq!(value.exact_request_cpu_ns, None);
++        assert!(!value.qualification);
++        assert_eq!(value.cause, NativeRequestCpuCauseV1::Unknown);
++    }
++
++    fn assert_unknown(value: &NativeSampleCoverageV1, error: NativeSampleCoverageErrorV1) {
++        assert_no_attribution(value);
++        assert_eq!(value.status, NativeSampleCoverageStateV1::Unknown);
++        assert_eq!(value.error, Some(error));
++        assert_eq!(value.reported_clock_edges_coincide, None);
++        assert!(
++            [
++                value.native_wall_ns,
++                value.prefix_ns,
++                value.before_read_ns,
++                value.interior_ns,
++                value.after_read_ns,
++                value.tail_ns,
++                value.possible_uncovered_prefix_ns,
++                value.possible_uncovered_tail_ns,
++                value.counter_separation_min_ns,
++                value.counter_separation_max_ns,
++            ]
++            .into_iter()
++            .all(|number| number.is_none())
++        );
++    }
++
++    #[test]
++    fn long_tail_partitions_the_measured_window() {
++        let value = partition(native(10, 115), Some(sample(13, 15)), Some(sample(18, 20)), true);
++        assert_eq!(value.status, NativeSampleCoverageStateV1::Partial);
++        assert_eq!(value.error, None);
++        assert_eq!(value.native_wall_ns, Some(105));
++        let pieces = [
++            value.prefix_ns.unwrap(),
++            value.before_read_ns.unwrap(),
++            value.interior_ns.unwrap(),
++            value.after_read_ns.unwrap(),
++            value.tail_ns.unwrap(),
++        ];
++        assert_eq!(pieces, [3, 2, 3, 2, 95]);
++        assert_eq!(pieces.iter().sum::<u64>(), 105);
++        assert_eq!(value.possible_uncovered_prefix_ns, Some(5));
++        assert_eq!(value.possible_uncovered_tail_ns, Some(97));
++        assert_eq!(value.counter_separation_min_ns, Some(3));
++        assert_eq!(value.counter_separation_max_ns, Some(7));
++        assert_eq!(value.reported_clock_edges_coincide, Some(false));
++        assert_no_attribution(&value);
++    }
++
++    #[test]
++    fn reader_widths_make_zero_outer_gaps_partial() {
++        let value = partition(native(10, 20), Some(sample(10, 12)), Some(sample(17, 20)), true);
++        assert_eq!(value.prefix_ns, Some(0));
++        assert_eq!(value.tail_ns, Some(0));
++        assert_eq!(value.before_read_ns, Some(2));
++        assert_eq!(value.after_read_ns, Some(3));
++        assert_eq!(value.possible_uncovered_prefix_ns, Some(2));
++        assert_eq!(value.possible_uncovered_tail_ns, Some(3));
++        assert_eq!(value.status, NativeSampleCoverageStateV1::Partial);
++        assert_eq!(value.reported_clock_edges_coincide, Some(false));
++        assert_no_attribution(&value);
++    }
++
++    #[test]
++    fn reported_clock_coincidence_never_qualifies_request_cpu() {
++        let value = partition(native(10, 20), Some(sample(10, 10)), Some(sample(20, 20)), true);
++        assert_eq!(value.status, NativeSampleCoverageStateV1::ReportedClockEdgesCoincide);
++        assert_eq!(value.reported_clock_edges_coincide, Some(true));
++        assert_eq!(value.possible_uncovered_prefix_ns, Some(0));
++        assert_eq!(value.possible_uncovered_tail_ns, Some(0));
++        assert_eq!(value.interior_ns, Some(10));
++        assert_eq!(value.counter_separation_min_ns, Some(10));
++        assert_eq!(value.counter_separation_max_ns, Some(10));
++        assert_no_attribution(&value);
++    }
++
++    #[test]
++    fn missing_reversed_and_inconsistent_windows_are_unknown() {
++        use NativeSampleCoverageErrorV1 as Error;
++        let good = native(10, 20);
++        let before = Some(sample(11, 12));
++        let after = Some(sample(18, 19));
++        for (bad, error) in [
++            (NativeWindow { started_ns: None, ..good }, Error::MissingNativeStart),
++            (NativeWindow { ended_ns: None, ..good }, Error::MissingNativeEnd),
++            (NativeWindow { wall_ns: None, ..good }, Error::MissingNativeWall),
++            (NativeWindow { ended_ns: Some(9), ..good }, Error::ReversedNativeWindow),
++            (NativeWindow { wall_ns: Some(9), ..good }, Error::NativeWallMismatch),
++        ] {
++            assert_unknown(&partition(bad, before, after, true), error);
++        }
++        assert_unknown(&partition(good, None, after, true), Error::MissingBeforeSample);
++        assert_unknown(&partition(good, before, None, true), Error::MissingAfterSample);
++        for bad in [
++            SampleWindow { started_ns: 12, ended_ns: 11, wall_ns: 0 },
++            sample(9, 11),
++            sample(17, 19),
++        ] {
++            assert_unknown(
++                &partition(good, Some(bad), after, true),
++                Error::InvalidSampleOrder,
++            );
++        }
++        assert_unknown(
++            &partition(good, before, Some(sample(19, 21)), true),
++            Error::InvalidSampleOrder,
++        );
++        assert_unknown(
++            &partition(
++                good,
++                Some(SampleWindow { wall_ns: 0, ..sample(11, 12) }),
++                after,
++                true,
++            ),
++            Error::BeforeWallMismatch,
++        );
++        assert_unknown(
++            &partition(
++                good,
++                before,
++                Some(SampleWindow { wall_ns: 2, ..sample(18, 19) }),
++                true,
++            ),
++            Error::AfterWallMismatch,
++        );
++    }
++
++    #[test]
++    fn unfinished_or_unqualified_samples_are_unknown() {
++        let good = native(10, 20);
++        let before = Some(sample(11, 12));
++        let after = Some(sample(18, 19));
++        assert_unknown(
++            &partition(NativeWindow { completed: false, ..good }, before, after, true),
++            NativeSampleCoverageErrorV1::NativeActionIncomplete,
++        );
++        assert_unknown(
++            &partition(good, before, after, false),
++            NativeSampleCoverageErrorV1::OriginalSamplesUnqualified,
++        );
++    }
++}
+diff --git a/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs b/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs
+--- a/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs
++++ b/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs
+@@ -1456,8 +1456,9 @@
+         if row["status"] == "ok" && row["returned_after_window"] == false {
+             let replay_started_ns = ns(epoch);
+             let page_cpu = ThreadCpuStamp::start();
+-            let import_observer = ingress::HistoryImportObserver::new_with_kernel_cpu_observation();
+-            let imported =
++            let import_observer =
++                ingress::HistoryImportObserver::new_with_kernel_cpu_observation_at(epoch);
++            let (imported, replay_counter_window) = request_cost::observe_sync(epoch, || {
+                 serde_json::from_value::<ingress::Page>(row["response"]["value"].clone())
+                     .map_err(|error| error.to_string())
+                     .and_then(|page| {
+@@ -1472,11 +1473,13 @@
+                             Some(&import_observer),
+                         )
+                         .map_err(|error| error.to_string())
+-                    });
++                    })
++            });
+             let replay_ended_ns = ns(epoch);
+             // Capture the actual calling-thread CPU once. Wall intervals may
+             // overlap other threads; these two totals must not be summed.
+             let replay_thread_cpu_ns = cpu_elapsed(page_cpu);
++            let runtime_attribution = import_observer.snapshot_with_runtime_attribution();
+             independent_history_page_replay.push(json!({
+                 "history_call_index": history_calls.len(),
+                 "history_request_ended_ns": row["ended_ns"].clone(),
+@@ -1488,7 +1491,15 @@
+                 "next_after": imported.as_ref().ok().map(hex::encode),
+                 "replay_accepted": imported.is_ok(),
+                 "replay_error": imported.as_ref().err(),
+-                "native_import_observation": import_observer.snapshot(),
++                "native_import_observation": runtime_attribution.native,
++                "runtime_attribution": {
++                    "schema": "pon-confirmation-replay-runtime-attribution-v1",
++                    "shared_clock_binding": runtime_attribution.clock_binding,
++                    "phase_sample_coverage": runtime_attribution.phase_sample_coverage,
++                    "counter_window": replay_counter_window,
++                    "exact_request_cpu_ns": null,
++                    "qualification": false,
++                },
+                 "clock_scope": "independent verifier caller thread; wall spans all waits, CPU only this thread",
+             }));
+             match imported {
+@@ -1682,6 +1693,8 @@
+ 
+ #[path = "public_v3_from_zero/phase_cost.rs"]
+ mod phase_cost;
++#[path = "public_v3_from_zero/request_cost.rs"]
++mod request_cost;
+ 
+ #[path = "public_v3_from_zero/fresh_challenge.rs"]
+ mod fresh_challenge;
+diff --git a/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs b/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs
+new file mode 100644
+--- /dev/null
++++ b/trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs
+@@ -0,0 +1,422 @@
++//! Bounded diagnostics around one existing inline synchronous replay call.
++//! Reuses the harness process CPU clock; no counter is allocated to a request.
++use serde::Serialize;
++use std::{
++    marker::PhantomData,
++    rc::Rc,
++    thread::{self, ThreadId},
++    time::Instant,
++};
++
++#[derive(Clone, Copy, Debug, Serialize)]
++pub(super) struct ReadBracketV1 {
++    pub started_ns: Option<u64>,
++    pub ended_ns: Option<u64>,
++}
++#[derive(Clone, Copy, Debug, Serialize)]
++pub(super) struct ClosedWindowV1 {
++    pub started_ns: Option<u64>,
++    pub ended_ns: Option<u64>,
++}
++#[derive(Clone, Debug, Serialize)]
++pub(super) struct ProcessSampleV1 {
++    pub bracket: ReadBracketV1,
++    pub process_id: u32,
++    pub counter_ns: Option<u64>,
++}
++#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
++struct ReadFailure {
++    code: &'static str,
++    os_error: Option<i32>,
++}
++impl ReadFailure {
++    fn input(code: &'static str) -> Self {
++        Self { code, os_error: None }
++    }
++    #[cfg(target_os = "linux")]
++    fn io(code: &'static str, error: std::io::Error) -> Self {
++        Self { code, os_error: error.raw_os_error() }
++    }
++}
++#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
++struct LinuxThreadIdentityV1 {
++    process_id: u32,
++    os_tid: u32,
++    task_starttime_ticks: u64,
++    pid_namespace_device: u64,
++    pid_namespace_inode: u64,
++}
++#[derive(Clone, Debug, Serialize)]
++struct ThreadEndpointV1 {
++    bracket: ReadBracketV1,
++    #[serde(skip)]
++    rust_thread: ThreadId,
++    rust_thread_debug: String,
++    linux_identity: Option<LinuxThreadIdentityV1>,
++    error: Option<ReadFailure>,
++}
++#[derive(Debug, Serialize)]
++pub(super) struct RequestCostV1 {
++    schema: &'static str,
++    clock_scope: &'static str,
++    counter_scope: &'static str,
++    target: ClosedWindowV1,
++    before: ProcessSampleV1,
++    after: ProcessSampleV1,
++    process_cpu_counter_window_upper_bound_ns: Option<u64>,
++    upper_bound_error: Option<&'static str>,
++    thread_before: ThreadEndpointV1,
++    thread_after: ThreadEndpointV1,
++    thread_endpoint_state: &'static str,
++    continuous_tid_or_cgroup_residency_proven: bool,
++    exact_request_cpu_ns: Option<u64>,
++    physical_cpu_upper_bound_ns: Option<u64>,
++    attribution_state: &'static str,
++    child_or_deferred_work_coverage_claimed: bool,
++    business_acceptance_authority: bool,
++}
++
++// This witness belongs to a live synchronous Rust stack, not endpoint data.
++// It does not prove cgroup residency or ownership of spawned work.
++struct InlineScope {
++    process_id: u32,
++    rust_thread: ThreadId,
++    _not_send_or_sync: PhantomData<Rc<()>>,
++}
++impl InlineScope {
++    fn new() -> Self {
++        Self {
++            process_id: std::process::id(),
++            rust_thread: thread::current().id(),
++            _not_send_or_sync: PhantomData,
++        }
++    }
++    fn still_local(&self) -> bool {
++        self.process_id == std::process::id()
++            && self.rust_thread == thread::current().id()
++    }
++}
++fn stamp(epoch: Instant) -> Option<u64> {
++    Instant::now().checked_duration_since(epoch)
++        .and_then(|value| u64::try_from(value.as_nanos()).ok())
++}
++fn process_sample(epoch: Instant) -> ProcessSampleV1 {
++    let started_ns = stamp(epoch);
++    let process_id = std::process::id();
++    let counter_ns = super::process_cpu_ns();
++    let ended_ns = stamp(epoch);
++    ProcessSampleV1 {
++        bracket: ReadBracketV1 { started_ns, ended_ns },
++        process_id,
++        counter_ns,
++    }
++}
++fn counter_upper_bound(
++    target: ClosedWindowV1,
++    before: &ProcessSampleV1,
++    after: &ProcessSampleV1,
++    live_scope_local: bool,
++) -> Result<u64, &'static str> {
++    if !live_scope_local || before.process_id != after.process_id {
++        return Err("process_or_inline_scope_identity_changed");
++    }
++    let s = target.started_ns.ok_or("target_clock_missing")?;
++    let e = target.ended_ns.ok_or("target_clock_missing")?;
++    let b0 = before.bracket.started_ns.ok_or("sample_clock_missing")?;
++    let b1 = before.bracket.ended_ns.ok_or("sample_clock_missing")?;
++    let a0 = after.bracket.started_ns.ok_or("sample_clock_missing")?;
++    let a1 = after.bracket.ended_ns.ok_or("sample_clock_missing")?;
++    if !(b0 <= b1 && b1 <= s && s <= e && e <= a0 && a0 <= a1) {
++        return Err("samples_do_not_enclose_target_window");
++    }
++    let first = before.counter_ns.ok_or("process_cpu_clock_unavailable")?;
++    let last = after.counter_ns.ok_or("process_cpu_clock_unavailable")?;
++    last.checked_sub(first).ok_or("process_cpu_counter_rewind")
++}
++fn positive_u32(raw: &str) -> Result<u32, ReadFailure> {
++    if raw.is_empty() || !raw.bytes().all(|b| b.is_ascii_digit()) {
++        return Err(ReadFailure::input("invalid_proc_identifier"));
++    }
++    raw.parse::<u32>().ok().filter(|value| *value != 0)
++        .ok_or(ReadFailure::input("invalid_proc_identifier"))
++}
++fn parse_thread_link(text: &str, process_id: u32) -> Result<u32, ReadFailure> {
++    if text.len() > 128 {
++        return Err(ReadFailure::input("thread_link_too_large"));
++    }
++    let mut words = text.split('/');
++    let pid = positive_u32(words.next().ok_or(ReadFailure::input("thread_link_shape"))?)?;
++    if words.next() != Some("task") {
++        return Err(ReadFailure::input("thread_link_shape"));
++    }
++    let tid = positive_u32(words.next().ok_or(ReadFailure::input("thread_link_shape"))?)?;
++    if words.next().is_some() || pid != process_id {
++        return Err(ReadFailure::input("thread_link_process_mismatch"));
++    }
++    Ok(tid)
++}
++fn parse_starttime(text: &str, os_tid: u32) -> Result<u64, ReadFailure> {
++    if text.len() > 4096 {
++        return Err(ReadFailure::input("task_stat_too_large"));
++    }
++    let open = text.find(" (").ok_or(ReadFailure::input("task_stat_shape"))?;
++    let close = text.rfind(") ").ok_or(ReadFailure::input("task_stat_shape"))?;
++    if close <= open || positive_u32(&text[..open])? != os_tid {
++        return Err(ReadFailure::input("task_stat_identity_mismatch"));
++    }
++    // Suffix starts at field 3 (state); starttime is field 22, index 19.
++    let raw = text[close + 2..].split_ascii_whitespace().nth(19)
++        .ok_or(ReadFailure::input("task_starttime_missing"))?;
++    if !raw.bytes().all(|b| b.is_ascii_digit()) {
++        return Err(ReadFailure::input("task_starttime_invalid"));
++    }
++    raw.parse::<u64>().map_err(|_| ReadFailure::input("task_starttime_overflow"))
++}
++#[cfg(target_os = "linux")]
++fn linux_thread_identity() -> Result<LinuxThreadIdentityV1, ReadFailure> {
++    use std::{fs, io::Read, os::unix::fs::MetadataExt};
++    let process_id = std::process::id();
++    let link = fs::read_link("/proc/thread-self")
++        .map_err(|error| ReadFailure::io("thread_self_read_failed", error))?;
++    let text = link.to_str().ok_or(ReadFailure::input("thread_link_not_utf8"))?;
++    let os_tid = parse_thread_link(text, process_id)?;
++    let file = fs::File::open("/proc/thread-self/stat")
++        .map_err(|error| ReadFailure::io("task_stat_open_failed", error))?;
++    let mut bytes = Vec::with_capacity(4097);
++    file.take(4097).read_to_end(&mut bytes)
++        .map_err(|error| ReadFailure::io("task_stat_read_failed", error))?;
++    let text = std::str::from_utf8(&bytes)
++        .map_err(|_| ReadFailure::input("task_stat_not_utf8"))?;
++    let task_starttime_ticks = parse_starttime(text, os_tid)?;
++    let namespace = fs::metadata("/proc/thread-self/ns/pid")
++        .map_err(|error| ReadFailure::io("pid_namespace_unavailable", error))?;
++    Ok(LinuxThreadIdentityV1 {
++        process_id, os_tid, task_starttime_ticks,
++        pid_namespace_device: namespace.dev(),
++        pid_namespace_inode: namespace.ino(),
++    })
++}
++#[cfg(not(target_os = "linux"))]
++fn linux_thread_identity() -> Result<LinuxThreadIdentityV1, ReadFailure> {
++    Err(ReadFailure::input("linux_thread_identity_unsupported"))
++}
++fn thread_endpoint(epoch: Instant) -> ThreadEndpointV1 {
++    let started_ns = stamp(epoch);
++    let rust_thread = thread::current().id();
++    let rust_thread_debug = format!("{rust_thread:?}");
++    let (linux_identity, error) = match linux_thread_identity() {
++        Ok(identity) => (Some(identity), None),
++        Err(error) => (None, Some(error)),
++    };
++    let ended_ns = stamp(epoch);
++    ThreadEndpointV1 {
++        bracket: ReadBracketV1 { started_ns, ended_ns },
++        rust_thread, rust_thread_debug, linux_identity, error,
++    }
++}
++fn endpoint_state(before: &ThreadEndpointV1, after: &ThreadEndpointV1) -> &'static str {
++    match (before.linux_identity, after.linux_identity) {
++        (Some(left), Some(right))
++            if left == right && before.rust_thread == after.rust_thread =>
++        {
++            "matching_endpoints_only"
++        }
++        (Some(_), Some(_)) => "changed_or_reused_endpoint_identity",
++        _ => "endpoint_identity_unavailable",
++    }
++}
++
++/// Executes exactly the supplied inline action once. Sampling errors are data;
++/// they do not replace the action's return value or catch/turn a panic into Ok.
++/// An unwind yields no completed report and must remain a failed outer test.
++pub(super) fn observe_sync<T>(
++    epoch: Instant,
++    action: impl FnOnce() -> T,
++) -> (T, RequestCostV1) {
++    let scope = InlineScope::new();
++    let thread_before = thread_endpoint(epoch);
++    let before = process_sample(epoch);
++    let started_ns = stamp(epoch);
++    let value = action();
++    let ended_ns = stamp(epoch);
++    let after = process_sample(epoch);
++    let thread_after = thread_endpoint(epoch);
++    let target = ClosedWindowV1 { started_ns, ended_ns };
++    let (upper, upper_bound_error) =
++        match counter_upper_bound(target, &before, &after, scope.still_local()) {
++            Ok(value) => (Some(value), None),
++            Err(error) => (None, Some(error)),
++        };
++    let thread_endpoint_state = endpoint_state(&thread_before, &thread_after);
++    (value, RequestCostV1 {
++        schema: "pon-sync-replay-counter-window-v1",
++        clock_scope: "caller-supplied harness Instant epoch; local process only",
++        counter_scope: "CLOCK_PROCESS_CPUTIME_ID cumulative reported counter of all threads in this same process; a containing interval bounds its increment during the inline target window; unrelated concurrent work and sampler overhead may be included; no coverage of child processes or target-derived work after this window is claimed; other same-process deferred work inside this window may be included without attribution; clock quantization is not a physical CPU error bound",
++        target, before, after,
++        process_cpu_counter_window_upper_bound_ns: upper,
++        upper_bound_error,
++        thread_before, thread_after, thread_endpoint_state,
++        continuous_tid_or_cgroup_residency_proven: false,
++        exact_request_cpu_ns: None,
++        physical_cpu_upper_bound_ns: None,
++        attribution_state: "unknown_request_ownership_not_established",
++        child_or_deferred_work_coverage_claimed: false,
++        business_acceptance_authority: false,
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::cell::Cell;
++
++    fn sample(start: u64, end: u64, value: Option<u64>) -> ProcessSampleV1 {
++        ProcessSampleV1 {
++            bracket: ReadBracketV1 {
++                started_ns: Some(start), ended_ns: Some(end),
++            },
++            process_id: 7,
++            counter_ns: value,
++        }
++    }
++    fn target() -> ClosedWindowV1 {
++        ClosedWindowV1 { started_ns: Some(20), ended_ns: Some(80) }
++    }
++    fn stat(tid: u32, start_ticks: &str) -> String {
++        let mut fields = vec!["S".to_owned()];
++        fields.extend((4..=21).map(|_| "0".to_owned()));
++        fields.push(start_ticks.to_owned());
++        format!("{tid} (name with ) parentheses) {}\n", fields.join(" "))
++    }
++    fn endpoint(identity: Option<LinuxThreadIdentityV1>) -> ThreadEndpointV1 {
++        ThreadEndpointV1 {
++            bracket: ReadBracketV1 { started_ns: Some(0), ended_ns: Some(1) },
++            rust_thread: thread::current().id(),
++            rust_thread_debug: "opaque-rust-instance".into(),
++            linux_identity: identity,
++            error: None,
++        }
++    }
++
++    #[test]
++    fn enclosing_counter_reads_bound_only_the_reported_process_increment() {
++        let before = sample(10, 15, Some(40));
++        let after = sample(90, 95, Some(140));
++        assert_eq!(counter_upper_bound(target(), &before, &after, true), Ok(100));
++    }
++
++    #[test]
++    fn incomplete_inside_and_reversed_sample_brackets_do_not_become_zero() {
++        let mut missing = sample(10, 15, Some(40));
++        missing.bracket.ended_ns = None;
++        for before in [missing, sample(10, 25, Some(40)), sample(15, 10, Some(40))] {
++            assert!(counter_upper_bound(target(), &before, &sample(90, 95, Some(140)), true).is_err());
++        }
++        for after in [sample(75, 90, Some(140)), sample(95, 90, Some(140))] {
++            assert!(counter_upper_bound(target(), &sample(10, 15, Some(40)), &after, true).is_err());
++        }
++    }
++
++    #[test]
++    fn unavailable_rewound_or_different_process_counter_is_unknown() {
++        let before = sample(10, 15, Some(40));
++        for after in [sample(90, 95, None), sample(90, 95, Some(39))] {
++            assert!(counter_upper_bound(target(), &before, &after, true).is_err());
++        }
++        let mut other = sample(90, 95, Some(140));
++        other.process_id = 8;
++        assert!(counter_upper_bound(target(), &before, &other, true).is_err());
++        assert!(counter_upper_bound(target(), &before, &sample(90, 95, Some(140)), false).is_err());
++        let absent = sample(10, 15, None);
++        assert!(counter_upper_bound(target(), &absent, &sample(90, 95, Some(140)), true).is_err());
++    }
++
++    #[test]
++    fn thread_link_is_real_pid_task_tid_shape_not_a_rust_thread_id() {
++        assert_eq!(parse_thread_link("7/task/19", 7), Ok(19));
++        for raw in ["ThreadId(19)", "7/19", "8/task/19", "7/task/0",
++                    "7/task/-1", "7/task/19/more", "/7/task/19"] {
++            assert!(parse_thread_link(raw, 7).is_err());
++        }
++        assert!(parse_thread_link(&"1".repeat(129), 7).is_err());
++    }
++
++    #[test]
++    fn task_starttime_handles_parenthesized_comm_and_rejects_mismatch() {
++        assert_eq!(parse_starttime(&stat(19, "991"), 19), Ok(991));
++        assert!(parse_starttime(&stat(20, "991"), 19).is_err());
++        for ticks in ["-1", "x", "18446744073709551616"] {
++            assert!(parse_starttime(&stat(19, ticks), 19).is_err());
++        }
++        assert!(parse_starttime("19 (short) S 0", 19).is_err());
++        assert!(parse_starttime(&"x".repeat(4097), 19).is_err());
++    }
++
++    #[test]
++    fn equal_endpoints_are_only_endpoint_evidence_and_reuse_is_distinct() {
++        let identity = LinuxThreadIdentityV1 {
++            process_id: 7, os_tid: 19, task_starttime_ticks: 991,
++            pid_namespace_device: 1, pid_namespace_inode: 2,
++        };
++        assert_eq!(endpoint_state(&endpoint(Some(identity)), &endpoint(Some(identity))),
++                   "matching_endpoints_only");
++        let mut reused = identity;
++        reused.task_starttime_ticks += 1;
++        assert_eq!(endpoint_state(&endpoint(Some(identity)), &endpoint(Some(reused))),
++                   "changed_or_reused_endpoint_identity");
++        let mut other_namespace = identity;
++        other_namespace.pid_namespace_inode += 1;
++        assert_eq!(endpoint_state(&endpoint(Some(identity)), &endpoint(Some(other_namespace))),
++                   "changed_or_reused_endpoint_identity");
++        let mut another_rust_thread = endpoint(Some(identity));
++        another_rust_thread.rust_thread = thread::spawn(|| thread::current().id()).join().unwrap();
++        // The display label is deliberately equal: it is not the identity.
++        assert_eq!(endpoint_state(&endpoint(Some(identity)), &another_rust_thread),
++                   "changed_or_reused_endpoint_identity");
++        assert_eq!(endpoint_state(&endpoint(Some(identity)), &endpoint(None)),
++                   "endpoint_identity_unavailable");
++    }
++
++    #[test]
++    fn inline_action_runs_once_and_original_error_is_preserved() {
++        let calls = Cell::new(0);
++        let (value, record) = observe_sync(Instant::now(), || {
++            calls.set(calls.get() + 1);
++            Err::<(), _>("original-native-error")
++        });
++        assert_eq!(calls.get(), 1);
++        assert_eq!(value, Err("original-native-error"));
++        assert_eq!(record.exact_request_cpu_ns, None);
++        assert_eq!(record.physical_cpu_upper_bound_ns, None);
++        assert!(!record.continuous_tid_or_cgroup_residency_proven);
++        assert!(!record.business_acceptance_authority);
++    }
++
++    #[test]
++    fn future_epoch_fails_measurement_without_replacing_action() {
++        let epoch = Instant::now()
++            .checked_add(std::time::Duration::from_secs(60)).unwrap();
++        let calls = Cell::new(0);
++        let (value, record) = observe_sync(epoch, || {
++            calls.set(calls.get() + 1);
++            23
++        });
++        assert_eq!(value, 23);
++        assert_eq!(calls.get(), 1);
++        assert_eq!(record.process_cpu_counter_window_upper_bound_ns, None);
++        assert!(record.upper_bound_error.is_some());
++    }
++
++    #[test]
++    fn action_unwind_is_not_changed_into_completed_observation() {
++        let calls = Cell::new(0);
++        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++            observe_sync(Instant::now(), || {
++                calls.set(calls.get() + 1);
++                panic!("original-action-panic");
++            })
++        }));
++        assert!(result.is_err());
++        assert_eq!(calls.get(), 1);
++    }
++}

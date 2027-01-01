@@ -1,0 +1,7306 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "hepta_hmm_observable_moment_integer_v1",
+  "functions": [
+    {
+      "name": "hmm_moment_invert",
+      "params": [
+        {
+          "name": "v0",
+          "type": "i64"
+        },
+        {
+          "name": "v1",
+          "type": "i64"
+        },
+        {
+          "name": "v2",
+          "type": "i64"
+        },
+        {
+          "name": "v3",
+          "type": "i64"
+        }
+      ],
+      "returns": [
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64",
+        "i64"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "b0",
+      "blocks": [
+        {
+          "id": "b0",
+          "params": [
+            {
+              "name": "v0",
+              "type": "i64"
+            },
+            {
+              "name": "v1",
+              "type": "i64"
+            },
+            {
+              "name": "v2",
+              "type": "i64"
+            },
+            {
+              "name": "v3",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "v0",
+                "v4"
+              ],
+              "out": [
+                {
+                  "name": "v5",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v5",
+            "then": {
+              "target": "b1",
+              "args": [
+                "v0",
+                "v1",
+                "v2",
+                "v3"
+              ]
+            },
+            "else": {
+              "target": "reject_10",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_10",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v6",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 10
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v7",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v6",
+              "v7",
+              "v7",
+              "v7",
+              "v7",
+              "v7",
+              "v7",
+              "v7"
+            ]
+          }
+        },
+        {
+          "id": "b1",
+          "params": [
+            {
+              "name": "v8",
+              "type": "i64"
+            },
+            {
+              "name": "v9",
+              "type": "i64"
+            },
+            {
+              "name": "v10",
+              "type": "i64"
+            },
+            {
+              "name": "v11",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v12",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v9",
+                "v12"
+              ],
+              "out": [
+                {
+                  "name": "v13",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v14",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1344
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v9",
+                "v14"
+              ],
+              "out": [
+                {
+                  "name": "v15",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v13",
+                "v15"
+              ],
+              "out": [
+                {
+                  "name": "v16",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v16",
+            "then": {
+              "target": "b2",
+              "args": [
+                "v8",
+                "v9",
+                "v10",
+                "v11"
+              ]
+            },
+            "else": {
+              "target": "reject_11",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_11",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v17",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 11
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v18",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v17",
+              "v18",
+              "v18",
+              "v18",
+              "v18",
+              "v18",
+              "v18",
+              "v18"
+            ]
+          }
+        },
+        {
+          "id": "b2",
+          "params": [
+            {
+              "name": "v19",
+              "type": "i64"
+            },
+            {
+              "name": "v20",
+              "type": "i64"
+            },
+            {
+              "name": "v21",
+              "type": "i64"
+            },
+            {
+              "name": "v22",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.neg.checked",
+              "args": [
+                "v20"
+              ],
+              "out": [
+                {
+                  "name": "v23",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v21",
+                "v23"
+              ],
+              "out": [
+                {
+                  "name": "v24",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v22",
+                "v23"
+              ],
+              "out": [
+                {
+                  "name": "v25",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v21",
+                "v20"
+              ],
+              "out": [
+                {
+                  "name": "v26",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v22",
+                "v20"
+              ],
+              "out": [
+                {
+                  "name": "v27",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v24",
+                "v25"
+              ],
+              "out": [
+                {
+                  "name": "v28",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v28",
+                "v26"
+              ],
+              "out": [
+                {
+                  "name": "v29",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v29",
+                "v27"
+              ],
+              "out": [
+                {
+                  "name": "v30",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v30",
+            "then": {
+              "target": "b3",
+              "args": [
+                "v19",
+                "v20",
+                "v21",
+                "v22"
+              ]
+            },
+            "else": {
+              "target": "reject_12",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_12",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v31",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 12
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v32",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v31",
+              "v32",
+              "v32",
+              "v32",
+              "v32",
+              "v32",
+              "v32",
+              "v32"
+            ]
+          }
+        },
+        {
+          "id": "b3",
+          "params": [
+            {
+              "name": "v33",
+              "type": "i64"
+            },
+            {
+              "name": "v34",
+              "type": "i64"
+            },
+            {
+              "name": "v35",
+              "type": "i64"
+            },
+            {
+              "name": "v36",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v34",
+                "v35"
+              ],
+              "out": [
+                {
+                  "name": "v37",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v38",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v37",
+                "v38"
+              ],
+              "out": [
+                {
+                  "name": "v39",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v40",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v39",
+                "v40"
+              ],
+              "out": [
+                {
+                  "name": "v41",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "v41",
+                "v37"
+              ],
+              "out": [
+                {
+                  "name": "v42",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v34",
+                "v36"
+              ],
+              "out": [
+                {
+                  "name": "v43",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v44",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v43",
+                "v44"
+              ],
+              "out": [
+                {
+                  "name": "v45",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v46",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v45",
+                "v46"
+              ],
+              "out": [
+                {
+                  "name": "v47",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "v47",
+                "v43"
+              ],
+              "out": [
+                {
+                  "name": "v48",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v42",
+                "v48"
+              ],
+              "out": [
+                {
+                  "name": "v49",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v49",
+            "then": {
+              "target": "b4",
+              "args": [
+                "v33",
+                "v34",
+                "v35",
+                "v36"
+              ]
+            },
+            "else": {
+              "target": "reject_13",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_13",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v50",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 13
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v51",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v50",
+              "v51",
+              "v51",
+              "v51",
+              "v51",
+              "v51",
+              "v51",
+              "v51"
+            ]
+          }
+        },
+        {
+          "id": "b4",
+          "params": [
+            {
+              "name": "v52",
+              "type": "i64"
+            },
+            {
+              "name": "v53",
+              "type": "i64"
+            },
+            {
+              "name": "v54",
+              "type": "i64"
+            },
+            {
+              "name": "v55",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v56",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "v53",
+                "v56"
+              ],
+              "out": [
+                {
+                  "name": "v57",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v57",
+            "then": {
+              "target": "b5",
+              "args": [
+                "v52",
+                "v53",
+                "v54",
+                "v55"
+              ]
+            },
+            "else": {
+              "target": "reject_1",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_1",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v58",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v59",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v58",
+              "v59",
+              "v59",
+              "v59",
+              "v59",
+              "v59",
+              "v59",
+              "v59"
+            ]
+          }
+        },
+        {
+          "id": "b5",
+          "params": [
+            {
+              "name": "v60",
+              "type": "i64"
+            },
+            {
+              "name": "v61",
+              "type": "i64"
+            },
+            {
+              "name": "v62",
+              "type": "i64"
+            },
+            {
+              "name": "v63",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v62",
+                "v62"
+              ],
+              "out": [
+                {
+                  "name": "v64",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v61",
+                "v63"
+              ],
+              "out": [
+                {
+                  "name": "v65",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v66",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "v62",
+                "v66"
+              ],
+              "out": [
+                {
+                  "name": "v67",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v64",
+                "v65"
+              ],
+              "out": [
+                {
+                  "name": "v68",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v61",
+                "v62"
+              ],
+              "out": [
+                {
+                  "name": "v69",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v65",
+                "v69"
+              ],
+              "out": [
+                {
+                  "name": "v70",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v67",
+                "v68"
+              ],
+              "out": [
+                {
+                  "name": "v71",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v71",
+                "v70"
+              ],
+              "out": [
+                {
+                  "name": "v72",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v72",
+            "then": {
+              "target": "b6",
+              "args": [
+                "v60",
+                "v61",
+                "v62",
+                "v63",
+                "v64",
+                "v65"
+              ]
+            },
+            "else": {
+              "target": "reject_14",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_14",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v73",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 14
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v74",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v73",
+              "v74",
+              "v74",
+              "v74",
+              "v74",
+              "v74",
+              "v74",
+              "v74"
+            ]
+          }
+        },
+        {
+          "id": "b6",
+          "params": [
+            {
+              "name": "v75",
+              "type": "i64"
+            },
+            {
+              "name": "v76",
+              "type": "i64"
+            },
+            {
+              "name": "v77",
+              "type": "i64"
+            },
+            {
+              "name": "v78",
+              "type": "i64"
+            },
+            {
+              "name": "v79",
+              "type": "i64"
+            },
+            {
+              "name": "v80",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v81",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v81",
+                "v78"
+              ],
+              "out": [
+                {
+                  "name": "v82",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v82",
+                "v77"
+              ],
+              "out": [
+                {
+                  "name": "v83",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v84",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 31
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v84",
+                "v77"
+              ],
+              "out": [
+                {
+                  "name": "v85",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v82",
+                "v85"
+              ],
+              "out": [
+                {
+                  "name": "v86",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v83",
+                "v86"
+              ],
+              "out": [
+                {
+                  "name": "v87",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v87",
+            "then": {
+              "target": "b7",
+              "args": [
+                "v75",
+                "v76",
+                "v77",
+                "v78",
+                "v79",
+                "v80"
+              ]
+            },
+            "else": {
+              "target": "reject_15",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_15",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v88",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 15
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v89",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v88",
+              "v89",
+              "v89",
+              "v89",
+              "v89",
+              "v89",
+              "v89",
+              "v89"
+            ]
+          }
+        },
+        {
+          "id": "b7",
+          "params": [
+            {
+              "name": "v90",
+              "type": "i64"
+            },
+            {
+              "name": "v91",
+              "type": "i64"
+            },
+            {
+              "name": "v92",
+              "type": "i64"
+            },
+            {
+              "name": "v93",
+              "type": "i64"
+            },
+            {
+              "name": "v94",
+              "type": "i64"
+            },
+            {
+              "name": "v95",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v96",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1024
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v96",
+                "v94"
+              ],
+              "out": [
+                {
+                  "name": "v97",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v97",
+                "v95"
+              ],
+              "out": [
+                {
+                  "name": "v98",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v99",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 961
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v99",
+                "v95"
+              ],
+              "out": [
+                {
+                  "name": "v100",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v97",
+                "v100"
+              ],
+              "out": [
+                {
+                  "name": "v101",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v98",
+                "v101"
+              ],
+              "out": [
+                {
+                  "name": "v102",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v102",
+            "then": {
+              "target": "b8",
+              "args": [
+                "v90",
+                "v91",
+                "v92",
+                "v93",
+                "v94",
+                "v95"
+              ]
+            },
+            "else": {
+              "target": "reject_16",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_16",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v103",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v104",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v103",
+              "v104",
+              "v104",
+              "v104",
+              "v104",
+              "v104",
+              "v104",
+              "v104"
+            ]
+          }
+        },
+        {
+          "id": "b8",
+          "params": [
+            {
+              "name": "v105",
+              "type": "i64"
+            },
+            {
+              "name": "v106",
+              "type": "i64"
+            },
+            {
+              "name": "v107",
+              "type": "i64"
+            },
+            {
+              "name": "v108",
+              "type": "i64"
+            },
+            {
+              "name": "v109",
+              "type": "i64"
+            },
+            {
+              "name": "v110",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v111",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 65536
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v107",
+                "v108"
+              ],
+              "out": [
+                {
+                  "name": "v112",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v113",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v113",
+                "v107"
+              ],
+              "out": [
+                {
+                  "name": "v114",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v111",
+                "v112"
+              ],
+              "out": [
+                {
+                  "name": "v115",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v115",
+                "v107"
+              ],
+              "out": [
+                {
+                  "name": "v116",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v116",
+                "v114"
+              ],
+              "out": [
+                {
+                  "name": "v117",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v118",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967296
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v118",
+                "v109"
+              ],
+              "out": [
+                {
+                  "name": "v119",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v120",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 32768
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v121",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 65536
+              }
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v120",
+                "v121"
+              ],
+              "out": [
+                {
+                  "name": "v122",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v120",
+                "v121"
+              ],
+              "out": [
+                {
+                  "name": "v123",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v124",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v123",
+                "v124"
+              ],
+              "out": [
+                {
+                  "name": "v125",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v126",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v125",
+                "v126"
+              ],
+              "out": [
+                {
+                  "name": "v127",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v128",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v128",
+                "v127"
+              ],
+              "out": [
+                {
+                  "name": "v129",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v130",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v129",
+                "v130"
+              ],
+              "out": [
+                {
+                  "name": "v131",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v131",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v132",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v132",
+                "v132"
+              ],
+              "out": [
+                {
+                  "name": "v133",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v133"
+              ],
+              "out": [
+                {
+                  "name": "v134",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v134"
+              ],
+              "out": [
+                {
+                  "name": "v135",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v135",
+                "v127",
+                "v120"
+              ],
+              "out": [
+                {
+                  "name": "v136",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v137",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v127",
+                "v137"
+              ],
+              "out": [
+                {
+                  "name": "v138",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v135",
+                "v121",
+                "v138"
+              ],
+              "out": [
+                {
+                  "name": "v139",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v122",
+                "v136",
+                "v120"
+              ],
+              "out": [
+                {
+                  "name": "v140",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v122",
+                "v139",
+                "v121"
+              ],
+              "out": [
+                {
+                  "name": "v141",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v140",
+                "v141"
+              ],
+              "out": [
+                {
+                  "name": "v142",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v140",
+                "v141"
+              ],
+              "out": [
+                {
+                  "name": "v143",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v144",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v143",
+                "v144"
+              ],
+              "out": [
+                {
+                  "name": "v145",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v146",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v145",
+                "v146"
+              ],
+              "out": [
+                {
+                  "name": "v147",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v148",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v148",
+                "v147"
+              ],
+              "out": [
+                {
+                  "name": "v149",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v150",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v149",
+                "v150"
+              ],
+              "out": [
+                {
+                  "name": "v151",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v151",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v152",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v152",
+                "v152"
+              ],
+              "out": [
+                {
+                  "name": "v153",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v153"
+              ],
+              "out": [
+                {
+                  "name": "v154",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v154"
+              ],
+              "out": [
+                {
+                  "name": "v155",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v155",
+                "v147",
+                "v140"
+              ],
+              "out": [
+                {
+                  "name": "v156",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v157",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v147",
+                "v157"
+              ],
+              "out": [
+                {
+                  "name": "v158",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v155",
+                "v141",
+                "v158"
+              ],
+              "out": [
+                {
+                  "name": "v159",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v142",
+                "v156",
+                "v140"
+              ],
+              "out": [
+                {
+                  "name": "v160",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v142",
+                "v159",
+                "v141"
+              ],
+              "out": [
+                {
+                  "name": "v161",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v160",
+                "v161"
+              ],
+              "out": [
+                {
+                  "name": "v162",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v160",
+                "v161"
+              ],
+              "out": [
+                {
+                  "name": "v163",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v164",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v163",
+                "v164"
+              ],
+              "out": [
+                {
+                  "name": "v165",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v166",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v165",
+                "v166"
+              ],
+              "out": [
+                {
+                  "name": "v167",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v168",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v168",
+                "v167"
+              ],
+              "out": [
+                {
+                  "name": "v169",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v170",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v169",
+                "v170"
+              ],
+              "out": [
+                {
+                  "name": "v171",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v171",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v172",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v172",
+                "v172"
+              ],
+              "out": [
+                {
+                  "name": "v173",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v173"
+              ],
+              "out": [
+                {
+                  "name": "v174",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v174"
+              ],
+              "out": [
+                {
+                  "name": "v175",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v175",
+                "v167",
+                "v160"
+              ],
+              "out": [
+                {
+                  "name": "v176",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v177",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v167",
+                "v177"
+              ],
+              "out": [
+                {
+                  "name": "v178",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v175",
+                "v161",
+                "v178"
+              ],
+              "out": [
+                {
+                  "name": "v179",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v162",
+                "v176",
+                "v160"
+              ],
+              "out": [
+                {
+                  "name": "v180",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v162",
+                "v179",
+                "v161"
+              ],
+              "out": [
+                {
+                  "name": "v181",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v180",
+                "v181"
+              ],
+              "out": [
+                {
+                  "name": "v182",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v180",
+                "v181"
+              ],
+              "out": [
+                {
+                  "name": "v183",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v184",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v183",
+                "v184"
+              ],
+              "out": [
+                {
+                  "name": "v185",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v186",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v185",
+                "v186"
+              ],
+              "out": [
+                {
+                  "name": "v187",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v188",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v188",
+                "v187"
+              ],
+              "out": [
+                {
+                  "name": "v189",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v190",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v189",
+                "v190"
+              ],
+              "out": [
+                {
+                  "name": "v191",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v191",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v192",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v192",
+                "v192"
+              ],
+              "out": [
+                {
+                  "name": "v193",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v193"
+              ],
+              "out": [
+                {
+                  "name": "v194",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v194"
+              ],
+              "out": [
+                {
+                  "name": "v195",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v195",
+                "v187",
+                "v180"
+              ],
+              "out": [
+                {
+                  "name": "v196",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v197",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v187",
+                "v197"
+              ],
+              "out": [
+                {
+                  "name": "v198",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v195",
+                "v181",
+                "v198"
+              ],
+              "out": [
+                {
+                  "name": "v199",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v182",
+                "v196",
+                "v180"
+              ],
+              "out": [
+                {
+                  "name": "v200",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v182",
+                "v199",
+                "v181"
+              ],
+              "out": [
+                {
+                  "name": "v201",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v200",
+                "v201"
+              ],
+              "out": [
+                {
+                  "name": "v202",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v200",
+                "v201"
+              ],
+              "out": [
+                {
+                  "name": "v203",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v204",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v203",
+                "v204"
+              ],
+              "out": [
+                {
+                  "name": "v205",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v206",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v205",
+                "v206"
+              ],
+              "out": [
+                {
+                  "name": "v207",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v208",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v208",
+                "v207"
+              ],
+              "out": [
+                {
+                  "name": "v209",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v210",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v209",
+                "v210"
+              ],
+              "out": [
+                {
+                  "name": "v211",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v211",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v212",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v212",
+                "v212"
+              ],
+              "out": [
+                {
+                  "name": "v213",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v213"
+              ],
+              "out": [
+                {
+                  "name": "v214",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v214"
+              ],
+              "out": [
+                {
+                  "name": "v215",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v215",
+                "v207",
+                "v200"
+              ],
+              "out": [
+                {
+                  "name": "v216",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v217",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v207",
+                "v217"
+              ],
+              "out": [
+                {
+                  "name": "v218",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v215",
+                "v201",
+                "v218"
+              ],
+              "out": [
+                {
+                  "name": "v219",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v202",
+                "v216",
+                "v200"
+              ],
+              "out": [
+                {
+                  "name": "v220",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v202",
+                "v219",
+                "v201"
+              ],
+              "out": [
+                {
+                  "name": "v221",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v220",
+                "v221"
+              ],
+              "out": [
+                {
+                  "name": "v222",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v220",
+                "v221"
+              ],
+              "out": [
+                {
+                  "name": "v223",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v224",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v223",
+                "v224"
+              ],
+              "out": [
+                {
+                  "name": "v225",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v226",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v225",
+                "v226"
+              ],
+              "out": [
+                {
+                  "name": "v227",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v228",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v228",
+                "v227"
+              ],
+              "out": [
+                {
+                  "name": "v229",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v230",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v229",
+                "v230"
+              ],
+              "out": [
+                {
+                  "name": "v231",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v231",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v232",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v232",
+                "v232"
+              ],
+              "out": [
+                {
+                  "name": "v233",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v233"
+              ],
+              "out": [
+                {
+                  "name": "v234",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v234"
+              ],
+              "out": [
+                {
+                  "name": "v235",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v235",
+                "v227",
+                "v220"
+              ],
+              "out": [
+                {
+                  "name": "v236",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v237",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v227",
+                "v237"
+              ],
+              "out": [
+                {
+                  "name": "v238",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v235",
+                "v221",
+                "v238"
+              ],
+              "out": [
+                {
+                  "name": "v239",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v222",
+                "v236",
+                "v220"
+              ],
+              "out": [
+                {
+                  "name": "v240",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v222",
+                "v239",
+                "v221"
+              ],
+              "out": [
+                {
+                  "name": "v241",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v240",
+                "v241"
+              ],
+              "out": [
+                {
+                  "name": "v242",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v240",
+                "v241"
+              ],
+              "out": [
+                {
+                  "name": "v243",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v244",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v243",
+                "v244"
+              ],
+              "out": [
+                {
+                  "name": "v245",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v246",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v245",
+                "v246"
+              ],
+              "out": [
+                {
+                  "name": "v247",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v248",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v248",
+                "v247"
+              ],
+              "out": [
+                {
+                  "name": "v249",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v250",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v249",
+                "v250"
+              ],
+              "out": [
+                {
+                  "name": "v251",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v251",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v252",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v252",
+                "v252"
+              ],
+              "out": [
+                {
+                  "name": "v253",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v253"
+              ],
+              "out": [
+                {
+                  "name": "v254",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v254"
+              ],
+              "out": [
+                {
+                  "name": "v255",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v255",
+                "v247",
+                "v240"
+              ],
+              "out": [
+                {
+                  "name": "v256",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v257",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v247",
+                "v257"
+              ],
+              "out": [
+                {
+                  "name": "v258",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v255",
+                "v241",
+                "v258"
+              ],
+              "out": [
+                {
+                  "name": "v259",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v242",
+                "v256",
+                "v240"
+              ],
+              "out": [
+                {
+                  "name": "v260",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v242",
+                "v259",
+                "v241"
+              ],
+              "out": [
+                {
+                  "name": "v261",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v260",
+                "v261"
+              ],
+              "out": [
+                {
+                  "name": "v262",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v260",
+                "v261"
+              ],
+              "out": [
+                {
+                  "name": "v263",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v264",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v263",
+                "v264"
+              ],
+              "out": [
+                {
+                  "name": "v265",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v266",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v265",
+                "v266"
+              ],
+              "out": [
+                {
+                  "name": "v267",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v268",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v268",
+                "v267"
+              ],
+              "out": [
+                {
+                  "name": "v269",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v270",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v269",
+                "v270"
+              ],
+              "out": [
+                {
+                  "name": "v271",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v271",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v272",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v272",
+                "v272"
+              ],
+              "out": [
+                {
+                  "name": "v273",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v273"
+              ],
+              "out": [
+                {
+                  "name": "v274",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v274"
+              ],
+              "out": [
+                {
+                  "name": "v275",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v275",
+                "v267",
+                "v260"
+              ],
+              "out": [
+                {
+                  "name": "v276",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v277",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v267",
+                "v277"
+              ],
+              "out": [
+                {
+                  "name": "v278",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v275",
+                "v261",
+                "v278"
+              ],
+              "out": [
+                {
+                  "name": "v279",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v262",
+                "v276",
+                "v260"
+              ],
+              "out": [
+                {
+                  "name": "v280",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v262",
+                "v279",
+                "v261"
+              ],
+              "out": [
+                {
+                  "name": "v281",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v280",
+                "v281"
+              ],
+              "out": [
+                {
+                  "name": "v282",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v280",
+                "v281"
+              ],
+              "out": [
+                {
+                  "name": "v283",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v284",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v283",
+                "v284"
+              ],
+              "out": [
+                {
+                  "name": "v285",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v286",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v285",
+                "v286"
+              ],
+              "out": [
+                {
+                  "name": "v287",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v288",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v288",
+                "v287"
+              ],
+              "out": [
+                {
+                  "name": "v289",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v290",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v289",
+                "v290"
+              ],
+              "out": [
+                {
+                  "name": "v291",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v291",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v292",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v292",
+                "v292"
+              ],
+              "out": [
+                {
+                  "name": "v293",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v293"
+              ],
+              "out": [
+                {
+                  "name": "v294",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v294"
+              ],
+              "out": [
+                {
+                  "name": "v295",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v295",
+                "v287",
+                "v280"
+              ],
+              "out": [
+                {
+                  "name": "v296",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v297",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v287",
+                "v297"
+              ],
+              "out": [
+                {
+                  "name": "v298",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v295",
+                "v281",
+                "v298"
+              ],
+              "out": [
+                {
+                  "name": "v299",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v282",
+                "v296",
+                "v280"
+              ],
+              "out": [
+                {
+                  "name": "v300",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v282",
+                "v299",
+                "v281"
+              ],
+              "out": [
+                {
+                  "name": "v301",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v300",
+                "v301"
+              ],
+              "out": [
+                {
+                  "name": "v302",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v300",
+                "v301"
+              ],
+              "out": [
+                {
+                  "name": "v303",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v304",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v303",
+                "v304"
+              ],
+              "out": [
+                {
+                  "name": "v305",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v306",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v305",
+                "v306"
+              ],
+              "out": [
+                {
+                  "name": "v307",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v308",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v308",
+                "v307"
+              ],
+              "out": [
+                {
+                  "name": "v309",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v310",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v309",
+                "v310"
+              ],
+              "out": [
+                {
+                  "name": "v311",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v311",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v312",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v312",
+                "v312"
+              ],
+              "out": [
+                {
+                  "name": "v313",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v313"
+              ],
+              "out": [
+                {
+                  "name": "v314",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v314"
+              ],
+              "out": [
+                {
+                  "name": "v315",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v315",
+                "v307",
+                "v300"
+              ],
+              "out": [
+                {
+                  "name": "v316",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v317",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v307",
+                "v317"
+              ],
+              "out": [
+                {
+                  "name": "v318",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v315",
+                "v301",
+                "v318"
+              ],
+              "out": [
+                {
+                  "name": "v319",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v302",
+                "v316",
+                "v300"
+              ],
+              "out": [
+                {
+                  "name": "v320",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v302",
+                "v319",
+                "v301"
+              ],
+              "out": [
+                {
+                  "name": "v321",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v320",
+                "v321"
+              ],
+              "out": [
+                {
+                  "name": "v322",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v320",
+                "v321"
+              ],
+              "out": [
+                {
+                  "name": "v323",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v324",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v323",
+                "v324"
+              ],
+              "out": [
+                {
+                  "name": "v325",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v326",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v325",
+                "v326"
+              ],
+              "out": [
+                {
+                  "name": "v327",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v328",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v328",
+                "v327"
+              ],
+              "out": [
+                {
+                  "name": "v329",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v330",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v329",
+                "v330"
+              ],
+              "out": [
+                {
+                  "name": "v331",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v331",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v332",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v332",
+                "v332"
+              ],
+              "out": [
+                {
+                  "name": "v333",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v333"
+              ],
+              "out": [
+                {
+                  "name": "v334",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v334"
+              ],
+              "out": [
+                {
+                  "name": "v335",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v335",
+                "v327",
+                "v320"
+              ],
+              "out": [
+                {
+                  "name": "v336",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v337",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v327",
+                "v337"
+              ],
+              "out": [
+                {
+                  "name": "v338",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v335",
+                "v321",
+                "v338"
+              ],
+              "out": [
+                {
+                  "name": "v339",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v322",
+                "v336",
+                "v320"
+              ],
+              "out": [
+                {
+                  "name": "v340",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v322",
+                "v339",
+                "v321"
+              ],
+              "out": [
+                {
+                  "name": "v341",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v340",
+                "v341"
+              ],
+              "out": [
+                {
+                  "name": "v342",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v340",
+                "v341"
+              ],
+              "out": [
+                {
+                  "name": "v343",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v344",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v343",
+                "v344"
+              ],
+              "out": [
+                {
+                  "name": "v345",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v346",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v345",
+                "v346"
+              ],
+              "out": [
+                {
+                  "name": "v347",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v348",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v348",
+                "v347"
+              ],
+              "out": [
+                {
+                  "name": "v349",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v350",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v349",
+                "v350"
+              ],
+              "out": [
+                {
+                  "name": "v351",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v351",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v352",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v352",
+                "v352"
+              ],
+              "out": [
+                {
+                  "name": "v353",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v353"
+              ],
+              "out": [
+                {
+                  "name": "v354",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v354"
+              ],
+              "out": [
+                {
+                  "name": "v355",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v355",
+                "v347",
+                "v340"
+              ],
+              "out": [
+                {
+                  "name": "v356",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v357",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v347",
+                "v357"
+              ],
+              "out": [
+                {
+                  "name": "v358",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v355",
+                "v341",
+                "v358"
+              ],
+              "out": [
+                {
+                  "name": "v359",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v342",
+                "v356",
+                "v340"
+              ],
+              "out": [
+                {
+                  "name": "v360",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v342",
+                "v359",
+                "v341"
+              ],
+              "out": [
+                {
+                  "name": "v361",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v360",
+                "v361"
+              ],
+              "out": [
+                {
+                  "name": "v362",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v360",
+                "v361"
+              ],
+              "out": [
+                {
+                  "name": "v363",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v364",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v363",
+                "v364"
+              ],
+              "out": [
+                {
+                  "name": "v365",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v366",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v365",
+                "v366"
+              ],
+              "out": [
+                {
+                  "name": "v367",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v368",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v368",
+                "v367"
+              ],
+              "out": [
+                {
+                  "name": "v369",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v370",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v369",
+                "v370"
+              ],
+              "out": [
+                {
+                  "name": "v371",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v371",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v372",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v372",
+                "v372"
+              ],
+              "out": [
+                {
+                  "name": "v373",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v373"
+              ],
+              "out": [
+                {
+                  "name": "v374",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v374"
+              ],
+              "out": [
+                {
+                  "name": "v375",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v375",
+                "v367",
+                "v360"
+              ],
+              "out": [
+                {
+                  "name": "v376",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v377",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v367",
+                "v377"
+              ],
+              "out": [
+                {
+                  "name": "v378",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v375",
+                "v361",
+                "v378"
+              ],
+              "out": [
+                {
+                  "name": "v379",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v362",
+                "v376",
+                "v360"
+              ],
+              "out": [
+                {
+                  "name": "v380",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v362",
+                "v379",
+                "v361"
+              ],
+              "out": [
+                {
+                  "name": "v381",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v380",
+                "v381"
+              ],
+              "out": [
+                {
+                  "name": "v382",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v380",
+                "v381"
+              ],
+              "out": [
+                {
+                  "name": "v383",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v384",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v383",
+                "v384"
+              ],
+              "out": [
+                {
+                  "name": "v385",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v386",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v385",
+                "v386"
+              ],
+              "out": [
+                {
+                  "name": "v387",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v388",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v388",
+                "v387"
+              ],
+              "out": [
+                {
+                  "name": "v389",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v390",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v389",
+                "v390"
+              ],
+              "out": [
+                {
+                  "name": "v391",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v391",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v392",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v392",
+                "v392"
+              ],
+              "out": [
+                {
+                  "name": "v393",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v393"
+              ],
+              "out": [
+                {
+                  "name": "v394",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v394"
+              ],
+              "out": [
+                {
+                  "name": "v395",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v395",
+                "v387",
+                "v380"
+              ],
+              "out": [
+                {
+                  "name": "v396",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v397",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v387",
+                "v397"
+              ],
+              "out": [
+                {
+                  "name": "v398",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v395",
+                "v381",
+                "v398"
+              ],
+              "out": [
+                {
+                  "name": "v399",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v382",
+                "v396",
+                "v380"
+              ],
+              "out": [
+                {
+                  "name": "v400",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v382",
+                "v399",
+                "v381"
+              ],
+              "out": [
+                {
+                  "name": "v401",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v400",
+                "v401"
+              ],
+              "out": [
+                {
+                  "name": "v402",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v400",
+                "v401"
+              ],
+              "out": [
+                {
+                  "name": "v403",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v404",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v403",
+                "v404"
+              ],
+              "out": [
+                {
+                  "name": "v405",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v406",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v405",
+                "v406"
+              ],
+              "out": [
+                {
+                  "name": "v407",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v408",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v408",
+                "v407"
+              ],
+              "out": [
+                {
+                  "name": "v409",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v410",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v409",
+                "v410"
+              ],
+              "out": [
+                {
+                  "name": "v411",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v411",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v412",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v412",
+                "v412"
+              ],
+              "out": [
+                {
+                  "name": "v413",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v413"
+              ],
+              "out": [
+                {
+                  "name": "v414",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v414"
+              ],
+              "out": [
+                {
+                  "name": "v415",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v415",
+                "v407",
+                "v400"
+              ],
+              "out": [
+                {
+                  "name": "v416",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v417",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v407",
+                "v417"
+              ],
+              "out": [
+                {
+                  "name": "v418",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v415",
+                "v401",
+                "v418"
+              ],
+              "out": [
+                {
+                  "name": "v419",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v402",
+                "v416",
+                "v400"
+              ],
+              "out": [
+                {
+                  "name": "v420",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v402",
+                "v419",
+                "v401"
+              ],
+              "out": [
+                {
+                  "name": "v421",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "v420",
+                "v421"
+              ],
+              "out": [
+                {
+                  "name": "v422",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v420",
+                "v421"
+              ],
+              "out": [
+                {
+                  "name": "v423",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v424",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "v423",
+                "v424"
+              ],
+              "out": [
+                {
+                  "name": "v425",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v426",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.div.checked",
+              "args": [
+                "v425",
+                "v426"
+              ],
+              "out": [
+                {
+                  "name": "v427",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v428",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v428",
+                "v427"
+              ],
+              "out": [
+                {
+                  "name": "v429",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v430",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v429",
+                "v430"
+              ],
+              "out": [
+                {
+                  "name": "v431",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v431",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v432",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v432",
+                "v432"
+              ],
+              "out": [
+                {
+                  "name": "v433",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.checked",
+              "args": [
+                "v110",
+                "v433"
+              ],
+              "out": [
+                {
+                  "name": "v434",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v119",
+                "v434"
+              ],
+              "out": [
+                {
+                  "name": "v435",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v435",
+                "v427",
+                "v420"
+              ],
+              "out": [
+                {
+                  "name": "v436",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v437",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "v427",
+                "v437"
+              ],
+              "out": [
+                {
+                  "name": "v438",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v435",
+                "v421",
+                "v438"
+              ],
+              "out": [
+                {
+                  "name": "v439",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v422",
+                "v436",
+                "v420"
+              ],
+              "out": [
+                {
+                  "name": "v440",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "v422",
+                "v439",
+                "v421"
+              ],
+              "out": [
+                {
+                  "name": "v441",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v442",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 1024
+              }
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v117",
+                "v442"
+              ],
+              "out": [
+                {
+                  "name": "v443",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v444",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 31744
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v117",
+                "v444"
+              ],
+              "out": [
+                {
+                  "name": "v445",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v443",
+                "v445"
+              ],
+              "out": [
+                {
+                  "name": "v446",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v447",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 33792
+              }
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "v440",
+                "v447"
+              ],
+              "out": [
+                {
+                  "name": "v448",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v449",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 64512
+              }
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "v440",
+                "v449"
+              ],
+              "out": [
+                {
+                  "name": "v450",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v448",
+                "v450"
+              ],
+              "out": [
+                {
+                  "name": "v451",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "v446",
+                "v451"
+              ],
+              "out": [
+                {
+                  "name": "v452",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v452",
+            "then": {
+              "target": "b9",
+              "args": [
+                "v105",
+                "v106",
+                "v107",
+                "v108",
+                "v109",
+                "v110",
+                "v111",
+                "v112",
+                "v114",
+                "v117",
+                "v440"
+              ]
+            },
+            "else": {
+              "target": "reject_17",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_17",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v453",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 17
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v454",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v453",
+              "v454",
+              "v454",
+              "v454",
+              "v454",
+              "v454",
+              "v454",
+              "v454"
+            ]
+          }
+        },
+        {
+          "id": "b9",
+          "params": [
+            {
+              "name": "v455",
+              "type": "i64"
+            },
+            {
+              "name": "v456",
+              "type": "i64"
+            },
+            {
+              "name": "v457",
+              "type": "i64"
+            },
+            {
+              "name": "v458",
+              "type": "i64"
+            },
+            {
+              "name": "v459",
+              "type": "i64"
+            },
+            {
+              "name": "v460",
+              "type": "i64"
+            },
+            {
+              "name": "v461",
+              "type": "i64"
+            },
+            {
+              "name": "v462",
+              "type": "i64"
+            },
+            {
+              "name": "v463",
+              "type": "i64"
+            },
+            {
+              "name": "v464",
+              "type": "i64"
+            },
+            {
+              "name": "v465",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v466",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v466",
+              "v464",
+              "v465",
+              "v462",
+              "v463",
+              "v459",
+              "v460",
+              "v461"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hepta_hmm_moment_invert",
+      "params": [
+        {
+          "name": "v0",
+          "type": "readbuf"
+        },
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "b0",
+      "blocks": [
+        {
+          "id": "b0",
+          "params": [
+            {
+              "name": "v0",
+              "type": "readbuf"
+            },
+            {
+              "name": "v1",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "buffer.len",
+              "args": [
+                "v0"
+              ],
+              "out": [
+                {
+                  "name": "v2",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v3",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "v2",
+                "v3"
+              ],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v4",
+            "then": {
+              "target": "b1",
+              "args": [
+                "v0",
+                "v1"
+              ]
+            },
+            "else": {
+              "target": "reject_20",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_20",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v5",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 20
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v5"
+            ]
+          }
+        },
+        {
+          "id": "b1",
+          "params": [
+            {
+              "name": "v6",
+              "type": "readbuf"
+            },
+            {
+              "name": "v7",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "buffer.len",
+              "args": [
+                "v7"
+              ],
+              "out": [
+                {
+                  "name": "v8",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v9",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 64
+              }
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "v8",
+                "v9"
+              ],
+              "out": [
+                {
+                  "name": "v10",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v10",
+            "then": {
+              "target": "b2",
+              "args": [
+                "v6",
+                "v7"
+              ]
+            },
+            "else": {
+              "target": "reject_21",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "reject_21",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v11",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 21
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v11"
+            ]
+          }
+        },
+        {
+          "id": "b2",
+          "params": [
+            {
+              "name": "v12",
+              "type": "readbuf"
+            },
+            {
+              "name": "v13",
+              "type": "mutbuf"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v14",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "v12",
+                "v14"
+              ],
+              "out": [
+                {
+                  "name": "v15",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "v15"
+              ],
+              "out": [
+                {
+                  "name": "v16",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v17",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "v12",
+                "v17"
+              ],
+              "out": [
+                {
+                  "name": "v18",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "v18"
+              ],
+              "out": [
+                {
+                  "name": "v19",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v20",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "v12",
+                "v20"
+              ],
+              "out": [
+                {
+                  "name": "v21",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "v21"
+              ],
+              "out": [
+                {
+                  "name": "v22",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v23",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "buffer.load.u64.le",
+              "args": [
+                "v12",
+                "v23"
+              ],
+              "out": [
+                {
+                  "name": "v24",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "v24"
+              ],
+              "out": [
+                {
+                  "name": "v25",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v16",
+                "v19",
+                "v22",
+                "v25"
+              ],
+              "out": [
+                {
+                  "name": "v26",
+                  "type": "i64"
+                },
+                {
+                  "name": "v27",
+                  "type": "i64"
+                },
+                {
+                  "name": "v28",
+                  "type": "i64"
+                },
+                {
+                  "name": "v29",
+                  "type": "i64"
+                },
+                {
+                  "name": "v30",
+                  "type": "i64"
+                },
+                {
+                  "name": "v31",
+                  "type": "i64"
+                },
+                {
+                  "name": "v32",
+                  "type": "i64"
+                },
+                {
+                  "name": "v33",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "function": "hmm_moment_invert"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "v26"
+              ],
+              "out": [
+                {
+                  "name": "v34",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "mode": "checked"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v35",
+                  "type": "i64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "v26",
+                "v35"
+              ],
+              "out": [
+                {
+                  "name": "v36",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "v36",
+            "then": {
+              "target": "write_candidate",
+              "args": [
+                "v13",
+                "v26",
+                "v27",
+                "v28",
+                "v29",
+                "v30",
+                "v31",
+                "v32",
+                "v33"
+              ]
+            },
+            "else": {
+              "target": "return_status",
+              "args": [
+                "v34"
+              ]
+            }
+          }
+        },
+        {
+          "id": "write_candidate",
+          "params": [
+            {
+              "name": "out_bytes",
+              "type": "mutbuf"
+            },
+            {
+              "name": "r0",
+              "type": "i64"
+            },
+            {
+              "name": "r1",
+              "type": "i64"
+            },
+            {
+              "name": "r2",
+              "type": "i64"
+            },
+            {
+              "name": "r3",
+              "type": "i64"
+            },
+            {
+              "name": "r4",
+              "type": "i64"
+            },
+            {
+              "name": "r5",
+              "type": "i64"
+            },
+            {
+              "name": "r6",
+              "type": "i64"
+            },
+            {
+              "name": "r7",
+              "type": "i64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.cast",
+              "args": [
+                "r0"
+              ],
+              "out": [
+                {
+                  "name": "v37",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v38",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v38",
+                "v37"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r1"
+              ],
+              "out": [
+                {
+                  "name": "v39",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v40",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v40",
+                "v39"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r2"
+              ],
+              "out": [
+                {
+                  "name": "v41",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v42",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v42",
+                "v41"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r3"
+              ],
+              "out": [
+                {
+                  "name": "v43",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v44",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v44",
+                "v43"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r4"
+              ],
+              "out": [
+                {
+                  "name": "v45",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v46",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v46",
+                "v45"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r5"
+              ],
+              "out": [
+                {
+                  "name": "v47",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v48",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 40
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v48",
+                "v47"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r6"
+              ],
+              "out": [
+                {
+                  "name": "v49",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v50",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v50",
+                "v49"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r7"
+              ],
+              "out": [
+                {
+                  "name": "v51",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v52",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 56
+              }
+            },
+            {
+              "op": "buffer.store.u64.le",
+              "args": [
+                "out_bytes",
+                "v52",
+                "v51"
+              ],
+              "out": [],
+              "attrs": {}
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "r0"
+              ],
+              "out": [
+                {
+                  "name": "v53",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "mode": "checked"
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "v53"
+            ]
+          }
+        },
+        {
+          "id": "return_status",
+          "params": [
+            {
+              "name": "core_status",
+              "type": "u32"
+            }
+          ],
+          "ops": [],
+          "term": {
+            "op": "ret",
+            "values": [
+              "core_status"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

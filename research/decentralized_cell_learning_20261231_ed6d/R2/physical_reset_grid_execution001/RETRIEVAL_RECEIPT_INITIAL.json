@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.physical-reset-original-retrieval.v1",
+  "source_bundle": "2c54f7f46349e53dc2fcbc32bc37c4cc8b2cc45d",
+  "scientific_request": {
+    "host": "x230",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian/work/hepta-physical-reset-ed6d/candidate002/EXECUTE.py",
+      "/home/qian/work/hepta-physical-reset-ed6d/candidate002",
+      "b20bc3928bf7b3061eea3c4ff6b278bb731ad017f7c9d13492fe7afd118f82da"
+    ],
+    "cwd": "/home/qian/work/hepta-physical-reset-ed6d/candidate002",
+    "idempotency_key": "hepta-physical-reset-grid-candidate002-execution001-ed6d",
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "timeout_seconds": 600
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian/work/hepta-physical-reset-ed6d/candidate002/EXECUTE.py\",\n      \"/home/qian/work/hepta-physical-reset-ed6d/candidate002\",\n      \"b20bc3928bf7b3061eea3c4ff6b278bb731ad017f7c9d13492fe7afd118f82da\"\n    ],\n    \"created_unix_ms\": 1798768474395,\n    \"cwd\": \"/home/qian/work/hepta-physical-reset-ed6d/candidate002\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"x230\",\n    \"id\": \"1a2cef4b91b-13a23-61fb\",\n    \"idempotency_key\": \"hepta-physical-reset-grid-candidate002-execution001-ed6d\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a2cef4b91b-13a23-61fb\",\n    \"request_digest\": \"85eb929553b3c06104887e91f39c9dd643f0b14f11de140bb088f65ba25790db\",\n    \"request_fingerprint\": 9649967796623491169,\n    \"ssh_target\": \"x230-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2cef4b91b-13a23-61fb\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2cef4b91b-13a23-61fb\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798768486542,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cef4b91b-13a23-61fb\",\n  \"launch_nonce\": \"728454b918a4327ff97fd38a3ef4ec2f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 555,\n      \"stored\": 555\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "original_stream": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cef4b91b-13a23-61fb\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226361736573223a2031392c2022636865636b735f706173736564223a203130372c20226661696c757265223a206e756c6c2c20226f75747075745f6469726563746f7279223a20222f686f6d652f7169616e2f776f726b2f68657074612d706879736963616c2d72657365742d656436642f63616e6469646174653030322f657865637574696f6e303031222c20227265666572656e63655f6361736573223a2031332c20227265666572656e63655f677269645f726f7773223a20353338392c2022726573756c74223a207b226279746573223a20373535362c20226e616d65223a2022524553554c542e6a736f6e222c2022736861323536223a202232303363666533306562306231353931616235333239393961393262393166333038383438383032316435363165626435643465366238626233666432626436227d2c20227374617465223a2022504153534544227d0a7b22657869745f636f6465223a20302c20226f757465725f726573756c74223a207b226279746573223a20313338302c202270617468223a20222f686f6d652f7169616e2f776f726b2f68657074612d706879736963616c2d72657365742d656436642f63616e6469646174653030322f4f555445525f524553554c542e6a736f6e222c2022736861323536223a202263306665353762303363336130613035396438343561373734363630373432343561366230363932376531646438376263353239393734326639363961313830227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 555,\n    \"offset\": 0,\n    \"size\": 555,\n    \"text\": \"{\\\"cases\\\": 19, \\\"checks_passed\\\": 107, \\\"failure\\\": null, \\\"output_directory\\\": \\\"/home/qian/work/hepta-physical-reset-ed6d/candidate002/execution001\\\", \\\"reference_cases\\\": 13, \\\"reference_grid_rows\\\": 5389, \\\"result\\\": {\\\"bytes\\\": 7556, \\\"name\\\": \\\"RESULT.json\\\", \\\"sha256\\\": \\\"203cfe30eb0b1591ab532999a92b91f3088488021d561ebd5d4e6b8bb3fd2bd6\\\"}, \\\"state\\\": \\\"PASSED\\\"}\\n{\\\"exit_code\\\": 0, \\\"outer_result\\\": {\\\"bytes\\\": 1380, \\\"path\\\": \\\"/home/qian/work/hepta-physical-reset-ed6d/candidate002/OUTER_RESULT.json\\\", \\\"sha256\\\": \\\"c0fe57b03c3a0a059d845a77466074245a6b06927e1dd87bc5299742f969a180\\\"}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "small_files": {
+    "atomic_snapshot": false,
+    "encoding": "utf-8",
+    "files": [
+      {
+        "eof": true,
+        "path": "/home/qian/work/hepta-physical-reset-ed6d/candidate002/OUTER_START.json",
+        "sha256": "79ff4ef02658e16f40c1a2f15535e2083d9ee98aca414c58106689f6d498f706",
+        "size": 2241,
+        "text": "{\"affinity_before\":[0,1,2,3],\"affinity_selected\":[0],\"automatic_retry\":false,\"boot_id\":\"c20daff7-c2b2-488f-a5c3-eb6e6b9c643e\",\"cgroup_before\":{\"cpu.max\":\"100000 100000\",\"cpu.stat\":\"usage_usec 115765\\nuser_usec 98652\\nsystem_usec 17113\\ncore_sched.force_idle_usec 0\\nnr_periods 2\\nnr_throttled 0\\nthrottled_usec 0\\nnr_bursts 0\\nburst_usec 0\\n\",\"memory.events\":\"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\",\"memory.max\":\"536870912\",\"memory.peak\":\"17203200\",\"path\":\"/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cef4b91b-13a23-61fb.service\"},\"manifest_sha256\":\"b20bc3928bf7b3061eea3c4ff6b278bb731ad017f7c9d13492fe7afd118f82da\",\"pid\":13254,\"resource_admission\":{\"free_disk_bytes\":12934471680,\"memory_kib\":{\"MemAvailable\":6513812,\"MemTotal\":7824884}},\"rlimit_as\":[536870912,536870912],\"rlimit_cpu\":[540,550],\"rlimit_fsize\":[16777216,16777216],\"schema\":\"hepta.physical-reset-grid.outer-start.v1\",\"scientific_launches\":1,\"source_files\":[{\"bytes\":5739,\"git_blob_sha\":\"478b312ecb7abee94af6c1b2d296a5ae3c49c037\",\"path\":\"rational_intervals.py\",\"sha256\":\"595e3ffa5b9fed75729ec7337b753eef328877130c22cccab35e8702d7ce2ea7\"},{\"bytes\":9099,\"git_blob_sha\":\"a2224d64ebc8326c0494966cfed9147c1c440bb4\",\"path\":\"reset_optimizer.py\",\"sha256\":\"a8a2fe69904ebc81ccc1e693f4da61c078d92add26c4416b1b2705d4733436b0\"},{\"bytes\":3664,\"git_blob_sha\":\"dae538d696ab93d224be908bc4f0e2cb25b79816\",\"path\":\"green_reference.py\",\"sha256\":\"b7d4cb2555a543170a0a421e1bb6eede211f83a5f6faef1e94e53c5b568d0171\"},{\"bytes\":9760,\"git_blob_sha\":\"0e1055131d9ec4780413b5f80d2b83590eb2ba24\",\"path\":\"run_study.py\",\"sha256\":\"c9c37d2ca48dd24895277a7e0f0cc98c3394b35744bdea2f0145f2e49efa9458\"},{\"bytes\":11268,\"git_blob_sha\":\"1d2ded54e18d8c063b48bc894414321088021331\",\"path\":\"PROTOCOL.json\",\"sha256\":\"1f373725658348288406f01d6a9114fdc058f7367607803be68dd9bd913a467c\"},{\"bytes\":8177,\"git_blob_sha\":\"5e209183cb21745a43ca7d04445db98a9fab6a54\",\"path\":\"THEORY_ZH.md\",\"sha256\":\"7f3e3f565cdcf38e1ae3c5866d0535c46477ba0283a1d40a49d0f1f3ede5b2c5\"},{\"bytes\":5748,\"git_blob_sha\":\"6322c38cb0778c74dd0eb2e3234c1a6019939e0f\",\"path\":\"EXECUTE.py\",\"sha256\":\"35a8b67f647208eb4948de09f769076640290c65b78927292891b17ad2a796d9\"}],\"unix_ns\":1798768474966480758}\n",
+        "version": "2053:3589980:2241:1798768474966146729:1798768474966146729"
+      },
+      {
+        "eof": true,
+        "path": "/home/qian/work/hepta-physical-reset-ed6d/candidate002/OUTER_RESULT.json",
+        "sha256": "c0fe57b03c3a0a059d845a77466074245a6b06927e1dd87bc5299742f969a180",
+        "size": 1380,
+        "text": "{\"automatic_retries\":0,\"cgroup_after\":{\"cpu.max\":\"100000 100000\",\"cpu.stat\":\"usage_usec 11599303\\nuser_usec 11563312\\nsystem_usec 35991\\ncore_sched.force_idle_usec 0\\nnr_periods 117\\nnr_throttled 24\\nthrottled_usec 5473\\nnr_bursts 0\\nburst_usec 0\\n\",\"memory.events\":\"low 0\\nhigh 0\\nmax 0\\noom 0\\noom_kill 0\\noom_group_kill 0\\n\",\"memory.max\":\"536870912\",\"memory.peak\":\"32169984\",\"path\":\"/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cef4b91b-13a23-61fb.service\"},\"exception\":null,\"exit_code\":0,\"max_rss_kib_self\":30976,\"outer_wall_ns_through_final_source_and_cgroup_reads\":11510161605,\"process_cpu_ns_observed_before_final_record\":11525415201,\"schema\":\"hepta.physical-reset-grid.outer-result.v1\",\"scientific_launches\":1,\"scope\":\"one Python process and its assigned runtime cgroup; excludes remote transport and future publication\",\"source_after\":[{\"path\":\"rational_intervals.py\",\"unchanged\":true},{\"path\":\"reset_optimizer.py\",\"unchanged\":true},{\"path\":\"green_reference.py\",\"unchanged\":true},{\"path\":\"run_study.py\",\"unchanged\":true},{\"path\":\"PROTOCOL.json\",\"unchanged\":true},{\"path\":\"THEORY_ZH.md\",\"unchanged\":true},{\"path\":\"EXECUTE.py\",\"unchanged\":true}],\"start\":{\"bytes\":2241,\"path\":\"/home/qian/work/hepta-physical-reset-ed6d/candidate002/OUTER_START.json\",\"sha256\":\"79ff4ef02658e16f40c1a2f15535e2083d9ee98aca414c58106689f6d498f706\"}}\n",
+        "version": "2053:3589990:1380:1798768486474216405:1798768486474216405"
+      },
+      {
+        "eof": true,
+        "path": "/home/qian/work/hepta-physical-reset-ed6d/candidate002/SOURCE_PREPARATION.json",
+        "sha256": "6b3fa3e119696eb53cbfcb1ba48cc02b0cfc9e591d27263b5cc9b815c3763227",
+        "size": 1577,
+        "text": "{\"execution_directory_exists\":false,\"files\":[{\"bytes\":5739,\"git_blob_sha\":\"478b312ecb7abee94af6c1b2d296a5ae3c49c037\",\"path\":\"rational_intervals.py\",\"sha256\":\"595e3ffa5b9fed75729ec7337b753eef328877130c22cccab35e8702d7ce2ea7\"},{\"bytes\":9099,\"git_blob_sha\":\"a2224d64ebc8326c0494966cfed9147c1c440bb4\",\"path\":\"reset_optimizer.py\",\"sha256\":\"a8a2fe69904ebc81ccc1e693f4da61c078d92add26c4416b1b2705d4733436b0\"},{\"bytes\":3664,\"git_blob_sha\":\"dae538d696ab93d224be908bc4f0e2cb25b79816\",\"path\":\"green_reference.py\",\"sha256\":\"b7d4cb2555a543170a0a421e1bb6eede211f83a5f6faef1e94e53c5b568d0171\"},{\"bytes\":9760,\"git_blob_sha\":\"0e1055131d9ec4780413b5f80d2b83590eb2ba24\",\"path\":\"run_study.py\",\"sha256\":\"c9c37d2ca48dd24895277a7e0f0cc98c3394b35744bdea2f0145f2e49efa9458\"},{\"bytes\":11268,\"git_blob_sha\":\"1d2ded54e18d8c063b48bc894414321088021331\",\"path\":\"PROTOCOL.json\",\"sha256\":\"1f373725658348288406f01d6a9114fdc058f7367607803be68dd9bd913a467c\"},{\"bytes\":8177,\"git_blob_sha\":\"5e209183cb21745a43ca7d04445db98a9fab6a54\",\"path\":\"THEORY_ZH.md\",\"sha256\":\"7f3e3f565cdcf38e1ae3c5866d0535c46477ba0283a1d40a49d0f1f3ede5b2c5\"},{\"bytes\":5748,\"git_blob_sha\":\"6322c38cb0778c74dd0eb2e3234c1a6019939e0f\",\"path\":\"EXECUTE.py\",\"sha256\":\"35a8b67f647208eb4948de09f769076640290c65b78927292891b17ad2a796d9\"}],\"manifest_sha256\":\"b20bc3928bf7b3061eea3c4ff6b278bb731ad017f7c9d13492fe7afd118f82da\",\"python\":\"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]\",\"root\":\"/home/qian/work/hepta-physical-reset-ed6d/candidate002\",\"schema\":\"hepta.physical-reset-source-preparation.v1\",\"scientific_executions\":0,\"syntax_only_files\":5}\n",
+        "version": "2053:3589966:1577:1798768446478975419:1798768446478975419"
+      },
+      {
+        "eof": true,
+        "path": "/home/qian/work/hepta-physical-reset-ed6d/candidate002/execution001/START.json",
+        "sha256": "010ec9793cf8558bdb036d25480f8f3b2df5ca9be223c731c9d97a0dc3363530",
+        "size": 481,
+        "text": "{\"argv\":[\"/home/qian/work/hepta-physical-reset-ed6d/candidate002/run_study.py\",\"/home/qian/work/hepta-physical-reset-ed6d/candidate002\"],\"automatic_retry\":false,\"owner_writes\":0,\"pid\":13254,\"protocol_sha256\":\"1f373725658348288406f01d6a9114fdc058f7367607803be68dd9bd913a467c\",\"python\":\"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]\",\"real_model_calls\":0,\"schema\":\"hepta.physical-reset-grid.start.v1\",\"single_execution\":true,\"training_steps\":0,\"utc_unix_ns\":1798768475001671774}\n",
+        "version": "2053:3589986:481:1798768475001146941:1798768475001146941"
+      },
+      {
+        "eof": true,
+        "path": "/home/qian/work/hepta-physical-reset-ed6d/candidate002/execution001/RESULT.json",
+        "sha256": "203cfe30eb0b1591ab532999a92b91f3088488021d561ebd5d4e6b8bb3fd2bd6",
+        "size": 7556,
+        "text": "{\"HIA_calls\":0,\"Rust_calls\":0,\"automatic_retries\":0,\"candidate_cases\":19,\"candidate_deliveries\":9,\"candidate_refusals\":10,\"candidate_unexpected_failures\":0,\"candidates\":{\"bytes\":119877,\"name\":\"CANDIDATES.json\",\"sha256\":\"f2db38ff2eadb60bdef9644c6c056c827832171f0291ad8a881d96df6b578e01\"},\"checks\":[{\"name\":\"candidate_seal_readback\",\"passed\":true},{\"name\":\"candidate_seal_payload_equal\",\"passed\":true},{\"name\":\"A_interior_q8:expected_state\",\"passed\":true},{\"name\":\"A_interior_q8:delivered\",\"passed\":true},{\"name\":\"A_interior_q8:no_parameter_write\",\"passed\":true},{\"name\":\"A_interior_q8:protected_gain\",\"passed\":true},{\"name\":\"B_age_protected:expected_state\",\"passed\":true},{\"name\":\"B_age_protected:delivered\",\"passed\":true},{\"name\":\"B_age_protected:no_parameter_write\",\"passed\":true},{\"name\":\"B_age_protected:protected_gain\",\"passed\":true},{\"name\":\"C_tail_protected:expected_state\",\"passed\":true},{\"name\":\"C_tail_protected:delivered\",\"passed\":true},{\"name\":\"C_tail_protected:no_parameter_write\",\"passed\":true},{\"name\":\"C_tail_protected:protected_gain\",\"passed\":true},{\"name\":\"D_single_feasible_age:expected_state\",\"passed\":true},{\"name\":\"D_single_feasible_age:delivered\",\"passed\":true},{\"name\":\"D_single_feasible_age:no_parameter_write\",\"passed\":true},{\"name\":\"D_single_feasible_age:protected_gain\",\"passed\":true},{\"name\":\"E_lower_endpoint:expected_state\",\"passed\":true},{\"name\":\"E_lower_endpoint:delivered\",\"passed\":true},{\"name\":\"E_lower_endpoint:no_parameter_write\",\"passed\":true},{\"name\":\"E_lower_endpoint:protected_gain\",\"passed\":true},{\"name\":\"F_upper_endpoint:expected_state\",\"passed\":true},{\"name\":\"F_upper_endpoint:delivered\",\"passed\":true},{\"name\":\"F_upper_endpoint:no_parameter_write\",\"passed\":true},{\"name\":\"F_upper_endpoint:protected_gain\",\"passed\":true},{\"name\":\"G_signed_low_reward:expected_state\",\"passed\":true},{\"name\":\"G_signed_low_reward:delivered\",\"passed\":true},{\"name\":\"G_signed_low_reward:no_parameter_write\",\"passed\":true},{\"name\":\"G_signed_low_reward:protected_gain\",\"passed\":true},{\"name\":\"H_flat_retains_old:expected_state\",\"passed\":true},{\"name\":\"H_flat_retains_old:delivered\",\"passed\":true},{\"name\":\"H_flat_retains_old:no_parameter_write\",\"passed\":true},{\"name\":\"H_flat_retains_old:protected_gain\",\"passed\":true},{\"name\":\"I_interior_q12:expected_state\",\"passed\":true},{\"name\":\"I_interior_q12:delivered\",\"passed\":true},{\"name\":\"I_interior_q12:no_parameter_write\",\"passed\":true},{\"name\":\"I_interior_q12:protected_gain\",\"passed\":true},{\"name\":\"J_infeasible_age:expected_state\",\"passed\":true},{\"name\":\"J_infeasible_age:no_delivery\",\"passed\":true},{\"name\":\"K_infeasible_tail:expected_state\",\"passed\":true},{\"name\":\"K_infeasible_tail:no_delivery\",\"passed\":true},{\"name\":\"L_insufficient_precision:expected_state\",\"passed\":true},{\"name\":\"L_insufficient_precision:no_delivery\",\"passed\":true},{\"name\":\"M_baseline_not_feasible:expected_state\",\"passed\":true},{\"name\":\"M_baseline_not_feasible:no_delivery\",\"passed\":true},{\"name\":\"N_zero_work_budget:expected_state\",\"passed\":true},{\"name\":\"N_zero_work_budget:no_delivery\",\"passed\":true},{\"name\":\"O_expired_initial_deadline:expected_state\",\"passed\":true},{\"name\":\"O_expired_initial_deadline:no_delivery\",\"passed\":true},{\"name\":\"P_expired_final_deadline:expected_state\",\"passed\":true},{\"name\":\"P_expired_final_deadline:no_delivery\",\"passed\":true},{\"name\":\"Q_model_scope:expected_state\",\"passed\":true},{\"name\":\"Q_model_scope:no_delivery\",\"passed\":true},{\"name\":\"R_grid_scope:expected_state\",\"passed\":true},{\"name\":\"R_grid_scope:no_delivery\",\"passed\":true},{\"name\":\"S_float_encoding:expected_state\",\"passed\":true},{\"name\":\"S_float_encoding:no_delivery\",\"passed\":true},{\"name\":\"final_deadline_retains_provisional\",\"passed\":true},{\"name\":\"final_deadline_attempt_recorded\",\"passed\":true},{\"name\":\"final_deadline_not_completed\",\"passed\":true},{\"name\":\"A_interior_q8:reference_optimal\",\"passed\":true},{\"name\":\"A_interior_q8:same_grid_argmax\",\"passed\":true},{\"name\":\"A_interior_q8:same_feasible_interval\",\"passed\":true},{\"name\":\"A_interior_q8:independent_objective_overlap\",\"passed\":true},{\"name\":\"B_age_protected:reference_optimal\",\"passed\":true},{\"name\":\"B_age_protected:same_grid_argmax\",\"passed\":true},{\"name\":\"B_age_protected:same_feasible_interval\",\"passed\":true},{\"name\":\"B_age_protected:independent_objective_overlap\",\"passed\":true},{\"name\":\"C_tail_protected:reference_optimal\",\"passed\":true},{\"name\":\"C_tail_protected:same_grid_argmax\",\"passed\":true},{\"name\":\"C_tail_protected:same_feasible_interval\",\"passed\":true},{\"name\":\"C_tail_protected:independent_objective_overlap\",\"passed\":true},{\"name\":\"D_single_feasible_age:reference_optimal\",\"passed\":true},{\"name\":\"D_single_feasible_age:same_grid_argmax\",\"passed\":true},{\"name\":\"D_single_feasible_age:same_feasible_interval\",\"passed\":true},{\"name\":\"D_single_feasible_age:independent_objective_overlap\",\"passed\":true},{\"name\":\"E_lower_endpoint:reference_optimal\",\"passed\":true},{\"name\":\"E_lower_endpoint:same_grid_argmax\",\"passed\":true},{\"name\":\"E_lower_endpoint:same_feasible_interval\",\"passed\":true},{\"name\":\"E_lower_endpoint:independent_objective_overlap\",\"passed\":true},{\"name\":\"F_upper_endpoint:reference_optimal\",\"passed\":true},{\"name\":\"F_upper_endpoint:same_grid_argmax\",\"passed\":true},{\"name\":\"F_upper_endpoint:same_feasible_interval\",\"passed\":true},{\"name\":\"F_upper_endpoint:independent_objective_overlap\",\"passed\":true},{\"name\":\"G_signed_low_reward:reference_optimal\",\"passed\":true},{\"name\":\"G_signed_low_reward:same_grid_argmax\",\"passed\":true},{\"name\":\"G_signed_low_reward:same_feasible_interval\",\"passed\":true},{\"name\":\"G_signed_low_reward:independent_objective_overlap\",\"passed\":true},{\"name\":\"H_flat_retains_old:reference_optimal\",\"passed\":true},{\"name\":\"H_flat_retains_old:same_grid_argmax\",\"passed\":true},{\"name\":\"H_flat_retains_old:same_feasible_interval\",\"passed\":true},{\"name\":\"H_flat_retains_old:independent_objective_overlap\",\"passed\":true},{\"name\":\"I_interior_q12:reference_optimal\",\"passed\":true},{\"name\":\"I_interior_q12:same_grid_argmax\",\"passed\":true},{\"name\":\"I_interior_q12:same_feasible_interval\",\"passed\":true},{\"name\":\"I_interior_q12:independent_objective_overlap\",\"passed\":true},{\"name\":\"J_infeasible_age:reference_infeasible\",\"passed\":true},{\"name\":\"K_infeasible_tail:reference_infeasible\",\"passed\":true},{\"name\":\"L_insufficient_precision:precision_refusal_not_infeasibility\",\"passed\":true},{\"name\":\"M_baseline_not_feasible:no_silent_clamp\",\"passed\":true},{\"name\":\"D_single_feasible_age:analytic_endpoint_or_tie\",\"passed\":true},{\"name\":\"E_lower_endpoint:analytic_endpoint_or_tie\",\"passed\":true},{\"name\":\"F_upper_endpoint:analytic_endpoint_or_tie\",\"passed\":true},{\"name\":\"G_signed_low_reward:analytic_endpoint_or_tie\",\"passed\":true},{\"name\":\"H_flat_retains_old:analytic_endpoint_or_tie\",\"passed\":true},{\"name\":\"complete_frozen_scope\",\"passed\":true}],\"checks_passed\":107,\"failure\":null,\"limits\":\"Exact fixed regenerative model and encoded reset grid only; no BP benchmark or task-usefulness claim.\",\"max_rss_kib_self\":30976,\"model_calls\":0,\"new_scientific_execution\":1,\"owner_writes\":0,\"production_adoptions\":0,\"reference_cases\":13,\"reference_grid_rows\":5389,\"references\":{\"bytes\":2019473,\"name\":\"REFERENCES.json\",\"sha256\":\"1e9c6511d43417676cb743b57f9407865703051b4fe1b0dcc5d20f39288ad5db\"},\"schema\":\"hepta.physical-reset-grid.result.v1\",\"scientific_cpu_ns_through_reference_persistence\":11439491579,\"scientific_wall_ns_through_reference_persistence\":11468105352,\"start\":{\"bytes\":481,\"name\":\"START.json\",\"sha256\":\"010ec9793cf8558bdb036d25480f8f3b2df5ca9be223c731c9d97a0dc3363530\"},\"state\":\"PASSED\",\"training_steps\":0}\n",
+        "version": "2053:3589989:7556:1798768486469216375:1798768486469216375"
+      }
+    ],
+    "snapshot_scope": "independent_file",
+    "truncated": false
+  },
+  "candidate_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian/work/hepta-physical-reset-ed6d/candidate002/execution001/CANDIDATES.json\",\"sha256\":\"f2db38ff2eadb60bdef9644c6c056c827832171f0291ad8a881d96df6b578e01\",\"size\":119877,\"version\":\"2053:3589987:119877:1798768475063147316:1798768475063147316\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "reference_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian/work/hepta-physical-reset-ed6d/candidate002/execution001/REFERENCES.json\",\"sha256\":\"1e9c6511d43417676cb743b57f9407865703051b4fe1b0dcc5d20f39288ad5db\",\"size\":2019473,\"version\":\"2053:3589988:2019473:1798768486454216284:1798768486454216284\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "archive_request": {
+    "host": "x230",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport hashlib,json,zipfile,os\nroot=Path(\"/home/qian/work/hepta-physical-reset-ed6d/candidate002\")\nmanifest=json.loads((root/\"SOURCE_MANIFEST.json\").read_text())\npaths=[x[\"path\"] for x in manifest[\"files\"]]+[\"SOURCE_MANIFEST.json\",\"SOURCE_PREPARATION.json\",\"OUTER_START.json\",\"OUTER_RESULT.json\",\"execution001/START.json\",\"execution001/CANDIDATES.json\",\"execution001/REFERENCES.json\",\"execution001/RESULT.json\"]\nexpected={x[\"path\"]:(x[\"bytes\"],x[\"sha256\"]) for x in manifest[\"files\"]}\nresult=json.loads((root/\"execution001/RESULT.json\").read_text())\nfor key in [\"start\",\"candidates\",\"references\"]:r=result[key];expected[\"execution001/\"+r[\"name\"]]=(r[\"bytes\"],r[\"sha256\"])\nexpected[\"execution001/RESULT.json\"]=(7556,\"203cfe30eb0b1591ab532999a92b91f3088488021d561ebd5d4e6b8bb3fd2bd6\")\nexpected[\"OUTER_RESULT.json\"]=(1380,\"c0fe57b03c3a0a059d845a77466074245a6b06927e1dd87bc5299742f969a180\")\narchive=root/\"ORIGINALS_001.zip\"\nrows=[]\nwith zipfile.ZipFile(archive,\"x\",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n for name in paths:\n  p=root/name\n  if p.is_symlink():raise RuntimeError(\"symlink\")\n  data=p.read_bytes();pin=(len(data),hashlib.sha256(data).hexdigest())\n  if name in expected:assert pin==expected[name],name\n  z.writestr(name,data);rows.append({\"path\":name,\"bytes\":pin[0],\"sha256\":pin[1]})\n z.writestr(\"ARCHIVE_MANIFEST.json\",json.dumps({\"schema\":\"hepta.physical-reset-original-archive.v1\",\"scientific_job\":\"1a2cef4b91b-13a23-61fb\",\"scientific_reruns\":0,\"files\":rows},sort_keys=True,indent=2)+\"\\n\")\nwith archive.open(\"rb\") as f:os.fsync(f.fileno())\nwith zipfile.ZipFile(archive) as z:assert z.testzip() is None\nraw=archive.read_bytes()\nprint(json.dumps({\"path\":str(archive),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"original_files\":len(rows),\"archive_members\":len(rows)+1,\"scientific_reruns\":0},sort_keys=True),flush=True)\n"
+    ],
+    "cwd": "/home/qian/work/hepta-physical-reset-ed6d/candidate002",
+    "idempotency_key": "hepta-physical-reset-candidate002-original-archive001-ed6d",
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "timeout_seconds": 60
+  },
+  "archive_launch_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  }
+}

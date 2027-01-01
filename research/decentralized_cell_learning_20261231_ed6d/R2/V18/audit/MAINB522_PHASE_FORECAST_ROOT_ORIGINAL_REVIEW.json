@@ -1,0 +1,347 @@
+{
+  "schema": "hepta.main-b522.phase-forecast-root-original-review.v1",
+  "head": "b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc",
+  "original_base": "475bae8f978796e2fb8cd7ffc33bd4f72a8ad230",
+  "archive": {
+    "path": "/tmp/Hepta_MainB522_Phase_Forecast_Original.tar.gz",
+    "bytes": 340880,
+    "sha256": "4c98eb7ab4ca6e03e9fd06d0475dfc48f6e16f5ca74eb2bea4d23189385f6971",
+    "git_blob": "4dda8d93d7858b2ae56c02af202c66f3e46091f4",
+    "members": 122,
+    "uncompressed_bytes": 1734371
+  },
+  "source_manifest_files": 13,
+  "all_tested_and_final_identities_equal": true,
+  "all_final_source_matches_b522_paths": true,
+  "commands": [
+    {
+      "label": "targeted",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-E",
+        "test(phase_forecast_)",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.820844607995241
+    },
+    {
+      "label": "crate",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.159295211997232
+    }
+  ],
+  "format_commands": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.7950829170004,
+      "unexpected_changes": []
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.32743858900357736,
+      "unexpected_changes": []
+    }
+  ],
+  "authoritative_statuses": {
+    "gate_v2_status": {
+      "at_unix_ms": 1798799979654,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2d0d53403-5600-3cd",
+      "launch_nonce": "0e902a00b50f3255b9be79a54cab4659",
+      "log_bytes": {
+        "stderr": {
+          "seen": 297247,
+          "stored": 297247
+        },
+        "stdout": {
+          "seen": 1011,
+          "stored": 1011
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "format_status": {
+      "at_unix_ms": 1798800452833,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2d0dc6af4-5600-417",
+      "launch_nonce": "697b18b245aab3d8e7abb66807bb0b62",
+      "log_bytes": {
+        "stderr": {
+          "seen": 4128,
+          "stored": 4128
+        },
+        "stdout": {
+          "seen": 5124,
+          "stored": 5124
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "junit_counts": {
+    "targeted": 4,
+    "crate": 512
+  },
+  "unique_new_cases": 4,
+  "executions_per_new_case": 2,
+  "actual_u64_traces": {
+    "targeted": [
+      {
+        "cell": "now",
+        "checkpoint": "2fb09fd41d02087b9e6223fb693f8785cc6f4f9d6ddbc49c966caf645ecf8db4",
+        "objective": "4e3f6bb4634317a73f7cbcd93e131da54bcf4d58037b3a46f712d056a384bd7c",
+        "operation": "now-step",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          16037362,
+          739854,
+          0,
+          0
+        ],
+        "selected": "a",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      },
+      {
+        "cell": "delayed",
+        "checkpoint": "0850d08a6d6fd634ca2ceb719bff08fea440776601bbab6a43800dbb3914583c",
+        "objective": "533bde5cb35b2a46e019139545b4b9f0df6884dda98ff3a095be37c4e2b14cfd",
+        "operation": "delayed-step",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          7957834,
+          8819382,
+          0,
+          0
+        ],
+        "selected": "b",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      },
+      {
+        "cell": "label-one",
+        "checkpoint": "83b85dba0715df01a4befa50d4f247def58db4717819dd320979b87c8274a327",
+        "objective": "4e3f6bb4634317a73f7cbcd93e131da54bcf4d58037b3a46f712d056a384bd7c",
+        "operation": "same-input",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          16037362,
+          739854,
+          0,
+          0
+        ],
+        "selected": "a",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      },
+      {
+        "cell": "label-two",
+        "checkpoint": "5d8b78ac952bab7a788794fa435af535656dbb6c9904ea8ae17faabe7df37e28",
+        "objective": "4e3f6bb4634317a73f7cbcd93e131da54bcf4d58037b3a46f712d056a384bd7c",
+        "operation": "same-input",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          16037362,
+          739854,
+          0,
+          0
+        ],
+        "selected": "a",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      }
+    ],
+    "crate": [
+      {
+        "cell": "now",
+        "checkpoint": "2fb09fd41d02087b9e6223fb693f8785cc6f4f9d6ddbc49c966caf645ecf8db4",
+        "objective": "4e3f6bb4634317a73f7cbcd93e131da54bcf4d58037b3a46f712d056a384bd7c",
+        "operation": "now-step",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          16037362,
+          739854,
+          0,
+          0
+        ],
+        "selected": "a",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      },
+      {
+        "cell": "delayed",
+        "checkpoint": "0850d08a6d6fd634ca2ceb719bff08fea440776601bbab6a43800dbb3914583c",
+        "objective": "533bde5cb35b2a46e019139545b4b9f0df6884dda98ff3a095be37c4e2b14cfd",
+        "operation": "delayed-step",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          7957834,
+          8819382,
+          0,
+          0
+        ],
+        "selected": "b",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      },
+      {
+        "cell": "label-one",
+        "checkpoint": "83b85dba0715df01a4befa50d4f247def58db4717819dd320979b87c8274a327",
+        "objective": "4e3f6bb4634317a73f7cbcd93e131da54bcf4d58037b3a46f712d056a384bd7c",
+        "operation": "same-input",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          16037362,
+          739854,
+          0,
+          0
+        ],
+        "selected": "a",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      },
+      {
+        "cell": "label-two",
+        "checkpoint": "5d8b78ac952bab7a788794fa435af535656dbb6c9904ea8ae17faabe7df37e28",
+        "objective": "4e3f6bb4634317a73f7cbcd93e131da54bcf4d58037b3a46f712d056a384bd7c",
+        "operation": "same-input",
+        "posterior_bits": [
+          4602281608193165263,
+          4602281618459149715,
+          4582012597080130332,
+          4582012432824379097
+        ],
+        "q24": [
+          16037362,
+          739854,
+          0,
+          0
+        ],
+        "selected": "a",
+        "sequence": 2,
+        "time": 9223372036854775826,
+        "trace_kind": "same-tick read-only numerical re-evaluation"
+      }
+    ]
+  },
+  "qualification": {
+    "forecast_recovery": "same process drop/reopen",
+    "older_phase_fresh_process_cases_passed": 2,
+    "new_forecast_fresh_process_case": false,
+    "raw_journal_files_retained": false,
+    "new_empirical_calibration": false,
+    "daemon_or_device_admission": false,
+    "parent_fence_or_cutover": false,
+    "foundation_or_rsi_completion": false
+  },
+  "new_root_scientific_or_project_executions": 0,
+  "transport_note": "Initial Python strict-base64 decoding rejected API line wrapping; removing whitespace and revalidating reproduced the exact Git blob. No archive or scientific bytes were changed."
+}

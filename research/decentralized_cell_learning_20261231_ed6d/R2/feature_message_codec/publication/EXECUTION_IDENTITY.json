@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.feature-message.execution-identity.v1",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/Users/qianqi/hepta-feature-message-codec-ed6d/v1/run_owned_feature_codec.py",
+        "--inputs-root",
+        "/Users/qianqi/hepta-profile-function-ed6d/publication_002",
+        "--output",
+        "/Users/qianqi/hepta-feature-message-codec-ed6d/run-001",
+        "--control",
+        "/Users/qianqi/hepta-feature-message-codec-ed6d/owned-001",
+        "--manifest-sha256",
+        "85bfd6faa4d7d97330277226feaea7ddb15180d010ab3e46e9aeae5e4cd23e6f"
+      ],
+      "created_unix_ms": 1798750841346,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "mac",
+      "id": "1a2cde7aa02-13a23-5b20",
+      "idempotency_key": "hepta-feature-message-codec-owned-001-ed6d",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2cde7aa02-13a23-5b20",
+      "request_digest": "718cc016f5209dcc0784dd99e3d77ff7f47728fe541916d7f8d2d117d33d5e54",
+      "request_fingerprint": 8182125827859717000,
+      "ssh_target": "hepta-mac-local",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2cde7aa02-13a23-5b20"
+    },
+    "launch": {
+      "backend": "detached",
+      "launcher_pid": 28964,
+      "ok": true,
+      "systemd_error": "systemd user units unavailable on this platform",
+      "unit": "hepta-runtime-job-1a2cde7aa02-13a23-5b20"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1798750850377,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2cde7aa02-13a23-5b20",
+    "launch_nonce": "91fb486918e48ae9868089ebe7823b65",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1338,
+        "stored": 1338
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "summary": {
+    "source_manifest_sha256": "85bfd6faa4d7d97330277226feaea7ddb15180d010ab3e46e9aeae5e4cd23e6f",
+    "result_sha256": "9ed8cd214c817341ebba40c8c56170bccd8d8f7ac9dabbda288d8875bd189773",
+    "reference_roundoff_exact": [
+      "243011325",
+      "75557863725914323419136"
+    ],
+    "reference_roundoff_approx": 3.2162281067331662e-15,
+    "certified_uniform_roundoff_approx": 1.0922174686487742e-14,
+    "controls_passed": 12,
+    "rows": 5249,
+    "baseline_wire_bytes": 579083,
+    "arms": [
+      {
+        "delta": [
+          "1",
+          "4"
+        ],
+        "bits": [
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "compressed": 4084,
+        "fallback": 1165,
+        "wire_bytes": 348494,
+        "wire_reduction_percent": 39.81968042577662,
+        "maximum_compressed_error_approx": 0.12747212936805746,
+        "decision_changes": 0
+      },
+      {
+        "delta": [
+          "1",
+          "16"
+        ],
+        "bits": [
+          8,
+          8,
+          8,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "compressed": 4948,
+        "fallback": 301,
+        "wire_bytes": 309144,
+        "wire_reduction_percent": 46.6149066714098,
+        "maximum_compressed_error_approx": 0.031671347920052585,
+        "decision_changes": 0
+      },
+      {
+        "delta": [
+          "1",
+          "64"
+        ],
+        "bits": [
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11,
+          11
+        ],
+        "compressed": 5170,
+        "fallback": 79,
+        "wire_bytes": 307283,
+        "wire_reduction_percent": 46.93627683768993,
+        "maximum_compressed_error_approx": 0.00809272461406038,
+        "decision_changes": 0
+      }
+    ],
+    "total_batch_head_evaluations": 47241,
+    "science_wall_seconds": 8.618763792,
+    "science_cpu_seconds": 8.606049,
+    "peak_rss_bytes": 69353472
+  },
+  "native_or_network_qualification": false,
+  "posthoc_summary_only": true,
+  "new_scientific_executions": 0
+}

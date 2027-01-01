@@ -1,0 +1,1438 @@
+{
+  "schema": "hepta.markov-rank-one.fraction-v8-results.v1",
+  "passed": true,
+  "status": "passed",
+  "groups_planned": 7,
+  "groups_started": 7,
+  "groups_passed": 7,
+  "first_unexpected_failure": null,
+  "records": [
+    {
+      "name": "baseline_rank_one_and_quadratic",
+      "passed": true,
+      "data": {
+        "nonnegative_t_interval": [
+          "-1/4",
+          "3/4"
+        ],
+        "safe_z_interval": [
+          "-3/20",
+          "3/10"
+        ],
+        "denominator_min": "5/6",
+        "rows": [
+          {
+            "t": "-1/8",
+            "z": "-3/20",
+            "denominator": "5/6",
+            "pi": [
+              "4/5",
+              "1/5"
+            ],
+            "eta": "1/5",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "t": "0",
+            "z": "0",
+            "denominator": "1",
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "eta": "1/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "t": "3/14",
+            "z": "1/6",
+            "denominator": "9/7",
+            "pi": [
+              "14/27",
+              "13/27"
+            ],
+            "eta": "13/27",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "t": "1/4",
+            "z": "3/16",
+            "denominator": "4/3",
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "eta": "1/2",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "t": "1/2",
+            "z": "3/10",
+            "denominator": "5/3",
+            "pi": [
+              "2/5",
+              "3/5"
+            ],
+            "eta": "3/5",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "exact_target": {
+          "status": "quadratic_optimum",
+          "z": "3/16",
+          "t": "1/4",
+          "pi": [
+            "1/2",
+            "1/2"
+          ],
+          "curvature": "64/81",
+          "linear": "4/27",
+          "kkt_gradient": "0",
+          "objective": "0",
+          "no_update_objective": "1/72"
+        },
+        "regularized": {
+          "status": "quadratic_optimum",
+          "z": "1/6",
+          "t": "3/14",
+          "pi": [
+            "14/27",
+            "13/27"
+          ],
+          "curvature": "8/9",
+          "linear": "4/27",
+          "kkt_gradient": "0",
+          "objective": "1/648",
+          "no_update_objective": "1/72"
+        },
+        "unreachable_target": {
+          "status": "quadratic_optimum",
+          "z": "3/10",
+          "t": "1/2",
+          "pi": [
+            "2/5",
+            "3/5"
+          ],
+          "curvature": "64/81",
+          "linear": "10/27",
+          "kkt_gradient": "-2/15",
+          "objective": "9/800",
+          "no_update_objective": "25/288"
+        }
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "-1/8",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "7/8",
+                "1/8"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "4/5",
+              "1/5"
+            ],
+            "oracle_pi": [
+              "4/5",
+              "1/5"
+            ],
+            "denominator": "5/6",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "0",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "3/4",
+                "1/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "2/3",
+              "1/3"
+            ],
+            "denominator": "1",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "3/14",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "15/28",
+                "13/28"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "14/27",
+              "13/27"
+            ],
+            "oracle_pi": [
+              "14/27",
+              "13/27"
+            ],
+            "denominator": "9/7",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/4",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/2",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/2"
+            ],
+            "denominator": "4/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/2",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/5",
+              "3/5"
+            ],
+            "oracle_pi": [
+              "2/5",
+              "3/5"
+            ],
+            "denominator": "5/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/4",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/2",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/2"
+            ],
+            "denominator": "4/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "3/14",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "15/28",
+                "13/28"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "14/27",
+              "13/27"
+            ],
+            "oracle_pi": [
+              "14/27",
+              "13/27"
+            ],
+            "denominator": "9/7",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/2",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/5",
+              "3/5"
+            ],
+            "oracle_pi": [
+              "2/5",
+              "3/5"
+            ],
+            "denominator": "5/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 8559,
+        "assertions": 415,
+        "candidate_calls": 8,
+        "candidate_admissions": 8,
+        "stationary_oracle_calls": 8,
+        "expected_rejections": 0
+      }
+    },
+    {
+      "name": "same_chain_multitask_reachability",
+      "passed": true,
+      "data": {
+        "reachable": {
+          "reachable": true,
+          "reason": "reachable",
+          "z": "3/16",
+          "required": [
+            "3/16",
+            "3/16"
+          ]
+        },
+        "optimum": {
+          "status": "quadratic_optimum",
+          "z": "3/16",
+          "t": "1/4",
+          "pi": [
+            "1/2",
+            "1/2"
+          ],
+          "curvature": "320/81",
+          "linear": "20/27",
+          "kkt_gradient": "0",
+          "objective": "0",
+          "no_update_objective": "5/72"
+        },
+        "incompatible_targets": {
+          "reachable": false,
+          "reason": "inconsistent_scalar_targets",
+          "coordinate": 1,
+          "required": [
+            "-3/32",
+            "3/16"
+          ]
+        },
+        "reason_scope": "one fixed direction on one fixed chain"
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/4",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/2",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/2"
+            ],
+            "denominator": "4/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 3141,
+        "assertions": 150,
+        "candidate_calls": 1,
+        "candidate_admissions": 1,
+        "stationary_oracle_calls": 1,
+        "expected_rejections": 0
+      }
+    },
+    {
+      "name": "zero_response_singular_boundary_penalties",
+      "passed": true,
+      "data": {
+        "rows": [
+          {
+            "t": "-1/8",
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "one_step_1_to_2": "1/8"
+          },
+          {
+            "t": "0",
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "one_step_1_to_2": "1/4"
+          },
+          {
+            "t": "1/8",
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "one_step_1_to_2": "3/8"
+          }
+        ],
+        "singular_boundary": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "rejected": {
+          "rejected": true,
+          "code": "reducible_kernel"
+        },
+        "oracle_rejected": {
+          "rejected": true,
+          "code": "stationary_system_singular"
+        },
+        "z": "-1/4",
+        "physical_t_penalty_second_derivative": "-1/16",
+        "t_penalty": "1/128",
+        "z_penalty": "1/32",
+        "constant_objective": {
+          "status": "constant_objective",
+          "z": "0",
+          "t": "0",
+          "pi": [
+            "2/3",
+            "1/3"
+          ],
+          "curvature": "0",
+          "linear": "0",
+          "kkt_gradient": "0",
+          "objective": "25/288",
+          "no_update_objective": "25/288"
+        }
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "-1/8",
+            "alpha": "-4",
+            "kernel": [
+              [
+                "7/8",
+                "1/8"
+              ],
+              [
+                "1/4",
+                "3/4"
+              ]
+            ],
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "2/3",
+              "1/3"
+            ],
+            "denominator": "1/2",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "0",
+            "alpha": "-4",
+            "kernel": [
+              [
+                "3/4",
+                "1/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "2/3",
+              "1/3"
+            ],
+            "denominator": "1",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/8",
+            "alpha": "-4",
+            "kernel": [
+              [
+                "5/8",
+                "3/8"
+              ],
+              [
+                "3/4",
+                "1/4"
+              ]
+            ],
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "2/3",
+              "1/3"
+            ],
+            "denominator": "3/2",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "reducible_kernel",
+            "context": {
+              "call": "candidate_formula",
+              "dimension": 2,
+              "t": "-1/4",
+              "alpha": "-4"
+            },
+            "details": null
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "stationary_system_singular",
+            "context": {
+              "call": "independent_stationary_oracle",
+              "kernel": [
+                [
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            "details": {
+              "column": 1
+            }
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "0",
+            "alpha": "-4",
+            "kernel": [
+              [
+                "3/4",
+                "1/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/3",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "2/3",
+              "1/3"
+            ],
+            "denominator": "1",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 5121,
+        "assertions": 285,
+        "candidate_calls": 5,
+        "candidate_admissions": 4,
+        "stationary_oracle_calls": 5,
+        "expected_rejections": 2
+      }
+    },
+    {
+      "name": "different_context_denominators",
+      "passed": true,
+      "data": {
+        "shared_t": "1/4",
+        "alpha_A": "-4/3",
+        "alpha_B": "-1",
+        "z_A": "3/16",
+        "z_B": "1/5",
+        "true_eta_B": "3/5",
+        "incorrect_shared_z_eta_B": "19/32",
+        "exact_difference": "1/160",
+        "corrected_eta_B": "3/5",
+        "common_linear_z_admitted": false
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/4",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/2",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/2"
+            ],
+            "denominator": "4/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/4",
+            "alpha": "-1",
+            "kernel": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/5",
+              "3/5"
+            ],
+            "oracle_pi": [
+              "2/5",
+              "3/5"
+            ],
+            "denominator": "5/4",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 3874,
+        "assertions": 256,
+        "candidate_calls": 2,
+        "candidate_admissions": 2,
+        "stationary_oracle_calls": 2,
+        "expected_rejections": 0
+      }
+    },
+    {
+      "name": "three_state_multitask_reachability",
+      "passed": true,
+      "data": {
+        "t": "1/5",
+        "z": "1/6",
+        "pi": [
+          "5/18",
+          "7/18",
+          "1/3"
+        ],
+        "positive_targets": {
+          "reachable": true,
+          "reason": "reachable",
+          "z": "1/6",
+          "required": [
+            "1/6",
+            "1/6"
+          ]
+        },
+        "unreachable_targets": {
+          "reachable": false,
+          "reason": "zero_response_target",
+          "coordinate": 1,
+          "required": [
+            "1/5"
+          ]
+        },
+        "valid_target_distribution": [
+          "1/5",
+          "2/5",
+          "2/5"
+        ],
+        "endpoints": [
+          {
+            "t": "-1/3",
+            "pi": [
+              "1/2",
+              "1/6",
+              "1/3"
+            ],
+            "denominator": "2/3"
+          },
+          {
+            "t": "1/3",
+            "pi": [
+              "1/4",
+              "5/12",
+              "1/3"
+            ],
+            "denominator": "4/3"
+          }
+        ]
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/5",
+            "alpha": "-1",
+            "kernel": [
+              [
+                "2/15",
+                "8/15",
+                "1/3"
+              ],
+              [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            ],
+            "pi": [
+              "5/18",
+              "7/18",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "5/18",
+              "7/18",
+              "1/3"
+            ],
+            "denominator": "6/5",
+            "stationary_residual": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "-1/3",
+            "alpha": "-1",
+            "kernel": [
+              [
+                "2/3",
+                "0",
+                "1/3"
+              ],
+              [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/6",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/6",
+              "1/3"
+            ],
+            "denominator": "2/3",
+            "stationary_residual": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/3",
+            "alpha": "-1",
+            "kernel": [
+              [
+                "0",
+                "2/3",
+                "1/3"
+              ],
+              [
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              [
+                "1/3",
+                "1/3",
+                "1/3"
+              ]
+            ],
+            "pi": [
+              "1/4",
+              "5/12",
+              "1/3"
+            ],
+            "oracle_pi": [
+              "1/4",
+              "5/12",
+              "1/3"
+            ],
+            "denominator": "4/3",
+            "stationary_residual": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 6992,
+        "assertions": 311,
+        "candidate_calls": 3,
+        "candidate_admissions": 3,
+        "stationary_oracle_calls": 3,
+        "expected_rejections": 0
+      }
+    },
+    {
+      "name": "periodic_and_reducible_endpoints",
+      "passed": true,
+      "data": {
+        "periodic_kernel": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "stationary": [
+          "1/2",
+          "1/2"
+        ],
+        "denominator": "2",
+        "odd": [
+          "0",
+          "1"
+        ],
+        "even": [
+          "1",
+          "0"
+        ],
+        "two_step_average": [
+          "1/2",
+          "1/2"
+        ],
+        "instantaneous_convergence_claim": false,
+        "reducible_nonzero_denominator": {
+          "rejected": true,
+          "code": "reducible_kernel"
+        },
+        "negative_transition": {
+          "rejected": true,
+          "code": "negative_transition"
+        },
+        "bad_row_sum_direction": {
+          "rejected": true,
+          "code": "direction_row_sum"
+        }
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/2",
+            "alpha": "-2",
+            "kernel": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/2"
+            ],
+            "denominator": "2",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "reducible_kernel",
+            "context": {
+              "call": "candidate_formula",
+              "dimension": 2,
+              "t": "-1/4",
+              "alpha": "-4/3"
+            },
+            "details": null
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "3/4",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "1/3",
+              "2/3"
+            ],
+            "oracle_pi": [
+              "1/3",
+              "2/3"
+            ],
+            "denominator": "2",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "negative_transition",
+            "context": {
+              "call": "candidate_formula",
+              "dimension": 2,
+              "t": "1",
+              "alpha": "-4/3"
+            },
+            "details": null
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "direction_row_sum",
+            "context": {
+              "call": "baseline_prepare",
+              "dimension": 2,
+              "u": [
+                "1",
+                "0"
+              ],
+              "v": [
+                "1",
+                "1"
+              ]
+            },
+            "details": null
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 3877,
+        "assertions": 329,
+        "candidate_calls": 4,
+        "candidate_admissions": 2,
+        "stationary_oracle_calls": 3,
+        "expected_rejections": 3
+      }
+    },
+    {
+      "name": "fixed_holding_time_rate_and_error_bound",
+      "passed": true,
+      "data": {
+        "fixed_reward": [
+          "0",
+          "1"
+        ],
+        "fixed_holding_times": [
+          "1",
+          "2"
+        ],
+        "rows": [
+          {
+            "t": "-1/8",
+            "z": "-3/20",
+            "w": "-1/6",
+            "per_step": "1/5",
+            "mean_holding": "6/5",
+            "per_unit_time": "1/6"
+          },
+          {
+            "t": "1/4",
+            "z": "3/16",
+            "w": "1/6",
+            "per_step": "1/2",
+            "mean_holding": "3/2",
+            "per_unit_time": "1/3"
+          },
+          {
+            "t": "1/2",
+            "z": "3/10",
+            "w": "1/4",
+            "per_step": "3/5",
+            "mean_holding": "8/5",
+            "per_unit_time": "3/8"
+          }
+        ],
+        "eta0": "1/4",
+        "k": "1/2",
+        "effective_alpha": "-2",
+        "safe_w_interval": [
+          "-1/6",
+          "1/4"
+        ],
+        "exact_target_t": "1/4",
+        "unreachable_target_w": "1/2",
+        "pi_hat": [
+          "2/3",
+          "1/3"
+        ],
+        "exact_rate": "1/3",
+        "estimated_rate": "1/4",
+        "actual_error": "1/12",
+        "common_epsilon": "1/8",
+        "residual": [
+          "-1/6",
+          "1/6"
+        ],
+        "residual_l1": "1/3",
+        "rho_interval": [
+          "0",
+          "1/2"
+        ],
+        "endpoint_spans": [
+          "1",
+          "1/2"
+        ],
+        "M": "1",
+        "uniform_rate_error_bound": "2/3",
+        "point_rate_error_bound": "1/6",
+        "tight_centered_bound": "1/12",
+        "proportional_bound": "0",
+        "rejected_nonpositive_holding": {
+          "rejected": true,
+          "code": "nonpositive_holding_time"
+        },
+        "rejected_bad_mass": {
+          "rejected": true,
+          "code": "invalid_probability_row"
+        }
+      },
+      "observations": [
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "-1/8",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "7/8",
+                "1/8"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "4/5",
+              "1/5"
+            ],
+            "oracle_pi": [
+              "4/5",
+              "1/5"
+            ],
+            "denominator": "5/6",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/4",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/2",
+                "1/2"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "1/2",
+              "1/2"
+            ],
+            "oracle_pi": [
+              "1/2",
+              "1/2"
+            ],
+            "denominator": "4/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "candidate_oracle_agreement",
+          "data": {
+            "t": "1/2",
+            "alpha": "-4/3",
+            "kernel": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "1/2",
+                "1/2"
+              ]
+            ],
+            "pi": [
+              "2/5",
+              "3/5"
+            ],
+            "oracle_pi": [
+              "2/5",
+              "3/5"
+            ],
+            "denominator": "5/3",
+            "stationary_residual": [
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "nonpositive_holding_time",
+            "context": {
+              "call": "independent_stationary_oracle",
+              "kernel": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ]
+            },
+            "details": null
+          }
+        },
+        {
+          "label": "expected_rejection",
+          "data": {
+            "code": "invalid_probability_row",
+            "context": {
+              "call": "independent_stationary_oracle",
+              "kernel": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ]
+            },
+            "details": null
+          }
+        }
+      ],
+      "counter_delta": {
+        "semantic_steps": 7635,
+        "assertions": 361,
+        "candidate_calls": 3,
+        "candidate_admissions": 3,
+        "stationary_oracle_calls": 3,
+        "expected_rejections": 2
+      }
+    }
+  ],
+  "semantic_counters": {
+    "semantic_steps": 39201,
+    "clock_reads": 630,
+    "rational_constructions": 4156,
+    "rational_add_calls": 1468,
+    "rational_subtract_calls": 443,
+    "rational_multiply_calls": 1624,
+    "rational_divide_calls": 278,
+    "rational_comparisons": 1315,
+    "gcd_iterations": 10263,
+    "bigint_bound_checks": 15970,
+    "vector_dots": 106,
+    "matrix_products": 18,
+    "row_matrix_products": 109,
+    "baseline_preparations": 10,
+    "inverse_identity_checks": 18,
+    "interval_derivations": 3,
+    "irreducibility_checks": 27,
+    "candidate_calls": 26,
+    "candidate_admissions": 23,
+    "candidate_failures": 3,
+    "stationary_oracle_calls": 25,
+    "stationary_oracle_successes": 24,
+    "stationary_oracle_singular_rejections": 1,
+    "gauss_jordan_pivots": 52,
+    "gauss_jordan_eliminations": 58,
+    "reward_evaluations": 68,
+    "quadratic_optimizations": 5,
+    "holding_rate_evaluations": 14,
+    "holding_residual_bound_checks": 3,
+    "reachability_queries": 4,
+    "assertions": 2109,
+    "expected_rejections": 7,
+    "groups_started": 7,
+    "groups_passed": 7
+  },
+  "limits": {
+    "dimension": 3,
+    "groups": 7,
+    "semanticSteps": 200000,
+    "normalizedBits": 512,
+    "intermediateBits": 1024,
+    "gcdIterations": 2048,
+    "softwareWallMs": 5000,
+    "groupRecordBytes": 8192,
+    "outputBytes": 65536
+  },
+  "timing": {
+    "clock": "Date.now",
+    "start_unix_ms": 1798760717744,
+    "end_unix_ms": 1798760717757,
+    "measured_wall_ms": 13,
+    "scope": "run entry through final report checkpoint; excludes source parsing and external rendering",
+    "cpu_measurement": null,
+    "peak_memory_measurement": null
+  },
+  "controls": {
+    "single_factory_run_consumed": true,
+    "automatic_retries": 0,
+    "random_seeds": 0,
+    "source_or_protocol_changes": 0,
+    "real_users": 0,
+    "model_runs": 0,
+    "training_runs": 0,
+    "model_run_definition": "external, neural or production model calls; finite matrices counted separately",
+    "native_compilations": 0,
+    "network_calls": 0,
+    "file_accesses": 0
+  },
+  "qualifications": {
+    "arithmetic": "bounded BigInt rational software controls",
+    "matrix_dimension_max": 3,
+    "oracle": "fresh Gauss-Jordan stationary equations; no candidate pi or Z input",
+    "diagonal_weights_only": true,
+    "source_factory_single_use_is_not_global_exactly_once": true,
+    "linux_cpu_or_address_space_guarantee": false,
+    "native_qualification": false,
+    "actual_R19_kernel_executed": false,
+    "owner_or_adoption_authority": false,
+    "cpu_or_general_training_speedup_claim": false
+  }
+}

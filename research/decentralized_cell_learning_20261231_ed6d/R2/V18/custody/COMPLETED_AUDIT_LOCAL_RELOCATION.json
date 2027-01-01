@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.completed-audit.local-relocation.v1",
+  "reason": "Shared workspace volume has under 30 MB free. Preserve completed audit files on the available tmp volume without deleting any evidence or touching original repositories. Existing complete Git/Library archives are unchanged.",
+  "directories": [
+    {
+      "logical_path": "/workspace/scratch/ed6d7ac40131/recovery/main_71deb_inventory",
+      "backing_path": "/tmp/Hepta_Completed_Recovery_20270101/main_71deb_inventory",
+      "files": 524,
+      "bytes": 59296930,
+      "all_file_byte_hashes_equal": true,
+      "logical_path_is_now_symlink": true
+    },
+    {
+      "logical_path": "/workspace/scratch/ed6d7ac40131/recovery/main_dbe_inventory",
+      "backing_path": "/tmp/Hepta_Completed_Recovery_20270101/main_dbe_inventory",
+      "files": 29,
+      "bytes": 21244199,
+      "all_file_byte_hashes_equal": true,
+      "logical_path_is_now_symlink": true
+    }
+  ],
+  "project_or_scientific_executions": 0
+}

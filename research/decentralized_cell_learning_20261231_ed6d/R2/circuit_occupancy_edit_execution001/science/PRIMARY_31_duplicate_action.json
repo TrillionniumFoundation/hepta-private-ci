@@ -1,0 +1,69 @@
+{
+  "candidate_qualified": false,
+  "case_id": "31_duplicate_action",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "code": "COLUMN_SCHEMA",
+    "provisional": false,
+    "status": "refused"
+  },
+  "explicit_api_calls_attempted": {
+    "parse_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "52fad3271aaf99e7b187212a855b6c0e6c256d0ddf4e168955eba2699e2ffeb1",
+  "kind": "invalid",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "code": "COLUMN_SCHEMA",
+    "error": {
+      "message": "unique bounded action name required",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 298, in primary_case\n    model = invoke('parse_model', deepcopy(case['model']), budget)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 295, in invoke\n    return getattr(core, name)(*arguments, **keywords)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/occupancy_solver.py\", line 49, in parse_model\n    raise Refusal('COLUMN_SCHEMA', 'unique bounded action name required')\nrational_work.Refusal: unique bounded action name required\n",
+      "traceback_truncated": false,
+      "type": "Refusal"
+    },
+    "status": "refused"
+  },
+  "partial": {},
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15616,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028346,
+      "user_seconds": 0.202756
+    },
+    "system_cpu_seconds": 0.0,
+    "user_cpu_seconds": 0.0015539999999999998,
+    "wall_nanoseconds": 1559645
+  },
+  "work": {
+    "attempted": 13,
+    "completed": 13,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 2,
+      "input_rational": 8,
+      "multiply": 2,
+      "subtract": 1
+    },
+    "provisional": null,
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

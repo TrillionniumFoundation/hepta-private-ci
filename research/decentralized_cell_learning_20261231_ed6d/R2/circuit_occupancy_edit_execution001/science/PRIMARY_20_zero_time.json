@@ -1,0 +1,66 @@
+{
+  "candidate_qualified": false,
+  "case_id": "20_zero_time",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "code": "MODEL_RANGE",
+    "provisional": false,
+    "status": "refused"
+  },
+  "explicit_api_calls_attempted": {
+    "parse_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "07e493ef0973fd44271987d4056ef8c61cdd74e8d99f812c9ccdfa09c5844b2f",
+  "kind": "invalid",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "code": "MODEL_RANGE",
+    "error": {
+      "message": "time/reward/resource outside profile",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 298, in primary_case\n    model = invoke('parse_model', deepcopy(case['model']), budget)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 295, in invoke\n    return getattr(core, name)(*arguments, **keywords)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/occupancy_solver.py\", line 63, in parse_model\n    raise Refusal('MODEL_RANGE', 'time/reward/resource outside profile')\nrational_work.Refusal: time/reward/resource outside profile\n",
+      "traceback_truncated": false,
+      "type": "Refusal"
+    },
+    "status": "refused"
+  },
+  "partial": {},
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15488,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.027752,
+      "user_seconds": 0.185573
+    },
+    "system_cpu_seconds": 0.0008729999999999988,
+    "user_cpu_seconds": 0.00032599999999999296,
+    "wall_nanoseconds": 1205864
+  },
+  "work": {
+    "attempted": 8,
+    "completed": 8,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "input_rational": 8
+    },
+    "provisional": null,
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

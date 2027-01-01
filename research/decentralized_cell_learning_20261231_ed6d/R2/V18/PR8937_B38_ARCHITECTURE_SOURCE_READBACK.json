@@ -1,0 +1,585 @@
+{
+  "schema": "hepta.b38.architecture.artifact-root-readback.v1",
+  "artifact_bytes": 164674,
+  "artifact_sha256": "cdeeaeefd5eb31df77b5a32af2f066b007cb8b42017a414e53e1d536c3659176",
+  "artifact_id": 18395109990,
+  "job_id": 164500088402,
+  "members": 68,
+  "command_log_records": 32,
+  "all_log_length_and_digest_bindings_equal": true,
+  "observed_passed_test_invocations_sum": 1103,
+  "observed_failed_tests_sum": 0,
+  "not_deduplicated_test_names": true,
+  "root_execution": 0,
+  "new_commit_qualification_transferred": false,
+  "records": [
+    {
+      "path": "browser.json",
+      "log_bytes": 114260,
+      "observed_passed_tests": 3,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 964.584904974,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-agentd",
+        "browser_servo"
+      ]
+    },
+    {
+      "path": "derived.json",
+      "log_bytes": 42,
+      "observed_passed_tests": 0,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.3348512130000927,
+      "command": [
+        "python3",
+        "scripts/hepta-module-docs.py",
+        "refresh-derived",
+        "--check"
+      ]
+    },
+    {
+      "path": "eval.json",
+      "log_bytes": 5255,
+      "observed_passed_tests": 21,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 5.441858128999911,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "closure"
+      ]
+    },
+    {
+      "path": "final-use.json",
+      "log_bytes": 1925,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 5.720281440000008,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-contracts",
+        "--test",
+        "final_use_linearization"
+      ]
+    },
+    {
+      "path": "full-lifecycle.json",
+      "log_bytes": 22142,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.9634200110000393,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-control-plane",
+        "stateful_feature_history_replace_failure_retire_preserves_effect_idempotency"
+      ]
+    },
+    {
+      "path": "inference-scale.json",
+      "log_bytes": 2921,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 1.326728505999995,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-infer-core",
+        "bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve",
+        "--",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "path": "inference.json",
+      "log_bytes": 32134,
+      "observed_passed_tests": 278,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 27.096068691,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-infer-core",
+        "-p",
+        "codex-hepta-types"
+      ]
+    },
+    {
+      "path": "ledger.json",
+      "log_bytes": 24922,
+      "observed_passed_tests": 212,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 9.036982757000033,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-learning-ledger"
+      ]
+    },
+    {
+      "path": "migration-rollback.json",
+      "log_bytes": 22120,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.9278581840000015,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-control-plane",
+        "migration_failure_rolls_back_and_preserves_predecessor"
+      ]
+    },
+    {
+      "path": "migration.json",
+      "log_bytes": 22118,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.9308503989999508,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-control-plane",
+        "migration_callback_runs_before_successor_publication"
+      ]
+    },
+    {
+      "path": "objective-contract.json",
+      "log_bytes": 472,
+      "observed_passed_tests": 2,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.31050416100003986,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "scripts.test_hepta_objective_contracts"
+      ]
+    },
+    {
+      "path": "objective.json",
+      "log_bytes": 9473,
+      "observed_passed_tests": 79,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 3.713112269000021,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-objective"
+      ]
+    },
+    {
+      "path": "operation-timer-fence.json",
+      "log_bytes": 19809,
+      "observed_passed_tests": 8,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 11.560586289000184,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-automation",
+        "--test",
+        "operation_timer_fence"
+      ]
+    },
+    {
+      "path": "operations.json",
+      "log_bytes": 47995,
+      "observed_passed_tests": 100,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 239.24017362800004,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-operations"
+      ]
+    },
+    {
+      "path": "optional-process-restart.json",
+      "log_bytes": 50395,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 2.9137655509998694,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "optional_module_restart",
+        "forty_first_service",
+        "--",
+        "--nocapture"
+      ]
+    },
+    {
+      "path": "prompt.json",
+      "log_bytes": 7533,
+      "observed_passed_tests": 58,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 11.7801766340001,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-prompt-optimizer"
+      ]
+    },
+    {
+      "path": "prospective-merge-tests.json",
+      "log_bytes": 4651,
+      "observed_passed_tests": 26,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 2.653645159000007,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "scripts.tests.test_hepta_ci_merge"
+      ]
+    },
+    {
+      "path": "repository-controls.json",
+      "log_bytes": 10713,
+      "observed_passed_tests": 65,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 1.2004462889999843,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "scripts.tests.test_hepta_repository_controls",
+        "scripts.test_hepta_control_hardening",
+        "scripts.test_hepta_candidate_transport_workflow"
+      ]
+    },
+    {
+      "path": "retirement.json",
+      "log_bytes": 23094,
+      "observed_passed_tests": 4,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 66.24295902799997,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-automation",
+        "--test",
+        "retirement_recovery"
+      ]
+    },
+    {
+      "path": "runner-tests.json",
+      "log_bytes": 8095,
+      "observed_passed_tests": 50,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 15.618162474000002,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "scripts",
+        "-p",
+        "test_hepta_ci_exec*.py"
+      ]
+    },
+    {
+      "path": "runtime-module-abi.json",
+      "log_bytes": 23608,
+      "observed_passed_tests": 15,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 1.1291162710000435,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-control-plane",
+        "module_runtime"
+      ]
+    },
+    {
+      "path": "runtime-module-catalog.json",
+      "log_bytes": 5028,
+      "observed_passed_tests": 7,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 16.473311200000012,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-fleet",
+        "module_catalog"
+      ]
+    },
+    {
+      "path": "runtime-module-supervisor.json",
+      "log_bytes": 37407,
+      "observed_passed_tests": 17,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 156.06674930400004,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-supervisor",
+        "module_runtime"
+      ]
+    },
+    {
+      "path": "runtime-tasks.json",
+      "log_bytes": 95431,
+      "observed_passed_tests": 11,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 697.8983539180001,
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(runtime_tasks::tests)"
+      ]
+    },
+    {
+      "path": "scope-tests.json",
+      "log_bytes": 4243,
+      "observed_passed_tests": 25,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.3562525570000048,
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "scripts.tests.test_hepta_ci_scope"
+      ]
+    },
+    {
+      "path": "selected-ranker.json",
+      "log_bytes": 76138,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 5.472483293999858,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-agentd",
+        "new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_restores_it"
+      ]
+    },
+    {
+      "path": "selector-role.json",
+      "log_bytes": 3749,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 27.497901401000036,
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "-E",
+        "test(selector_and_rollback_are_opaque_independent_admissions)"
+      ]
+    },
+    {
+      "path": "self-evolution-selection.json",
+      "log_bytes": 3799,
+      "observed_passed_tests": 8,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 0.6825547500000084,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "self_evolution_selection"
+      ]
+    },
+    {
+      "path": "stateless-lifecycle.json",
+      "log_bytes": 23278,
+      "observed_passed_tests": 1,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 21.450616197000045,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-control-plane",
+        "repeated_read_only_add_replace_retire_preserves_dispatch_and_generation_fences"
+      ]
+    },
+    {
+      "path": "topology-contract.json",
+      "log_bytes": 2166,
+      "observed_passed_tests": 3,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 2.9532293029999437,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-types",
+        "topology"
+      ]
+    },
+    {
+      "path": "topology-proposal.json",
+      "log_bytes": 12782,
+      "observed_passed_tests": 88,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 6.416989051999963,
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-plasticity",
+        "--lib"
+      ]
+    },
+    {
+      "path": "writer-handoff-generations.json",
+      "log_bytes": 31420,
+      "observed_passed_tests": 14,
+      "observed_failed_tests": 0,
+      "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "elapsed_seconds": 1.037026433000051,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "codex-rs/Cargo.toml",
+        "-p",
+        "codex-hepta-supervisor",
+        "writer_handoff"
+      ]
+    }
+  ]
+}

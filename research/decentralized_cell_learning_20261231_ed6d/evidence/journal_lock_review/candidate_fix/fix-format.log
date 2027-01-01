@@ -1,0 +1,18 @@
+Diff in /home/qian-qi/work/chain-journal-diagnostic-ed6d/trillionnium/crates/trnm-checkpoint-store/tests/fork_drop_owner.rs:70:
+         }
+         thread::sleep(Duration::from_millis(1));
+     }
+-    assert!(libc::WIFEXITED(status), "forked probe did not exit normally");
+-    assert_eq!(libc::WEXITSTATUS(status), 0, "forked probe rejected ownership");
++    assert!(
++        libc::WIFEXITED(status),
++        "forked probe did not exit normally"
++    );
++    assert_eq!(
++        libc::WEXITSTATUS(status),
++        0,
++        "forked probe rejected ownership"
++    );
+     authority
+         .journal_checkpoint_v1()
+         .expect("the parent authority must remain valid after its child drops");

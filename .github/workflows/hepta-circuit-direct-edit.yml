@@ -1,0 +1,47 @@
+---
+name: Hepta finite circuit direct edit
+
+on:
+  push:
+    branches:
+      - feature/hepta-decentral-learning-20261231-ed6d
+    paths:
+      - .github/workflows/hepta-circuit-direct-edit.yml
+      - research/decentralized_cell_learning_20261231_ed6d/R2/circuit_direct_edit/fraction_controls.py
+      - research/decentralized_cell_learning_20261231_ed6d/R2/circuit_direct_edit/PROTOCOL.json
+      - research/decentralized_cell_learning_20261231_ed6d/R2/circuit_direct_edit/run_ci_once.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-finite-circuit-direct-edit-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  exact-controls:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the exact scientific sources
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            research/decentralized_cell_learning_20261231_ed6d/R2/circuit_direct_edit
+      - name: Run the one bounded exact control process
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B research/decentralized_cell_learning_20261231_ed6d/R2/circuit_direct_edit/run_ci_once.py --output-root "$RUNNER_TEMP/hepta-circuit-direct-edit"
+      - name: Retain source and original result bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-circuit-direct-edit-${{ github.sha }}
+          path: ${{ runner.temp }}/hepta-circuit-direct-edit/
+          if-no-files-found: warn
+          retention-days: 30

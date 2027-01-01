@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.joint-target-geometry.root-review.v1",
+  "review": "Read-only mathematical and source review; no scientific rerun",
+  "proof_sha256": "72abf01e062877399cc689404bf1d120442b3fb4ea65339772cc51e608ec1fa9",
+  "source_sha256": "9c8db11305d6da1cc080b384827546e009cfe2f9f39baf924ee59352f2f355eb",
+  "result_sha256": "9cfefa0753d0d3848763ec3fd65a8e5d7cbc55c0946e5c70135f857fca0f2347",
+  "raw_manifest_members_checked": 26,
+  "findings": [
+    "Jacobian entries and determinant agree with direct symbolic differentiation",
+    "Strict monotonicity plus legal clock gives exact branchwise inverse; nonzero derivative additionally needed for C1 inverse",
+    "Common rate inner interval uses s_U*m_L and s_L*m_U, distinct from outer envelope",
+    "Centered normalized target inner interval accounts for central interval width",
+    "Uniform forward constants remain conditional on frozen domain-wide input bounds, not two point samples",
+    "Encoded clock and normalized-to-Fano error decompositions are exact bounds at the same encoded drift",
+    "Two stored Newton points are rechecks, not new ODE solves or expanded production qualification"
+  ],
+  "limitations": [
+    "No proof for the full original drift box",
+    "No uniform solver enclosure width or representability for every new target",
+    "No body learning, user-task improvement, decentralized operator or production adoption evidence"
+  ],
+  "status": "PASS_CONDITIONAL_MATH_AND_SAVED_RESULTS_REVIEW",
+  "new_solves": 0,
+  "new_training": 0
+}

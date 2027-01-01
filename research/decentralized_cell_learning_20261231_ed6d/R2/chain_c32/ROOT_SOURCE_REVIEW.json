@@ -1,0 +1,43 @@
+{
+  "schema": "chain.c32.root.changed-source-review.v1",
+  "reviewed_at_utc": "2027-01-01 00:36:35 UTC",
+  "status": "SOURCE_REVIEW_COMPLETE_NATIVE_AND_PUBLICATION_GATES_OPEN",
+  "baseline": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "patch": {
+    "git_blob": "0f249293955dbaa7c707dfc6262e1cfe820d4fc8",
+    "sha256": "9e03aaf77fa8d8759e348ef22d199f471def5d5a15a47a1fa8cab8bbd78250f7",
+    "bytes": 48565,
+    "full_diff_read": true
+  },
+  "read_scope": [
+    "Full48565-byte six-path patch, including all18 newly declared methods.",
+    "FullC32 contract, test plan and authoring receipt.",
+    "Fixed baseline request_observation.rs PhaseRecorder::phase and SubmitPhaseGuard::drop plus timestamp conversion; no assertion of full baseline semantic audit."
+  ],
+  "clock_source": {
+    "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs",
+    "git_blob": "267409774539a2daf48ae264b4e47eaed2af9880",
+    "selected_function_read_only": true
+  },
+  "findings": [
+    "New caller-supplied Instant epoch and checked elapsed conversion preserve unknown future epochs. Existing constructor semantics remain separate.",
+    "FnOnce observes the original synchronous action once and returns its original value. Panic is not changed into a successful result.",
+    "Checked external bracket order supports only a containing increment of the same cumulative process counter. Exact request CPU and physical CPU upper bounds remain None.",
+    "Original phase samplers are inside the native phase clocks. Five segments, possible uncovered edges and min/max read-point separation agree algebraically with ordered endpoints.",
+    "Coverage reads saved slot rows rather than resampling. Lock/count inconsistencies remain diagnostic unknowns; original qualification is not upgraded.",
+    "Linux thread endpoint parsing uses real PID/TID/starttime and PID namespace. Runtime ThreadId is compared directly, not by Debug text. Matching endpoints do not prove continuous residency.",
+    "Original phase capacities, source deadlines and business acceptance gate remain unchanged in this patch; changed diagnostic overhead and coordinates require new actual measurement.",
+    "No blocking defect identified in the reviewed changed logic. Compilation, source integration and actual functional behavior have not been established."
+  ],
+  "declared_new_methods": 18,
+  "compiled_methods": 0,
+  "executed_methods": 0,
+  "native_business_replays": 0,
+  "models": 0,
+  "remaining": [
+    "OriginalC31 job1a2ce18f20a-13a23-5e95 remainsUNKNOWN; do not duplicate.",
+    "C31/C32 fullpath overlap and actual parent integration not yet reverified.",
+    "Project preflight, source identity, allowed functional targets, formatting and normal source/metadata publication gates remain unrun.",
+    "No whole harness or unchanged arithmetic algorithm qualification inferred from this review."
+  ]
+}

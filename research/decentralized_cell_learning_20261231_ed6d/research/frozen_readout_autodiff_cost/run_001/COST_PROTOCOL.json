@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.research.frozen-readout-autodiff-cost.protocol.v1",
+  "date": "2026-12-31",
+  "timezone": "America/New_York",
+  "scope": "Adaptive follow-up written before this harness decodes historical feature values or computes results; not a preregistered arm of the original experiment.",
+  "reference_commit": "f7b7fde8da1ef3c96ef904e51eeef686faf538b6",
+  "reference_script": "tools/hcsn/frozen_readout_rls_20261222/run.py",
+  "reference_script_git_blob": "3a2536aedcac890254ffb727058bac9b3d2fe8b2",
+  "reference_protocol_sha256": "d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034",
+  "archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "objective": {
+    "definition": "J(W) = sum((X W - one_hot(y))**2) + lambda * sum((W-W0)**2)",
+    "lambda": 1.0,
+    "dtype": "float64 for all four methods",
+    "sum_or_mean": "sum",
+    "features": "Original 256 rows by 8 features plus constant bias; no feature transform",
+    "prior": "Original initializer coordinates 76..165, reshaped 9 by 10",
+    "regularize_bias": true,
+    "sample_weights": "All one, identical for every method",
+    "retention_diagnostic": "First 128 retained fit rows and final 128 fit rows reported separately; both remain in the same fitted objective. This is old-sample fit retention, not independent retention evidence.",
+    "development": "1495 historical, already exposed rows; final diagnostics only after weights are fixed, never selection or stopping"
+  },
+  "methods": {
+    "batch": "Import the unchanged reference timed_batch: augmented NumPy lstsq, rcond=None",
+    "rls": "Import the unchanged reference timed_stream: one pass, W=W0 and P=I/lambda, prior initialized once and no forgetting",
+    "sgd": "HIPS Autograd reverse-mode grad of the full scalar J; library sgd with mass=0.0, full batch, learning rate 1/(2*lambda_max(X.T@X+lambda*I)); charge Gram/eigensolve construction",
+    "adam": "HIPS Autograd reverse-mode grad of the full scalar J; library adam, full batch, step_size=0.01, b1=0.9, b2=0.999, eps=1e-8"
+  },
+  "autodiff": {
+    "package": "autograd==1.8.0",
+    "wheel_bytes": 51478,
+    "wheel_sha256": "4ab9084294f814cf56c280adbe19612546a35574d67c574b04933c7d2ecb7d78",
+    "installation": "New side venv reuses system NumPy; no modification to existing environments",
+    "gradient_control": "Compare actual reverse-mode gradients at W0 and one deterministic perturbation with the exact quadratic gradient; these checks are included in the update timing"
+  },
+  "optimization_budget": {
+    "max_updates": 20000,
+    "check_every_updates": 25,
+    "normal_equation_scaled_residual_tolerance": 1e-8,
+    "scaled_residual": "max(abs(grad_J))/[2*(1+max(abs(X.T@Y+lambda*W0)))]",
+    "stop_rule": "Stop at the first checked iterate meeting tolerance; otherwise retain the final budget-limited result and report nonconvergence",
+    "trace_updates": [0, 25, 50, 100, 250, 500, 1000, 2000, 5000, 10000, 20000],
+    "hyperparameter_searches": 0
+  },
+  "measurement": {
+    "repetitions": 3,
+    "fresh_process_each_method": true,
+    "orders": [["batch", "rls", "sgd", "adam"], ["rls", "sgd", "adam", "batch"], ["sgd", "adam", "batch", "rls"]],
+    "threads": "Set NumPy/BLAS/OpenMP thread-count environment variables to one",
+    "update_window": "Method-specific construction, gradient controls, all forward/reverse evaluations, all optimizer updates, all in-loop diagnostics and final method diagnostics; inputs are already parsed",
+    "other_windows": "Imports, archive read/hash/parse, final reference-optimum validation, fit/development evaluation and artifact writing reported separately; parent also measures complete process wall time",
+    "memory": "Linux ru_maxrss peak resident memory for the entire child process, including imports, archive IO and validation. Also report RSS after imports and before/after updates; do not call differences exact allocator peaks",
+    "absolute_objective": "Use original metrics; report signed J-Jstar and stable nonnegative quadratic gap (W-Wstar).T H (W-Wstar), plus identity residual",
+    "failed_observations": "Keep every child log and failure/nonconvergence receipt; no replacement trials",
+    "hardware_scope": "Shared ROG CPU, not an isolated machine; tiny problem and three runs cannot support universal speed claims"
+  },
+  "excluded_work": ["Historical feature extraction and frozen-body forward", "Training the representation", "Teacher agent/API trajectory collection", "Network transport, privacy and useful-work validation", "On-chain publication or reward settlement"],
+  "not_claimed": ["Torch or GPU performance", "Centered-logit QR objective equivalence to this uncentered one-hot objective", "Softmax-CE optimization", "Independent generalization evidence", "A foundation-model training advantage", "A new analytical learning algorithm"]
+}
