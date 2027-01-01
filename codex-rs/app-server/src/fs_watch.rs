@@ -127,15 +127,18 @@ impl FsWatchManager {
                     .collect::<Vec<_>>();
                 changed_paths.sort_by(|left, right| left.as_path().cmp(right.as_path()));
                 if !changed_paths.is_empty() {
-                    outgoing
-                        .send_server_notification_to_connection_and_wait(
+                    // Queue capacity and write acknowledgements must not mask owner shutdown.
+                    tokio::select! {
+                        biased;
+                        _ = &mut terminate_rx => break,
+                        _ = outgoing.send_server_notification_to_connection_and_wait(
                             connection_id,
                             ServerNotification::FsChanged(FsChangedNotification {
                                 watch_id: task_watch_id.clone(),
                                 changed_paths,
                             }),
-                        )
-                        .await;
+                        ) => {}
+                    }
                 }
             }
         });
@@ -375,3 +378,7 @@ mod tests {
         assert_eq!(response.path, absolute_path(head_path));
     }
 }
+
+#[cfg(test)]
+#[path = "fs_watch_delivery_tests.rs"]
+mod delivery_tests;

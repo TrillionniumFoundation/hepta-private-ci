@@ -1,0 +1,54 @@
+{
+  "schema": "ndu-root-fs-watch-cancellation-review-v1",
+  "status": "SOURCE_ACCEPTED_NORMAL_RUST_GATE_PENDING",
+  "source_packet": {
+    "blob": "4e26c0d0bedafed7a3f5583bdf5664e1cbfb91a1",
+    "bytes": 853256,
+    "sha256": "48643d644a8c96fec0c2a7df7802d35709fb64e65af5bf9fe0c96b8515cc8f4a"
+  },
+  "peer_review": {
+    "blob": "07ac55b1831b224f943325c26647a74d4238fcac",
+    "bytes": 9413,
+    "sha256": "02e8c1f04c4bd7576a058cd00c92407b9b7163f8682f4f8b309f42b4cca7c774"
+  },
+  "root_read_scope": [
+    "complete original fs_watch.rs 377 lines",
+    "complete exact production diff and new 110-line regression module",
+    "OutgoingEnvelope definition and complete production send_server_notification_to_connection_and_wait",
+    "complete caller/cancellation and regression design notes",
+    "complete independent peer review"
+  ],
+  "root_checks": {
+    "all_member_pins": 32,
+    "before_matches_at": "b54a3742c11d09477e14562a65a50816ab6cf582",
+    "source_after": {
+      "bytes": 13073,
+      "sha256": "9ab090380c5d52e87a88db588ae16c36b99191f281e5c2f5a3403f7d835b77fd"
+    },
+    "new_test": {
+      "bytes": 4161,
+      "sha256": "30f7bf5270434d950cd3ebb8ef37df6158a2c13f4cf34e86f7fa59de1ba01b07"
+    },
+    "tests_run": 0
+  },
+  "conclusions": [
+    "The existing pinned termination receiver now competes with the entire queue-plus-write-ack await.",
+    "The chosen termination path drops the pending notification future and allows the existing done sender to be released.",
+    "Already queued notifications are not withdrawn. FIFO delivery is conditional on the existing same live connection writer.",
+    "The regression keeps the queue, write acknowledgement and directory alive and first observes the actual OS-watch notification."
+  ],
+  "normal_gate": {
+    "packages": [
+      "codex-app-server"
+    ],
+    "test_status": "UNRUN",
+    "fix_status": "UNRUN",
+    "fmt_status": "UNRUN",
+    "do_not_retest_after_fix_or_fmt": true
+  },
+  "limits": [
+    "Source reasoning does not establish OS delivery or successful compilation.",
+    "Connection close remains asynchronous with respect to the background task.",
+    "No new cap, deadline, permission, protocol or output-splitting semantics were introduced."
+  ]
+}

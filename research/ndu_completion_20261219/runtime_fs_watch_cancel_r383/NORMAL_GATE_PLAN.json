@@ -1,0 +1,72 @@
+{
+  "schema": "source_only_normal_gate_plan_v1",
+  "status": "UNRUN",
+  "base_commit": "b6f389a4f765fa3265dd72920c5fb3b3480e3497",
+  "base_tree": "ae72743d915ab8c59b6f051bca9fcc92288da0e1",
+  "package": "codex-app-server",
+  "cwd": "<new isolated complete checkout>/codex-rs",
+  "ordered_commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-app-server"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-app-server"
+    ],
+    [
+      "just",
+      "fmt"
+    ]
+  ],
+  "requires_predecessor_success": true,
+  "full_suite_required_by_this_patch": false,
+  "reason": "Only app-server fs_watch source and a new sibling regression module change. No common/core/protocol source, dependencies, features or API shapes change.",
+  "post_fix_or_fmt_retest": false,
+  "normal_recipe": {
+    "profile": "local",
+    "RUST_MIN_STACK": "8388608",
+    "runner": "scripts/run-nextest.py",
+    "inner": [
+      "cargo",
+      "nextest",
+      "run",
+      "--no-fail-fast",
+      "-p",
+      "codex-app-server"
+    ],
+    "scoped_metadata": "Retain the original runner decision and fallback; no direct cargo test or custom filter.",
+    "defaults": {
+      "retries": 1,
+      "slow_timeout_period": "30s",
+      "terminate_after": 2
+    }
+  },
+  "toolchain": "1.96.0",
+  "source_admission": [
+    "Materialize the whole exact baseline and record HEAD/tree/lock and tool identities.",
+    "Verify the exact fs_watch before plus new-path absence; apply this exact two-file patch as the only source delta for this gate.",
+    "Run the full package without changing feature selection, existing skip semantics, lock, profile or timeout.",
+    "Keep complete stdout/stderr and actual terminal status; failures stop this dependent normal chain.",
+    "After fix/fmt capture all final file differences and source pins; do not repeat tests afterwards."
+  ],
+  "artifacts_needed": [
+    "all original requests and statuses",
+    "complete source-before/source-after snapshots",
+    "normal command stdout/stderr and terminal codes",
+    "nextest JUnit",
+    "final exact diff"
+  ],
+  "current_resource_or_owner_dispatched": false,
+  "do_not_reuse_other_owner": [
+    "448 current source gates",
+    "capacity b336 gates",
+    "c43 compaction gates"
+  ],
+  "research_apply_note": "If Root applies to research head, freeze that actual complete source/lock separately; the two-file applicability join alone does not qualify its dependency closure.",
+  "test_prerequisites": "Run the existing complete app-server package including original fixture/binary dependencies and real OS file notification capability. Do not add skips, filters, alternate mocks or relaxed timeouts."
+}
