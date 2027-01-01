@@ -244,3 +244,10 @@ run53124661446/job164507499824已完整回收：os-release实际相对vendor链�
 - 两原始ZIP、完整job、全部8成员、24个源码前后身份及17项保存记录复核已保存。annotated-types单双引号差异已由V3原始元数据实际确认并通过标准解析。平台标签具体差异尚无原始文本，不能预判原因。
 - 新 wheel_tag_diagnostic_v1 为固定2,073,164B单wheel只读诊断：1GET、零重试、零安装、零wheel执行、完整WHEEL/METADATA和原wheel保留；不重跑V3旧namespace。
 - Runtime真实F32 sidecar五份Rust候选已完成Root源码阅读，尚待固定1.96工具链实际编译与12父控制/4故障子进程；NDU同147参数安全射线算法已有源码，尚待固定数据实际验收。它们没有被登记为生产闭合。
+
+
+## 真实 F32 raw sidecar 固定1.96 Actions首次执行准入
+
+- 冻结准备tree00f5e69，五Rust源码未改。Root已读取完整owner/seal/workflow/协议和5份Rust源，12件freeze完整SHA复核；当前只批准首次运行，未预写成功。
+- baseline92d728、Rust1.96.0、原426853B Cargo.lock完整workspace，1setup→1lockedfetch→1offlinebuild→1新filter；12父控制含4ownedSIGKILL/1ignored入口，0旧suite、0模型、0H。
+- 固定父144034f；只新ADMISSION触发，旧UNKNOWN不重放。实际CI及main冲突接线仍待回收。

@@ -1,0 +1,233 @@
+{
+  "schema": "pft.f32-raw.sidecar.actions.protocol.v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "execution_authorized": false,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "namespace": "pft971240-f32-raw-sidecar-actions-v1",
+  "baseline_commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+  "baseline_tree": "cc276b7806c71e045649419a9ac62987a7ff3218",
+  "candidate_tree": "45840cac9555eecefd63b701d122961713cc67f5",
+  "original_source_protocol": "ORIGINAL_PRE_EXECUTION_PROTOCOL_V1.json",
+  "original_five_rust_bytes_unchanged": true,
+  "new_dependencies": 0,
+  "full_workspace_and_cargo_lock_unchanged": true,
+  "provider": "GitHub Actions ubuntu-24.04 x86_64 CPU",
+  "trigger": {
+    "branch": "research/pft-joint-transport-20261229-9712",
+    "only_new_admission_path": true,
+    "run_attempt": 1,
+    "contents_permission": "read",
+    "persist_credentials": false,
+    "no_schedule": true,
+    "no_workflow_dispatch": true,
+    "no_ref_created_by_preparation": true
+  },
+  "checkout": {
+    "prepared": "Trigger commit, sparse only this new directory",
+    "production": "Fixed baseline .cargo + complete codex-rs, including original path patches/vendor. No research tree/full-history copy.",
+    "native_source_inventory": {
+      "codex_rs_blob_count": 11829,
+      "logical_bytes": 122054873,
+      "tree_inventory_complete": true
+    },
+    "initial_clean_git_status_required": true,
+    "final_changed_paths": "Exactly two original replacements and three new Rust files",
+    "original_lock": {
+      "bytes": 426853,
+      "sha256": "e761f34c0388cfaad6f981e8a77acca463ac788bf435025399019792ed86dbc5",
+      "blob": "f63387c35f512f071e74c5e2f45ee4083e477dc3"
+    },
+    "checkout_cpu_rss_network_bytes": null,
+    "checkout_step_timeouts_minutes": [
+      3,
+      5
+    ]
+  },
+  "toolchain": {
+    "version": "1.96.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "edition": "2024",
+    "official_rust_source_commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+    "official_tag_object": "4bbe10842669dda78dfd4968905cf16177be9842",
+    "root_toolchain_file_unchanged": true,
+    "exact_components": [
+      "clippy",
+      "rustfmt",
+      "rust-src"
+    ],
+    "acquisition": "One existing runner rustup command, official static.rust-lang.org, minimal profile, new task RUSTUP_HOME; no rustup install fallback/no self-update/no stable alias.",
+    "rustup_installer_identity": "Actual existing regular executable SHA/size recorded before use; not a preverified remote binary.",
+    "release_existence_verified": "Official release blog and official tag read; version 1.96.0 exists.",
+    "official_distribution_manifest_preparation_read": "Browser could not retrieve static.rust-lang.org manifest/checksum; this is not an observed missing release. Future setup must succeed and exact rustc commit/version/host plus cargo version must match.",
+    "no_silent_substitution": true,
+    "retry": "Owner invokes once. RUSTUP_MAX_RETRIES=0; official docs say successful-progress resumes may not count in this variable, so zero internal HTTP attempts/retries is not claimed. Setup wall/disk bounds still apply."
+  },
+  "phases": [
+    {
+      "name": "toolchain",
+      "max_calls": 1,
+      "wall_seconds": 300,
+      "cpu_soft_hard_per_process": [
+        120,
+        150
+      ],
+      "AS_bytes": 2147483648,
+      "per_file_bytes": 536870912,
+      "each_log_bytes": 2097152
+    },
+    {
+      "name": "fetch",
+      "max_calls": 1,
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "wall_seconds": 600,
+      "cpu_soft_hard_per_process": [
+        120,
+        150
+      ],
+      "AS_bytes": 2147483648,
+      "per_file_bytes": 536870912,
+      "each_log_bytes": 2097152,
+      "scope": "Original full lock 1544 packages, 1320 registry records and 7 Git package records. Fetch is workspace-wide, not falsely package-only. CARGO_NET_RETRY=0. No dependency upgrade or lock rewrite."
+    },
+    {
+      "name": "build",
+      "max_calls": 1,
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "-p",
+        "codex-hepta-infer-core",
+        "--lib",
+        "--no-run",
+        "--message-format=json",
+        "--jobs",
+        "1"
+      ],
+      "wall_seconds": 600,
+      "cpu_soft_hard_per_process": [
+        450,
+        480
+      ],
+      "AS_bytes": 6442450944,
+      "per_file_bytes": 536870912,
+      "each_log_bytes": 8388608,
+      "scope": "Compilation can include original test bodies, but executes no test suite. One compiler artifact for codex_hepta_infer_core must be identified and its full bytes retained before run. Original profile, not a made-up minimal workspace."
+    },
+    {
+      "name": "controls",
+      "max_calls": 1,
+      "argv": [
+        "<exact built executable>",
+        "durable_control::f32_raw::tests::",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "wall_seconds": 40,
+      "cpu_soft_hard_per_process": [
+        30,
+        35
+      ],
+      "AS_bytes": 536870912,
+      "per_file_bytes": 1048576,
+      "each_log_bytes": 1048576,
+      "new_parent_tests": 12,
+      "ignored_child_entry": 1,
+      "owned_sigkill_children": 4,
+      "old_tests_run": 0
+    }
+  ],
+  "metadata_commands": {
+    "max_phases_total": 12,
+    "commands": "Two initial Git metadata commands; rustc -vV and cargo -V; Git source status after build and controls. Each one 20s wall, CPU10/15, AS512MiB, logs1MiB. No --list invocation or extra controls.",
+    "root_and_codex_cargo_configs": "Both original files retained and hashed; no user Cargo cache/config is reused."
+  },
+  "ownership": {
+    "helper": "Unmodified 5784-byte previously reviewed Linux owned-child helper, SHA bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9",
+    "max_direct_children": 32,
+    "subreaper": true,
+    "pidfd_before_after_parent_starttime": true,
+    "no_handle_unknown": true,
+    "no_retry": true,
+    "cleanup_seconds_per_phase": 5,
+    "late_terminal": "Stage deadline checked both before and after original wait4. A late cleanup terminal cannot make phase completed.",
+    "cpu_scope": "RLIMIT_CPU is per-process and inherited. One affinity CPU and phase wall are independent bounds. Only actual original wait4 is reported as observed process-tree cost, not a claimed kernel aggregate CPU quota."
+  },
+  "outer": {
+    "python": "System CPython >=3.11, -I -B -S, Linux x86_64, source-only standard-library owner; not the Native88 scientific software lock",
+    "one_cpu": true,
+    "nice_minimum": 15,
+    "parent_cpu_soft_hard": [
+      1800,
+      1830
+    ],
+    "parent_AS_bytes": 8589934592,
+    "main_deadline_seconds": 1730,
+    "finalization_deadline_seconds": 60,
+    "workflow_outer_step_minutes": 31,
+    "job_minutes": 45,
+    "mutable_task_disk_cap_bytes": 8589934592,
+    "required_available_disk_bytes": 10737418240,
+    "disk_measurement": "Polling logical bytes/400000-entry cap, not a hard filesystem quota. Fixed baseline checkout is separate, <=122054873 tracked codex-rs bytes plus small root files/Git metadata.",
+    "no_credentials_in_child_environment": true,
+    "no_H_calls": true,
+    "no_models": true,
+    "no_native_producer": true
+  },
+  "retention": {
+    "case_total_bytes": 16777216,
+    "compiled_executable_cap": 67108864,
+    "all_reached_regular_files_cap": 125829120,
+    "ZIP_STORED_cap": 134217728,
+    "receipt_cap": 1048576,
+    "filesystem_manifest_cap": 2097152,
+    "artifact_total_cap": 268435456,
+    "artifact_days": 30,
+    "full_files": "All original reached cases/journals/201216-byte raw sidecars/READY/child intents and logs, all per-case JSON, complete build/fetch/setup logs, compiled test binary, original source/lock/config bytes, prepared source and phase wait4 receipts.",
+    "links": "Archive does not follow symlinks. Exact link text and mode are stored in FILESYSTEM_ENTRIES; every hardlinked regular path retains complete bytes and inode/nlink metadata. Original working fixture tree also uploaded.",
+    "failed_or_unknown": "Existing reached files and .part remain. Empty owned tree permits a labelled snapshot even when historical launch stays UNKNOWN; snapshot inventory is not an execution-completed claim. Missing/unstable/over-cap/failed-write retention is explicitly incomplete and never retried.",
+    "mirrors": "Always upload public/ archive/receipt/manifest plus retained/ originals and workflow outer stdout/stderr. Duplicates are intentional, bounded by 256MiB before upload.",
+    "total_cost": "Do not add four inner crash-child null costs to test-parent wait4. Setup/fetch/build/controls separated. Checkout/upload/transport CPU/RSS/network bytes remain unknown unless platform records provide them."
+  },
+  "acceptance": {
+    "must_be_observed": true,
+    "original_source_pins": true,
+    "original_lock": true,
+    "exact_toolchain": true,
+    "controls_parent_exit": 0,
+    "passed": 12,
+    "failed": 0,
+    "ignored": 1,
+    "complete_case_records": 12,
+    "crash_children_sigkill": 4,
+    "sources_before_after": true,
+    "complete_raw_retained": true,
+    "inventory_complete": true,
+    "original_old_tests": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "H_calls": 0
+  },
+  "no_guarantees": [
+    "Real Torch/Pythia backend or model",
+    "Resident tensor rollback/adoption",
+    "Actual HIA/native execution",
+    "Hostile same-UID filesystem races",
+    "Power-loss durability",
+    "Every I/O failure can preserve a final receipt",
+    "Official dependency availability before the future fetch"
+  ],
+  "prepared_compilation": 0,
+  "prepared_tests": 0,
+  "prepared_model": 0,
+  "prepared_CI": 0,
+  "prepared_ref": 0
+}
