@@ -16,7 +16,9 @@
 
 [新审计与实验入口](20270101_phase_type_stem/README_ZH.md)将共享多尺度 HCSN、非衰减事实／程序、完整 belief 与带类型角色组合为干细胞研发路线。固定 `7ef551bb` 的结构清点为 199 个 HCSN 模块、4,209 个文件；这与下文旧基线的清点分别保留。
 
-本次新四相组件直接写入 25 个 F32 元素，完成两批共 12,000 条不同的已知律轨迹、独立 `expm` 基准、真实反向权重和状态／时间消融。HIA 同轨迹重放不额外计样本；v2 最大原生误差为 `3.44e-15`。13 项模型测试通过，完整失败边界、修复、参数及逐轨迹记录保留。正式连续 HCSN CellKernel、原始多模态编码解码、真实设备任务与自主权重提议／采用仍需独立完成。
+本次新四相组件直接写入 25 个 F32 元素，完成两批共 12,000 条不同的已知律轨迹、独立 `expm` 基准、真实反向权重和状态／时间消融。HIA 同轨迹重放不额外计样本；v2 最大原生误差为 `3.44e-15`。13 项模型测试通过，完整失败边界、修复、参数及逐轨迹记录保留。有限17-F32 Phase Rust CellKernel/typed journal、同模型shadow clone、完整HIA数值步及固定d10+V2新进程恢复已有独立资格。全连续模型族的正式kernel、真实HIA-owner准入、不同参数分化、原始多模态编码解码、设备任务与自主权重采用仍需分别完成。
+
+本次索引另补七项后继资格，原19包和失败/UNKNOWN不改写。503、506、完整HIA424调用及本轮507分别绑定独立源码；两套并发507不相加，格式后及互补整合main不冒称新gate。B2初始释放修复仍不解决全部微小有效时窗精度，B4代码采用不等于业务owner，详见[独立后继范围](BLOCKER_REGISTRY_20270101_ZH.md)。
 
 ## 研究判断
 
@@ -45,7 +47,14 @@
 | [确定性单事件代数](../pft_stable_transport_20261230_9712/hcsn_single_event_v1/INTEGRATION_REVIEW_20270101_ZH.md) | 19原件及2整合说明；历史174项保持，整合时未重复科学 |
 | [Phase4事件桥接](../pft_stable_transport_20261230_9712/hcsn_phase_event_bridge_v1/INTEGRATION_REVIEW_20270101_ZH.md) | 26原件及2整合说明；历史7轨迹16积分、3384流调用及三方向差分 |
 | [连续先验长流](../cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md) | Colab20结构流/452440比较；保存状态独立复核，不继承任务或native资格 |
-| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 官方parse/Core/emit/encoding通过；VM/native数值和全帧下一门独立 |
+| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 原构建身份parse/Core/emit/encoding通过、VM/native=0；后继24案帧资格另列 |
+| [Core v9 计数核固定原生完整帧资格](../cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md) | 24案、48 VM/72 native/26进程、72完整buffer；代码owner与lease闭合，业务owner/Beta/postnorm仍开放 |
+| [有限17-F32 Phase Rust kernel与原typed journal](20270101_phase_type_stem/RUST_INTEGRATION_RESULT_ZH.md) | 固定806加补丁503过/1 skip/8 binaries；17 F32及完整p4，原typed journal同进程恢复 |
+| [两个同模型影子子代与原journal生命周期](20270101_phase_type_stem/evidence/rust_phase_clone_v1/README_ZH.md) | 定向3/全crate506过/1 skip，27旧Temporal；同模型shadow与同进程恢复，格式后不重测 |
+| [17-F32完整HIA数值步与单borrowed FFI资格](20270101_phase_type_stem/evidence/native_full_v1/README.md) | 17 F32完整原生步；179+33同面板两轮424调用，0新episode；非生产HIA-owner资格 |
+| [ScheduledLaw初始物理释放精确分类修复](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md) | 17新案+94构造窗口、299检查；21比较max6.066e-17；旧3300未重跑 |
+| [共享TransientLaw与entropy初始释放分类修复](../../tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md) | 21案双入口+34构造+23参考=99 entered/85返回/14拒绝；341检查；20%微小时窗差仍仅结构 |
+| [固定d10加V2的父与影子子代新OS进程恢复](20270101_phase_type_stem/evidence/rust_phase_parent_process_ci_v2/README_ZH.md) | 固定d10+V2，定向1与全crate507/1 skip/8 binaries；新进程3流/4文件，格式后及整合main未重测 |
 | [四相位belief原实验](20270101_phase_type_stem/evidence/README.md) | 同一6000任务的Python/HIA路径，原生标量3022782次；边界与后端合同独立保留 |
 | [任意有理先验停止](../hcsn_arbitrary_prior_20261231/IMPLEMENTATION_AND_RESULTS_ZH.md) | 复用 main 规范求解器；16 案例/122 状态交叉一致；参考仅归档 |
 | [可控连续观测速率](../hcsn_fbsde_review_20261231/CONTINUOUS_BELIEF_THEORY_ZH.md) | 真实物理费用下最优速率与停止；28 CTMC 求解及 Colab |

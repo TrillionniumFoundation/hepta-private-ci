@@ -59,3 +59,15 @@ Newton 的按文件整合不改变来源分支仍可 ancestry-diverged 的事实
 - 非退化FBSDE辨识4文件、单事件精确代数21文件、Phase4桥接28文件按源身份整合。后三组只整理原理论、审阅与历史结果，新增科学调用为0；事件梯度的确定性适用条件保留。
 
 原单事件174项、Phase4的7条轨迹与16次积分已经完成，不再作为未执行任务反复安排。仍需的是随机连续状态核、正式owner及真实任务等不同范围的证据。完整入口和提交身份见[机器台账](BLOCKER_REGISTRY_20270101.json)。
+
+## 2027-01-01 后继有限资格补索引
+
+本次只更新四个总入口，基于固定64f8原像保留19个旧工作包全部字段及原 as_of_read_main_commit，另列七个有自身来源的后继scope。B6原57源失败、B9旧UNKNOWN及其他历史未知不变；新增读取不表示全仓证明重审，本次索引维护科学执行为0。
+
+- [计数完整帧](../cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)，06bd3a6b：24案、48 VM、72 native、26进程、72原缓冲共3201789B；8正例66560个u64槽/16拒绝；1代码adopt、1 acquire、1 release、24完成0 pending。旧build-only的native=0保留；PRED/Agentd业务owner、Beta及后验归一化仍开放。
+- [有限Phase kernel/journal](20270101_phase_type_stem/RUST_INTEGRATION_RESULT_ZH.md)，27a5f08b：503过/1 skip/8 binaries、17 F32；[同模型shadow clone](20270101_phase_type_stem/evidence/rust_phase_clone_v1/README_ZH.md)，178ba767：定向3、全crate506过/1 skip，含27旧Temporal。两者旧资格均仅Phase同进程drop/reopen；各自保留被测与格式后身份、原失败及未知formatter。
+- [完整HIA数值步](20270101_phase_type_stem/evidence/native_full_v1/README.md)，17ba33da：17 F32，179数值+33 ABI，同面板两轮共424调用，新增独立episode为0。原12k任务资格、Rust binary位等、性能及生产owner消费不能继承。
+- [Scheduled初始释放](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md)，568c2bc9：17新案、94构造窗口、299检查；[共享core/entropy初始释放](../../tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md)，c163eab3：21案双入口+34构造+23参考=99 entered/85返回/14拒绝，341检查。旧726/3265/3300未重跑；5·2^-54→4·2^-54的20%差仍仅结构检查，微小余时精度保持开放，历史FixedQuadrature不被修复资格覆盖。
+- [父与影子子代新进程](20270101_phase_type_stem/evidence/rust_phase_parent_process_ci_v2/README_ZH.md)，0e924bb7：固定d10+V2的run53121079421，定向1及全crate507过/1 skip/8 binaries；同case两次，3逻辑流/4文件、4旧回执去重、stale prepare拒绝及最终三路seq4。只覆盖同binary正常退出后新进程；无JUnit，格式后未测。并发6407ddd7另一套507不能相加；de845互补整合两者，但本证据不宣称整合main已过508。
+
+B2保留微小有效时间和全域误差，B4保留业务消费，B12保留真实admission、HIA-owner、不同参数分化、父cutover与设备任务。数学、有限数值、状态恢复和实际应用各自归档，不通过改索引抹平范围差异。

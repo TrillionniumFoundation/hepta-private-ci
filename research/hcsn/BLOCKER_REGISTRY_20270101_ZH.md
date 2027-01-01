@@ -10,6 +10,8 @@
 
 当前台账在该固定快照之后合并新状态。后续成功不会回写快照里的历史0、失败或UNKNOWN。精确读取时的 commit/blob 见 [CONSOLIDATION_READ_RECEIPTS_20270101.json](CONSOLIDATION_READ_RECEIPTS_20270101.json)。
 
+本次另按固定发布身份补入七个后继 scope；保留 JSON 原19包的逐项字段、原 as_of_read_main_commit 和 B6/B9 等失败/UNKNOWN。incremental coverage 只记所列证据的补充读取，不表示重做全仓/全分支审计；本次索引更新的科学运行数为0。
+
 ## 已完成的具体工作包
 
 | 工作包 | 实际完成 | 范围界限 |
@@ -19,7 +21,7 @@
 | [phase弱误差补件](../../tools/hcsn/stateful_linear_operator_20261231_r19/refractory_phase_reference/README_ZH.md) | 540平滑查询、108全概率传播、12独立环参照、18释放反例、20拒绝 | 有限活动模型与明确读出域；不替换确定年龄 |
 | [Source02固定多观测](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md) | 原managed V8实际3头27行117Q、729参考系统、14拒绝、1579事件 | 5内点/2通道/3目标，候选策略求解0；不是通用编译器 |
 | [连续先验长流](../cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md) | 真实Colab的20结构流、140精确检查点、452440比较，完整保存状态独立复核 | 不等于全部观察串、随机任务样本或原PRED采用门 |
-| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 官方parse/Core/emit/encoding实际通过，生成38720字节ELF | CoreVM/native仍0；下一数值/原始帧门独立 |
+| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 官方parse/Core/emit/encoding实际通过，生成38720字节ELF | 该构建身份CoreVM/native=0；后继24案帧资格另列 |
 | [任意先验恢复对照](../hcsn_arbitrary_prior_20261231/concurrent_comparison/REPLAY_RESULT_20270101.json) | 16共同案例、122状态、32条件吸收链；109内点按原预算拒绝 | 不关闭旧Colab UNKNOWN，不合并不同wire/profile |
 | [并发四相位belief原实验](20270101_phase_type_stem/evidence/README.md) | 同一6000条任务分别走Python及HIA；原生标量调用3022782，最大状态差约2.89e−15 | 一份6000条已知合成律面板，不是12000独立样本；完整循环时长不是单kernel性能 |
 
@@ -47,14 +49,28 @@ Source02原FROZEN继续写not executed，表示冻结时点；新增实际终态
 
 上述每个结果绑定原源码和协议。单细胞/发放率的本地执行不改变原云端预检 UNKNOWN；主干核心并发修改也不自动继承旧依赖上的通过。预定时钟参考收敛最大误差约1.88e−8、原门2e−8，未改写成更高精度。
 
+## 独立后继资格：本次索引增量
+
+| scope / 固定发布 | 实际资格 | 保留边界 |
+|---|---|---|
+| [B4.count_frame_r0](../cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)，06bd3a6b | 24案、48 VM、72 native、26进程；72缓冲共3201789B；8正例66560 u64槽、16拒绝；1代码adopt/1 acquire/1 release、24完成0 pending | 原HIA代码与帧，不含业务owner、Beta或后验归一化 |
+| [PHASE_BELIEF.rust_journal_v1](20270101_phase_type_stem/RUST_INTEGRATION_RESULT_ZH.md)，27a5f08b | 固定806加补丁，503 passed/1 skip/8 binaries；17 F32、完整p4与typed journal | 同进程drop/reopen；本基线formatter UNKNOWN保留 |
+| [PHASE_BELIEF.rust_shadow_clone_v1](20270101_phase_type_stem/evidence/rust_phase_clone_v1/README_ZH.md)，178ba767 | 定向3、全crate506 passed/1 skip/8 binaries，含27旧Temporal；fix/fmt exit0 | 同模型影子子代；同进程恢复；测试与格式后字节分开 |
+| [PHASE_BELIEF.hia_full_step_v1](20270101_phase_type_stem/evidence/native_full_v1/README.md)，17ba33da | 17 F32完整步、179数值＋33 ABI；同面板2×212=424调用，新增独立episode为0 | 不继承旧12k；未获实际Rust位等、生产owner或性能胜出 |
+| [B2.initial_release_scheduled_v1](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md)，568c2bc9 | 17新案、94旧构造窗口；299检查、21解析比较，最大scaled差6.066e-17 | 94项不重跑旧3300；本scope不修共享core/历史FixedQuadrature |
+| [B2.initial_release_core_v1](../../tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md)，c163eab3 | 21新案×2入口＋34构造＋23参考＝99 entered/85 return/14拒绝；341检查、185比较，最大1.721e-15 | 5·2^-54→4·2^-54差20%，仅非原子结构；旧726/3265/3300不转移 |
+| [PHASE_BELIEF.rust_parent_process_ci_v2](20270101_phase_type_stem/evidence/rust_phase_parent_process_ci_v2/README_ZH.md)，0e924bb7 | run53121079421：定向1＋全crate507 passed/1 skip/8 binaries，同case两次；3逻辑流/4文件，4旧回执去重，stale prepare拒绝，三路seq4 | 同binary正常退出后新进程；无JUnit，格式后未测；不与6407ddd7另一507相加，de845整合main未获508资格 |
+
+七项各有独立 source/run 身份。原构建条目的 native=0 属于其历史时点，不能读成当前后继仍未执行。旧Rust/clone同进程范围不回写成新进程资格；精确提交、blob及分母见机器台账和规范证据。
+
 ## 剩余 blocker 与可验收下一步
 
 | ID | 当前状态与缺口 | 退出证据 |
 | --- | --- | --- |
 | B1 | 固定域、有界整数赔率构造及费用区域已过；任意观察律和实际应用连接开放 | 真实观察/费用/owner，同任务强基线和保持门 |
-| B2 | 常时钟、预定分段时钟和匹配费用单细胞控制已过；一般误差及反馈组合开放 | 固定终点受控核的质量/组合、完整年龄与一般参数切换误差 |
+| B2 | 常/预定时钟、单细胞控制及两项初始释放分类修复各自已过；微小正余时精度、一般误差与反馈组合开放 | 不把5·2^-54→4·2^-54的结构检查当精度修复；另验完整年龄、受控质量/组合及参数切换 |
 | B3 | 真实观察接纳尚缺原owner同链 | operation/attempt/decoder/head/state/费用/pending/绝对D；收费失败、UNKNOWN、丢ACK、重开及rebase |
-| B4 | 已构建；计数核原生数值与完整帧未过 | t0/普通/t63→64及拒绝，原缓冲区全回读和真实owner关闭 |
+| B4 | 固定24案VM/native完整帧及原HIA代码owner生命周期已过；业务owner与后验消费开放 | 接PRED/Agentd真实观察，完成Beta积分/后验归一化、费用/待定/撤销及恢复；不重做旧帧门充新能力 |
 | B5 | 数学参考扩大；原任务采用未过 | 新确认集、原任务/保持门、同信息同真实成本；旧512 UNKNOWN保持 |
 | B6 | 原57源组合门实际失败 | 797项中779过18失败；54必需项40过14失败；两个capture未启动。新修复使用独立完整封套，不过滤失败 |
 | B7 | HCSN物理事件与NDU共享资源合同未闭合 | 完整状态、真正WAIT、同目标费用、joint risk与原owner前沿；P256窄接缝独立资格 |
@@ -62,7 +78,7 @@ Source02原FROZEN继续写not executed，表示冻结时点；新增实际终态
 | B9 | 旧任意先验v3仍UNKNOWN | 恢复原provisioning journal/绑定，取得原科学产物与自有资源释放证据；新任务成功不覆盖 |
 | B10 | **固定v4云端门已闭合** | 726项、五输入核源、实际终态、回取及原资源释放均已确认；全域误差仍属B2 |
 | B11 | 真实应用与foundation采用未证明 | 观察/encoder校准、强基线、未暴露保持、多源任务、真实消费/回滚 |
-| B12 | v2边界13测试及新6000轨迹确认已过；后端和owner待验 | 固定环境/外部kernel身份并接入原生产owner；两批已知律确认不替代真实任务 |
+| B12 | 两批已知律面板、有限Rust kernel/journal、shadow clone、完整HIA及固定d10+V2新进程恢复已过；真实准入/差参分化/设备开放 | 保持不同模型、测试前/格式后与两套507身份；接真实artifact/clock/calibration及HIA-owner消费 |
 
 B6仅描述冻结57源候选，不声称当前整个main已被同样测试或构建失败，详见[实际门](../cell_system_review_20261231/canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)。
 

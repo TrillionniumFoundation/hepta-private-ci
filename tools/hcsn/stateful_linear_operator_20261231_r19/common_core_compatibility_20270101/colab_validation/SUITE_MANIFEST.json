@@ -1,0 +1,819 @@
+{
+  "schema": "hepta.hcsn.common-core-compatibility-freeze.v1",
+  "revision": "hcsn-f7fe-common-core-compatibility-v1",
+  "prepared_at_utc": "2027-01-01T09:48:28.288302+00:00",
+  "status": "frozen_for_parent_static_review_not_executed",
+  "scientific_dispatches": 0,
+  "model_imports": 0,
+  "provider": "local_workspace_cpu_fallback_proposed",
+  "core": {
+    "old_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "new_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+    "new_bytes": 9814,
+    "new_git_blob_sha1": "a97e544ef71c4530ae34ed08f981cd59e7283179",
+    "origin_commit": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+    "observed_main_commit": "5a3725f4b98a1d450cd751934c6fffd383281d73"
+  },
+  "source_of_acceptance": "Each original full qualifier must execute once against this new exact core; old results and upstream 34 constructor checks are historical evidence only.",
+  "expected_old_panel_totals": {
+    "positive_cases": 88,
+    "checks": 56989,
+    "guards": 96
+  },
+  "new_input_files": 44,
+  "new_input_bytes": 550026,
+  "historical_complete_raw_output_bytes_for_budget_only": 21037764,
+  "panels": [
+    {
+      "panel": "single_cell",
+      "input_directory": "panels/single_cell",
+      "input_files": [
+        {
+          "path": "panels/single_cell/API_SCHEMA.json",
+          "bytes": 3272,
+          "sha256": "f0ae0edeb117f34b505566bdd85aebf2152b213c632dbfc2d741c6373bfd6914",
+          "git_blob_sha1": "e8700fc2a8fd9bf6da3625c87efdbfc4e8b047ec"
+        },
+        {
+          "path": "panels/single_cell/CASES.json",
+          "bytes": 9228,
+          "sha256": "82d25f80d581193bd01ff758908691b63224ae533eb6576a44c5e318e490e9a4",
+          "git_blob_sha1": "1ecc63f8ca1b3e5bde76fc4471ea3c9e7b96b894"
+        },
+        {
+          "path": "panels/single_cell/INPUT_MANIFEST.json",
+          "bytes": 3632,
+          "sha256": "304fc06d45d983718604c68a5eb898a9e7dfd00cd7974376226753f978bc4226",
+          "git_blob_sha1": "abdb752987d95bc3dc095bacd1e385f853da365b"
+        },
+        {
+          "path": "panels/single_cell/QUALIFICATION_PROTOCOL.json",
+          "bytes": 3467,
+          "sha256": "910a2d03b5a8d41f6c410e8bc40a24a252e267cbe97e08be0c4a7a27441f0f5b",
+          "git_blob_sha1": "06ed1bbf2c6103e90d37867eee8482dbdbfd1153"
+        },
+        {
+          "path": "panels/single_cell/REFERENCE_PROTOCOL.json",
+          "bytes": 7429,
+          "sha256": "db98916f0521690b284c097f1594372ad5688d2c15abb4f3f09abfd2e5a13254",
+          "git_blob_sha1": "a3b6f54083cb12712b962b776c8f05d221f1b971"
+        },
+        {
+          "path": "panels/single_cell/entropy_control.py",
+          "bytes": 9549,
+          "sha256": "a3d967fb331c975a9a8f38d8eec6db12da9c5839d4410bcdcd2f88484c8e3594",
+          "git_blob_sha1": "b76eb9cbff27af3bd0eff41f24d484db903b7ba3"
+        },
+        {
+          "path": "panels/single_cell/independent_entropy_reference.py",
+          "bytes": 8593,
+          "sha256": "daad507d120bb10e0a704f09621d801e8f4cc023e062250a8b732bea88fde6ec",
+          "git_blob_sha1": "a7635c8446861c5545001ab5fd07c85bc5d002b2"
+        },
+        {
+          "path": "panels/single_cell/qualify_entropy_control.py",
+          "bytes": 20879,
+          "sha256": "0a1378976b504d02d0365a35f654b28e8a4fd899e057e7d0f29214bb9516a003",
+          "git_blob_sha1": "9d3dfbbecd52e0dd2925f1c1dca0d3ecce331328"
+        },
+        {
+          "path": "panels/single_cell/transient_reference.py",
+          "bytes": 9814,
+          "sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+          "git_blob_sha1": "a97e544ef71c4530ae34ed08f981cd59e7283179"
+        }
+      ],
+      "input_file_count": 9,
+      "input_bytes": 75863,
+      "input_manifest": {
+        "path": "panels/single_cell/INPUT_MANIFEST.json",
+        "bytes": 3632,
+        "sha256": "304fc06d45d983718604c68a5eb898a9e7dfd00cd7974376226753f978bc4226",
+        "git_blob_sha1": "abdb752987d95bc3dc095bacd1e385f853da365b"
+      },
+      "protocol": {
+        "path": "panels/single_cell/QUALIFICATION_PROTOCOL.json",
+        "bytes": 3467,
+        "sha256": "910a2d03b5a8d41f6c410e8bc40a24a252e267cbe97e08be0c4a7a27441f0f5b",
+        "git_blob_sha1": "06ed1bbf2c6103e90d37867eee8482dbdbfd1153"
+      },
+      "driver": {
+        "path": "panels/single_cell/qualify_entropy_control.py",
+        "bytes": 20879,
+        "sha256": "0a1378976b504d02d0365a35f654b28e8a4fd899e057e7d0f29214bb9516a003",
+        "git_blob_sha1": "9d3dfbbecd52e0dd2925f1c1dca0d3ecce331328"
+      },
+      "predecessor_manifest_sha256": "df01029ef05f534a414c04fa46c197d60becad7ac42b35016d4d27c51470439e",
+      "predecessor_protocol_sha256": "b4df7004b68accb62321b1e660a1b39110baea1b6a30df9e1cbda957b167df70",
+      "predecessor_result_sha256": "a7ad7df3315e31a71c7086fcb75ed43a6489665277df5e5fb8cd231758d9b8c4",
+      "predecessor_result_bytes": 556669,
+      "predecessor_check_count": 3265,
+      "predecessor_case_count": 34,
+      "predecessor_guard_count": 24,
+      "predecessor_science_wall_seconds": 2.419993040000918,
+      "predecessor_raw_output_bytes": 1172085,
+      "changed_files": [
+        "INPUT_MANIFEST.json",
+        "QUALIFICATION_PROTOCOL.json",
+        "transient_reference.py"
+      ],
+      "byte_identical_files": [
+        "API_SCHEMA.json",
+        "CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "entropy_control.py",
+        "independent_entropy_reference.py",
+        "qualify_entropy_control.py"
+      ],
+      "exact_json_field_changes": {
+        "QUALIFICATION_PROTOCOL.json": [
+          {
+            "pointer": "/source_hashes/core",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          }
+        ],
+        "INPUT_MANIFEST.json": [
+          {
+            "pointer": "/common_core_compatibility_revision",
+            "operation": "added",
+            "after": {
+              "revision": "hcsn-common-core-compatibility-v1",
+              "prepared_before_execution": true,
+              "scientific_dispatches": 0,
+              "predecessor_input_manifest_sha256": "df01029ef05f534a414c04fa46c197d60becad7ac42b35016d4d27c51470439e",
+              "predecessor_protocol_sha256": "b4df7004b68accb62321b1e660a1b39110baea1b6a30df9e1cbda957b167df70",
+              "predecessor_full_qualification_result_sha256": "a7ad7df3315e31a71c7086fcb75ed43a6489665277df5e5fb8cd231758d9b8c4",
+              "predecessor_full_qualification_check_count": 3265,
+              "old_core_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+              "new_core_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+              "core_origin_commit": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+              "all_candidate_driver_reference_case_api_bytes_unchanged": true,
+              "all_mathematical_gates_unchanged": true,
+              "prior_review_and_result_fields_are_historical_not_new_core_acceptance": true,
+              "provider": "local_workspace_cpu_fallback_pending_parent_review",
+              "automatic_scientific_retry": false
+            }
+          },
+          {
+            "pointer": "/files/0/bytes",
+            "operation": "changed",
+            "before": 9402,
+            "after": 9814
+          },
+          {
+            "pointer": "/files/0/sha256",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          },
+          {
+            "pointer": "/files/6/sha256",
+            "operation": "changed",
+            "before": "b4df7004b68accb62321b1e660a1b39110baea1b6a30df9e1cbda957b167df70",
+            "after": "910a2d03b5a8d41f6c410e8bc40a24a252e267cbe97e08be0c4a7a27441f0f5b"
+          }
+        ]
+      },
+      "static_verification": {
+        "original_complete_input_set_matches_old_manifest": true,
+        "new_complete_input_set_matches_new_manifest": true,
+        "driver_syntax_ast_parse_only": true,
+        "all_noncore_source_case_reference_api_bytes_identical": true,
+        "all_nonidentity_mathematical_protocol_fields_identical": true,
+        "new_core_bytes_identical_across_panels": true,
+        "model_imports": 0,
+        "scientific_dispatches": 0
+      },
+      "command": [
+        "python3",
+        "-B",
+        "qualify_entropy_control.py",
+        "--manifest",
+        "INPUT_MANIFEST.json",
+        "--output-dir",
+        "scientific_result"
+      ]
+    },
+    {
+      "panel": "rate",
+      "input_directory": "panels/rate",
+      "input_files": [
+        {
+          "path": "panels/rate/API_SCHEMA.json",
+          "bytes": 3055,
+          "sha256": "62d16f5c58209283abdcb751afbd72728b4822b626d8222eacc67b72d34f62fe",
+          "git_blob_sha1": "6b46f1fcdeaad20168a7fe9cbfeb7e02a70e359b"
+        },
+        {
+          "path": "panels/rate/INPUT_MANIFEST.json",
+          "bytes": 3962,
+          "sha256": "1f82c60e9232fe3e654ca3f108e107839c19a5d0442ebbd907b45853eee616eb",
+          "git_blob_sha1": "bde7b1d55b4fb256a782e290f6ce3fd4b9547c0a"
+        },
+        {
+          "path": "panels/rate/QUALIFICATION_PROTOCOL.json",
+          "bytes": 3223,
+          "sha256": "328ab80530f668bc97094a874f08c44146ceef0171f319e1aee2f03983e4e51e",
+          "git_blob_sha1": "461362b1a16fe6539cf45eb9ed279a08f0594616"
+        },
+        {
+          "path": "panels/rate/RATE_CASES.json",
+          "bytes": 3707,
+          "sha256": "f61c07e4e98ee957452afec2bca663f37d93d13ef0c5d3c1ca516cacf2bd4684",
+          "git_blob_sha1": "9650f28781901774010814bd1cd4689723b14ae7"
+        },
+        {
+          "path": "panels/rate/REFERENCE_PROTOCOL.json",
+          "bytes": 3712,
+          "sha256": "690fa293d0e2537b3b0d992d72de731391f21a929a30f34287ca75695d0e05fc",
+          "git_blob_sha1": "4c9e00a14f9f46e2a92b4f5df025ab1e477166f9"
+        },
+        {
+          "path": "panels/rate/SENSITIVITY_CASES.json",
+          "bytes": 2157,
+          "sha256": "7098afd921894be917aa2f982c669a2b65211a7d4bde393d5dfb69ac08824844",
+          "git_blob_sha1": "3ca15873e7fa38e5ad528e3e03c10ce03e0d215c"
+        },
+        {
+          "path": "panels/rate/entropy_control.py",
+          "bytes": 9549,
+          "sha256": "a3d967fb331c975a9a8f38d8eec6db12da9c5839d4410bcdcd2f88484c8e3594",
+          "git_blob_sha1": "b76eb9cbff27af3bd0eff41f24d484db903b7ba3"
+        },
+        {
+          "path": "panels/rate/independent_rate_reference.py",
+          "bytes": 8745,
+          "sha256": "6ecda5ca4ba406742c49eb2dc2906875ea99cffe4046d268986769c179181f3d",
+          "git_blob_sha1": "c4304cf4fb3951acc48cdb2a4391a620d6c2abcc"
+        },
+        {
+          "path": "panels/rate/qualify_rate_edit.py",
+          "bytes": 16847,
+          "sha256": "55af8ec999944c6ba92af48f6206e812b90a08e64225ea2e1ef3dcf14e66796f",
+          "git_blob_sha1": "e32c99d25146116232d3c1b68e2971a841f07afd"
+        },
+        {
+          "path": "panels/rate/rate_edit.py",
+          "bytes": 3842,
+          "sha256": "1eb96b54e728b0e45ba14b2b628644d8a1cff14aab41dc2fc78ac1460a51adc8",
+          "git_blob_sha1": "113ed3dd96e84ed1bec9103d3563c9568388a09b"
+        },
+        {
+          "path": "panels/rate/transient_reference.py",
+          "bytes": 9814,
+          "sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+          "git_blob_sha1": "a97e544ef71c4530ae34ed08f981cd59e7283179"
+        }
+      ],
+      "input_file_count": 11,
+      "input_bytes": 68613,
+      "input_manifest": {
+        "path": "panels/rate/INPUT_MANIFEST.json",
+        "bytes": 3962,
+        "sha256": "1f82c60e9232fe3e654ca3f108e107839c19a5d0442ebbd907b45853eee616eb",
+        "git_blob_sha1": "bde7b1d55b4fb256a782e290f6ce3fd4b9547c0a"
+      },
+      "protocol": {
+        "path": "panels/rate/QUALIFICATION_PROTOCOL.json",
+        "bytes": 3223,
+        "sha256": "328ab80530f668bc97094a874f08c44146ceef0171f319e1aee2f03983e4e51e",
+        "git_blob_sha1": "461362b1a16fe6539cf45eb9ed279a08f0594616"
+      },
+      "driver": {
+        "path": "panels/rate/qualify_rate_edit.py",
+        "bytes": 16847,
+        "sha256": "55af8ec999944c6ba92af48f6206e812b90a08e64225ea2e1ef3dcf14e66796f",
+        "git_blob_sha1": "e32c99d25146116232d3c1b68e2971a841f07afd"
+      },
+      "predecessor_manifest_sha256": "4c205e66d10bb93dd108cfc358c29cd4124617fcdddb9e833ae48afdb273eca1",
+      "predecessor_protocol_sha256": "f66c6801c9276bead72f5afda72a7925435df92a92a47c1d3848e2e7c445fe05",
+      "predecessor_result_sha256": "5e6ebfac9e782356a1d22b668e4d3915d337ea5ea695ec1ae52e356b915f6c30",
+      "predecessor_result_bytes": 142470,
+      "predecessor_check_count": 753,
+      "predecessor_case_count": 21,
+      "predecessor_guard_count": 12,
+      "predecessor_science_wall_seconds": 5.690321030000632,
+      "predecessor_raw_output_bytes": 399465,
+      "changed_files": [
+        "INPUT_MANIFEST.json",
+        "QUALIFICATION_PROTOCOL.json",
+        "transient_reference.py"
+      ],
+      "byte_identical_files": [
+        "API_SCHEMA.json",
+        "RATE_CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "SENSITIVITY_CASES.json",
+        "entropy_control.py",
+        "independent_rate_reference.py",
+        "qualify_rate_edit.py",
+        "rate_edit.py"
+      ],
+      "exact_json_field_changes": {
+        "QUALIFICATION_PROTOCOL.json": [
+          {
+            "pointer": "/execution_environment_revision",
+            "operation": "changed",
+            "after": "New common-core compatibility revision prepared before execution; CPU provider metadata is device-neutral; original execution metadata and identity are retained separately. Proposed provider: local workspace CPU fallback pending parent review.",
+            "before_value_utf8_sha256": "225e58365da2120ef296f4c09c9a0826e4a2e29b462211fe3a6233de385bf97f",
+            "before_value_omitted": "Private device metadata; full unchanged original and exact diff retained privately."
+          },
+          {
+            "pointer": "/source_hashes/core",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          }
+        ],
+        "INPUT_MANIFEST.json": [
+          {
+            "pointer": "/common_core_compatibility_revision",
+            "operation": "added",
+            "after": {
+              "revision": "hcsn-common-core-compatibility-v1",
+              "prepared_before_execution": true,
+              "scientific_dispatches": 0,
+              "predecessor_input_manifest_sha256": "4c205e66d10bb93dd108cfc358c29cd4124617fcdddb9e833ae48afdb273eca1",
+              "predecessor_protocol_sha256": "f66c6801c9276bead72f5afda72a7925435df92a92a47c1d3848e2e7c445fe05",
+              "predecessor_full_qualification_result_sha256": "5e6ebfac9e782356a1d22b668e4d3915d337ea5ea695ec1ae52e356b915f6c30",
+              "predecessor_full_qualification_check_count": 753,
+              "old_core_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+              "new_core_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+              "core_origin_commit": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+              "all_candidate_driver_reference_case_api_bytes_unchanged": true,
+              "all_mathematical_gates_unchanged": true,
+              "prior_review_and_result_fields_are_historical_not_new_core_acceptance": true,
+              "provider": "local_workspace_cpu_fallback_pending_parent_review",
+              "automatic_scientific_retry": false
+            }
+          },
+          {
+            "pointer": "/execution_environment_revision",
+            "operation": "changed",
+            "after": "New common-core compatibility revision prepared before execution; CPU provider metadata is device-neutral; original execution metadata and identity are retained separately. Proposed provider: local workspace CPU fallback pending parent review.",
+            "before_value_utf8_sha256": "225e58365da2120ef296f4c09c9a0826e4a2e29b462211fe3a6233de385bf97f",
+            "before_value_omitted": "Private device metadata; full unchanged original and exact diff retained privately."
+          },
+          {
+            "pointer": "/files/0/bytes",
+            "operation": "changed",
+            "before": 9402,
+            "after": 9814
+          },
+          {
+            "pointer": "/files/0/sha256",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          },
+          {
+            "pointer": "/files/8/bytes",
+            "operation": "changed",
+            "before": 3135,
+            "after": 3223
+          },
+          {
+            "pointer": "/files/8/sha256",
+            "operation": "changed",
+            "before": "f66c6801c9276bead72f5afda72a7925435df92a92a47c1d3848e2e7c445fe05",
+            "after": "328ab80530f668bc97094a874f08c44146ceef0171f319e1aee2f03983e4e51e"
+          }
+        ]
+      },
+      "static_verification": {
+        "original_complete_input_set_matches_old_manifest": true,
+        "new_complete_input_set_matches_new_manifest": true,
+        "driver_syntax_ast_parse_only": true,
+        "all_noncore_source_case_reference_api_bytes_identical": true,
+        "all_nonidentity_mathematical_protocol_fields_identical": true,
+        "new_core_bytes_identical_across_panels": true,
+        "model_imports": 0,
+        "scientific_dispatches": 0
+      },
+      "command": [
+        "python3",
+        "-B",
+        "qualify_rate_edit.py",
+        "--manifest",
+        "INPUT_MANIFEST.json",
+        "--output-dir",
+        "scientific_result"
+      ]
+    },
+    {
+      "panel": "coupled",
+      "input_directory": "panels/coupled",
+      "input_files": [
+        {
+          "path": "panels/coupled/API_SCHEMA.json",
+          "bytes": 2654,
+          "sha256": "37b901bdf818b734a1bb3da909e4209e69e2f43de56de7611ed9533ecb981131",
+          "git_blob_sha1": "5d7ea447b2f7e9cbd1d8c6d1b7dd58ef9eaecb56"
+        },
+        {
+          "path": "panels/coupled/CASES.json",
+          "bytes": 8595,
+          "sha256": "155cb7feb7c074917bb03c60d43dbdb56f885dfa965219146990f49f20b690e1",
+          "git_blob_sha1": "2b71632d3e10ca939d0c4f856e72598d430cb7b3"
+        },
+        {
+          "path": "panels/coupled/INPUT_MANIFEST.json",
+          "bytes": 4217,
+          "sha256": "ea2cbcad49259f4faf3be38a29dde33c91c3e9a47c991f3c6ef07554b7cccc22",
+          "git_blob_sha1": "dba9e8da48d5fd663ecf8f24584b1d94d6e2da39"
+        },
+        {
+          "path": "panels/coupled/QUALIFICATION_PROTOCOL.json",
+          "bytes": 4299,
+          "sha256": "cd98657aae20f2c436ec161753a78b97d19f662c12cad20d02ab50f77b7bb4bf",
+          "git_blob_sha1": "c76e2aa7e4702776f1e73814a1486552ae0fe94d"
+        },
+        {
+          "path": "panels/coupled/REFERENCE_PROTOCOL.json",
+          "bytes": 11066,
+          "sha256": "489712e3ae700bebfdb0b226f0034bb10c1e42a75451c5e178d9c021a2fe9271",
+          "git_blob_sha1": "3fcb02d78ead601a7983144cc862c6bc55091ca8"
+        },
+        {
+          "path": "panels/coupled/count_potential.py",
+          "bytes": 3930,
+          "sha256": "57887b5d5ddcb8d1883021ad6c45e7f41c926f52314c6f4b2156a6acd7bb9e66",
+          "git_blob_sha1": "03e9a383c6325744674e4b842e94d797c914c44e"
+        },
+        {
+          "path": "panels/coupled/coupled_entropy_control.py",
+          "bytes": 11637,
+          "sha256": "a3bf6590288fe73051e5eb2ea03a4d4818feaa77cb31f9540b3bbaad84973578",
+          "git_blob_sha1": "441f50087c956e680f2b6a0a2a16c3a8ebb8dfc8"
+        },
+        {
+          "path": "panels/coupled/entropy_control.py",
+          "bytes": 9549,
+          "sha256": "a3d967fb331c975a9a8f38d8eec6db12da9c5839d4410bcdcd2f88484c8e3594",
+          "git_blob_sha1": "b76eb9cbff27af3bd0eff41f24d484db903b7ba3"
+        },
+        {
+          "path": "panels/coupled/independent_coupled_reference.py",
+          "bytes": 13309,
+          "sha256": "016a392d882af4852db723a5f8d1a903ddf84dc2c702ee26f4aede646eedca32",
+          "git_blob_sha1": "8307dd891d01bc3661a7d4adbb4938a59dafe246"
+        },
+        {
+          "path": "panels/coupled/qualify_coupled_control.py",
+          "bytes": 23491,
+          "sha256": "27587fc3615971cb907f914d7789b5018aea72befedc95ce37f81c046d164a7a",
+          "git_blob_sha1": "73e0ad5188019b257b1b117f47ba20d25012f4ea"
+        },
+        {
+          "path": "panels/coupled/transient_reference.py",
+          "bytes": 9814,
+          "sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+          "git_blob_sha1": "a97e544ef71c4530ae34ed08f981cd59e7283179"
+        }
+      ],
+      "input_file_count": 11,
+      "input_bytes": 102561,
+      "input_manifest": {
+        "path": "panels/coupled/INPUT_MANIFEST.json",
+        "bytes": 4217,
+        "sha256": "ea2cbcad49259f4faf3be38a29dde33c91c3e9a47c991f3c6ef07554b7cccc22",
+        "git_blob_sha1": "dba9e8da48d5fd663ecf8f24584b1d94d6e2da39"
+      },
+      "protocol": {
+        "path": "panels/coupled/QUALIFICATION_PROTOCOL.json",
+        "bytes": 4299,
+        "sha256": "cd98657aae20f2c436ec161753a78b97d19f662c12cad20d02ab50f77b7bb4bf",
+        "git_blob_sha1": "c76e2aa7e4702776f1e73814a1486552ae0fe94d"
+      },
+      "driver": {
+        "path": "panels/coupled/qualify_coupled_control.py",
+        "bytes": 23491,
+        "sha256": "27587fc3615971cb907f914d7789b5018aea72befedc95ce37f81c046d164a7a",
+        "git_blob_sha1": "73e0ad5188019b257b1b117f47ba20d25012f4ea"
+      },
+      "predecessor_manifest_sha256": "937e4caacbdf34c189242b8a976ad7753a2cadd5c9ed6bc67f92df6076e905d9",
+      "predecessor_protocol_sha256": "ccf0ce905ee319fb8fd3322de3c1cb83ca40c52a155ec1088c01f95b11b46a62",
+      "predecessor_result_sha256": "ca24bc08d9d69d99034685edcb51328a80116d23d0313fee037803d95a82b108",
+      "predecessor_result_bytes": 575998,
+      "predecessor_check_count": 3216,
+      "predecessor_case_count": 12,
+      "predecessor_guard_count": 27,
+      "predecessor_science_wall_seconds": 7.465970172001107,
+      "predecessor_raw_output_bytes": 1162135,
+      "changed_files": [
+        "INPUT_MANIFEST.json",
+        "QUALIFICATION_PROTOCOL.json",
+        "transient_reference.py"
+      ],
+      "byte_identical_files": [
+        "API_SCHEMA.json",
+        "CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "count_potential.py",
+        "coupled_entropy_control.py",
+        "entropy_control.py",
+        "independent_coupled_reference.py",
+        "qualify_coupled_control.py"
+      ],
+      "exact_json_field_changes": {
+        "QUALIFICATION_PROTOCOL.json": [
+          {
+            "pointer": "/source_hashes/core",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          }
+        ],
+        "INPUT_MANIFEST.json": [
+          {
+            "pointer": "/common_core_compatibility_revision",
+            "operation": "added",
+            "after": {
+              "revision": "hcsn-common-core-compatibility-v1",
+              "prepared_before_execution": true,
+              "scientific_dispatches": 0,
+              "predecessor_input_manifest_sha256": "937e4caacbdf34c189242b8a976ad7753a2cadd5c9ed6bc67f92df6076e905d9",
+              "predecessor_protocol_sha256": "ccf0ce905ee319fb8fd3322de3c1cb83ca40c52a155ec1088c01f95b11b46a62",
+              "predecessor_full_qualification_result_sha256": "ca24bc08d9d69d99034685edcb51328a80116d23d0313fee037803d95a82b108",
+              "predecessor_full_qualification_check_count": 3216,
+              "old_core_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+              "new_core_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+              "core_origin_commit": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+              "all_candidate_driver_reference_case_api_bytes_unchanged": true,
+              "all_mathematical_gates_unchanged": true,
+              "prior_review_and_result_fields_are_historical_not_new_core_acceptance": true,
+              "provider": "local_workspace_cpu_fallback_pending_parent_review",
+              "automatic_scientific_retry": false
+            }
+          },
+          {
+            "pointer": "/files/0/bytes",
+            "operation": "changed",
+            "before": 9402,
+            "after": 9814
+          },
+          {
+            "pointer": "/files/0/sha256",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          },
+          {
+            "pointer": "/files/8/sha256",
+            "operation": "changed",
+            "before": "ccf0ce905ee319fb8fd3322de3c1cb83ca40c52a155ec1088c01f95b11b46a62",
+            "after": "cd98657aae20f2c436ec161753a78b97d19f662c12cad20d02ab50f77b7bb4bf"
+          }
+        ]
+      },
+      "static_verification": {
+        "original_complete_input_set_matches_old_manifest": true,
+        "new_complete_input_set_matches_new_manifest": true,
+        "driver_syntax_ast_parse_only": true,
+        "all_noncore_source_case_reference_api_bytes_identical": true,
+        "all_nonidentity_mathematical_protocol_fields_identical": true,
+        "new_core_bytes_identical_across_panels": true,
+        "model_imports": 0,
+        "scientific_dispatches": 0
+      },
+      "command": [
+        "python3",
+        "-B",
+        "qualify_coupled_control.py",
+        "--manifest",
+        "INPUT_MANIFEST.json",
+        "--output-dir",
+        "scientific_result"
+      ]
+    },
+    {
+      "panel": "tree",
+      "input_directory": "panels/tree",
+      "input_files": [
+        {
+          "path": "panels/tree/API_SCHEMA.json",
+          "bytes": 3722,
+          "sha256": "ffb40a4bd25282ec9e74fba1c17407f597f2f03bc58113f320fe1b456625eaf1",
+          "git_blob_sha1": "07678a3a6ddbaea129c5ae70089de132bcdfe036"
+        },
+        {
+          "path": "panels/tree/CASES.json",
+          "bytes": 150026,
+          "sha256": "fa193cf29ef0aa2f6fd9ae9ebc14b36a28dc58d682b296d6c629ebc6cce8ddd6",
+          "git_blob_sha1": "23e41a11ffee6354fe2a8dd41ca6be5af0f424ab"
+        },
+        {
+          "path": "panels/tree/MANIFEST.json",
+          "bytes": 3941,
+          "sha256": "dd4649970910ac3c7079ea7d268f182eacccf91e05d817ad9eb1d58034a2e909",
+          "git_blob_sha1": "993c7123d05fa42c6e6fdbe9c123afd5b26e09a5"
+        },
+        {
+          "path": "panels/tree/PROTOCOL.json",
+          "bytes": 6105,
+          "sha256": "e34d8a9a710f823f57b204a19e42ddd981b34bd6e04d44591b5a92685ff3ff80",
+          "git_blob_sha1": "4cd29976fcf8c90b1953575a2bc86a6beb28aaa2"
+        },
+        {
+          "path": "panels/tree/REFERENCE_PROTOCOL.json",
+          "bytes": 26056,
+          "sha256": "7c5e539650b3ded72507e869446d734c060086574dad83c2821a5e74e46d2d58",
+          "git_blob_sha1": "3c352c0c3bbd84e1d4351a0df5275692fc595f3c"
+        },
+        {
+          "path": "panels/tree/count_potential.py",
+          "bytes": 3930,
+          "sha256": "57887b5d5ddcb8d1883021ad6c45e7f41c926f52314c6f4b2156a6acd7bb9e66",
+          "git_blob_sha1": "03e9a383c6325744674e4b842e94d797c914c44e"
+        },
+        {
+          "path": "panels/tree/coupled_direct_reference.py",
+          "bytes": 13309,
+          "sha256": "016a392d882af4852db723a5f8d1a903ddf84dc2c702ee26f4aede646eedca32",
+          "git_blob_sha1": "8307dd891d01bc3661a7d4adbb4938a59dafe246"
+        },
+        {
+          "path": "panels/tree/coupled_entropy_control.py",
+          "bytes": 11637,
+          "sha256": "a3bf6590288fe73051e5eb2ea03a4d4818feaa77cb31f9540b3bbaad84973578",
+          "git_blob_sha1": "441f50087c956e680f2b6a0a2a16c3a8ebb8dfc8"
+        },
+        {
+          "path": "panels/tree/entropy_control.py",
+          "bytes": 9549,
+          "sha256": "a3d967fb331c975a9a8f38d8eec6db12da9c5839d4410bcdcd2f88484c8e3594",
+          "git_blob_sha1": "b76eb9cbff27af3bd0eff41f24d484db903b7ba3"
+        },
+        {
+          "path": "panels/tree/independent_tree_reference.py",
+          "bytes": 18728,
+          "sha256": "5cdf5e20747acfdb12c93ac9e3c34972ecede08f44c1b3f5852e8db8f9d6802a",
+          "git_blob_sha1": "750b6fa0c54c52439ae22f69d9e76efffdca9d15"
+        },
+        {
+          "path": "panels/tree/qualify_tree_control.py",
+          "bytes": 29069,
+          "sha256": "d2323c7269e2991f8a96c74381d6133c900846cd25cb2d1446d5a3d770f73440",
+          "git_blob_sha1": "cad78ea1e5c357492a85a2e67fbba0ee4bd217ee"
+        },
+        {
+          "path": "panels/tree/transient_reference.py",
+          "bytes": 9814,
+          "sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+          "git_blob_sha1": "a97e544ef71c4530ae34ed08f981cd59e7283179"
+        },
+        {
+          "path": "panels/tree/tree_entropy_control.py",
+          "bytes": 17103,
+          "sha256": "6b531029170c183b4517bcaa32fd6e4db59d318a6a2554918c2152319c1eb23f",
+          "git_blob_sha1": "3db5efe664d1d4e8529de11193057254e85c590f"
+        }
+      ],
+      "input_file_count": 13,
+      "input_bytes": 302989,
+      "input_manifest": {
+        "path": "panels/tree/MANIFEST.json",
+        "bytes": 3941,
+        "sha256": "dd4649970910ac3c7079ea7d268f182eacccf91e05d817ad9eb1d58034a2e909",
+        "git_blob_sha1": "993c7123d05fa42c6e6fdbe9c123afd5b26e09a5"
+      },
+      "protocol": {
+        "path": "panels/tree/PROTOCOL.json",
+        "bytes": 6105,
+        "sha256": "e34d8a9a710f823f57b204a19e42ddd981b34bd6e04d44591b5a92685ff3ff80",
+        "git_blob_sha1": "4cd29976fcf8c90b1953575a2bc86a6beb28aaa2"
+      },
+      "driver": {
+        "path": "panels/tree/qualify_tree_control.py",
+        "bytes": 29069,
+        "sha256": "d2323c7269e2991f8a96c74381d6133c900846cd25cb2d1446d5a3d770f73440",
+        "git_blob_sha1": "cad78ea1e5c357492a85a2e67fbba0ee4bd217ee"
+      },
+      "predecessor_manifest_sha256": "acadfee1c29d64a042db0683bb945482860008442ef95609072cc019631b502a",
+      "predecessor_protocol_sha256": "b6f98569c4d138f36281e7c7c81ad203b9b588aa588c78d2bd40d808c316937b",
+      "predecessor_result_sha256": "be4f7e4aeeb3b124fd8978fc312f345b21319ea69bb9e0d69a2bfe2f2210de5e",
+      "predecessor_result_bytes": 9088182,
+      "predecessor_check_count": 49755,
+      "predecessor_case_count": 21,
+      "predecessor_guard_count": 33,
+      "predecessor_science_wall_seconds": 27.816744464000294,
+      "predecessor_raw_output_bytes": 18304079,
+      "changed_files": [
+        "MANIFEST.json",
+        "PROTOCOL.json",
+        "transient_reference.py"
+      ],
+      "byte_identical_files": [
+        "API_SCHEMA.json",
+        "CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "count_potential.py",
+        "coupled_direct_reference.py",
+        "coupled_entropy_control.py",
+        "entropy_control.py",
+        "independent_tree_reference.py",
+        "qualify_tree_control.py",
+        "tree_entropy_control.py"
+      ],
+      "exact_json_field_changes": {
+        "MANIFEST.json": [
+          {
+            "pointer": "/common_core_compatibility_revision",
+            "operation": "added",
+            "after": {
+              "revision": "hcsn-common-core-compatibility-v1",
+              "prepared_before_execution": true,
+              "scientific_dispatches": 0,
+              "predecessor_input_manifest_sha256": "acadfee1c29d64a042db0683bb945482860008442ef95609072cc019631b502a",
+              "predecessor_protocol_sha256": "b6f98569c4d138f36281e7c7c81ad203b9b588aa588c78d2bd40d808c316937b",
+              "predecessor_full_qualification_result_sha256": "be4f7e4aeeb3b124fd8978fc312f345b21319ea69bb9e0d69a2bfe2f2210de5e",
+              "predecessor_full_qualification_check_count": 49755,
+              "old_core_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+              "new_core_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+              "core_origin_commit": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+              "all_candidate_driver_reference_case_api_bytes_unchanged": true,
+              "all_mathematical_gates_unchanged": true,
+              "prior_review_and_result_fields_are_historical_not_new_core_acceptance": true,
+              "provider": "local_workspace_cpu_fallback_pending_parent_review",
+              "automatic_scientific_retry": false
+            }
+          },
+          {
+            "pointer": "/files/0/bytes",
+            "operation": "changed",
+            "before": 9402,
+            "after": 9814
+          },
+          {
+            "pointer": "/files/0/sha256",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          },
+          {
+            "pointer": "/files/11/sha256",
+            "operation": "changed",
+            "before": "b6f98569c4d138f36281e7c7c81ad203b9b588aa588c78d2bd40d808c316937b",
+            "after": "e34d8a9a710f823f57b204a19e42ddd981b34bd6e04d44591b5a92685ff3ff80"
+          }
+        ],
+        "PROTOCOL.json": [
+          {
+            "pointer": "/source_hashes/core",
+            "operation": "changed",
+            "before": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+            "after": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+          }
+        ]
+      },
+      "static_verification": {
+        "original_complete_input_set_matches_old_manifest": true,
+        "new_complete_input_set_matches_new_manifest": true,
+        "driver_syntax_ast_parse_only": true,
+        "all_noncore_source_case_reference_api_bytes_identical": true,
+        "all_nonidentity_mathematical_protocol_fields_identical": true,
+        "new_core_bytes_identical_across_panels": true,
+        "model_imports": 0,
+        "scientific_dispatches": 0
+      },
+      "command": [
+        "python3",
+        "-B",
+        "qualify_tree_control.py",
+        "--manifest",
+        "MANIFEST.json",
+        "--output-dir",
+        "scientific_result"
+      ]
+    }
+  ],
+  "input_diff_manifest": {
+    "path": "INPUT_DIFFS.json",
+    "bytes": 16755,
+    "sha256": "b669ee83df81c3b3878111a667142dca369ae559361cce1ba2295e83318ce4e1",
+    "git_blob_sha1": "9f715971aeb96be97f88290efbb06b5913c60fcd"
+  },
+  "cloud_recovery_status": {
+    "path": "CLOUD_RECOVERY_STATUS.json",
+    "bytes": 2389,
+    "sha256": "5bc89aaf161a3a5051cacfc6ca2d0cb382d0ce42786692ae3de6daa9cef6d764",
+    "git_blob_sha1": "89fcf798e426cffac2523d52fd27de699da71068"
+  },
+  "safety_scope": {
+    "old_69_file_coupled_stage_untouched": true,
+    "main_core_not_overwritten": true,
+    "old_results_not_modified": true,
+    "old_entropy_cloud_request_paused": true,
+    "unrelated_arbitrary_prior_unknown_unchanged": true,
+    "no_git_writes": true,
+    "no_resource_allocations": true,
+    "preparation_output_budget_bytes": 100000000
+  },
+  "limitations": [
+    "Only original complete finite panels are frozen here; no uniform floating-point guarantee.",
+    "No new support-at-release boundary panels or owner/native/real-task success claim.",
+    "A successful connection read does not establish current provider capacity."
+  ]
+}

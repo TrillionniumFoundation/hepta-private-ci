@@ -1,0 +1,29 @@
+--- original_r1/generate_reference.py
++++ candidate_r2/generate_reference.py
+@@ -39,7 +39,7 @@
+     def op(self, op, args=(), typ=None, **attrs):
+         self.counter += 1
+         value = 'v' + str(self.counter)
+-        prefix = '' if typ is None else value + ':' + typ + ' = '
++        prefix = '_ = ' if typ is None else value + ':' + typ + ' = '
+         self.lines.append('  ' + prefix + op + '(' + ','.join(args) + ')' +
+                           (' ' + json.dumps(attrs, separators=(',', ':')) if attrs else ''))
+         if typ is not None:
+@@ -432,7 +432,7 @@
+     scalar=raw.decode('ascii').split('\n',2)[2]
+     # Core explicit exports are scalar-only. The closed native byte manifest,
+     # not the Core scalar-export declaration, exposes the two borrowed entries.
+-    head='hia-asm.v1 hepta.hia.program.v9 gaussian_fixed_pairwise_r1\n'
++    head='hia-asm.v1 hepta.hia.program.v9 gaussian_fixed_pairwise_r2\n'
+     return head+scalar+'\n'+division()+pairwise()+scan_range()+equal_words()+copy_within()+copy_words()+prediction()+model_valid()+seed()+step()
+ 
+ 
+@@ -440,7 +440,7 @@
+     text=render()
+     destination=ROOT/'hia_binary64_gaussian_pairwise_reference.hepta'
+     destination.write_text(text,encoding='ascii')
+-    result={'schema':'gaussian-pairwise.source-materialization.r1',
++    result={'schema':'gaussian-pairwise.source-materialization.r2',
+             'source_bytes':len(text.encode('ascii')),'source_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),
+             'official_parse_calls':0,'compiler_calls':0,'core_vm_calls':0,'native_calls':0,
+             'note':'Source rendering only; no correctness or refinement qualification.'}

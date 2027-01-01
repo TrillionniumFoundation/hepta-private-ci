@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.phase-sensitivity.proof-evidence.v1",
+  "baseline": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+  "files": [
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_SENSITIVITY_REVIEW_ZH.md",
+      "bytes": 13234,
+      "sha256": "3bcda203b210b8d9f8ec6e2d53e2b6c636f956adeed07772aae47961a400972f"
+    },
+    {
+      "path": "research/cell_event_confluence_20270101/phase_sensitivity_reference.py",
+      "bytes": 7072,
+      "sha256": "d7b9c8c2ca73eea5b055766ee8799ab2b4dab4c5d178f46e784d155b88d55124"
+    },
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_SENSITIVITY_REFERENCE.json",
+      "bytes": 5945,
+      "sha256": "5a14bc42007dec15c14f45ea2496fa14de5a4ef30c4df6603ce82ae003013ef5"
+    },
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_SENSITIVITY_SOURCE.json",
+      "bytes": 1274,
+      "sha256": "cbc60e6966eb075e217b2326fa5330051f88d1ca9cf4b5f4497fa89a35131aac"
+    }
+  ],
+  "reference_execution": {
+    "command": [
+      "python",
+      "research/cell_event_confluence_20270101/phase_sensitivity_reference.py"
+    ],
+    "exit_code": 0,
+    "invocations": 1,
+    "scope": "one fixed legal model, one reachable prior pair; exact Taylor32 and source-order binary64 reference only"
+  },
+  "claim": "No uniform strict one-step TV contraction over all legal Phase models and reachable posterior states under a common next event. Long-time, multistep, other-metric and network stability are not disproved or certified.",
+  "peer_review": {
+    "scope": "sign of the explicit likelihood; zero-elapsed TV; M/m Bayes bound; positive-time perturbation logic",
+    "additional_executions": 0,
+    "note": "Rust first-event elapsed is zero; uniform is also stationary for the circular propagation."
+  }
+}

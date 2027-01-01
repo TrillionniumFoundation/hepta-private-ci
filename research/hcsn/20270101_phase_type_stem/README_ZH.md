@@ -15,6 +15,10 @@
 - [固定快照全部 199 模块的逐项研究索引](MODULE_AUDIT_INDEX_ZH.md)
 - [主线历史合并后至 201 模块的增量核查](POST_MERGE_REVIEW_ZH.md)
 - [分裂后证据融合、共同历史与时间传播](FUSION_CONTRACT_ZH.md)
+- [父与两个子代的实际新进程恢复](evidence/rust_phase_parent_process_ci_v2/README_ZH.md)
+- [可忽略自适应采样的证明与观察API边界](gamma_adaptive_sampling_v1/PROOF_ZH.md)
+- [forecast/readout分化的现有接口边界](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)
+- [严格Gamma入口、Gaussian编译失败与NDU控制的固定增量](LATEST_FINITE_INCREMENT_REVIEW_ZH.md)
 - [审计期间新合入的主线研究](MAIN_DELTA_REVIEW_ZH.md)
 - [独立架构分支、手机 GPU/NPU 与多模态补查](BRANCH_ARCHITECTURE_REVIEW_ZH.md)
 - [WeightCode、Spec2Weights、HAR 与 HiEdit 文献补充](LITERATURE_UPDATE_ZH.md)
@@ -142,7 +146,7 @@ v1 原始记录保留；v2 使用新源码身份。`runtime_id` 只绑定模型�
 | 工作 | 当前状态 | 完成条件 |
 | --- | --- | --- |
 | 已知律直接赋权及连续相位贡献 | 本组件已验证 | 保留公开协议、强基线与真实参数消费 |
-| 正式 HCSN CellKernel | 有界 Phase profile、原 journal及同模型影子克隆已完成506项crate测试，新工作树fix/fmt成功 | 真实artifact／准入、校准、跨进程、权重分化与后继消费 |
+| 正式 HCSN CellKernel | 有界Phase原journal/clone已有506项历史门；父与两子新OS进程固定候选507通过/1跳过，fix/fmt成功 | 真实artifact／daemon准入、校准、不同权重分化与业务消费；整合main另有明确资格边界 |
 | 原始多模态 Encoder | 尚未由本次构权建立 | 从实际像素／语音／文本取得任务语义，独立验证 |
 | 多模态 Decoder 与器官 | 尚未建立通用输出能力 | 真实文本／图像／音视频 artifact 和任务完成指标 |
 | 未知世界与模型失配 | 任务面板采用已知律；另有声明先验族内Gamma完整后验原型 | 先验外失配、非平稳性、相关噪声和实际费用下评价 |

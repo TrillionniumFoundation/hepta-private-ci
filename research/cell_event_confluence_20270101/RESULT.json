@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.cell.event-confluence-exploration.v1",
+  "scope": "finite rational toy models; immutable declared factors; fixed action/model history",
+  "agentd_qualified": false,
+  "native_hia_executed": false,
+  "rsi_demonstrated": false,
+  "confluence": {
+    "unique_arrival_orders": 180,
+    "prefix_oracle_checks": 1080,
+    "duplicate_noops": 360,
+    "split_merge_orders": 6,
+    "posterior": [
+      "1516/2885",
+      "1369/2885"
+    ],
+    "conflict_rejected": true
+  },
+  "shared_ancestor_counterexample": {
+    "correct": [
+      "9/10",
+      "1/10"
+    ],
+    "invented_child_origin": [
+      "81/82",
+      "1/82"
+    ],
+    "total_variation_error": "18/205"
+  },
+  "late_retiming_counterexample": {
+    "chronological_replay": [
+      "1/10",
+      "9/10"
+    ],
+    "arrival_time_reinterpretation": [
+      "9/10",
+      "1/10"
+    ],
+    "total_variation_error": "4/5"
+  },
+  "checkpoint_insufficiency": {
+    "same_checkpoint": [
+      "1/2",
+      "1/2",
+      "0"
+    ],
+    "history_a_correct_result": [
+      "189/250",
+      "61/250",
+      "0"
+    ],
+    "history_b_correct_result": [
+      "141/250",
+      "109/250",
+      "0"
+    ],
+    "total_variation_difference": "24/125"
+  },
+  "bounded_missing_factor": {
+    "grid_checks": 165,
+    "sharp_cases": [
+      {
+        "likelihood_ratio": "1",
+        "bound": "0",
+        "prior": [
+          "1/2",
+          "1/2"
+        ],
+        "posterior": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "likelihood_ratio": "4",
+        "bound": "1/3",
+        "prior": [
+          "2/3",
+          "1/3"
+        ],
+        "posterior": [
+          "1/3",
+          "2/3"
+        ]
+      },
+      {
+        "likelihood_ratio": "9",
+        "bound": "1/2",
+        "prior": [
+          "3/4",
+          "1/4"
+        ],
+        "posterior": [
+          "1/4",
+          "3/4"
+        ]
+      },
+      {
+        "likelihood_ratio": "16",
+        "bound": "3/5",
+        "prior": [
+          "4/5",
+          "1/5"
+        ],
+        "posterior": [
+          "1/5",
+          "4/5"
+        ]
+      },
+      {
+        "likelihood_ratio": "25",
+        "bound": "2/3",
+        "prior": [
+          "5/6",
+          "1/6"
+        ],
+        "posterior": [
+          "1/6",
+          "5/6"
+        ]
+      }
+    ]
+  },
+  "existing_gain_envelope_composition": {
+    "traces": 64,
+    "event_checks": 1536,
+    "q": "1/2",
+    "beta": "1/4",
+    "posterior_tv_bound": "1/2",
+    "per_update_forcing": "1/8",
+    "steady_radius": "1/4",
+    "B": 2,
+    "D": 1,
+    "peak_observed_to_bound_ratio": "1"
+  }
+}
