@@ -31,7 +31,7 @@
 
 ## 原件和边界
 
-[ROOT_COMPLETION_SUMMARY_V1.json](ROOT_COMPLETION_SUMMARY_V1.json)保留实际拥有者、cost、核心trace和原件身份；[ROOT_POSTCHECK_V1.json](ROOT_POSTCHECK_V1.json)保留Root独立完整token核对。原OP、全部科学成员及ZIP正按完整字节交付，交付清单单独记录其Git覆盖，不将尚未上传的文件写为已推送。
+[ROOT_COMPLETION_SUMMARY_V1.json](ROOT_COMPLETION_SUMMARY_V1.json)保留实际拥有者、cost、核心trace和原件身份；[ROOT_POSTCHECK_V1.json](ROOT_POSTCHECK_V1.json)保留Root独立完整token核对。原OP、31个完整ZIP成员及8080791 B原ZIP已列入本次Git交付；[字节交付说明](BYTE_RETENTION_V1_ZH.md)、[完整清单](RAW_BYTES_MANIFEST_V1.json)与[分段传输记录](BYTE_TRANSFER_LEDGER_V1.json)记录覆盖。ZIP原字节已重组并核SHA、CRC与全部成员；Git blob创建返回的对象身份一致。完整ZIP远端body回读尚未完成，这与源字节完整性及已全文回读的UTF8原件分开记录。
 
 完整ZIP SHA256为cb6137b0fd972b29225309b134f96b0f57ff8371e0591100f3ccb8977710de26；OP为27696 B / 7649cc6909309751bf10cd394f8b5108539f6a18c2b4f89227d5103d9fbb8983。
 

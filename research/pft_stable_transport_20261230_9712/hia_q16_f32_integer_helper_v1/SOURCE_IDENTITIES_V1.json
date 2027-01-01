@@ -1,0 +1,111 @@
+{
+  "schema": "pft.q16.source-identities.v1",
+  "sources": [
+    {
+      "role": "registry",
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_opcodes.py",
+      "git_blob": "16dd0f0eb9c7d69cc0bbccc64ec28d4d85f58cf5",
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_opcodes.py",
+      "read_coverage": [
+        "151-198 opcode names/types/attrs/effects",
+        "228-261 literal and instruction contracts",
+        "265-309 actual JSON authoring fields"
+      ],
+      "full_bytes_retrieved": true,
+      "whole_file_mathematical_review": false
+    },
+    {
+      "role": "scalar_checker",
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_safe_core.py",
+      "git_blob": "e62d8129074ca80572cb45eb6adcaef41a7e3506",
+      "bytes": 57903,
+      "sha256": "fbe0eaafdbfb7a7e17d0460105d8db07f55dbeb7d594a320dcb6b824f9e51b78",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_safe_core.py",
+      "read_coverage": [
+        "63-84 unsigned types/closed opcode whitelist/resource counts",
+        "241-327 scalar-call profile and expansion accounting"
+      ],
+      "full_bytes_retrieved": true,
+      "whole_file_mathematical_review": false
+    },
+    {
+      "role": "runtime_semantics",
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_program_runtime.py",
+      "git_blob": "fc63fc236a4cbf56e4445c6b7e14ffc5e08feae4",
+      "bytes": 30899,
+      "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_program_runtime.py",
+      "read_coverage": [
+        "213-265 wrap, shift-count behavior, compare, select"
+      ],
+      "full_bytes_retrieved": true,
+      "whole_file_mathematical_review": false
+    },
+    {
+      "role": "schema",
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+      "path": "hepta/hia_schema.py",
+      "git_blob": "3454d218e6d7a6bf0e2c3819f0ff750a4e53f16b",
+      "bytes": 5793,
+      "sha256": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/2c9b23acfc4d25293797acc22221b1cf0e3e443c/hepta/hia_schema.py",
+      "read_coverage": [
+        "Fixed schema names and PRIMITIVE_PROFILES metadata only"
+      ],
+      "full_bytes_retrieved": true,
+      "whole_file_mathematical_review": false
+    },
+    {
+      "role": "registry_runtime_snapshot",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "e8ae5b5fd2dbf8ced7c7a443581cf4556198efed",
+      "path": "hia/authoring/public_hia_service_current/hepta/hia_opcodes.py",
+      "git_blob": "16dd0f0eb9c7d69cc0bbccc64ec28d4d85f58cf5",
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+      "same_bytes_as_registry": true,
+      "live_hia_service_identity_observed": false
+    },
+    {
+      "role": "actual_json_call_example",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "662f99191c5589f05f67a6958355150452bdb1d1",
+      "path": "research/pft_stable_transport_20261230_9712/native_integer_and_rounding_v2/hia_exact_integer/COMPARE_U32_PRODUCTS.core.json",
+      "git_blob": "93baf065890f797f911d304e270fcdcf640c2b6f",
+      "bytes": 1910,
+      "sha256": "f60991c05edb13695f8440b658a12f025afeb248984072c97ae8e3e04be9cd33",
+      "read_coverage": "Complete JSON; only syntax/call wiring reused. Old proof/native results not transferred."
+    },
+    {
+      "role": "checked_shift_authoring_example",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "662f99191c5589f05f67a6958355150452bdb1d1",
+      "path": "research/pft_stable_transport_20261230_9712/unit_margin_core_authoring_v1/UNIT_MARGIN_F32.core.json",
+      "git_blob": "3238cbc7899298dd29e2276df83287b2c33c2d28",
+      "bytes": 7231,
+      "sha256": "10d468740291025b8175175c95c4f0e68c6d2de7947d7e18800eb51730209500",
+      "read_coverage": "Complete JSON and README; prior authoring only, not an admitted/native shift example."
+    }
+  ],
+  "source_tree_metadata_not_full_review": true,
+  "live_H_calls": 0,
+  "compile_or_execution_calls": 0,
+  "read_only_errors_preserved": [
+    "One recursive runtime tree read returned Transport closed; later bounded subtree metadata read succeeded.",
+    "Encoded slash branch fetch was rejected INVALID_ARGUMENT; fixed published commit was used instead."
+  ],
+  "local_metadata_read": {
+    "rg_files_only": true,
+    "scientific_code_imported": false,
+    "model_or_arrays_read": false
+  }
+}

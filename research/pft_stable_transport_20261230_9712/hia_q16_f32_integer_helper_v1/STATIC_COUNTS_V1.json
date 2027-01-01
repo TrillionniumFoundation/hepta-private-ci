@@ -1,0 +1,44 @@
+{
+  "schema": "pft.q16.static-operation-counts.v1",
+  "functions": 2,
+  "blocks": 2,
+  "explicit_exports": 1,
+  "source_operations": 42,
+  "source_per_function": {
+    "q16_bounded_magnitude": 30,
+    "f32_q16_rne_bits": 12
+  },
+  "source_call_sites": 1,
+  "checker_expanded_noncall_operations": 41,
+  "expanded_calls": 1,
+  "expanded_operations_including_calls": 42,
+  "returns_per_entry_invocation": 2,
+  "opcode_histogram": {
+    "bit.and": 4,
+    "bool.and": 1,
+    "bool.or": 1,
+    "call": 1,
+    "compare.eq": 1,
+    "compare.ge": 1,
+    "compare.gt": 1,
+    "compare.le": 1,
+    "compare.lt": 2,
+    "compare.ne": 1,
+    "const": 11,
+    "int.add.wrap": 3,
+    "int.shl.checked": 2,
+    "int.shr.checked": 2,
+    "int.sub.wrap": 4,
+    "select": 6
+  },
+  "registry_source_checked": true,
+  "scalar_call_budget_satisfied": true,
+  "scalar_call_allowed_opcode_gate_satisfied": false,
+  "excluded_from_current_scalar_call_whitelist": [
+    "int.shl.checked",
+    "int.shr.checked"
+  ],
+  "HIA_admission_calls": 0,
+  "HIA_compilation_calls": 0,
+  "core_or_native_invocations": 0
+}

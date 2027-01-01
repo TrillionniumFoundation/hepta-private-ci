@@ -1,0 +1,75 @@
+{
+  "schema": "pft.retention64.normal-collection.public.v1",
+  "request_id": "pft971240-joint76-retention64-colab-v1",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "source_sha256": "8a8282de407e2045bff5e0cd7702fefd50a4d38f317c62ad65184942e70b0220",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "normal_execute_submit_attempts": 1,
+  "cloud_execution_stopped": true,
+  "release_confirmed": true,
+  "release_phase": "released",
+  "expected_artifacts": [
+    "pft971240_joint76_retention64_v1/OPERATOR_RESULT.json",
+    "pft971240_joint76_retention64_v1/RESULTS_ARCHIVE.zip"
+  ],
+  "artifacts": [
+    {
+      "name": "pft971240_joint76_retention64_v1/OPERATOR_RESULT.json",
+      "bytes": 12988,
+      "sha256": "33aa1795d08f687c6b056c32c38ec416834d9148109ee60d9d7c1091c9fec3ce"
+    },
+    {
+      "name": "pft971240_joint76_retention64_v1/RESULTS_ARCHIVE.zip",
+      "bytes": 26850365,
+      "sha256": "1c908c6393934978ee0b18d0d3be9ee722f6442444a39f8ca2afed814f1db4c8"
+    }
+  ],
+  "logs": {
+    "stderr": {
+      "bytes": 0,
+      "complete": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 37555,
+      "complete": true,
+      "sha256": "7d98364e566b26f2672c8326edc35e7bdd8213c27377ebb51fd9073f030ac533"
+    }
+  },
+  "missing_expected_artifacts": [],
+  "scientific_completed": true,
+  "retention_gate_passed": false,
+  "scientific_status": "completed_negative",
+  "forward_counts": {
+    "attempted": 128,
+    "invoked": 128,
+    "invoked_input_positions": 1792,
+    "native_schema_validated": 128,
+    "reserved_input_positions": 1792,
+    "returned": 128,
+    "returned_input_positions": 1792,
+    "validated_input_positions": 1792
+  },
+  "parent_restored_bitwise": true,
+  "private_controller_identity_fields_omitted": [
+    "account",
+    "account_identity_sha256",
+    "endpoint",
+    "session_id",
+    "kernel_id",
+    "cloud_job_id",
+    "remote paths"
+  ],
+  "full_original_controller_receipt_sha256": "8caf9e288eae1efd9030269f01678093896795e59785c4ec2db0baa5067140b7"
+}

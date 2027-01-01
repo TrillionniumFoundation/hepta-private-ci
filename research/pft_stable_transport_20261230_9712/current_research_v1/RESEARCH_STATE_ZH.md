@@ -1,75 +1,68 @@
-# 当前研究状态：native88、整数 Cell 与四块合并已通过
+# 当前研究状态：全局新64保持失败；固定Cell门控进入检验
 
-## 当前最重要结果
+## 最新结论
 
-固定 joint76 F32 候选已通过正常 HeptaRuntime Colab 真实模型验证：12/12 teacher margin≥1，两组各32保护通过，4/4递归生成正确到EOS。最小margin为1048783/1048576；两组保护最大分数变化均为9/2097152，低于原1/5000。
+原冻结的HeptaRuntime Colab新64实验已完整完成并正常COLLECTED、释放资源。128/128真实前向、1792个输入位置全部验证，完整父参数恢复；科学终态completed_negative：严格三行分数保护0/64，argmax保持63/64，共同门0/64。原候选、文本、阈值及源码未变。每样本最大三行变化约0.632至10.996，明显超过1/5000。
 
-88/88前向完整返回并验证，680个输入位置，88次hidden逐位相同，仅lm_head.weight条目改变，完整76参数父状态恢复。完整科学子进程CPU19.244355秒、wall25.183856秒、峰值RSS593412 KiB；费用范围和重叠关系见实际报告。正常状态COLLECTED，Colab停止且资源released，无缺失预期产物。
+[完整结果与成本](../joint76_new_retention64_actual_v1/ACTUAL_RESULTS_V1_ZH.md)、[原科学JSON](../retention64_gate_inputs_v1/original/RETENTION64_RESULTS.json)、[正常收取](../joint76_new_retention64_actual_v1/NORMAL_COLLECTION_PUBLIC_V1.json)和[原记录核查](../joint76_new_retention64_actual_v1/ROOT_POSTCHECK_V1.json)。原27MB完整archive已正常收取；Git逐件交付状态以其独立清单为准。
 
-[实际结果与完整原件](../joint76_native_actual_v1/ACTUAL_RESULTS_V1_ZH.md)；[逐次前向](../joint76_native_actual_v1/archive/native/science/FORWARD_EVENTS.jsonl)；[原科学JSON](../joint76_native_actual_v1/archive/native/science/JOINT_NATIVE_RESULTS.json)；[正常收取记录](../joint76_native_actual_v1/NORMAL_COLLECTION_PUBLIC_V1.json)。
+这和原native88的正面结果共同限定了方法当前达到的范围：一个固定全局头编辑可以满足设计点，却没有在这64条新输入上保持原严格门。现在检验先前已封存的局部Cell选择规则，继续保留全局候选的失败结果。
 
-四份完整捕获 NPZ 共17,754,984 B已逐件核对原SHA并补齐Git；[数组交付记录](../joint76_native_actual_v1/RAW_ARRAY_DELIVERY_V1_ZH.md)与[结果图](../joint76_native_actual_v1/figures/Native88_Recorded_Results_V1.png)同时保留。
+## 已实际完成的数值链
 
-本次没有backprop、optimizer、新solve、新候选或旧模型前向重放。原21科学源、原候选1536 B和原阈值不变。可选rho=1/512候选已暂停，保留未执行身份。
+[原native88](../joint76_native_actual_v1/ACTUAL_RESULTS_V1_ZH.md)：12/12 teacher margin≥1，最小1048783/1048576；两组各32保护通过，最大变化均9/2097152；4/4递归到EOS。88/88前向、680输入位置，完整父76参数恢复。child CPU19.244355秒、wall25.183856秒、RSS593412KiB。四完整NPZ共17754984B已交Git并逐件完整body回读。旧64保护是已暴露开发点，不能写成新盲测。
 
-## 原目标的可解边界
+共同头解为精确rank76/228等式，384词F32；Householder数值候选与精确RNE逐词相同。原h≤128保护充分门0/192、teacher单位margin充分门0/12保留，真实native通过不改写它们。h=8算术界仍依赖真实点积图。
 
-有限token输入/输出一般不能唯一确定历史全权重。已有可辨识性反例、固定头共同Gramian构造与真实模型实验把条件说清：父模型、hidden、编辑范围、目标/保护及metric给定后，可以构造一个可用的最小编辑代表。FBSDE正向过程唯一不等于未知系数反演唯一。
+[Physical4实际](../joint76_physical4_local_v1r1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)：唯一1prepare、4generate、1merge全部完成；228精确零残差、384候选有理数及能量与原共同见证相同。child CPU11.259702秒、wall11.851640517秒、RSS28064KiB。完整OP、31个ZIP成员与原8080791B ZIP已纳入本次交付；ZIP远端body回读未完成，源字节/成员/CRC及UTF8回读分别记录。
 
-已完成的实际链条包括精确rank76/228等式共同解、384词F32转换、数值Householder候选与精确RNE逐词一致、条件算术界、正常真实native88以及完整父恢复。原h≤128保护充分门0/192与teacher单位margin充分门0/12保留；真实结果通过不改写这些保守充分界。h=8证明仍要求对应实际点积图合同。
+Physical4是本地单科学进程四坐标块，不是四运营商。四reply共3314404B，common590479B，packets81420B；common四次单播加双向payload为5757740B，比最终1536B F32行补丁大得多。固定分解正确性已经闭合，通信和分布运行效率仍须实测。
 
-## 持续编辑的新证明
+## Cell门控：构造与独立复核均通过
 
-[完整稿](../continual_capacity_rank76_v1/CONTINUAL_CAPACITY_AND_INCREMENTAL_CELL_CONDITIONS_V1_ZH.md)及[Root独立审阅](../continual_capacity_rank76_v1/ROOT_INDEPENDENT_REVIEW_V1_ZH.md)。
+[实际构造](../cell_gated_parameter_field_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)与[独立数值复核](../cell_gate_independent_local_v1/INDEPENDENT_ACTUAL_REPORT_V1_ZH.md)均完整留存。
 
-在全部76列精确保持这一较强合同下，当前128维三行头有52个特征自由方向、156个实参数自由度。新增F的投影创新Z=ΠF，S=ZᵀZ；目标残差R可达当且仅当R ker(S)=0，最小新增量为RS†Zᵀ。不可达时给出完整物理零向量矛盾。条件数/能量、F32旧自由分量、共同Cell乘子、陈旧误差和部分提交反例均已证明。
+规则先于新64揭盲封存在6b3a5c9a：S=65536、B=256，12个teacher整数中心、64个旧保护，D_i为最小平方距离，R_i=floor(D_i/4)。命中任一闭球只选择一次同一个W1，否则W0；非法新query退回父头，非法旧锚点拒绝构造。这个参数场是模型结构扩展，不等同于一个全局线性head。
 
-该维数不是任务数，也不是实际容差与margin可行域的终身上限。当前每Cell96词，而某共同系数表示须3m+228个数；去中心化效率不能仅由分解公式推断。
+生产V8实际量化9728词、768个完整距离、12个正D_i和R_i；7776B body SHA256为61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744。366ms为Date.now观察，CPU/RSS未知。生产构造没有运行76次额外query。
 
-## 仍在推进的具体 blocker
+独立CPython使用所有F32统一2^-149尺度与固定2^133除数，实现不同的ties-even计算；9728词、1536中心、768距离、12最小值/半径及7776B体全部匹配。另实际执行76个query，teacher12/12选W1，保护64/64选W0；该额外query成本与构造复核分开。原件与完整source均留存。
 
-| 工作 | 已有证据 | 剩余步骤 |
+新64原父hidden为32768B，SHA989b2ad15f71bb45c96cbba3733e0495936811d71e84fffbbb18b794da0d7596，64对候选hidden逐字相同。下一步按同一body重放并保存64条路由/完整选择字节；在取得原执行证据前不预写门控保持通过。离线字节选择与真实模型hook接线分别验收。
+
+## FBSDE反演的理论结论
+
+[非退化耦合反例](../nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md)及[独立审阅](../nondegenerate_fbsde_independent_peer_v1/STATIC_REVIEW_V1_ZH.md)已完成。取sigma>0、0<alpha<1/T：
+dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方可积解；所有零积分扰动theta+c h仍保持相同XT、整条Y/Z及端点分布。有限网格的中间观察也可留下无限维核。
+
+因此两个端点一般唯一恢复历史全参数是被反例否定的命题，不是增加算力即可填完的证明空白。可继续构造的是给定父reference、metric、编辑支持及目标/保护约束后的代表；它与恢复历史唯一真值是不同问题。14M模型上的条件性构造不能直接称为大规模模型已解决。
+
+[持续编辑的可达性](../continual_capacity_rank76_v1/CONTINUAL_CAPACITY_AND_INCREMENTAL_CELL_CONDITIONS_V1_ZH.md)给出Z=ΠF、S=ZᵀZ及R ker(S)=0充要条件，最小新增量RS†Zᵀ。精确保持76列时128维三行头有52特征方向、156实自由度；这不是终身任务数。能量、F32旧自由分量、陈旧版本误差与部分提交反例均保留。
+
+## HIA的具体进展
+
+[Q16原Core与数学映射](../hia_q16_f32_integer_helper_v1/THEORY_AND_SOURCE_MAPPING_V1_ZH.md)已实现有限F32位模式到有号Q16整数的42-op程序，包含全部异常值及非法输入sentinel处理。原Core只用整数、比较、select和checked shift，不依赖FP舍入环境。
+
+[正常64词执行准备](../hia_q16_native64_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)及[Root审阅](../hia_q16_native64_prepared_v1/ROOT_ENTRY_REVIEW_V1_ZH.md)已就绪，按实际返回的普通direct合同进入有限参考/原生对照链。固定64词、0warmup、1repetition、1candidate；尚未将执行终态写入本状态。原unsigned scalar-call独立checker不包含shift的事实保持有效，未改白名单、effects或安装选择。
+
+这个helper给HIA一个具体可测的数值职责；它不是完整Cell gate、更不是整个Torch或大模型前向HIA实现。全部机器输入证明、真实模型接线和性能比较仍要各自完成。
+
+## 剩余系统工作
+
+| 目标 | 现有证据 | 具体剩余项 |
 | --- | --- | --- |
-| 当前候选真实行为 | 原四门全部通过，88前向与恢复完整 | 此固定实例已闭合；四份完整NPZ已补齐Git |
-| 新未用于设计输入 | 新64文本、排重、128次配对调用源码已冻结并独立审阅；尚无新结果 | HeptaRuntime恢复后按原计划执行，保存完整词表原件与原阈值 |
-| 物理Cell数值合并 | 4/4完整响应、228精确零残差、384候选有理数与原解相同，真实wait4成本完整 | 此固定数值分解已闭合；多运营商执行、消息压缩及owner原子接纳仍待接线 |
-| 活跃模型闭环 | Runtime有inactive存储与来源版本接口 | 独立Outcome、owner接受、完整切换、下一次正常使用及回滚 |
-| HIA数值执行 | Core/资源/借用/机器身份接口；定点opcode与backend审阅 | 与此浮点工作负载相符的数值原语/FP环境/完整机器图和性能 |
-| 跨来源跨任务质量 | 有限正面构造；既有HCSN两候选质量失败保留 | 新任务的真实收益、跨族保持和长期回归 |
-| 一般非线性参数场 | 条件性数学与事件桥实验 | 真实特征/导数/余项、观测合同及可达性 |
+| 固定全局候选满足旧编辑与保护 | native88真实通过；新64严格门失败 | 保留失败，检验冻结Cell规则与真实集成 |
+| Cell选择 | 生产与独立整数构造通过，旧76路由实际通过 | 新64离线选择、真实head前门控、目标持续触发与原父恢复 |
+| 去中心化数值合并 | 四块完整精确合并与消息字节已测 | 多主机运营、压缩/共同上下文成本、版本一致性与原子提交 |
+| 活跃模型闭环 | inactive存储、来源版本和有界读取接口 | 独立Outcome、owner接纳、完整切换、下次正常消费、失败回滚 |
+| HIA运行 | 42-op原Core与正常64词执行合同完成 | 实际终态、完整机器原件、全输入checker支持及实际gate调用 |
+| 跨来源持续质量 | 有限正面编辑、真实新64失败；HCSN既有两候选质量失败 | 独立任务收益、跨类别保持、长期容量和真实使用成本 |
+| 大规模非线性参数场 | 可达性/非可辨识性证明与小模型实例 | 特征稳定性、余项/事件/观测合同及真实大规模性能 |
 
-## 当前相关仓库审阅
+## 仓库审阅与执行历史
 
-[六仓固定提交增量报告](../current_repo_increment_review_v1/READONLY_INCREMENT_REVIEW_V1_ZH.md)列出14件直接全文、24件协作全文、1件定点覆盖，另有目录/commit/branch元数据。它没有把清单当源码全文，也没有把受API上限截断的跨分支compare称为全仓审完。
+[六仓固定提交增量审阅](../current_repo_increment_review_v1/READONLY_INCREMENT_REVIEW_V1_ZH.md)准确列出14件直接全文、24件协作全文、1件定点覆盖，以及元数据范围。未将目录清单、截断compare或部分文件读取称为全仓审完。HCSN的typed停止参数消费者、HeptaTorch预算失败及Chain来源接口事实保留；这里没有密码分析工作。
 
-HCSN已有固定观察律的typed停止参数消费者；多通道H/M缓存提供新目标值和全域Bellman再接受公式。HIA当前重新准入仍为READMITTED_UNEXECUTED；HeptaTorch有限功能通过但原CPU预算失败；Chain有模型来源/版本/有界读取接口，尚未接入本线完整数值merge。CI成功、cancelled与queued分别保留，定点观察不当部署资格。
+原H通道故障记录仍保留，随后正常通道恢复并完成本轮新64；故障时的UNKNOWN没有被改写成科学失败。Physical4原Colab准备未执行，本地R1只调整解释器门与四输入获取方式，原数学核心不变。旧322未知请求仍沿其原状态留存，不重启。
 
-## 新增：整数 Cell 参数场已实际构造
-
-[实际报告](../cell_gated_parameter_field_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)与完整原件已加入。旧12teacher及64保护隐藏锚点全部合法；9728词精确量化、768个完整距离、12个正D_i与R_i=floor(D_i/4)已实际计算。7776B数值体SHA为61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744，所有teacher选W1、保护选W0的整数分离成立。生产构造并未额外运行76query或gated-native模型。
-
-规则先于新64揭盲封存在6b3a5c9a；未使用新64输出。一次V8构造Date.now观察366ms，CPU/RSS未知；完整JSON保留所有距离、中心、半径、body和计数。原native88结果可在相同body/state/完整head求值图条件下继承，真实门控模型接线仍需执行。独立数值复算另记，不预写成功。
-
-## 新增：一般端点反演的数学结论
-
-[非退化耦合FBSDE完整证明](../nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md)取sigma>0、alpha>0的耦合系统dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。给定每个theta都有唯一平方可积解；任意零积分扰动theta+c h却保持同一XT、整条Y/Z和端点分布。有限网格中间观察仍可留下无限维核。
-
-因此“仅两个端点一般唯一恢复历史全参数”不能作为等待更多算力便可完成的命题。可继续解决的是固定reference、metric、编辑支持及行为约束后的代表构造；目前真实native与整数Cell实验属于这条路线。新证明的独立审阅会单独保存。
-
-## 执行通道与新准备
-
-[通道观察记录](../runtime_transport_incident_v1/STATUS_V1.json)保留H文件/进程/主机/能力查询内部错误，以及一度本地exec断线、随后metadata恢复。它不推断权限拒绝、源文件不存在或科学失败。原两个新Colab任务都没有新plan/execute调用；Physical4源staging结果仍unknown。
-
-原[Physical4 Colab准备](../joint76_physical4_colab_v1/)和[retention64准备](../joint76_new_retention64_v1r1/)完整保留。由于本地恢复，独立[Physical4 local R1](../joint76_physical4_local_v1r1/)仅改三处Python版本门、固定解释器和四输入获取方式，原数学核心/预算/1prepare4generate1merge不变，normal_profile_applied=false。只执行一次，保存完整响应及失败，不把本地结果写成云完成。
-
-## 新增：Physical4实际通过
-
-[实际报告](../joint76_physical4_local_v1r1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)记录唯一1prepare/4generate/1merge：四完整响应、228精确零残差、384候选与原见证相同，child exit0、完整wait4/双EOF、错误和清理错误均为空。Root另作完整token核对，未重复计算。
-
-child CPU11.259702秒、wall11.851640517秒、RSS28064KiB。四reply3314404B、common590479B、packets81420B；四次共同消息单播加双向payload共5757740B，仅为序列化量，不是实测跨机流量。完整ZIP8080791B，科学原件交付清单会单独标明Git覆盖。本地R1没有执行原Colab任务，也不是4个独立运营商。
-
-## 历史原件
-
-此前完整阶段状态保存在Git历史：[运输派发时点124db4fe](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/124db4fe7873d9b8df413923a548a34c358cf250/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)。此前论文接线、Cell逆编译、HCSN事件桥、Schur、存储F32、Laplace、teacher、归约深度、HIA审阅与reserve证明均保留各自源码/原始结果/独立审阅，没有删除失败或改写UNKNOWN。
-
-当前正文集中列最新状态，避免把已完成的native任务继续列为待执行。没有创建每小时续研任务；没有以一个长实验代替持续推导，也没有宣称全部系统blocker或连续二十小时工作已经完成。
+所有新源码、推导、正负结果、失败提取与独立复核按实际证据分批推Git。没有定时续研任务，没有用挂起长实验替代研究，也没有宣称系统全部blocker或连续二十小时已完成。

@@ -1,0 +1,29 @@
+{
+  "schema": "pft.cell-gate.independent-local.owning-receipt.v1",
+  "dispatch": {
+    "status": "dispatch_attempted",
+    "freeze_sha256": "c6fc8818efc76953fcfed729691dd64df44a0a7861c9a7275609ae18e6690b5c",
+    "command": "time -p /usr/bin/timeout -k 2s 35s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -B /workspace/scratch/9712401570d1/cell_gate_independent_local_v1/verify_cell_gate.py --inputs /workspace/scratch/9712401570d1/cell_gate_independent_local_v1 --freeze-sha c6fc8818efc76953fcfed729691dd64df44a0a7861c9a7275609ae18e6690b5c --out /workspace/scratch/9712401570d1/cell_gate_independent_local_v1/actual_v1"
+  },
+  "exec": {
+    "chunk_id": "da3ebc",
+    "wall_time_seconds": 0.324503313,
+    "exit_code": 0,
+    "original_token_count": 196,
+    "output": "{\"schema\":\"pft.cell-gate.independent-common-denominator-audit.v1\",\"accepted\":true,\"result\":{\"bytes\":144992,\"sha256\":\"1aa51ae1574997145711573e37077636e4befba27b8730fd3464e88a8a64faa8\"},\"checks\":{\"teacher_center_values_equal\":1536,\"construction_distances_equal\":768,\"radii_equal\":12,\"body_bytes_equal\":7776,\"teacher_queries_route_one\":12,\"protection_queries_route_zero\":64,\"protect_quantized_words_compared_to_production_output\":0,\"protect_quantized_words_independently_computed\":8192},\"cost\":{\"wall_seconds\":0.2544423260005715,\"process_user_seconds\":0.302984,\"process_system_seconds\":0.051866999999999996,\"max_rss_KiB\":14464,\"scope\":\"same process through post-identity reads; excludes final JSON encoding/write/fsync/stdout and process exit\"},\"errors\":[]}\nreal 0.37\nuser 0.31\nsys 0.05\n"
+  },
+  "metadata_preflight": {
+    "chunk_id": "5c47c2",
+    "wall_time_seconds": 0.130718371,
+    "exit_code": 0,
+    "original_token_count": 237,
+    "output": "{\"files\":[{\"name\":\"verify_cell_gate.py\",\"bytes\":19432,\"sha256\":\"5ccd13afb58065017c08bc722f4289f9ad2eb1933401147c712ddd29204a81c2\"},{\"name\":\"PROTOCOL_V1_ZH.md\",\"bytes\":2320,\"sha256\":\"af63816ebf1b57c2b3013ad3989c6352422a532142610f04db6af7dc24382501\"},{\"name\":\"SOURCE_INPUT_FREEZE_V1.json\",\"bytes\":1538,\"sha256\":\"c6fc8818efc76953fcfed729691dd64df44a0a7861c9a7275609ae18e6690b5c\"},{\"name\":\"AFFINE_INPUT.json\",\"bytes\":86463,\"sha256\":\"1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316\"},{\"name\":\"CONSTRUCTOR_ACTUAL.json\",\"bytes\":94744,\"sha256\":\"e0fc386041e637dd8dd4b6f6ec034a8e4a6d4ff0297873141713150c226273f6\"},{\"name\":\"RULES_V1.json\",\"bytes\":2391,\"sha256\":\"4d408add4bf6764dd6daeea5272c6fe1ca68f3900f3ee6f39b815ea152acad01\"},{\"name\":\"INPUT_IDENTITIES_V1.json\",\"bytes\":14501,\"sha256\":\"b90e6a16ac2c2a52c50eedeec90ebf9e0db13ebe2a0cf0ac3dbf71e4b5d956b2\"}],\"ast_only\":true,\"scientific_imports\":0,\"timeout_executable\":true,\"out_exists\":false}\n"
+  },
+  "actual_result": {
+    "bytes": 144992,
+    "sha256": "1aa51ae1574997145711573e37077636e4befba27b8730fd3464e88a8a64faa8"
+  },
+  "actual_attempts": 1,
+  "whole_process_rss_bytes": null,
+  "whole_process_time_scope": "Bash time -p over timeout and child; 0.01s resolution; stdout/stderr preserved in exec.output; not identical to internal same-process cutoff"
+}

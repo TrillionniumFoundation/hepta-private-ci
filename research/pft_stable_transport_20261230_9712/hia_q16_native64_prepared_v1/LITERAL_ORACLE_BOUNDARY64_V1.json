@@ -1,0 +1,271 @@
+{
+  "schema": "pft.q16.literal-boundary-roster.v1",
+  "construction": "hand-derived literal expectations, independently reviewed by /root/runtime_reconcile; no numerical core/oracle execution",
+  "order": "each nonnegative raw word followed immediately by sign-bit-set word",
+  "case_count": 64,
+  "legal_cases": 52,
+  "legal_zero_cases": 18,
+  "legal_nonzero_cases": 34,
+  "sentinel_cases": 12,
+  "sentinel_finite_out_of_domain": 4,
+  "sentinel_infinity": 2,
+  "sentinel_nan": 6,
+  "cases": [
+    {
+      "raw_hex": "00000000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "80000000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "00000001",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "80000001",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "00400000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "80400000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "007fffff",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "807fffff",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "00800000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "80800000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "00800001",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "80800001",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "36800000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "b6800000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "36ffffff",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "b6ffffff",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "37000000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "b7000000",
+      "expected_hex": "00000000"
+    },
+    {
+      "raw_hex": "37000001",
+      "expected_hex": "00000001"
+    },
+    {
+      "raw_hex": "b7000001",
+      "expected_hex": "ffffffff"
+    },
+    {
+      "raw_hex": "377fffff",
+      "expected_hex": "00000001"
+    },
+    {
+      "raw_hex": "b77fffff",
+      "expected_hex": "ffffffff"
+    },
+    {
+      "raw_hex": "37800000",
+      "expected_hex": "00000001"
+    },
+    {
+      "raw_hex": "b7800000",
+      "expected_hex": "ffffffff"
+    },
+    {
+      "raw_hex": "37bfffff",
+      "expected_hex": "00000001"
+    },
+    {
+      "raw_hex": "b7bfffff",
+      "expected_hex": "ffffffff"
+    },
+    {
+      "raw_hex": "37c00000",
+      "expected_hex": "00000002"
+    },
+    {
+      "raw_hex": "b7c00000",
+      "expected_hex": "fffffffe"
+    },
+    {
+      "raw_hex": "37c00001",
+      "expected_hex": "00000002"
+    },
+    {
+      "raw_hex": "b7c00001",
+      "expected_hex": "fffffffe"
+    },
+    {
+      "raw_hex": "381fffff",
+      "expected_hex": "00000002"
+    },
+    {
+      "raw_hex": "b81fffff",
+      "expected_hex": "fffffffe"
+    },
+    {
+      "raw_hex": "38200000",
+      "expected_hex": "00000002"
+    },
+    {
+      "raw_hex": "b8200000",
+      "expected_hex": "fffffffe"
+    },
+    {
+      "raw_hex": "38200001",
+      "expected_hex": "00000003"
+    },
+    {
+      "raw_hex": "b8200001",
+      "expected_hex": "fffffffd"
+    },
+    {
+      "raw_hex": "38600000",
+      "expected_hex": "00000004"
+    },
+    {
+      "raw_hex": "b8600000",
+      "expected_hex": "fffffffc"
+    },
+    {
+      "raw_hex": "3f7fffff",
+      "expected_hex": "00010000"
+    },
+    {
+      "raw_hex": "bf7fffff",
+      "expected_hex": "ffff0000"
+    },
+    {
+      "raw_hex": "3f800000",
+      "expected_hex": "00010000"
+    },
+    {
+      "raw_hex": "bf800000",
+      "expected_hex": "ffff0000"
+    },
+    {
+      "raw_hex": "3f800001",
+      "expected_hex": "00010000"
+    },
+    {
+      "raw_hex": "bf800001",
+      "expected_hex": "ffff0000"
+    },
+    {
+      "raw_hex": "3fc00000",
+      "expected_hex": "00018000"
+    },
+    {
+      "raw_hex": "bfc00000",
+      "expected_hex": "fffe8000"
+    },
+    {
+      "raw_hex": "437ffffe",
+      "expected_hex": "00fffffe"
+    },
+    {
+      "raw_hex": "c37ffffe",
+      "expected_hex": "ff000002"
+    },
+    {
+      "raw_hex": "437fffff",
+      "expected_hex": "00ffffff"
+    },
+    {
+      "raw_hex": "c37fffff",
+      "expected_hex": "ff000001"
+    },
+    {
+      "raw_hex": "43800000",
+      "expected_hex": "01000000"
+    },
+    {
+      "raw_hex": "c3800000",
+      "expected_hex": "ff000000"
+    },
+    {
+      "raw_hex": "43800001",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "c3800001",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "7f7fffff",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "ff7fffff",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "7f800000",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "ff800000",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "7f800001",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "ff800001",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "7fc00000",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "ffc00000",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "7fffffff",
+      "expected_hex": "80000000"
+    },
+    {
+      "raw_hex": "ffffffff",
+      "expected_hex": "80000000"
+    }
+  ]
+}

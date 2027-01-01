@@ -1,0 +1,34 @@
+{
+  "schema": "pft.q16.source-status.v1",
+  "state": "SOURCE_ONLY_NOT_ADMITTED",
+  "module": "pft971240_f32_q16_gate_v1",
+  "export": "f32_q16_rne_bits",
+  "input_type": "u32 F32 raw bits",
+  "output_type": "u32 Q16 two's-complement; 0x80000000 for invalid",
+  "S": 65536,
+  "B": 256,
+  "source_metadata_counts_only": true,
+  "current_unsigned_scalar_call_numeric_caps_met": true,
+  "current_unsigned_scalar_call_opcode_whitelist_met": false,
+  "unsupported_profile_opcodes": [
+    "int.shl.checked",
+    "int.shr.checked"
+  ],
+  "selected_live_profile_ref": null,
+  "H_calls": 0,
+  "admission_calls": 0,
+  "compiler_calls": 0,
+  "SMT_queries": 0,
+  "Core_or_native_calls": 0,
+  "model_calls": 0,
+  "actual_arrays_read": 0,
+  "old_jobs_replayed": 0,
+  "ref_changes": 0,
+  "source_quantization_cases_executed": 0,
+  "notes": [
+    "Registry support is not a whole-program admission/refinement receipt.",
+    "Only the sole exported invocation has the proved internal magnitude precondition.",
+    "No general shiftless impossibility claim is made.",
+    "No checker/profile/runtime configuration was changed."
+  ]
+}
