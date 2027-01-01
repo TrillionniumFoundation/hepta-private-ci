@@ -1,0 +1,58 @@
+--- a/science_repo/real_is_output_bank_optimized_v2/owner_query.py
++++ b/science_repo/real_is_output_bank_optimized_v2/owner_query.py
+@@ -44,23 +44,38 @@
+     outputs = _rows(db, "SELECT run_id,operation_id,process_id,emission_digest,acknowledged,"
+         "length(emission) AS byte_count FROM outbox WHERE run_id=? ORDER BY operation_id LIMIT 13",
+         (run,), 12, m)
+-    for row in snaps:
+-        cap = CONTROL_SNAPSHOT_CAP if row["process_id"] == "controller" else MODEL_SNAPSHOT_CAP
+-        need(type(row["byte_count"]) is int and 0 < row["byte_count"] <= cap,
+-             "BANK_SNAPSHOT_HARD_CAP")
+-        def read(row=row):
+-            return _one(db, "SELECT payload FROM snapshots WHERE run_id=? AND process_id=?",
+-                        (run, row["process_id"]), m)["payload"]
+-        row["payload"] = m.step("owner_rows", 2 * row["byte_count"] + 256, read)
+-        need(type(row["payload"]) is bytes and len(row["payload"]) == row["byte_count"],
+-             "SNAPSHOT_BYTE_IDENTITY")
+-    for row in outputs:
+-        need(type(row["byte_count"]) is int and 0 <= row["byte_count"] <= EMISSION_CAP,
+-             "BANK_OUTBOX_HARD_CAP")
+-        def read(row=row):
+-            return _one(db, "SELECT emission FROM outbox WHERE run_id=? AND operation_id=?",
+-                        (run, row["operation_id"]), m)["emission"]
+-        row["emission"] = m.step("owner_rows", 2 * row["byte_count"] + 256, read)
++    def length_gate():
++        tag = m.trace.get("owner_observation_tag")
++        caps = m.trace.get("owner_byte_limits", {})
++        need(tag in ("preclose", "postclose") and tag in caps,
++             "PREDECLARED_OWNER_OBSERVATION")
++        lengths = [row["byte_count"] for row in snaps + outputs]
++        need(all(type(n) is int and n >= 0 for n in lengths), "OWNER_RAW_LENGTHS")
++        size = sum(lengths)
++        m.trace.setdefault("owner_byte_observations", []).append(
++            dict(tag=tag, byte_count=size, predeclared_cap=caps[tag],
++                 blob_bytes_read_so_far=0))
++        need(size <= caps[tag], "OPTIMIZED_OWNER_BYTE_PROFILE")
++    m.step("owner_rows", 4096, length_gate)
++    for row in snaps:
++        cap = CONTROL_SNAPSHOT_CAP if row["process_id"] == "controller" else MODEL_SNAPSHOT_CAP
++        need(type(row["byte_count"]) is int and 0 < row["byte_count"] <= cap,
++             "BANK_SNAPSHOT_HARD_CAP")
++        def read(row=row):
++            return _one(db, "SELECT payload FROM snapshots WHERE run_id=? AND process_id=?",
++                        (run, row["process_id"]), m)["payload"]
++        row["payload"] = m.step("owner_rows", 2 * row["byte_count"] + 256, read)
++        m.trace["owner_byte_observations"][-1]["blob_bytes_read_so_far"] += len(row["payload"])
++        need(type(row["payload"]) is bytes and len(row["payload"]) == row["byte_count"],
++             "SNAPSHOT_BYTE_IDENTITY")
++    for row in outputs:
++        need(type(row["byte_count"]) is int and 0 <= row["byte_count"] <= EMISSION_CAP,
++             "BANK_OUTBOX_HARD_CAP")
++        def read(row=row):
++            return _one(db, "SELECT emission FROM outbox WHERE run_id=? AND operation_id=?",
++                        (run, row["operation_id"]), m)["emission"]
++        row["emission"] = m.step("owner_rows", 2 * row["byte_count"] + 256, read)
++        m.trace["owner_byte_observations"][-1]["blob_bytes_read_so_far"] += len(row["emission"])
+         need(type(row["emission"]) is bytes and len(row["emission"]) == row["byte_count"],
+              "OUTBOX_BYTE_IDENTITY")
+     return snaps, outputs

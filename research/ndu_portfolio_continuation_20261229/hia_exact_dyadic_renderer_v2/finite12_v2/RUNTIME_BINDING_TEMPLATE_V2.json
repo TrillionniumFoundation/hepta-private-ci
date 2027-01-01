@@ -1,0 +1,374 @@
+{
+  "schema": "hepta.hia-renderer.finite12-runtime-binding.v2",
+  "status": "SOURCE_ONLY_PENDING_ROOT_V2_DELTA_AND_ACTUAL_BINDING",
+  "source_generation": "0a6cfcb63fc9a0b3111e1df8b00d4db82a12bf9a4f99dcadb85294d51198835c",
+  "source_files": [
+    {
+      "path": "source/renderer_integer_oracle.py",
+      "bytes": 7623,
+      "sha256": "7ce5fb2346225a253b4e306b4cd1b18b84d9f28bfdffbf56e9e588029d9b339e",
+      "lines": 185,
+      "git_blob": "17d9938f9ba520b0e466a2fb014fa007540ae1f8"
+    },
+    {
+      "path": "source/renderer_fixed_cases.py",
+      "bytes": 6062,
+      "sha256": "1ce8b58d48c802330475815fa40745e85e62a20372c38bad58aafeb284037376",
+      "lines": 136,
+      "git_blob": "e91b81afaa08b17f0232c21a098596bc8d5fdd9b"
+    },
+    {
+      "path": "source/renderer_workload_preparation.py",
+      "bytes": 11312,
+      "sha256": "31acff189b98527ae99a8dc05085b8c82ca84a3dd850e8ec09a25b0b17331279",
+      "lines": 221,
+      "git_blob": "d9bff01a926ba74a512d48f4bfd1d4dca6c7a4a2"
+    },
+    {
+      "path": "source/renderer_result_check.py",
+      "bytes": 11273,
+      "sha256": "59cc4acbfaef16555e58cb4abeb9735b53162ea05bfeabb01e179b683dc427bc",
+      "lines": 180,
+      "git_blob": "8f57dd30cd3f63f82064cb9a1663ed285b0830e8"
+    }
+  ],
+  "candidate": {
+    "git_blob": "13b1c85d7c5228e0a43a3e429e19c73aa51ef4bc",
+    "sha256": "8b7dc8c5647f6c8e45099a73ed574ad0cda301de48d7fa6513d2dd9f4951339a",
+    "format": "hia-asm.v1",
+    "core_schema": "hepta.hia.program.v9",
+    "entry": "dr_render",
+    "source_acceptance": "cb8ec6f979c2ffda7cea892a350311e7052b704b",
+    "source_path": "history_v1/basis/hia_renderer_source_v2/program/exact_dyadic_is_renderer_v2.hia"
+  },
+  "preparation": {
+    "module": "renderer_workload_preparation",
+    "function": "prepare",
+    "sys_path_roots": [
+      "SOURCE_PACKET/source"
+    ],
+    "callbacks": [
+      "retain(name, bytes): existing Runtime create-only immutable writer",
+      "checkpoint(): same absolute science deadline"
+    ],
+    "fresh_partial_required": true,
+    "automatic_retry": false,
+    "expected_files": 52,
+    "files_cap": 64,
+    "bytes_cap": 4194304,
+    "single_file_cap": 1048576,
+    "oracle_record_cap": 4096,
+    "preparation_record_cap": 65536,
+    "checkpoint_attempt_cap": 660000,
+    "fixture_prefix_visible": true,
+    "revision": "R1 primary retention and final-check ordering only",
+    "success_timing_fields": [
+      "wall_ns_before_final_checkpoint",
+      "cpu_ns_before_final_checkpoint"
+    ],
+    "removed_partial_fields": [
+      "wall_ns_through_return",
+      "cpu_ns_through_return"
+    ],
+    "failure_fields": [
+      "primary_exception",
+      "primary_traceback",
+      "secondary_exceptions",
+      "secondary_diagnostic_lost"
+    ],
+    "provisional_before_final_checkpoint": true,
+    "completed_only_after_final_checkpoint_returns": true,
+    "failure_record_scope": "Live caller-owned Python objects; Runtime must durably capture using its existing bounded retainer. The prep function itself does not serialize exception/traceback objects.",
+    "secondary_records_upper": 4,
+    "start_clock_failure_retained": true
+  },
+  "cases": [
+    {
+      "index": 0,
+      "name": "image_k0",
+      "kind": 0,
+      "n": 784,
+      "expected_core_status": 0,
+      "input_bytes": 6340,
+      "output_bytes": 3652,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 1,
+      "name": "image_kQ",
+      "kind": 0,
+      "n": 784,
+      "expected_core_status": 0,
+      "input_bytes": 6340,
+      "output_bytes": 3652,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 2,
+      "name": "image_half",
+      "kind": 0,
+      "n": 784,
+      "expected_core_status": 0,
+      "input_bytes": 6340,
+      "output_bytes": 3652,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 3,
+      "name": "image_full_limb",
+      "kind": 0,
+      "n": 784,
+      "expected_core_status": 0,
+      "input_bytes": 6340,
+      "output_bytes": 3652,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 4,
+      "name": "speech_k0",
+      "kind": 1,
+      "n": 4096,
+      "expected_core_status": 0,
+      "input_bytes": 32836,
+      "output_bytes": 16900,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 5,
+      "name": "speech_kQ",
+      "kind": 1,
+      "n": 4096,
+      "expected_core_status": 0,
+      "input_bytes": 32836,
+      "output_bytes": 16900,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 6,
+      "name": "speech_half",
+      "kind": 1,
+      "n": 4096,
+      "expected_core_status": 0,
+      "input_bytes": 32836,
+      "output_bytes": 16900,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 7,
+      "name": "speech_full_limb",
+      "kind": 1,
+      "n": 4096,
+      "expected_core_status": 0,
+      "input_bytes": 32836,
+      "output_bytes": 16900,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 8,
+      "name": "image_negative_last",
+      "kind": 0,
+      "n": 784,
+      "expected_core_status": 11,
+      "input_bytes": 6340,
+      "output_bytes": 3652,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 9,
+      "name": "speech_nan_last",
+      "kind": 1,
+      "n": 4096,
+      "expected_core_status": 11,
+      "input_bytes": 32836,
+      "output_bytes": 16900,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 10,
+      "name": "image_k_over_Q",
+      "kind": 0,
+      "n": 784,
+      "expected_core_status": 10,
+      "input_bytes": 6340,
+      "output_bytes": 3652,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    },
+    {
+      "index": 11,
+      "name": "speech_padding_nonzero",
+      "kind": 1,
+      "n": 4096,
+      "expected_core_status": 10,
+      "input_bytes": 32836,
+      "output_bytes": 16900,
+      "input_sha256": null,
+      "initial_output_sha256": null,
+      "expected_output_sha256": null,
+      "status": "NOT_MATERIALIZED_SOURCE_ONLY"
+    }
+  ],
+  "finite_counts": {
+    "case_count": 12,
+    "normal_cases": 8,
+    "preflight_refusals": 4,
+    "oracle_invocations": 12,
+    "oracle_normal_words": 19520,
+    "oracle_domain_words": 48800,
+    "oracle_search_comparisons_upper": 585600,
+    "hia_evaluate_calls": 1,
+    "reference_vm_entry_calls": 24,
+    "native_entry_calls": 24,
+    "native_warmup_calls": 0,
+    "native_repetitions": 1,
+    "planned_reference_children": 2,
+    "planned_native_children": 2,
+    "adopt_calls": 0,
+    "core_import_attempts": 1,
+    "emits": 1,
+    "core_admission_verifications": 1
+  },
+  "budget": {
+    "origin": "first actual Runtime data preparation T0",
+    "outer_total_wall_ms": 600000,
+    "science_absolute_offset_ms": 540000,
+    "retention_reserve_ms": 60000,
+    "context_total_rule": "positive floor of remaining milliseconds to T0+540000ms",
+    "native_total_rule": "min(60000, remaining science milliseconds), shared baseline/candidate ledger",
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_memory_bytes": "536870912",
+    "reference_steps_per_invocation": 10000000,
+    "reference_heap_bytes": 16777216,
+    "reference_call_depth": 256,
+    "conservative_reference_ticks_all": 85774288,
+    "conservative_reference_ticks_max_one": 8933547,
+    "total_source_data_service_retention_bytes_cap": 67108864,
+    "total_source_data_service_files_cap": 256,
+    "single_service_original_cap": 8388608
+  },
+  "runtime_unresolved": {
+    "host": null,
+    "catalog_sha256": null,
+    "implementation": null,
+    "artifact_profile": null,
+    "compiler_profile": null,
+    "target_profile": null,
+    "backend_profile": null,
+    "lowering_profile": null,
+    "validation_profile": null,
+    "workload_artifact": null,
+    "source_artifact": null,
+    "context": null,
+    "candidate": null,
+    "canonical_core_sha256": null,
+    "native_artifact": null,
+    "build_receipt": null,
+    "core_admission_receipt": null,
+    "evaluation_request_key": null,
+    "evaluation_receipt": null,
+    "actual_originals_manifest": null
+  },
+  "acceptance": {
+    "objective": "artifact_bytes",
+    "expected_outcome": "unchanged",
+    "independent_expected_full_buffers_required": true,
+    "all_reference_and_native_cases_required": true,
+    "actual_cost_ledger_required": true,
+    "unknown_is_terminal_success": false,
+    "unknown_relaunch": false,
+    "whole_native_delivery_qualified": false,
+    "universal_native_refinement_claim": false,
+    "source_digest_is_execution_authority": false,
+    "baseline_artifact_same_as_candidate": true,
+    "service_optional_expected": "omitted to retain original reference/native reports before independent comparison"
+  },
+  "current_actual": {
+    "imports": 0,
+    "fixtures": 0,
+    "oracle": 0,
+    "AST": 0,
+    "candidate": 0,
+    "compile": 0,
+    "VM": 0,
+    "native": 0,
+    "provider": 0,
+    "model": 0,
+    "refs": 0,
+    "result_comparison": 0
+  },
+  "result_check": {
+    "module": "renderer_result_check",
+    "function": "check_retained",
+    "calls": 1,
+    "kind": "read-only retained-report metadata comparison",
+    "raws": [
+      "workload",
+      "preparation",
+      "measurements",
+      "evaluation",
+      "ledger"
+    ],
+    "actual_buffer_observation": "complete-buffer SHA256/length/return values",
+    "actual_native_raw_bytes_archived": false,
+    "checkpoint_bound": 32
+  },
+  "source_generation_encoding": "UTF-8 JSON, recursively sorted object keys, compact separators, no trailing LF",
+  "history": {
+    "packet": {
+      "git_blob": "f5fc28eb11128bb635adf52d7ef88e7b6e6055be",
+      "bytes": 393466,
+      "sha256": "c222307dd9aaf0e877f9a72a699b16f54c11a41b86ecea278b25f9c93d9ff55f"
+    },
+    "map": {
+      "git_blob": "08683a63979f55246b7c6b84f1eb5994e5483721",
+      "bytes": 14443,
+      "sha256": "e319fd0a987de1540174b27e46de3fbb68f7892fee41e78133eb843252760ba3"
+    },
+    "freeze": {
+      "git_blob": "d795a14f2f9304ed5584a13c9c4c992f482a9222",
+      "bytes": 16247,
+      "sha256": "57146634cefedde56e5e70e7ed7ccf8211fe083b458830e9abee552b07fb0850"
+    },
+    "location": "history_v1/; never add history_v1/source to active sys.path"
+  },
+  "independent_v1_peer": {
+    "git_blob": "599b9e8804c113b91be2dbeb0ec966bb059c808f",
+    "bytes": 15473,
+    "sha256": "241f8ddf6f5cf76438bdb327488f6ef96fdabb74629bd050cec70774a58bbb49",
+    "lines": 337
+  },
+  "v2_author_review_is_independent_acceptance": false
+}

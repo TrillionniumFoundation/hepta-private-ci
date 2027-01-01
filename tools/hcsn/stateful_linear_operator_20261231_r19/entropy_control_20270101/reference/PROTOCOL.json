@@ -1,0 +1,223 @@
+{
+  "version": "matched-drift-control-tail-extension-v1",
+  "status": "frozen_before_first_numerical_execution",
+  "api": "independent_entropy_reference.run_reference(case)",
+  "case_file": "CASES.json",
+  "case_file_sha256": "82d25f80d581193bd01ff758908691b63224ae533eb6576a44c5e318e490e9a4",
+  "schema_file": "API_SCHEMA.json",
+  "case_count": 34,
+  "maximum_case_complete_event_bound": 8,
+  "reference_working_precision_digits": 100,
+  "reference_method": "direct mpmath Gaussian CDF; complete count probability sum; independent mp.diff for every requested derivative",
+  "reference_call_count": 34,
+  "input_semantics": "actual finite binary64 inputs converted through exact Fraction numerator/denominator to mpmath",
+  "output_numeric_encoding": "100-working-digit decimal strings; metadata, counters and atoms retain JSON types",
+  "ordinary_gate": {
+    "tolerance": 2e-10,
+    "formula": "abs(actual-reference)/(1+abs(reference)) <= tolerance",
+    "exclude_residuals": [
+      "linear_residual",
+      "hjb_residual"
+    ]
+  },
+  "residual_gates": {
+    "tolerance": 2e-10,
+    "active_linear_scale": "1+abs(psi_T)+abs(beta*psi_x)+abs(diffusion*psi_xx)",
+    "active_hjb_scale": "1+abs(V_T)+abs(beta*V_x)+abs(diffusion*V_xx)+abs(diffusion/temperature*V_x**2)",
+    "refractory_linear_scale": "1+abs(psi_T)+abs(psi_z)",
+    "refractory_hjb_scale": "1+abs(V_T)+abs(V_z)",
+    "formula": "abs(residual)/corresponding_scale <= tolerance"
+  },
+  "tiny_entropy_gate": {
+    "case_ids": [
+      "tiny_negative_kappa",
+      "tiny_positive_kappa"
+    ],
+    "fields": [
+      "kl",
+      "energy_cost",
+      "passive_regret"
+    ],
+    "relative_tolerance": 1e-06,
+    "absolute_floor": 1e-30,
+    "formula": "abs(actual-reference) <= relative_tolerance*abs(reference)+absolute_floor"
+  },
+  "structural_checks": [
+    "case identity",
+    "complete event bound",
+    "exact count row order n=0..K",
+    "atoms exact kind/coordinate/mass",
+    "age x/xx four fields null",
+    "active z two fields null",
+    "all age u_star=Z=0"
+  ],
+  "numerical_invariants": {
+    "finite_outputs": true,
+    "nonnegative_probabilities": true,
+    "nonnegative_entropy_fields": [
+      "kl",
+      "energy_cost",
+      "passive_regret"
+    ],
+    "complete_passive_mass": 1,
+    "complete_optimal_mass": 1,
+    "objective_equals_value": true,
+    "energy_identity": "energy_cost=-hit_cost*optimal_moments.mean-temperature*log_psi",
+    "passive_regret_identity": "passive_regret=baseline-value",
+    "coupling_identity": "u_star=-sqrt(2*diffusion)/temperature*Z",
+    "zero_control_same_objective": "value <= baseline within the ordinary gate"
+  },
+  "zero_cost_cases": [
+    "matrix_beta_negative_kappa_zero",
+    "matrix_beta_zero_kappa_zero",
+    "matrix_beta_positive_kappa_zero",
+    "age_future_zero_kappa"
+  ],
+  "zero_cost_exact_fields": {
+    "psi": 1,
+    "log_psi": 0,
+    "u_star": 0,
+    "Z": 0,
+    "kl": 0,
+    "energy_cost": 0,
+    "passive_regret": 0,
+    "value": "input terminal_cost",
+    "baseline": "input terminal_cost"
+  },
+  "terminal_shift_check": {
+    "base_case": "matrix_beta_positive_kappa_positive",
+    "shifted_case": "constant_terminal_shift",
+    "terminal_cost_difference": -1.875,
+    "shift_fields": [
+      "value",
+      "baseline",
+      "objective"
+    ],
+    "unchanged_fields": [
+      "psi",
+      "log_psi",
+      "counts",
+      "passive_moments",
+      "optimal_moments",
+      "kl",
+      "energy_cost",
+      "passive_regret",
+      "psi_T",
+      "psi_x",
+      "psi_xx",
+      "V_T",
+      "V_x",
+      "V_xx",
+      "u_star",
+      "Z"
+    ]
+  },
+  "limits_per_reference_law": {
+    "max_terms": 64,
+    "max_complete_log_weight_span": 512,
+    "max_cdf_calls": 1000000,
+    "on_exhaustion": "raise; no truncation"
+  },
+  "independence": {
+    "candidate_source_read": false,
+    "candidate_imported": false,
+    "candidate_called": false,
+    "r19_imported": false,
+    "analytic_candidate_derivative_reused": false,
+    "shared_mathematics": "finite count CDF formula and Gibbs/entropy transform from THEORY_ZH.md",
+    "rigorous_outward_bounds": false
+  },
+  "scope": "constant common terminal cost; signed per-hit cost; deterministic positive refractory time; active-only Brownian drift control with matching quadratic cost",
+  "failure_policy": "preserve frozen source/cases/environment and every raw failure prefix; revisions require separate version; no post-result gate relaxation or case deletion",
+  "preparation_checks": "AST, JSON, preserved base bytes, and file identities only; no numerical reference/candidate execution",
+  "base_case_count": 32,
+  "base_protocol_file": "BASE_PROTOCOL_32.json",
+  "base_reference_manifest_file": "BASE_REFERENCE_MANIFEST_32.json",
+  "base_protocol_sha256": "c428ee0195d44d3307220d0ef6b9c2429081aa40a3b21fc5c753dc56176c7bcf",
+  "base_reference_manifest_sha256": "685a71c1a605eb47cfd3cc5e996ffddcce16471f8fbeec95f87b43bca29d6cc2",
+  "base32_gates_unchanged": true,
+  "added_case_ids": [
+    "rare_survival_single_event_high_cost",
+    "rare_survival_intermediate_counts_high_cost"
+  ],
+  "added_case_gates": {
+    "scope": [
+      "rare_survival_single_event_high_cost",
+      "rare_survival_intermediate_counts_high_cost"
+    ],
+    "relative_probability_gate": {
+      "relative_tolerance": 1e-08,
+      "absolute_floor": 1e-110,
+      "formula": "abs(actual-reference) <= relative_tolerance*abs(reference)+absolute_floor",
+      "fields": [
+        "all strictly positive counts[].passive",
+        "all strictly positive counts[].optimal",
+        "psi",
+        "psi_T",
+        "psi_x",
+        "psi_xx",
+        "optimal_moments.mean",
+        "optimal_moments.second_moment"
+      ]
+    },
+    "absolute_gate": {
+      "absolute_tolerance": 2e-10,
+      "fields": [
+        "log_psi",
+        "value",
+        "kl",
+        "energy_cost",
+        "passive_regret",
+        "objective"
+      ]
+    },
+    "support": {
+      "rare_survival_single_event_high_cost": {
+        "complete_event_bound": 1,
+        "strictly_positive_rows": [
+          0,
+          1
+        ],
+        "exact_zero_rows": []
+      },
+      "rare_survival_intermediate_counts_high_cost": {
+        "complete_event_bound": 5,
+        "strictly_positive_rows": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "exact_zero_rows": [
+          5
+        ]
+      }
+    },
+    "mills_survival_bounds": {
+      "applies_to": "counts[0].passive in both added cases",
+      "strict_lower": "4*exp(-361/4)/(847*sqrt(pi))",
+      "strict_upper": "44*exp(-361/4)/(8417*sqrt(pi))"
+    },
+    "value_upper_bound": {
+      "strict_upper": 96.25,
+      "applies_to": "both added cases"
+    },
+    "single_event_value_interval": {
+      "case": "rare_survival_single_event_high_cost",
+      "strict_lower": "-log(44*exp(-361/4)/(8417*sqrt(pi))+exp(-200))",
+      "strict_upper": "361/4+log(847*sqrt(pi)/4)"
+    },
+    "same_first_survival": {
+      "case_ids": [
+        "rare_survival_single_event_high_cost",
+        "rare_survival_intermediate_counts_high_cost"
+      ],
+      "field": "counts[0].passive",
+      "gate": "relative_probability_gate"
+    },
+    "oracle_requires_support_positive": true,
+    "candidate_refusal_is_not_pass": true
+  },
+  "base_manifest_interpretation": "Archived original bytes; original paths refer to entropy_control_new/independent_qualification. BASE_* copies are bound by this extension manifest."
+}

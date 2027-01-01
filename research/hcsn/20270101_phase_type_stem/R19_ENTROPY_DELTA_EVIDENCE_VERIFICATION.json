@@ -1,0 +1,274 @@
+{
+  "fixed_commit": "7026d578211b64b042a3f3f02b930129f1b0693f",
+  "scientific_imports": 0,
+  "scientific_calls": 0,
+  "verification_scope": "Original-byte identities, archived records and arithmetic on recorded values only",
+  "fetched_files_verified": 22,
+  "archive_bytes": 134608,
+  "archive_sha256": "1384faa354948041c1dc462d4dbb81eb3896e3e0d380272521b332a8434e700d",
+  "archive_members_verified": 155,
+  "archived_input_roles_verified": 8,
+  "current_published_roles_byte_equal": [
+    "core",
+    "candidate",
+    "driver",
+    "reference",
+    "cases",
+    "api_schema",
+    "protocol"
+  ],
+  "reference_protocol_source": "frozen_input/REFERENCE_PROTOCOL.json in hash-verified science archive",
+  "check_journal_equals_result": true,
+  "checks": 3265,
+  "all_checks_recorded_passed": true,
+  "call_rows": 184,
+  "entered": 92,
+  "returned": 68,
+  "expected_refusals": 24,
+  "all_calls_have_one_matching_terminal": true,
+  "case_count": 34,
+  "case_summary_original_file_identities_verified": 136,
+  "actual_maximum_event_bound": 8,
+  "maximum_ordinary_recorded_scaled_error": 1.1337464852955441e-13,
+  "maximum_ordinary_recorded_case": {
+    "actual": 1.4951329979274846,
+    "name": "rare_survival_intermediate_counts_high_cost:V_xx",
+    "reference": 1.4951329979272017,
+    "scale": 2.4951329979272017,
+    "scaled_error": 1.1337464852955441e-13
+  },
+  "refractory_cases": [
+    {
+      "id": "age_time_zero",
+      "beta": 0.7,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": 0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.0
+    },
+    {
+      "id": "age_before_exit",
+      "beta": 0.7,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": 0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.0625
+    },
+    {
+      "id": "age_exact_exit",
+      "beta": 0.7,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": 0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.1875
+    },
+    {
+      "id": "age_future_beta_negative_kappa_negative",
+      "beta": -0.6,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": -0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.875
+    },
+    {
+      "id": "age_future_beta_negative_kappa_positive",
+      "beta": -0.6,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": 0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.875
+    },
+    {
+      "id": "age_future_beta_positive_kappa_negative",
+      "beta": 0.7,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": -0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.875
+    },
+    {
+      "id": "age_future_beta_positive_kappa_positive",
+      "beta": 0.7,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 1.0,
+      "hit_cost": 0.5,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.0625,
+      "time": 0.875
+    },
+    {
+      "id": "age_future_zero_kappa",
+      "beta": 0.7,
+      "diffusion": 0.4,
+      "reset": 0.3,
+      "refractory": 0.25,
+      "temperature": 0.25,
+      "hit_cost": 0.0,
+      "terminal_cost": 0.125,
+      "kind": "refractory",
+      "coordinate": 0.125,
+      "time": 0.65
+    }
+  ],
+  "scientific_wall_seconds": 2.419993040000918,
+  "scientific_cpu_seconds": 3.506888264,
+  "provider": "local_workspace_cpu",
+  "recorded_outer_wall_seconds": 2.5867265920005593,
+  "selected_original_outputs": {
+    "rare_survival_single_event_high_cost": {
+      "value": 96.1330086779236,
+      "baseline": 200.0,
+      "energy_cost": 96.13300867792388,
+      "passive_regret": 103.8669913220764,
+      "counts": [
+        {
+          "number": 0,
+          "optimal": 1.0000000000000029,
+          "passive": 1.7781352944734e-42
+        },
+        {
+          "number": 1,
+          "optimal": 7.782852806746557e-46,
+          "passive": 1.0
+        }
+      ],
+      "complete_event_bound": 1
+    },
+    "rare_survival_intermediate_counts_high_cost": {
+      "value": 96.1330086779236,
+      "baseline": 275.29678832768815,
+      "energy_cost": 96.1330086779239,
+      "passive_regret": 179.16377964976456,
+      "counts": [
+        {
+          "number": 0,
+          "optimal": 1.0000000000000029,
+          "passive": 1.7781352944734e-42
+        },
+        {
+          "number": 1,
+          "optimal": 6.636666172153046e-16,
+          "passive": 2.9684415958653066e-27
+        },
+        {
+          "number": 2,
+          "optimal": 5.165996957494732e-32,
+          "passive": 5.812278489854934e-13
+        },
+        {
+          "number": 3,
+          "optimal": 2.3740533972008207e-51,
+          "passive": 0.06718873817472085
+        },
+        {
+          "number": 4,
+          "optimal": 1.3103099694551625e-80,
+          "passive": 0.9328112618246979
+        },
+        {
+          "number": 5,
+          "optimal": 0.0,
+          "passive": 0.0
+        }
+      ],
+      "complete_event_bound": 5
+    },
+    "tiny_negative_kappa": {
+      "value": 0.12499999985130078,
+      "baseline": 0.12499999985130078,
+      "energy_cost": 2.692999925259529e-21,
+      "passive_regret": 2.692999925288123e-21,
+      "counts": [
+        {
+          "number": 0,
+          "optimal": 0.10374796904951557,
+          "passive": 0.10374796906494281
+        },
+        {
+          "number": 1,
+          "optimal": 0.3461484743258437,
+          "passive": 0.3461484743427009
+        },
+        {
+          "number": 2,
+          "optimal": 0.5094669318808841,
+          "passive": 0.5094669318547481
+        },
+        {
+          "number": 3,
+          "optimal": 0.04063662474375643,
+          "passive": 0.040636624737608075
+        }
+      ],
+      "complete_event_bound": 3
+    },
+    "tiny_positive_kappa": {
+      "value": 0.12500000014869922,
+      "baseline": 0.12500000014869922,
+      "energy_cost": 2.692999925373906e-21,
+      "passive_regret": 2.692999925345312e-21,
+      "counts": [
+        {
+          "number": 0,
+          "optimal": 0.10374796908037005,
+          "passive": 0.10374796906494281
+        },
+        {
+          "number": 1,
+          "optimal": 0.3461484743595581,
+          "passive": 0.3461484743427009
+        },
+        {
+          "number": 2,
+          "optimal": 0.5094669318286121,
+          "passive": 0.5094669318547481
+        },
+        {
+          "number": 3,
+          "optimal": 0.04063662473145972,
+          "passive": 0.040636624737608075
+        }
+      ],
+      "complete_event_bound": 3
+    }
+  },
+  "excluded_claims": [
+    "No fresh candidate or reference execution",
+    "No uniform outward error bound",
+    "No verification of the separate 54-member historical archive",
+    "No cloud provider execution or live status verification"
+  ]
+}

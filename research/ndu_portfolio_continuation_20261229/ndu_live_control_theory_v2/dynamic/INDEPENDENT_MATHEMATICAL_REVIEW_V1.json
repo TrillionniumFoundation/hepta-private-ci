@@ -1,0 +1,242 @@
+{
+  "schema": "hepta.independent-dynamic-terminal-math-review.v1",
+  "status": "PASS_SOURCE_WITH_DECLARED_CONDITIONS",
+  "author_role": "independent mathematical reviewer of ROOT paper; not author of this paper",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed": {
+    "git_blob": "8ba724db1ad8637e1701da3142780fa46bd96d09",
+    "bytes": 14489,
+    "sha256": "8332c8891ae18f0cb03574ddd4db41faaf2842146b80b285a4141e4e9da83a8a",
+    "lines": 171
+  },
+  "read_scope": "Complete 171-line paper read from its immutable blob, with independent algebra and quantifier checks concentrated on sections 2–4. No scientific code was executed.",
+  "mandatory_findings": [],
+  "checks": [
+    {
+      "id": "M01",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "完整可观测状态",
+      "anchor": "§1",
+      "assessment": "控制状态必须包含决策所需记忆、资源、时钟和真实 owner/epoch；仅给 z_t 命名不证明受控充分性。正文已明确压缩失真需补状态、策略不得读未来 ground truth，故后续动态规划只能条件适用。"
+    },
+    {
+      "id": "M02",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "动力学范围",
+      "anchor": "§1",
+      "assessment": "生成元的漂移、协方差和有限强度跳跃写法符号一致；first-passage reset 独立边界而不是普通有限率跳跃。正文不将确定性 cell 过程认证为已识别随机核。"
+    },
+    {
+      "id": "M03",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "费用量纲",
+      "anchor": "§1/§5",
+      "assessment": "Work、物理时间、内存和货币费用分离；第3节 c、d 与价值误差必须在同一冻结效用量纲。未知费用并未以零补齐。"
+    },
+    {
+      "id": "M04",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "递归效用符号",
+      "anchor": "§2",
+      "assessment": "Y_t 的 driver 为 r−rho Y−lambda logcosh Y；隐式移项恰为 h_Delta(Y_n)=E_n Y_{n+1}+Delta r_n。HJB 中相同负号成立。"
+    },
+    {
+      "id": "M05",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "Lipschitz driver",
+      "anchor": "§2",
+      "assessment": "rho>lambda>=0 时，对 y 的 driver 导数为−rho−lambda tanh y，绝对值至多 rho+lambda；配合文中过程、终值和阶段项的可积条件，这是特定 SDU 方程的条件论述，不是一般受控平滑解存在定理。"
+    },
+    {
+      "id": "M06",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "h 的严格单调与满射",
+      "anchor": "§2",
+      "assessment": "h'_Delta=1+rho Delta+lambda Delta tanh y >=1+(rho−lambda)Delta>1。两端线性增长方向相反，所以满射；逆 Lipschitz 常数 C_Delta 正且小于1。"
+    },
+    {
+      "id": "M07",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "闭域门",
+      "anchor": "§2/§3",
+      "assessment": "逆算子在实数上存在不代表所有实现域都不变。第3节明确要求递推各层、近似值和一步误差比较均处同一有界域，不能把越盒 rhs 先裁后当原问题。"
+    },
+    {
+      "id": "M08",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "一步 Bellman 单调",
+      "anchor": "§3",
+      "assessment": "对每个固定动作，单调 R 与单调 h^{-1} 的复合单调；有限逐点最大值保留单调。阶段费在比较 v/w 时必须同一固定 c。"
+    },
+    {
+      "id": "M09",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "一步 Bellman Lipschitz",
+      "anchor": "§3",
+      "assessment": "|max_a f_a(v)−max_a f_a(w)|<=max_a|f_a(v)−f_a(w)|，再用 R 的1-Lipschitz 与统一 C_n，得常数 C_n。无需动作最优者在 v/w 间相同。"
+    },
+    {
+      "id": "M10",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "统一扰动递推",
+      "anchor": "§3",
+      "assessment": "令 e_n=||Vtilde_n−V_n||；在共同域插入 T_n Vtilde_{n+1} 得 e_n<=d_n+C_n e_{n+1}。只需原 T_n 的该稳定性与给定算子误差，不必额外假定近似 Ttilde_n 同样收缩。"
+    },
+    {
+      "id": "M11",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "误差乘积方向",
+      "anchor": "§3",
+      "assessment": "展开为 terminal项(prod_{j=0}^{T−1} C_j)d_T，加每个 d_n 前乘 prod_{j=0}^{n−1} C_j。d_0 不受额外 C_0 缩放，符合它已定义为完整一步算子误差。"
+    },
+    {
+      "id": "M12",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "常数界和边界",
+      "anchor": "§3",
+      "assessment": "固定 C<1 时几何和 d(1−C^T)/(1−C) 正确；T=0 退化为终值误差。每步 d 不能无依据当 O(Delta)，改变物理步长仍须重新给局部误差。"
+    },
+    {
+      "id": "M13",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "动作集合与合法图",
+      "anchor": "§3",
+      "assessment": "动作非空且同一可执行问题是取得与比较的基础；若近似删改合法动作，不能凭模型误差宣称所写统一算子误差自动成立。正文已保留此限制。"
+    },
+    {
+      "id": "M14",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "策略 regret",
+      "anchor": "§3",
+      "assessment": "任意共同可行策略的统一误差 E 与近似目标 epsilon-optimal 组合，sup J−J(hat pi)<=E+epsilon+E。真实最优未取得时用 sup 或极限同样成立。"
+    },
+    {
+      "id": "M15",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "适应性选择",
+      "anchor": "§3",
+      "assessment": "2E+epsilon 需要对最终可能选择的完整策略类共同有效，而不是只对单条被挑中的轨迹。正文的每策略统一界足够；本稿未给该事件的真实数据覆盖证明。"
+    },
+    {
+      "id": "M16",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "固定权重反例的代数",
+      "anchor": "§4.1",
+      "assessment": "mean g(w)=−[w^2+(1−w)^2]/2=−(w−1/2)^2−1/4，因此固定最优为−1/4、唯一w=1/2。此为纸面展开，没有求根或数值程序。"
+    },
+    {
+      "id": "M17",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "可观测终端策略",
+      "anchor": "§4.1",
+      "assessment": "g0 在w0=0取0，g1在w1=1取0；只有终端状态可观测、该选择仍合法且全部额外费用已计，才有动态终端值0。"
+    },
+    {
+      "id": "M18",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "随机单路径不提供期望下界",
+      "anchor": "§4.1",
+      "assessment": "在状态0样本选择w=0虽该样本为0，固定w=0在完整law下均值为−1/2；不能把样本0记录为固定权重期望的可取得lower。"
+    },
+    {
+      "id": "M19",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "NDU 特例与风险项范围",
+      "anchor": "§4.1/§2",
+      "assessment": "把三个均值直接送入同一 h^{-1} 是第2节期望递归的反例。若另外采用单位步长 beta>=0 的 moment-risk 算子，不能把均值冒充风险CE；但 Var=(w−1/2)^2，使固定最优仍w=1/2，而w=0风险更低，故严格反例方向继续成立。该补充不替换原Delta尺度，也不将三均值解读为任意R的精确返回。"
+    },
+    {
+      "id": "M20",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "有限权重取得",
+      "anchor": "§4.2",
+      "assessment": "每个已观测终端状态的有限非空 W(s) 保证最大值和固定tie选取；有限状态保证这里的选取可测。若改连续集合则需要额外紧性/连续性，本文未作该推广。"
+    },
+    {
+      "id": "M21",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "终端逐状态上界",
+      "anchor": "§4.2",
+      "assessment": "每个合法终端选择 g(s,w(s))<=G(s)，前级单调 Bellman 递推给全策略上界。这一步不要求递归效用等于轨迹均值。"
+    },
+    {
+      "id": "M22",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "向后取得同一完整策略",
+      "anchor": "§4.2",
+      "assessment": "终端 w*(s) 逐状态实现G，再在每个实际可观察非终端节点选合法 maximizer，有限完整图向后归纳取得每步等号。不能在不同资源/费用/隐藏状态上混拼行动。"
+    },
+    {
+      "id": "M23",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "费用与选择时点",
+      "anchor": "§4.2",
+      "assessment": "权重相关的渲染、交付和调用集合费用必须进入 g 或完整终端决策模型；权重若影响此前转移不属于该命题。正文末段已明确两种必要改模情形。"
+    },
+    {
+      "id": "M24",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "旧确定性 lower 的边界",
+      "anchor": "§4.3",
+      "assessment": "原确定成功图的完整取得路径使用同终端mask和同w，属于此前已接受条件设计。本稿正确拒绝把它直接改成随机抽样路径lower；本次不自称重新独立审作者自己的生产实现。"
+    },
+    {
+      "id": "M25",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "固定与动态结果类型",
+      "anchor": "§4.3",
+      "assessment": "固定w证据与state→weight映射证据须不同类型，后者还要非终端策略、核、观察时刻和费用。只保存四mask选择并不足以实现一般随机 Bellman。"
+    },
+    {
+      "id": "M26",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "训练和真实部署解释",
+      "anchor": "§5/§7",
+      "assessment": "预测器训练、校准与控制优化分别建模；离线 target/Gram不能认证在线可见质量。参数编辑接受规则须用共同目标内完整成本；当前正文明确自然闭环仍有待验证。"
+    },
+    {
+      "id": "M27",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "title": "历史结果保留范围",
+      "anchor": "§5/§6",
+      "assessment": "本文所列 Natural46/HIA/普通历史指标作为作者引用的原记录背景，本同行审没有重跑、重新读取全部科学归档、核验所有外部论文或独立认证当前执行状态。它们不作为第3/4节证明的数学前提。"
+    }
+  ],
+  "material_conditions": [
+    "Same observable sufficient state/history model and complete legal action graph; immutable objective, fee and clock versions.",
+    "All true and approximate intermediate values in the common domain on which R, inverse stability and uniform local error were established.",
+    "Common policy-wide error event for the final policy selection, not sampled-path or selected-policy-only confidence.",
+    "Terminal state actually observable; nonempty feasible dyadic sets; complete weight-dependent selection/render/delivery fees.",
+    "Terminal weight has no retrospective influence on earlier controlled transitions; otherwise it is a different state/action problem.",
+    "Expectation-based section 4.1 is a valid specific NDU counterexample; its three scalar means are not universal exact moment-risk CE values."
+  ],
+  "supplemental_algebra": {
+    "fixed_mean": "−(w−1/2)^2−1/4",
+    "risk_variant_if_beta_nonnegative": "Unit-step Phi only: −1/4−z^2−beta*(sqrt(1+z^2)−1), z=w−1/2; a different Delta profile must keep its own scaling.",
+    "stochastic_path_warning": "One realised zero outcome does not prove a lower bound on a fixed-weight expectation or recursive conditional value.",
+    "policy_bound": "E+epsilon+E"
+  },
+  "scope_not_established": [
+    "general random multimodal implementation",
+    "observed/calibrated conditional laws",
+    "online deployable ground truth",
+    "real full physical costs",
+    "general smooth HJB existence",
+    "continuous action attainment",
+    "global neural parameter optimum",
+    "fresh verification of historical scientific numbers"
+  ],
+  "zero_calls": {
+    "AST": 0,
+    "imports": 0,
+    "candidate": 0,
+    "reference": 0,
+    "numerical_experiment": 0,
+    "fixtures": 0,
+    "models": 0,
+    "tests": 0,
+    "provider": 0,
+    "Git_ref": 0
+  },
+  "source_unchanged": true
+}

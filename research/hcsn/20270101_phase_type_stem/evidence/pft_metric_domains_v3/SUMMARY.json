@@ -1,0 +1,68 @@
+{
+  "schema": "pft_metric_domains_v3_public_evidence_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "e9f798dd2d6d34872a6d1df0789c98d080e9c5a8",
+  "published_fix_commit": "446cf38e42832e297932ec53d3266ace4badc2ee",
+  "publication_commit_evidence": "parent-reported CAS publication; this packaging step made no remote mutation",
+  "target_directory": "research/hcsn/20270101_phase_type_stem/evidence/pft_metric_domains_v3",
+  "archive": {
+    "filename": "pft_metric_domains_v3_complete.tar.gz",
+    "sha256": "370c990185ebc9ba5495666e2a9f29931591d54eda7dd30b58f6341a3539b175",
+    "bytes": 89385,
+    "members": 58
+  },
+  "scope_member_counts": {
+    "pft_metric_review": 11,
+    "pft_metric_fix": 25,
+    "pft_metric_fix_v3": 22
+  },
+  "excluded_pycache_files": 14,
+  "checks": {
+    "original_git_blobs_verified": 7,
+    "test_dependency_git_blobs_verified": 2,
+    "v2_candidate_source_files_verified": 10,
+    "v2_artifact_hashes_verified": 24,
+    "v3_candidate_source_files_verified": 6,
+    "v3_artifact_hashes_verified": 21,
+    "reproduction_freezes_and_v3_to_v2_chain_verified": true,
+    "test_logs": {
+      "v2_passed_methods": 41,
+      "v3_passed_methods": 23,
+      "overlapping_method_ids": 19,
+      "historical_107_or_34_rerun": false,
+      "tests_executed_by_packaging": 0
+    },
+    "credential_scan": {
+      "files_scanned": 58,
+      "utf8_files": 58,
+      "patterns": [
+        "private_key",
+        "github_token",
+        "service_secret",
+        "aws_access_id",
+        "authorization",
+        "credential_url",
+        "secret_assignment",
+        "credential_filename"
+      ],
+      "findings": [],
+      "scope": "finite pattern scan; not a universal absence proof"
+    },
+    "archive_verified": {
+      "members": 58,
+      "regular_files_only": true,
+      "safe_paths": true,
+      "all_member_bytes_match": true,
+      "deterministic_second_build_matches": true,
+      "original_sources_unchanged_after_packaging": true
+    }
+  },
+  "v3_formulas": {
+    "raw_distance": "hypot(g_tangent / mu, v)",
+    "raw_objective_gap": "g_tangent^2 / (2 * mu) + g_full * v",
+    "v": "Frobenius norm of the raw field's output-mean component"
+  },
+  "qualification": "Finite F64 diagnostics, not outward-rounded enclosures or arbitrary-input proofs.",
+  "early_reports": "Preserved byte-for-byte; statements about then-unpublished patches retain their historical time scope.",
+  "model_imports_or_test_executions_during_packaging": 0
+}

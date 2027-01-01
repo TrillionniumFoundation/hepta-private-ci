@@ -1,0 +1,404 @@
+diff --git a/science_repo/h36_weight_terminal_v1/common.py b/science_repo/h36_weight_terminal_v1/common.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/h36_weight_terminal_v1/common.py
+@@ -0,0 +1,177 @@
++"""Same caller Work, bounded arithmetic records, and no filesystem effects."""
++import hashlib
++import json
++
++from finite_census_interval_v2 import interval_fixed as f
++from h36_p256_fixed_family_v1.common import begin, entry, fail
++from h36_p256_fixed_family_v1.inherited_work import Work
++
++S = 1 << 256
++T = 10_000_000_000
++MAX_BYTES = 64 << 20
++MAX_FILES = 128
++MAX_BODY = 12 << 20
++MAX_STEPS = 200_000
++COSTS = {"point": 2, "rational": 8, "add": 4, "sub": 6, "mul": 16,
++         "div": 16, "intersect": 2, "interval": 2}
++OPS = {"point": f.point, "rational": f.rational, "add": f.add,
++       "sub": f.sub, "mul": f.mul, "div": f.div,
++       "intersect": f.intersect, "interval": f.Interval}
++STAGES = frozenset(("entry", "profile", "binding", "bank_record", "bank_match",
++    "gram_element", "gram_finish", "topology_axis", "topology_node",
++    "topology_finish", "family_return", "weights", "weight_row", "quadratic",
++    "mask", "compiled_node", "point_binding", "current", "path_slot",
++    "point_return", "record_encode", "record_hash", "record_return",
++    "family_check", "cover_check", "cell_row", "radius_row", "coverage_bound",
++    "cover_start", "cover_split", "cover_prune", "cover_sample", "cover_return",
++    "node_begin", "table_row", "tail_domain", "node_choice", "policy_node",
++    "node_commit", "numeric_finish"))
++
++
++def need(ok, code):
++    if not ok:
++        raise ValueError(code)
++
++
++def bounded_int(value, bits, code):
++    need(type(value) is int and value.bit_length() <= bits, code)
++    return value
++
++
++def integer(value, low, high, code):
++    need(type(value) is int and low <= value <= high, code)
++    return value
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(",", ":"),
++                      ensure_ascii=True, allow_nan=False).encode("ascii")
++
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def digest(value):
++    need(type(value) is str and len(value) == 64
++         and all(c in "0123456789abcdef" for c in value), "SHA256_FIELD")
++    return value
++
++
++def identifier(value):
++    need(type(value) is str and 1 <= len(value) <= 96
++         and all(c.isascii() and (c.isalnum() or c in "_.:-") for c in value),
++         "FINITE_IDENTIFIER")
++    return value
++
++
++def ceildiv(n, d):
++    need(type(n) is int and type(d) is int and d > 0, "INTEGER_DIVISION")
++    return -((-n) // d)
++
++
++class Meter:
++    """Reservations and returns are distinct; every last return precedes check."""
++    def __init__(self, work, trace, inputs):
++        begin(work, trace, inputs)
++        self.work, self.p = work, trace
++        trace.update(steps_attempted=0, steps_completed=0, operation_attempts={},
++            operation_returns={}, last_operation=None, partial_operations=[],
++            pending_value=None, pending_original=None, numeric_provisional=None,
++            numeric_returned=False)
++        try:
++            need(isinstance(work, Work), "PINNED_SHARED_M4_WORK_REQUIRED")
++            trace["entry_units_before"] = work.units
++            self.step("entry", 98304, lambda: entry(work, trace))
++        except BaseException as error:
++            self.failed(error)
++            raise
++
++    def step(self, kind, units, function, arguments=()):
++        need(kind in STAGES or kind in OPS, "CLOSED_STAGE")
++        integer(units, 1, 32 << 20, "BOUNDED_RESERVATION")
++        p = self.p
++        need(p["steps_attempted"] < MAX_STEPS, "METER_STEP_CAP")
++        p["steps_attempted"] += 1
++        p["operation_attempts"][kind] = p["operation_attempts"].get(kind, 0) + 1
++        row = dict(kind=kind, units=units, arguments=arguments,
++                   value=None, returned=False)
++        p["last_operation"] = row
++        if kind in OPS:
++            need(len(p["partial_operations"]) < 16, "PARTIAL_OPERATION_CAP")
++            p["partial_operations"].append(row)
++        self.work.check()
++        self.work.take("h36_weight." + kind, units)
++        value = function()
++        row["value"], row["returned"] = value, True
++        p["steps_completed"] += 1
++        p["operation_returns"][kind] = p["operation_returns"].get(kind, 0) + 1
++        self.work.check()
++        return value
++
++    def call(self, kind, *arguments):
++        need(kind in OPS, "FIXED_P256_PRIMITIVE")
++        return self.step(kind, COSTS[kind], lambda: OPS[kind](*arguments), arguments)
++
++    def group(self, name):
++        self.p["operation_group"] = name
++        self.p["partial_operations"] = []
++
++    def failed(self, error):
++        if self.p["primary"] is None:
++            fail(self.p, error)
++        elif self.p["primary"] is not error:
++            self.p["secondary"].append((error, error.__traceback__))
++
++
++class Journal:
++    """Only original bytes; it is an in-memory log, not owner storage admission."""
++    def __init__(self, work):
++        need(isinstance(work, Work), "ORIGINAL_WORK")
++        self.work, self.rows, self.names = work, [], set()
++        self.total = 0
++        self.point_attempts = 0
++        self.cover_events = 0
++        self.cover_head = None
++        self.pending = None
++
++    def put(self, name, raw, cap, m):
++        need(m.work is self.work, "SAME_WORK")
++        identifier(name)
++        need(type(raw) is bytes and 0 < len(raw) <= cap <= MAX_BODY,
++             "ORIGINAL_BODY_CAP")
++        row = dict(name=name, bytes=len(raw), sha256=None, raw=raw)
++        self.pending = m.p["pending_original"] = row
++        need(name not in self.names and len(self.rows) < MAX_FILES
++             and self.total + len(raw) <= MAX_BYTES, "FINITE_ORIGINAL_LOG")
++        def retain():
++            row["sha256"] = sha(raw)
++            self.rows.append(row)
++            self.names.add(name)
++            self.total += len(raw)
++            return row["sha256"]
++        key = m.step("record_hash", max(1, len(raw)), retain)
++        self.pending = None
++        m.p["pending_original"] = None
++        return key
++
++    def record(self, name, value, cap, m):
++        return self.build_record(name, lambda: value, cap, m)
++
++    def build_record(self, name, build, cap, m):
++        integer(cap, 1, MAX_BODY, "SERIALIZED_CAP")
++        def encode():
++            value = build()
++            m.p["pending_value"] = value
++            raw = canonical(value)
++            m.p["pending_original"] = dict(name=name, raw=raw,
++                                            bytes=len(raw), sha256=None)
++            need(0 < len(raw) <= cap, "CANONICAL_CAP")
++            return raw
++        raw = m.step("record_encode", cap, encode)
++        key = self.put(name, raw, cap, m)
++        m.p["pending_value"] = None
++        return raw, key
++
++    def snapshot(self):
++        return tuple((r["name"], r["bytes"], r["sha256"]) for r in self.rows)
+diff --git a/science_repo/h36_weight_terminal_v1/contract.py b/science_repo/h36_weight_terminal_v1/contract.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/h36_weight_terminal_v1/contract.py
+@@ -0,0 +1,117 @@
++"""Finite arithmetic evidence; these objects never grant owner authority."""
++from dataclasses import dataclass
++
++from .common import need
++
++VERSION = "hepta.h36-weight-terminal.v1"
++PARENT_GENERATION = "976f80d30bbcec7e7c803e2a39b7925ad0f02d7cc33128416d44613075885124"
++MAX_POINTS = 4
++MAX_CELLS = 32
++MAX_COVER_EVENTS = 64
++_TOKEN = object()
++
++
++@dataclass(frozen=True)
++class Binding:
++    raw: bytes
++    digest: str
++    evidence_kind: str
++    slot: int
++    progress: tuple
++    tail_mode: bool
++    paid: tuple
++    epsilon: object
++    member_ids: tuple
++    member_digests: tuple
++
++
++@dataclass(frozen=True, init=False)
++class PreparedFamily:
++    binding: Binding
++    members: tuple
++    grams: tuple
++    denominators: tuple
++    nodes: tuple
++    ids: object
++    digest: str
++    work: object
++    work_binding: tuple
++    journal: object
++    _token: object
++
++    def __init__(self, *args, **kwargs):
++        raise TypeError("use prepare_recorded_family; no owner authority is implied")
++
++
++@dataclass(frozen=True, init=False)
++class PointEvidence:
++    family: PreparedFamily
++    point_digest: str
++    weights: tuple
++    common_denominator: int
++    integer_weights: tuple
++    tick_value: object
++    cn_upper_units: int
++    raw_upper_units: int
++    complete_policy: tuple
++    current_path: tuple
++    terminal_record: bytes
++    numeric_record: bytes
++    result_record: bytes
++    originals: tuple
++    work_snapshot: dict
++    _token: object
++
++    def __init__(self, *args, **kwargs):
++        raise TypeError("point evidence is produced by evaluate_point only")
++
++
++@dataclass(frozen=True)
++class Cell:
++    index: int
++    bounds: tuple
++    upper_units: int
++    status: str
++    empty_certificate: object = None
++
++
++@dataclass(frozen=True, init=False)
++class CoverState:
++    family: PreparedFamily
++    cells: tuple
++    parents: tuple
++    points: tuple
++    best_point: object
++    events: int
++    record: bytes
++    digest: str
++    _token: object
++
++    def __init__(self, *args, **kwargs):
++        raise TypeError("use new_cover and its version-preserving operations")
++
++
++def _issue(kind, **fields):
++    """Private construction after validation, not a security/authentication token."""
++    value = object.__new__(kind)
++    for name, item in fields.items():
++        object.__setattr__(value, name, item)
++    object.__setattr__(value, "_token", _TOKEN)
++    return value
++
++
++def require_family(value, work):
++    need(type(value) is PreparedFamily and value._token is _TOKEN
++         and value.work is work and value.journal.work is work, "LOCAL_FAMILY_AND_WORK")
++    need(value.work_binding == (work.limit, work.deadline_ns, work.started_ns),
++         "FROZEN_WORK_LIMIT_AND_DEADLINE")
++
++
++def require_cover(value, work):
++    need(type(value) is CoverState and value._token is _TOKEN, "LOCAL_COVER")
++    require_family(value.family, work)
++
++
++def require_point(value, family):
++    need(type(value) is PointEvidence and value._token is _TOKEN
++         and value.family is family, "SAME_LOCAL_POINT_FAMILY")
+diff --git a/science_repo/h36_weight_terminal_v1/binding.py b/science_repo/h36_weight_terminal_v1/binding.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/h36_weight_terminal_v1/binding.py
+@@ -0,0 +1,95 @@
++"""Canonical declared identities; no claim that a digest authenticates an owner."""
++from fractions import Fraction
++from math import gcd
++import json
++
++from .common import (canonical, sha, digest, identifier, integer,
++                     bounded_int, need)
++from .contract import Binding, VERSION, PARENT_GENERATION
++
++FIELDS = frozenset(("schema", "purpose", "evidence_kind", "family_id",
++    "parent_generation", "source_generation", "task_digest",
++    "owner_snapshot_digest", "execution_budget_digest", "objective_version_digest",
++    "law_digest", "fee_clock_digest", "base_graph_digest", "target_tuple_digest",
++    "owner_run_id", "owner_epoch", "owner_revision", "slot", "progress",
++    "tail_mode", "members", "paid", "epsilon"))
++SHA_FIELDS = ("source_generation", "task_digest", "owner_snapshot_digest",
++    "execution_budget_digest", "objective_version_digest", "law_digest",
++    "fee_clock_digest", "base_graph_digest", "target_tuple_digest")
++
++
++def read_binding(raw, expected, member_records):
++    need(type(raw) is bytes and 0 < len(raw) <= 16384, "BINDING_BYTES")
++    digest(expected)
++    need(sha(raw) == expected, "EXPECTED_BINDING_SHA")
++    value = json.loads(raw.decode("ascii"))
++    need(type(value) is dict and set(value) == FIELDS
++         and canonical(value) == raw, "CANONICAL_BINDING")
++    need(value["schema"] == VERSION
++         and value["purpose"] == "RECORDED_OUTPUT_ARITHMETIC_ONLY"
++         and value["parent_generation"] == PARENT_GENERATION, "NEW_FAMILY_VERSION")
++    need(value["evidence_kind"] in
++         ("PROVIDED_RECORDS_UNAUTHENTICATED", "SYNTHETIC_ORDINARY"),
++         "EXPLICIT_EVIDENCE_KIND")
++    for key in SHA_FIELDS:
++        digest(value[key])
++    identifier(value["family_id"])
++    identifier(value["owner_run_id"])
++    for key in ("owner_epoch", "owner_revision"):
++        integer(value[key], 0, (1 << 63)-1, "BOUNDARY_COUNTER")
++    slot = integer(value["slot"], 0, 35, "READY_SLOT")
++    p = value["progress"]
++    need(type(p) is list and len(p) == 4, "PROGRESS_AXIS")
++    p = tuple(integer(x, 0, top, "PROGRESS_COORDINATE")
++              for x, top in zip(p, (32, 2, 2, 8)))
++    need(type(value["tail_mode"]) is bool and sum(p) <= slot
++         and (value["tail_mode"] or sum(p) == slot), "REAL_SLOT_BOUNDARY")
++    need(type(member_records) is tuple and 1 <= len(member_records) <= 4,
++         "FINITE_FULL_OUTPUT_BANK")
++    members = value["members"]
++    need(type(members) is list and len(members) == len(member_records),
++         "MEMBER_AXIS")
++    ids, pins = [], []
++    for member in members:
++        need(type(member) is dict and set(member) == {"id", "sha256"},
++             "MEMBER_IDENTITY_FIELDS")
++        ids.append(identifier(member["id"]))
++        pins.append(digest(member["sha256"]))
++    need(len(set(ids)) == len(ids), "UNIQUE_COMPONENT_IDS")
++    paid = value["paid"]
++    need(type(paid) is list and len(paid) == len(ids)
++         and all(type(x) is bool for x in paid) and any(paid), "FIXED_PAID_FACE")
++    epsilon = value["epsilon"]
++    need(type(epsilon) is dict and set(epsilon) == {"numerator", "denominator"},
++         "EPSILON_FIELDS")
++    n = bounded_int(epsilon["numerator"], 512, "EPSILON_NUMERATOR")
++    d = bounded_int(epsilon["denominator"], 512, "EPSILON_DENOMINATOR")
++    need(n >= 0 and d > 0 and gcd(n, d) == 1
++         and n * sum(paid) <= d, "NONEMPTY_EPSILON_SIMPLEX")
++    binding = Binding(raw, expected, value["evidence_kind"], slot, p,
++        value["tail_mode"], tuple(paid), Fraction(n, d), tuple(ids), tuple(pins))
++    return binding, value
++
++
++def admit_weights(binding, weights, m):
++    need(type(weights) is tuple and len(weights) == len(binding.paid),
++         "FULL_WEIGHT_AXIS")
++    denominator = 1
++    m.p["weight_prefix"] = []
++    for i, w in enumerate(weights):
++        def row():
++            nonlocal denominator
++            need(type(w) is Fraction, "EXACT_FRACTION_WEIGHT")
++            bounded_int(w.numerator, 128, "WEIGHT_NUMERATOR")
++            bounded_int(w.denominator, 128, "WEIGHT_DENOMINATOR")
++            need(w.denominator > 0 and 0 <= w.numerator <= w.denominator,
++                 "NONNEGATIVE_WEIGHT")
++            need(binding.paid[i] or w == 0, "UNPAID_COORDINATE")
++            need(not binding.paid[i] or w >= binding.epsilon, "PAID_EPSILON")
++            denominator = denominator // gcd(denominator, w.denominator) * w.denominator
++            bounded_int(denominator, 128, "COMMON_WEIGHT_DENOMINATOR")
++            m.p["weight_prefix"].append((w.numerator, w.denominator, denominator))
++        m.step("weight_row", 64, row)
++    integers = tuple(w.numerator * (denominator // w.denominator) for w in weights)
++    need(sum(integers) == denominator, "NORMALIZED_FULL_WEIGHTS")
++    return integers, denominator
