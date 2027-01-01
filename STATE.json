@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 28,
+  "sequence": 29,
   "created_ms": 1798810276165,
-  "previous_commit": "cf81b30f3945e6d5aa0af923a808e34c7fa9f2f9",
-  "phase": "VOLUME_LIBRARY_SAVE_RESERVED",
+  "previous_commit": "dab004179d53092d03453cab3cf68d249792b414",
+  "phase": "VOLUME_LIBRARY_RESPONSE_RETAINED",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810566682,
+    "last_clock_ms": 1798810574259,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -318,7 +318,7 @@
     "volumes": [],
     "active": {
       "index": 0,
-      "phase": "LIBRARY_SAVE_RESERVED",
+      "phase": "LIBRARY_RESPONSE_RETAINED",
       "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
       "local_prepare": {
         "authority": {
@@ -737,7 +737,41 @@
           }
         ],
         "reserved_ms": 1798810566682
-      }
+      },
+      "Library": [
+        {
+          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
+          "status": "succeeded",
+          "library_file_id": "libfile_fde3_f-f8105584cefc8191aa2e81748cbe8a93_8da960a3c0b48191a74898256d846263",
+          "file_name": "GAMMA95_ZIP_VOLUME_000.bin",
+          "path": "/GAMMA95_ZIP_VOLUME_000.bin",
+          "current_version_number": 0,
+          "file_size_bytes": 1718746,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "expected_sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
+        },
+        {
+          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json",
+          "status": "succeeded",
+          "library_file_id": "libfile_fde3_f-4bd70bf7e918819180230bebdbe1aa7b_8da960a3c0b48191a74898256d846263",
+          "file_name": "GAMMA95_PRIVATE_VOLUME_000.json",
+          "path": "/GAMMA95_PRIVATE_VOLUME_000.json",
+          "current_version_number": 0,
+          "file_size_bytes": 2317535,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "expected_sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
+        }
+      ]
     },
     "info": {
       "path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
@@ -835,5 +869,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810566682
+  "updated_ms": 1798810574259
 }
