@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.audit.full-frame-interface-source-index.v1",
+  "review": "Source-only review, no new execution or adoption.",
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_service.py",
+      "git_blob": "ef2f0824f0dff0f853068f4c3523376396cfcd8a",
+      "bytes": 259408,
+      "sha256": "71e1fa3ee2409b0c73f99eb2afa106d1af21fde68f79a6de8f2c011abcbd074f",
+      "symbols": [
+        "_hia_evaluate",
+        "_hia_adopt",
+        "owned_slot_leases",
+        "_invoke_lease_body"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_runner.py",
+      "git_blob": "df3f4f241c4859fd74e6f31e718890cb2ce502b7",
+      "bytes": 23425,
+      "sha256": "1d2961b04d8d49d3bacd0cc568710bf9004a52fa8e934c8be6af1f6e95e174e1",
+      "symbols": [
+        "run_native_batch",
+        "capture_buffers",
+        "_run_request"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_owned_leases.py",
+      "git_blob": "b42082997853be33dac0ab0a6e2b26165e9ae6ca",
+      "bytes": 26331,
+      "sha256": "ad6a3e8cde6052a8d08a3f8a0c3b8acdb65bc3aa599bab0a2b201fa2daab2992",
+      "symbols": [
+        "OwnedSlotLeases.acquire",
+        "OwnedSlotLeases.invoke",
+        "OwnedSlotLeases.close",
+        "OwnedSlotLeases.observe"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_store.py",
+      "git_blob": "b7810563a5fcdeb450832861e38d132fae89e984",
+      "bytes": 24044,
+      "sha256": "3b009fff3c6dda6884ced18ad7fb090dd664d01d909ecb73e693749077c55d83",
+      "symbols": [
+        "AgentStore.get"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/adapter.py",
+      "git_blob": "f21fddcafc5b3b69c0bfb76c034a33fee0325720",
+      "bytes": 19923,
+      "sha256": "16d77286c11c295671afcafb08ff6340caaaa3eb3e45199a4bda42026b686c67",
+      "symbols": [
+        "NativeIntegerBellman",
+        "validate_receipt",
+        "admission_summary"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/raw.py",
+      "git_blob": "ba89df2aa8e5dcd51b75d4012500b080e0ae6603",
+      "bytes": 7699,
+      "sha256": "57b4437d5512d763c7e9bd1ef564a63b9da85952b2d9379cd3696c09d76dc25f",
+      "symbols": [
+        "parse_output"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/layout.py",
+      "git_blob": "c4f059bc76c7fc8ff1190b9c3db60c0263e642ba",
+      "bytes": 2108,
+      "sha256": "f514a41e290b00a19142936680fce87f232deccdf388baa304c28da66a2d9d11",
+      "symbols": [
+        "BMC1/BMI1/BMO1 layout"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "path": "tools/hcsn/finite_observation_native_bridge_20261231/bridge.py",
+      "git_blob": "9ec5ab8e53929007decd242cf2478c4840bdc0d4",
+      "bytes": 8943,
+      "sha256": "52c1335beeace1186fc882a480ea3f7af2e7dfada096d5218af3a2b807a16ac8",
+      "symbols": [
+        "BoundRequest",
+        "inspect_retained"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "path": "tools/hcsn/finite_observation_native_bridge_20261231/transport.py",
+      "git_blob": "421fe1eaf3cbc00eca1a3daaec66dee14dbf5ec5",
+      "bytes": 6331,
+      "sha256": "ae57ff5d352a6906061c9054a3d5ad3f4ccf6ffacac05d415502d60d484d4834",
+      "symbols": [
+        "admission_workload",
+        "freeze_protocol",
+        "invoke_once"
+      ]
+    }
+  ],
+  "new_frame_qualification": {
+    "HIA_service_constructions": 0,
+    "compiler_emissions": 0,
+    "CoreVM_cases": 0,
+    "native_calls": 0
+  },
+  "existing_numeric_request": "Dispatched once; terminal not yet observed at this review. No duplicate scientific request."
+}

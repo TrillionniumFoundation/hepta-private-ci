@@ -210,3 +210,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 ## HIA bulk 候选完成实际编译
 
 [三 helper 的 ABI 保持优化](finite_native_bridge/BULK_KERNEL_SOURCE_REVIEW_ZH.md)及完整源码已保留。新 [compile-only 原执行](finite_native_bridge/bulk_compile_only_v1/BUILD_ONLY_RESULT_ZH.md) outer0：Core admission、同安装encoding重发检查通过，ELF150008B/SHA `e3848ba6d5064a141ab3fbdfd90136dddf9dbc464695c168ae8cbf30bd2959f2`；2次发射，CoreVM/native/owner/采用均0。固定H3头的7,540,370步是有前提的静态上界，尚无新参考执行步数。原R2的10M失败保留，下一独立资格继续使用原3case与10M门。
+
+
+## 干净 Rust 源、PRED 实际诊断与下一资格
+
+[原内容基底恢复](canonical_rust_materialization/RESULTS_ZH.md)实际outer0：10,802路径全部核对，codex-rs子树与固定57a一致，独立local HEAD和原失败历史分别保留；构建/测试0。[39源组合协议R2](canonical_rust_materialization/CLEAN39_PROTOCOL_R2.json)保持4全lib、31必选新例和2个完整capture集成，使用同源Codex，最终字节必须等于受测源。唯一请求的观察通道报错，尚无可核终态或测试数；旧23或122+2不能代替它。
+
+[PRED新固定输入诊断](pred_fresh_diagnostic_r1/README.md)已取得原outer0/child0和完整冻结计数，1,257,728保存数值的独立核对通过，权重未变。root已取回小回执；两家族性能指标和大归档保管仍待原通道恢复，因此没有宣称性能提升或采用，旧诊断UNKNOWN不变。
+
+[完整HIA输出帧接口审查](finite_native_bridge/FULL_FRAME_INTERFACE_REVIEW_ZH.md)确认原owned invocation已有终止后完整buffer保管路径，不能从evaluate摘要反推已读原帧。新bulk数值请求已按[冻结协议](finite_native_bridge/bulk_numeric_v1/PUBLIC_NUMERIC_PROTOCOL_V1.json)提交，终态查询仍失败；不能继承compile-only通过或追加owner调用。

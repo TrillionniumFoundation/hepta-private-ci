@@ -1,0 +1,176 @@
+{
+  "budgets": {
+    "address_space_bytes": 1073741824,
+    "main_wall_seconds": 240,
+    "maximum_single_json_bytes": 4194304,
+    "numpy_threads": 1,
+    "outer_wall_seconds": 270,
+    "process_cpu_hard_seconds": 185,
+    "process_cpu_seconds": 180,
+    "qualifications": "Linux CPU only; no GPU/provider/Hepta/HIA/native calls. Python process CPU includes loading; main wall includes NumPy/load/generation/actor/reference/archive, excludes prior stdlib parsing and final stdout. Outer wrapper and transfer costs separately recorded, no aggregate CPU claim.",
+    "retry_count": 0,
+    "total_output_bytes": 67108864
+  },
+  "design": {
+    "actor_access": "Only observed sign and its own State enter actor methods. Full scoring data share the host process; this is data-flow discipline, not memory isolation.",
+    "aggregation": "Within mirror pair first; then equal pair weighting; descriptive fixed-family means with complete pair records. No p-value, confidence, population or ten-family adoption gate.",
+    "families": [
+      "markov_iid",
+      "markov_high_hazard"
+    ],
+    "generator": "Python Random(seed), randrange(2) initial sign; for t>0 randrange(hazard_denominator)==0 flips; randrange(5)!=0 matches latent. No float threshold.",
+    "hazard_denominators": [
+      8,
+      4
+    ],
+    "independent_unit": "One seed and its complete sign mirror; independence is a nominal PRNG model assumption, not a theorem about stored bytes.",
+    "initial_plus": "1/2",
+    "mirror_order": [
+      1,
+      -1
+    ],
+    "no_selection": "No candidate sweep, fitting, early stopping, sample resizing, family deletion, budget retry or automatic adoption.",
+    "observations_each": 64,
+    "old_baselines": "Original HCSN fast and numeric base are not reexecuted or scored on these new streams; rho0 is explicitly its frozen same-schema control.",
+    "oracle_access": "Nominal true p/h and observations, no true latent/path/future. Diagnostic information advantage, not a deployable comparator.",
+    "pairs_each": 64,
+    "reliability": "4/5",
+    "reset_change": "Two original frozen files, no newly edited parameter; other stored arrays must match.",
+    "scored_targets": [
+      "per-observation prequential NLL/Brier",
+      "post-observation current-latent NLL/Brier/accuracy",
+      "terminal accuracy"
+    ],
+    "seed_base": 20261231050100,
+    "seed_rule": "base + 100000*family_index + pair",
+    "state_update_is_weight_edit": false,
+    "stream_records": 256
+  },
+  "future_execution_approved": false,
+  "maximum_calls": {
+    "actor_forecast": 32768,
+    "actor_initial": 512,
+    "actor_load": 2,
+    "actor_outputs": 32768,
+    "actor_step": 32768,
+    "exact_oracle_step": 16384,
+    "fresh_input_generation": 1,
+    "independent_exact_oracle_step": 16384,
+    "independent_weight_decode": 2,
+    "probability_reference_step": 32768
+  },
+  "original_r1": {
+    "costs_remain_unknown": true,
+    "latest_observation_blob": "cdd349767e621c7954defdb4fb34b65ec4e04179",
+    "protocol_sha256": "119ec91fd7e8a3a50dc43cece1c38540b344933fc785f61ef9ca04eb5d7ffad5",
+    "reruns": 0,
+    "status": "launched_unobserved_original_evidence_unavailable"
+  },
+  "previous_unexecuted_protocol": {
+    "bytes": 6445,
+    "sha256": "8e4fe312175d0247d05b9272dbf7d91199d96ce906b732c41696b6b8a8d4833d"
+  },
+  "purpose": "New fixed-seed full-latent/joint diagnostic of the frozen rho 1/128 versus rho 0 pair; no adoption and no replacement of the original unknown old-panel run.",
+  "qualification_scope": "Only exact fixed source execution and finite fresh synthetic diagnostic. Original ten-family failures/old unknown invocation remain. No causal attribution from association alone.",
+  "revision": "R1_preexecution_numeric_and_environment_review",
+  "schema": "hepta.pred-fresh-joint.protocol.v1",
+  "scientific_executions_so_far": 0,
+  "sources": {
+    "diagnostic_contract.py": {
+      "bytes": 5079,
+      "sha256": "07c8a34ec2b715e8b3947b45e7742f2e6c8f00a9631787fe6baef2d682dab692"
+    },
+    "run_diagnostic.py": {
+      "bytes": 13954,
+      "sha256": "b90205b62c87276245695e3e95cb0663bf8d0631eb1ca4670745be4ce9d1417c"
+    },
+    "tools/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/hcsn/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/hcsn/numeric_belief_20261231/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/hcsn/numeric_belief_20261231/model.py": {
+      "bytes": 9293,
+      "sha256": "e13a6d1c8fb72e215a20316be9d20d89736a461086083794975e61a9c026b2ee"
+    },
+    "tools/hcsn/regime_belief_20261231/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tools/hcsn/regime_belief_20261231/model.py": {
+      "bytes": 7479,
+      "sha256": "30bf7c70e9359cf3e80db14c010d9e7097d84204bd6f118ad3a468df4ca23565"
+    },
+    "verify_diagnostic.py": {
+      "bytes": 8755,
+      "sha256": "5d9957630604fb360c58fc301f54c1b28b5d0de410e69e8def4c3bc79b704842"
+    },
+    "weights/regime_rho_1_128.npz": {
+      "bytes": 2682,
+      "sha256": "e4ec15b17cbf6d7bcb3faf75b98c696e8ce8c916ed06bd8762e12d278f21c4fd"
+    },
+    "weights/zero_reset_control.npz": {
+      "bytes": 2682,
+      "sha256": "31d4d2fd20fe24928562aeed4f61c537e48df5657b5e09442c5ded56e336c877"
+    }
+  },
+  "status": "frozen_source_not_executed",
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "validation": {
+    "complete_array_shapes": {
+      "decomposition": [
+        2,
+        256,
+        64,
+        10
+      ],
+      "forecast": [
+        2,
+        256,
+        64
+      ],
+      "log_joint": [
+        2,
+        256,
+        65,
+        12,
+        2
+      ],
+      "oracle_forecast": [
+        256,
+        64
+      ],
+      "oracle_posterior": [
+        256,
+        65
+      ],
+      "outputs": [
+        2,
+        256,
+        64,
+        2
+      ]
+    },
+    "exact_oracle_denominator_bits": 342,
+    "exact_oracle_float_projection_tolerance": 0,
+    "joint_forecast_readout_decomposition_abs_tolerance": 1e-12,
+    "metrics_abs_tolerance": 1e-10,
+    "original_actual_actions": "plus minus comparison, strict plus > minus; never changed to a probability threshold or independent reference tie.",
+    "original_runtime_id": "f1b54ab0345706c54a24475c4f2d20455d913887754a55edbe886bb1fe174768",
+    "probabilities": "No clipping or renormalization of stored actor readouts; retain values and strict plus>minus decisions. Accept at most 1e-12 binary64 domain and sum error, record both maxima, and verify saved values independently. Observation/oracle probabilities are interior; latent NLL uses original log_joint."
+  }
+}
