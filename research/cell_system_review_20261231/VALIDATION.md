@@ -940,3 +940,12 @@ prior-score唯一执行exit0，外层0.7775411829970835秒；两源及固定依�
 continuous-prior-mixture唯一执行exit0，外层2.0874887309983023秒；三源及固定count-history依赖前后不变。11项汇总、127历史、4064分量统计、5462隐路径访问（含初始符号）、28分量/21混合观察归一化、378下一观察/1512导数分量、189模型条件均值、25网格点/225密度比核对通过。完整1496953B原RESULT SHA 3d331ff8d3acc6bfa927c22f662c042ff67a67be60b986c2f667b953a2ca96ac。全域密度界与34×33次数覆盖是带前提的数学推导；网格核对不替代证明，未运行新quadrature/F64/HIA。
 
 两份独立静审全文审阅各自源码、理论和原结果身份/计数，没有导入候选或重跑。第二份明确区分component likelihood平方与连续θ likelihood平方，并确认四个component posterior不能代替joint state。所有原源码、结果、协议、stdout/stderr、理论、审阅及未修改固定依赖进入完整包，逐件CRC/SHA/字节核对。新随机样本、独立科学样本、训练更新、native调用及owner adoption全部0。现有Gaussian/Phase工程门和旧Colab原outer失败保持各自独立身份。
+
+
+## 98. Gaussian 活动源码：578 / 604 / ff52 四项的分层验证
+
+本次发布 24 个真实活动源码/夹具文件；最终 actual source SHA256 为 fb12bda4c876b8dbef4b4e85256b3e78f5c7428292506d464b489a6b8e8b2404。固定 3b 的 R4 实际 578 PASS，固定 ead9 的组合实际 604 PASS，均另有 1 项 E64 私密夹具跳过。ff52 仅引入 Phase build.rs 错误传播，本次保留其全部内容并补 Gaussian getter 语义文档，实际 scoped 4 PASS。原 604 与新 4 的 JUnit、原日志及源码前后身份分别核对；nextest 的 601 未选中/忽略不计为执行。
+
+完整 HIA 构建 191 模块/2 平台/三代固定点按相同 source-bound report 复用，后续新 HIA 编译为 0。当前 604 门内 Gaussian 68 成功/4 正常拒绝；ff52 窄门另有 3 成功含 1 重放。全部实际成本按各自截点保留。主审独立核原 ZIP CRC、逐 payload SHA、最终源码及 JUnit，不新造执行。
+
+原材料入口：[实现与资格边界](gaussian_native_integration_r5/README_ZH.md)、[604 原结果](gaussian_native_integration_r5/PUBLIC_CURRENT_EAD9_RESULT.json)、[ff52 原结果](gaussian_native_integration_r5/PUBLIC_FF52_FOLLOWUP_RESULT.json)、[最终 24 源](gaussian_native_integration_r5/PUBLIC_FF52_FINAL_SOURCE_MANIFEST.json)。没有宣称 OOM/SIGILL 恢复、业务 owner 采用、后续未知主线或自主 RSI 已通过。
