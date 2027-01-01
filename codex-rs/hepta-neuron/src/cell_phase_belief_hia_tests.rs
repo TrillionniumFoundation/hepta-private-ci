@@ -111,7 +111,7 @@ fn phase_hia_journal_recovery_dedup_and_backend_rejection_use_real_calls() {
     assert_eq!(second_receipt, control_second);
     assert_eq!(invocation_count() - before, 8);
     let snapshot = checked(owner.snapshot(&source.scope));
-    let bytes = retained(&restarted);
+    let bytes = retained_owner(&mut owner);
     drop(owner);
     let before_reopen = invocation_count();
     assert!(open(&restarted, rust.clone()).is_err());
@@ -120,7 +120,7 @@ fn phase_hia_journal_recovery_dedup_and_backend_rejection_use_real_calls() {
     let mut owner = checked(open(&restarted, definition.clone()));
     assert_eq!(invocation_count() - before_reopen, 2);
     assert_eq!(checked(owner.snapshot(&source.scope)), snapshot);
-    assert_eq!(retained(&restarted), bytes);
+    assert_eq!(retained_owner(&mut owner), bytes);
     let before_dedup = invocation_count();
     let encoder_calls = encoder.0.get();
     let replay = checked(enter_cell_step(
@@ -136,7 +136,7 @@ fn phase_hia_journal_recovery_dedup_and_backend_rejection_use_real_calls() {
     assert_eq!(*replay, receipt);
     assert_eq!(invocation_count(), before_dedup);
     assert_eq!(encoder.0.get(), encoder_calls);
-    assert_eq!(retained(&restarted), bytes);
+    assert_eq!(retained_owner(&mut owner), bytes);
     let third = request("third", START + 400_001, [2, 0]);
     let third_receipt = commit(
         &mut owner,
@@ -161,7 +161,7 @@ fn phase_hia_journal_recovery_dedup_and_backend_rejection_use_real_calls() {
         request("legacy", START, [2, 1]),
     );
     let legacy_snapshot = checked(legacy.snapshot(&source.scope));
-    let legacy_bytes = retained(&rust_files);
+    let legacy_bytes = retained_owner(&mut legacy);
     drop(legacy);
     let before_rejection = invocation_count();
     assert!(open(&rust_files, definition.clone()).is_err());
@@ -170,20 +170,21 @@ fn phase_hia_journal_recovery_dedup_and_backend_rejection_use_real_calls() {
     println!(
         "HIA_PHASE_OWNER ordinary_phase_numerical_calls=2 replay_frame_phase_numerical_calls=1 dedup_phase_calls=0 backend_rejection_phase_calls=0 first_time={START} same_process_reopen=true"
     );
+    let observations = format!(
+        "before_reopen={snapshot:#?}\nsource_final={:#?}\ncontrol_final={:#?}\nsource_receipts={:#?}\ncontrol_receipts={:#?}\nlegacy_snapshot={legacy_snapshot:#?}\nlegacy_receipt={legacy_receipt:#?}\n",
+        checked(owner.snapshot(&source.scope)),
+        checked(control.snapshot(&source.scope)),
+        [receipt, second_receipt, third_receipt],
+        [control_first, control_second, control_third],
+    );
     evidence::save(
         "ordinary-owner",
-        &[
-            ("source", &restarted),
-            ("control", &continuous),
-            ("legacy-rust", &rust_files),
+        &mut [
+            ("source", evidence::Capture::Owner(&mut owner)),
+            ("control", evidence::Capture::Owner(&mut control)),
+            ("legacy-rust", evidence::Capture::Closed(&rust_files)),
         ],
-        &format!(
-            "before_reopen={snapshot:#?}\nsource_final={:#?}\ncontrol_final={:#?}\nsource_receipts={:#?}\ncontrol_receipts={:#?}\nlegacy_snapshot={legacy_snapshot:#?}\nlegacy_receipt={legacy_receipt:#?}\n",
-            checked(owner.snapshot(&source.scope)),
-            checked(control.snapshot(&source.scope)),
-            [receipt, second_receipt, third_receipt],
-            [control_first, control_second, control_third],
-        ),
+        &observations,
     );
 }
 
@@ -213,7 +214,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
         .checkpoint
         .as_ref()
         .unwrap_or_else(|| panic!("missing source"));
-    let bytes = retained(&parent_files);
+    let bytes = retained_owner(&mut parent);
     let original_targets = vec![
         child(
             "clone-left",
@@ -242,7 +243,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
             )
             .is_err()
     );
-    assert_eq!(retained(&parent_files), bytes);
+    assert_eq!(retained_owner(&mut parent), bytes);
     assert_eq!(checked(parent.snapshot(&source.scope)), source_state);
     assert_eq!(invocation_count(), before);
     let targets: Vec<_> = original_targets
@@ -297,7 +298,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
         .iter()
         .map(|t| checked(clones.snapshot(&t.scope)))
         .collect();
-    let clone_bytes = retained(&clone_files);
+    let clone_bytes = retained_owner(&mut clones);
     drop(clones);
     let before = invocation_count();
     let wrong_targets = targets
@@ -318,7 +319,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
     );
     assert_eq!(invocation_count(), before);
     assert_eq!(retained(&clone_files), clone_bytes);
-    let clones = checked(Journal::reopen_with_phase_clone_genesis(
+    let mut clones = checked(Journal::reopen_with_phase_clone_genesis(
         clone_files.file(JOURNAL),
         clone_files.witness(),
         source.clone(),
@@ -335,7 +336,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
             .collect::<Vec<_>>(),
         clone_snapshots
     );
-    assert_eq!(retained(&clone_files), clone_bytes);
+    assert_eq!(retained_owner(&mut clones), clone_bytes);
     let replay = checked(enter_cell_step(
         &targets[0].definition,
         &clones,
@@ -389,7 +390,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
             )
             .is_err()
     );
-    assert_eq!(retained(&parent_files), bytes);
+    assert_eq!(retained_owner(&mut parent), bytes);
     assert_eq!(checked(parent.snapshot(&source.scope)), source_state);
     assert_eq!(invocation_count(), before);
     let forecast_targets = make_targets(Backend::Hia);
@@ -436,7 +437,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
         .iter()
         .map(|t| checked(owner.snapshot(&t.scope)))
         .collect();
-    let forecast_bytes = retained(&forecast_files);
+    let forecast_bytes = retained_owner(&mut owner);
     drop(owner);
     let before = invocation_count();
     assert!(
@@ -452,7 +453,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
     );
     assert_eq!(invocation_count(), before);
     assert_eq!(retained(&forecast_files), forecast_bytes);
-    let owner = checked(Journal::reopen_with_phase_forecast_genesis(
+    let mut owner = checked(Journal::reopen_with_phase_forecast_genesis(
         forecast_files.file(JOURNAL),
         forecast_files.witness(),
         source.clone(),
@@ -472,7 +473,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
             .collect::<Vec<_>>(),
         snapshots
     );
-    assert_eq!(retained(&forecast_files), forecast_bytes);
+    assert_eq!(retained_owner(&mut owner), forecast_bytes);
     for ((target, input), receipt) in forecast_targets.iter().zip(requests).zip(&receipts) {
         let replay = checked(enter_cell_step(
             &target.definition,
@@ -487,7 +488,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
         assert_eq!(&*replay, receipt);
     }
     assert_eq!(invocation_count() - before, 2);
-    assert_eq!(retained(&parent_files), bytes);
+    assert_eq!(retained_owner(&mut parent), bytes);
     let rust_parent_files = Fixture::new();
     let rust_forecast_files = Fixture::new();
     let rust_source = source_spec(&phase_definition(NUMERIC));
@@ -537,7 +538,7 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
         id("forecast"),
         rust_targets,
     ));
-    let rust_owner = checked(Journal::open_with_phase_forecast_genesis(
+    let mut rust_owner = checked(Journal::open_with_phase_forecast_genesis(
         rust_forecast_files.file(JOURNAL),
         rust_forecast_files.witness(),
         rust_genesis,
@@ -551,23 +552,24 @@ fn phase_hia_clone_and_forecast_keep_backend_identity_and_replay() {
     println!(
         "HIA_PHASE_CLONE_FORECAST full_state_replay=true horizon_zero_selected=a horizon_1600000_selected=b cross_backend_rejected=true filter_backend_separated=true"
     );
+    let observations = format!(
+        "source={source_state:#?}\norigin={origin:#?}\nclone_lineage={clone_lineage:#?}\nclone_snapshots={clone_snapshots:#?}\nclone_receipt={clone_receipt:#?}\nforecast_lineage={forecast_lineage:#?}\nforecast_snapshots={snapshots:#?}\nforecast_receipts={receipts:#?}\nrust_source={rust_snapshot:#?}\nrust_origin={rust_origin:#?}\nrust_forecast_lineage={:#?}\nrust_forecast_snapshots={:#?}\n",
+        checked(rust_owner.phase_forecast_genesis_receipt()),
+        ["now", "delayed"].map(|name| {
+            let mut scope = scope("run1");
+            scope.cell_id = id(name);
+            checked(rust_owner.snapshot(&scope))
+        }),
+    );
     evidence::save(
         "clone-forecast",
-        &[
-            ("source", &parent_files),
-            ("clones", &clone_files),
-            ("forecasts", &forecast_files),
-            ("rust-source", &rust_parent_files),
-            ("rust-forecasts", &rust_forecast_files),
+        &mut [
+            ("source", evidence::Capture::Owner(&mut parent)),
+            ("clones", evidence::Capture::Owner(&mut clones)),
+            ("forecasts", evidence::Capture::Owner(&mut owner)),
+            ("rust-source", evidence::Capture::Owner(&mut rust_parent)),
+            ("rust-forecasts", evidence::Capture::Owner(&mut rust_owner)),
         ],
-        &format!(
-            "source={source_state:#?}\norigin={origin:#?}\nclone_lineage={clone_lineage:#?}\nclone_snapshots={clone_snapshots:#?}\nclone_receipt={clone_receipt:#?}\nforecast_lineage={forecast_lineage:#?}\nforecast_snapshots={snapshots:#?}\nforecast_receipts={receipts:#?}\nrust_source={rust_snapshot:#?}\nrust_origin={rust_origin:#?}\nrust_forecast_lineage={:#?}\nrust_forecast_snapshots={:#?}\n",
-            checked(rust_owner.phase_forecast_genesis_receipt()),
-            ["now", "delayed"].map(|name| {
-                let mut scope = scope("run1");
-                scope.cell_id = id(name);
-                checked(rust_owner.snapshot(&scope))
-            }),
-        ),
+        &observations,
     );
 }

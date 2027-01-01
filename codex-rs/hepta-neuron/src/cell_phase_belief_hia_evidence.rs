@@ -2,8 +2,10 @@
 //! Only files owned by the supplied test fixtures are read. No environment is
 //! changed, and neither retries nor a second run may overwrite an earlier case.
 use super::Fixture;
+use super::Journal;
 use super::checked;
 use super::retained;
+use super::retained_owner;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -19,7 +21,12 @@ fn write_new(path: &Path, bytes: &[u8]) {
     checked(file.sync_all());
 }
 
-pub(super) fn save(case: &str, fixtures: &[(&str, &Fixture)], observations: &str) {
+pub(super) enum Capture<'a> {
+    Owner(&'a mut Journal),
+    Closed(&'a Fixture),
+}
+
+pub(super) fn save(case: &str, fixtures: &mut [(&str, Capture<'_>)], observations: &str) {
     let Some(directory) = std::env::var_os("HCSN_PHASE_HIA_EVIDENCE_DIR") else {
         return;
     };
@@ -28,8 +35,11 @@ pub(super) fn save(case: &str, fixtures: &[(&str, &Fixture)], observations: &str
     let case_directory = base.join(format!("{case}-{}", std::process::id()));
     // create_dir, not create_dir_all: an existing case is an explicit failure.
     checked(std::fs::create_dir(&case_directory));
-    for (label, fixture) in fixtures {
-        let (journal, witness) = retained(fixture);
+    for (label, capture) in fixtures {
+        let (journal, witness) = match capture {
+            Capture::Owner(owner) => retained_owner(owner),
+            Capture::Closed(fixture) => retained(fixture),
+        };
         write_new(&case_directory.join(format!("{label}.journal")), &journal);
         write_new(&case_directory.join(format!("{label}.witness")), &witness);
     }
