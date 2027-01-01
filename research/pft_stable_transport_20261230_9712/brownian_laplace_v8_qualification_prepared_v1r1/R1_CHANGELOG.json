@@ -1,0 +1,75 @@
+{
+  "schema": "pft.brownian-laplace.v8-qualification-amendment.v1r1",
+  "prior_unexecuted_tree": "11b38046101a509bdf64a3dfceb598b62a4dee11",
+  "old_request": {
+    "bytes": 3654,
+    "sha256": "9a9a800997f16ce7836fb1d56471e99a30825dc2be97faa20338632638be97c5"
+  },
+  "new_request": {
+    "bytes": 4089,
+    "sha256": "7c427d281083dfa8df422e2f3b47d8224c0bfb24c60f524ffab29d0e3565b737"
+  },
+  "original_eight_case_objects_identical": true,
+  "added_case": {
+    "id": "negative_drift_ln2",
+    "oracle_mode": "negative_drift",
+    "expected_status": "enclosed",
+    "expected_work": 3972,
+    "request": {
+      "schema": "hepta.brownian.unconditional-laplace-box.v1",
+      "observation_contract": "continuous_unconditional_first_hit_laplace",
+      "law_id": "synthetic-negative-drift-ln2",
+      "source_id": "fixed-analytic-qualification",
+      "rho1": [
+        "1",
+        "1"
+      ],
+      "rho2": [
+        "3",
+        "1"
+      ],
+      "distance": [
+        "1",
+        "1"
+      ],
+      "q1": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "q2": [
+        [
+          "1",
+          "8"
+        ],
+        [
+          "1",
+          "8"
+        ]
+      ]
+    }
+  },
+  "source_math_executed": 0,
+  "changes": [
+    "append one negative-drift enclosed case; original eight case objects unchanged",
+    "new case reuses completed exact ln2 log enclosure; only 14 additional rational reference operations, zero additional series terms",
+    "retain complete actual core return and trace, including repeated not_established partial and helper_steps",
+    "retain exact full reference boxes plus complete two log enclosures",
+    "V8 total artifact budget 512KiB, full qualifier JSON cap 256KiB, per-case caps at most64KiB; Python eight/64KiB history unchanged",
+    "check V8 API validated ledger and require negative mu upper endpoint; no extra case",
+    "factory and result schema explicitly fixed-nine; one factory run only"
+  ],
+  "old_checker": {
+    "bytes": 16893,
+    "sha256": "3149a70c1a84150eaa252f8756e67b51ce2443e3c2917bbc38b6594b9ab0d1d0"
+  },
+  "new_checker": {
+    "bytes": 20273,
+    "sha256": "8c1a9ea308458f9d3d7160a89a1e7f3b98e70e3ecf575c4979bbb758230a113a"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "pft.brownian-laplace-v8.source-review.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "path": "brownian_laplace_box_v8.js",
+      "bytes": 17411,
+      "sha256": "625e689fa48f2f89642b56308e303327827c34ba1f943674c3b82763636323df"
+    },
+    {
+      "path": "THEORY_AND_PROTOCOL_V1_ZH.md",
+      "bytes": 9512,
+      "sha256": "aebd1d21a2391b15947f6b96c197466b987e430eedc89697ee209036ebf3f6bf"
+    },
+    {
+      "path": "REQUESTS_ORIGINAL_EIGHT_V1.json",
+      "bytes": 3654,
+      "sha256": "9a9a800997f16ce7836fb1d56471e99a30825dc2be97faa20338632638be97c5"
+    }
+  ],
+  "python_reference": {
+    "tree": "19ed1d3f6f05eb8dd1f8dd91e0772dc21330dc30",
+    "core": {
+      "blob": "d84d0a304f1481802897e18881c0e071c321c84c",
+      "bytes": 13517,
+      "sha256": "1c455927610a9c5c94ef55099e5a69d278014bbb16eb53233877793c6b663ddd"
+    },
+    "protocol": {
+      "blob": "54821271e67628dea18eb4786642a1c6966a0296",
+      "bytes": 10087,
+      "sha256": "fa43f1df8780bff3ce4fb3eb355a23b3ab0e1839fdbbaed852ab35b37c96a572"
+    },
+    "python_execution": 0
+  },
+  "qualification_source": {
+    "original_eight_tree": "8ab100d014677c329843514d9c48df247f9547fb",
+    "original_eight_blob": "efeb782fce0c1cb03a430068a9666429fadb0b1c",
+    "original_eight_unchanged": true,
+    "root_authorized_ninth": {
+      "rho1": [
+        "1",
+        "1"
+      ],
+      "rho2": [
+        "3",
+        "1"
+      ],
+      "distance": [
+        "1",
+        "1"
+      ],
+      "q1": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      "q2": [
+        [
+          "1",
+          "8"
+        ],
+        [
+          "1",
+          "8"
+        ]
+      ],
+      "oracle": "reuse already computed ln2 enclosure; k1=2L,k2=3L,v=1/L^2,mu=-1/(2L),sigma=1/L"
+    },
+    "core_calls_planned": 9,
+    "oracle_calls_planned": 2,
+    "oracle_terms_each": 1024,
+    "original_eight_replaced": 0,
+    "additional_cases_beyond_root_ninth": 0,
+    "v8_checker_and_nine_case_request_freeze_prepared_by": "greedy_and_frontier",
+    "v8_checker_not_part_of_this_core_freeze": true
+  },
+  "limits": {
+    "input_integer_bits": 128,
+    "log_bits": 256,
+    "log_terms": 96,
+    "canonical_fraction_bits": 8192,
+    "retained_integer_bits": 32768,
+    "temporary_integer_bits": 65537,
+    "major_admitted": 20000,
+    "helper_admitted": 1000000
+  },
+  "api": {
+    "factory": "createBrownianLaplaceV8",
+    "call": "invertLaplaceBox(request, trace)",
+    "plain_empty_trace": true,
+    "json_serializable_results_and_trace": true,
+    "no_io_or_clock_in_core": true,
+    "normal_return_statuses": [
+      "enclosed",
+      "not_established"
+    ],
+    "exception_names": [
+      "InputRejected",
+      "ArithmeticBudgetExceeded"
+    ],
+    "other_exception_rethrown": true
+  },
+  "cost": {
+    "cpu_seconds": null,
+    "rss_bytes": null,
+    "date_now_observation_only": true,
+    "os_resource_enforcement": false
+  },
+  "activity": {
+    "new_core_compile_or_factory_calls": 0,
+    "new_core_calls": 0,
+    "qualification_calls": 0,
+    "oracle_evaluations": 0,
+    "python_import_ast_execution": 0,
+    "model_or_array_read": 0,
+    "cloud_dispatch": 0,
+    "commits": 0,
+    "ref_writes": 0
+  },
+  "review_next": "runtime_reconcile full static peer; Root separately reviews checker/ninth request and combined source identities before unique V8 call"
+}

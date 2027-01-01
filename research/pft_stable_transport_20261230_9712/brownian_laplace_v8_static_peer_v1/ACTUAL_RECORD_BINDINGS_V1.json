@@ -1,0 +1,955 @@
+{
+  "schema": "pft.brownian-laplace-v8.actual-record-peer.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "actual_tree": "cf840d9bd9afbe8bf5b9126ef9e72ecd91347aec",
+  "static_peer_tree": "284ec7f692421fd83ad2784077027a97c601356c",
+  "files": [
+    {
+      "path": "brownian_laplace_v8_actual_v1/ACTUAL_RESULTS_V1_ZH.md",
+      "blob": "2ec82a60d67aecae52b5d8b9a4cb9ab55230aefe",
+      "bytes": 3522,
+      "sha256": "798802f4bd4e82a18f276a1ddfdeb4049bc11cc96970bcfaaf8239bf85b78277",
+      "tree_size_matches": true
+    },
+    {
+      "path": "brownian_laplace_v8_actual_v1/INVOCATION_RECEIPT.json",
+      "blob": "6bcd171d0d6080d29c9fd2d5b3cbdba2391c99e1",
+      "bytes": 1940,
+      "sha256": "60d27cf21441558e4604195b9fdc0e537ecf0887b900725d897c4060221cf9e5",
+      "tree_size_matches": true
+    },
+    {
+      "path": "brownian_laplace_v8_actual_v1/RESULTS.private.json",
+      "blob": "e77ed38d44ac498b6f5564c7d31794c91f5899a4",
+      "bytes": 93556,
+      "sha256": "9e44f141a236c02b187cdba458a29560fb0d3b3db0c22c71c14a4b0a023ec683",
+      "tree_size_matches": true
+    }
+  ],
+  "source_identity_records": [
+    {
+      "kind": "production",
+      "bytes": 17411,
+      "sha256": "625e689fa48f2f89642b56308e303327827c34ba1f943674c3b82763636323df"
+    },
+    {
+      "kind": "checker",
+      "bytes": 20299,
+      "sha256": "c82ffa326a352230076cfb86b59cb9b1327eb741d6476d1ba560d31a994bc7cf"
+    },
+    {
+      "kind": "requests",
+      "bytes": 4089,
+      "sha256": "7c427d281083dfa8df422e2f3b47d8224c0bfb24c60f524ffab29d0e3565b737"
+    },
+    {
+      "kind": "freeze",
+      "bytes": 1941,
+      "sha256": "7c338121a5c569bca335d0d1be4986c17f505b7428b577a0cd88816ecfd7de0c"
+    }
+  ],
+  "core_tree": "9f6785f3edf232f037e5257076854a075f8588e3",
+  "checker_tree": "8ec4ec9f09e594d9b8974c94f242b2b6f4971e8c",
+  "record_checks": [
+    {
+      "name": "raw_identity",
+      "pass": true
+    },
+    {
+      "name": "raw_ascii",
+      "pass": true
+    },
+    {
+      "name": "passed_no_errors",
+      "pass": true
+    },
+    {
+      "name": "nine_order",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:analytic_ln2",
+      "pass": true
+    },
+    {
+      "name": "case_cap:analytic_ln2",
+      "pass": true
+    },
+    {
+      "name": "complete_case:analytic_ln2",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:analytic_ln3",
+      "pass": true
+    },
+    {
+      "name": "case_cap:analytic_ln3",
+      "pass": true
+    },
+    {
+      "name": "complete_case:analytic_ln3",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:same_root_not_established",
+      "pass": true
+    },
+    {
+      "name": "case_cap:same_root_not_established",
+      "pass": true
+    },
+    {
+      "name": "complete_case:same_root_not_established",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:box_contains_valid_law",
+      "pass": true
+    },
+    {
+      "name": "case_cap:box_contains_valid_law",
+      "pass": true
+    },
+    {
+      "name": "complete_case:box_contains_valid_law",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:conditional_contract_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_cap:conditional_contract_rejected",
+      "pass": true
+    },
+    {
+      "name": "complete_case:conditional_contract_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:zero_q_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_cap:zero_q_rejected",
+      "pass": true
+    },
+    {
+      "name": "complete_case:zero_q_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:noncanonical_rational_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_cap:noncanonical_rational_rejected",
+      "pass": true
+    },
+    {
+      "name": "complete_case:noncanonical_rational_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:input_129_bits_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_cap:input_129_bits_rejected",
+      "pass": true
+    },
+    {
+      "name": "complete_case:input_129_bits_rejected",
+      "pass": true
+    },
+    {
+      "name": "case_ascii:negative_drift_ln2",
+      "pass": true
+    },
+    {
+      "name": "case_cap:negative_drift_ln2",
+      "pass": true
+    },
+    {
+      "name": "complete_case:negative_drift_ln2",
+      "pass": true
+    },
+    {
+      "name": "meta_cap",
+      "pass": true
+    },
+    {
+      "name": "compact_cap",
+      "pass": true
+    },
+    {
+      "name": "raw_cap",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:status",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:major_work",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:bits",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:api",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:algorithm",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:full_result",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:partial_roots",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:log_two",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:full_boxes",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:scope",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:oracle_complete",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:containment_records",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:status",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:major_work",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:bits",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:api",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:algorithm",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:full_result",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:partial_roots",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:log_two",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:full_boxes",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:scope",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:oracle_complete",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:containment_records",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:status",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:major_work",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:bits",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:api",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:algorithm",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:full_result",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:partial_roots",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:log_two",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:not_established",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:status",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:major_work",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:bits",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:api",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:algorithm",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:full_result",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:partial_roots",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:log_two",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:not_established",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:status",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:major_work",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:bits",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:api",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:algorithm",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "conditional_contract_rejected:expected_exception",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:status",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:major_work",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:bits",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:api",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:algorithm",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "zero_q_rejected:expected_exception",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:status",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:major_work",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:bits",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:api",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:algorithm",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "noncanonical_rational_rejected:expected_exception",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:status",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:major_work",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:bits",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:api",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:algorithm",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "input_129_bits_rejected:expected_exception",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:status",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:major_work",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:major_breakdown",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:helper_ledger",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:bits",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:api",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:algorithm",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:log_witnesses",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:full_result",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:partial_roots",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:log_two",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:full_boxes",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:scope",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:oracle_complete",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:containment_records",
+      "pass": true
+    },
+    {
+      "name": "counts_keys",
+      "pass": true
+    },
+    {
+      "name": "count:core_attempted",
+      "pass": true
+    },
+    {
+      "name": "count:core_returned",
+      "pass": true
+    },
+    {
+      "name": "count:expected_rejections",
+      "pass": true
+    },
+    {
+      "name": "count:cases_validated",
+      "pass": true
+    },
+    {
+      "name": "count:assertions_attempted",
+      "pass": true
+    },
+    {
+      "name": "count:assertions_validated",
+      "pass": true
+    },
+    {
+      "name": "count:oracle_attempted",
+      "pass": true
+    },
+    {
+      "name": "count:oracle_returned",
+      "pass": true
+    },
+    {
+      "name": "count:oracle_series_attempted",
+      "pass": true
+    },
+    {
+      "name": "count:oracle_series_returned",
+      "pass": true
+    },
+    {
+      "name": "oracle:0",
+      "pass": true
+    },
+    {
+      "name": "oracle_bits_and_gcd:0",
+      "pass": true
+    },
+    {
+      "name": "original_log_endpoints:0",
+      "pass": true
+    },
+    {
+      "name": "oracle:1",
+      "pass": true
+    },
+    {
+      "name": "oracle_bits_and_gcd:1",
+      "pass": true
+    },
+    {
+      "name": "original_log_endpoints:1",
+      "pass": true
+    },
+    {
+      "name": "oracle:8",
+      "pass": true
+    },
+    {
+      "name": "oracle_bits_and_gcd:8",
+      "pass": true
+    },
+    {
+      "name": "negative_cached_only",
+      "pass": true
+    },
+    {
+      "name": "negative_mu_upper_sign",
+      "pass": true
+    },
+    {
+      "name": "retained_total:log_series_completed",
+      "pass": true
+    },
+    {
+      "name": "retained_total:series_terms_completed",
+      "pass": true
+    },
+    {
+      "name": "retained_total:range_reductions_completed",
+      "pass": true
+    },
+    {
+      "name": "retained_total:sqrt_completed",
+      "pass": true
+    },
+    {
+      "name": "retained_total:explicit_work",
+      "pass": true
+    },
+    {
+      "name": "retained_total:oracle_arithmetic",
+      "pass": true
+    },
+    {
+      "name": "receipt_source:production",
+      "pass": true
+    },
+    {
+      "name": "receipt_source:checker",
+      "pass": true
+    },
+    {
+      "name": "receipt_source:requests",
+      "pass": true
+    },
+    {
+      "name": "receipt_source:freeze",
+      "pass": true
+    },
+    {
+      "name": "receipt_result",
+      "pass": true
+    },
+    {
+      "name": "receipt_trees",
+      "pass": true
+    },
+    {
+      "name": "receipt_once",
+      "pass": true
+    },
+    {
+      "name": "receipt_compile_factory",
+      "pass": true
+    },
+    {
+      "name": "receipt_wall",
+      "pass": true
+    },
+    {
+      "name": "cost_unknown",
+      "pass": true
+    },
+    {
+      "name": "scope",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:witness_fields_and_inputs",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:result_source_and_precision",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln2:known_values",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:witness_fields_and_inputs",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:result_source_and_precision",
+      "pass": true
+    },
+    {
+      "name": "analytic_ln3:known_values",
+      "pass": true
+    },
+    {
+      "name": "same_root_not_established:witness_fields_and_inputs",
+      "pass": true
+    },
+    {
+      "name": "box_contains_valid_law:witness_fields_and_inputs",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:witness_fields_and_inputs",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:result_source_and_precision",
+      "pass": true
+    },
+    {
+      "name": "negative_drift_ln2:known_values",
+      "pass": true
+    }
+  ],
+  "check_group_counts": {
+    "size": 34,
+    "case_record": 105,
+    "receipt_oracle": 38,
+    "witness_input": 11,
+    "total": 188
+  },
+  "output_size_metadata": {
+    "metadata": 1069,
+    "compact_result": 93556,
+    "raw_result": 93556,
+    "outer_512KiB_manifest": "Root separate check; not claimed here"
+  },
+  "per_case_size_records": [
+    {
+      "id": "analytic_ln2",
+      "bytes": 26102,
+      "cap": 65536,
+      "status": "passed",
+      "core_status": "enclosed",
+      "major_work": 3972
+    },
+    {
+      "id": "analytic_ln3",
+      "bytes": 30175,
+      "cap": 65536,
+      "status": "passed",
+      "core_status": "enclosed",
+      "major_work": 3976
+    },
+    {
+      "id": "same_root_not_established",
+      "bytes": 4424,
+      "cap": 16384,
+      "status": "passed",
+      "core_status": "not_established",
+      "major_work": 3933
+    },
+    {
+      "id": "box_contains_valid_law",
+      "bytes": 4462,
+      "cap": 16384,
+      "status": "passed",
+      "core_status": "not_established",
+      "major_work": 3936
+    },
+    {
+      "id": "conditional_contract_rejected",
+      "bytes": 936,
+      "cap": 4096,
+      "status": "passed",
+      "core_status": "input_rejected",
+      "major_work": 0
+    },
+    {
+      "id": "zero_q_rejected",
+      "bytes": 963,
+      "cap": 4096,
+      "status": "passed",
+      "core_status": "input_rejected",
+      "major_work": 10
+    },
+    {
+      "id": "noncanonical_rational_rejected",
+      "bytes": 937,
+      "cap": 4096,
+      "status": "passed",
+      "core_status": "input_rejected",
+      "major_work": 1
+    },
+    {
+      "id": "input_129_bits_rejected",
+      "bytes": 872,
+      "cap": 4096,
+      "status": "passed",
+      "core_status": "input_rejected",
+      "major_work": 0
+    },
+    {
+      "id": "negative_drift_ln2",
+      "bytes": 23606,
+      "cap": 65536,
+      "status": "passed",
+      "core_status": "enclosed",
+      "major_work": 3972
+    }
+  ],
+  "retained_main_counts": {
+    "core_attempted": 9,
+    "core_returned": 5,
+    "expected_rejections": 4,
+    "cases_validated": 9,
+    "assertions_attempted": 78,
+    "assertions_validated": 78,
+    "oracle_attempted": 3,
+    "oracle_returned": 3,
+    "oracle_series_attempted": 2,
+    "oracle_series_returned": 2
+  },
+  "retained_algorithm_totals": {
+    "log_series_completed": 25,
+    "series_terms_completed": 2400,
+    "range_reductions_completed": 20,
+    "sqrt_completed": 6,
+    "explicit_work": 19800,
+    "oracle_arithmetic": 6192
+  },
+  "retained_additional_counts": {
+    "core_helper_steps": 29721,
+    "oracle_gcd_remainders": 2380354,
+    "checker_helpers": {
+      "gcd_divisions_attempted": 8889,
+      "gcd_divisions_returned": 8889,
+      "maximum_intermediate_integer_bits": 6932,
+      "comparisons_attempted": 30,
+      "comparisons_returned": 30
+    }
+  },
+  "cost": {
+    "observed_entry_wall_ms": 802,
+    "tool_wall_seconds_rounded": 1,
+    "cpu_seconds": null,
+    "peak_rss_bytes": null,
+    "process_wait4_available": false,
+    "os_limits_available": false
+  },
+  "evidence_limits": [
+    "single invocation and original tool completion are sourced to Root retained invocation receipt",
+    "no separate complete tool transport log in actual three-file tree",
+    "512KiB complete outer retention manifest remains Root's separate gate",
+    "stored oracle containment flags and record structure checked, oracle inequalities not recomputed"
+  ],
+  "performed": {
+    "metadata_record_check": true,
+    "core_oracle_recomputations": 0,
+    "new_factory_calls": 0,
+    "new_qualification_runs": 0,
+    "python_execution": 0,
+    "model": 0,
+    "cloud": 0,
+    "git_commits": 0,
+    "ref_updates": 0
+  },
+  "report": {
+    "path": "ACTUAL_RETENTION_APPENDIX_V1_ZH.md",
+    "bytes": 3647,
+    "sha256": "c456d315db21fceacf8d7a908695e7cf7ff848c6846775d7b67b420f3fddd417"
+  }
+}

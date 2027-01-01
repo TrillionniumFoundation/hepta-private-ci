@@ -1,0 +1,548 @@
+{
+  "schema": "pft.joint76.conditional-fp32-dot-bound.independent-static-peer.v1",
+  "status": "static_review_complete_no_must_fix_identified_not_executed_by_peer",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_source_tree": "e021588464251f709ecc317f355f6e5aac762e8c",
+  "source_files": [
+    {
+      "label": "core",
+      "blob": "4bef680ca868f69c25fc4fa6ce6838fcee026287",
+      "bytes": 27766,
+      "sha256": "b00f99e0fc8da4a56aa3d1614153918bebdc377f7ccb964c3d99d08d7b090ae6"
+    },
+    {
+      "label": "theory",
+      "blob": "c044c18f038001f7a744c0d187ff8b3bf04df2f4",
+      "bytes": 10895,
+      "sha256": "eda2b1b2ec6bd931da571b84894ef7b13ed2eae0ffe5507d78e6fe349f65f8bb"
+    },
+    {
+      "label": "protocol",
+      "blob": "a56a20dc919f75b27529759dc27a091d361e1fb1",
+      "bytes": 5255,
+      "sha256": "515855fccf061acec3cd87bc7821ae72b0a702be09e8de091293d858cd1c0097"
+    },
+    {
+      "label": "manifest",
+      "blob": "b2b2511551e61773a2d00a7fb04f46bd530e15e3",
+      "bytes": 3010,
+      "sha256": "84081b02f96a64b92d26383eda88b795bfa75da872d62ba395797c214ec597ef"
+    }
+  ],
+  "source_commit_of_existing_inputs": "5bc7574808480b593d7b2584a34b828c21eee427",
+  "input_json_texts_full_read_and_hashed": [
+    {
+      "name": "affine_input",
+      "blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+      "bytes": 86463,
+      "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316"
+    },
+    {
+      "name": "diagnostics",
+      "blob": "5336009ee2ca2d324c2ed7a5281f1ada19540294",
+      "bytes": 51695,
+      "sha256": "e1acaaf4e9193d930f92e12e420e7fdd3242e1501168e1b609c7f1f3da8b0269"
+    },
+    {
+      "name": "storage_receipt",
+      "blob": "2c07f39d86bfa5623f370358d6bae63e29610991",
+      "bytes": 4271,
+      "sha256": "7ca2dfebaa4e37a65b968540cedf535cdfac1a6b23ea8932d8e247bae9064bde"
+    },
+    {
+      "name": "storage_outer",
+      "blob": "7fc0d58576863b89b723451c7d7b916e993ac793",
+      "bytes": 3505,
+      "sha256": "b1df00d747a8adb2ebe1bf89485bcb80cfb7878162608e318d35cb66f3b4a07b"
+    }
+  ],
+  "candidate_binary_expected_from_frozen_source_and_receipt": {
+    "blob": "e66bb318c231279335696674966b1319963d38e2",
+    "bytes": 1536,
+    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7",
+    "payload_read_or_decoded_here": false
+  },
+  "metadata_checks": [
+    {
+      "name": "freeze:joint76_conditional_fp32_dot_bound_v1/joint76_conditional_fp32_bounds.js",
+      "pass": true
+    },
+    {
+      "name": "freeze:joint76_conditional_fp32_dot_bound_v1/THEORY_V1_ZH.md",
+      "pass": true
+    },
+    {
+      "name": "freeze:joint76_conditional_fp32_dot_bound_v1/PROTOCOL_V1_ZH.md",
+      "pass": true
+    },
+    {
+      "name": "raw-source:affine_input",
+      "pass": true
+    },
+    {
+      "name": "raw-source:diagnostics",
+      "pass": true
+    },
+    {
+      "name": "raw-source:storage_receipt",
+      "pass": true
+    },
+    {
+      "name": "raw-source:storage_outer",
+      "pass": true
+    },
+    {
+      "name": "AFFINE_SCHEMA",
+      "pass": true
+    },
+    {
+      "name": "AFFINE_HEAD_ROWS",
+      "pass": true
+    },
+    {
+      "name": "AFFINE_DIMENSIONS",
+      "pass": true
+    },
+    {
+      "name": "PARENT_CHECKPOINT_METADATA_ORDER",
+      "pass": true
+    },
+    {
+      "name": "PARENT_HEAD_METADATA_ORDER",
+      "pass": true
+    },
+    {
+      "name": "INHERITED_AUDIT_STATUS",
+      "pass": true
+    },
+    {
+      "name": "DIAGNOSTIC_SCOPE",
+      "pass": true
+    },
+    {
+      "name": "DIAGNOSTIC_SHAPE",
+      "pass": true
+    },
+    {
+      "name": "DIAGNOSTIC_HEAD_ROWS",
+      "pass": true
+    },
+    {
+      "name": "DIAGNOSTIC_COLUMN_ORDER",
+      "pass": true
+    },
+    {
+      "name": "INHERITED_COUNTS",
+      "pass": true
+    },
+    {
+      "name": "STORAGE_COMPLETION",
+      "pass": true
+    },
+    {
+      "name": "STORAGE_SOURCE_BEFORE_AFTER_ORDER",
+      "pass": true
+    },
+    {
+      "name": "STORAGE_INPUT_CONTEXT_ORDER",
+      "pass": true
+    },
+    {
+      "name": "STORAGE_DIAGNOSTICS_BINDING",
+      "pass": true
+    },
+    {
+      "name": "STORAGE_CANDIDATE_BINDING",
+      "pass": true
+    },
+    {
+      "name": "STORAGE_TERMINAL",
+      "pass": true
+    },
+    {
+      "name": "OUTER_SOURCE_BEFORE_AFTER_ORDER",
+      "pass": true
+    },
+    {
+      "name": "OUTER_RECEIPT_BINDING",
+      "pass": true
+    },
+    {
+      "name": "OUTER_OUTPUTS_BINDING_ORDER",
+      "pass": true
+    },
+    {
+      "name": "CAPSULE_SCHEMA",
+      "pass": true
+    },
+    {
+      "name": "CAPSULE_HEAD_ROWS",
+      "pass": true
+    },
+    {
+      "name": "CAPSULE_DECLARED_IDENTITY",
+      "pass": true
+    },
+    {
+      "name": "CAPSULE_SEGMENT_COUNT",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_METADATA:teacher_hidden",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_HASH_ROSTER:teacher_hidden",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_METADATA:protect_hidden",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_HASH_ROSTER:protect_hidden",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_METADATA:original_rows",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_HASH_ROSTER:original_rows",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_METADATA:rows",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_HASH_ROSTER:rows",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_METADATA:row_ids",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_HASH_ROSTER:row_ids",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_METADATA:parent_new32_hidden",
+      "pass": true
+    },
+    {
+      "name": "SEGMENT_HASH_ROSTER:parent_new32_hidden",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_COUNT",
+      "pass": true
+    },
+    {
+      "name": "CAPSULE_CALL_ID_COUNTS",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:0",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:1",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:2",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:3",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:4",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:5",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:6",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:7",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:8",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:9",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:10",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:11",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:12",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:13",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:14",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:15",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:16",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:17",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:18",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:19",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:20",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:21",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:22",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:23",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:24",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:25",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:26",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:27",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:28",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:29",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:30",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:31",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:32",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:33",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:34",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:35",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:36",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:37",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:38",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:39",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:40",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:41",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:42",
+      "pass": true
+    },
+    {
+      "name": "ORIGINAL_CONSTRAINT_ORDER:43",
+      "pass": true
+    },
+    {
+      "name": "EXPOSED_NEW32_CALL_ORDER",
+      "pass": true
+    },
+    {
+      "name": "EXPOSED_NEW32_ROLE",
+      "pass": true
+    },
+    {
+      "name": "INHERITED_TEACHER_RHS_SHAPE_ONLY",
+      "pass": true
+    },
+    {
+      "name": "RESIDUAL_STRING_SHAPE_ONLY",
+      "pass": true
+    },
+    {
+      "name": "PACKET_CHARACTER_PLAN",
+      "pass": true
+    },
+    {
+      "name": "STATIC_MAJOR_PLAN",
+      "pass": true
+    },
+    {
+      "name": "STATIC_HASH_PLAN",
+      "pass": true
+    }
+  ],
+  "metadata_checks_scope": "frozen JSON/string identity and schema only; no capsule/base64/F32 numeric decode, no residual BigInt conversion; static arithmetic counts use fixed dimensions only",
+  "statically_derived_counts": {
+    "fp32_words": 10496,
+    "absolute_products": 58368,
+    "absolute_additions": 58368,
+    "major": 118757,
+    "hashcount": 95,
+    "hashbytes": 273494,
+    "packet_characters": 147982,
+    "base64_decoded_bytes": 43544
+  },
+  "core_line_ranges": {
+    "constant_pins": [
+      11,
+      130
+    ],
+    "hash_utf8": [
+      131,
+      140
+    ],
+    "arithmetic_and_input_helpers": [
+      143,
+      268
+    ],
+    "receipt_lineage": [
+      271,
+      310
+    ],
+    "capsule_metadata": [
+      311,
+      370
+    ],
+    "fixed_instance": [
+      372,
+      555
+    ],
+    "f32_integer_decode": [
+      232,
+      257
+    ],
+    "bound_calculation": [
+      425,
+      476
+    ],
+    "conditional_scope_output": [
+      477,
+      544
+    ],
+    "failure_trace": [
+      545,
+      552
+    ]
+  },
+  "mathematical_review": {
+    "single_node_relative_absolute_bound": true,
+    "unique_consumer_daz_pushback_with_original_input_gate": true,
+    "tree_255_nodes_128_path_bound": true,
+    "fma_allowed_only_under_exact_contract": true,
+    "combined_first_overflow_inequality": true,
+    "common_minus298_unit": true,
+    "two_stored_logits_exact_real_difference": true,
+    "protection192_teacher36_scope": true,
+    "nonfinite_rejected_subnormal_not_established": true
+  },
+  "execution_by_this_peer": {
+    "compile": 0,
+    "factory_calls": 0,
+    "checker_calls": 0,
+    "numeric_core_calls": 0,
+    "base64_payload_decodes": 0,
+    "f32_word_decodes": 0,
+    "residual_bigint_parses": 0,
+    "signed_dot_recomputations": 0,
+    "new_abs_dot_computations": 0,
+    "rne_calls": 0,
+    "npz_reads": 0,
+    "solver_calls": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "qualification_calls": 0,
+    "git_commits": 0,
+    "git_ref_updates": 0
+  },
+  "limitations": [
+    "This is a conditional arithmetic contract, not validation of an unknown Torch/BLAS/GPU kernel.",
+    "Candidate binary hash is expected from prior sealed records; this peer did not fetch or decode that payload.",
+    "Original residual equations and -298 units are inherited from fixed prior audit; no old residual replay.",
+    "No new actual bound status, elapsed time, CPU or RSS is established by this static peer.",
+    "No body equality, outside logits, teacher argmax/margin, EOS, generation or population retention conclusion.",
+    "All 64 protection prefixes are exposed development/calibration data.",
+    "Root owns the unique actual computation and any publication refs."
+  ],
+  "report": {
+    "path": "INDEPENDENT_STATIC_PEER_V1_ZH.md",
+    "bytes": 9064,
+    "sha256": "a663a9ed36eb1a1a8d54a7766acf5e30e60787180c4769a18db1b0b42a175249"
+  }
+}

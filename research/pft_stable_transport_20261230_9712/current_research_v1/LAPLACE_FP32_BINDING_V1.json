@@ -1,0 +1,243 @@
+{
+  "schema": "pft.laplace-and-conditional-fp32-publication.v1",
+  "parent_commit": "0295efb277e2b5b60dadb02b733cfebc15f9f3ee",
+  "actual": {
+    "laplace": {
+      "raw_bytes": 93556,
+      "sha256": "9e44f141a236c02b187cdba458a29560fb0d3b3db0c22c71c14a4b0a023ec683",
+      "status": "completed_passed",
+      "cases": 9,
+      "assertions": 78
+    },
+    "conditional_fp32": {
+      "raw_bytes": 62901,
+      "sha256": "0396517802b6366f467c01267745cde6ace7e22a6ad8268b6a3f8011dd9e27ad",
+      "status": "not_established",
+      "protection_passed": 0,
+      "protection_total": 192,
+      "no_overflow_passed": 456
+    }
+  },
+  "both_executed_once": true,
+  "python_executed": false,
+  "native_model_executed": false,
+  "unreported_cpu_or_rss": null,
+  "old_unknown_jobs_replayed": false,
+  "immutable_files": [
+    {
+      "path": "brownian_laplace_v8_core_v1/REQUESTS_ORIGINAL_EIGHT_V1.json",
+      "blob": "efeb782fce0c1cb03a430068a9666429fadb0b1c",
+      "bytes": 3654
+    },
+    {
+      "path": "brownian_laplace_v8_core_v1/SOURCE_REVIEW_MANIFEST_V1.json",
+      "blob": "c764b9cac762d564ffbb5914266e10b1bd05922e",
+      "bytes": 3465
+    },
+    {
+      "path": "brownian_laplace_v8_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md",
+      "blob": "292ff046931e7e3c9c3fe1c1a12a1698ee2e23db",
+      "bytes": 9512
+    },
+    {
+      "path": "brownian_laplace_v8_core_v1/brownian_laplace_box_v8.js",
+      "blob": "f860cf1a4074debb2a3040fb4c8ca21069446bcf",
+      "bytes": 17411
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r1/PROTOCOL_V1R1_ZH.md",
+      "blob": "864b327cda955117eea5442a370268d642d23431",
+      "bytes": 7218
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r1/R1_CHANGELOG.json",
+      "blob": "1df69adb23e68619815ba2916b7d01d06695a79f",
+      "bytes": 2264
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r1/REQUESTS_V1R1.json",
+      "blob": "dd93d90ac8ffd0343504e97cdeaa6ff22079b153",
+      "bytes": 4089
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r1/SOURCE_FREEZE_V1R1.json",
+      "blob": "2dcf136c945a23a6bbb14a604b80fc56e9aefd24",
+      "bytes": 1871
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r1/qualify_laplace_nine.js",
+      "blob": "dccb1b62b5f2f71c1df9be9933171bb1cc80cb7b",
+      "bytes": 20273
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r2/PROTOCOL_V1R2_ZH.md",
+      "blob": "46216e3a52bbb730bd7b3f949c31b929621b91c4",
+      "bytes": 7783
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r2/R2_CHANGELOG.json",
+      "blob": "85e8373c04192439df1db7c9583a53971d14257a",
+      "bytes": 1048
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r2/REQUESTS_V1R1.json",
+      "blob": "dd93d90ac8ffd0343504e97cdeaa6ff22079b153",
+      "bytes": 4089
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r2/SOURCE_FREEZE_V1R2.json",
+      "blob": "14fe23a393ce2ecd7430713fcdb191d4d716174e",
+      "bytes": 1941
+    },
+    {
+      "path": "brownian_laplace_v8_qualification_prepared_v1r2/qualify_laplace_nine.js",
+      "blob": "6ee09597c73938389a957bcc73dc99aaa500496a",
+      "bytes": 20299
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/EXECUTION_PLAN_V1.json",
+      "blob": "a72cf49874ec82589d3a8dc9a5dd7dd45cbdddaf",
+      "bytes": 2452
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/PROTOCOL_V1_ZH.md",
+      "blob": "32a0042a647327db6bd66d711d367270adb28a3f",
+      "bytes": 7216
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/PUBLIC_DELIVERY_MANIFEST_V1.json",
+      "blob": "c9cd87f203cda0026f7c26b9d3c01b70e0623950",
+      "bytes": 1865
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/REQUESTS_V1.json",
+      "blob": "efeb782fce0c1cb03a430068a9666429fadb0b1c",
+      "bytes": 3654
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/SOURCE_FREEZE_V1.json",
+      "blob": "993dfe12cdbbb8ffa5c951356988f38c8fcb9f04",
+      "bytes": 1211
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/SOURCE_STATUS_V1.json",
+      "blob": "545efcef51110ffa46b5734f4f17c46248a57e65",
+      "bytes": 1327
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/brownian_laplace_box.py",
+      "blob": "d84d0a304f1481802897e18881c0e071c321c84c",
+      "bytes": 13517
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/local_laplace_once.py",
+      "blob": "51d59aebfdbaf99d3d5633f00b2bfae8a8124273",
+      "bytes": 24154
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/run_laplace_qualification.py",
+      "blob": "8d9d0b47debff5342f3447270d708b38b097ec12",
+      "bytes": 16498
+    },
+    {
+      "path": "brownian_laplace_python_qualification_prepared_v1/wire_process_cleanup_v2.py",
+      "blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca",
+      "bytes": 5292
+    },
+    {
+      "path": "brownian_laplace_v8_static_peer_v1/ACTUAL_RECORD_BINDINGS_V1.json",
+      "blob": "93e639fe19ccfe5fd6599a8daef3e576e130b6c9",
+      "bytes": 20508
+    },
+    {
+      "path": "brownian_laplace_v8_static_peer_v1/ACTUAL_RETENTION_APPENDIX_V1_ZH.md",
+      "blob": "684806b9cd67c226d108c303cdf7e76e03e25a5a",
+      "bytes": 3647
+    },
+    {
+      "path": "brownian_laplace_v8_static_peer_v1/CORE_SOURCE_IDENTITIES_V1.json",
+      "blob": "29036ebcf7c7c68b32147d1e05b537fca83460f2",
+      "bytes": 4853
+    },
+    {
+      "path": "brownian_laplace_v8_static_peer_v1/CORE_STATIC_REVIEW_V1_ZH.md",
+      "blob": "5c105dcd6ad3b0d5ac85b6b2aff04ac9401d7e35",
+      "bytes": 8306
+    },
+    {
+      "path": "brownian_laplace_v8_static_peer_v1/QUALIFICATION_R1_R2_IDENTITIES.json",
+      "blob": "1bcfb2dc0325d93a066a2d26cbab8b7c711a4060",
+      "bytes": 8073
+    },
+    {
+      "path": "brownian_laplace_v8_static_peer_v1/QUALIFICATION_R1_R2_STATIC_REVIEW_ZH.md",
+      "blob": "349fcce92c1b75e4ca6280f94728fbfd83a7d038",
+      "bytes": 5141
+    },
+    {
+      "path": "brownian_laplace_v8_actual_v1/ACTUAL_RESULTS_V1_ZH.md",
+      "blob": "2ec82a60d67aecae52b5d8b9a4cb9ab55230aefe",
+      "bytes": 3522
+    },
+    {
+      "path": "brownian_laplace_v8_actual_v1/INVOCATION_RECEIPT.json",
+      "blob": "6bcd171d0d6080d29c9fd2d5b3cbdba2391c99e1",
+      "bytes": 1940
+    },
+    {
+      "path": "brownian_laplace_v8_actual_v1/RESULTS.private.json",
+      "blob": "e77ed38d44ac498b6f5564c7d31794c91f5899a4",
+      "bytes": 93556
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/PROTOCOL_V1_ZH.md",
+      "blob": "a56a20dc919f75b27529759dc27a091d361e1fb1",
+      "bytes": 5255
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/SOURCE_REVIEW_MANIFEST_V1.json",
+      "blob": "b2b2511551e61773a2d00a7fb04f46bd530e15e3",
+      "bytes": 3010
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/THEORY_V1_ZH.md",
+      "blob": "c044c18f038001f7a744c0d187ff8b3bf04df2f4",
+      "bytes": 10895
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/joint76_conditional_fp32_bounds.js",
+      "blob": "4bef680ca868f69c25fc4fa6ce6838fcee026287",
+      "bytes": 27766
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_static_peer_v1/ACTUAL_RECORD_BINDINGS_V1.json",
+      "blob": "17c3d73de21d2e315afd7ab4399b54320772c75a",
+      "bytes": 14055
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_static_peer_v1/ACTUAL_RETENTION_APPENDIX_V1_ZH.md",
+      "blob": "a75eb9d3cdf0bfe6e3dd5425dbfe372b394f84d1",
+      "bytes": 4606
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_static_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md",
+      "blob": "4c5a655ab8843235d625fa6f07e8f1831e13c8ef",
+      "bytes": 9064
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_static_peer_v1/REVIEW_SOURCE_BINDINGS_V1.json",
+      "blob": "7396ed3c8adc06a8ded9af1ea18ebd03af93c614",
+      "bytes": 12643
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/actual_v1/INVOCATION_RECEIPT.json",
+      "blob": "bf3f47805e4132471c7d1fdd3e408e55ae202f57",
+      "bytes": 1247
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/actual_v1/RESULTS.private.json",
+      "blob": "dec1d6432e797782ff1b866e84006fc25a9cb2d4",
+      "bytes": 62901
+    }
+  ]
+}

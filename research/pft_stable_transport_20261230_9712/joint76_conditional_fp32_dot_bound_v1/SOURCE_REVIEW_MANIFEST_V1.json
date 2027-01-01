@@ -1,0 +1,90 @@
+{
+  "schema": "pft.joint76.conditional-fp32-dot-bound.source-review.v1",
+  "status": "source_only_not_compiled_or_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_input_commit": "5bc7574808480b593d7b2584a34b828c21eee427",
+  "files": [
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/joint76_conditional_fp32_bounds.js",
+      "bytes": 27766,
+      "sha256": "b00f99e0fc8da4a56aa3d1614153918bebdc377f7ccb964c3d99d08d7b090ae6"
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/THEORY_V1_ZH.md",
+      "bytes": 10895,
+      "sha256": "eda2b1b2ec6bd931da571b84894ef7b13ed2eae0ffe5507d78e6fe349f65f8bb"
+    },
+    {
+      "path": "joint76_conditional_fp32_dot_bound_v1/PROTOCOL_V1_ZH.md",
+      "bytes": 5255,
+      "sha256": "515855fccf061acec3cd87bc7821ae72b0a702be09e8de091293d858cd1c0097"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "AFFINE_INPUT_V1.json",
+      "blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+      "bytes": 86463,
+      "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316"
+    },
+    {
+      "name": "STORAGE_DIAGNOSTICS.private.json",
+      "blob": "5336009ee2ca2d324c2ed7a5281f1ada19540294",
+      "bytes": 51695,
+      "sha256": "e1acaaf4e9193d930f92e12e420e7fdd3242e1501168e1b609c7f1f3da8b0269"
+    },
+    {
+      "name": "STORAGE_RECEIPT.json",
+      "blob": "2c07f39d86bfa5623f370358d6bae63e29610991",
+      "bytes": 4271,
+      "sha256": "7ca2dfebaa4e37a65b968540cedf535cdfac1a6b23ea8932d8e247bae9064bde"
+    },
+    {
+      "name": "OUTER_RECEIPT.json",
+      "blob": "7fc0d58576863b89b723451c7d7b916e993ac793",
+      "bytes": 3505,
+      "sha256": "b1df00d747a8adb2ebe1bf89485bcb80cfb7878162608e318d35cb66f3b4a07b"
+    },
+    {
+      "name": "JOINT_ROWS_F32_LE.private.bin",
+      "blob": "e66bb318c231279335696674966b1319963d38e2"
+    }
+  ],
+  "planned_main_counts": {
+    "core_calls": 1,
+    "f32_words": 10496,
+    "inherited_residuals": 228,
+    "new_absolute_products": 58368,
+    "new_absolute_sum_additions": 58368,
+    "major_arithmetic_actions": 118757,
+    "overflow_comparisons": 456,
+    "protection_comparisons": 192,
+    "maximum_comparisons": 228,
+    "hash_calls": 95,
+    "logical_hash_bytes": 273494,
+    "base64_calls": 2,
+    "base64_decoded_bytes": 43544
+  },
+  "limits": {
+    "input_characters": 150000,
+    "output_bytes": 262144,
+    "major_arithmetic_actions": 200000,
+    "integer_result_bits": 1024,
+    "residual_bits": 563
+  },
+  "preparation_execution": {
+    "compiled_new_source": 0,
+    "factory_calls": 0,
+    "core_calls": 0,
+    "f32_array_decodes": 0,
+    "residual_numeric_parses": 0,
+    "models": 0,
+    "solvers": 0,
+    "rne_calls": 0,
+    "npz_decodes": 0,
+    "new_qualification_calls": 0
+  },
+  "scope": "conditional FP32 same-hidden head-only arithmetic; no native kernel/body/outside/argmax/EOS proof",
+  "source_metadata_hash_helper_sha256": "b8f8cec7dde9f31213d8ac5ccb28b0f12620141073101cf6116754c30ed867f8",
+  "root_owns_actual_and_refs": true
+}

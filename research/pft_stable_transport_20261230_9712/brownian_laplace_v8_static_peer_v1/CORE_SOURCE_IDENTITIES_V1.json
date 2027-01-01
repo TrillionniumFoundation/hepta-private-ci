@@ -1,0 +1,142 @@
+{
+  "schema": "pft.brownian-laplace-v8.independent-core-static-peer.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_tree": "9f6785f3edf232f037e5257076854a075f8588e3",
+  "files": [
+    {
+      "path": "brownian_laplace_v8_core_v1/REQUESTS_ORIGINAL_EIGHT_V1.json",
+      "blob": "efeb782fce0c1cb03a430068a9666429fadb0b1c",
+      "bytes": 3654,
+      "sha256": "9a9a800997f16ce7836fb1d56471e99a30825dc2be97faa20338632638be97c5",
+      "tree_size_matches": true,
+      "full_text_read": true
+    },
+    {
+      "path": "brownian_laplace_v8_core_v1/SOURCE_REVIEW_MANIFEST_V1.json",
+      "blob": "c764b9cac762d564ffbb5914266e10b1bd05922e",
+      "bytes": 3465,
+      "sha256": "b972a13fe56777a656bdac556635e96b2fb2afb85a4f0d6af2aa9acf9262eb08",
+      "tree_size_matches": true,
+      "full_text_read": true
+    },
+    {
+      "path": "brownian_laplace_v8_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md",
+      "blob": "292ff046931e7e3c9c3fe1c1a12a1698ee2e23db",
+      "bytes": 9512,
+      "sha256": "aebd1d21a2391b15947f6b96c197466b987e430eedc89697ee209036ebf3f6bf",
+      "tree_size_matches": true,
+      "full_text_read": true
+    },
+    {
+      "path": "brownian_laplace_v8_core_v1/brownian_laplace_box_v8.js",
+      "blob": "f860cf1a4074debb2a3040fb4c8ca21069446bcf",
+      "bytes": 17411,
+      "sha256": "625e689fa48f2f89642b56308e303327827c34ba1f943674c3b82763636323df",
+      "tree_size_matches": true,
+      "full_text_read": true
+    }
+  ],
+  "source_manifest_checks": [
+    {
+      "path": "brownian_laplace_box_v8.js",
+      "bytes": 17411,
+      "sha256": "625e689fa48f2f89642b56308e303327827c34ba1f943674c3b82763636323df",
+      "matches": true
+    },
+    {
+      "path": "THEORY_AND_PROTOCOL_V1_ZH.md",
+      "bytes": 9512,
+      "sha256": "aebd1d21a2391b15947f6b96c197466b987e430eedc89697ee209036ebf3f6bf",
+      "matches": true
+    },
+    {
+      "path": "REQUESTS_ORIGINAL_EIGHT_V1.json",
+      "bytes": 3654,
+      "sha256": "9a9a800997f16ce7836fb1d56471e99a30825dc2be97faa20338632638be97c5",
+      "matches": true
+    }
+  ],
+  "python_reference_tree": "19ed1d3f6f05eb8dd1f8dd91e0772dc21330dc30",
+  "python_reference_files": [
+    {
+      "role": "PYTHON_CORE",
+      "blob": "d84d0a304f1481802897e18881c0e071c321c84c",
+      "bytes": 13517,
+      "sha256": "1c455927610a9c5c94ef55099e5a69d278014bbb16eb53233877793c6b663ddd",
+      "full_text_read": true,
+      "bytes_hash_match": true
+    },
+    {
+      "role": "PYTHON_PROTOCOL",
+      "blob": "54821271e67628dea18eb4786642a1c6966a0296",
+      "bytes": 10087,
+      "sha256": "fa43f1df8780bff3ce4fb3eb355a23b3ab0e1839fdbbaed852ab35b37c96a572",
+      "full_text_read": true,
+      "bytes_hash_match": true
+    }
+  ],
+  "conclusion": {
+    "mathematical_or_implementation_blocker": false,
+    "source_changes_requested": false,
+    "new_controls_requested": false,
+    "next_gate": "separate checker/oracle/ninth request/output-cap static review; core review alone is not execution admission"
+  },
+  "key_checks": [
+    "nonnegative directed division domain and exact signed rational canonicalization",
+    "base4 finite isqrt invariant and exact square endpoint witness",
+    "96-term true atanh tail plus outward dyadic rounding",
+    "negative-log and q-endpoint reversal",
+    "conservative positive variance and signed mu enclosure",
+    "not_established distinct from incompatibility",
+    "JSON-safe rational strings with ordinary partial trace",
+    "core and helper caps retain admitted/returned/validated distinctions"
+  ],
+  "static_major_work_expectations": {
+    "analytic_ln2": 3972,
+    "analytic_ln3": 3976,
+    "same_root_not_established": 3933,
+    "box_contains_valid_law": 3936,
+    "conditional_contract_rejected": 0,
+    "zero_q_rejected": 10,
+    "noncanonical_rational_rejected": 1,
+    "input_129_bits_rejected": 0,
+    "authorized_ninth_negative_mu": 3972,
+    "successful_path_upper": 3976
+  },
+  "limits": {
+    "input_integer_bits": 128,
+    "log_bits": 256,
+    "log_terms": 96,
+    "canonical_fraction_bits": 8192,
+    "retained_integer_bits": 32768,
+    "temporary_integer_bits": 65537,
+    "major_admitted": 20000,
+    "helper_admitted": 1000000
+  },
+  "outside_scope": [
+    "actual parameter data",
+    "new statistical confidence",
+    "general field identification",
+    "malicious Proxy/getter",
+    "process termination receipt guarantee",
+    "unreviewed final checker or oracle",
+    "whole-process CPU/RSS"
+  ],
+  "performed": {
+    "production_core_compile": 0,
+    "factory_calls": 0,
+    "core_calls": 0,
+    "oracle_evaluations": 0,
+    "python_imports": 0,
+    "python_ast": 0,
+    "qualification": 0,
+    "model": 0,
+    "cloud": 0,
+    "ref_updates": 0
+  },
+  "report": {
+    "path": "CORE_STATIC_REVIEW_V1_ZH.md",
+    "bytes": 8306,
+    "sha256": "4ea26a0cb1f0ef5e245d672f595c248d712c8869a618c8e48e5f7a2c6c7679b7"
+  }
+}

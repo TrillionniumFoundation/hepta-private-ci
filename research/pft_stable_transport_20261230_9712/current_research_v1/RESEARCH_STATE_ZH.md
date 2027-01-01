@@ -58,7 +58,7 @@ Root 已打开原作者博客与两个作者预印本。原 WSP 的局部机制�
 
 ## 当前执行事实
 
-belief与给定event jet的实际结果已完成并推送。HeptaRuntime主机发现最近仍返回tunnel_client_not_seen。本地Python3.13.5、NumPy2.2.4、SciPy1.15.3及固定源/归档核验后，Schur和Phase各唯一执行一次并已完整退出。Schur直接子进程CPU102.244455秒、wall133.41996437秒、RSS34080 KiB；Phase直接子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB。父进程成本仅有截止记录，不冒称完整服务费用。历史只读回收曾在exec-server HTTP502处失败；环境恢复后全量23份raw已成功回收并随本轮提交入库，Schur和Phase未重跑。新增F32后处理唯一执行成功。新的native环境只读检查发现本地无Torch/Transformers及固定checkpoint；原Colab运行的约606 MiB RSS也说明不能沿用纯整数后处理的512 MiB限制。GitHub Actions备用入口未推送workflow、未触发科学。
+belief与给定event jet的实际结果已完成并推送。HeptaRuntime先前出现tunnel_client_not_seen；本轮最新host_list/effective_config已恢复，x230通过authenticated healthy的只读检查（SSH往返45.191084毫秒）。本地执行器最新仍为HTTP502。本地Python3.13.5、NumPy2.2.4、SciPy1.15.3及固定源/归档核验后，Schur和Phase各唯一执行一次并已完整退出。Schur直接子进程CPU102.244455秒、wall133.41996437秒、RSS34080 KiB；Phase直接子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB。父进程成本仅有截止记录，不冒称完整服务费用。历史只读回收曾在exec-server HTTP502处失败；环境恢复后全量23份raw已成功回收并随本轮提交入库，Schur和Phase未重跑。新增F32后处理唯一执行成功。新的native环境只读检查发现本地无Torch/Transformers及固定checkpoint；原Colab运行的约606 MiB RSS也说明不能沿用纯整数后处理的512 MiB限制。GitHub Actions备用入口未推送workflow、未触发科学。
 
 没有把旧UNKNOWN改名重跑，没有小时续研任务。源码准备不等于结果通过；没有证明20小时持续执行或所有blocker闭合。
 
@@ -99,7 +99,7 @@ e_n\le c+q^{\lceil n/(D+1)\rceil}(e_0-c)_+,\qquad c=\varepsilon/(1-q).
 
 [同版本物理分块实现](../joint76_physical_replay_v1/PROTOCOL_V1_ZH.md)已经具备prepare、四个generate和完整merge接口；[独立审阅](../joint76_physical_replay_static_peer_v1/INDEPENDENT_STATIC_REVIEW_V1_ZH.md)接受数学与原始字段接线。共同乘子在物理坐标分块，merge从收到的绝对候选减父行，独立重算响应和能量，强制4/4同版本完整集合。源码预计178560次受检有理操作、20224个F32解码词；这些是静态计数，当前没有实际packet或多机执行。完整wire的保守留存上界44.125MiB，拟定50MiB总留存不能套用旧art32MiB profile；外层仍须落实资源和逐消息原字节保存。
 
-[无条件Laplace严格区间核](../brownian_laplace_interval_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md)及[独立审阅](../brownian_laplace_interval_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md)已完成。五次固定96项atanh级数在每步2^256网格向外取整，另用严格解析尾界，参数盒再以准确有理运算和两次isqrt包围。3976是显式Work上界，解析dyadic例的人工预计为3972。not_established仅说明这一充分包围没有建立，不等于整个观测盒无可行law。有限独立oracle与有界执行入口正在编写，尚未数值运行。
+[无条件Laplace严格区间核](../brownian_laplace_interval_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md)及[独立审阅](../brownian_laplace_interval_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md)已完成。五次固定96项atanh级数在每步2^256网格向外取整，另用严格解析尾界，参数盒再以准确有理运算和两次isqrt包围。3976是显式Work上界，解析dyadic例的人工预计为3972。not_established仅说明这一充分包围没有建立，不等于整个观测盒无可行law。原Python仍未执行；独立V8移植与九例R2检查器已经实际唯一执行，9/9案例、78/78断言通过，完整93556 B结果和独立留存审阅已保存。
 
 [直接QR入口R2](../direct_qr_candidate_v1/PROTOCOL_V1_ZH.md)已修复目标hex字串解析、owned child异常清理、终态费用保留、有界读取及部分科学步骤计数。[R2终审](../direct_qr_candidate_static_peer_v1/R2_FINAL_STATIC_ACCEPTANCE_ZH.md)接受四项修复；旧初审原件保留。当前本地执行器offline，因此SciPy QR尚未启动。独立V8 Householder已通过静态审阅并实际唯一执行，384词与精确RNE逐字相同；SciPy仍未执行。两条路径均不替代native/EOS验证。
 
@@ -107,6 +107,23 @@ e_n\le c+q^{\lceil n/(D+1)\rceil}(e_0-c)_+,\qquad c=\varepsilon/(1-q).
 
 [一次V8 Householder实际结果](../v8_householder_candidate_v1/ACTUAL_RESULTS_V1_ZH.md)已完成：独立76步列主元反射、三右端前代及逆序Q作用，构造的384词F32与原精确RNE全部逐字相同，SHA256为3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7。浮点未存储Delta的228个残差最大1.9539925233402755e-14，浮点半能量0.48892823256387985。完整raw21270 B、两份候选二进制及source/调用记录已经保存。显式算术1941320次与独立手计一致。Date.now入口观察590毫秒、工具wall约0.7秒，CPU/RSS不可得，不与完整Schur执行费用计算速度比。相同输入/字节允许继承192条原存储保护门，但原存储严格等式仍非零，native/EOS仍待实际验证。
 
-[原生88入口](../joint76_native_validation_v1/README_ZH.md)与[独立终审](../joint_native88_static_peer_v1/NATIVE88_FINAL_STATIC_PEER_V1_ZH.md)已完成，21件175203 B、20个freeze项全部匹配。入口检查9件固定资产，旧父new32 NPZ只解一次三数组；一个模型、一个既有候选、最多88 forward/680 positions。原始source-only状态保留，缺固定checkpoint、NPZ及锁定运行环境，0原生新调用。元数据上限不含stdout/stderr，两日志另有门并计入24MiB总产物。
+[原生88入口](../joint76_native_validation_v1/README_ZH.md)与[独立终审](../joint_native88_static_peer_v1/NATIVE88_FINAL_STATIC_PEER_V1_ZH.md)已完成，21件175203 B、20个freeze项全部匹配。入口检查9件固定资产，旧父new32 NPZ只解一次三数组；一个模型、一个既有候选、最多88 forward/680 positions。原始source-only状态保留，固定checkpoint、父new32 NPZ的受控恢复及锁定运行环境仍须完成；ROG只读核查已重新定位原完整结果归档，当前0原生新调用。元数据上限不含stdout/stderr，两日志另有门并计入24MiB总产物。
 
 [Runtime和跨WSP增量审计](../runtime_wsp_cross_audit_v1/RUNTIME_AND_WSP_CROSS_AUDIT_ZH.md)补充了完整读过的Rust cohort、F64参数owner及16MiB F32研究发布器。相同head的四块须先merge为一个tensor的384个元素，不能用四个同名cohort成员分片。已有artifact原子发布明确不修改incumbent、不评估行为；活跃消费侧的质量、版本和回滚仍是独立接线。审计也纳入另一条WSP的R4原生求解正结果与目标优化结果，严格保留其历史曝光数据、回归、验证成本和P2尚未执行的范围。
+
+
+## 双折现严格区间的实际闭合
+
+[九例完整结果](../brownian_laplace_v8_actual_v1/ACTUAL_RESULTS_V1_ZH.md)、[原始JSON](../brownian_laplace_v8_actual_v1/RESULTS.private.json)及[独立留存附录](../brownian_laplace_v8_static_peer_v1/ACTUAL_RETENTION_APPENDIX_V1_ZH.md)已保存。固定rho=(1,3)、distance=1，生产采用96项atanh与256-bit向外dyadic，独立参照采用1024项ordinary-log严格余项；两个ln参照不复用生产数学辅助。
+
+唯一实际调用完成9个预定案例：三个enclosed分别为ln2正漂移、ln3正漂移、ln2负漂移；两个not_established保留完整partial；四个无效输入按原理由拒绝。三个完整参照盒均被生产盒包含，负漂移输出上界严格为负。78/78检查通过，错误列表为空。生产主要Work19800、25个级数/2400项/20范围缩减/6 isqrt；独立参照主要算术6192、2个log级数共2048项。第9只复用ln2缓存，未新增或重做级数。
+
+完整原始结果93556 B、SHA256 9e44f141a236c02b187cdba458a29560fb0d3b3db0c22c71c14a4b0a023ec683；原件与Git逐字读回一致。Date.now入口观察802毫秒，工具wall约1.0秒，CPU/RSS为null。独立188项留存/结构核对没有重算科学结果。R2执行前修复唯一的意外正常返回记录缺口，所有案例、精度、预算保持原声明。33件全部源码/历史/审阅/实际原件及预算清单合计339048 B，低于预设512KiB；完整result及其余留存也分别低于256KiB。
+
+这一实现闭合共同常系数、已知几何、无条件连续首达Laplace的两参数区间反演。它不构造观测置信区间，也不使任意LLM有限文本输入输出成为唯一历史权重。原Python八例草案完整保留为未执行历史；其不同失败记录路径仍需单独复核，不借V8运行推断Python通过。
+
+## 条件FP32误差的实际限制
+
+[固定点积界实际结果](../joint76_conditional_fp32_dot_bound_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)复用原228残差，只新计算两份绝对乘积和。唯一调用返回not_established：原192个保护充分门0项通过；456项联合防overflow门全过，原输入非零subnormal为0。最大保护界约0.000531908364，原门仍为0.0002；teacher增量界最大约0.000484142096。完整62901 B结果、固定源、逐项分子、全部trace及独立审阅已保存。
+
+这项统一界允许最多128层舍入的任意合规加和树，其保守误差尚不能证明保护门。原存储残差192/192通过仍成立，实际native尚未运行。源、阈值、候选都没有因结果改动。主要算术118757、F32词10496、继承R228；新模型/solver/RNE/旧残差重算/NPZ均0。Date.now352毫秒、工具约0.4秒、CPU/RSSnull。后续直接从已有S/R求固定归约深度预算，并将teacher界与旧完整词表margin作条件迁移；这些各自需要明确的新合同和实际实现证据。

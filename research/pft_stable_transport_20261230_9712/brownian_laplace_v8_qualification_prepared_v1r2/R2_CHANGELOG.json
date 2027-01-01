@@ -1,0 +1,25 @@
+{
+  "schema": "pft.brownian-laplace.v8-qualification-amendment.v1r2",
+  "previous_tree": "e3be675111598dad918ec8a4ec3b737a517a41ac",
+  "old_source": {
+    "bytes": 20273,
+    "sha256": "8c1a9ea308458f9d3d7160a89a1e7f3b98e70e3ecf575c4979bbb758230a113a"
+  },
+  "new_source": {
+    "bytes": 20299,
+    "sha256": "c82ffa326a352230076cfb86b59cb9b1327eb741d6476d1ba560d31a994bc7cf"
+  },
+  "replacement_count": 1,
+  "old_line": "try { result=core.invertLaplaceBox(c.request,t);R.counts.core_returned++; }",
+  "new_line": "try { result=core.invertLaplaceBox(c.request,t);R.counts.core_returned++;record.core_result=result; }",
+  "all_other_source_bytes_identical_after_removing_added_assignment": true,
+  "requests_unchanged": {
+    "bytes": 4089,
+    "sha256": "7c427d281083dfa8df422e2f3b47d8224c0bfb24c60f524ffab29d0e3565b737"
+  },
+  "numeric_algorithm_changed": false,
+  "planned_calls_changed": false,
+  "resource_or_output_caps_changed": false,
+  "executed_calls": 0,
+  "reason": "Retain every normal core return before status assertions can fail."
+}
