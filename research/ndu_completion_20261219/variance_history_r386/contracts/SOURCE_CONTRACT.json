@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.variance-history.source-contract.v1",
+  "status": "SOURCE_ONLY_REVIEW_REQUIRED",
+  "operator": {
+    "F": "mu-beta*delta*(sqrt(1+variance/delta)-1)",
+    "H": "s*v",
+    "beta": "nonnegative Fraction",
+    "delta": "positive Fraction",
+    "s": "positive Fraction",
+    "actual_R381_H": "a*v+b*logcosh(v); NOT implemented here",
+    "stop": "direct value; no added tick or H inverse",
+    "setup": "separate same-model single-atom zero-rate affine-H transform; unparsed random setup unsupported"
+  },
+  "requirements": [
+    "Frozen same-model full observable-history conditional joint atoms, including cost/discount/child/budget",
+    "Every child-domain continuation payoff box lies in declared [A,B], beta*(B-A)<=1",
+    "All actions map whole child domains into parent domain; STOP/terminal included",
+    "All candidate-reachable histories have baseline actions; one unique parent/prefix per history",
+    "Declared uncertainty envelope contains each true model; dependence can make bounds conservative",
+    "Existing and added selection/observation/verification costs use their actual payment stage"
+  ],
+  "refusal_behavior": {
+    "fresh_caller_owned_journal": true,
+    "retained_current_history": true,
+    "entered_and_returned_distinct": true,
+    "completed_rows_and_started_failure_row_retained": true,
+    "all_internal_fraction_instructions_traced": false,
+    "filesystem_or_process_owner_included": false
+  },
+  "limits": {
+    "history_nodes": 128,
+    "actions_per_history": 8,
+    "outcomes_per_continue": 8,
+    "horizon": 6,
+    "input_rational_bits": 256,
+    "working_integer_bits": 8192,
+    "checked_arithmetic_operations": 200000,
+    "id_ascii_characters": 64,
+    "budget": 1000000,
+    "sqrt_precision_bits": [
+      0,
+      128
+    ]
+  },
+  "fixed_menu": {
+    "candidate_calls": 20,
+    "returns": 10,
+    "expected_refusals": 10,
+    "candidate_isqrt_calls": 8,
+    "backup_records": 58,
+    "gain_rows": 28,
+    "reference_moment_calls": 28,
+    "reference_integer_bisection_roots": 18,
+    "max_reference_bisection_rounds_per_root": 112
+  },
+  "future_owner_proposal": {
+    "authorized_to_execute_now": false,
+    "argv_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "entry_function": "qualify_variance_history20.run_fixed(report)",
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 40,
+    "wall_seconds": 45,
+    "address_space_bytes": 536870912,
+    "output_bytes": 8388608,
+    "fd_limit": 64,
+    "core_bytes": 0,
+    "cpus": 1,
+    "nice": 15,
+    "interpreter_whole_pin": "MUST_BE_BOUND_BY_ROOT_AT_OWNER_FREEZE",
+    "single_attempt": true,
+    "no_automatic_retry": true,
+    "source_before_after": true,
+    "retain_complete_stdout_stderr_and_primary_failure": true
+  },
+  "qualification_output_scope": "Fixed-menu reference has <=2016 bisection rows and 58 candidate backups. Output cap is a proposed owner guard, not a guarantee for arbitrary admitted problems or unknown failures.",
+  "not_claimed": [
+    "existing H evaluator qualification",
+    "R381 nonlinear-H or Tensor/log/profile admission",
+    "real generator improvement",
+    "machine FP / score / learned joint-law bridge",
+    "global NN optimum",
+    "perfect worst-case uncertainty optimization",
+    "rectangular equivalence"
+  ],
+  "new_runtime_source_cap_bytes": 1048576,
+  "ordinary_refs_changed": 0
+}
