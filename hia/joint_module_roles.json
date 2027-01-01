@@ -6351,21 +6351,32 @@
     },
     {
       "module": "neuron_phase_belief",
-      "role": "retained_oracle_only",
+      "role": "current_opt_in_production",
       "production_protocol_superseded": false,
       "replacement": null,
       "entry_profile": "borrowed-buffers-u32-v1",
       "hia_source": "hia/neuron_phase_belief.hepta",
-      "production_link_sites": [],
-      "production_entry": "Retained static Phase kernel generated from the exact original numeric source. The locked module is built with the complete current inventory; no Rust owner or production link site is registered by this source change. Static native ABI, numerical comparison, owner commit/replay and performance qualifications remain independent and are not inherited from prior shared-library or research results.",
-      "consumer_packages": [],
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Under the explicit hia-native Cargo feature, PhaseBeliefCellV1::parse_hia_p32b3 selects the separately sealed HIA P32B3 backend and the safe six-argument 200/72/0 borrowed bridge. The admitted static archive digest is part of that backend seal; the default Rust backend, typed owner commit/replay/deduplication, clone and forecast boundaries remain independent. The current cold decoder still refuses this new backend. Native failures propagate without a successful Rust fallback. This is a source route declaration, not native, owner, cold-recovery, capacity or whole-product qualification; each current source tuple must run its original gates.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-phase-belief"
+        }
+      ],
       "source_git_blob": "e6094b9d7f16dfe103a17a98dace3824f279a52d",
       "source_sha256": "beac222d8b231031ab7fc416cda47fe6de993db3242737e38e7f34f5ae155676",
       "authored_from_revision": "e6d6f5762658bcf672ebe6f77546613b0cd2b2e8",
       "historical_qualification_transferred": false,
       "performance_qualified": false,
-      "production_owner_linked": false,
-      "static_native_qualification_required": true
+      "production_owner_linked": true,
+      "static_native_qualification_required": true,
+      "owner_qualification_required": true,
+      "whole_product_qualified": false,
+      "production_source_revision": "21a961ba9c155077414c90d6ceb31721f9221121"
     }
   ],
   "platform_components": [
