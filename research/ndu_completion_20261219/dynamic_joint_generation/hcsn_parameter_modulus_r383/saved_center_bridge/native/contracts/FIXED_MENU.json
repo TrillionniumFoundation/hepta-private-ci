@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.raw32.saved-center-native-menu.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "prior_math_menu_unchanged": true,
+  "cases": [
+    {
+      "id": "T0",
+      "kind": "image",
+      "valid_length": 784,
+      "reads": 25,
+      "calls": 1,
+      "interval_bits": 160,
+      "expected_state_points": 50,
+      "expected_output0_points": 25,
+      "expected_decoder_points": 1,
+      "required_status": "COMPLETE",
+      "narrow_output_required": false
+    },
+    {
+      "id": "T1",
+      "kind": "speech",
+      "valid_length": 4096,
+      "reads": 128,
+      "calls": 1,
+      "interval_bits": 160,
+      "expected_state_points": 256,
+      "expected_output0_points": 128,
+      "expected_decoder_points": 1,
+      "required_status": "COMPLETE",
+      "narrow_output_required": false
+    },
+    {
+      "id": "T2",
+      "kind": "speech",
+      "valid_length": 33,
+      "reads": 2,
+      "calls": 1,
+      "interval_bits": 160,
+      "expected_state_points": 4,
+      "expected_output0_points": 2,
+      "expected_decoder_points": 1,
+      "required_status": "COMPLETE",
+      "narrow_output_required": false
+    }
+  ],
+  "adapters": [
+    {
+      "id": "LOCAL_INPUT_T0_1",
+      "fixture": "T0",
+      "radius_index": 1,
+      "rows": 25,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T0_2",
+      "fixture": "T0",
+      "radius_index": 2,
+      "rows": 25,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T0_3",
+      "fixture": "T0",
+      "radius_index": 3,
+      "rows": 25,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T1_1",
+      "fixture": "T1",
+      "radius_index": 1,
+      "rows": 128,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T1_2",
+      "fixture": "T1",
+      "radius_index": 2,
+      "rows": 128,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T1_3",
+      "fixture": "T1",
+      "radius_index": 3,
+      "rows": 128,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T2_1",
+      "fixture": "T2",
+      "radius_index": 1,
+      "rows": 2,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T2_2",
+      "fixture": "T2",
+      "radius_index": 2,
+      "rows": 2,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    },
+    {
+      "id": "LOCAL_INPUT_T2_3",
+      "fixture": "T2",
+      "radius_index": 3,
+      "rows": 2,
+      "source_GLOBAL_direct_return_fields_required": true,
+      "isqrt_calls": 0,
+      "core_calls": 0,
+      "norm_extractions": 0,
+      "not_a_final_LOCAL_solution": true
+    }
+  ],
+  "exact_success_counts": {
+    "center_calls_started": 3,
+    "center_calls_returned": 3,
+    "point_nodes_started": 468,
+    "point_nodes_returned": 468,
+    "integer_sqrt_attempts": 620,
+    "integer_sqrt_calls": 620,
+    "affine_rows_started": 38928,
+    "affine_rows_completed": 38928,
+    "affine_coordinates": 1551360,
+    "endpoint_products_attempted": 3102720,
+    "endpoint_products_completed": 3102720,
+    "adapter_calls_started": 9,
+    "adapter_calls_returned": 9,
+    "adapter_rows": 465,
+    "root_free_choice_rows": 465
+  },
+  "complete_stream_labels": [
+    "INPUT_JOIN",
+    "CASE_T0",
+    "LOCAL_INPUT_T0_1",
+    "LOCAL_INPUT_T0_2",
+    "LOCAL_INPUT_T0_3",
+    "CASE_T1",
+    "LOCAL_INPUT_T1_1",
+    "LOCAL_INPUT_T1_2",
+    "LOCAL_INPUT_T1_3",
+    "CASE_T2",
+    "LOCAL_INPUT_T2_1",
+    "LOCAL_INPUT_T2_2",
+    "LOCAL_INPUT_T2_3",
+    "SOURCE_MODEL"
+  ],
+  "immutable_history": {
+    "old_GLOBAL_saturated_or_wide_results_retained": true,
+    "all_four_radius_values_retained": true,
+    "old_191173_checks_not_reexecuted": true,
+    "original_science_replays": 0
+  },
+  "refusal_interpretation": "Any original source guard, full-byte join, model-source interval, output capacity, OS resource, parent-death, after-identity or retention refusal fails this new invocation. No negative or WIDE result is deleted; no alternative case or radius is substituted.",
+  "source_only_counts_are_not_actual": true
+}
