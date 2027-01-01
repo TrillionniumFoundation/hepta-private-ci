@@ -1,0 +1,47 @@
+{
+  "schema": "baseline_execution_static_peer_status_v1",
+  "state": "STATIC_REVIEW_COMPLETE_EXPERIMENT_PROTOCOL_NOT_EXECUTED",
+  "facts": [
+    "All eight fixed baseline files were acquired and byte-hash checked.",
+    "AlphaEdit main/compute_z and GPT-J config, StableEdit editor/nets, and MEMOIR module/GPT-J config were read in full; AlphaEdit evaluate only stated intervals.",
+    "Official PyTorch v2.9.1 sgd.py was additionally pinned and its relevant optimizer paths were read.",
+    "No third-party source file is redistributed in this public package."
+  ],
+  "findings": [
+    "AlphaEdit target-vector optimization includes Adam/backward; threshold2e-2 retains small singular directions, not necessarily an exact nullspace.",
+    "StableEdit cached keys/value-gradient production includes CE.backward; value whitening and key coordinate-standardization differ and have explicit branches.",
+    "MEMOIR masks dense features and calls full-shape F.linear, including the ordinary eager inactive zero-output branch.",
+    "Inactive nonzero residual columns may receive optimizer weight decay under the stated same-adapter/gradient/step assumptions; floating-point or control flow may prevent actual byte changes; no empirical forgetting or timing claim."
+  ],
+  "source_scope_limits": {
+    "installed_baseline_pytorch_version_known": false,
+    "baseline_execution": false,
+    "performance_measurement": false,
+    "quality_or_forgetting_measurement": false,
+    "third_party_sources_modified": false,
+    "git_commit_or_ref_update": false
+  },
+  "artifacts": [
+    {
+      "path": "EXECUTION_PATH_REVIEW_V1_ZH.md",
+      "bytes": 14185,
+      "sha256": "1b44203c9b3cef43fd90f77b002fa15b7e24543c19f90dc10f264b41f12a704a"
+    },
+    {
+      "path": "COMPARISON_PROTOCOL_SOURCE_ONLY_V1_ZH.md",
+      "bytes": 8513,
+      "sha256": "02c4025ff3ece4461b8125c554194ea5fb0ff260f67d44dc8d6620c094e53580"
+    },
+    {
+      "path": "REVIEW_SOURCE_IDENTITIES_V1.json",
+      "bytes": 9196,
+      "sha256": "d7eec7883884e5deac1c913dc138c34ce508cf3d2812b75237397936f0913c81"
+    }
+  ],
+  "publication": {
+    "kind": "unreferenced_git_tree_only",
+    "repo": "TrillionniumFoundation/hepta-private-ci",
+    "visibility": "PUBLIC",
+    "root_is_only_ref_writer": true
+  }
+}

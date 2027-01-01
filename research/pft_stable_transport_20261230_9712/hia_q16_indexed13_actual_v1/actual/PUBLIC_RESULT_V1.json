@@ -1,0 +1,90 @@
+{
+  "schema": "pft.q16.indexed13.public-result.v1",
+  "status": "FIXED_INDEXED13_FUNCTIONAL_OBSERVATIONS_VERIFIED",
+  "qualification_scope": "13 fixed literal readbuf cases; finite Core VM and actual x86-64 native observations",
+  "cases": 13,
+  "reference_calls": 26,
+  "native_calls": 26,
+  "reference_batches": 2,
+  "native_batches": 2,
+  "builds": 2,
+  "retained_checks": {
+    "attempted": 194,
+    "passed": 194,
+    "invocations": 1
+  },
+  "expected_returns": [
+    12,
+    1,
+    0,
+    0,
+    0,
+    13,
+    13,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14
+  ],
+  "vm_observed": {
+    "baseline": {
+      "calls": 13,
+      "vm_steps": 316458,
+      "allocations": 9,
+      "frees": 9,
+      "loans_started": 1070,
+      "loans_ended": 1070,
+      "external_snapshot_bytes": 142368,
+      "max_peak_core_bytes": 1024,
+      "all_live_resources_zero": true
+    },
+    "candidate": {
+      "calls": 13,
+      "vm_steps": 316458,
+      "allocations": 9,
+      "frees": 9,
+      "loans_started": 1070,
+      "loans_ended": 1070,
+      "external_snapshot_bytes": 142368,
+      "max_peak_core_bytes": 1024,
+      "all_live_resources_zero": true
+    }
+  },
+  "native_elf": {
+    "bytes": 22216,
+    "sha256": "5882ab1e30acacd8fc6b9314814363a6b4b62d25963c11d2555046c552680644"
+  },
+  "native_object": {
+    "bytes": 9576,
+    "sha256": "cb06313a6e8ab019130574e9cdc36db13fad8114acbb63ab669f6214c9e2272b"
+  },
+  "raw_core": {
+    "bytes": 22550,
+    "sha256": "9632aed0aac9572b6a2452d37d53c2815a2a3641b81268e542459b546da5fc60"
+  },
+  "canonical_core": {
+    "bytes": 22549,
+    "sha256": "3170e8338c56f6109a71cc144d5e4f4a0d6944e1c2316b88f67cf0525e560eb6"
+  },
+  "context_budget": {
+    "wall_ms": 300000,
+    "native_ms": 10000,
+    "memory_bytes": 268435456
+  },
+  "client_context_ms": 143558,
+  "server_observed_prefix_plus_evaluation_ns": "12868585094",
+  "server_cpu_seconds": null,
+  "server_peak_rss_bytes": null,
+  "speedup_claim": false,
+  "all_input_formal_refinement": false,
+  "adopted": false,
+  "model_calls": 0,
+  "old_context_restarts": 0,
+  "planned_mutations": 8,
+  "actual_unique_mutations": 8,
+  "private_custody_complete": true,
+  "full_cost_complete": false,
+  "capture_path_140_closed": false
+}

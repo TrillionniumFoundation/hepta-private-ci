@@ -1,0 +1,101 @@
+{
+  "schema": "pft.baseline-execution.root-static-review.v1",
+  "status": "PASS",
+  "source_peer_tree": "96d60ecf82be4102632d06bbdb6831101be3de97",
+  "checks": [
+    {
+      "name": "peer_artifact:EXECUTION_PATH_REVIEW_V1_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "peer_artifact:COMPARISON_PROTOCOL_SOURCE_ONLY_V1_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "peer_artifact:REVIEW_SOURCE_IDENTITIES_V1.json",
+      "passed": true
+    },
+    {
+      "name": "independent_root_source_bytes:jianghoucheng/AlphaEdit/AlphaEdit/AlphaEdit_main.py",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:jianghoucheng/AlphaEdit/AlphaEdit/compute_z.py",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:jianghoucheng/AlphaEdit/experiments/evaluate.py",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:jianghoucheng/AlphaEdit/hparams/AlphaEdit/EleutherAI_gpt-j-6B.json",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:MINE-USTC/StableEdit/editor/stableedit.py",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:MINE-USTC/StableEdit/nets.py",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:qym7/MEMOIR/easyeditor/models/memoir/MEMOIR.py",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "independent_root_source_bytes:qym7/MEMOIR/hparams/MEMOIR/gpt-j-6B.yaml",
+      "passed": true,
+      "missing": false
+    },
+    {
+      "name": "official_sgd_fixed_bytes",
+      "passed": true
+    },
+    {
+      "name": "origin_lock",
+      "passed": true
+    },
+    {
+      "name": "no_baseline_runs",
+      "passed": true
+    }
+  ],
+  "root_read_scope": {
+    "peer_report": "full",
+    "comparison_protocol": "full",
+    "source_identities": "full",
+    "AlphaEdit": "main, compute_z and GPT-J config full; evaluate get_project/projector paths targeted",
+    "StableEdit": "editor and nets full",
+    "MEMOIR": "module and GPT-J config full",
+    "official_SGD": "Pinned v2.9.1 complete bytes, targeted _init_group and single/foreach decay-and-update paths; official 2.9 documentation independently opened",
+    "transitive_framework_audit_complete": false,
+    "installed_baseline_runtime_verified": false
+  },
+  "accepted_findings": [
+    "AlphaEdit target-vector preparation includes backward/Adam; configured final iteration breaks before backward, so 25 forwards imply at most 24 updates.",
+    "StableEdit cached keys/value-gradient preparation includes backward; full value whitening has branch and sample-count preconditions.",
+    "MEMOIR mask does not by itself make the ordinary dense F.linear primitive sparse; inactive eager zeros_like(F.linear(...)) still evaluates its argument.",
+    "With a non-None gradient tensor, finite zero data gradient for an existing inactive nonzero column and a performed no-momentum step, ordinary SGD weight decay yields the stated real-arithmetic contraction. Floating-point byte change and actual forgetting remain unmeasured.",
+    "Primitive comparisons must share features and edit class; complete-method comparisons need the same checkpoint/task and all cold, cached, serving and retention costs."
+  ],
+  "scientific_operations": {
+    "baseline_runs": 0,
+    "model_forwards": 0,
+    "gradient_runs": 0,
+    "solver_runs": 0,
+    "package_installs": 0
+  },
+  "claim_scope": "Static implementation findings and conditional deductions. No speedup, quality or empirical forgetting result.",
+  "publication": {
+    "repository_visibility": "public",
+    "third_party_source_redistributed": false
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "schema": "pft.q16.indexed13.scoped-cost.v1",
+  "source": {
+    "ledger": {
+      "id": "a-030d82cafa22422c8fc96517725ac71f",
+      "sha256": "ba619292fbdec8d46dcb64ffb57972500625fff060d9fbf550d15ec0ffb3b2a9",
+      "uri": "hia://artifacts/a07b24ab9e7c436bbf2e122d96ab0d20"
+    },
+    "bytes": 1836797,
+    "full_raw_private": true,
+    "private_whole_sha_verified": true,
+    "global_entries_count": 8280,
+    "entries_truncated": false
+  },
+  "attribution": {
+    "rule": "Exact final server-issued request_id from this experiment's eight validated steps and three critical-read completions; non-null context_id must equal this context. No global total or nearby sequence range used.",
+    "context": {
+      "id": "ctx-f39e45823bee4288ba459ccf54995f45",
+      "sha256": "8f2e4c16b3c13ed5e6504367e205fba1f854eaea5975ec8c1eb2a53fad034af8"
+    },
+    "mutation_requests": [
+      {
+        "step": "core_artifact",
+        "request_key": "pft971240-q16-indexed13-v1-core-artifact",
+        "request_id": "r-c8669aa29315f2311cf25a8338873e732d962da982287ef354f89d980a31e538"
+      },
+      {
+        "step": "workload_artifact",
+        "request_key": "pft971240-q16-indexed13-v1-workload-artifact",
+        "request_id": "r-b7da754340d89ddbdd043944ca8c44c74a4034f8854fb29d9dc1d5e7826df637"
+      },
+      {
+        "step": "context",
+        "request_key": "pft971240-q16-indexed13-v1-context",
+        "request_id": "r-71dea0884a2a16d97bad448508806573d495aa6f5e717a75f7959b5977a0456d"
+      },
+      {
+        "step": "candidate",
+        "request_key": "pft971240-q16-indexed13-v1-candidate",
+        "request_id": "r-b90bcec1b2647f1c22c7a52e082c8c0475868f2408340cd2493c2dc036dee3c8"
+      },
+      {
+        "step": "verify_core",
+        "request_key": "pft971240-q16-indexed13-v1-verify-core",
+        "request_id": "r-79fd31007328db4efb72764f7cf706cb0c59ceadbc6d8c4eca4af3e5b4609053"
+      },
+      {
+        "step": "emit",
+        "request_key": "pft971240-q16-indexed13-v1-emit",
+        "request_id": "r-bab6c71e1818d1fd7b61d803e0f4407b4a8ae9b2f048fab6f2d4ce1712f8fec1"
+      },
+      {
+        "step": "verify_encoding",
+        "request_key": "pft971240-q16-indexed13-v1-verify-encoding",
+        "request_id": "r-b23e7e31a313da818c2a47c6946d2bcad814d42b68683975c3c1fedeed136b79"
+      },
+      {
+        "step": "evaluate",
+        "request_key": "pft971240-q16-indexed13-v1-evaluate",
+        "request_id": "r-711df0830e13898e6239eb08db07221a8ef2d393bccf49a890b38c2a0396ba0f"
+      }
+    ],
+    "critical_read_requests": [
+      {
+        "request_id": "r-6778bc41289086fe1963265085bbc914aa15467f570059f30b0f09971dd96da9",
+        "purposes": [
+          "read:context_manifest:0:terminal-reconciliation"
+        ]
+      },
+      {
+        "request_id": "r-3c80386ffbe4c486cfcef85a6e88a12600be87f586ec76a04199c042ee4939f9",
+        "purposes": [
+          "read:candidate_diagnostics:0:same-key-reconciliation"
+        ]
+      },
+      {
+        "request_id": "r-df43b05d1b07ad2db3a5cfb03708d683ac46810e9203c275408d2b7ac5a9aca7",
+        "purposes": [
+          "read:build_receipt:0:terminal-reconciliation"
+        ]
+      }
+    ],
+    "selected_entries": [
+      {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-c8669aa29315f2311cf25a8338873e732d962da982287ef354f89d980a31e538",
+        "sequence": 10441,
+        "status": "completed",
+        "tool": "hia_artifact",
+        "wall_ns": "723339180",
+        "exact_request_binding": {
+          "request_id": "r-c8669aa29315f2311cf25a8338873e732d962da982287ef354f89d980a31e538",
+          "tool": "hia_artifact",
+          "purposes": [
+            "core_artifact:same-key-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-b7da754340d89ddbdd043944ca8c44c74a4034f8854fb29d9dc1d5e7826df637",
+        "sequence": 10442,
+        "status": "completed",
+        "tool": "hia_artifact",
+        "wall_ns": "822109344",
+        "exact_request_binding": {
+          "request_id": "r-b7da754340d89ddbdd043944ca8c44c74a4034f8854fb29d9dc1d5e7826df637",
+          "tool": "hia_artifact",
+          "purposes": [
+            "workload_artifact:same-key-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-71dea0884a2a16d97bad448508806573d495aa6f5e717a75f7959b5977a0456d",
+        "sequence": 10444,
+        "status": "completed",
+        "tool": "hia_context",
+        "wall_ns": "728260176",
+        "exact_request_binding": {
+          "request_id": "r-71dea0884a2a16d97bad448508806573d495aa6f5e717a75f7959b5977a0456d",
+          "tool": "hia_context",
+          "purposes": [
+            "context:same-key-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-6778bc41289086fe1963265085bbc914aa15467f570059f30b0f09971dd96da9",
+        "sequence": 10445,
+        "status": "completed",
+        "tool": "hia_read",
+        "wall_ns": "770253126",
+        "exact_request_binding": {
+          "request_id": "r-6778bc41289086fe1963265085bbc914aa15467f570059f30b0f09971dd96da9",
+          "tool": "hia_read",
+          "purposes": [
+            "read:context_manifest:0:terminal-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": "ctx-f39e45823bee4288ba459ccf54995f45",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-b90bcec1b2647f1c22c7a52e082c8c0475868f2408340cd2493c2dc036dee3c8",
+        "sequence": 10446,
+        "status": "completed",
+        "tool": "hia_candidate",
+        "wall_ns": "758675460",
+        "exact_request_binding": {
+          "request_id": "r-b90bcec1b2647f1c22c7a52e082c8c0475868f2408340cd2493c2dc036dee3c8",
+          "tool": "hia_candidate",
+          "purposes": [
+            "candidate:terminal-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-3c80386ffbe4c486cfcef85a6e88a12600be87f586ec76a04199c042ee4939f9",
+        "sequence": 10447,
+        "status": "completed",
+        "tool": "hia_read",
+        "wall_ns": "734309898",
+        "exact_request_binding": {
+          "request_id": "r-3c80386ffbe4c486cfcef85a6e88a12600be87f586ec76a04199c042ee4939f9",
+          "tool": "hia_read",
+          "purposes": [
+            "read:candidate_diagnostics:0:same-key-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": "ctx-f39e45823bee4288ba459ccf54995f45",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-79fd31007328db4efb72764f7cf706cb0c59ceadbc6d8c4eca4af3e5b4609053",
+        "sequence": 10448,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "785483182",
+        "exact_request_binding": {
+          "request_id": "r-79fd31007328db4efb72764f7cf706cb0c59ceadbc6d8c4eca4af3e5b4609053",
+          "tool": "hia_verify",
+          "purposes": [
+            "verify_core:terminal-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": "ctx-f39e45823bee4288ba459ccf54995f45",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-bab6c71e1818d1fd7b61d803e0f4407b4a8ae9b2f048fab6f2d4ce1712f8fec1",
+        "sequence": 10449,
+        "status": "completed",
+        "tool": "hia_emit",
+        "wall_ns": "1017541617",
+        "exact_request_binding": {
+          "request_id": "r-bab6c71e1818d1fd7b61d803e0f4407b4a8ae9b2f048fab6f2d4ce1712f8fec1",
+          "tool": "hia_emit",
+          "purposes": [
+            "emit:same-key-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-df43b05d1b07ad2db3a5cfb03708d683ac46810e9203c275408d2b7ac5a9aca7",
+        "sequence": 10450,
+        "status": "completed",
+        "tool": "hia_read",
+        "wall_ns": "722462226",
+        "exact_request_binding": {
+          "request_id": "r-df43b05d1b07ad2db3a5cfb03708d683ac46810e9203c275408d2b7ac5a9aca7",
+          "tool": "hia_read",
+          "purposes": [
+            "read:build_receipt:0:terminal-reconciliation"
+          ]
+        }
+      },
+      {
+        "context_id": "ctx-f39e45823bee4288ba459ccf54995f45",
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-b23e7e31a313da818c2a47c6946d2bcad814d42b68683975c3c1fedeed136b79",
+        "sequence": 10451,
+        "status": "completed",
+        "tool": "hia_verify",
+        "wall_ns": "1051127565",
+        "exact_request_binding": {
+          "request_id": "r-b23e7e31a313da818c2a47c6946d2bcad814d42b68683975c3c1fedeed136b79",
+          "tool": "hia_verify",
+          "purposes": [
+            "verify_encoding:terminal-reconciliation"
+          ]
+        }
+      }
+    ],
+    "selected_prefix_wall_ns": "8113561774",
+    "evaluation_record_not_in_prefix": true
+  },
+  "evaluation": {
+    "evaluation_wall_ns_through_report": "4755023320",
+    "context_tool_wall_ns_before_evaluation": "3612827824",
+    "reference_wall_ns": "4000115005",
+    "native_child_wall_ns": "461001957",
+    "service_prefix_plus_evaluation_ns": "12868585094",
+    "prefix_plus_evaluation_scope": "Sum of nonoverlapping exact-request ledger prefix plus this evaluation field. Subprocess walls and per-call timings below are nested components, not additional cost.",
+    "reference_batches": {
+      "baseline": {
+        "wall_ns": "1986167700",
+        "status": "returned",
+        "exit_code": 0,
+        "termination_confirmed": true
+      },
+      "candidate": {
+        "wall_ns": "2012558935",
+        "status": "returned",
+        "exit_code": 0,
+        "termination_confirmed": true
+      }
+    },
+    "native_batches": {
+      "baseline": {
+        "wall_ns": "228538320",
+        "total_native_ns": "359428",
+        "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+        "status": "returned",
+        "exit_code": 0,
+        "termination_confirmed": true
+      },
+      "candidate": {
+        "wall_ns": "232463637",
+        "total_native_ns": "368885",
+        "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost",
+        "status": "returned",
+        "exit_code": 0,
+        "termination_confirmed": true
+      }
+    }
+  },
+  "client": {
+    "context_window_ms": 143558,
+    "chain_first_rpc_to_final_return_ms": 220194,
+    "chain_rpc_count": 34,
+    "chain_rpc_elapsed_sum_ms": 219979,
+    "post_chain_read_rpc_count": 84,
+    "post_chain_read_rpc_returned": 84,
+    "post_chain_collection_started_to_last_rpc_return_ms": 1379011,
+    "post_chain_read_rpc_elapsed_sum_ms": 1488329,
+    "post_chain_scope": "Includes collection orchestration and intervening custody work between recorded collection start and last RPC return; sum of RPC durations overlaps concurrent requests and is not elapsed time or CPU.",
+    "retained_checker": {
+      "attempted": 1,
+      "returned": 1,
+      "started_ms": 1798789062301,
+      "source_sha256": "f1288e37f203db7e3b9bd4e34a5bf9b4a222f9fcb4529d66287906a8b0b714c1",
+      "finished_ms": 1798789063991,
+      "elapsed_ms": 1690,
+      "status": "FIXED_INDEXED13_FUNCTIONAL_OBSERVATIONS_VERIFIED",
+      "checks": 194
+    }
+  },
+  "builds": {
+    "count": 2,
+    "first_build_bound_to": "build_receipt",
+    "second_build_bound_to": "encoding_evidence",
+    "second_build_is_in_encoding_request_cost": true,
+    "emitted_object_and_elf_same": true,
+    "standalone_build_cpu_seconds": null,
+    "standalone_build_peak_rss_bytes": null
+  },
+  "vm_observed_resources": {
+    "baseline": {
+      "calls": 13,
+      "vm_steps": 316458,
+      "allocations": 9,
+      "frees": 9,
+      "loans_started": 1070,
+      "loans_ended": 1070,
+      "external_snapshot_bytes": 142368,
+      "max_peak_core_bytes": 1024,
+      "all_live_resources_zero": true
+    },
+    "candidate": {
+      "calls": 13,
+      "vm_steps": 316458,
+      "allocations": 9,
+      "frees": 9,
+      "loans_started": 1070,
+      "loans_ended": 1070,
+      "external_snapshot_bytes": 142368,
+      "max_peak_core_bytes": 1024,
+      "all_live_resources_zero": true
+    }
+  },
+  "unknowns": {
+    "server_cpu_seconds": null,
+    "server_peak_rss_bytes": null,
+    "client_cpu_seconds": null,
+    "client_peak_rss_bytes": null,
+    "post_collection_server_cost": null,
+    "monetary_cost": null,
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "full_search_cost_complete": false,
+    "adoption_wall_ns": null
+  },
+  "outcome": {
+    "adopted": false,
+    "model_calls": 0,
+    "same_binary_two_roles": true,
+    "baseline_artifact_bytes": "22216",
+    "candidate_artifact_bytes": "22216",
+    "improvement_ratio": 0,
+    "optimization_speedup_claim": false
+  },
+  "exclusion": "Old inline2, old Q16 V1/V2 and parallel indexed8 are separate experiments. No counts or costs imported into this actual result."
+}
