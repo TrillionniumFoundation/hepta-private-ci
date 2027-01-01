@@ -39,7 +39,8 @@ def platform_entries(repo, lock, roles):
 def native_links(text, platforms):
     import re
     pairs = re.findall(
-        r'\b((?:[a-zA-Z_][a-zA-Z0-9_]*::)?link_owned_native|link_native(?:_fd)?)'
+        r'((?<![\w:#])(?:::)?(?:(?:r#)?[^\W\d]\w*\s*::\s*)*link_owned_native'
+        r'|\blink_native(?:_fd)?)'
         r'\s*\(\s*"([a-z0-9_]+)"\s*\)', text)
     for function, name in pairs:
         if function.endswith("link_owned_native") or name == "gaussian_pairwise_frame":

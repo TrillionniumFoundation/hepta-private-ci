@@ -52,8 +52,8 @@ def pin(raw):
 
 # BEGIN EXACT GAUSSIAN192 ORIGINAL CONTROL INVERSES
 GAUSSIAN_HELPER_BEFORE = (30084, '8e94e0f28aa260146292e399f70b45b4931e54cd4e21af2e2feeb97376bcba54')
-GAUSSIAN_HELPER_AFTER = (97050, '43a8ca24dcf06a5ed6cfbc96ef7d0c9aa3260ecd1a1ad6945fd0aaaf9c883e80')
-GAUSSIAN_HELPER_BLOCK_SHA256 = '6e66cb45c855ff875d005ad90d6e0cc70c64533aa32ceb87548123bc5404b02d'
+GAUSSIAN_HELPER_AFTER = (97103, '7fdcb6e04a1751830ab66362659e4c0edc3975fc32a72242fa927a73c9efdfe2')
+GAUSSIAN_HELPER_BLOCK_SHA256 = '805d1b84f9764994a97ad5d7729f3462a30730b1fb2691203bacb9af3851cccc'
 GAUSSIAN_HELPER_OPERATIONS = json.loads('[{"occurrences": 1, "previous_text": "        return project_main3d7_source(path, content)\\n", "current_text": "        return project_main3d7_source(\\n            path, project_gaussian_source(path, content))\\n"}, {"occurrences": 1, "previous_text": "            content = project_main3d7_source(path, content)\\n", "current_text": "            content = project_main3d7_source(\\n                path, project_gaussian_source(path, content))\\n"}, {"occurrences": 1, "previous_text": "            item[\\"path\\"], (Path(root) / item[\\"path\\"]).read_bytes()))\\n", "current_text": "            item[\\"path\\"], project_gaussian_source(\\n                item[\\"path\\"], (Path(root) / item[\\"path\\"]).read_bytes())))\\n"}, {"occurrences": 1, "previous_text": "        lock, roles = project_phase_registration(self.root, lock, roles)\\n", "current_text": "        lock, roles = project_gaussian_registration(self.root, lock, roles)\\n        lock, roles = project_phase_registration(self.root, lock, roles)\\n"}]')
 GAUSSIAN_NATIVE_BEFORE = (30924, '780acce5444816413a3cb1350d32f73661050d51a9c316d43a91b1fcd3e5b86f')
 GAUSSIAN_NATIVE_AFTER = (35853, '4effeb4282e58c3f224a1103704ab1c0983b3cbcb7444832c4627c0ded9be33e')
