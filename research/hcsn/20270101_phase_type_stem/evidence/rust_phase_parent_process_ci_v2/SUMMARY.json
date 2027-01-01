@@ -1,0 +1,123 @@
+{
+  "run_id": 53121079421,
+  "job_id": 164496271149,
+  "publisher": "65034801a8272cc693b9fe8046a85ed397252dda",
+  "baseline": "d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9",
+  "adoption_commit": "de845c21320132b58fed382c9ef890489e3ec69b",
+  "targeted": {
+    "passed": 1,
+    "skipped": 507,
+    "binaries": 8
+  },
+  "crate": {
+    "passed": 507,
+    "skipped": 1,
+    "binaries": 8,
+    "temporal_split_passes": 27
+  },
+  "retry_markers": 0,
+  "unique_new_case": 1,
+  "same_case_executions": 2,
+  "fresh_worker_pids": [
+    [
+      10797,
+      10799
+    ],
+    [
+      11013,
+      11021
+    ]
+  ],
+  "binary": {
+    "bytes": 17816752,
+    "path": "/home/runner/work/_temp/phase-process-target/debug/deps/codex_hepta_neuron-b6ddc68b63bd66d1",
+    "sha256": "f3d5013f76a7676a015dbee0caddf2d91da1b9cd4edbb7d33261bb69bd64aef1"
+  },
+  "tested_sources": {
+    "codex-rs/hepta-neuron/src/cell_phase_belief_clone_tests.rs": {
+      "bytes": 15081,
+      "sha256": "8badfebf41892225f6fd92d23efbb47f8b2ff4bc180f1393bf560f6e56a6878f"
+    },
+    "codex-rs/hepta-neuron/src/cell_phase_belief_process_tests.rs": {
+      "bytes": 15447,
+      "sha256": "1f06c75230632a13ec04124a6c12eba2be26dbbe7c97bdac7e98650708767350"
+    }
+  },
+  "final_sources": {
+    "codex-rs/hepta-neuron/src/cell_phase_belief_clone_tests.rs": {
+      "bytes": 15081,
+      "sha256": "8badfebf41892225f6fd92d23efbb47f8b2ff4bc180f1393bf560f6e56a6878f"
+    },
+    "codex-rs/hepta-neuron/src/cell_phase_belief_process_tests.rs": {
+      "bytes": 17748,
+      "sha256": "830dcbd4836cdd8e9a24f75480436ba8807ee7c7acf72f0a545a64e342db9b9b"
+    }
+  },
+  "final_source_rerun": false,
+  "combined_main_qualified": false,
+  "junit_archived": false,
+  "journal_binaries_archived": false,
+  "elf_binary_archived": false,
+  "collector_path_bug_confirmed": true,
+  "gate_commands": {
+    "targeted": {
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-E",
+        "test(phase_parent_and_shadow_children_recover_in_fresh_os_processes)",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/base/codex-rs",
+      "exit_code": 0,
+      "finished_unix": 1798797165.8143718,
+      "started_unix": 1798797135.3949568,
+      "status": "finished"
+    },
+    "crate": {
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/base/codex-rs",
+      "exit_code": 0,
+      "finished_unix": 1798797177.271044,
+      "started_unix": 1798797165.8270695,
+      "status": "finished"
+    },
+    "fix": {
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/base/codex-rs",
+      "exit_code": 0,
+      "finished_unix": 1798797192.0190706,
+      "started_unix": 1798797177.6059663,
+      "status": "finished"
+    },
+    "fmt": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/base/codex-rs",
+      "exit_code": 0,
+      "finished_unix": 1798797192.4268079,
+      "started_unix": 1798797192.0193882,
+      "status": "finished"
+    }
+  }
+}

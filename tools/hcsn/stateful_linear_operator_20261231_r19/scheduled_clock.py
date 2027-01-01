@@ -107,15 +107,19 @@ class ScheduledLaw:
             if not 0 <= coordinate < model.refractory:
                 raise ValueError("age must be in [0,h)")
             remaining = model.refractory-coordinate
+            # Classify physical release from the exact stored input values;
+            # rounded subtraction must not manufacture an exact-exit atom.
+            physical_elapsed = (Fraction.from_float(time) -
+                (Fraction.from_float(model.refractory)-Fraction.from_float(coordinate)))
             self.activation, self.position = start+remaining, model.reset
             if not math.isfinite(self.activation) or self.activation <= start:
                 raise ArithmeticError("remaining refractory duration is not representable")
-            if time < remaining:
+            if physical_elapsed < 0:
                 age = coordinate+time
                 if age >= model.refractory:
                     raise ArithmeticError("remaining refractory age is not representable")
                 self.atoms = [dict(kind="refractory", coordinate=age, mass=1.0)]
-            elif time == remaining:
+            elif physical_elapsed == 0:
                 self.atoms = [dict(kind="active", coordinate=model.reset, mass=1.0)]
             elif end <= self.activation:
                 raise ArithmeticError("post-release elapsed is not representable")

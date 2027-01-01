@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.hcsn.common-core-public-status.v2-recovered",
+  "status": "passed_four_original_full_panels_colab",
+  "provider": "colab",
+  "request_id": "hcsn-f7fe-common-core-compatibility-colab-v1",
+  "core": {
+    "old_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "new_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+    "new_bytes": 9814,
+    "new_git_blob_sha1": "a97e544ef71c4530ae34ed08f981cd59e7283179",
+    "origin_commit": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+    "observed_main_commit": "5a3725f4b98a1d450cd751934c6fffd383281d73"
+  },
+  "environment": {
+    "machine": "x86_64",
+    "packages": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "system": "Linux"
+  },
+  "checks": 56989,
+  "passed": 56989,
+  "cases": 88,
+  "guards": 96,
+  "entered_calls": 285,
+  "entered_categories": {
+    "reference": 101,
+    "candidate": 88,
+    "guard": 96
+  },
+  "original_qualifier_invocations": 4,
+  "cloud_scientific_dispatches": 1,
+  "global_science_limit_seconds": 540,
+  "provider_limit_seconds": 600,
+  "global_science_wall_seconds": 37.950648656,
+  "wrapper_wall_seconds_including_packaging": 38.762898783000026,
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "all_44_inputs_unchanged": true,
+  "all_processes_reaped": true,
+  "own_runtime_and_kernel_released_once": true,
+  "automatic_retry": false,
+  "archive_members": 446,
+  "math_input_files": 44,
+  "execution_contract_files": 4,
+  "scientific_files": 390,
+  "child_logs": 8,
+  "suite_manifest_sha256": "ccd36e9762bc55d05b0a8122880522a6923d51f852ba85d8217b57df17422f1e",
+  "root_static_review_sha256": "e1f74ef1f521004f8d33844caa8b686bb3bd228aee43eebb448f05d89c412ac4",
+  "root_result_review_sha256": "44453af61918e2e1ce36f4b85921bbe167be5ac35bfa8f54d0c57c75b81375b5",
+  "recovery_scientific_calls": 0,
+  "recovery_provenance": "colab_validation/RECOVERY_PROVENANCE.json",
+  "old_entropy_cloud_request": "paused",
+  "old_arbitrary_prior_cloud_request": "UNKNOWN unchanged",
+  "scope": "Four original finite panels only; no uniform-domain, exact-elapsed, transition/sampling, owner/native or real-task claim."
+}

@@ -5,6 +5,9 @@ use pretty_assertions::assert_eq;
 
 type Spec = CellJournalPartitionV1<Kernel>;
 
+#[path = "cell_phase_belief_process_tests.rs"]
+mod process;
+
 fn source_spec(config: &Definition) -> Spec {
     Spec {
         scope: scope("run1"),
@@ -459,3 +462,9 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
     );
     assert_eq!(transport.calls, 2);
 }
+
+#[path = "cell_phase_belief_parent_process_tests.rs"]
+mod process_tests;
+
+#[path = "cell_phase_forecast_tests.rs"]
+mod forecast;

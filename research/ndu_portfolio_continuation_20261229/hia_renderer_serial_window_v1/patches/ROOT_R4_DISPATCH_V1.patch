@@ -1,0 +1,17 @@
+--- a/source/serial_client_v1.js
++++ b/source/serial_client_v1.js
+@@ -112,7 +112,13 @@
+     J.keep("state", state);
+     let raw;
+     try { raw = await api[tool](frozen); }
++    catch (primary) {
++      row.phase = "unknown_no_response";
++      J.first(primary, "dispatch");
++      try { J.keep("call_" + row.index + "_dispatch_exception", primary); }
++      catch (secondary) { J.first(secondary, "dispatch_exception_cache"); }
++      throw primary;
++    }
+-    catch (primary) { J.keep("call_" + row.index + "_dispatch_exception", primary); row.phase = "unknown_no_response"; throw primary; }
+     row.first_response_received = true;
+     let response, firstProblem, failed = false;
+     const remember = (primary, where) => {
