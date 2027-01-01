@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.owned-generation.mechanism8.SOURCE_ONLY.v1",
+  "status": "UNRUN",
+  "execution_count": 0,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "root_only_future_admission": true,
+  "candidate_entry": "qualify_owned_generation8.run_owned_cases(repo,inputs,binding_raw,retained)",
+  "cases": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+  ],
+  "extra_reference": {
+    "case": "E1",
+    "new_owner": true,
+    "body_calls": 2,
+    "old_request_replayed": false
+  },
+  "complete_path": {
+    "model_owners": 8,
+    "premodel_rejects": 1,
+    "model_constructions": 16,
+    "head_constructions": 16,
+    "restores": 8,
+    "target_tensor_copies": 384,
+    "parameter_full_word_reads": 1152,
+    "parameter_copy_bytes": 85994496,
+    "parameter_hash_bytes": 85994496,
+    "parameter_comparison_bytes": 114659328,
+    "restore_copy_bytes": 28664832,
+    "recurrent_body_calls": 8,
+    "decoder_calls": 8,
+    "source_implied_block_calls": 16,
+    "F_calls": 0,
+    "H_calls": 0,
+    "target_calls": 0,
+    "gradient_calls": 0,
+    "optimizer_calls": 0
+  },
+  "failure_prefix_policy": "record actual started/completed; no filling to complete-path totals",
+  "original_private_inputs": 6,
+  "input_contract": "six original fixed inputs / 5771248 bytes; original binding 12031 public bytes",
+  "source_caps": {
+    "ordinary_normal_source_cap": 262144,
+    "old_dependency_bytes": 131635,
+    "new_python_bytes": 77720,
+    "full_transport_assembled": false,
+    "cap_admission_claim": false
+  },
+  "publication": "all mutable handles released and final48/source comparisons before successful immutable result",
+  "normal_account_or_resource_claim": false
+}
