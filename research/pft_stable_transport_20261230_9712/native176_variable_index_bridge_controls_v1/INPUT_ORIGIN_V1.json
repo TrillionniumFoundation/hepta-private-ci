@@ -1,0 +1,65 @@
+{
+  "schema": "pft.native176.bridge.controls.byte-materialization.v1",
+  "status": "SOURCE_ONLY_NO_CONTROL_EXECUTION",
+  "sources": {
+    "factor_input": {
+      "git_blob": "89205297eee2d2ab104c423dfb5b7df7fbf8a601",
+      "bytes": 11398,
+      "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
+    },
+    "construction": {
+      "path": "/workspace/scratch/9712401570d1/native176_actual_v1/science_archive/native/science/ROBUST_CONSTRUCTION.json",
+      "bytes": 1075036,
+      "sha256": "f612d9b7f06b0119d9e389dd512d698a7452f7fe58e87b47285fd3feb0d2d1b9"
+    },
+    "ELF": {
+      "path": "/workspace/scratch/9712401570d1/q16_variable24_v2r1_actual_v1/raw/native_artifact.so",
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    }
+  },
+  "extraction": {
+    "NATIVE176_GEOMETRY_6528.bin": "base64 decode original factor payload_base64 only",
+    "PARENT_ROWS_1536.bin": "base64 decode original parent_rows_base64 only",
+    "NATIVE176_CANDIDATE_ROWS_18432.bin": "base64 decode retained ROBUST_CONSTRUCTION.candidate_base64 only",
+    "QUALIFIED_ROUTER_22224.elf": "byte copy existing retained file only"
+  },
+  "outputs": {
+    "NATIVE176_GEOMETRY_6528.bin": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+    },
+    "NATIVE176_CANDIDATE_ROWS_18432.bin": {
+      "bytes": 18432,
+      "sha256": "b7b9ad7b51183facad448d451d29adc5bbbc4b47ac9f0f72e030af43eded924a"
+    },
+    "PARENT_ROWS_1536.bin": {
+      "bytes": 1536,
+      "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
+    },
+    "QUALIFIED_ROUTER_22224.elf": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    }
+  },
+  "source_copies": {
+    "native176_geometry.py": {
+      "bytes": 6864,
+      "sha256": "3bd81b50f0b546bd55e2b8398b30cdcd81d1f2ef168510117c9833ea1bb314bb"
+    },
+    "hia_index_wire.py": {
+      "bytes": 7178,
+      "sha256": "e9b68fc13c02652de39b73ea190e628c3efe32afbcc6ff9837f955bfb29632fc"
+    }
+  },
+  "binary_git_fetch_failed_before_materialization": {
+    "blob": "3b4c6e313755c533244d5a57871878f2e600de91",
+    "error": "GitHub Fetch only accepts UTF-8 text",
+    "executions": 0
+  },
+  "numeric_decode_or_computation": false,
+  "packing_calls": 0,
+  "Core_VM_ELF_calls": 0,
+  "model_calls": 0,
+  "no_old_qualification_replayed": true
+}

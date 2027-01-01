@@ -1,0 +1,36 @@
+{
+  "schema": "pft.native176.bridge.controls.request.v1",
+  "status": "AWAITING_ROOT_REVIEW_NO_DISPATCH",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "-S",
+    "/workspace/scratch/9712401570d1/native176_variable_index_bridge_controls_v1/source/run_once.py",
+    "/workspace/scratch/9712401570d1/native176_variable_index_bridge_controls_actual_v1",
+    "c57ac0abe6e414399f9c442dd1fa925b70013b5b6df3b992dd09ae20578b0266"
+  ],
+  "source_freeze": {
+    "bytes": 2567,
+    "sha256": "c57ac0abe6e414399f9c442dd1fa925b70013b5b6df3b992dd09ae20578b0266"
+  },
+  "one_child": true,
+  "cpu_soft_hard_seconds": [
+    9,
+    10
+  ],
+  "normal_gate_deadline_seconds": 15,
+  "cleanup_seconds_max": 5,
+  "child_AS_bytes": 134217728,
+  "single_cpu_affinity": true,
+  "output_bytes_max": 1048576,
+  "files_max": 16,
+  "external_observer_note": "Root retains original owner process exit and stdout/stderr; no retry on interruption or UNKNOWN. Owner final serialization/fsync is separately outside prefix timing.",
+  "permissions": {
+    "actual_runner": false,
+    "HIA": false,
+    "model": false,
+    "network": false,
+    "ref_update": false
+  }
+}

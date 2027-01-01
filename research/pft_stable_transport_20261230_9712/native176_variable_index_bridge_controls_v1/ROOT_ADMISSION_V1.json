@@ -1,0 +1,114 @@
+{
+  "schema": "pft.bridge.controls.root-admission.v1",
+  "all_passed": true,
+  "admitted_once": true,
+  "source_freeze_sha256": "c57ac0abe6e414399f9c442dd1fa925b70013b5b6df3b992dd09ae20578b0266",
+  "frozen_files": [
+    {
+      "path": "AUTHOR_AST_ONLY_V1.json",
+      "bytes": 1070,
+      "sha256": "718a90633abd4f56a59338a891021d488715579f33b900df133d70e6d46b025c",
+      "matched": true
+    },
+    {
+      "path": "INPUT_ORIGIN_V1.json",
+      "bytes": 2452,
+      "sha256": "7cdb7d01a88b4cdb785d84a3bee4ff74451f8a7be06c8193d12a362cedb1fc1f",
+      "matched": true
+    },
+    {
+      "path": "INPUT_PINS_V1.json",
+      "bytes": 725,
+      "sha256": "2b03bd8ac7594870135e3c5abdb846573812ba50b348068a3ddcc70e54010a91",
+      "matched": true
+    },
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "bytes": 7375,
+      "sha256": "5f1d9242b07cf50d3b1e616ce3f88722ddb5067945196fcf054fe6860839bc84",
+      "matched": true
+    },
+    {
+      "path": "README_V1_ZH.md",
+      "bytes": 820,
+      "sha256": "05d618af0dd7514d80795b51133cfcd3d05567082e0f38f6c8fc90cbdd189341",
+      "matched": true
+    },
+    {
+      "path": "RUNTIME_BINDING_V1.json",
+      "bytes": 597,
+      "sha256": "2ea00e33a8f96897ff8ec3c2f026a0d4ccc8acbafee3e83963576ad18b17ef53",
+      "matched": true
+    },
+    {
+      "path": "input_sources/FACTOR_INPUT_ORIGINAL.json",
+      "bytes": 11398,
+      "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8",
+      "matched": true
+    },
+    {
+      "path": "inputs/NATIVE176_CANDIDATE_ROWS_18432.bin",
+      "bytes": 18432,
+      "sha256": "b7b9ad7b51183facad448d451d29adc5bbbc4b47ac9f0f72e030af43eded924a",
+      "matched": true
+    },
+    {
+      "path": "inputs/NATIVE176_GEOMETRY_6528.bin",
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d",
+      "matched": true
+    },
+    {
+      "path": "inputs/PARENT_ROWS_1536.bin",
+      "bytes": 1536,
+      "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab",
+      "matched": true
+    },
+    {
+      "path": "inputs/QUALIFIED_ROUTER_22224.elf",
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2",
+      "matched": true
+    },
+    {
+      "path": "source/hia_index_wire.py",
+      "bytes": 7178,
+      "sha256": "e9b68fc13c02652de39b73ea190e628c3efe32afbcc6ff9837f955bfb29632fc",
+      "matched": true
+    },
+    {
+      "path": "source/native176_geometry.py",
+      "bytes": 6864,
+      "sha256": "3bd81b50f0b546bd55e2b8398b30cdcd81d1f2ef168510117c9833ea1bb314bb",
+      "matched": true
+    },
+    {
+      "path": "source/run_controls.py",
+      "bytes": 22937,
+      "sha256": "af4bdabcdde9f79b0597b9cb48827a403a2f54e98d3a27bbe0ce6c99dc44ac0e",
+      "matched": true
+    },
+    {
+      "path": "source/run_once.py",
+      "bytes": 17976,
+      "sha256": "7b8e8a100eacdc8f4735b59e79bcef00cbd084fa1f5f1d25764b55e604d98a80",
+      "matched": true
+    }
+  ],
+  "runtime_matches": true,
+  "manual_review": [
+    "Full run_controls, run_once and protocol read",
+    "40 typed controls: 16 expected returns and 24 expected rejections",
+    "One geometry conversion, 66 disjointness checks; no native/model execution",
+    "One bounded child, create-only output, source/runtime checks, original logs, wait4 and UNKNOWN retained"
+  ],
+  "outer_launcher": {
+    "bytes": 2518,
+    "sha256": "80582f3cf04f1db898576ae3e589115e139d6d8d02ee77b910a7b15674fd2a39",
+    "normal_wait_seconds": 25,
+    "cleanup_wait_seconds": 5
+  },
+  "permission": "Existing user authorization for continuous research and experiments; no production adoption.",
+  "scientific_calls_so_far": 0,
+  "output": "/workspace/scratch/9712401570d1/native176_variable_index_bridge_controls_actual_v1"
+}
