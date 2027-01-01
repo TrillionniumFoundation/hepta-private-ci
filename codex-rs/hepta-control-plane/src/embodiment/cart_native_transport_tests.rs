@@ -42,9 +42,8 @@ fn bound_command(
 fn native_reply(packet: &Packet) -> (u32, [u8; REPLY_BYTES], [u8; REPLY_BYTES]) {
     let mut output = [0_u8; REPLY_BYTES];
     let mut workspace = [0_u8; REPLY_BYTES];
-    let used =
-        codex_utils_hia_native::control_cart(&packet.bytes, &mut output, &mut workspace)
-            .expect("actual HIA reply");
+    let used = codex_utils_hia_native::control_cart(&packet.bytes, &mut output, &mut workspace)
+        .expect("actual HIA reply");
     assert_eq!(used, REPLY_BYTES as u32);
     (used, output, workspace)
 }
@@ -66,7 +65,10 @@ fn every_preimage_byte_is_bound_to_the_original_request() {
         (command_packet, 122),
     ] {
         let (used, output, workspace) = native_reply(&packet);
-        assert_eq!(packet.decode_reply(used, output, &workspace).map(|_| ()), Ok(()));
+        assert_eq!(
+            packet.decode_reply(used, output, &workspace).map(|_| ()),
+            Ok(())
+        );
         for index in 64..64 + preimage_len {
             let mut changed = output;
             changed[index] ^= 1;
@@ -95,11 +97,15 @@ fn header_echo_tail_and_workspace_corruption_fail_closed() {
     let mut changed_workspace = workspace;
     changed_workspace[REPLY_BYTES - 1] = 1;
     assert_eq!(
-        packet.decode_reply(used, output, &changed_workspace).map(|_| ()),
+        packet
+            .decode_reply(used, output, &changed_workspace)
+            .map(|_| ()),
         Err(CartError::NativeBoundary)
     );
     assert_eq!(
-        packet.decode_reply(used - 1, output, &workspace).map(|_| ()),
+        packet
+            .decode_reply(used - 1, output, &workspace)
+            .map(|_| ()),
         Err(CartError::NativeBoundary)
     );
 }
@@ -120,7 +126,10 @@ fn advance_reply_preserves_state_tick_and_latch_invariants() {
     packet.digest(/*offset*/ 448, sample.observation_digest());
     packet.digest(/*offset*/ 480, command.calculated_binding_digest());
     let (used, output, workspace) = native_reply(&packet);
-    assert_eq!(packet.decode_reply(used, output, &workspace).map(|_| ()), Ok(()));
+    assert_eq!(
+        packet.decode_reply(used, output, &workspace).map(|_| ()),
+        Ok(())
+    );
     for (offset, value) in [
         (24, (CART_Q24_SCALE + 1) as u64),
         (32, (CART_Q24_SCALE + 1) as u64),

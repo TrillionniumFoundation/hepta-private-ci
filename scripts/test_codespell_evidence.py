@@ -414,9 +414,9 @@ class CurrentScanReviewTests(unittest.TestCase):
         files, expected, warnings = gate.load_current_review(
             self.data(), gate.CURRENT_REVIEW_DIGEST
         )
-        self.assertEqual(len({path for path, _, _ in expected}), 31)
-        self.assertEqual(sum(expected.values()), 132)
-        self.assertEqual(sum(warnings.values()), 3)
+        self.assertEqual(len({path for path, _, _ in expected}), 201)
+        self.assertEqual(sum(expected.values()), 812)
+        self.assertEqual(sum(warnings.values()), 16)
         for path in (".codespellrc", ".codespellignore", ".codespell-exclude-lines"):
             self.assertIn(path, files)
 
@@ -430,6 +430,12 @@ class CurrentScanReviewTests(unittest.TestCase):
             blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
             with self.subTest(path=path):
                 self.assertEqual(blob, expected)
+
+    def test_unknown_context_basis_is_rejected_with_a_matching_digest(self):
+        value = json.loads(self.data())
+        value["entries"][-1]["review_basis"] = "unreviewed context"
+        with self.assertRaisesRegex(ValueError, "invalid current review file"):
+            self.load_changed(value)
 
     def test_changed_review_bytes_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "current scan review changed"):

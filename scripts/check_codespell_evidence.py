@@ -31,7 +31,7 @@ REVIEWED_CONFIG_PATH = "scripts/codespell_reviewed/.codespellrc"
 REVIEWED_IGNORE_PATH = "scripts/codespell_reviewed/.codespellignore"
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
-    "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a"
+    "6f76434e3ba71212db7c945795a32afec6758b3d02758f87d0490bef712f3df6"
 )
 SKIP = (
     "./.git,"
@@ -192,6 +192,8 @@ def load_current_review(data, expected_digest):
                 "preserved binary evidence",
                 "encoded source payload",
                 "mathematical identifier or published author address",
+                "preserved source identifier",
+                "reviewed technical terminology",
             }
             or not entry["diagnostics"]
         ):
@@ -216,8 +218,8 @@ def load_current_review(data, expected_digest):
             ):
                 raise ValueError("invalid or duplicate current diagnostic")
             expected[key] = count
-    if len(paths) != 31 or sum(expected.values()) != 132:
-        raise ValueError("current review scope must remain 31 files and 132 findings")
+    if len(paths) != 201 or sum(expected.values()) != 812:
+        raise ValueError("current review scope must remain 201 files and 812 findings")
     warnings = Counter()
     for entry in review["existing_encoding_warnings"]:
         path = canonical_path(entry["path"])
@@ -235,7 +237,7 @@ def load_current_review(data, expected_digest):
             raise ValueError("invalid current scanner warning")
         files[path] = blob
         warnings[path] = 1
-    if len(warnings) != 3:
+    if len(warnings) != 16:
         raise ValueError("current encoding fallback scope changed")
     return files, expected, warnings
 
@@ -516,8 +518,8 @@ def main():
             "original source, configuration and ignore-file bytes. "
             "The separate 4 frozen publication diagnostics match their "
             "source, freeze and manifest bindings. "
-            "The current full-repository scan matches exactly 132 diagnostics "
-            "and 3 encoding warnings, with all configuration and exact-line "
+            "The current full-repository scan matches exactly 812 diagnostics "
+            "and 16 encoding warnings, with all configuration and exact-line "
             "exclusions bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )
