@@ -63,7 +63,8 @@ def run_arm(arm, pinned_types, loaded, trace, budget, evidence, initial_cache):
             reused_last_actual_same_value_generation=True, new_forward_for_this_summary=False)
         for split in ("validation", "test"):
             record["final"][split] = evaluate(predictors, loaded["datasets"][split],
-                split, beta, meter, trace, evidence, arm, "final")
+                split, beta, meter, trace, evidence, arm, "final",
+                input_receipts=record["initial"][split]["private_inputs"])
         record["parameter_movements"] = movements(predictors, initial)
         record["final_parameter_identities"] = value_identity(predictors)
         record["common_ndu_change"] = {split:
