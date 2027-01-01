@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.fixed85.root-audit-acceptance.v1",
+  "fixed_snapshot": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "canonical_total": 3898,
+  "accepted_before": 1803,
+  "accepted_after": 1812,
+  "new_full_reads": 9,
+  "new_source_bytes": 111785,
+  "remaining_before": {
+    "count": 2095,
+    "bytes": 356008,
+    "sha256": "e7eebb1d46c790ec07491d5843ecdd978a3964d8f40a85079729cceb6aaa94d5",
+    "serialization": "JSON.stringify(rows)+LF"
+  },
+  "remaining_after": {
+    "count": 2086,
+    "bytes": 354684,
+    "sha256": "812935fa40786df60c28265322634a5e002d7dee57a9e7f5e110ec8775663978",
+    "serialization": "JSON.stringify(rows)+LF"
+  },
+  "source_packet": {
+    "blob": "df6335dc7e97b6dcab437e410b56bd901a7a2b9e",
+    "bytes": 541627,
+    "sha256": "4adb8bd2cec2a81ad6f7ddb0c0ccb8fc0501156235bfada472e674422255a416"
+  },
+  "root_review": "all per-file semantic notes, complete member pins and full current-source readbacks",
+  "current_comparison_commit": "7713f2e9dd9900845136197f3fd33f501b53e520",
+  "known_current_delta": "command_runner.rs has the separately reviewed 126-line Git diff in 7713f2e9; fixed-snapshot source remains preserved",
+  "normal_hook_tests": {
+    "job": "1a2cf8ae159-17916-1ad",
+    "passed": 159,
+    "skipped": 0,
+    "scope": "codex-hooks at 7713; does not execute every audited core caller"
+  },
+  "support_new_credit": 0,
+  "all_repository_complete": false
+}
