@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.sequence-bias-failure-and-boundary-index.v1",
+  "original_objective": {
+    "path": "retained_objective.json",
+    "bytes": 220,
+    "sha256": "c479aeba224c0ab2d72fe38aba08fb854312177a8cfc407fb96c954cf6770823"
+  },
+  "stages": [
+    {
+      "stage": "original_v1_two_input_shift",
+      "source": {
+        "path": "original_shift_v1.hepta",
+        "bytes": 1761,
+        "sha256": "3faa667573dc42268dd70bcb822f4219583f40f915b234149da1753fc46a35fe"
+      },
+      "lowering_evidence": {
+        "path": "V1_SHIFT_UNSUPPORTED.json",
+        "bytes": 12852,
+        "sha256": "558df483590bab6dc36a945fce13493bb5c6838c3168a8e513be26c570b419b7"
+      },
+      "lowering_outcome": "unsupported",
+      "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.shr.checked",
+      "solver": null,
+      "queries": 0,
+      "strict_evaluation_status": "rejected",
+      "strict_evaluation_error": {
+        "code": "E_HIA_CLAIM_REQUIRED",
+        "details_artifact": null,
+        "message": "missing exact proved acceptance claim: lowering_refinement",
+        "phase": "verification",
+        "retry_action": "correct_input"
+      },
+      "strict_native_workload_calls": 0,
+      "prior_separate_numerical_evaluation_outcome": "unchanged",
+      "prior_separate_numerical_result_is_not_a_new_v4b_execution": true
+    },
+    {
+      "stage": "v2_two_input_division",
+      "source": {
+        "path": "sequence_bias_div_exact_v2.hepta",
+        "bytes": 1771,
+        "sha256": "4c674ad6f5bc31a11ab651769ca15aee6e5481dbabd0166e6ff692a22aae80c6"
+      },
+      "lowering_evidence": {
+        "path": "V2_LOWERING_UNSUPPORTED.json",
+        "bytes": 12852,
+        "sha256": "bae9e01891f05228ad57b18fe327e0cbb08f17c0072c6495ce64716f1c7acd8f"
+      },
+      "lowering_outcome": "unsupported",
+      "reason": "E_HIA_SAFE_CORE: operation lies outside Safe Core: int.div.checked",
+      "solver": null,
+      "queries": 0,
+      "strict_evaluation_status": "rejected",
+      "strict_evaluation_error": {
+        "code": "E_HIA_CLAIM_REQUIRED",
+        "details_artifact": null,
+        "message": "missing exact proved acceptance claim: lowering_refinement",
+        "phase": "verification",
+        "retry_action": "correct_input"
+      },
+      "strict_native_workload_calls": 0,
+      "local_421_integer_model_is_not_native_execution": true
+    },
+    {
+      "stage": "v3_fixed_ladder_feasibility",
+      "source": {
+        "path": "v3_ladder_feasibility/sequence_bias_ladder_v3.hepta",
+        "bytes": 9609,
+        "sha256": "584e81742d0db301c11a41e842b811277dd37631c3d404ff0680b69bf1b2f7b2"
+      },
+      "operations": 216,
+      "operation_limit": 64,
+      "fits_original_profile": false,
+      "general_impossibility_proved": false,
+      "official_context_created": false,
+      "official_native_emit_requested": false,
+      "official_refinement_requested": false,
+      "integer_model_cases": 421,
+      "model_differences": 0
+    },
+    {
+      "stage": "v4_long_export_inline_intake",
+      "source": {
+        "path": "v4_checked_quotient/sequence_bias_checked_quotient_v4.hepta",
+        "bytes": 1923,
+        "sha256": "4fe1e8adbf51147feb0aac094c4e5fc2e2800027922364d3cace761b9b0525a5"
+      },
+      "workload": {
+        "path": "v4_checked_quotient/workload_checked_quotient_v4.json",
+        "bytes": 67159,
+        "sha256": "78f011e825e13961a4766b74f0d25d273e610fa67aa1bc1ae6fe30056e9025f4"
+      },
+      "intake_error_code": "INVALID_ARGUMENT",
+      "intake_error_message": "HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied",
+      "advertised_inline_utf8_max_characters": 65536,
+      "observed_workload_characters": 67159,
+      "context_created": false
+    },
+    {
+      "stage": "v4b_short_export_three_input_checked_abi",
+      "source": {
+        "path": "v4b_checked_quotient/sequence_bias_checked_quotient_v4b.hepta",
+        "bytes": 1906,
+        "sha256": "f2143f63cbdf09a75a0f2cb0f4c0b7e724d16a8f0918ed123a98a112cdb530ec"
+      },
+      "workload": {
+        "path": "v4b_checked_quotient/workload_checked_quotient_v4b.json",
+        "bytes": 58914,
+        "sha256": "9f40891da1335239f66880ca4ee4f22106bb504b4de46ccb9ba12f461aecd329"
+      },
+      "all_485_inputs_and_expected_values_unchanged_from_v4": true,
+      "claims": {
+        "core_admission": "proved",
+        "encoding_check": "proved",
+        "lowering_refinement": "proved"
+      },
+      "evaluation_outcome": "unchanged",
+      "adopted": false,
+      "independent_value_audit": "passed",
+      "old_two_input_conversion_qualified": false,
+      "new_three_input_checked_abi_qualified": true
+    }
+  ],
+  "readback_failures": [
+    {
+      "path": "readback/measurements/page_10_stdout_65536.json",
+      "error_code": "UNAVAILABLE"
+    }
+  ],
+  "readback_shape_correction": {
+    "first_audit_exit_code": 1,
+    "initial_audit_script": {
+      "path": "check_complete_evidence.initial.py",
+      "bytes": 24610,
+      "sha256": "a9e38266b3bd5673e666b7e32a9800163a6a546e420b8590c80cefb9a18f0233"
+    },
+    "observed_condition": "Cost ledger page 23 returned a direct completed response, without an accepted background job. The first local auditor incorrectly required a worker report for every page.",
+    "corrected_audit_exit_code": 0,
+    "final_audit_script": {
+      "path": "check_complete_evidence.py",
+      "bytes": 25547,
+      "sha256": "947a86354b70d10f88566aacd183a71495736619b5b760c4b49224f0a25497bc"
+    },
+    "formal_hia_profile_or_prover_changed": false,
+    "background_job_record_invented": false,
+    "native_evaluation_repeated": false
+  },
+  "other_local_inspection_records": [
+    "readback_status_dispatch_failure.json",
+    "readback_inspection_error.json"
+  ],
+  "cost_label_correction": {
+    "initial_report": {
+      "path": "COST_SCOPE_REVIEW.initial.json",
+      "bytes": 5447,
+      "sha256": "ac5a3c1600a403d0928508136a154a1ccf4dbd2cf3c321c897264002225c7adc"
+    },
+    "final_report": {
+      "path": "COST_SCOPE_REVIEW.json",
+      "bytes": 5456,
+      "sha256": "6480b432a89c89fffc6ace068094210d2658849a2271fa649b0e485f03911ded"
+    },
+    "scope": "Retained prefix status counts are not a complete global runtime history. Exactly 4 rows name this context, 8706 rows have no context id, and 0 rows name another context."
+  },
+  "production_owner_integration_for_v4b_complete": false,
+  "performance_or_rsi_benefit_claimed": false,
+  "original_v1_complete_archive": {
+    "source_archive_filename": "sequence_bias_native_checkpoint.tar.gz",
+    "retained_copy_filename": "retained_original_v1_checkpoint.tar.gz",
+    "bytes": 1818267,
+    "sha256": "f0ce182a2ab298ca9311678c8c9b3e3d6de0a3d6b1f64040c93d9817e2ac2c9f",
+    "contains_original_v1_strict_failure_and_separate_numerical_qualification": true,
+    "members": 270,
+    "unchanged_original_archive": true
+  }
+}

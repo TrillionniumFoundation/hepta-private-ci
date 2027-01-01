@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.sequence-bias-cost-scope-review.v1",
+  "status": "passed",
+  "artifact": {
+    "id": "a-d4bfe62799434f289de34b1ca4dd3606",
+    "sha256": "4ed04d9c99d9a727349732dab39a4cac8c00e8eb363ceed6a7fbaad5a893314e",
+    "uri": "hia://artifacts/3c814d17f85a46158e7c569aacfc9df9"
+  },
+  "bytes": 1932673,
+  "context": {
+    "id": "ctx-61d1e04523c14e5197b3ce88a3ab6686",
+    "sha256": "a364502479b5c1920b416b8888b3b2e7c0354ec7df95be8a8c38b262e8f08782"
+  },
+  "ledger_scope_verbatim": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+  "all_entries": 8710,
+  "sequence_min": 1,
+  "sequence_max": 10940,
+  "sequence_gaps_in_retained_prefix": 2230,
+  "retained_prefix_status_counts_not_attributed_to_this_context": {
+    "completed": 8697,
+    "rejected": 13
+  },
+  "context_entries": [
+    {
+      "context_id": "ctx-61d1e04523c14e5197b3ce88a3ab6686",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-b264c3f1e513e06be26d53b15e33e6d0bb9eded0c46862701a7ace93a97d12fa",
+      "sequence": 10937,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "712605700"
+    },
+    {
+      "context_id": "ctx-61d1e04523c14e5197b3ce88a3ab6686",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-c752c8f4953710f4699275b5a15550a897df51bc39e7f5ddda98eedda159127b",
+      "sequence": 10938,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "699707185"
+    },
+    {
+      "context_id": "ctx-61d1e04523c14e5197b3ce88a3ab6686",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-5b6a31f6ba0bfeeab19191320dcf47e80252fb42c9843377fba6cf78c2123aa5",
+      "sequence": 10939,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "874099396"
+    },
+    {
+      "context_id": "ctx-61d1e04523c14e5197b3ce88a3ab6686",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-bf71ce7fa9db32fa585e39a69f35209e0017af5abc18da5eaa5096bb8ab68061",
+      "sequence": 10940,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "6203891814"
+    }
+  ],
+  "context_entry_count": 4,
+  "context_tool_wall_ns_before_evaluation": "8490304095",
+  "unscoped_entry_count": 8706,
+  "unscoped_wall_ns_not_all_attributed_to_this_task": "4046008036735",
+  "other_context_entry_count": 0,
+  "other_context_count": 0,
+  "known_setup_entries_identified_by_exact_original_request_id": [
+    {
+      "stage": "source",
+      "entry": {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-4c7d59a6fa80221e34f46b56a9e56f58d6f1409061f1bb76a1535de891689e10",
+        "sequence": 10934,
+        "status": "completed",
+        "tool": "hia_artifact",
+        "wall_ns": "679900636"
+      }
+    },
+    {
+      "stage": "workload",
+      "entry": {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-bc688ffb584373a40dc902060fbf9490165f54e74e5a3129cacac427dae19864",
+        "sequence": 10935,
+        "status": "completed",
+        "tool": "hia_artifact",
+        "wall_ns": "785456413"
+      }
+    },
+    {
+      "stage": "context",
+      "entry": {
+        "context_id": null,
+        "details": {
+          "error": null,
+          "replayed": false
+        },
+        "request_id": "r-ba2de60eb2a677f88b4c026c4bcf28d4ddafe49fe450fc9ae0867cbe773687ca",
+        "sequence": 10936,
+        "status": "completed",
+        "tool": "hia_context",
+        "wall_ns": "762153126"
+      }
+    }
+  ],
+  "known_setup_wall_ns_decimal": "2227510175",
+  "evaluation_request_id": "r-47dad478cf9a4459c02fcfad33da1409e6f01188befb347c61941d92702f613d",
+  "evaluation_request_rows_in_snapshot": [],
+  "evaluation_wall_ns_through_report": "5857780070",
+  "native_child_wall_ns": "522452818",
+  "native_measured_calls_total_ns_decimal": "1926546",
+  "reference_wall_ns": "4623840995",
+  "cost_hierarchy_note": "Native call timing is inside native child wall time; native children and reference execution are inside evaluation wall time. These are nested observations, not additive independent costs.",
+  "external_cost_source_verbatim": "caller-supplied report, independently unmeasured",
+  "external_costs": {
+    "discovery_wall_ns": null,
+    "model_tokens": null,
+    "model_wall_ns": null
+  },
+  "external_costs_complete": false,
+  "full_search_cost_complete": false,
+  "adoption_wall_ns": null,
+  "future_execution_count": "0",
+  "net_optimization_benefit_proved": false,
+  "host_preparation_observations": {
+    "preparation_script_sha256": "5e92b2e9daf27a5963436068b6d57ac4a51b7f1e72ffe5c6ccc90023b061bccb",
+    "preparation_plus_oracle_and_file_io_wall_ns_decimal": "71406781",
+    "rename_script_sha256": "926efe4f97016941596000c99d8454efa298939a57c8c068ca81e40661c62998",
+    "rename_subprocess_wall_ns_decimal": "52329307",
+    "rename_inner_validation_and_file_io_wall_ns_decimal": "5208125",
+    "local_preparation_manifest_timing_is_a_separate_observation": "3166467",
+    "pure_quotient_cost_measured": false,
+    "native_calls_executed_during_preparation": 0
+  },
+  "post_snapshot_readback_cost_fully_included": false,
+  "end_to_end_total_cost_or_performance_improvement_claimed": false
+}
