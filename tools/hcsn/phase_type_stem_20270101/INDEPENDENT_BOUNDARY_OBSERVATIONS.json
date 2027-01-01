@@ -1,0 +1,68 @@
+{
+  "negative_elapsed": {
+    "rejected": "ValueError",
+    "message": "elapsed must be nonnegative"
+  },
+  "nonfinite_elapsed": {
+    "rejected": "ValueError",
+    "message": "elapsed must be finite"
+  },
+  "bool_elapsed": {
+    "rejected": "ValueError",
+    "message": "elapsed must be a finite real number"
+  },
+  "complex_elapsed": {
+    "rejected": "ValueError",
+    "message": "elapsed must be a finite real number"
+  },
+  "negative_rate": {
+    "rejected": "ValueError",
+    "message": "rate must be one positive finite F32 value"
+  },
+  "underflow_rate": {
+    "rejected": "ValueError",
+    "message": "rate must be one positive finite F32 value"
+  },
+  "overflow_rate": {
+    "rejected": "ValueError",
+    "message": "rate must be one positive finite F32 value"
+  },
+  "accuracy_rounding_to_one": {
+    "rejected": "ValueError",
+    "message": "accuracy rounds to 1 in F32"
+  },
+  "bool_observation": {
+    "rejected": "ValueError",
+    "message": "observations must be -1 or +1"
+  },
+  "unknown_sensor": {
+    "rejected": "ValueError",
+    "message": "expected a nonempty mapping of known sensors"
+  },
+  "edited_model_old_state": {
+    "rejected": "ValueError",
+    "message": "state/model/runtime identity mismatch"
+  },
+  "forged_runtime": {
+    "rejected": "ValueError",
+    "message": "state/model/runtime identity mismatch"
+  },
+  "noop_edit_same_identity": true,
+  "same_weights_different_parent_same_identity": true,
+  "own_checkpoint_resume_exact": true,
+  "large_time_increment": {
+    "old_time": 1e+16,
+    "elapsed": 1.0,
+    "new_time": 1e+16,
+    "probability_change_max": 0.6167831240176402
+  },
+  "tiny_emission_constructor": {
+    "constructor_accepted": true,
+    "min_probability": 1.401298464324817e-45,
+    "max_probability": 1.0,
+    "valid_observation": {
+      "rejected": "ArithmeticError",
+      "message": "evidence outside (0,1]"
+    }
+  }
+}

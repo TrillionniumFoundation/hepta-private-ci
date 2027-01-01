@@ -1,0 +1,46 @@
+pub fn admit_ndu_coefficient_profile(
+    specification: NduCoefficientProfileV1,
+    covariance: &AdmittedCovarianceProfileV1,
+    z_conversion: &AdmittedZConversionProfileV1,
+) -> Result<AdmittedNduCoefficientProfileV1, NduCoefficientProfileError> {
+    let digests = [
+        specification.artifact_manifest_digest,
+        specification.normalization_digest,
+        specification.runtime_tuple_digest,
+        specification.covariance_profile_digest,
+        specification.z_conversion_profile_digest,
+        specification.units_digest,
+    ];
+    if digests.iter().any(|digest| digest.is_zero()) {
+        return Err(NduCoefficientProfileError::MissingDigest);
+    }
+    if specification.covariance_profile_digest != covariance.digest
+        || specification.z_conversion_profile_digest != z_conversion.digest
+        || specification.units_digest != covariance.specification.units_digest
+        || specification.units_digest != z_conversion.specification.units_digest
+    {
+        return Err(NduCoefficientProfileError::ProfileMismatch);
+    }
+    if specification.driver_dimension != covariance.specification.driver_dimension
+        || specification.utility_dimension != covariance.specification.utility_dimension
+        || specification.driver_dimension != z_conversion.specification.driver_dimension
+        || specification.utility_dimension != z_conversion.specification.utility_dimension
+    {
+        return Err(NduCoefficientProfileError::Dimension);
+    }
+    if specification.expires_unix_ms == 0 {
+        return Err(NduCoefficientProfileError::Expiry);
+    }
+
+    let mut bytes = b"hepta.ndu.coefficient-profile.v2\0".to_vec();
+    for digest in digests {
+        bytes.extend_from_slice(digest.as_array());
+    }
+    bytes.extend_from_slice(&(specification.driver_dimension as u64).to_be_bytes());
+    bytes.extend_from_slice(&(specification.utility_dimension as u64).to_be_bytes());
+    bytes.extend_from_slice(&specification.expires_unix_ms.to_be_bytes());
+    Ok(AdmittedNduCoefficientProfileV1 {
+        specification,
+        digest: Digest32::of_bytes(&bytes),
+    })
+}

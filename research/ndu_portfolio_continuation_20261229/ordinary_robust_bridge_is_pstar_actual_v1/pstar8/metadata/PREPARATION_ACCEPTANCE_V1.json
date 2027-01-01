@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.root-review.ordinary-pstar-refinement-preparation.v1",
+  "status": "ACCEPTED_SOURCE_AND_PREPARATION_ONLY_EXECUTION_PENDING",
+  "reviewer": "/root",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_packet": {
+    "bytes": 964615,
+    "sha256": "3d1292bb98b5f6e20943842d807c110094455eae1ade0a80adde7c1278392079",
+    "git_blob": "9fadef9424bb886ea605c7f2a873ea4fb4830538",
+    "lines": 1227
+  },
+  "reviewed_map": {
+    "bytes": 42413,
+    "sha256": "89771078384190fe0da80859dc5a03d3ef3b593e96da97813c02f11193aff540",
+    "git_blob": "4f978f6a86069ffdb9de425cd67fa432476286e1",
+    "lines": 1006
+  },
+  "runtime_full_readback": {
+    "bytes": 48661,
+    "sha256": "ab7960c5556d99679686bca21175e346fff09f74a1c206062c3d06a3f2847bf7",
+    "git_blob": "0c5fa43ce47da549a768c279b50ba3f5e13c5cd2",
+    "lines": 1519
+  },
+  "source_packet": {
+    "bytes": 859269,
+    "sha256": "7516a874cd3955a305007e634ef2350dcd4d6ccbff2f757e1f91a7d7c48f27c2",
+    "git_blob": "ecbd5b3151a34c374cdd38ce893bcb6fad8e880b",
+    "lines": 1288
+  },
+  "source_acceptance": {
+    "bytes": 5507,
+    "sha256": "414c04edf3b5f0d380a39790626dfcd99f0139117a161f2f4923a622a0ace855",
+    "git_blob": "b4e4dc85f2267522272860f7168e725a277eb00d",
+    "lines": 103
+  },
+  "independent_peer_packet": {
+    "bytes": 29763,
+    "sha256": "c96a647062afc7c60feec4a18a9ccf5f516689b88fad65226f6b405758d382c2",
+    "git_blob": "bb933f3f9ce109fc091675161e0da1ede5a9138a",
+    "lines": 29
+  },
+  "parent_preparation": {
+    "bytes": 688682,
+    "sha256": "1805b71feb3333d8592c0e7e1ec5536c563f5137edbf56965d40153c6bd48dd2",
+    "git_blob": "cc12406a7e637d6d8ad1eb8273aaa5bbb7c7ca92",
+    "lines": 1267
+  },
+  "parent_preparation_acceptance": {
+    "bytes": 3532,
+    "sha256": "101672895482fd3d192583256ea0d29a30eee6d13e7ea40e873a3adac794ffdb",
+    "git_blob": "e4e3f1ed98817be67109cdc7c4044a198fbab6d8",
+    "lines": 81
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "result": "PASS",
+      "finding": "All 94 staged original file path/text/bytes/SHA256/Git/line fields equal the independently accepted original source packet. Original 75 parent contents and frozen source/runtime manifests remain transitively exact."
+    },
+    {
+      "id": "C02",
+      "result": "PASS",
+      "finding": "All three peer member texts and pins equal the independent peer packet. Complete ROOT source acceptance equals the retained ROOT text. Original structured origin fields are explicitly projected to staging labels; JSON row identity is not asserted. Original provenance remains in the frozen packet/map."
+    },
+    {
+      "id": "C03",
+      "result": "PASS",
+      "finding": "Exactly 100 unique source paths, 823091 UTF-8 bytes, largest source 64821 bytes. All source body lengths match declarations."
+    },
+    {
+      "id": "C04",
+      "result": "PASS",
+      "finding": "All 109 map locations match full embedded or separately fetched text and declared identity fields. Independently fetched all 11 preparation/history/launcher/supervisor objects and compared full text; standalone 907696-byte input parses exactly to the embedded input object."
+    },
+    {
+      "id": "C05",
+      "result": "PASS",
+      "finding": "Full predecessor and successor line comparison finds launcher physical line 124 only: 63 to 111 pre-manifest originals. Original eight-test completion predicate is unchanged. Exact one-hunk patch independently applies to the complete predecessor."
+    },
+    {
+      "id": "C06",
+      "result": "PASS",
+      "finding": "Full 80-line builder comparison finds only lines 8,44,49,64: fresh preparation root, exact four nested import roots, module/file label, RUN original count 95 to 111. Exact three-hunk patch independently applies to the complete predecessor."
+    },
+    {
+      "id": "C07",
+      "result": "PASS",
+      "finding": "Original eight test method names match the frozen test source and input; original unittest.main guard exists. FILE_MAIN invokes the pinned original file, without broad discovery. Import order matches the four source roots."
+    },
+    {
+      "id": "C08",
+      "result": "PASS",
+      "finding": "Original completion supervisor is byte-identical. Normal source plus output count is 109 pre-manifest and 110 including manifest; explicit finite caps are 111 and 112. Decoder must use memberCap112, totalCap4194304, compressedCap2097152."
+    },
+    {
+      "id": "C09",
+      "result": "PASS",
+      "finding": "All original byte/CPU/AS/deadline/fresh-root/first-error/ECHILD/full-archive gates remain unchanged: one CPU, AS512MiB, CPU20s, tree20s plus cleanup5s, outer45s, streams512KiB, expanded4MiB including manifest, compressed2MiB, free128MiB. Count sufficiency does not guarantee every failure representation fits byte caps."
+    },
+    {
+      "id": "C10",
+      "result": "PASS",
+      "finding": "Original three-pass algorithm, Work100000000, inverse reservation200000, Gap128/five seconds and shared test-class300 seconds remain unchanged. Conservative bound156118384 still exceeds the general Work cap; admitted-domain success or speedup is not claimed."
+    },
+    {
+      "id": "C11",
+      "result": "PASS",
+      "finding": "Source plan remains eight attempts, three returns, five expected refusals, complete-P0 15/14, leaves29, backups25, Gap14/13. These are plans, not actual observations. Later two-pass work is a distinct namespace."
+    }
+  ],
+  "source_count": 100,
+  "source_bytes": 823091,
+  "preparation_python_AST": 0,
+  "preparation_BUILD": 0,
+  "scientific_test_invocations": 0,
+  "candidate_calls": 0,
+  "reference_calls": 0,
+  "inverse_calls": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "provider_calls": 0,
+  "environment": "OFFLINE_AT_REVIEW",
+  "execution_scope": "The sole runtime executor may prepare this exact frozen ordinary-eight task only after a fresh available task-owned environment passes all original gates, then perform at most one all-route invocation. No automatic retry, original source mutation, altered science cap, new variant, provider substitution or historical UNKNOWN-job replay is authorized by this record. Keep full authoritative outcome and archive in the same orchestration; preserve real failures.",
+  "scope_limit": "This accepts source identity, preparation binding and the disclosed finite file-count change. It is not an actual test result, scientific oracle result, model experiment, complete global optimizer or blanket blocker closure."
+}

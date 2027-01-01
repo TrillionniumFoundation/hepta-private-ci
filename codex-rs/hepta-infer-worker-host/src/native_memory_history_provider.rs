@@ -4,6 +4,8 @@ use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::AgentdIdentity;
 use codex_hepta_agentd::AgentdIntelligenceInvocationProviderV1;
 use codex_hepta_agentd::AgentdIntelligenceInvocationV1;
+use codex_hepta_agentd::AgentdIntelligenceInvocationV2;
+use codex_hepta_agentd::AgentdPublishedObjectiveInputV1;
 use codex_hepta_agentd::AgentdMemoryCellClockV1;
 use codex_hepta_agentd::AgentdMemoryCellOpenModeV1;
 use codex_hepta_agentd::AgentdMemoryCellPlanV1;
@@ -110,6 +112,60 @@ impl AgentdIntelligenceInvocationProviderV1 for NativeHistoricalMemoryInvocation
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build_legacy_with(identity, record, || self.delegate.build(identity, record))
+    }
+
+    fn build_from_published_objective(
+        &self,
+        identity: &AgentdIdentity,
+        objective: &AgentdPublishedObjectiveInputV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build_legacy_with(identity, objective.record(), || {
+            self.delegate.build_from_published_objective(identity, objective)
+        })
+    }
+
+    fn build_with_owner_sources(
+        &self,
+        identity: &AgentdIdentity,
+        objective: &AgentdPublishedObjectiveInputV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV2, AgentdError> {
+        self.build_legacy_with(identity, objective.record(), || {
+            match self.delegate.build_with_owner_sources(identity, objective)? {
+                AgentdIntelligenceInvocationV2::Legacy(value) => Ok(*value),
+                AgentdIntelligenceInvocationV2::CurrentMemory(_)
+                | AgentdIntelligenceInvocationV2::CurrentMemoryContext(_) => Err(failure(
+                    "historical selected Cells require the delegate's explicit Legacy route",
+                )),
+            }
+        })
+        .map(AgentdIntelligenceInvocationV2::from)
+    }
+
+    fn memory_cells_for_run_start(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<Option<Arc<AgentdMemoryCellRunV1>>, AgentdError> {
+        let state = self.preparation.lock().map_err(failure)?;
+        let ready = state
+            .ready
+            .as_ref()
+            .ok_or_else(|| failure("no completed original-run preparation"))?;
+        require_successor(ready, identity, record)?;
+        Ok(Some(Arc::clone(&ready.run)))
+    }
+}
+
+impl NativeHistoricalMemoryInvocationProviderV1 {
+    // Share the original one-attempt state machine without replacing the
+    // delegate's actual PublishedObjective entry with its legacy build method.
+    fn build_legacy_with(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+        build: impl FnOnce() -> Result<AgentdIntelligenceInvocationV1, AgentdError>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         let previous = {
             let mut state = self.preparation.lock().map_err(failure)?;
             match &state.ready {
@@ -129,7 +185,7 @@ impl AgentdIntelligenceInvocationProviderV1 for NativeHistoricalMemoryInvocation
             }
         };
         // No preparation/source mutex is held across any external owner call.
-        let invocation = self.delegate.build(identity, record)?;
+        let invocation = build()?;
         if self
             .delegate
             .memory_cells_for_run_start(identity, record)?
@@ -187,20 +243,6 @@ impl AgentdIntelligenceInvocationProviderV1 for NativeHistoricalMemoryInvocation
         // The exact original request, utility/confidence/OOD, assignment and
         // qualification material are returned unchanged to State.
         Ok(invocation)
-    }
-
-    fn memory_cells_for_run_start(
-        &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
-    ) -> Result<Option<Arc<AgentdMemoryCellRunV1>>, AgentdError> {
-        let state = self.preparation.lock().map_err(failure)?;
-        let ready = state
-            .ready
-            .as_ref()
-            .ok_or_else(|| failure("no completed original-run preparation"))?;
-        require_successor(ready, identity, record)?;
-        Ok(Some(Arc::clone(&ready.run)))
     }
 }
 

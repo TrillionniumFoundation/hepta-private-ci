@@ -1,0 +1,2600 @@
+{
+  "schema": "codex.hia.timestamp-arithmetic-default-projection.v1",
+  "reference_manifest_sha256": "44925e89c7e143b8b6a4c6f2fda2abdcbfde2981aa4c4f525ed4e47bb18ffe26",
+  "files": {
+    "codex-rs/Cargo.lock": {
+      "original_sha256": "fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c",
+      "current_sha256": "e761f34c0388cfaad6f981e8a77acca463ac788bf435025399019792ed86dbc5",
+      "changes": [
+        {
+          "current_start": 2343,
+          "current_end": 2344,
+          "current_lines": [
+            " \"codex-utils-hia-native\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3763,
+          "current_end": 3765,
+          "current_lines": [
+            " \"trnm-protocol\",\n",
+            " \"trnm-release-bundle\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3798,
+          "current_end": 3799,
+          "current_lines": [
+            " \"anyhow\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3801,
+          "current_end": 3802,
+          "current_lines": [
+            " \"codex-arg0\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3815,
+          "current_end": 3816,
+          "current_lines": [
+            " \"codex-utils-home-dir\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4102,
+          "current_end": 4103,
+          "current_lines": [
+            " \"codex-hepta-bellman-operator\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4104,
+          "current_end": 4105,
+          "current_lines": [
+            " \"codex-hepta-neuron\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 6722,
+          "current_end": 6723,
+          "current_lines": [
+            "version = \"4.1.0\"\n"
+          ],
+          "original_lines": [
+            "version = \"4.0.0\"\n"
+          ]
+        },
+        {
+          "current_start": 6724,
+          "current_end": 6725,
+          "current_lines": [
+            "checksum = \"ee463b42fe8bd8b7821940bc2ceec841fb521b97380120fec2cbe91ec81d1579\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"453589e364ce786381e7bcbf0d659088ff7e4d3e77f948dd1cf861344acf7a86\"\n"
+          ]
+        },
+        {
+          "current_start": 7420,
+          "current_end": 7421,
+          "current_lines": [
+            "source = \"git+https://github.com/jpopesculian/eventsource-stream?rev=665393df292ced43b7932b67d54c79a68bebe301#665393df292ced43b7932b67d54c79a68bebe301\"\n"
+          ],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"74fef4569247a5f429d9156b9d0a2599914385dd189c539334c625d8099d90ab\"\n"
+          ]
+        },
+        {
+          "current_start": 8442,
+          "current_end": 8443,
+          "current_lines": [
+            " \"hashbrown 0.15.5\",\n"
+          ],
+          "original_lines": [
+            " \"hashbrown 0.17.1\",\n"
+          ]
+        },
+        {
+          "current_start": 9418,
+          "current_end": 9419,
+          "current_lines": [
+            " \"ctutils\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 10262,
+          "current_end": 10263,
+          "current_lines": [
+            "version = \"0.3.108\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.3.107\"\n"
+          ]
+        },
+        {
+          "current_start": 10264,
+          "current_end": 10265,
+          "current_lines": [
+            "checksum = \"33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a\"\n"
+          ]
+        },
+        {
+          "current_start": 10268,
+          "current_end": 10269,
+          "current_lines": [
+            " \"tokio\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 10357,
+          "current_end": 10367,
+          "current_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"keccak\"\n",
+            "version = \"0.2.2\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598\"\n",
+            "dependencies = [\n",
+            " \"cfg-if\",\n",
+            " \"cpufeatures 0.3.0\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 11236,
+          "current_end": 11252,
+          "current_lines": [
+            "name = \"ml-dsa\"\n",
+            "version = \"0.1.1\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d\"\n",
+            "dependencies = [\n",
+            " \"crypto-common 0.2.2\",\n",
+            " \"ctutils\",\n",
+            " \"hybrid-array 0.4.15\",\n",
+            " \"module-lattice\",\n",
+            " \"pkcs8\",\n",
+            " \"shake\",\n",
+            " \"signature 3.0.0\",\n",
+            " \"zeroize\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 11261,
+          "current_end": 11273,
+          "current_lines": [
+            " \"zeroize\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"module-lattice\"\n",
+            "version = \"0.2.7\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"c396ab437b035a3a853cb605424c527a62400ce0388cdd6391c2167b3e1e54b4\"\n",
+            "dependencies = [\n",
+            " \"ctutils\",\n",
+            " \"hybrid-array 0.4.15\",\n",
+            " \"num-traits\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 14730,
+          "current_end": 14731,
+          "current_lines": [
+            " \"zruntime 0.2.0\",\n"
+          ],
+          "original_lines": [
+            " \"zruntime\",\n"
+          ]
+        },
+        {
+          "current_start": 15226,
+          "current_end": 15238,
+          "current_lines": [
+            " \"keccak 0.1.6\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"shake\"\n",
+            "version = \"0.1.0\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a\"\n",
+            "dependencies = [\n",
+            " \"digest 0.11.3\",\n",
+            " \"keccak 0.2.2\",\n",
+            " \"sponge-cursor\",\n"
+          ],
+          "original_lines": [
+            " \"keccak\",\n"
+          ]
+        },
+        {
+          "current_start": 15452,
+          "current_end": 15458,
+          "current_lines": [
+            "\n",
+            "[[package]]\n",
+            "name = \"sponge-cursor\"\n",
+            "version = \"0.1.0\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620\"\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 16170,
+          "current_end": 16171,
+          "current_lines": [
+            " \"getrandom 0.4.3\",\n"
+          ],
+          "original_lines": [
+            " \"getrandom 0.3.4\",\n"
+          ]
+        },
+        {
+          "current_start": 16535,
+          "current_end": 16536,
+          "current_lines": [
+            "version = \"0.12.2\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.12.0\"\n"
+          ]
+        },
+        {
+          "current_start": 16537,
+          "current_end": 16538,
+          "current_lines": [
+            "checksum = \"22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"389915df6413a2e74fb181895f933386023c71110878cd0825588928e64cdc82\"\n"
+          ]
+        },
+        {
+          "current_start": 16573,
+          "current_end": 16574,
+          "current_lines": [
+            "version = \"1.55.1\"\n"
+          ],
+          "original_lines": [
+            "version = \"1.55.0\"\n"
+          ]
+        },
+        {
+          "current_start": 16575,
+          "current_end": 16576,
+          "current_lines": [
+            "checksum = \"a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e\"\n"
+          ]
+        },
+        {
+          "current_start": 17117,
+          "current_end": 17150,
+          "current_lines": [
+            "name = \"trnm-crypto-primitives\"\n",
+            "version = \"0.1.0\"\n",
+            "dependencies = [\n",
+            " \"anyhow\",\n",
+            " \"ed25519-dalek\",\n",
+            " \"hex\",\n",
+            " \"ml-dsa\",\n",
+            " \"serde_json\",\n",
+            " \"sha2 0.10.9\",\n",
+            " \"trnm-protocol\",\n",
+            " \"zeroize\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"trnm-protocol\"\n",
+            "version = \"0.1.0\"\n",
+            "dependencies = [\n",
+            " \"hex\",\n",
+            " \"serde\",\n",
+            " \"sha2 0.10.9\",\n",
+            " \"thiserror 1.0.69\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"trnm-release-bundle\"\n",
+            "version = \"0.1.0\"\n",
+            "dependencies = [\n",
+            " \"sha2 0.10.9\",\n",
+            " \"trnm-crypto-primitives\",\n",
+            " \"trnm-protocol\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 17490,
+          "current_end": 17491,
+          "current_lines": [
+            "version = \"1.30.0\"\n"
+          ],
+          "original_lines": [
+            "version = \"1.29.3\"\n"
+          ]
+        },
+        {
+          "current_start": 17492,
+          "current_end": 17493,
+          "current_lines": [
+            "checksum = \"22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64\"\n"
+          ]
+        },
+        {
+          "current_start": 17498,
+          "current_end": 17499,
+          "current_lines": [
+            " \"uuid-rng-internal\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 17500,
+          "current_end": 17509,
+          "current_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"uuid-rng-internal\"\n",
+            "version = \"1.30.0\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb\"\n",
+            "dependencies = [\n",
+            " \"getrandom 0.4.3\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 17676,
+          "current_end": 17677,
+          "current_lines": [
+            "version = \"0.2.131\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.130\"\n"
+          ]
+        },
+        {
+          "current_start": 17678,
+          "current_end": 17679,
+          "current_lines": [
+            "checksum = \"18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c\"\n"
+          ]
+        },
+        {
+          "current_start": 17688,
+          "current_end": 17689,
+          "current_lines": [
+            "version = \"0.4.81\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.4.80\"\n"
+          ]
+        },
+        {
+          "current_start": 17690,
+          "current_end": 17691,
+          "current_lines": [
+            "checksum = \"251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501\"\n"
+          ]
+        },
+        {
+          "current_start": 17693,
+          "current_end": 17693,
+          "current_lines": [],
+          "original_lines": [
+            " \"tokio\",\n"
+          ]
+        },
+        {
+          "current_start": 17698,
+          "current_end": 17699,
+          "current_lines": [
+            "version = \"0.2.131\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.130\"\n"
+          ]
+        },
+        {
+          "current_start": 17700,
+          "current_end": 17701,
+          "current_lines": [
+            "checksum = \"d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9\"\n"
+          ]
+        },
+        {
+          "current_start": 17708,
+          "current_end": 17709,
+          "current_lines": [
+            "version = \"0.2.131\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.130\"\n"
+          ]
+        },
+        {
+          "current_start": 17710,
+          "current_end": 17711,
+          "current_lines": [
+            "checksum = \"7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a\"\n"
+          ]
+        },
+        {
+          "current_start": 17721,
+          "current_end": 17722,
+          "current_lines": [
+            "version = \"0.2.131\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.130\"\n"
+          ]
+        },
+        {
+          "current_start": 17723,
+          "current_end": 17724,
+          "current_lines": [
+            "checksum = \"dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e\"\n"
+          ]
+        },
+        {
+          "current_start": 17844,
+          "current_end": 17845,
+          "current_lines": [
+            "version = \"0.3.108\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.3.107\"\n"
+          ]
+        },
+        {
+          "current_start": 17846,
+          "current_end": 17847,
+          "current_lines": [
+            "checksum = \"9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88\"\n"
+          ]
+        },
+        {
+          "current_start": 18774,
+          "current_end": 18775,
+          "current_lines": [
+            "version = \"6.10.0\"\n"
+          ],
+          "original_lines": [
+            "version = \"6.9.0\"\n"
+          ]
+        },
+        {
+          "current_start": 18776,
+          "current_end": 18777,
+          "current_lines": [
+            "checksum = \"864b30029321e952c93213b115aa6d5f66380f0ae60d2b754acabcf5917cec74\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142\"\n"
+          ]
+        },
+        {
+          "current_start": 18796,
+          "current_end": 18797,
+          "current_lines": [
+            " \"zocket 0.2.3\",\n"
+          ],
+          "original_lines": [
+            " \"zocket\",\n"
+          ]
+        },
+        {
+          "current_start": 18798,
+          "current_end": 18799,
+          "current_lines": [
+            " \"zruntime 0.3.1\",\n"
+          ],
+          "original_lines": [
+            " \"zruntime\",\n"
+          ]
+        },
+        {
+          "current_start": 18812,
+          "current_end": 18813,
+          "current_lines": [
+            "version = \"6.11.0\"\n"
+          ],
+          "original_lines": [
+            "version = \"6.9.0\"\n"
+          ]
+        },
+        {
+          "current_start": 18814,
+          "current_end": 18815,
+          "current_lines": [
+            "checksum = \"18e51f77d7cf7051b9b5857d3e9b96f441b6465aa7b32c50010ee87b67b9b404\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375\"\n"
+          ]
+        },
+        {
+          "current_start": 18824,
+          "current_end": 18825,
+          "current_lines": [
+            "version = \"6.2.1\"\n"
+          ],
+          "original_lines": [
+            "version = \"6.2.0\"\n"
+          ]
+        },
+        {
+          "current_start": 18826,
+          "current_end": 18827,
+          "current_lines": [
+            "checksum = \"a7e8e49bed430910cae6500b5908ba2ed2cecdcf7a1a545a28cf0b7b31bc7434\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"7b180774785a9d3ae6695dbf0d0baac91eb4facef62f7be0007d3e3965d86fc6\"\n"
+          ]
+        },
+        {
+          "current_start": 18976,
+          "current_end": 18977,
+          "current_lines": [
+            "version = \"0.2.3\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.2\"\n"
+          ]
+        },
+        {
+          "current_start": 18978,
+          "current_end": 18979,
+          "current_lines": [
+            "checksum = \"23027b21d353bf1a7f8cad440bd361e40c1c408d240053e94aafb6fc44a45102\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"17f93525a9098423fbb5e6106aec63a65c00ef72ead7e25b8c494b68ba6ce66c\"\n"
+          ]
+        },
+        {
+          "current_start": 18981,
+          "current_end": 18992,
+          "current_lines": [
+            " \"windows-sys 0.101.0\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"zocket\"\n",
+            "version = \"0.3.0\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"be8eafa6d56f6eb4297814ce6df32f8a08a4f48a045e6afcc64704ef7c5cb291\"\n",
+            "dependencies = [\n",
+            " \"libc\",\n",
+            " \"windows-sys 0.101.0\",\n"
+          ],
+          "original_lines": [
+            " \"windows-sys 0.61.2\",\n"
+          ]
+        },
+        {
+          "current_start": 19021,
+          "current_end": 19022,
+          "current_lines": [
+            "version = \"0.3.1\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.3.0\"\n"
+          ]
+        },
+        {
+          "current_start": 19023,
+          "current_end": 19024,
+          "current_lines": [
+            "checksum = \"b726c9307cab4f40398255f35c4fcab7388ab2a842a1833cef0c33d25c7e35b8\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"f443372a23cd604c033c0ada0ac496fab76f72d77bc994ab6a25b71a293bb71b\"\n"
+          ]
+        },
+        {
+          "current_start": 19027,
+          "current_end": 19028,
+          "current_lines": [
+            " \"zocket 0.3.0\",\n"
+          ],
+          "original_lines": [
+            " \"zocket\",\n"
+          ]
+        },
+        {
+          "current_start": 19032,
+          "current_end": 19033,
+          "current_lines": [
+            "version = \"0.2.0\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.5\"\n"
+          ]
+        },
+        {
+          "current_start": 19034,
+          "current_end": 19048,
+          "current_lines": [
+            "checksum = \"467fd80a2014d186319f14b81aef027aa466712f355c90158a0e6b39de60726d\"\n",
+            "dependencies = [\n",
+            " \"futures-core\",\n",
+            " \"futures-io\",\n",
+            " \"rustix 1.1.6\",\n",
+            " \"tracing\",\n",
+            " \"windows-sys 0.61.2\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"zruntime\"\n",
+            "version = \"0.3.1\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"e2cd8a3fd6e3ebdf7f59450972a15f22d86fb97c6e6b07b574f9c7391ec20e4f\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23\"\n"
+          ]
+        },
+        {
+          "current_start": 19053,
+          "current_end": 19055,
+          "current_lines": [
+            " \"windows-sys 0.101.0\",\n",
+            " \"zocket 0.3.0\",\n"
+          ],
+          "original_lines": [
+            " \"windows-sys 0.61.2\",\n",
+            " \"zocket\",\n"
+          ]
+        },
+        {
+          "current_start": 19114,
+          "current_end": 19118,
+          "current_lines": [
+            "\n",
+            "[[patch.unused]]\n",
+            "name = \"imbl\"\n",
+            "version = \"6.1.0\"\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/Cargo.toml": {
+      "original_sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
+      "current_sha256": "2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6",
+      "changes": [
+        {
+          "current_start": 1,
+          "current_end": 6,
+          "current_lines": [
+            "exclude = [\n",
+            "    \"third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol\",\n",
+            "    \"third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-release-bundle\",\n",
+            "    \"third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-crypto-primitives\",\n",
+            "]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 420,
+          "current_end": 423,
+          "current_lines": [
+            "# RUSTSEC-2026-0733 has no published fix; pin the upstream BOM byte-boundary\n",
+            "# repair until a release includes https://github.com/jpopesculian/eventsource-stream/pull/10.\n",
+            "eventsource-stream = { git = \"https://github.com/jpopesculian/eventsource-stream\", rev = \"665393df292ced43b7932b67d54c79a68bebe301\" }\n"
+          ],
+          "original_lines": [
+            "eventsource-stream = \"0.2.3\"\n"
+          ]
+        },
+        {
+          "current_start": 706,
+          "current_end": 713,
+          "current_lines": [
+            "# Matrix SDK/eyeball-im still require imbl 6.x. Backport the upstream 7.0.2\n",
+            "# bitmap import and patched chunk dependency without changing their public API.\n",
+            "imbl = { path = \"third_party/imbl-6.1.0\" }\n",
+            "# Keep SQLx on libsqlite3-sys 0.39.1 with the existing compatibility patch.\n",
+            "# Matrix 0.20.1 selects the published SQLite crate; verify the resolved lock.\n",
+            "# The SQLx vendor also carries formatting and import-order changes; its Rust\n",
+            "# syntax and comments were compared separately with the published 0.9.0 crate.\n"
+          ],
+          "original_lines": [
+            "# Keep SQLx compatible with the SQLite link version used by Matrix.\n",
+            "# This SQLx vendor also carries formatting and import-order changes; its Rust\n",
+            "# syntax and comments were compared with the published 0.9.0 crate.\n"
+          ]
+        },
+        {
+          "current_start": 734,
+          "current_end": 739,
+          "current_lines": [
+            "\n",
+            "[patch.\"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\"]\n",
+            "trnm-protocol = { path = \"third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol\" }\n",
+            "trnm-release-bundle = { path = \"third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-release-bundle\" }\n",
+            "trnm-crypto-primitives = { path = \"third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-crypto-primitives\" }\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/Cargo.toml": {
+      "original_sha256": "f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70",
+      "current_sha256": "b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3",
+      "changes": [
+        {
+          "current_start": 15,
+          "current_end": 18,
+          "current_lines": [
+            "arg0-dispatch = [\"hia-native\"]\n",
+            "joint-action-table-owner = [\"hia-native\"]\n",
+            "timestamp-arithmetic = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 20,
+          "current_end": 23,
+          "current_lines": [
+            "timestamp-epoch = [\"hia-native\"]\n",
+            "timestamp-format = [\"hia-native\"]\n",
+            "timestamp-calendar = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 24,
+          "current_end": 25,
+          "current_lines": [
+            "model-metadata-lookup = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 41,
+          "current_end": 42,
+          "current_lines": [
+            "control-cart = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 51,
+          "current_end": 52,
+          "current_lines": [
+            "ndu-coefficient-profile = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 89,
+          "current_end": 92,
+          "current_lines": [
+            "event-buffer-batch = [\"hia-native\"]\n",
+            "agentd-intuition-parity = [\"hia-native\"]\n",
+            "world-model-probabilities = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 128,
+          "current_end": 131,
+          "current_lines": [
+            "neuron-f32-q24 = [\"hia-native\"]\n",
+            "neuron-f32le-q24 = [\"hia-native\"]\n",
+            "neuron-multimodal-affine = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 144,
+          "current_end": 147,
+          "current_lines": [
+            "native-turn-capture-state = [\"hia-native\"]\n",
+            "knowledge-support-normalize = [\"hia-native\"]\n",
+            "memory-projection-digest = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/build.rs": {
+      "original_sha256": "519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159",
+      "current_sha256": "6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5",
+      "changes": [
+        {
+          "current_start": 6,
+          "current_end": 18,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
+            "        link_native(\"native_turn_capture_state\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_JOINT_ACTION_TABLE_OWNER\").is_some() {\n",
+            "        link_native(\"joint_action_table_owner\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_ARITHMETIC\").is_some() {\n",
+            "        link_native(\"timestamp_arithmetic\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_MODEL_METADATA_LOOKUP\").is_some() {\n",
+            "        link_native(\"model_metadata_lookup\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 23,
+          "current_end": 32,
+          "current_lines": [
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_EPOCH\").is_some() {\n",
+            "        link_native(\"timestamp_epoch\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_FORMAT\").is_some() {\n",
+            "        link_native(\"timestamp_format\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_CALENDAR\").is_some() {\n",
+            "        link_native(\"timestamp_calendar\");\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 81,
+          "current_end": 84,
+          "current_lines": [
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
+            "        link_native(\"ndu_coefficient_profile\");\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 184,
+          "current_end": 193,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
+            "        link_native(\"neuron_f32_q24\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32LE_Q24\").is_some() {\n",
+            "        link_native(\"neuron_f32le_q24\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_MULTIMODAL_AFFINE\").is_some() {\n",
+            "        link_native(\"neuron_multimodal_affine\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 252,
+          "current_end": 261,
+          "current_lines": [
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
+            "        link_native(\"event_buffer_batch\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_AGENTD_INTUITION_PARITY\").is_some() {\n",
+            "        link_native(\"agentd_intuition_parity\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_WORLD_MODEL_PROBABILITIES\").is_some() {\n",
+            "        link_native(\"world_model_probabilities\");\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 415,
+          "current_end": 418,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
+            "        link_native(\"control_cart\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 427,
+          "current_end": 436,
+          "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
+            "        link_native(\"arg0_dispatch\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_KNOWLEDGE_SUPPORT_NORMALIZE\").is_some() {\n",
+            "        link_native(\"knowledge_support_normalize\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_MEMORY_PROJECTION_DIGEST\").is_some() {\n",
+            "        link_native(\"memory_projection_digest\");\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/hia-native/src/lib.rs": {
+      "original_sha256": "d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad",
+      "current_sha256": "a75dafaceef3e513d83ea77e130a5c0d139981f8e673615a7bb0e416076641ef",
+      "changes": [
+        {
+          "current_start": 53,
+          "current_end": 56,
+          "current_lines": [
+            "    feature = \"arg0-dispatch\",\n",
+            "    feature = \"memory-projection-digest\",\n",
+            "    feature = \"joint-action-table-owner\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 69,
+          "current_end": 70,
+          "current_lines": [
+            "    feature = \"ndu-coefficient-profile\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 115,
+          "current_end": 116,
+          "current_lines": [
+            "    feature = \"control-cart\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 119,
+          "current_end": 122,
+          "current_lines": [
+            "    feature = \"event-buffer-batch\",\n",
+            "    feature = \"agentd-intuition-parity\",\n",
+            "    feature = \"world-model-probabilities\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 164,
+          "current_end": 168,
+          "current_lines": [
+            "    feature = \"timestamp-arithmetic\",\n",
+            "    feature = \"timestamp-epoch\",\n",
+            "    feature = \"timestamp-format\",\n",
+            "    feature = \"timestamp-calendar\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 173,
+          "current_end": 176,
+          "current_lines": [
+            "    feature = \"neuron-f32-q24\",\n",
+            "    feature = \"neuron-f32le-q24\",\n",
+            "    feature = \"neuron-multimodal-affine\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 189,
+          "current_end": 194,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"arg0-dispatch\")]\n",
+            "mod arg0_dispatch;\n",
+            "#[cfg(feature = \"arg0-dispatch\")]\n",
+            "pub use arg0_dispatch::arg0_dispatch;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 362,
+          "current_end": 387,
+          "current_lines": [
+            "#[cfg(feature = \"event-buffer-batch\")]\n",
+            "mod event_buffer_batch;\n",
+            "#[cfg(feature = \"event-buffer-batch\")]\n",
+            "pub use event_buffer_batch::event_buffer_batch;\n",
+            "\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "mod agentd_intuition_parity;\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "pub use agentd_intuition_parity::ParityAuthenticatedInput;\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "pub use agentd_intuition_parity::ParityBoundaryError;\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "pub use agentd_intuition_parity::ParityCanonicalInput;\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "pub use agentd_intuition_parity::ParityOutcome;\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "pub use agentd_intuition_parity::ParityRowInput;\n",
+            "#[cfg(feature = \"agentd-intuition-parity\")]\n",
+            "pub use agentd_intuition_parity::agentd_intuition_parity;\n",
+            "\n",
+            "#[cfg(feature = \"world-model-probabilities\")]\n",
+            "mod world_probabilities;\n",
+            "#[cfg(feature = \"world-model-probabilities\")]\n",
+            "pub use world_probabilities::world_model_probabilities;\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 511,
+          "current_end": 526,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"neuron-f32-q24\")]\n",
+            "mod neuron_f32_q24;\n",
+            "#[cfg(feature = \"neuron-f32-q24\")]\n",
+            "pub use neuron_f32_q24::neuron_f32_q24;\n",
+            "\n",
+            "#[cfg(feature = \"neuron-f32le-q24\")]\n",
+            "mod neuron_f32le_q24;\n",
+            "#[cfg(feature = \"neuron-f32le-q24\")]\n",
+            "pub use neuron_f32le_q24::neuron_f32le_q24;\n",
+            "\n",
+            "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
+            "mod neuron_multimodal_affine;\n",
+            "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
+            "pub use neuron_multimodal_affine::neuron_multimodal_affine;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 690,
+          "current_end": 695,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
+            "mod ndu_coefficient_profile;\n",
+            "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
+            "pub use ndu_coefficient_profile::ndu_coefficient_profile;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 868,
+          "current_end": 873,
+          "current_lines": [
+            "#[cfg(feature = \"control-cart\")]\n",
+            "mod control_cart;\n",
+            "#[cfg(feature = \"control-cart\")]\n",
+            "pub use control_cart::control_cart;\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 883,
+          "current_end": 890,
+          "current_lines": [
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "mod model_metadata_lookup;\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "pub use model_metadata_lookup::ModelMetadataLookupAbiError;\n",
+            "#[cfg(feature = \"model-metadata-lookup\")]\n",
+            "pub use model_metadata_lookup::model_metadata_lookup;\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 894,
+          "current_end": 938,
+          "current_lines": [
+            "\n",
+            "#[cfg(feature = \"timestamp-arithmetic\")]\n",
+            "mod timestamp_arithmetic;\n",
+            "#[cfg(feature = \"timestamp-arithmetic\")]\n",
+            "pub use timestamp_arithmetic::timestamp_arithmetic;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-epoch\")]\n",
+            "mod timestamp_epoch;\n",
+            "#[cfg(feature = \"timestamp-epoch\")]\n",
+            "pub use timestamp_epoch::timestamp_epoch;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-format\")]\n",
+            "mod timestamp_format;\n",
+            "#[cfg(feature = \"timestamp-format\")]\n",
+            "pub use timestamp_format::timestamp_format;\n",
+            "\n",
+            "#[cfg(feature = \"timestamp-calendar\")]\n",
+            "mod timestamp_calendar;\n",
+            "#[cfg(feature = \"timestamp-calendar\")]\n",
+            "pub use timestamp_calendar::timestamp_calendar;\n",
+            "\n",
+            "#[cfg(feature = \"joint-action-table-owner\")]\n",
+            "mod joint_action_table_owner;\n",
+            "#[cfg(feature = \"joint-action-table-owner\")]\n",
+            "pub use joint_action_table_owner::joint_action_table_owner;\n",
+            "\n",
+            "#[cfg(feature = \"native-turn-capture-state\")]\n",
+            "mod native_turn_capture_state;\n",
+            "#[cfg(feature = \"native-turn-capture-state\")]\n",
+            "pub use native_turn_capture_state::NativeTurnCaptureStateAbiError;\n",
+            "#[cfg(feature = \"native-turn-capture-state\")]\n",
+            "pub use native_turn_capture_state::native_turn_capture_state;\n",
+            "\n",
+            "#[cfg(feature = \"knowledge-support-normalize\")]\n",
+            "mod knowledge_support_normalize;\n",
+            "#[cfg(feature = \"knowledge-support-normalize\")]\n",
+            "pub use knowledge_support_normalize::KnowledgeSupportNormalizeAbiError;\n",
+            "#[cfg(feature = \"knowledge-support-normalize\")]\n",
+            "pub use knowledge_support_normalize::knowledge_support_normalize;\n",
+            "\n",
+            "#[cfg(feature = \"memory-projection-digest\")]\n",
+            "mod memory_projection_digest;\n",
+            "#[cfg(feature = \"memory-projection-digest\")]\n",
+            "pub use memory_projection_digest::memory_projection_digest;\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "codex-rs/utils/time/Cargo.toml": {
+      "original_sha256": "34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f",
+      "current_sha256": "f5a5ab1dc5fa6745573471edc963a4f69b258b95ea636ff3b1c6fb3bcaf00c0e",
+      "changes": [
+        {
+          "current_start": 7,
+          "current_end": 8,
+          "current_lines": [
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\", \"codex-utils-hia-native/timestamp-arithmetic\", \"codex-utils-hia-native/timestamp-epoch\", \"codex-utils-hia-native/timestamp-format\", \"codex-utils-hia-native/timestamp-calendar\"]\n"
+          ],
+          "original_lines": [
+            "hia-native = [\"dep:codex-utils-hia-native\", \"codex-utils-hia-native/timestamp-deadline\", \"codex-utils-hia-native/timestamp-validation\"]\n"
+          ]
+        }
+      ]
+    },
+    "codex-rs/utils/time/src/lib.rs": {
+      "original_sha256": "2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f",
+      "current_sha256": "3b048b8ed7fd8dbfa537dbda5de3100ce83ef1aecfce65ef5d8e2fa801fbdc64",
+      "changes": [
+        {
+          "current_start": 20,
+          "current_end": 24,
+          "current_lines": [
+            "mod hia_native_timestamp_arithmetic;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_calendar;\n",
+            "#[cfg(feature = \"hia-native\")]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 25,
+          "current_end": 29,
+          "current_lines": [
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_epoch;\n",
+            "#[cfg(feature = \"hia-native\")]\n",
+            "mod hia_native_timestamp_format;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 122,
+          "current_end": 132,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_epoch::from_timestamp_millis(milliseconds)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let seconds = milliseconds.div_euclid(1_000);\n",
+            "            let nanoseconds = u32::try_from(milliseconds.rem_euclid(1_000)).ok()? * 1_000_000;\n",
+            "            Self::from_timestamp(seconds, nanoseconds)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        let seconds = milliseconds.div_euclid(1_000);\n",
+            "        let nanoseconds = u32::try_from(milliseconds.rem_euclid(1_000)).ok()? * 1_000_000;\n",
+            "        Self::from_timestamp(seconds, nanoseconds)\n"
+          ]
+        },
+        {
+          "current_start": 134,
+          "current_end": 135,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 156,
+          "current_end": 168,
+          "current_lines": [
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    pub fn from_ymd_hms(\n",
+            "        year: i32,\n",
+            "        month: u32,\n",
+            "        day: u32,\n",
+            "        hour: u32,\n",
+            "        minute: u32,\n",
+            "        second: u32,\n",
+            "    ) -> Option<Self> {\n",
+            "        hia_native_timestamp_calendar::from_ymd_hms(year, month, day, hour, minute, second)\n",
+            "    }\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 169,
+          "current_end": 183,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_epoch::from_system_time(value)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let nanos = match value.duration_since(SystemTime::UNIX_EPOCH) {\n",
+            "                Ok(duration) => i128::try_from(duration.as_nanos()).ok()?,\n",
+            "                Err(error) => -i128::try_from(error.duration().as_nanos()).ok()?,\n",
+            "            };\n",
+            "            let seconds = i64::try_from(nanos.div_euclid(1_000_000_000)).ok()?;\n",
+            "            let nanoseconds = u32::try_from(nanos.rem_euclid(1_000_000_000)).ok()?;\n",
+            "            Self::from_timestamp(seconds, nanoseconds)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        let nanos = match value.duration_since(SystemTime::UNIX_EPOCH) {\n",
+            "            Ok(duration) => i128::try_from(duration.as_nanos()).ok()?,\n",
+            "            Err(error) => -i128::try_from(error.duration().as_nanos()).ok()?,\n",
+            "        };\n",
+            "        let seconds = i64::try_from(nanos.div_euclid(1_000_000_000)).ok()?;\n",
+            "        let nanoseconds = u32::try_from(nanos.rem_euclid(1_000_000_000)).ok()?;\n",
+            "        Self::from_timestamp(seconds, nanoseconds)\n"
+          ]
+        },
+        {
+          "current_start": 188,
+          "current_end": 204,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_epoch::to_system_time(self)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let nanos = i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds);\n",
+            "            let duration = std::time::Duration::new(\n",
+            "                u64::try_from(nanos.unsigned_abs() / 1_000_000_000).ok()?,\n",
+            "                u32::try_from(nanos.unsigned_abs() % 1_000_000_000).ok()?,\n",
+            "            );\n",
+            "            if nanos < 0 {\n",
+            "                SystemTime::UNIX_EPOCH.checked_sub(duration)\n",
+            "            } else {\n",
+            "                SystemTime::UNIX_EPOCH.checked_add(duration)\n",
+            "            }\n"
+          ],
+          "original_lines": [
+            "        let nanos = i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds);\n",
+            "        let duration = std::time::Duration::new(\n",
+            "            u64::try_from(nanos.unsigned_abs() / 1_000_000_000).ok()?,\n",
+            "            u32::try_from(nanos.unsigned_abs() % 1_000_000_000).ok()?,\n",
+            "        );\n",
+            "        if nanos < 0 {\n",
+            "            SystemTime::UNIX_EPOCH.checked_sub(duration)\n",
+            "        } else {\n",
+            "            SystemTime::UNIX_EPOCH.checked_add(duration)\n"
+          ]
+        },
+        {
+          "current_start": 212,
+          "current_end": 220,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_epoch::timestamp_millis(*self)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            self.seconds * 1_000 + i64::from(self.nanoseconds / 1_000_000)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        self.seconds * 1_000 + i64::from(self.nanoseconds / 1_000_000)\n"
+          ]
+        },
+        {
+          "current_start": 223,
+          "current_end": 232,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_epoch::timestamp_nanos_opt(*self)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds))\n",
+            "                .ok()\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        i64::try_from(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanoseconds)).ok()\n"
+          ]
+        },
+        {
+          "current_start": 254,
+          "current_end": 257,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_arithmetic::checked_add(self, duration)\n"
+          ],
+          "original_lines": [
+            "        if self.nanoseconds < 1_000_000_000 {\n",
+            "            return Self::from_datetime(self.calendar().checked_add(duration)?);\n"
+          ]
+        },
+        {
+          "current_start": 258,
+          "current_end": 278,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            if self.nanoseconds < 1_000_000_000 {\n",
+            "                return Self::from_datetime(self.calendar().checked_add(duration)?);\n",
+            "            }\n",
+            "            // An explicitly represented leap second remains distinct while a\n",
+            "            // subsecond addition stays inside it. Leaving that boundary resumes\n",
+            "            // ordinary calendar arithmetic, with no implicit leap-second table.\n",
+            "            let seconds = duration.whole_seconds();\n",
+            "            let fraction = duration.subsec_nanoseconds();\n",
+            "            let combined = i64::from(self.nanoseconds) + i64::from(fraction);\n",
+            "            if seconds == 0 && combined < 2_000_000_000 {\n",
+            "                return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);\n",
+            "            }\n",
+            "            let base = if seconds < 0 {\n",
+            "                self.calendar().checked_add(Duration::seconds(1))?\n",
+            "            } else {\n",
+            "                self.calendar()\n",
+            "            };\n",
+            "            Self::from_datetime(base.checked_add(duration)?)\n"
+          ],
+          "original_lines": [
+            "        // An explicitly represented leap second remains distinct while a\n",
+            "        // subsecond addition stays inside it. Leaving that boundary resumes\n",
+            "        // ordinary calendar arithmetic, with no implicit leap-second table.\n",
+            "        let seconds = duration.whole_seconds();\n",
+            "        let fraction = duration.subsec_nanoseconds();\n",
+            "        let combined = i64::from(self.nanoseconds) + i64::from(fraction);\n",
+            "        if seconds == 0 && combined < 2_000_000_000 {\n",
+            "            return Self::from_timestamp(self.seconds, u32::try_from(combined).ok()?);\n"
+          ]
+        },
+        {
+          "current_start": 279,
+          "current_end": 279,
+          "current_lines": [],
+          "original_lines": [
+            "        let base = if seconds < 0 {\n",
+            "            self.calendar().checked_add(Duration::seconds(1))?\n",
+            "        } else {\n",
+            "            self.calendar()\n",
+            "        };\n",
+            "        Self::from_datetime(base.checked_add(duration)?)\n"
+          ]
+        },
+        {
+          "current_start": 282,
+          "current_end": 290,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_arithmetic::checked_sub(self, duration)\n",
+            "        }\n",
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            self.checked_add(duration.checked_neg()?)\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        self.checked_add(duration.checked_neg()?)\n"
+          ]
+        },
+        {
+          "current_start": 304,
+          "current_end": 307,
+          "current_lines": [
+            "        #[cfg(feature = \"hia-native\")]\n",
+            "        {\n",
+            "            hia_native_timestamp_arithmetic::signed_duration_since(self, earlier)\n"
+          ],
+          "original_lines": [
+            "        let mut seconds = self.seconds - earlier.seconds;\n",
+            "        // Preserve the arithmetic at an explicitly represented leap second,\n",
+            "        // including a timestamp pair on different calendar dates.\n",
+            "        let time_of_day = self.seconds.rem_euclid(86_400);\n",
+            "        let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);\n",
+            "        if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {\n",
+            "            seconds += 1;\n",
+            "        } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {\n",
+            "            seconds -= 1;\n"
+          ]
+        },
+        {
+          "current_start": 308,
+          "current_end": 325,
+          "current_lines": [
+            "        #[cfg(not(feature = \"hia-native\"))]\n",
+            "        {\n",
+            "            let mut seconds = self.seconds - earlier.seconds;\n",
+            "            // Preserve the arithmetic at an explicitly represented leap second,\n",
+            "            // including a timestamp pair on different calendar dates.\n",
+            "            let time_of_day = self.seconds.rem_euclid(86_400);\n",
+            "            let earlier_time_of_day = earlier.seconds.rem_euclid(86_400);\n",
+            "            if time_of_day > earlier_time_of_day && earlier.nanoseconds >= 1_000_000_000 {\n",
+            "                seconds += 1;\n",
+            "            } else if time_of_day < earlier_time_of_day && self.nanoseconds >= 1_000_000_000 {\n",
+            "                seconds -= 1;\n",
+            "            }\n",
+            "            Duration::seconds(seconds)\n",
+            "                + Duration::nanoseconds(\n",
+            "                    i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds),\n",
+            "                )\n",
+            "        }\n"
+          ],
+          "original_lines": [
+            "        Duration::seconds(seconds)\n",
+            "            + Duration::nanoseconds(i64::from(self.nanoseconds) - i64::from(earlier.nanoseconds))\n"
+          ]
+        },
+        {
+          "current_start": 339,
+          "current_end": 340,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 372,
+          "current_end": 377,
+          "current_lines": [
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    pub fn format_utc(&self, layout: UtcFormat) -> String {\n",
+            "        hia_native_timestamp_format::format_utc(*self, layout)\n",
+            "    }\n",
+            "\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 394,
+          "current_end": 397,
+          "current_lines": [
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    {\n",
+            "        hia_native_timestamp_epoch::duration_from_std(duration)\n"
+          ],
+          "original_lines": [
+            "    if duration.as_nanos() > i64::MAX as u128 * 1_000_000 {\n",
+            "        return None;\n"
+          ]
+        },
+        {
+          "current_start": 398,
+          "current_end": 405,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n",
+            "    {\n",
+            "        if duration.as_nanos() > i64::MAX as u128 * 1_000_000 {\n",
+            "            return None;\n",
+            "        }\n",
+            "        Duration::try_from(duration).ok()\n",
+            "    }\n"
+          ],
+          "original_lines": [
+            "    Duration::try_from(duration).ok()\n"
+          ]
+        },
+        {
+          "current_start": 458,
+          "current_end": 459,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 464,
+          "current_end": 469,
+          "current_lines": [
+            "    }\n",
+            "\n",
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {\n",
+            "        output.write_str(&hia_native_timestamp_format::display(*self))\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 492,
+          "current_end": 493,
+          "current_lines": [
+            "    #[cfg(not(feature = \"hia-native\"))]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 529,
+          "current_end": 538,
+          "current_lines": [
+            "\n",
+            "    #[cfg(feature = \"hia-native\")]\n",
+            "    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {\n",
+            "        output.write_str(&hia_native_timestamp_format::rfc3339(\n",
+            "            self.timestamp,\n",
+            "            self.precision,\n",
+            "            self.use_z,\n",
+            "        ))\n",
+            "    }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 569,
+          "current_end": 577,
+          "current_lines": [
+            "\n",
+            "#[cfg(test)]\n",
+            "#[path = \"timestamp_arithmetic_tests.rs\"]\n",
+            "mod arithmetic_tests;\n",
+            "\n",
+            "#[cfg(test)]\n",
+            "#[path = \"timestamp_epoch_tests.rs\"]\n",
+            "mod timestamp_epoch_tests;\n"
+          ],
+          "original_lines": []
+        }
+      ]
+    },
+    "hia/timestamp_deadline.buffer_contract.json": {
+      "original_sha256": "2744024e8963983323144defda2cc03b3a153ccca3a92a433555139955f11a6f",
+      "current_sha256": "88baab97bf63227e881ce1fab5ac1fe216ceb7767720b626f7fd727376ceee75",
+      "changes": [
+        {
+          "current_start": 119,
+          "current_end": 122,
+          "current_lines": [
+            "      \"bytes\": 426853,\n",
+            "      \"sha256\": \"e761f34c0388cfaad6f981e8a77acca463ac788bf435025399019792ed86dbc5\",\n",
+            "      \"git_blob\": \"f63387c35f512f071e74c5e2f45ee4083e477dc3\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 423987,\n",
+            "      \"sha256\": \"fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c\",\n",
+            "      \"git_blob\": \"8e6db899b92eb94897be584238c1740d80764bc0\"\n"
+          ]
+        },
+        {
+          "current_start": 125,
+          "current_end": 158,
+          "current_lines": [
+            "      \"bytes\": 24979,\n",
+            "      \"sha256\": \"2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6\",\n",
+            "      \"git_blob\": \"725fb4f2439f163bd6bc2a20c7a25ea2348091fb\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/app-server/Cargo.toml\",\n",
+            "      \"bytes\": 5521,\n",
+            "      \"sha256\": \"4c34c3a71c067a6446ec5f06c7aa2ed7277f6032ac51548ce59854fc027246bc\",\n",
+            "      \"git_blob\": \"d4773fd97d229d79a6328f0ad6361217099bf595\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/cli/Cargo.toml\",\n",
+            "      \"bytes\": 4741,\n",
+            "      \"sha256\": \"51d9bf3d29b949847ff91fcacdf31a7186f863aa88dfd24ec410e7bced327067\",\n",
+            "      \"git_blob\": \"a3774639f66095240c0606e2f531211518aa0650\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/cloud-config/Cargo.toml\",\n",
+            "      \"bytes\": 1075,\n",
+            "      \"sha256\": \"4f5e9b7b27e45f53fae3bd0b83f6e862891fae69e3b35ba6c32b93e29d935ffb\",\n",
+            "      \"git_blob\": \"af8a9b9208ada27416c7dada2478d473efc5eea5\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/cloud-config/src/cache.rs\",\n",
+            "      \"bytes\": 8702,\n",
+            "      \"sha256\": \"6d0cd28a5d95cf3f463fa9e314e1940443758bb0ea7a7876ef4009c84f3a32f7\",\n",
+            "      \"git_blob\": \"eed5e0325187cf4b52ad6d86b3f81f8ae9edb2d6\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/exec/Cargo.toml\",\n",
+            "      \"bytes\": 2354,\n",
+            "      \"sha256\": \"53585d2f0f03e3477523a224bac2aec1eb49ab90457cb40e47f498a112cd28a9\",\n",
+            "      \"git_blob\": \"413728545ea4ff080dbb6fe25072a82e13073d50\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 23649,\n",
+            "      \"sha256\": \"5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2\",\n",
+            "      \"git_blob\": \"a52b4ceaebe12f5b681e9d1b78cef7840b691aef\"\n"
+          ]
+        },
+        {
+          "current_start": 166,
+          "current_end": 172,
+          "current_lines": [
+            "      \"path\": \"codex-rs/tui/Cargo.toml\",\n",
+            "      \"bytes\": 5959,\n",
+            "      \"sha256\": \"f9b7d6f623be34ffcb07283ff45b56d05564b5194416df771fe42a3ad8345de7\",\n",
+            "      \"git_blob\": \"873850d6efb2bc92e240761c7b40a86dbcf0db0d\"\n",
+            "    },\n",
+            "    {\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 173,
+          "current_end": 176,
+          "current_lines": [
+            "      \"bytes\": 5950,\n",
+            "      \"sha256\": \"b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3\",\n",
+            "      \"git_blob\": \"828b4e5c66bf272b8e32b6079c167ee238e952fa\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 5268,\n",
+            "      \"sha256\": \"f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70\",\n",
+            "      \"git_blob\": \"e58878f8ecd4b5d5b910d837544431e1c5d73928\"\n"
+          ]
+        },
+        {
+          "current_start": 179,
+          "current_end": 182,
+          "current_lines": [
+            "      \"bytes\": 18481,\n",
+            "      \"sha256\": \"6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5\",\n",
+            "      \"git_blob\": \"c85623f7cbca3840df8a0fa99b314ed895e3edaf\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 16235,\n",
+            "      \"sha256\": \"519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159\",\n",
+            "      \"git_blob\": \"379601c8ecae946117b535273b7559d6fee002ce\"\n"
+          ]
+        },
+        {
+          "current_start": 191,
+          "current_end": 194,
+          "current_lines": [
+            "      \"bytes\": 31919,\n",
+            "      \"sha256\": \"a75dafaceef3e513d83ea77e130a5c0d139981f8e673615a7bb0e416076641ef\",\n",
+            "      \"git_blob\": \"d1767de8a9f2e3b7b4d6269900cedafb065c422a\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 27668,\n",
+            "      \"sha256\": \"d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad\",\n",
+            "      \"git_blob\": \"9084b10ffdb44baee3b1f271ef0fe106f6bab0c7\"\n"
+          ]
+        },
+        {
+          "current_start": 200,
+          "current_end": 200,
+          "current_lines": [],
+          "original_lines": [
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_validation.rs\",\n",
+            "      \"bytes\": 563,\n",
+            "      \"sha256\": \"2a8b562b8c43394f35b7435b2818d79d5cc2f032f13cffa7f0b8325d19003630\",\n",
+            "      \"git_blob\": \"f96c34c771b2217fef51241d77ca1797e6acac85\"\n"
+          ]
+        },
+        {
+          "current_start": 209,
+          "current_end": 212,
+          "current_lines": [
+            "      \"bytes\": 1166,\n",
+            "      \"sha256\": \"f5a5ab1dc5fa6745573471edc963a4f69b258b95ea636ff3b1c6fb3bcaf00c0e\",\n",
+            "      \"git_blob\": \"66bf8a110ccb3a06e1046795581f7c6d961f3b5d\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 989,\n",
+            "      \"sha256\": \"34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f\",\n",
+            "      \"git_blob\": \"08bb75c002001ad54fecb52840bb2d81be3cb414\"\n"
+          ]
+        },
+        {
+          "current_start": 226,
+          "current_end": 226,
+          "current_lines": [],
+          "original_lines": [
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_validation.rs\",\n",
+            "      \"bytes\": 2708,\n",
+            "      \"sha256\": \"da1719fab159ff304863528c4f990257f923295d7e86003b4f0a7ecef90ff2ec\",\n",
+            "      \"git_blob\": \"969036d43cf7f7355aa6daceaaa01c5f08338cec\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs\",\n",
+            "      \"bytes\": 5803,\n",
+            "      \"sha256\": \"2e5db22f8e6ef42efcdfa53455fe366d8186554c54cbb542f81d0bced63b7a05\",\n",
+            "      \"git_blob\": \"c084b6b46233436cf5068984039e0732756fa3d8\"\n",
+            "    },\n",
+            "    {\n"
+          ]
+        },
+        {
+          "current_start": 227,
+          "current_end": 230,
+          "current_lines": [
+            "      \"bytes\": 19537,\n",
+            "      \"sha256\": \"3b048b8ed7fd8dbfa537dbda5de3100ce83ef1aecfce65ef5d8e2fa801fbdc64\",\n",
+            "      \"git_blob\": \"faf6f364d0f91fe1ee1a88e29d8ff3b501dee2e3\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 16057,\n",
+            "      \"sha256\": \"2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f\",\n",
+            "      \"git_blob\": \"e747ddedd67626dab08537a39e28352971bacd68\"\n"
+          ]
+        },
+        {
+          "current_start": 323,
+          "current_end": 326,
+          "current_lines": [
+            "      \"bytes\": 24455,\n",
+            "      \"sha256\": \"f1c2cf7fdb3e99e2aed48799c294438cd17445c8eb9a9e0709ecf47b77a4908e\",\n",
+            "      \"git_blob\": \"e6a82b6518008054c5ef6e4ba653d24aa09cdaca\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 22959,\n",
+            "      \"sha256\": \"681f6ba4e9fba9a1210d66595344ca2829488891ab655cacf5fd2ce884fc13f4\",\n",
+            "      \"git_blob\": \"7857d731113fd67332f384d8a7833c5f45b3f116\"\n"
+          ]
+        },
+        {
+          "current_start": 329,
+          "current_end": 332,
+          "current_lines": [
+            "      \"bytes\": 44291,\n",
+            "      \"sha256\": \"3b336a429a8b21eb5a18b337c9592e4338e0f6880fb3790790c143886846150b\",\n",
+            "      \"git_blob\": \"8c422b4d2e77b3ee2e77dc9e0ac5255936c3db86\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 35549,\n",
+            "      \"sha256\": \"5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e\",\n",
+            "      \"git_blob\": \"f3ac5844f4da38b9fc991bc8eb5b09feb29cece9\"\n"
+          ]
+        },
+        {
+          "current_start": 335,
+          "current_end": 338,
+          "current_lines": [
+            "      \"bytes\": 18654,\n",
+            "      \"sha256\": \"14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b\",\n",
+            "      \"git_blob\": \"3dd73ee702936c4ef8802aaf782bfd034b20940a\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 18452,\n",
+            "      \"sha256\": \"5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288\",\n",
+            "      \"git_blob\": \"0e349b41e4e3c01f75dd0ac340224143d170c8fc\"\n"
+          ]
+        },
+        {
+          "current_start": 342,
+          "current_end": 344,
+          "current_lines": [
+            "      \"sha256\": \"eea04aefa9c4fef21e2617fd5e810c3caec8e0d9989b1821491cc96162898b45\",\n",
+            "      \"git_blob\": \"db4ac91bcc8713740564cf47432277c709468448\"\n"
+          ],
+          "original_lines": [
+            "      \"sha256\": \"9df61627da769d270246cc0668ac546c2a198bb13620f27d89cfe723686a3347\",\n",
+            "      \"git_blob\": \"5c8bbc2c9d2f0f984f64282e8678b778c12d9401\"\n"
+          ]
+        },
+        {
+          "current_start": 347,
+          "current_end": 350,
+          "current_lines": [
+            "      \"bytes\": 310008,\n",
+            "      \"sha256\": \"10467d104e8ce0b8d4bd03e1e3fb0e4b3126930105a6f86ba74420d17911adbb\",\n",
+            "      \"git_blob\": \"2b2a67e1b36c07111af4b695900a424ed4b30f0f\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 269374,\n",
+            "      \"sha256\": \"67ebcb8a3c7b125a290d5456c8942e61a02b56aa50928fd9c7e78832e09a2cad\",\n",
+            "      \"git_blob\": \"0b57bce6baf8515ba7ff3d4dfedb833ba049f286\"\n"
+          ]
+        },
+        {
+          "current_start": 371,
+          "current_end": 374,
+          "current_lines": [
+            "      \"bytes\": 82708,\n",
+            "      \"sha256\": \"99a0a939b2e5a4eb1c5d33bf2a781ed1b59c2121f28e51d2da717e7d92f47035\",\n",
+            "      \"git_blob\": \"18191b93e4e671230ee366ffe8159fce2c6ddadb\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 7709,\n",
+            "      \"sha256\": \"b58769da1e88aa22f28a9c0bbe4db25ecdcc9eefef20586ceb3b1e616c01c7ee\",\n",
+            "      \"git_blob\": \"8240b4444cb5e2f581495cd97f7ea78d94eb00f3\"\n"
+          ]
+        },
+        {
+          "current_start": 401,
+          "current_end": 404,
+          "current_lines": [
+            "      \"bytes\": 30729,\n",
+            "      \"sha256\": \"f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c\",\n",
+            "      \"git_blob\": \"1baddaa0e6927fc039720c4bd2ee5c5af5f15060\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 30316,\n",
+            "      \"sha256\": \"cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257\",\n",
+            "      \"git_blob\": \"2254bc916700a8dc05b00a21443c531c8178a9ca\"\n"
+          ]
+        },
+        {
+          "current_start": 407,
+          "current_end": 410,
+          "current_lines": [
+            "      \"bytes\": 12567,\n",
+            "      \"sha256\": \"54023e2eab7c0c0d1fcf58c43093e9ffd62d28e179e3b2c745dbdf64b6ba07de\",\n",
+            "      \"git_blob\": \"73b83617b5a9fce6b068a40691612b4e9335c148\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 11332,\n",
+            "      \"sha256\": \"fa65fe99c72384bd0b29e2491649042c1040927f42715625399b73d2323104ae\",\n",
+            "      \"git_blob\": \"7f58d96f80f69d6bc1f2c4c675e303ae280d31ae\"\n"
+          ]
+        },
+        {
+          "current_start": 419,
+          "current_end": 422,
+          "current_lines": [
+            "      \"bytes\": 5035,\n",
+            "      \"sha256\": \"3161a6be872343801c8c705861e2e680718dfac6e588277fd7adb829a53de509\",\n",
+            "      \"git_blob\": \"5e7f5be70acdd0269ec0cb5aa7b63b2280bde76e\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 4895,\n",
+            "      \"sha256\": \"ec42a9f7d2b8d0b6563306f909b558b12abe87abd7c4ba773cdb94207f660386\",\n",
+            "      \"git_blob\": \"9ecf03f83731193509c6d5c1d75807fbc13e88ad\"\n"
+          ]
+        },
+        {
+          "current_start": 425,
+          "current_end": 428,
+          "current_lines": [
+            "      \"bytes\": 14241,\n",
+            "      \"sha256\": \"279afd711718bf1ab368543b4d97849b3421a47de0eee698a08e13440a900a3d\",\n",
+            "      \"git_blob\": \"69bd775ccac72e88a657a7a3744fbb227eac54b1\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 13624,\n",
+            "      \"sha256\": \"d86876731ef8017a6bf3238b57505ee728d00457a40b79b9547b9bc0b3a2ca5c\",\n",
+            "      \"git_blob\": \"31b5e083062dc429ddbb4ac457f50680b48afdd1\"\n"
+          ]
+        },
+        {
+          "current_start": 431,
+          "current_end": 434,
+          "current_lines": [
+            "      \"bytes\": 14411,\n",
+            "      \"sha256\": \"a54149612959a8ddf844a8e90c8d4db62015c980875399eb4d9123e3eb49d32e\",\n",
+            "      \"git_blob\": \"251921439527e1baff3991549ef2ccaa81df2654\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 14282,\n",
+            "      \"sha256\": \"3510bcea4a58fc0e836e5de38f1ed27d0cc67c1446dd5617076e0a43043a8e2b\",\n",
+            "      \"git_blob\": \"bdc5b1cdf620969165198212de7c6f23272b0459\"\n"
+          ]
+        },
+        {
+          "current_start": 437,
+          "current_end": 440,
+          "current_lines": [
+            "      \"bytes\": 4385,\n",
+            "      \"sha256\": \"c8b6d35fe338c65bef273b2f268f8ad39f54d6f718b63c3bff1e0612a63d1861\",\n",
+            "      \"git_blob\": \"da92e1bc1929d32b7556f12a519fbcc1658431a4\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 4312,\n",
+            "      \"sha256\": \"59fdac054d7d4b4f4fa2a8a42e57d7522fd74f64ac3fca80c23022f09bb51169\",\n",
+            "      \"git_blob\": \"41d39781b96a21ac0965c85eb766c57f9af974a4\"\n"
+          ]
+        },
+        {
+          "current_start": 448,
+          "current_end": 478,
+          "current_lines": [
+            "      \"path\": \"hia/toolchain.json\",\n",
+            "      \"bytes\": 6271,\n",
+            "      \"sha256\": \"ddead03746358f04292fb9ebeb9ba60956b83f44efcb7e2800bd16b7b910fceb\",\n",
+            "      \"git_blob\": \"e58966cb604e8e8355ebb857a7d9d8ab76f40e8d\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/validate.py\",\n",
+            "      \"bytes\": 162176,\n",
+            "      \"sha256\": \"5e9727fc3f56d8b33a02c3613b37b2426c8bb28301edf10d5bc209d9618707dc\",\n",
+            "      \"git_blob\": \"6325b9738b5b5f2010ed6244207e3c18a21a53cd\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_validation.rs\",\n",
+            "      \"bytes\": 563,\n",
+            "      \"sha256\": \"2a8b562b8c43394f35b7435b2818d79d5cc2f032f13cffa7f0b8325d19003630\",\n",
+            "      \"git_blob\": \"f96c34c771b2217fef51241d77ca1797e6acac85\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_validation.rs\",\n",
+            "      \"bytes\": 2708,\n",
+            "      \"sha256\": \"da1719fab159ff304863528c4f990257f923295d7e86003b4f0a7ecef90ff2ec\",\n",
+            "      \"git_blob\": \"969036d43cf7f7355aa6daceaaa01c5f08338cec\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_validation_tests.rs\",\n",
+            "      \"bytes\": 5803,\n",
+            "      \"sha256\": \"2e5db22f8e6ef42efcdfa53455fe366d8186554c54cbb542f81d0bced63b7a05\",\n",
+            "      \"git_blob\": \"c084b6b46233436cf5068984039e0732756fa3d8\"\n",
+            "    },\n",
+            "    {\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 484,
+          "current_end": 488,
+          "current_lines": [
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_arithmetic.rs\",\n",
+            "      \"bytes\": 570,\n",
+            "      \"sha256\": \"52782a060cd99fae5b79fad2ad131467bb60caa648e5c00c7be6f2d0aa33d5b3\",\n",
+            "      \"git_blob\": \"40c764ccc716316fbbb7bde6c68da9f1496832e8\"\n"
+          ],
+          "original_lines": [
+            "      \"path\": \"hia/toolchain.json\",\n",
+            "      \"bytes\": 5463,\n",
+            "      \"sha256\": \"5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a\",\n",
+            "      \"git_blob\": \"49a0907f309fffd47bcc430f83f6b108c3d97de2\"\n"
+          ]
+        },
+        {
+          "current_start": 490,
+          "current_end": 590,
+          "current_lines": [
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_epoch.rs\",\n",
+            "      \"bytes\": 543,\n",
+            "      \"sha256\": \"4f557a98e9104f046407c8160de9f61ea500ad9a996d6e18f54b2f8df5f9e85f\",\n",
+            "      \"git_blob\": \"17d0c1698bcb1c7cefbce167f4653ef60afb2382\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_arithmetic.rs\",\n",
+            "      \"bytes\": 4648,\n",
+            "      \"sha256\": \"7732485b17569b7b3f92ddde686416cf6e28b941a55d9e8e177a6136144fda84\",\n",
+            "      \"git_blob\": \"d216fadd51bb256241feb9c0029f511f3ed76aee\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_arithmetic_tests.rs\",\n",
+            "      \"bytes\": 3960,\n",
+            "      \"sha256\": \"eda2b4e983a8adbc79a0a41b91e9a912ff6e6a6b8c2125e564ec1762947f812e\",\n",
+            "      \"git_blob\": \"5ff0939671b4a38b5bcaf9d5a4344db2756095d2\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_epoch.rs\",\n",
+            "      \"bytes\": 7029,\n",
+            "      \"sha256\": \"030fe010e37438ad67928b09bcea66770996d367ddab8384bde78ac7257c4f1b\",\n",
+            "      \"git_blob\": \"921a381c577adedc9703771c82df22a6b9acbc9b\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_epoch_tests.rs\",\n",
+            "      \"bytes\": 4555,\n",
+            "      \"sha256\": \"6048e118e3e2218c5a9318012a29495000cff0643abb8065661cb52f0114fcf8\",\n",
+            "      \"git_blob\": \"88a3a79f251fc4c8fb923cd94d29f974b3739d80\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/timestamp_arithmetic_tests.rs\",\n",
+            "      \"bytes\": 4692,\n",
+            "      \"sha256\": \"f911204042ca9df72acb70b5749042b0b605447ded85a301afc455375c4fc800\",\n",
+            "      \"git_blob\": \"59aaf0b57f8f5ead9e99b3bdddcab8d728f7fc25\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/timestamp_epoch_tests.rs\",\n",
+            "      \"bytes\": 4691,\n",
+            "      \"sha256\": \"fd61f25343f48cdf7b3a7dffb7353274ae43a87ebc2bdf51d3dff17287c3bcff\",\n",
+            "      \"git_blob\": \"2b82f4e44c783f866938890f4964b6eea75c58ec\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_arithmetic.hepta\",\n",
+            "      \"bytes\": 19486,\n",
+            "      \"sha256\": \"236ff704a195a9893ed738c06ff84e7ae151b1df3d3c48ed6206e7cf51638121\",\n",
+            "      \"git_blob\": \"174bd5461066a44eab17bee92753dd7adcaee23a\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_epoch.hepta\",\n",
+            "      \"bytes\": 20459,\n",
+            "      \"sha256\": \"5b2ff97e52076cdfcf65c0f760767139b2de0601668479e0662593ffcfcaf086\",\n",
+            "      \"git_blob\": \"865abdcb1876bee9db24389762dc13d63441e81c\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_format.rs\",\n",
+            "      \"bytes\": 565,\n",
+            "      \"sha256\": \"c6b221c262e5b93af485ce3d01456aa8879abc26d43aef6ac7378150a47bcad1\",\n",
+            "      \"git_blob\": \"947856601f15d2d68091e6aff16d8445a096be94\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_format.rs\",\n",
+            "      \"bytes\": 11086,\n",
+            "      \"sha256\": \"fff3aeaa6c387d0fad651887cd5faa8d05862036515b2f32e3e47355a7c387da\",\n",
+            "      \"git_blob\": \"5b7cf7c16e403b27f681d7488ebfe204b2f955c4\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_format_tests.rs\",\n",
+            "      \"bytes\": 12712,\n",
+            "      \"sha256\": \"1ee84180327d0656fd7b5d04ae5fec252140ad26ff6adb1785b5800cae98c968\",\n",
+            "      \"git_blob\": \"77f6c2ae112230deaf204aea8f77ebb86b158cff\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_format.hepta\",\n",
+            "      \"bytes\": 23178,\n",
+            "      \"sha256\": \"52b7e60d48d88ca4bdbcab0df09775d6fb2e16564adaa8360edfd3bf756c01af\",\n",
+            "      \"git_blob\": \"6163f0ecdc250d0f4f90c11c56da7e27c3d7b8db\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_calendar.rs\",\n",
+            "      \"bytes\": 551,\n",
+            "      \"sha256\": \"51c9b8b3ff143a3931f03d77890f0dfbf800e27636b01583aae39edc2cfd40d8\",\n",
+            "      \"git_blob\": \"d32bdb336c3d2eb721762193e9c8a16c93245b23\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_calendar.rs\",\n",
+            "      \"bytes\": 2936,\n",
+            "      \"sha256\": \"4ac49c345aac39206a61ed0e12c2b9e256660800be29f9d4df86580b22d60eed\",\n",
+            "      \"git_blob\": \"1dc4990b37ea9f0e43146618280c371614b65c3d\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_calendar_tests.rs\",\n",
+            "      \"bytes\": 4582,\n",
+            "      \"sha256\": \"11e12016ab139e46b28b3f13ec4760d4287dd44ed2d4618e93f6e49392b0d269\",\n",
+            "      \"git_blob\": \"7709d6e548aef1e2d4a4015d3647730864d13ece\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_calendar.hepta\",\n",
+            "      \"bytes\": 10828,\n",
+            "      \"sha256\": \"66fa1358cacafcbff22ca7c7c1d68197f1762180981a98a182678be0fc542a5e\",\n",
+            "      \"git_blob\": \"624913fb03af202148d6e779e37f3de21fc260b7\"\n"
+          ],
+          "original_lines": [
+            "      \"path\": \"hia/validate.py\",\n",
+            "      \"bytes\": 118143,\n",
+            "      \"sha256\": \"4ef4b85a6170a09ffa99b25f12089029cacdeac95983d29a2e5cd1de908270f4\",\n",
+            "      \"git_blob\": \"1c370bc5461eb67459bb4e80e5ef77d546a119f6\"\n"
+          ]
+        }
+      ]
+    },
+    "hia/timestamp_validation.buffer_contract.json": {
+      "original_sha256": "d44b52d305b8cce59e87a6f1f177101ff9c8187826b1f1ce7e956871f9eb1b04",
+      "current_sha256": "64609a0fd3de1346b03d86563540836506f087be1ecc7c135cb343b1a2b168b3",
+      "changes": [
+        {
+          "current_start": 106,
+          "current_end": 109,
+          "current_lines": [
+            "      \"bytes\": 426853,\n",
+            "      \"sha256\": \"e761f34c0388cfaad6f981e8a77acca463ac788bf435025399019792ed86dbc5\",\n",
+            "      \"git_blob\": \"f63387c35f512f071e74c5e2f45ee4083e477dc3\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 423987,\n",
+            "      \"sha256\": \"fcddf9bad7499553b49d2f83d269c93948f90de1121be1e583bfb958156f2f1c\",\n",
+            "      \"git_blob\": \"8e6db899b92eb94897be584238c1740d80764bc0\"\n"
+          ]
+        },
+        {
+          "current_start": 112,
+          "current_end": 115,
+          "current_lines": [
+            "      \"bytes\": 24979,\n",
+            "      \"sha256\": \"2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6\",\n",
+            "      \"git_blob\": \"725fb4f2439f163bd6bc2a20c7a25ea2348091fb\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 23649,\n",
+            "      \"sha256\": \"5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2\",\n",
+            "      \"git_blob\": \"a52b4ceaebe12f5b681e9d1b78cef7840b691aef\"\n"
+          ]
+        },
+        {
+          "current_start": 124,
+          "current_end": 127,
+          "current_lines": [
+            "      \"bytes\": 5950,\n",
+            "      \"sha256\": \"b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3\",\n",
+            "      \"git_blob\": \"828b4e5c66bf272b8e32b6079c167ee238e952fa\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 5268,\n",
+            "      \"sha256\": \"f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70\",\n",
+            "      \"git_blob\": \"e58878f8ecd4b5d5b910d837544431e1c5d73928\"\n"
+          ]
+        },
+        {
+          "current_start": 130,
+          "current_end": 133,
+          "current_lines": [
+            "      \"bytes\": 18481,\n",
+            "      \"sha256\": \"6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5\",\n",
+            "      \"git_blob\": \"c85623f7cbca3840df8a0fa99b314ed895e3edaf\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 16235,\n",
+            "      \"sha256\": \"519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159\",\n",
+            "      \"git_blob\": \"379601c8ecae946117b535273b7559d6fee002ce\"\n"
+          ]
+        },
+        {
+          "current_start": 142,
+          "current_end": 145,
+          "current_lines": [
+            "      \"bytes\": 31919,\n",
+            "      \"sha256\": \"a75dafaceef3e513d83ea77e130a5c0d139981f8e673615a7bb0e416076641ef\",\n",
+            "      \"git_blob\": \"d1767de8a9f2e3b7b4d6269900cedafb065c422a\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 27668,\n",
+            "      \"sha256\": \"d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad\",\n",
+            "      \"git_blob\": \"9084b10ffdb44baee3b1f271ef0fe106f6bab0c7\"\n"
+          ]
+        },
+        {
+          "current_start": 166,
+          "current_end": 169,
+          "current_lines": [
+            "      \"bytes\": 1166,\n",
+            "      \"sha256\": \"f5a5ab1dc5fa6745573471edc963a4f69b258b95ea636ff3b1c6fb3bcaf00c0e\",\n",
+            "      \"git_blob\": \"66bf8a110ccb3a06e1046795581f7c6d961f3b5d\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 989,\n",
+            "      \"sha256\": \"34e39e3b9143e37f77307846295a35ed440768774f0a71210bf981747ca2e30f\",\n",
+            "      \"git_blob\": \"08bb75c002001ad54fecb52840bb2d81be3cb414\"\n"
+          ]
+        },
+        {
+          "current_start": 196,
+          "current_end": 199,
+          "current_lines": [
+            "      \"bytes\": 19537,\n",
+            "      \"sha256\": \"3b048b8ed7fd8dbfa537dbda5de3100ce83ef1aecfce65ef5d8e2fa801fbdc64\",\n",
+            "      \"git_blob\": \"faf6f364d0f91fe1ee1a88e29d8ff3b501dee2e3\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 16057,\n",
+            "      \"sha256\": \"2bd15371bea07c94bae65e301d5e050870a265c9f3d076dd03539752a477212f\",\n",
+            "      \"git_blob\": \"e747ddedd67626dab08537a39e28352971bacd68\"\n"
+          ]
+        },
+        {
+          "current_start": 292,
+          "current_end": 295,
+          "current_lines": [
+            "      \"bytes\": 24455,\n",
+            "      \"sha256\": \"f1c2cf7fdb3e99e2aed48799c294438cd17445c8eb9a9e0709ecf47b77a4908e\",\n",
+            "      \"git_blob\": \"e6a82b6518008054c5ef6e4ba653d24aa09cdaca\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 22959,\n",
+            "      \"sha256\": \"681f6ba4e9fba9a1210d66595344ca2829488891ab655cacf5fd2ce884fc13f4\",\n",
+            "      \"git_blob\": \"7857d731113fd67332f384d8a7833c5f45b3f116\"\n"
+          ]
+        },
+        {
+          "current_start": 298,
+          "current_end": 301,
+          "current_lines": [
+            "      \"bytes\": 44291,\n",
+            "      \"sha256\": \"3b336a429a8b21eb5a18b337c9592e4338e0f6880fb3790790c143886846150b\",\n",
+            "      \"git_blob\": \"8c422b4d2e77b3ee2e77dc9e0ac5255936c3db86\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 35549,\n",
+            "      \"sha256\": \"5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e\",\n",
+            "      \"git_blob\": \"f3ac5844f4da38b9fc991bc8eb5b09feb29cece9\"\n"
+          ]
+        },
+        {
+          "current_start": 304,
+          "current_end": 307,
+          "current_lines": [
+            "      \"bytes\": 18654,\n",
+            "      \"sha256\": \"14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b\",\n",
+            "      \"git_blob\": \"3dd73ee702936c4ef8802aaf782bfd034b20940a\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 18452,\n",
+            "      \"sha256\": \"5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288\",\n",
+            "      \"git_blob\": \"0e349b41e4e3c01f75dd0ac340224143d170c8fc\"\n"
+          ]
+        },
+        {
+          "current_start": 311,
+          "current_end": 313,
+          "current_lines": [
+            "      \"sha256\": \"eea04aefa9c4fef21e2617fd5e810c3caec8e0d9989b1821491cc96162898b45\",\n",
+            "      \"git_blob\": \"db4ac91bcc8713740564cf47432277c709468448\"\n"
+          ],
+          "original_lines": [
+            "      \"sha256\": \"9df61627da769d270246cc0668ac546c2a198bb13620f27d89cfe723686a3347\",\n",
+            "      \"git_blob\": \"5c8bbc2c9d2f0f984f64282e8678b778c12d9401\"\n"
+          ]
+        },
+        {
+          "current_start": 316,
+          "current_end": 319,
+          "current_lines": [
+            "      \"bytes\": 310008,\n",
+            "      \"sha256\": \"10467d104e8ce0b8d4bd03e1e3fb0e4b3126930105a6f86ba74420d17911adbb\",\n",
+            "      \"git_blob\": \"2b2a67e1b36c07111af4b695900a424ed4b30f0f\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 269374,\n",
+            "      \"sha256\": \"67ebcb8a3c7b125a290d5456c8942e61a02b56aa50928fd9c7e78832e09a2cad\",\n",
+            "      \"git_blob\": \"0b57bce6baf8515ba7ff3d4dfedb833ba049f286\"\n"
+          ]
+        },
+        {
+          "current_start": 340,
+          "current_end": 343,
+          "current_lines": [
+            "      \"bytes\": 81478,\n",
+            "      \"sha256\": \"b02f5a4ff43e2355a39d97adc89163d850b70ef22120f4d035c640e6f6d1457a\",\n",
+            "      \"git_blob\": \"c4c4f4dba87a9da92eedea614e205df8a6073a7c\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 6014,\n",
+            "      \"sha256\": \"c2c4b39425b596a1131ce5d8ee827caa30588d33d40d8227ce5decb232f69a3d\",\n",
+            "      \"git_blob\": \"f0aec750b30c5a7e85c0a78d3dea61cfc6ce8ba4\"\n"
+          ]
+        },
+        {
+          "current_start": 370,
+          "current_end": 373,
+          "current_lines": [
+            "      \"bytes\": 30729,\n",
+            "      \"sha256\": \"f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c\",\n",
+            "      \"git_blob\": \"1baddaa0e6927fc039720c4bd2ee5c5af5f15060\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 30316,\n",
+            "      \"sha256\": \"cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257\",\n",
+            "      \"git_blob\": \"2254bc916700a8dc05b00a21443c531c8178a9ca\"\n"
+          ]
+        },
+        {
+          "current_start": 376,
+          "current_end": 379,
+          "current_lines": [
+            "      \"bytes\": 12245,\n",
+            "      \"sha256\": \"701ad4d1a8331b1812ed5848fb2b8b7ba6bf690fa12c138d53af4cfbbd2fb9d4\",\n",
+            "      \"git_blob\": \"16583316cf6e4f1d65054c671824681721939b68\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 11224,\n",
+            "      \"sha256\": \"45b37a747b4ed683cd3607aa06220e1788e792c314aa639430d42d2d5b3ef6f5\",\n",
+            "      \"git_blob\": \"baba8f1e273c6a881628def9649f0ba2ef38f895\"\n"
+          ]
+        },
+        {
+          "current_start": 382,
+          "current_end": 385,
+          "current_lines": [
+            "      \"bytes\": 8967,\n",
+            "      \"sha256\": \"9383bdd38bfaaf9bfa01d05cde39ada0c35c8e1d84399167e52a45fc5552931a\",\n",
+            "      \"git_blob\": \"8cdf680d99faefbc143a01767c8ba8fbeb109834\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 4711,\n",
+            "      \"sha256\": \"8934703f5b9611467d08ba3ef8f450a2c9ffe33193978ba1d1cde77d23282172\",\n",
+            "      \"git_blob\": \"495b03002ebc20ebc2476549720ed78ac0d9504c\"\n"
+          ]
+        },
+        {
+          "current_start": 388,
+          "current_end": 391,
+          "current_lines": [
+            "      \"bytes\": 5039,\n",
+            "      \"sha256\": \"e68612f49f254b996a9a48111beaa410d9bf0cb696e59e6b314b81c5428dc6c5\",\n",
+            "      \"git_blob\": \"63bfc89aaae55a70c31372a0fda4d097d2c8dfc4\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 4899,\n",
+            "      \"sha256\": \"f66f8313024a4627acc6b72c234340f3dbdb51ab579abf3c26ac355cdf436aa4\",\n",
+            "      \"git_blob\": \"88495df0f9d81f7d18ab8409a35f6f35462c1ef1\"\n"
+          ]
+        },
+        {
+          "current_start": 394,
+          "current_end": 397,
+          "current_lines": [
+            "      \"bytes\": 14266,\n",
+            "      \"sha256\": \"7d7e9505f6cb139141dabdb03af126a468f3a3c187007c9b43c9f029a80bc8ce\",\n",
+            "      \"git_blob\": \"7ec79e771ae436315a5ae9ae973b05913c46da7d\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 13649,\n",
+            "      \"sha256\": \"8b8bcdd01341227c94ef89783f6a5f47c8e32ff6657ea85e25d61eef5bcb517c\",\n",
+            "      \"git_blob\": \"95a9ab1519b3a9a12c318cafa09641a33e1727cd\"\n"
+          ]
+        },
+        {
+          "current_start": 400,
+          "current_end": 403,
+          "current_lines": [
+            "      \"bytes\": 13926,\n",
+            "      \"sha256\": \"37407539e4fd3772c0fd10804338b187e7e98765d22a38058c746cb076f58db6\",\n",
+            "      \"git_blob\": \"88a8fd2ba497c38f6a4537c44a29f651de44ca84\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 13797,\n",
+            "      \"sha256\": \"c4601c3a4f2534c6d6a453e64423d815541e2e201cfb21262d8141fcd87b31a4\",\n",
+            "      \"git_blob\": \"253b09e56e89970189f0196ec905d7540c387594\"\n"
+          ]
+        },
+        {
+          "current_start": 406,
+          "current_end": 409,
+          "current_lines": [
+            "      \"bytes\": 4395,\n",
+            "      \"sha256\": \"ab5b3d8adf5104a9b0b03c2f11ae027b680af3c1edb71ae0e75396e0d8646a4b\",\n",
+            "      \"git_blob\": \"6b6007f6f14ab20b387b8ee4251007e58b37e4a9\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 4322,\n",
+            "      \"sha256\": \"fe26d18873ed118a213ab822021ea80f1cedf210c8b466cbe33ff7b56ce28518\",\n",
+            "      \"git_blob\": \"f4a0d25b891dc7696a5f790f2bd871a064475ca8\"\n"
+          ]
+        },
+        {
+          "current_start": 418,
+          "current_end": 421,
+          "current_lines": [
+            "      \"bytes\": 6271,\n",
+            "      \"sha256\": \"ddead03746358f04292fb9ebeb9ba60956b83f44efcb7e2800bd16b7b910fceb\",\n",
+            "      \"git_blob\": \"e58966cb604e8e8355ebb857a7d9d8ab76f40e8d\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 5463,\n",
+            "      \"sha256\": \"5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a\",\n",
+            "      \"git_blob\": \"49a0907f309fffd47bcc430f83f6b108c3d97de2\"\n"
+          ]
+        },
+        {
+          "current_start": 424,
+          "current_end": 535,
+          "current_lines": [
+            "      \"bytes\": 162176,\n",
+            "      \"sha256\": \"5e9727fc3f56d8b33a02c3613b37b2426c8bb28301edf10d5bc209d9618707dc\",\n",
+            "      \"git_blob\": \"6325b9738b5b5f2010ed6244207e3c18a21a53cd\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_arithmetic.rs\",\n",
+            "      \"bytes\": 570,\n",
+            "      \"sha256\": \"52782a060cd99fae5b79fad2ad131467bb60caa648e5c00c7be6f2d0aa33d5b3\",\n",
+            "      \"git_blob\": \"40c764ccc716316fbbb7bde6c68da9f1496832e8\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_epoch.rs\",\n",
+            "      \"bytes\": 543,\n",
+            "      \"sha256\": \"4f557a98e9104f046407c8160de9f61ea500ad9a996d6e18f54b2f8df5f9e85f\",\n",
+            "      \"git_blob\": \"17d0c1698bcb1c7cefbce167f4653ef60afb2382\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_arithmetic.rs\",\n",
+            "      \"bytes\": 4648,\n",
+            "      \"sha256\": \"7732485b17569b7b3f92ddde686416cf6e28b941a55d9e8e177a6136144fda84\",\n",
+            "      \"git_blob\": \"d216fadd51bb256241feb9c0029f511f3ed76aee\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_arithmetic_tests.rs\",\n",
+            "      \"bytes\": 3960,\n",
+            "      \"sha256\": \"eda2b4e983a8adbc79a0a41b91e9a912ff6e6a6b8c2125e564ec1762947f812e\",\n",
+            "      \"git_blob\": \"5ff0939671b4a38b5bcaf9d5a4344db2756095d2\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_epoch.rs\",\n",
+            "      \"bytes\": 7029,\n",
+            "      \"sha256\": \"030fe010e37438ad67928b09bcea66770996d367ddab8384bde78ac7257c4f1b\",\n",
+            "      \"git_blob\": \"921a381c577adedc9703771c82df22a6b9acbc9b\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_epoch_tests.rs\",\n",
+            "      \"bytes\": 4555,\n",
+            "      \"sha256\": \"6048e118e3e2218c5a9318012a29495000cff0643abb8065661cb52f0114fcf8\",\n",
+            "      \"git_blob\": \"88a3a79f251fc4c8fb923cd94d29f974b3739d80\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/timestamp_arithmetic_tests.rs\",\n",
+            "      \"bytes\": 4692,\n",
+            "      \"sha256\": \"f911204042ca9df72acb70b5749042b0b605447ded85a301afc455375c4fc800\",\n",
+            "      \"git_blob\": \"59aaf0b57f8f5ead9e99b3bdddcab8d728f7fc25\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/timestamp_epoch_tests.rs\",\n",
+            "      \"bytes\": 4691,\n",
+            "      \"sha256\": \"fd61f25343f48cdf7b3a7dffb7353274ae43a87ebc2bdf51d3dff17287c3bcff\",\n",
+            "      \"git_blob\": \"2b82f4e44c783f866938890f4964b6eea75c58ec\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_arithmetic.hepta\",\n",
+            "      \"bytes\": 19486,\n",
+            "      \"sha256\": \"236ff704a195a9893ed738c06ff84e7ae151b1df3d3c48ed6206e7cf51638121\",\n",
+            "      \"git_blob\": \"174bd5461066a44eab17bee92753dd7adcaee23a\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_epoch.hepta\",\n",
+            "      \"bytes\": 20459,\n",
+            "      \"sha256\": \"5b2ff97e52076cdfcf65c0f760767139b2de0601668479e0662593ffcfcaf086\",\n",
+            "      \"git_blob\": \"865abdcb1876bee9db24389762dc13d63441e81c\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_format.rs\",\n",
+            "      \"bytes\": 565,\n",
+            "      \"sha256\": \"c6b221c262e5b93af485ce3d01456aa8879abc26d43aef6ac7378150a47bcad1\",\n",
+            "      \"git_blob\": \"947856601f15d2d68091e6aff16d8445a096be94\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_format.rs\",\n",
+            "      \"bytes\": 11086,\n",
+            "      \"sha256\": \"fff3aeaa6c387d0fad651887cd5faa8d05862036515b2f32e3e47355a7c387da\",\n",
+            "      \"git_blob\": \"5b7cf7c16e403b27f681d7488ebfe204b2f955c4\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_format_tests.rs\",\n",
+            "      \"bytes\": 12712,\n",
+            "      \"sha256\": \"1ee84180327d0656fd7b5d04ae5fec252140ad26ff6adb1785b5800cae98c968\",\n",
+            "      \"git_blob\": \"77f6c2ae112230deaf204aea8f77ebb86b158cff\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_format.hepta\",\n",
+            "      \"bytes\": 23178,\n",
+            "      \"sha256\": \"52b7e60d48d88ca4bdbcab0df09775d6fb2e16564adaa8360edfd3bf756c01af\",\n",
+            "      \"git_blob\": \"6163f0ecdc250d0f4f90c11c56da7e27c3d7b8db\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/hia-native/src/timestamp_calendar.rs\",\n",
+            "      \"bytes\": 551,\n",
+            "      \"sha256\": \"51c9b8b3ff143a3931f03d77890f0dfbf800e27636b01583aae39edc2cfd40d8\",\n",
+            "      \"git_blob\": \"d32bdb336c3d2eb721762193e9c8a16c93245b23\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_calendar.rs\",\n",
+            "      \"bytes\": 2936,\n",
+            "      \"sha256\": \"4ac49c345aac39206a61ed0e12c2b9e256660800be29f9d4df86580b22d60eed\",\n",
+            "      \"git_blob\": \"1dc4990b37ea9f0e43146618280c371614b65c3d\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"codex-rs/utils/time/src/hia_native_timestamp_calendar_tests.rs\",\n",
+            "      \"bytes\": 4582,\n",
+            "      \"sha256\": \"11e12016ab139e46b28b3f13ec4760d4287dd44ed2d4618e93f6e49392b0d269\",\n",
+            "      \"git_blob\": \"7709d6e548aef1e2d4a4015d3647730864d13ece\"\n",
+            "    },\n",
+            "    {\n",
+            "      \"path\": \"hia/timestamp_calendar.hepta\",\n",
+            "      \"bytes\": 10828,\n",
+            "      \"sha256\": \"66fa1358cacafcbff22ca7c7c1d68197f1762180981a98a182678be0fc542a5e\",\n",
+            "      \"git_blob\": \"624913fb03af202148d6e779e37f3de21fc260b7\"\n"
+          ],
+          "original_lines": [
+            "      \"bytes\": 118143,\n",
+            "      \"sha256\": \"4ef4b85a6170a09ffa99b25f12089029cacdeac95983d29a2e5cd1de908270f4\",\n",
+            "      \"git_blob\": \"1c370bc5461eb67459bb4e80e5ef77d546a119f6\"\n"
+          ]
+        }
+      ]
+    },
+    "hia/toolchain.json": {
+      "original_sha256": "5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a",
+      "current_sha256": "ddead03746358f04292fb9ebeb9ba60956b83f44efcb7e2800bd16b7b910fceb",
+      "changes": [
+        {
+          "current_start": 173,
+          "current_end": 174,
+          "current_lines": [
+            "    \"control_cart\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 176,
+          "current_end": 177,
+          "current_lines": [
+            "    \"example_validation\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 178,
+          "current_end": 197,
+          "current_lines": [
+            "    \"model_metadata_lookup\",\n",
+            "    \"timestamp_validation\",\n",
+            "    \"neuron_f32_q24\",\n",
+            "    \"neuron_f32le_q24\",\n",
+            "    \"timestamp_arithmetic\",\n",
+            "    \"timestamp_epoch\",\n",
+            "    \"timestamp_format\",\n",
+            "    \"timestamp_calendar\",\n",
+            "    \"event_buffer_batch\",\n",
+            "    \"agentd_intuition_parity\",\n",
+            "    \"arg0_dispatch\",\n",
+            "    \"joint_action_table_owner\",\n",
+            "    \"neuron_multimodal_affine\",\n",
+            "    \"world_model_probabilities\",\n",
+            "    \"native_turn_capture_state\",\n",
+            "    \"external_system_manifest_encoding\",\n",
+            "    \"ndu_coefficient_profile\",\n",
+            "    \"knowledge_support_normalize\",\n",
+            "    \"memory_projection_digest\"\n"
+          ],
+          "original_lines": [
+            "    \"timestamp_validation\"\n"
+          ]
+        },
+        {
+          "current_start": 210,
+          "current_end": 214,
+          "current_lines": [
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
+            "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\",\n",
+            "    \"native_turn_capture_state\": \"worker-capture-state-owned-slice-extents-v1\",\n",
+            "    \"knowledge_support_normalize\": \"knowledge-support-normalize-owned-slice-extents-v1\"\n"
+          ],
+          "original_lines": [
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\"\n"
+          ]
+        }
+      ]
+    }
+  }
+}

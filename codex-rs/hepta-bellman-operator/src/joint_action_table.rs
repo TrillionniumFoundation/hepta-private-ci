@@ -1,6 +1,7 @@
 //! Complete empirical candidate tables with a whole-table structural work check.
 //! Entries remain detached estimates; no action is selected or authority granted.
 
+#[cfg(any(not(feature = "hia-native"), test))]
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
@@ -59,6 +60,7 @@ pub enum JointActionTableError {
     ActionLimit,
     DuplicateAction(String),
     Arithmetic,
+    NativeBoundary,
     WorldModel(WorldModelError),
     Entropic(JointEntropicError),
     WorkControl(WorkControlError),
@@ -79,7 +81,8 @@ impl StdError for JointActionTableError {
             Self::EmptyActions
             | Self::ActionLimit
             | Self::DuplicateAction(_)
-            | Self::Arithmetic => None,
+            | Self::Arithmetic
+            | Self::NativeBoundary => None,
         }
     }
 }
@@ -97,6 +100,35 @@ impl From<WorkControlError> for JointActionTableError {
 /// Structural units exclude cloning, provenance, and hashing costs; they are not MACs
 /// or a latency bound. Checks are cooperative and do not accumulate across table calls.
 pub fn evaluate_joint_action_table_controlled_v1(
+    model: &JointWorldModelV1,
+    state: &StableId,
+    actions: &[StableId],
+    target: &FrozenJointEntropicTargetV1,
+    control: &WorkControlV1,
+) -> Result<JointEntropicActionTableV1, JointActionTableError> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::evaluate(
+            model,
+            state,
+            actions,
+            target,
+            control,
+            codex_utils_hia_native::joint_action_table_owner,
+        )
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        evaluate_joint_action_table_rust(model, state, actions, target, control)
+    }
+}
+
+#[cfg(feature = "hia-native")]
+#[path = "joint_action_table_native.rs"]
+mod native;
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn evaluate_joint_action_table_rust(
     model: &JointWorldModelV1,
     state: &StableId,
     actions: &[StableId],
@@ -157,3 +189,7 @@ pub fn evaluate_joint_action_table_controlled_v1(
 #[cfg(test)]
 #[path = "joint_action_table_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "joint_action_table_native_tests.rs"]
+mod native_tests;

@@ -13,12 +13,15 @@ pub mod composition;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
+pub mod authored_stopping;
 pub mod final_use_authorizer;
+pub mod lattice_query;
 pub mod native_app_server;
 pub mod neuron_microbatch;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
+pub mod stopping_comparison;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
@@ -51,6 +54,7 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+#[cfg(not(feature = "hia-native"))]
 const MAX_TOKENS: u32 = 1_000_000;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -205,6 +209,7 @@ pub fn execute(
     })
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn validate(
     now_ms: u64,
     request: &InferenceRequest,
@@ -259,6 +264,16 @@ fn validate(
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn validate(
+    now_ms: u64,
+    request: &InferenceRequest,
+    lease: &AuthorityLease,
+    reservation: &Reservation,
+) -> Result<(), Error> {
+    admission_native::validate(now_ms, request, lease, reservation)
+}
+
 fn digest_receipt(
     request: &InferenceRequest,
     lease: &AuthorityLease,
@@ -298,3 +313,15 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "admission_native.rs"]
+mod admission_native;
+
+#[cfg(test)]
+#[path = "admission_original.rs"]
+mod admission_original;
+
+#[cfg(test)]
+#[path = "admission_original_tests.rs"]
+mod admission_original_tests;

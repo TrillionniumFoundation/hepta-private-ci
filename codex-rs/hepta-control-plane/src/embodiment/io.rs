@@ -76,14 +76,19 @@ impl SyntheticCartIoV1 {
         profile: CartSensorProfileV1,
         plant: CartSimulatorV1,
     ) -> Result<Self, EmbodimentIoError> {
-        if sensor_id.as_str().is_empty() || actuator_id.as_str().is_empty() {
-            return Err(EmbodimentIoError::SensorIdentityMismatch);
-        }
-        if plant.observe().generation != profile.generation
-            || plant.observe().clock != profile.clock
-            || plant.observe().synthetic_calibration != profile.synthetic_calibration
+        #[cfg(feature = "hia-native")]
+        super::cart::native::admit_io(&sensor_id, &actuator_id, profile, plant.observe())?;
+        #[cfg(not(feature = "hia-native"))]
         {
-            return Err(EmbodimentIoError::SensorIdentityMismatch);
+            if sensor_id.as_str().is_empty() || actuator_id.as_str().is_empty() {
+                return Err(EmbodimentIoError::SensorIdentityMismatch);
+            }
+            if plant.observe().generation != profile.generation
+                || plant.observe().clock != profile.clock
+                || plant.observe().synthetic_calibration != profile.synthetic_calibration
+            {
+                return Err(EmbodimentIoError::SensorIdentityMismatch);
+            }
         }
         Ok(Self {
             sensor_id,
@@ -102,15 +107,22 @@ impl SyntheticCartIoV1 {
     /// age/future checks remain explicit and testable.
     pub fn read_sensor(&self, now_tick: u64) -> Result<TypedSensorReadingV1, EmbodimentIoError> {
         let observation = self.plant.observe();
-        if now_tick > self.profile.valid_until_tick {
-            return Err(EmbodimentIoError::Cart(CartError::ExpiredCalibration));
+        #[cfg(feature = "hia-native")]
+        let payload_digest = super::cart::native::read_sensor(self.profile, observation, now_tick)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if now_tick > self.profile.valid_until_tick {
+                return Err(EmbodimentIoError::Cart(CartError::ExpiredCalibration));
+            }
+            if observation.tick > now_tick || now_tick - observation.tick > 2 {
+                return Err(EmbodimentIoError::Cart(CartError::StaleOrFutureSample));
+            }
         }
-        if observation.tick > now_tick || now_tick - observation.tick > 2 {
-            return Err(EmbodimentIoError::Cart(CartError::StaleOrFutureSample));
-        }
+        #[cfg(not(feature = "hia-native"))]
+        let payload_digest = observation.observation_digest();
         Ok(TypedSensorReadingV1 {
             sensor_id: self.sensor_id.clone(),
-            payload_digest: observation.observation_digest(),
+            payload_digest,
             observation,
             authority: AuthorityPosture::DENY_ALL,
         })
@@ -124,18 +136,29 @@ impl SyntheticCartIoV1 {
         &mut self,
         dispatch: TypedActuatorDispatchV1,
     ) -> Result<SyntheticActuatorReceiptV1, EmbodimentIoError> {
-        if dispatch.authority != AuthorityPosture::DENY_ALL {
-            return Err(EmbodimentIoError::AuthorityNotDenied);
-        }
-        if dispatch.actuator_id != self.actuator_id {
-            return Err(EmbodimentIoError::ActuatorIdentityMismatch);
+        #[cfg(feature = "hia-native")]
+        super::cart::native::admit_dispatch(&self.actuator_id, &dispatch)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if dispatch.authority != AuthorityPosture::DENY_ALL {
+                return Err(EmbodimentIoError::AuthorityNotDenied);
+            }
+            if dispatch.actuator_id != self.actuator_id {
+                return Err(EmbodimentIoError::ActuatorIdentityMismatch);
+            }
         }
         let observed_tick = dispatch.command.observed_tick;
+        #[cfg(feature = "hia-native")]
+        let (terminal_observation, terminal_payload_digest) =
+            super::cart::native::advance_with_digest(&mut self.plant, dispatch.command)?;
+        #[cfg(not(feature = "hia-native"))]
         let terminal_observation = self.plant.advance(dispatch.command)?;
+        #[cfg(not(feature = "hia-native"))]
+        let terminal_payload_digest = terminal_observation.observation_digest();
         Ok(SyntheticActuatorReceiptV1 {
             actuator_id: self.actuator_id.clone(),
             observed_tick,
-            terminal_payload_digest: terminal_observation.observation_digest(),
+            terminal_payload_digest,
             terminal_observation,
             authority: AuthorityPosture::DENY_ALL,
         })

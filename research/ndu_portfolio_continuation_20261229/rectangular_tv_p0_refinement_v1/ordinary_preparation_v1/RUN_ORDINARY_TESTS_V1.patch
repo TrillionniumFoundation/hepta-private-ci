@@ -1,0 +1,11 @@
+--- a/history/RUN_ORDINARY_TESTS_EIGHT_ORIGINAL.py
++++ b/RUN_ORDINARY_TESTS_V1.py
+@@ -121,7 +121,7 @@
+                 row = identity(path)
+                 row["path"] = prefix + "/" + path.relative_to(root).as_posix()
+                 entries.append(row)
+-    if len(entries) > 63 or sum(row["bytes"] for row in entries) > 4 << 20:
++    if len(entries) > 111 or sum(row["bytes"] for row in entries) > 4 << 20:
+         raise ValueError("ARCHIVE_INCLUSIVE_CAP")
+     manifest = raw({"originals": entries, "all_sources_retained": True,
+                     "new_application_calls_by_archive": 0})

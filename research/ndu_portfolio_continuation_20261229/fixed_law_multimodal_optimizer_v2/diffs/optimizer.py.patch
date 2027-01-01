@@ -1,0 +1,36 @@
+--- science_repo/fixed_law_categorical256_optimizer_v1/optimizer.py
++++ science_repo/fixed_law_multimodal_optimizer_v2/optimizer.py
+@@ -59,9 +59,10 @@
+     upper = max(s["upper"] for s in states)
+     if lower is not None and lower > upper:
+         raise ArithmeticError("inconsistent global objective enclosure")
+-    return dict(schema="fixed-law-categorical256-optimizer.v1", status=status,
++    return dict(schema="fixed-law-multimodal-optimizer.v2", status=status,
+         declared_input=problem.record(), task_id=problem.task_id, law_id=problem.law_id,
+-        fee_catalog_id=problem.fee_catalog_id,
++        fee_catalog_id=problem.fee_catalog_id, utility_id=problem.utility_id,
++        utility_coefficients_optimized=False,
+         selected=None if chosen is None else chosen.record(),
+         global_lower=_ratio(lower), global_upper=_ratio(upper),
+         gap=None if lower is None else _ratio(upper - lower),
+@@ -70,7 +71,7 @@
+             completed=s["completed"]) for s in states],
+         completed_points=[x.record() for x in history], completed_evaluations=len(history),
+         work=work.snapshot(), profile_words=dict(f.PROFILE_WORDS),
+-        objective_scope="DECLARED_FIXED_DAG_AND_PAID_SUPPORT_CATALOG",
++        objective_scope="DECLARED_PAIRED_DAG_AND_PAID_MODEL_BUNDLE_CATALOG",
+         information_scope=problem.information_scope, natural_calibration_error=None,
+         actual_online_planning_fee=None, actual_model_invocations=0,
+         execution_permission="DENY_ALL")
+@@ -165,8 +166,9 @@
+         work.take("point_bound_reserved", 128)
+         point = enclose(problem, support, weights, k, Arithmetic(work))
+         bound = _point_bound(point, work)
+-        result = dict(schema="fixed-law-categorical256-point.v1", point=bound.record(),
+-            declared_input=problem.record(), bound_scope="ONE_DECLARED_PAID_FACE",
++        result = dict(schema="fixed-law-multimodal-point.v2", point=bound.record(),
++            declared_input=problem.record(), bound_scope="ONE_DECLARED_PAID_MODEL_BUNDLE_FACE",
++            utility_coefficients_optimized=False,
+             profile_words=dict(f.PROFILE_WORDS), actual_online_planning_fee=None,
+             natural_calibration_error=None, execution_permission="DENY_ALL")
+         work.check()

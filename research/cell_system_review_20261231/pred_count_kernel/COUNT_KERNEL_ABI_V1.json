@@ -1,0 +1,270 @@
+{
+  "schema": "hepta.pred-observation-counts.abi-design.v1",
+  "revision": "R0",
+  "status": "authored_source_only",
+  "source": {
+    "path": "tools/hcsn/pred_observation_counts_20261231/count_step_v1.hia",
+    "git_blob": "52dc8f809d41212661585834121233205d527056",
+    "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4",
+    "bytes": 22122
+  },
+  "instruction_contract": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+    "assembly": "hia-asm.v1",
+    "core_schema": "hepta.hia.program.v9",
+    "export": "pred_count_step_v1",
+    "params": [
+      "readbuf",
+      "readbuf",
+      "mutbuf"
+    ],
+    "returns": [
+      "u32"
+    ],
+    "effects": [
+      "read",
+      "write",
+      "trap"
+    ],
+    "native_isa_design": "x86-64, SysV AMD64 borrowed-byte snapshots",
+    "actual_compiler_validation": false,
+    "actual_native_calls": 0,
+    "foreign_buffer_exports_python_tuple": "(('pred_count_step_v1', 66688),)",
+    "native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "agent_snapshot_profile": "hepta.hia.agent.borrowed-byte-snapshots.v1"
+  },
+  "state_frame": {
+    "byte_length": 66688,
+    "header_bytes": 128,
+    "count_payload_bytes": 66560,
+    "endianness": "little",
+    "sign_codes": {
+      "0": "minus",
+      "1": "plus"
+    },
+    "fields": [
+      {
+        "offset": 0,
+        "bytes": 4,
+        "name": "magic",
+        "literal_ascii": "PCT1"
+      },
+      {
+        "offset": 4,
+        "bytes": 4,
+        "name": "abi_version",
+        "type": "u32",
+        "required": 1
+      },
+      {
+        "offset": 8,
+        "bytes": 4,
+        "name": "committed",
+        "type": "u32",
+        "input_required": 1,
+        "write_phase": 0,
+        "final_success_value": 1,
+        "authority": false,
+        "atomic_publication": false
+      },
+      {
+        "offset": 12,
+        "bytes": 4,
+        "name": "completed_observations",
+        "type": "u32",
+        "valid_frame_range": [
+          0,
+          64
+        ],
+        "step_input_range": [
+          0,
+          63
+        ]
+      },
+      {
+        "offset": 16,
+        "bytes": 4,
+        "name": "count_payload_bytes",
+        "type": "u32",
+        "required": 66560
+      },
+      {
+        "offset": 20,
+        "bytes": 4,
+        "name": "max_horizon",
+        "type": "u32",
+        "required": 64
+      },
+      {
+        "offset": 24,
+        "bytes": 4,
+        "name": "sign_planes",
+        "type": "u32",
+        "required": 2
+      },
+      {
+        "offset": 28,
+        "bytes": 4,
+        "name": "counter_bits",
+        "type": "u32",
+        "required": 64
+      },
+      {
+        "offset": 32,
+        "bytes": 32,
+        "name": "reserved",
+        "required": "all zero"
+      },
+      {
+        "offset": 64,
+        "bytes": 64,
+        "name": "ordered_observations",
+        "used_prefix": "first t bytes are 0 or 1",
+        "unused_suffix": "zero"
+      },
+      {
+        "offset": 128,
+        "bytes": 66560,
+        "name": "counts",
+        "type": "8320 u64",
+        "index": "((z*64)+f)*65+c",
+        "byte_offset": "128+8*index",
+        "max_index": 8319,
+        "last_word_offset": 66680
+      }
+    ]
+  },
+  "observation_frame": {
+    "byte_length": 32,
+    "endianness": "little",
+    "fields": [
+      {
+        "offset": 0,
+        "bytes": 4,
+        "name": "magic",
+        "literal_ascii": "PCE1"
+      },
+      {
+        "offset": 4,
+        "bytes": 4,
+        "name": "abi_version",
+        "type": "u32",
+        "required": 1
+      },
+      {
+        "offset": 8,
+        "bytes": 4,
+        "name": "expected_completed_observations",
+        "type": "u32",
+        "required": "equals current t"
+      },
+      {
+        "offset": 12,
+        "bytes": 4,
+        "name": "symbol",
+        "type": "u32",
+        "allowed": [
+          0,
+          1
+        ]
+      },
+      {
+        "offset": 16,
+        "bytes": 4,
+        "name": "expected_next_cursor",
+        "type": "u32",
+        "required": "equals t+1"
+      },
+      {
+        "offset": 20,
+        "bytes": 4,
+        "name": "operation",
+        "type": "u32",
+        "required": 0,
+        "meaning": "append one real observation"
+      },
+      {
+        "offset": 24,
+        "bytes": 8,
+        "name": "reserved",
+        "required": "all zero"
+      }
+    ],
+    "does_not_encode": "trusted observation provenance, owner authorization, or a fabricated generation"
+  },
+  "numeric_domain": {
+    "genesis": "per sign only N0(z,0,0)=1; all other counts zero",
+    "first_observation": "no hazard/flip transition",
+    "active_t_ge_1": "z in 0..1, f in 0..t-1, c in 0..t",
+    "outside_active": "zero",
+    "per_sign_total_t_ge_1": "2^(t-1)",
+    "max_cell_count_decimal": "9223372036854775808",
+    "both_sign_total_at_t64_decimal": "18446744073709551616",
+    "total_check": "subtract each active u64 from a separate per-sign remaining budget; require zero",
+    "maximum_step_input_t": 63,
+    "maximum_output_t": 64,
+    "posterior_normalization": false,
+    "beta_integration": false
+  },
+  "return_contract": {
+    "abi_status_separate": true,
+    "logical_codes": {
+      "0": "candidate output complete, still requires original outer receipt and original host current-version commit",
+      "10": "extent, fixed header, or format rejection before output write",
+      "11": "cursor, observation domain, prefix, or input count-domain rejection before output write",
+      "15": "post-write arithmetic/integrity rejection; discard candidate output"
+    },
+    "traps": "no logical success; original host state is never installed",
+    "success_conjunction": [
+      "original ABI status zero",
+      "original native process/receipt has successful return with logical code zero",
+      "complete output length, metadata and original source/request binding match",
+      "committed equals one and next cursor/prefix match",
+      "original host current state/version and observation event still match"
+    ],
+    "committed_flag_alone_sufficient": false
+  },
+  "mutation_contract": {
+    "current": "read-only original snapshot",
+    "observation": "read-only",
+    "next": "distinct mutable snapshot; initial bytes may be arbitrary",
+    "prewrite_rejection": "all three snapshots unchanged; an old next.committed=1 is ignored",
+    "write_order": [
+      "clear next.committed",
+      "zero complete next frame",
+      "copy only current header ranges [0,8) and [12,128), never old committed field",
+      "write t+1 and appended observation",
+      "first-seed or two-way count transition",
+      "independently validate output count domain and separate per-sign totals",
+      "write committed=1 last and return code 0"
+    ],
+    "postwrite_failure": "next may be partial; before final commit it is marked zero. A stop during/after the final marker may leave one without a successful return, which still fails the success conjunction.",
+    "owner_commit": "not performed by this numerical kernel"
+  },
+  "sizes": {
+    "one_count_payload": 66560,
+    "two_count_payloads": 133120,
+    "two_full_state_frames": 133376,
+    "three_abi_buffers_total": 133408,
+    "extra_runtime_memory_included": false
+  },
+  "compute_counts": {
+    "full_T64_dense_additions": 349440,
+    "first_observation_seed_writes": 2,
+    "per_step_dense_additions": "4*t*(t+1) for 1<=t<=63",
+    "maximum_per_step_dense_additions": 16128,
+    "is_vm_step_bound": false
+  },
+  "qualification": {
+    "official_hia_parse": 0,
+    "core_validation": 0,
+    "compile_emissions": 0,
+    "reference_cases": 0,
+    "native_cases": 0,
+    "owner_calls": 0,
+    "model_runs": 0,
+    "weight_changes": 0,
+    "old_R1_qualification_inherited": false
+  }
+}

@@ -14,17 +14,38 @@ use tokio_util::sync::CancellationToken;
 #[path = "../native_cli.rs"]
 mod cli;
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+#[path = "../native_cli_shared_learning.rs"]
+mod shared;
+
+#[path = "../native_cli_authored.rs"]
+mod authored;
+#[path = "../native_cli_lattice.rs"]
+mod lattice;
+#[path = "../native_cli_stopping.rs"]
+mod stopping;
+
+fn main() -> anyhow::Result<()> {
+    codex_arg0::arg0_dispatch_or_else(|paths| async move {
+        run(paths).await.map_err(anyhow::Error::from_boxed)
+    })
+}
+
+async fn run(
+    paths: codex_arg0::Arg0DispatchPaths,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let options = match cli::parse(std::env::args().skip(1))? {
         cli::Invocation::Help => {
             println!(
-                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
+                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--shared-learning-config ABSOLUTE_JSON --shared-learning-config-digest HEX]\nAlternative numerical profile: --profile hcsn-lattice-query --query-config ABSOLUTE_JSON --query-config-digest HEX --state 0..8. Requires an already registered DatasetIndependent head and returns exact read-only advice.\nTwo-payload profile: --profile hcsn-stopping-comparison --query-config ABSOLUTE_JSON --query-config-digest HEX. Both registered payloads must share the exact c=1/64 objective; this returns mathematical advice only.\nDirect parameter publication: --profile hcsn-authored-publication --publication-config ABSOLUTE_JSON --publication-config-digest HEX. Requires the original Generator Decision/ACK and external signed CURRENT. Use hcsn-authored-publication-history with a historical descriptor for read-only ACK lookup; neither profile grants selection or task effects.\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
             );
             return Ok(());
         }
         cli::Invocation::Run(options) => *options,
+        cli::Invocation::Lattice(options) => return lattice::run(paths, options).await,
+        cli::Invocation::StoppingComparison(options) => return stopping::run(paths, options).await,
+        cli::Invocation::Authored(options) => return authored::run(paths, options).await,
     };
+    let shared = shared::Prepared::open(&options)?;
     let intelligence = options
         .intelligence
         .map(|binding| NativeIntelligenceRunBinding {
@@ -60,8 +81,31 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             signal.cancel();
         }
     });
-    let result = match intelligence {
-        Some(binding) => {
+    let mut daemon_error = None;
+    let result = match (shared, intelligence) {
+        (Some(prepared), Some(binding)) => {
+            match prepared
+                .run(
+                    paths,
+                    &driver,
+                    &mut control,
+                    admission,
+                    prompt,
+                    binding,
+                    &cancellation,
+                )
+                .await
+            {
+                Ok(finished) => {
+                    eprintln!("learning capture: {:?}", finished.run.capture);
+                    daemon_error = finished.daemon_error;
+                    Ok(finished.run.output)
+                }
+                Err(error) => Err(error),
+            }
+        }
+        (Some(_), None) => Err("shared learning requires a complete intelligence handoff".into()),
+        (None, Some(binding)) => {
             driver
                 .run_intelligence(
                     &mut control,
@@ -73,7 +117,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 )
                 .await
         }
-        None => {
+        (None, None) => {
             driver
                 .run(
                     &mut control,
@@ -88,6 +132,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     signal_task.abort();
     let output = result?;
     println!("{}", serde_json::to_string(&output)?);
+    if let Some(error) = daemon_error {
+        return Err(format!("Agentd stopped with an owner error after the worker result; durable journals retained: {error}").into());
+    }
     if !output.terminal_observed {
         return Err("model outcome is indeterminate; this request was not replayed".into());
     }

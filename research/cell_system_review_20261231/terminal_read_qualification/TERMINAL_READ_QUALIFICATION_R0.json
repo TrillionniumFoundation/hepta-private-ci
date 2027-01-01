@@ -1,0 +1,435 @@
+{
+  "schema": "hepta.native-terminal-read.scoped-qualification.public.v1",
+  "accepted": true,
+  "scope": "original-owner terminal read view, full selected infer-core library tests, and two source-built-Codex Agentd capture integrations",
+  "source": {
+    "frozen_source_git_blob": "338df50175d7b2118f26f8c48e97c5d3a11520ac",
+    "protocol_git_blob": "d1cec3972d7f0ca0b4316e9f4e22292658c0935f",
+    "protocol_sha256": "57b6f50d4d669032692ef998a9aebe915f74026f207891f57486363e34ec3127",
+    "runner_sha256": "e3831967a709f6d03c57abf608001777f114b954e4dc6ade18b46ae2745aedba",
+    "original_workspace_head": "9e729709548e47714dac2fb6bd0cd24b0893f2f8",
+    "retained_stage_index_git_blob": "064e720d6c5b09beced4d1a659e1eec18e4b57af",
+    "original_workspace_inventory_sha256": "fcd28949a6421f6f9e9828449bda91fdbb9b908ae586ee6b1003ebc3e282a5c4",
+    "original_workspace_entries": 10807,
+    "original_workspace_after_sha256": "fcd28949a6421f6f9e9828449bda91fdbb9b908ae586ee6b1003ebc3e282a5c4",
+    "tested_inventory_sha256": "1e7425454365a68d1e496154b4a88584a0817f4b0cb072f1da9dae2bcfae8752",
+    "final_inventory_sha256": "1e7425454365a68d1e496154b4a88584a0817f4b0cb072f1da9dae2bcfae8752",
+    "final_sources": [
+      {
+        "bytes": 32082,
+        "git_blob": "8bcd5fdf05a91519b15620c19670108200321297",
+        "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+        "sha256": "1f7f2942db39021eb9cfa41a3d584ddfd2da9125e3811e86a0824d55aebddf9c"
+      },
+      {
+        "bytes": 3075,
+        "git_blob": "e82f2059205e10d156294393195fc56fa03282b7",
+        "path": "codex-rs/hepta-infer-core/src/native_terminal_read.rs",
+        "sha256": "e503e2603f497bf36e6eec1dda7db48840c87578c0fb0be71fcbc1304d4efa2a"
+      },
+      {
+        "bytes": 14965,
+        "git_blob": "deb570ff58e8614bc47d7dfc8994369628c363db",
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+        "sha256": "367a98e5e949fce8760b2079a55018d8692ca4f928eb776a60d2881bba343dff"
+      },
+      {
+        "bytes": 15020,
+        "git_blob": "55bc66bbbe596fd483929f5c1f3771610ceac1c3",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+        "sha256": "8b75a48550aacb22bac3e5a19d3c1958b9866bcd0729d1ef4239020a5d447b6b"
+      },
+      {
+        "bytes": 12042,
+        "git_blob": "436ad69961e1988c59a4e4c930d4b5a0ffc9c010",
+        "path": "codex-rs/hepta-infer-core/src/native_terminal_read_tests.rs",
+        "sha256": "32e760d9c464c53bad6712e09fd5dc8f960efdbe94db5ebd6920174697235c92"
+      }
+    ]
+  },
+  "execution": {
+    "actual_outer_exit": 0,
+    "actual_runtime_state": "succeeded",
+    "runtime_output_complete": true,
+    "runtime_output_durable": true,
+    "retries": 0,
+    "outer_recorded_seconds": 1086.0183236671146,
+    "maximum_wall_seconds": 7200,
+    "maximum_log_bytes": 16777216,
+    "stored_log_bytes": 261317,
+    "build_output_initial_state": "fresh empty directory",
+    "phases": [
+      {
+        "label": "copy_source",
+        "exit_code": 0,
+        "elapsed_seconds": 0.9760453749913722,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "argv": [
+          "cp",
+          "-cR",
+          "original-source",
+          "isolated-source"
+        ]
+      },
+      {
+        "label": "fmt_before",
+        "exit_code": 0,
+        "elapsed_seconds": 2.274928792146966,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "argv": [
+          "just",
+          "fmt"
+        ]
+      },
+      {
+        "label": "core_test",
+        "exit_code": 0,
+        "elapsed_seconds": 41.12659462494776,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 20716,
+          "sha256": "d46fa92f4094fedb3eeecc8ca06abceafe4f5ee89d87a3cd7e885f9acb27d074"
+        },
+        "argv": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-infer-core",
+          "--lib",
+          "--locked",
+          "--offline",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0"
+        ]
+      },
+      {
+        "label": "build_codex",
+        "exit_code": 0,
+        "elapsed_seconds": 515.1405092920177,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 82171,
+          "sha256": "6e2b5d38d81b2f4d0038df6d9fa4cac5250c4e5f97e9ed236f9257b2c7b83a56"
+        },
+        "argv": [
+          "cargo",
+          "build",
+          "-p",
+          "codex-cli",
+          "--bin",
+          "codex",
+          "--locked",
+          "--offline"
+        ]
+      },
+      {
+        "label": "capture_test",
+        "exit_code": 0,
+        "elapsed_seconds": 299.7873265000526,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 74561,
+          "sha256": "6a342af45b35764049638100b5c9f011b6056d3f1e63253aab8dc802174876e1"
+        },
+        "argv": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "native_terminal_capture_durable_driver",
+          "--test",
+          "native_terminal_capture_durable_history",
+          "--locked",
+          "--offline",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0"
+        ]
+      },
+      {
+        "label": "fix",
+        "exit_code": 0,
+        "elapsed_seconds": 215.56385620799847,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 83869,
+          "sha256": "10476c9b42fcc139449715fb4a373be9f83b49d4b9640c342149ddd4f5d67e42"
+        },
+        "argv": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--locked",
+          "--offline"
+        ]
+      },
+      {
+        "label": "fmt_after",
+        "exit_code": 0,
+        "elapsed_seconds": 1.1919022500514984,
+        "output_complete": true,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "argv": [
+          "just",
+          "fmt"
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "core": {
+      "junit_bytes": 25193,
+      "junit_saved_name": "core_test.junit.xml",
+      "junit_sha256": "53d81fb2fed9cdc8980d9e7473422244214b86a4c8dcad7d929784b05acd051a",
+      "passed": 122,
+      "raw_filtered_skip_count_is_not_selected_skip": true,
+      "selected_skipped": 0,
+      "summary_lines": [
+        "     Summary [  25.589s] 122 tests run: 122 passed, 1 skipped"
+      ],
+      "test_names": [
+        "codex-hepta-infer-core::cell_batch::tests::queue_is_bounded_and_round_robin_fair",
+        "codex-hepta-infer-core::cell_batch::tests::feature_and_activation_batches_preserve_generation",
+        "codex-hepta-infer-core::cell_batch::tests::shared_snapshot_is_reused_by_multiple_heads",
+        "codex-hepta-infer-core::cell_batch::tests::queue_releases_idle_scope_metadata_and_reuses_retired_scopes",
+        "codex-hepta-infer-core::cell_batch::tests::state_migration_is_exact_successor_only",
+        "codex-hepta-infer-core::cell_batch::tests::zero_delta_preserves_the_no_update_baseline",
+        "codex-hepta-infer-core::cell_worker::tests::batch_digest_separates_identity_field_boundaries",
+        "codex-hepta-infer-core::cell_worker::tests::batch_digest_binds_every_request_field_and_ordered_membership",
+        "codex-hepta-infer-core::cell_worker::tests::cache_cutover_keeps_monotone_floor_across_scopes_and_eviction",
+        "codex-hepta-infer-core::cell_worker::tests::cache_rejects_same_generation_equivocation_and_older_rewrites",
+        "codex-hepta-infer-core::cell_worker::tests::cache_watermark_spans_different_encoder_and_input_keys_within_scope",
+        "codex-hepta-infer-core::cell_worker::tests::compatible_model_index_is_stable",
+        "codex-hepta-infer-core::cell_worker::tests::new_scope_generation_fences_reads_of_stale_encoder_keys",
+        "codex-hepta-infer-core::cell_worker::tests::router_bounds_raw_input_before_sort_and_deduplication",
+        "codex-hepta-infer-core::cell_worker::tests::router_is_deterministic_and_sorted",
+        "codex-hepta-infer-core::cell_worker::tests::retired_model_and_cell_eviction_are_idempotent",
+        "codex-hepta-infer-core::cell_worker::tests::scoped_cutover_of_empty_scope_fences_old_reinsertion",
+        "codex-hepta-infer-core::cell_worker::tests::scoped_feature_cache_cutover_preserves_unrelated_scopes",
+        "codex-hepta-infer-core::cell_worker::tests::shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads",
+        "codex-hepta-infer-core::cell_worker::tests::shared_pool_reports_group_and_drop_metrics",
+        "codex-hepta-infer-core::cell_worker::tests::stale_feature_generation_is_not_readable",
+        "codex-hepta-infer-core::cell_worker::tests::shared_worker_prioritizes_deferred_generation_after_a_full_batch",
+        "codex-hepta-infer-core::cell_worker::tests::worker_microbatch_limit_matches_immutable_feature_batch",
+        "codex-hepta-infer-core::durable_control::capture::tests::exact_retries_are_read_only_and_conflicting_attempts_are_rejected",
+        "codex-hepta-infer-core::durable_control::capture::tests::identity_drift_and_nonterminal_records_cannot_start_capture",
+        "codex-hepta-infer-core::durable_control::capture::tests::oversized_invalid_and_wrong_attempt_responses_never_append",
+        "codex-hepta-infer-core::durable_control::capture::tests::pending_and_response_survive_reopen_without_mutating_physical_work",
+        "codex-hepta-infer-core::durable_control::capture::tests::pending_captures_keep_space_for_their_own_responses",
+        "codex-hepta-infer-core::durable_control::capture::tests::replay_rejects_changed_response_bytes_and_unknown_fields",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_borrows_exact_original_without_capture_or_writes",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_poison_fences_existing_and_missing_until_explicit_reopen",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_keeps_failed_cancelled_and_lost_authority_facts",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_preserves_exact_request_capture_after_later_independent_terminal",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_preserves_pending_and_response_across_original_file_reopen",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_slot",
+        "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_rejects_old_capture_after_real_usage_revision_without_repair",
+        "codex-hepta-infer-core::durable_control::capture::tests::uncertain_append_poison_fences_both_query_and_further_capture",
+        "codex-hepta-infer-core::durable_control::native::tests::codex_bound_terminal_requires_adapter_correlation_witness",
+        "codex-hepta-infer-core::durable_control::native::tests::cancellation_intent_and_terminal_failure_do_not_invent_zero_usage",
+        "codex-hepta-infer-core::durable_control::native::tests::completed_owner_ready_without_codex_witness_is_not_success",
+        "codex-hepta-infer-core::durable_control::native::tests::duplicate_reopen_preserves_exact_binding_and_reserves_only_once",
+        "codex-hepta-infer-core::durable_control::native::tests::completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_success",
+        "codex-hepta-infer-core::durable_control::native::tests::explicit_dispatch_rejection_releases_without_claiming_provider_terminal",
+        "codex-hepta-infer-core::durable_control::native::tests::generic_dispatch_rejection_holds_slot_when_pre_admission_is_not_proven",
+        "codex-hepta-infer-core::durable_control::native::tests::historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_success",
+        "codex-hepta-infer-core::durable_control::native::tests::late_completed_releases_slot_without_erasing_authority_loss",
+        "codex-hepta-infer-core::durable_control::native::tests::legacy_journal_completion_without_authority_cannot_be_replayed_as_success",
+        "codex-hepta-infer-core::durable_control::native::tests::lost_pre_effect_abort_token_becomes_reconcile_only_on_reopen",
+        "codex-hepta-infer-core::durable_control::native::tests::missing_terminal_usage_can_be_completed_without_changing_the_outcome",
+        "codex-hepta-infer-core::durable_control::native::tests::native_incremental_slot_counter_replays_across_many_released_records",
+        "codex-hepta-infer-core::durable_control::native::tests::one_shot_pre_effect_abort_releases_only_the_live_write_ahead",
+        "codex-hepta-infer-core::durable_control::native::tests::oversized_and_incomplete_lines_are_rejected_without_truncation",
+        "codex-hepta-infer-core::durable_control::native::tests::post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal",
+        "codex-hepta-infer-core::durable_control::native::tests::pre_dispatch_stop_releases_without_claiming_provider_terminal",
+        "codex-hepta-infer-core::durable_control::native::tests::unknown_execution_holds_slot_and_late_terminal_settles_real_usage",
+        "codex-hepta-infer-core::durable_control::neuron::tests::cold_replay_rebuilds_the_receipt_and_rejects_a_changed_digest_or_partial_tail",
+        "codex-hepta-infer-core::durable_control::neuron::tests::existing_journal_reopens_exact_full_numeric_receipt_without_changing_reservation",
+        "codex-hepta-infer-core::durable_control::neuron::tests::failed_real_file_write_poison_fences_readback_until_reopen",
+        "codex-hepta-infer-core::durable_control::neuron::tests::mismatched_binding_or_actual_output_fails_before_append",
+        "codex-hepta-infer-core::durable_control::native::tests::journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes",
+        "codex-hepta-infer-core::durable_control::neuron::tests::pending_reopen_and_changed_identity_cannot_create_a_second_intent",
+        "codex-hepta-infer-core::durable_control::tests::cancellation_after_assignment_waits_for_observation_and_accounts_usage",
+        "codex-hepta-infer-core::durable_control::tests::invalid_event_is_rejected_before_append",
+        "codex-hepta-infer-core::durable_control::tests::missing_terminal_observation_becomes_indeterminate",
+        "codex-hepta-infer-core::durable_control::tests::one_writer_is_held_until_owner_drop",
+        "codex-hepta-infer-core::durable_control::tests::reopens_exact_committed_state",
+        "codex-hepta-infer-core::neuron_feature::tests::borrowed_and_owned_receipts_are_bitwise_equivalent_for_terminal_states",
+        "codex-hepta-infer-core::neuron_feature::tests::borrowed_q24_request_enforces_same_512_dimension_and_numeric_limits",
+        "codex-hepta-infer-core::neuron_feature::tests::non_success_status_cannot_smuggle_numerical_output",
+        "codex-hepta-infer-core::neuron_feature::tests::runtime_tuple_or_output_identity_drift_is_rejected",
+        "codex-hepta-infer-core::neuron_feature::tests::successful_receipt_binds_request_runtime_output_and_denies_authority",
+        "codex-hepta-infer-core::pinned_projection_v1::tests::full_768_wide_source_is_explicitly_projected_and_reused",
+        "codex-hepta-infer-core::pinned_projection_v1::tests::projection_weights_change_the_selected_preprocessor_identity",
+        "codex-hepta-infer-core::pinned_projection_v1::tests::rejects_implicit_truncation_and_wrong_model_pins",
+        "codex-hepta-infer-core::pinned_projection_v1::tests::rejects_saturation_and_invalid_tensors_before_cache_mutation",
+        "codex-hepta-infer-core::pinned_projection_v1::tests::rounding_is_ties_to_even_for_both_signs",
+        "codex-hepta-infer-core::sequence_feature_v3::tests::epoch_fence_and_capacity_cannot_evict_live_foreign_scope",
+        "codex-hepta-infer-core::sequence_feature_v3::tests::immutable_shared_rows_are_reused_in_scope_only",
+        "codex-hepta-infer-core::sequence_feature_v3::tests::malformed_padding_and_temporal_regression_reject_before_caching",
+        "codex-hepta-infer-core::sequence_feature_v3::tests::reordered_values_or_coordinates_change_content_digest",
+        "codex-hepta-infer-core::sequence_feature_v3::tests::stale_expected_hash_cannot_resolve_replaced_expired_evidence",
+        "codex-hepta-infer-core::sequence_feature_v3::tests::tokenizer_adapter_modality_and_source_bind_identity",
+        "codex-hepta-infer-core::shared_feature_snapshot::tests::borrowed_view_matches_legacy_v1_digest_without_new_vector",
+        "codex-hepta-infer-core::shared_feature_snapshot::tests::cannot_borrow_for_wrong_encoder_generation_or_bad_output_size",
+        "codex-hepta-infer-core::shared_feature_snapshot::tests::multiple_cells_share_exact_same_immutable_allocation",
+        "codex-hepta-infer-core::shared_feature_snapshot::tests::payload_and_provenance_change_snapshot_identity",
+        "codex-hepta-infer-core::shared_feature_snapshot::tests::rejects_missing_provenance_zero_fence_and_bad_q24",
+        "codex-hepta-infer-core::shared_feature_snapshot::tests::scope_generation_fence_or_encoder_replacement_blocks_reuse",
+        "codex-hepta-infer-core::shared_feature_v2::tests::capacity_bounds_and_q24_validation_fail_closed",
+        "codex-hepta-infer-core::shared_feature_v2::tests::exhausted_fence_capacity_seals_future_cache_access",
+        "codex-hepta-infer-core::shared_feature_v2::tests::expired_capacity_is_reclaimed_without_evicting_live_entries",
+        "codex-hepta-infer-core::shared_feature_v2::tests::expired_identity_can_be_readmitted_without_mutating_old_readers",
+        "codex-hepta-infer-core::shared_feature_v2::tests::feature_digest_binds_shape_order_and_q24_values",
+        "codex-hepta-infer-core::shared_feature_v2::tests::four_thousand_ninety_six_logical_readers_share_one_feature_allocation",
+        "codex-hepta-infer-core::shared_feature_v2::tests::generation_and_epoch_fences_invalidate_only_target_scope",
+        "codex-hepta-infer-core::shared_feature_v2::tests::isolation_preprocessing_and_source_frontier_each_change_cache_identity",
+        "codex-hepta-infer-core::shared_feature_v2::tests::late_producer_cannot_reinsert_a_revoked_epoch",
+        "codex-hepta-infer-core::shared_feature_v2::tests::late_producer_cannot_rollback_a_generation_fence",
+        "codex-hepta-infer-core::shared_feature_v2::tests::never_replace_cached_identity_with_different_bytes_or_expiry",
+        "codex-hepta-infer-core::shared_feature_v2::tests::revoked_feature_buffer_remains_charged_until_the_last_reader_drops",
+        "codex-hepta-infer-core::shared_feature_v2::tests::shared_immutable_buffer_is_reused_without_scope_alias",
+        "codex-hepta-infer-core::stem_feature_binding::tests::borrowed_view_fails_closed_on_payload_or_selected_head_drift",
+        "codex-hepta-infer-core::stem_feature_binding::tests::borrowed_view_still_rejects_principal_epoch_lease_and_revoke_mismatch",
+        "codex-hepta-infer-core::stem_feature_binding::tests::borrowed_views_reuse_exact_q24_allocation_and_preserve_owned_v1_digest",
+        "codex-hepta-infer-core::stem_feature_binding::tests::builds_only_denied_authority_and_exact_existing_neuron_request",
+        "codex-hepta-infer-core::stem_feature_binding::tests::cached_source_and_pipeline_digests_match_direct_for_4096_logical_heads",
+        "codex-hepta-infer-core::stem_feature_binding::tests::cached_source_identity_cannot_make_changed_head_or_epoch_valid",
+        "codex-hepta-infer-core::stem_feature_binding::tests::exact_q24_width_and_bytes_must_match_feature_ref",
+        "codex-hepta-infer-core::stem_feature_binding::tests::final_owned_conversion_refreshes_lease_epoch_and_head_identity",
+        "codex-hepta-infer-core::stem_feature_binding::tests::head_cannot_rebind_to_another_stem_or_feature_projection",
+        "codex-hepta-infer-core::stem_feature_binding::tests::immutable_512d_buffer_and_mutable_slice_borrow_agree_on_v1_identity",
+        "codex-hepta-infer-core::stem_feature_binding::tests::immutable_buffer_does_not_bypass_fresh_principal_or_lease",
+        "codex-hepta-infer-core::stem_feature_binding::tests::immutable_owned_boundary_keeps_same_v1_digest_after_fresh_claim",
+        "codex-hepta-infer-core::stem_feature_binding::tests::rejects_invalid_width_before_serializing_the_pipeline_digest",
+        "codex-hepta-infer-core::stem_feature_binding::tests::shared_buffer_fails_closed_on_digest_and_stale_owner_context",
+        "codex-hepta-infer-core::stem_feature_binding::tests::shared_stem_buffer_reuses_one_allocation_and_original_access_checks",
+        "codex-hepta-infer-core::stem_feature_binding::tests::stale_scope_principal_generation_epoch_or_lease_fails_closed",
+        "codex-hepta-infer-core::tests::completion_requires_reservation",
+        "codex-hepta-infer-core::tests::conflicting_identity_is_rejected",
+        "codex-hepta-infer-core::tests::request_lifecycle_is_fenced_and_authority_free",
+        "codex-hepta-infer-core::tests::stale_digest_cannot_reserve",
+        "codex-hepta-infer-core::durable_control::neuron::tests::pending_receipt_budget_is_protected_from_other_appends_and_released_by_result"
+      ],
+      "tests": 122,
+      "uuid": "10fa8a27-cdc8-465e-8d12-8e875efdf574"
+    },
+    "capture": {
+      "junit_bytes": 983,
+      "junit_saved_name": "capture_test.junit.xml",
+      "junit_sha256": "d7dbf423774a35f31c14d52465fec1a56c5092462cb26f2a65603af9fa94fdb0",
+      "passed": 2,
+      "raw_filtered_skip_count_is_not_selected_skip": true,
+      "selected_skipped": 0,
+      "summary_lines": [
+        "     Summary [   2.083s] 2 tests run: 2 passed, 0 skipped"
+      ],
+      "test_names": [
+        "codex-hepta-agentd::native_terminal_capture_durable_history::cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+        "codex-hepta-agentd::native_terminal_capture_durable_driver::actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends"
+      ],
+      "tests": 2,
+      "uuid": "af9ffe4c-4fd8-4d55-bbaf-c29e303cb24b"
+    },
+    "raw_core_summary_skipped": 1,
+    "raw_capture_summary_skipped": 0,
+    "default_ignored_case": {
+      "excerpt": "#[ignore = \"explicit bounded real-filesystem history measurement\"]\nfn bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve() {\n    let nonce = SystemTime::now()\n        .duration_since(SystemTime::UNIX_EPOCH)\n        .expect(\"clock\")\n        .as_nanos();\n    let directory = JournalDirectory(std::env::temp_dir().join(format!(\n        \"hepta-infer-history-{}-{nonce}\",\n        std::process::id()",
+      "line": 24,
+      "path": "codex-rs/hepta-infer-core/src/durable_history_tests.rs"
+    },
+    "new_test_runs_after_fix": 0
+  },
+  "format_and_fix": {
+    "initial_format_changed_paths": [
+      "codex-rs/hepta-infer-core/src/native_terminal_read.rs",
+      "codex-rs/hepta-infer-core/src/native_terminal_read_tests.rs"
+    ],
+    "initial_format_diff_sha256": "788b4671934dc68d496118a552f73edd66a46e931d014c28199271fcbf399029",
+    "initial_format_diff_bytes": 11281,
+    "fix_changed_paths": [],
+    "final_changed_paths_from_tested": [],
+    "final_matches_tested_input": true
+  },
+  "cli": {
+    "bytes": 610724024,
+    "relative_path": "cargo-out/debug/codex",
+    "sha256": "9c5e410103a34dd8a19f2e34bdd8d5cddb2d25596cf4107efe60fe75f5d34537",
+    "source_inventory_sha256": "1e7425454365a68d1e496154b4a88584a0817f4b0cb072f1da9dae2bcfae8752",
+    "post_run_readonly_bytes": 610724024,
+    "post_run_readonly_sha256": "9c5e410103a34dd8a19f2e34bdd8d5cddb2d25596cf4107efe60fe75f5d34537",
+    "full_executable_in_raw_zip": false,
+    "post_run_regular_file_bytes_and_sha256_match": true
+  },
+  "independent_readback": {
+    "source_files": 5,
+    "all_file_sha256_and_git_blobs_match": true,
+    "core_junit_cases": 122,
+    "core_pass_log_lines": 122,
+    "capture_junit_cases": 2,
+    "all_7_new_core_tests_present_once": true,
+    "all_2_capture_targets_present_once": true,
+    "junit_cases_have_no_failure_error_or_skip": true,
+    "new_rust_executions": 0
+  },
+  "raw_evidence": {
+    "outer_terminal_bytes": 26187,
+    "outer_terminal_sha256": "ec5af843f773f2e0722f9d51817e5ef856b9263b320bc595d6463b7e65e66b5d",
+    "core_junit_sha256": "53d81fb2fed9cdc8980d9e7473422244214b86a4c8dcad7d929784b05acd051a",
+    "capture_junit_sha256": "d7dbf423774a35f31c14d52465fec1a56c5092462cb26f2a65603af9fa94fdb0"
+  },
+  "science_jobs": 0,
+  "external_provider_jobs": 0,
+  "limitations": [
+    "The original core nextest Summary contains one skipped existing explicit history measurement; 122 selected cases and all seven new tests passed. This is not a claim of zero skips across the whole crate.",
+    "The two integration fixtures use the actual source-built Codex binary with their existing local test transport; no external model/provider qualification is claimed.",
+    "This run uses the retained 9e729-plus-stage composition, not a clean current-main integration.",
+    "The executable identity was read before integration and independently rehashed after completion; the 610724024-byte executable is retained at the remote run and is not copied into the small raw evidence ZIP."
+  ]
+}

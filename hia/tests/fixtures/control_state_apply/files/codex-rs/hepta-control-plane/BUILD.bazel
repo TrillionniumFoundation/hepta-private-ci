@@ -1,0 +1,25 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "hepta-control-plane",
+    compile_data = [
+        "//hia:control_prepare_plan_original_fixture",
+        "//hia:control_ndu_binding_original_fixture",
+        "//hia:control_collect_snapshot_original_fixture",
+        "//hia:control_grant_requests_original_fixture",
+    ],
+    crate_name = "codex_hepta_control_plane",
+)
+
+# Bounded simulator executable; no hardware or external-effect authority.
+rust_binary(
+    name = "cart_closed_loop",
+    srcs = ["examples/cart_closed_loop.rs"],
+    crate_name = "cart_closed_loop",
+    edition = "2024",
+    deps = [
+        ":hepta-control-plane",
+        "//codex-rs/hepta-types",
+    ],
+)

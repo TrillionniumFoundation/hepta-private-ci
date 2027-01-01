@@ -229,3 +229,112 @@ fn configured_empty_objective_owner_never_backfills_a_historical_source() {
     );
     assert!(owner.with_objective_input_owner(objective_owner).is_err());
 }
+
+#[test]
+fn source_payload_is_charged_on_commit_and_released_on_take() {
+    let config = config();
+    let (binding, handoff, ack) = intelligence();
+    let (mut first, output) = pending();
+    let (_directory, control, dispatch) = journal(Some(output.clone()));
+    first.intelligence_source = Some(
+        PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+    );
+    let probe = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+    probe.publish(&config, "message-a", first, &control).unwrap();
+    let captured = probe.get("message-a").unwrap().unwrap();
+    let retained = captured.request_payload().len()
+        + captured.terminal_payload().len()
+        + captured.output_payload().len()
+        + captured.intelligence_source().unwrap().payload().len();
+    let bounded = NativeTurnObservationOwnerV1::new(
+        config.agent_id.clone(),
+        config.generation,
+        config.model.clone(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 2,
+            maximum_payload_bytes: 2 * retained - 1,
+        },
+    ).unwrap();
+    for expected_refusals in [0, 1] {
+        let (mut next, _) = pending();
+        next.intelligence_source = Some(
+            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+        );
+        bounded.publish(&config, "message-a", next, &control).unwrap();
+        assert_eq!(bounded.capacity_refusals().unwrap(), expected_refusals);
+    }
+    let outside = bounded.take("message-a").unwrap().unwrap();
+    let (mut next, _) = pending();
+    next.intelligence_source = Some(
+        PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+    );
+    bounded.publish(&config, "message-a", next, &control).unwrap();
+    assert_eq!(bounded.capacity_refusals().unwrap(), 1);
+    assert_eq!(
+        bounded.get("message-a").unwrap().unwrap().intelligence_source(),
+        outside.intelligence_source(),
+    );
+}
+
+#[test]
+fn replay_with_same_legacy_payloads_rejects_changed_or_missing_source() {
+    let config = config();
+    let owner = NativeTurnObservationOwnerV1::new(
+        config.agent_id.clone(),
+        config.generation,
+        config.model.clone(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 2,
+            maximum_payload_bytes: 1024 * 1024,
+        },
+    ).unwrap();
+    let (binding, handoff, ack) = intelligence();
+    let (mut first, output) = pending();
+    let (_directory, control, dispatch) = journal(Some(output));
+    first.intelligence_source = Some(
+        PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+    );
+    owner.publish(&config, "message-a", first, &control).unwrap();
+    let before = owner.get("message-a").unwrap().unwrap();
+    for with_changed_source in [false, true] {
+        let (mut replay, _) = pending();
+        if with_changed_source {
+            let mut changed_ack = ack.clone();
+            changed_ack.fence_digest = Digest32::of_bytes(b"changed source fence").to_string();
+            replay.intelligence_source = Some(
+                PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &changed_ack).unwrap(),
+            );
+        }
+        assert!(owner.publish(&config, "message-a", replay, &control).is_err());
+        let after = owner.get("message-a").unwrap().unwrap();
+        assert_eq!(after.intelligence_source(), before.intelligence_source());
+        assert_eq!(after.output_payload().as_ptr(), before.output_payload().as_ptr());
+    }
+    assert_eq!(owner.capacity_refusals().unwrap(), 0);
+}
+
+#[test]
+fn objective_attachment_checks_actual_live_records_after_take() {
+    let objective_owner = Arc::new(
+        codex_hepta_agentd::AgentdObjectiveInputOwnerV1::new(
+            config().agent_id,
+            config().generation,
+            codex_hepta_agentd::ObjectiveInputCapacityV1 {
+                maximum_records: 1,
+                maximum_objective_bytes: 1024 * 1024,
+            },
+        ).unwrap(),
+    );
+    let populated = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+    let (pending, output) = pending();
+    let (_directory, control, _) = journal(Some(output));
+    populated.publish(&config(), "message-a", pending, &control).unwrap();
+    assert!(populated.with_objective_input_owner(Arc::clone(&objective_owner)).is_err());
+    let drained = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+    let (pending, _) = self::pending();
+    drained.publish(&config(), "message-a", pending, &control).unwrap();
+    let outside = drained.take("message-a").unwrap().unwrap();
+    let attached = drained.with_objective_input_owner(objective_owner).unwrap();
+    assert!(attached.get("message-a").unwrap().is_none());
+    assert!(!outside.output_payload().is_empty());
+}

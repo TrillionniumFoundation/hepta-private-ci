@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.scoped-lint.format-continuation-r0.plan.v1",
+  "status": "source_frozen_pre_execution",
+  "input": {
+    "source": "the existing isolated failed scoped-lint candidate workspace",
+    "original_base_inventory_sha256": "fcd28949a6421f6f9e9828449bda91fdbb9b908ae586ee6b1003ebc3e282a5c4",
+    "tested_source_capsule_git_blob": "886dba204fd95b4aaaa4cbe6e2563c05167a2453",
+    "prior_fix_terminal_sha256": "7fe737cf60fc8b8ee41b983a82a0c845c38cf2989b07b5ed037be414f14fd3e3",
+    "prior_fix_exit": 0,
+    "prior_outer_exit": 1,
+    "files": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "bytes": 15773,
+        "sha256": "6af703d81ee1cf34ced38e2972d5087c858b34247bbad84ccde08e91442c320e"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+        "bytes": 4212,
+        "sha256": "b3ec4a496f96801b2cb6868c0aa7ebf7c8cdc4fa4b3d221c7a68be6ad5fe9265"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/config.rs",
+        "bytes": 28476,
+        "sha256": "2083a001285957c01d5eff772036978e6c902047e1dd82a1b5f721a595486ef1"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+        "bytes": 8822,
+        "sha256": "c64fdd6e20c6c49f84ec61b198a7b94cc60e4c0f65c5f829e063e77db67464c6"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+        "bytes": 7431,
+        "sha256": "22d9cd46d2090e2952742b79bc06fec565a592b4eb83287da614e490239b9aad"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_test_support.rs",
+        "bytes": 7417,
+        "sha256": "23376913cdf59fab65a8cde4337ef3003df40e1bdb1940318232caadcdb1a630"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs",
+        "bytes": 14741,
+        "sha256": "80fbb32571131fb3f639bec091b4cf010383f4a4b079f4aa4582a3fc95c6a5c6"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "bytes": 18663,
+        "sha256": "4a0a9b58be5eaec360273db4c1446f11f3ce8743f5430de9fe84bb07f3c7ad4c"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+        "bytes": 15343,
+        "sha256": "f7891ac05f95dba27f189b9bd9d3be89439d4531703c00eebb8a0b7ce14685eb"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_tests.rs",
+        "bytes": 9634,
+        "sha256": "a8b4205678b353b999ca5328cedbb0f619a9c38927fcc561e123e55d2d5fbce8"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+        "bytes": 8460,
+        "sha256": "f314e52e1fa33727050f06f69337218669cd2a9b9b34f2710fbac0e10bac4379"
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+        "bytes": 48585,
+        "sha256": "d4fd158d8638660665da219eead315c187acd5269fc0a35f57efc16634290b5b"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+        "bytes": 13425,
+        "sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df"
+      }
+    ]
+  },
+  "execution": {
+    "argv": [
+      "just",
+      "fmt"
+    ],
+    "root": "new create-only format_continuation_r0 below the existing isolated lint run",
+    "environment": {
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "RUSTUP_AUTO_INSTALL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    "budget": {
+      "outer_wall_seconds": 180,
+      "internal_deadline_seconds": 165,
+      "maximum_logs_bytes": 2097152
+    },
+    "retries": 0,
+    "test_runs": 0,
+    "fix_runs": 0,
+    "science_runs": 0,
+    "provider_runs": 0
+  },
+  "acceptance": [
+    "all 13 source bytes and original complete base inventory match before fmt",
+    "the original 12-candidate tested source parent remains unchanged",
+    "exactly one just fmt returns zero with complete logs",
+    "only the 13 allowed paths may change",
+    "capture all 13 final full source texts and hashes",
+    "preserve the previous failure receipt; do not reclassify its outer exit",
+    "new external process must finish exit zero; source tests are not rerun or relabeled"
+  ],
+  "limitations": [
+    "The earlier 23 tests remain bound to their original tested bytes.",
+    "The accepted extra edit is two poison recovery closure-to-function-reference replacements, with no new behavior test.",
+    "This is a separate bounded format-only continuation, not a repetition of the failed lint invocation."
+  ]
+}

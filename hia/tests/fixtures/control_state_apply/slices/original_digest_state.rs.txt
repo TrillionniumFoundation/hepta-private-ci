@@ -1,0 +1,15 @@
+fn digest_state(state: &ControlState, intent: &ControlIntent) -> Digest32 {
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"hepta.control.state.v1");
+    bytes.extend_from_slice(&state.revision.get().to_be_bytes());
+    bytes.extend_from_slice(&state.authority_epoch.to_be_bytes());
+    bytes.push(match state.mode {
+        ControlMode::Ready => 0,
+        ControlMode::Quarantined => 1,
+        ControlMode::Recovering => 2,
+        ControlMode::RollbackRequested => 3,
+    });
+    bytes.extend_from_slice(state.configuration_digest.as_array());
+    bytes.extend_from_slice(intent.payload_digest.as_array());
+    Digest32::of_bytes(&bytes)
+}

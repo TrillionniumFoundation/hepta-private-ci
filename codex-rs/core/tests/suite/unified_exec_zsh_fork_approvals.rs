@@ -25,6 +25,7 @@ use codex_protocol::protocol::Op;
 use codex_protocol::protocol::ReviewDecision;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use core_test_support::responses::ResponseMock;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -67,6 +68,19 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
             .file_system_sandbox_policy()
             .has_denied_read_restrictions(),
         "test must exercise a permission profile with denied reads"
+    );
+    assert!(
+        !permission_profile
+            .file_system_sandbox_policy()
+            .can_read_path_with_cwd(&denied_path, denied_dir.path()),
+        "the literal secret path must remain unreadable"
+    );
+    assert!(
+        permission_profile
+            .file_system_sandbox_policy()
+            .get_unreadable_globs_with_cwd(denied_dir.path())
+            .is_empty(),
+        "a concrete denied path must not require glob expansion"
     );
 
     let approval_policy = AskForApproval::OnRequest;
@@ -666,9 +680,9 @@ fn permission_profile_from_toml(profile: &str) -> Result<PermissionProfile> {
                 ":project_roots" => FileSystemPath::Special {
                     value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
                 },
-                _ if *access == FileSystemAccessMode::Deny => FileSystemPath::GlobPattern {
-                    pattern: path.clone(),
-                },
+                _ if *access == FileSystemAccessMode::Deny => {
+                    AbsolutePathBuf::from_absolute_path(path)?.into()
+                }
                 _ => anyhow::bail!("unexpected filesystem entry in test profile: {path}"),
             };
             Ok(FileSystemSandboxEntry {

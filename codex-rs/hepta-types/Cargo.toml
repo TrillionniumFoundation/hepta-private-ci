@@ -13,5 +13,18 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/types-fixed", "codex-utils-hia-native/types-identity", "codex-utils-hia-native/numeric-rescale"]
+
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 sha2 = { workspace = true }
+
+[target.'cfg(all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"))'.dependencies]
+# Bounded receipt producers stream large canonical byte sequences. Use the
+# locked SHA-2 assembly backend without changing their framing or digest API.
+sha2 = { workspace = true, features = ["asm"] }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

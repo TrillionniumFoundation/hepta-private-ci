@@ -1,0 +1,31 @@
+# Original complete-P* refinement ordinary eight: precise preparation
+
+Status: SOURCE_ONLY_METADATA_AND_TESTS_NOT_RUN. ROOT source acceptance b4e4dc85f2267522272860f7168e725a277eb00d and the complete independent peer are retained. This document freezes an execution preparation, not an actual result. ROOT must accept this exact count/binding delta, and a new available environment must pass the inherited identity and capacity gates. The current environment is offline.
+
+## Complete originals and exact test
+
+Retain all 94 source objects from ecbd5b3151a34c374cdd38ce893bcb6fad8e880b, including all 75 unchanged parent objects and their original path-correction history. Preserve runtime generation bb1f5c62da85bd0731124aaf20474dfd2ddf28e9749f7530319d7c3d5c546b27. The complete three independent peer members and ROOT source acceptance are actual staged source/evidence files; the full peer packet is also identified in the preparation. Do not drop dependencies or old error records to satisfy a count gate. Staging rows preserve exact path/text/bytes/SHA/Git/lines while using staging origin labels; original structured provenance remains in the frozen source packet/map/freeze. The JSON row objects themselves are not claimed byte-identical.
+
+The sole entry is the original tests/test_refinement.py, class RefinementTests, using its existing __main__ / unittest.main guard. The file is run with the inherited FILE_MAIN bootstrap and its original eight method names, not broad unittest discovery. Import roots, in exact order, are source/science_repo; source/basis/rectangular_tv_gap_source_v1/science_repo; source/basis/rectangular_tv_gap_source_v1/basis/rectangular_tv_joint_bounded_source_v1/science_repo; and source/basis/rectangular_tv_gap_source_v1/basis/approximate_inner_gap_source_v1/science_repo. No tests directory or other executable root is added.
+
+This is the original three-pass complete-P0/lower/new-P* design. Keep the original 100000000 Work cap, 200000 inverse reservation, original 128-operation / five-second Gap caps and shared 300-second test-class absolute deadline. The inherited 20-second supervising route remains stricter and authoritative. A conservative full-domain reservation bound of 156118384 does not imply that all admitted shapes return under 100000000; a real budget/deadline failure must remain a failure. No optimized later candidate, new reference, new root solver, model, native call or old suite is substituted.
+
+The fixed source plan is eight outer attempts, three returns and five expected stops; 15/14 complete-P0 attempts/returns; 29 leaf returns; 25 inverse/backup calls; and 14/13 Gap attempts/returns. Other source-plan counts are retained verbatim in the input. They are not actual instrumentation or physical costs. Full paired evaluations, stable selection semantics, fees, paid faces, all original Work/deadline behavior and provisional failures remain unchanged.
+
+## Explicit count-only transport revision
+
+Start from the actual original eight-test launcher e561145c6ca1888bc4148a1bed9635891360eb5b, previously accepted with DAG8 actual record 30c156f2c8caf0cbc47eab4f3579a2af6b28d3bd. Change only physical line 124: the pre-manifest original count cap becomes 111 instead of 63. Its original Ran 8 summary is unchanged. The accepted 80-line preparation builder 94395fdf074da49ab3dff710fb6753436b0b177d changes only lines 8, 44, 49, 64: fresh preparation root, exact four-root list, exact module/file guard, and RUN count 95 to 111. Both full predecessors and exact unified patches are retained. Completion supervisor 4d631fc1e7190986d2f28c96ec6970544e095f9e is byte-identical.
+
+The source set is exactly 100 files: 94 originals, three independent peer files, ROOT acceptance, minimally changed launcher and original supervisor. The existing nine possible ordinary actual outputs give 109 normal pre-manifest originals and 110 total archive members. The explicit finite cap is 111 pre-manifest originals / 112 total members. This is two spare original slots; it does not authorize extra calls, source files or output identities outside the frozen sets.
+
+All other caps remain unchanged: one affinity CPU; per-process AS 512 MiB and CPU 20 s; supervised wall 20 s plus cleanup 5 s; outer persistent wall 45 s; each child stream 512 KiB; parent FSIZE 4 MiB; each source/file read 2 MiB; retained original bytes 4 MiB; final expanded archive including manifest 4 MiB; ZIP 2 MiB; and free space at least 128 MiB. This route makes no aggregate cgroup-memory claim.
+
+Use the unchanged bounded decoder with memberCap=112 and totalCap=4194304 and its unchanged 2097152-byte compressed cap. Require exact manifest/member names, unique paths, complete size/CRC/SHA identities and the actual byte gates. A file-count proof is not a worst-case guarantee for every failure representation. Retain any archive/space failure without a test retry.
+
+## Fresh binding and single delivery
+
+The preparation root is /tmp/ndu-ordinary-pstar-refinement-preparation-ca8ebade3ce1-v1. The sole task root is /tmp/ndu-rectangular-tv-pstar-ordinary8-ca8ebade3ce1-v1, with request ndu-rectangular-tv-pstar-ordinary8-ca8ebade3ce1-v1. The existing builder generates the concrete Python hash/version/platform/affinity, full source identities, RUN and invocation only after a fresh available environment is established. It rejects existing actual/host roots or insufficient capacity; no current path is presumed.
+
+Only the 100 files in PREPARATION_INPUT.tasks[0].files enter source/. Preparation containers, protocol, patch and history records remain outside that exact execution set. Across all routes, at most one invocation of these original eight methods is allowed, with zero automatic retry. Preserve the original source-before/after, RUN, stdout/stderr, first and secondary errors, supervision, authoritative terminal and ECHILD. Finish and verify the full archive plus immutable carrier within the same orchestration, then use the existing Library handoff with actual returned identities.
+
+This preparation performs no Python AST, BUILD, import, fixture, unittest, candidate, reference, inverse, native, model or provider call. It changes only exact text/identity binding and the disclosed finite file-count predicate.

@@ -1,0 +1,10 @@
+#![forbid(unsafe_code)]
+// Complete f006 type modules; this comparison does not enable their native feature.
+mod bounded;
+mod fixed;
+mod identity;
+mod digest;
+pub use bounded::*;
+pub use fixed::*;
+pub use identity::*;
+pub use digest::*;

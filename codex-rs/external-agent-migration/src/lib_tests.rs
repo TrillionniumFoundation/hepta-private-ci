@@ -355,6 +355,11 @@ fn subagent_yaml_preserves_scalars_and_rejects_non_scalar_metadata() {
         let document = parse_document_content(&source);
         assert!(agent_metadata(&document).is_none(), "{value}");
     }
+
+    let tagged_extra = parse_document_content(
+        "---\nname: reviewer\ndescription: Review\nextra: !secret data\n---\nReview carefully.\n",
+    );
+    assert!(agent_metadata(&tagged_extra).is_none());
 }
 
 #[test]

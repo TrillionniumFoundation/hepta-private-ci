@@ -2,19 +2,19 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "c75c85c8f804df4ba6caeb7d9b759ae5da10f19a",
+    "tree": "ebe2ee2c68bd5751d63a7ce8c36f1770ae72a373"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.fleet",
-  "sourceMaturity": "native_ledger_and_allocator",
+  "sourceMaturity": "opt_in_hia_lease_decisions_with_rust_state_owner",
   "declaredRoots": [
     "codex-rs/hepta-fleet"
   ],
   "resolvedRoots": [
     "codex-rs/hepta-fleet"
   ],
-  "stateOwnerDisposition": "Owns coherent host enrollment and allocation-lease records; consumers enforce grants locally.",
+  "stateOwnerDisposition": "Owns coherent in-memory host enrollment and allocation-lease records. With hia-native enabled, HIA computes lease and three-axis capacity decisions; Rust admits the echoed reply and mutates its existing maps only after every required decision succeeds. Consumers still enforce grants locally.",
   "terminalObserverDisposition": "Current-fence reconciliation records the observed holder disposition; pure allocation arithmetic cannot self-attest use.",
   "operations": [
     {
@@ -26,19 +26,58 @@
         "symbol": "pub fn admit_host(",
         "buildTarget": "codex-hepta-fleet::lease_ledger"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native.rs",
+          "symbol": "pub(super) fn host_admission(",
+          "role": "typed_reply_admission",
+          "feature": "hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
+          "role": "canonical_request_and_full_echo_admission",
+          "feature": "hia-native"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+          "role": "borrowed_buffer_abi_bridge",
+          "feature": "fleet-lease"
+        },
+        {
+          "path": "hia/fleet_lease.hepta",
+          "symbol": "fn host_admission(",
+          "role": "opt_in_hia_decision_kernel",
+          "feature": "hia-native"
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
           "kind": "native_unit",
           "command": "just test -p codex-hepta-fleet --lib"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_tests.rs",
+          "kind": "typed_native_boundary",
+          "command": "just test -p codex-hepta-fleet --lib --features hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_wire_tests.rs",
+          "kind": "borrowed_wire_rejection",
+          "command": "just test -p codex-hepta-fleet --lib --features hia-native"
+        },
+        {
+          "path": "hia/tests/test_fleet_lease_abi.py",
+          "kind": "frozen_complete_object_oracle_and_raw_abi",
+          "command": "python3 hia/tests/test_fleet_lease_abi.py --library-dir <fresh-native-build> --rustc <pinned-rustc> --report <fresh-report>"
         }
       ],
-      "sourceSemantics": "Admits an explicitly enrolled host with generation, capacity, epoch, and failure-domain identity.",
+      "sourceSemantics": "Opt-in HIA preserves host identity, generation, time, capacity, conflict and maximum-host checks in their original order; Rust inserts only an admitted successful decision. The default Rust implementation is retained verbatim.",
       "operation": "admit_host",
       "nativeSymbol": "pub fn admit_host(",
       "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "fd92de0193e2dd356d4c67827fa8b48f3c7d7768"
     },
     {
       "designOperation": "allocate",
@@ -49,19 +88,64 @@
         "symbol": "pub fn issue(",
         "buildTarget": "codex-hepta-fleet::lease_ledger"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native.rs",
+          "symbol": "pub(super) fn issue(",
+          "role": "typed_reply_admission",
+          "feature": "hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
+          "role": "canonical_request_and_full_echo_admission",
+          "feature": "hia-native"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+          "role": "borrowed_buffer_abi_bridge",
+          "feature": "fleet-lease"
+        },
+        {
+          "path": "hia/fleet_lease.hepta",
+          "symbol": "fn issue_preflight(",
+          "role": "opt_in_hia_decision_kernel",
+          "feature": "hia-native"
+        },
+        {
+          "path": "hia/fleet_lease.hepta",
+          "symbol": "fn commitment_fold(",
+          "role": "ordered_full_ledger_capacity_fold_256_rows_per_transport_chunk",
+          "feature": "hia-native"
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
           "kind": "conservation_and_fencing",
           "command": "just test -p codex-hepta-fleet --lib"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_tests.rs",
+          "kind": "typed_native_boundary",
+          "command": "just test -p codex-hepta-fleet --lib --features hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_wire_tests.rs",
+          "kind": "borrowed_wire_rejection",
+          "command": "just test -p codex-hepta-fleet --lib --features hia-native"
+        },
+        {
+          "path": "hia/tests/test_fleet_lease_abi.py",
+          "kind": "frozen_complete_object_oracle_and_raw_abi",
+          "command": "python3 hia/tests/test_fleet_lease_abi.py --library-dir <fresh-native-build> --rustc <pinned-rustc> --report <fresh-report>"
         }
       ],
-      "sourceSemantics": "Issues bounded allocation leases only after capacity, floors, freshness, and generation checks.",
+      "sourceSemantics": "Opt-in HIA preserves grant validation, host freshness, expiry, exact replay, maximum-grant and three-axis capacity decisions. The original authority port remains outside this pure decision boundary; Rust owns the map write after typed admission.",
       "operation": "allocate",
       "nativeSymbol": "pub fn issue(",
       "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "fd92de0193e2dd356d4c67827fa8b48f3c7d7768"
     },
     {
       "designOperation": "renew_or_revoke",
@@ -72,19 +156,64 @@
         "symbol": "pub fn renew_or_revoke(",
         "buildTarget": "codex-hepta-fleet::lease_ledger"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native.rs",
+          "symbol": "pub(super) fn renew_or_revoke(",
+          "role": "typed_reply_admission",
+          "feature": "hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
+          "role": "canonical_request_and_full_echo_admission",
+          "feature": "hia-native"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+          "role": "borrowed_buffer_abi_bridge",
+          "feature": "fleet-lease"
+        },
+        {
+          "path": "hia/fleet_lease.hepta",
+          "symbol": "fn renew_preflight(",
+          "role": "opt_in_hia_decision_kernel",
+          "feature": "hia-native"
+        },
+        {
+          "path": "hia/fleet_lease.hepta",
+          "symbol": "fn commitment_fold(",
+          "role": "ordered_full_ledger_capacity_fold_256_rows_per_transport_chunk",
+          "feature": "hia-native"
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
           "kind": "lease_recovery",
           "command": "just test -p codex-hepta-fleet --lib"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_tests.rs",
+          "kind": "typed_native_boundary",
+          "command": "just test -p codex-hepta-fleet --lib --features hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_native_wire_tests.rs",
+          "kind": "borrowed_wire_rejection",
+          "command": "just test -p codex-hepta-fleet --lib --features hia-native"
+        },
+        {
+          "path": "hia/tests/test_fleet_lease_abi.py",
+          "kind": "frozen_complete_object_oracle_and_raw_abi",
+          "command": "python3 hia/tests/test_fleet_lease_abi.py --library-dir <fresh-native-build> --rustc <pinned-rustc> --report <fresh-report>"
         }
       ],
-      "sourceSemantics": "Renews, revokes, or quarantines a lease under current epoch and holder reconciliation.",
+      "sourceSemantics": "Opt-in HIA preserves generation and policy fencing, revoked replay, same-expiry replay before overflow, and expired-only capacity readmission. Renewal retains the original absence of a lower observed_at check; failures leave the complete ledger unchanged.",
       "operation": "renew_or_revoke",
       "nativeSymbol": "pub fn renew_or_revoke(",
       "sourcePath": "codex-rs/hepta-fleet/src/lease_ledger.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "fd92de0193e2dd356d4c67827fa8b48f3c7d7768"
     }
   ],
   "repositoryControlledGaps": [
@@ -120,5 +249,69 @@
   "technicalGuide": "docs/modules/runtime.fleet/TECHNICAL.md",
   "sourceRoot": [
     "codex-rs/hepta-fleet"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-fleet",
+    "codex-rs/hepta-fleet/src/lease_ledger.rs",
+    "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+    "codex-rs/hepta-fleet/src/lease_native.rs",
+    "codex-rs/hepta-fleet/src/lease_native_tests.rs",
+    "codex-rs/hepta-fleet/src/lease_native_wire.rs",
+    "codex-rs/hepta-fleet/src/lease_native_wire_tests.rs",
+    "codex-rs/utils/hia-native/src/fleet_lease.rs",
+    "docs/modules/runtime.fleet/TECHNICAL.md",
+    "hia/fleet_lease.hepta",
+    "hia/tests/test_fleet_lease_abi.py"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-fleet",
+      "object": "779fc5ee80fa241be95c5444f91c064b7283f39f"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+      "object": "fd92de0193e2dd356d4c67827fa8b48f3c7d7768"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_ledger_tests.rs",
+      "object": "fb22f233cc34c9faac021ebf272318e287adc673"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_native.rs",
+      "object": "94d32f988d5eacfecfbc1bf4c14d5d05d041f064"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_native_tests.rs",
+      "object": "5ad7d10e06c72c4f14b8aef313762f7b9e496212"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_native_wire.rs",
+      "object": "e0bfc2c4c58389c56d78158b7ab081353e719a95"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/lease_native_wire_tests.rs",
+      "object": "ba7dc8e8f7bd029ba0131f4410544a9655d9d107"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/fleet_lease.rs",
+      "object": "2ce8fc9604b7adccb141c2e180c57a896f1dbbe0"
+    },
+    {
+      "path": "docs/modules/runtime.fleet/TECHNICAL.md",
+      "object": "c61b6f463620d53f4b8c30e270eea599f16e894f"
+    },
+    {
+      "path": "hia/fleet_lease.hepta",
+      "object": "efb5822e104d2226d100c3f929649069cae55d59"
+    },
+    {
+      "path": "hia/tests/test_fleet_lease_abi.py",
+      "object": "b6b60db9b518cbeeaf2b2266cce31d50b30d61b2"
+    }
   ]
 }

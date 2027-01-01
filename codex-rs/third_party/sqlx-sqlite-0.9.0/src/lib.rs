@@ -86,6 +86,8 @@ pub use connection::LockedSqliteHandle;
 #[cfg_attr(docsrs, doc(cfg(feature = "preupdate-hook")))]
 pub use connection::PreupdateHookResult;
 pub use connection::SqliteConnection;
+pub use connection::SqliteConnectionObligation;
+pub use connection::SqliteConnectionObserver;
 pub use connection::SqliteOperation;
 pub use connection::UpdateHookResult;
 pub use database::Sqlite;

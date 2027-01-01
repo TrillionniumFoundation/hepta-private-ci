@@ -75,6 +75,7 @@ fn complete_invocation_is_parsed_before_external_io() {
                 envelope_digest: "envelope-digest".into(),
             }),
             timeout_ms: 5000,
+            shared_learning: None,
         }))
     );
 }
@@ -166,4 +167,79 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
     assert!(parse(arguments).is_err());
     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+}
+
+#[test]
+fn shared_learning_requires_complete_pinned_explicit_composition() {
+    let mut arguments = required_arguments();
+    arguments.extend(
+        [
+            "--intelligence-run-id",
+            "run-1",
+            "--intelligence-revision",
+            "3",
+            "--intelligence-context-digest",
+            "context",
+            "--intelligence-envelope-digest",
+            "envelope",
+            "--shared-learning-config",
+            ABSOLUTE_JOURNAL_PATH,
+            "--shared-learning-config-digest",
+            "0101010101010101010101010101010101010101010101010101010101010101",
+        ]
+        .into_iter()
+        .map(str::to_string),
+    );
+    let Invocation::Run(options) = parse(arguments.clone()).expect("complete shared composition")
+    else {
+        panic!("run expected");
+    };
+    assert_eq!(
+        options.shared_learning,
+        Some(super::SharedLearningCliOptions {
+            path: PathBuf::from(ABSOLUTE_JOURNAL_PATH),
+            digest: "0101010101010101010101010101010101010101010101010101010101010101"
+                .parse()
+                .expect("pin"),
+        })
+    );
+    for variant in 0..5 {
+        let mut invalid = arguments.clone();
+        match variant {
+            0 => {
+                let i = invalid
+                    .iter()
+                    .position(|v| v == "--shared-learning-config-digest")
+                    .expect("flag");
+                invalid.drain(i..i + 2);
+            }
+            1 => invalid.extend([
+                "--shared-learning-config".into(),
+                ABSOLUTE_JOURNAL_PATH.into(),
+            ]),
+            2 => {
+                let i = invalid
+                    .iter()
+                    .position(|v| v == "--shared-learning-config")
+                    .expect("flag");
+                invalid[i + 1] = "relative".into();
+            }
+            3 => {
+                let i = invalid
+                    .iter()
+                    .position(|v| v == "--shared-learning-config-digest")
+                    .expect("flag");
+                invalid[i + 1] = "00".repeat(32);
+            }
+            4 => {
+                let i = invalid
+                    .iter()
+                    .position(|v| v == "--intelligence-run-id")
+                    .expect("flag");
+                invalid.drain(i..i + 8);
+            }
+            _ => unreachable!(),
+        }
+        assert!(parse(invalid).is_err());
+    }
 }

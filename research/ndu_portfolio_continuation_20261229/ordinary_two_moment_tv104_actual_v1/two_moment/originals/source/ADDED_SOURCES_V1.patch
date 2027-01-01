@@ -1,0 +1,688 @@
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/__init__.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/__init__.py
+new file mode 100644
+index 0000000..b8ee72c70fb7f65d16c800649a5b3c5629e71fd3
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/__init__.py
+@@ -0,0 +1,10 @@
++"""Exact bounded moments for one declared frozen catalog and epoch."""
++from ._types import FrozenEpoch, MomentState, MomentBounds
++from ._catalog import freeze_epoch
++from ._statistics import empty_state, import_statistics, append_observation
++from ._bounds import enclose_moments
++
++__all__ = (
++    "FrozenEpoch", "MomentState", "MomentBounds", "freeze_epoch", "empty_state",
++    "import_statistics", "append_observation", "enclose_moments",
++)
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_types.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_types.py
+new file mode 100644
+index 0000000..0490277289667da65c10a08e4a740d1706ff3c55
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_types.py
+@@ -0,0 +1,154 @@
++"""Immutable nominal outputs. Constructors are private to the validated factories."""
++from dataclasses import dataclass
++
++D0 = 1 << 24
++MAX_N = 1 << 40
++MAX_EVENT = (1 << 64) - 1
++MAX_CATALOG = 4096
++MAX_ID = 96
++_SEAL = object()
++_CONTEXT_FIELDS = ("task_id", "encoder_id", "model_id", "objective_id")
++
++
++def context_record(context):
++    return dict(zip(_CONTEXT_FIELDS, context))
++
++
++def made(cls, **fields):
++    value = object.__new__(cls)
++    for name, field in fields.items():
++        object.__setattr__(value, name, field)
++    object.__setattr__(value, "_seal", _SEAL)
++    return value
++
++
++def ratio_record(value):
++    return None if value is None else [str(value.numerator), str(value.denominator)]
++
++
++@dataclass(frozen=True, init=False, repr=False, eq=False)
++class FrozenEpoch:
++    __slots__ = ("_epoch_id", "_context", "_rows", "_functions", "_alpha", "_digest", "_seal")
++    _epoch_id: str
++    _context: tuple
++    _rows: tuple
++    _functions: tuple
++    _alpha: object
++    _digest: str
++    _seal: object
++
++    def __init__(self):
++        raise TypeError("use freeze_epoch")
++
++    def record(self):
++        return dict(schema="hepta.two-moment.epoch.v1", epoch_id=self._epoch_id,
++            **context_record(self._context),
++            row_ids=list(self._rows), function_ids=list(self._functions),
++            R=len(self._rows), J=len(self._functions),
++            alpha=ratio_record(self._alpha), catalog_sha256=self._digest,
++            declaration="IMMUTABLE_CALLER_DECLARATION",
++            frozen_before_data_verified=False, predictable_visits_verified=False,
++            function_semantics_verified=False, cross_epoch_alpha_total=None)
++
++
++@dataclass(frozen=True, init=False, repr=False, eq=False)
++class MomentState:
++    __slots__ = ("_epoch", "_row", "_function", "_n", "_s1", "_s2",
++        "_last_event", "_imported_prefix_n", "_origin", "_limits", "_seal")
++    _epoch: FrozenEpoch
++    _row: int
++    _function: int
++    _n: int
++    _s1: int
++    _s2: int
++    _last_event: object
++    _imported_prefix_n: int
++    _origin: str
++    _limits: tuple
++    _seal: object
++
++    def __init__(self):
++        raise TypeError("use empty_state or import_statistics")
++
++    @property
++    def n(self):
++        return self._n
++
++    def record(self):
++        e = self._epoch
++        names = ("N_times_D", "N_times_D_squared", "D_times_S1",
++                 "S1_squared", "N_times_S2")
++        return dict(schema="hepta.two-moment.state.v1", epoch_id=e._epoch_id,
++            **context_record(e._context),
++            catalog_sha256=e._digest, R=len(e._rows), J=len(e._functions),
++            alpha=ratio_record(e._alpha), row_index=self._row,
++            function_index=self._function, row_id=e._rows[self._row],
++            function_id=e._functions[self._function], N=str(self._n),
++            S1=str(self._s1), S2=str(self._s2),
++            last_event_id=None if self._last_event is None else str(self._last_event),
++            imported_prefix_N=str(self._imported_prefix_n),
++            local_appends=str(self._n - self._imported_prefix_n), origin=self._origin,
++            necessary_algebra={k: str(v) for k, v in zip(names, self._limits)},
++            observation_denominator=str(D0), maximum_N=str(MAX_N),
++            maximum_event_id=str(MAX_EVENT), source_verified=False,
++            original_stream_realizability_verified=False)
++
++
++@dataclass(frozen=True, init=False, repr=False, eq=False)
++class MomentBounds:
++    __slots__ = ("_state", "_status", "_mean", "_second", "_radius",
++        "_mean_interval", "_second_interval", "_tilt", "_stitch", "_seal")
++    _state: MomentState
++    _status: str
++    _mean: object
++    _second: object
++    _radius: object
++    _mean_interval: object
++    _second_interval: object
++    _tilt: object
++    _stitch: object
++    _seal: object
++
++    def __init__(self):
++        raise TypeError("use enclose_moments")
++
++    @property
++    def status(self):
++        return self._status
++
++    @property
++    def empirical_mean(self):
++        return self._mean
++
++    @property
++    def empirical_second(self):
++        return self._second
++
++    @property
++    def radius(self):
++        return self._radius
++
++    @property
++    def mean_interval(self):
++        return self._mean_interval
++
++    @property
++    def second_interval(self):
++        return self._second_interval
++
++    def record(self):
++        interval = lambda x: None if x is None else [ratio_record(v) for v in x]
++        keys = ("j", "ell", "ell_left", "ell_target", "q", "D_j",
++                "ceil_radicand", "raw_radius_numerator", "raw_radius_denominator")
++        return dict(schema="hepta.two-moment.bounds.v1", status=self._status,
++            statistics=self._state.record(), empirical_mean=ratio_record(self._mean),
++            empirical_second=ratio_record(self._second), radius=ratio_record(self._radius),
++            mean_interval=interval(self._mean_interval),
++            second_interval=interval(self._second_interval),
++            tilt=ratio_record(self._tilt), stitch=None if self._stitch is None else
++                {k: str(v) for k, v in zip(keys, self._stitch)},
++            variable_range=[["0", "1"], ["1", "1"]],
++            target="VISIT_AVERAGE_CONDITIONAL_MOMENTS",
++            confidence="CONDITIONAL_ON_FROZEN_PREDICTABLE_TRUE_STREAM",
++            future_moment_drift=None, cross_epoch_alpha_total=None,
++            ndu_or_p256_evaluated=False, scheme="STITCHED_ONLY")
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_work.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_work.py
+new file mode 100644
+index 0000000..e8d46095f6033b84a1548058466b09cd2ebb6901
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_work.py
+@@ -0,0 +1,70 @@
++"""Bounded caller-visible work and cooperative checkpoints; no global budget."""
++from contextlib import contextmanager
++from fractions import Fraction
++
++
++class _Run:
++    def __init__(self, work, checkpoint):
++        self.work, self.checkpoint = work, checkpoint
++
++    def tick(self, stage):
++        self.work["stage"] = stage
++        self.work["checkpoint_calls"] += 1
++        self.checkpoint()
++
++    def ratio(self, numerator, denominator=1):
++        self.work["fraction_calls"] += 1
++        return Fraction(numerator, denominator)
++
++    def add(self, left, right):
++        self.work["fraction_add_attempts"] += 1
++        return left + right
++
++    def sub(self, left, right):
++        self.work["fraction_sub_attempts"] += 1
++        return left - right
++
++    def finish(self, result):
++        self.work["result_ready"] = True
++        self.tick("before_return")
++        self.work["completed"] = True
++        return result
++
++
++@contextmanager
++def operation(work, checkpoint, name):
++    if type(work) is not dict or work:
++        raise TypeError("fresh caller-owned work dictionary required")
++    if not callable(checkpoint):
++        raise TypeError("caller-owned checkpoint required")
++    work.update(schema="hepta.two-moment.work.v1", operation=name, stage="entry",
++        completed=False, result_ready=False, checkpoint_calls=0,
++        integer_inputs_admitted=0, max_admitted_input_bits=0,
++        catalog_entries_checked=0, catalog_characters_reserved=0,
++        hash_constructions=0, hash_update_attempts=0, hash_bytes_submitted=0,
++        hash_finalizations=0, state_checks=0,
++        local_append_arithmetic_completed=0, ell_doublings=0,
++        integer_sqrt_calls=0, fraction_calls=0, fraction_add_attempts=0,
++        fraction_sub_attempts=0, objects_created=0,
++        scope=None, input_statistics=None, observation=None, statistics=None, stitch=None, intervals=None)
++    run = _Run(work, checkpoint)
++    try:
++        run.tick("entry")
++        yield run
++    except BaseException as primary:
++        try:
++            primary.two_moment_work = work
++        except BaseException:
++            pass
++        raise
++
++
++def uint(value, maximum, label, run):
++    if type(value) is not int:
++        raise TypeError(label + ": exact integer required")
++    if not 0 <= value <= maximum:
++        raise ValueError(label + ": outside the bounded domain")
++    run.work["integer_inputs_admitted"] += 1
++    run.work["max_admitted_input_bits"] = max(
++        run.work["max_admitted_input_bits"], value.bit_length())
++    return value
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_catalog.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_catalog.py
+new file mode 100644
+index 0000000..dc17698cc8dec681a3781cadfd05adcc65d86f65
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_catalog.py
+@@ -0,0 +1,86 @@
++"""Freeze one declared finite catalog; identity hashes do not verify its provenance."""
++from fractions import Fraction
++from hashlib import sha256
++from ._types import (FrozenEpoch, MAX_CATALOG, MAX_ID, _SEAL, made,
++                     ratio_record, context_record)
++from ._work import operation, uint
++
++
++def _identifier(value, run):
++    if type(value) is not str or not 1 <= len(value) <= MAX_ID:
++        raise TypeError("bounded nonempty identifier string required")
++    run.work["catalog_characters_reserved"] += len(value)
++    if not value.isascii() or any(not 33 <= ord(c) <= 126 for c in value):
++        raise ValueError("identifiers require visible ASCII without spaces")
++    return value
++
++
++def _feed(hasher, payload, run):
++    for block in (len(payload).to_bytes(4, "big"), payload):
++        run.work["hash_update_attempts"] += 1
++        run.work["hash_bytes_submitted"] += len(block)
++        hasher.update(block)
++
++
++def checked_epoch(epoch):
++    if type(epoch) is not FrozenEpoch or getattr(epoch, "_seal", None) is not _SEAL:
++        raise TypeError("validated FrozenEpoch required")
++    return epoch
++
++
++def bind_scope(epoch, row_index, function_index, run):
++    e = checked_epoch(epoch)
++    row = uint(row_index, len(e._rows) - 1, "row index", run)
++    function = uint(function_index, len(e._functions) - 1, "function index", run)
++    run.work["scope"] = dict(epoch_id=e._epoch_id, catalog_sha256=e._digest,
++        R=len(e._rows), J=len(e._functions), alpha=ratio_record(e._alpha),
++        row_index=row, function_index=function, row_id=e._rows[row],
++        function_id=e._functions[function], **context_record(e._context))
++    run.tick("bound_scope")
++    return row, function
++
++
++def freeze_epoch(*, task_id, encoder_id, model_id, objective_id, epoch_id,
++                 row_ids, function_ids, alpha, work, checkpoint):
++    with operation(work, checkpoint, "freeze_epoch") as run:
++        identity = _identifier(epoch_id, run)
++        context = tuple(_identifier(x, run) for x in
++                        (task_id, encoder_id, model_id, objective_id))
++        if type(alpha) is not Fraction:
++            raise TypeError("exact Fraction alpha required")
++        uint(alpha.numerator, (1 << 64) - 1, "alpha numerator", run)
++        uint(alpha.denominator, (1 << 64) - 1, "alpha denominator", run)
++        if not 0 < alpha <= 1:
++            raise ValueError("alpha must belong to (0,1]")
++        for axis in (row_ids, function_ids):
++            if type(axis) is not tuple or not 1 <= len(axis) <= MAX_CATALOG:
++                raise TypeError("complete bounded nonempty tuple catalog required")
++        run.work["scope"] = dict(epoch_id=identity, R=len(row_ids),
++            J=len(function_ids), alpha=ratio_record(alpha), catalog_sha256=None,
++            **context_record(context))
++        run.work["hash_constructions"] += 1
++        hasher = sha256()
++        for block in (b"hepta.two-moment.epoch.v1", identity.encode("ascii"),
++                len(row_ids).to_bytes(2, "big"), len(function_ids).to_bytes(2, "big"),
++                alpha.numerator.to_bytes(8, "big"), alpha.denominator.to_bytes(8, "big")):
++            _feed(hasher, block, run)
++        for identity_part in context:
++            _feed(hasher, identity_part.encode("ascii"), run)
++        for tag, axis in ((b"rows", row_ids), (b"functions", function_ids)):
++            _feed(hasher, tag, run)
++            seen = set()
++            for name in axis:
++                run.tick("catalog_entry")
++                _identifier(name, run)
++                if name in seen:
++                    raise ValueError("duplicate identity within a catalog axis")
++                seen.add(name)
++                run.work["catalog_entries_checked"] += 1
++                _feed(hasher, name.encode("ascii"), run)
++        run.work["hash_finalizations"] += 1
++        digest = hasher.hexdigest()
++        run.work["scope"]["catalog_sha256"] = digest
++        result = made(FrozenEpoch, _epoch_id=identity, _context=context, _rows=row_ids,
++            _functions=function_ids, _alpha=alpha, _digest=digest)
++        run.work["objects_created"] += 1
++        return run.finish(result)
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_statistics.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_statistics.py
+new file mode 100644
+index 0000000..13cb0b7a1cb14be3d3c2d28d79935f2006528e1d
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_statistics.py
+@@ -0,0 +1,91 @@
++"""One immutable row/function statistic; imported history remains unverified."""
++from ._types import D0, MAX_N, MAX_EVENT, MomentState, _SEAL, made
++from ._catalog import bind_scope
++from ._work import operation, uint
++
++
++def statistics(n, s1, s2, last_event, run):
++    uint(n, MAX_N, "N", run)
++    uint(s1, MAX_N * D0, "S1", run)
++    uint(s2, MAX_N * D0 * D0, "S2", run)
++    run.work["state_checks"] += 1
++    run.work["statistics"] = dict(N=str(n), S1=str(s1), S2=str(s2),
++        last_event_id=None, consistency="PENDING")
++    if n == 0:
++        if s1 != 0 or s2 != 0 or last_event is not None:
++            raise ValueError("empty statistics require zero sums and no last event")
++    else:
++        uint(last_event, MAX_EVENT, "last event id", run)
++        if last_event < n - 1:
++            raise ValueError("last event cannot support N increasing nonnegative ids")
++        run.work["statistics"]["last_event_id"] = str(last_event)
++    run.tick("statistics_products")
++    limits = (n * D0, n * D0 * D0, D0 * s1, s1 * s1, n * s2)
++    run.work["statistics"]["necessary_bounds"] = [str(x) for x in limits]
++    if s1 > limits[0] or s2 > limits[2] or limits[3] > limits[4]:
++        raise ValueError("necessary moment consistency inequalities fail")
++    run.work["statistics"]["consistency"] = "NECESSARY_ALGEBRA_ONLY"
++    return limits
++
++
++def checked_state(epoch, state, run):
++    if type(state) is not MomentState or getattr(state, "_seal", None) is not _SEAL:
++        raise TypeError("validated MomentState required")
++    if state._epoch is not epoch:
++        raise ValueError("state requires its original frozen epoch object")
++    bind_scope(epoch, state._row, state._function, run)
++    limits = statistics(state._n, state._s1, state._s2, state._last_event, run)
++    uint(state._imported_prefix_n, state._n, "imported prefix N", run)
++    if (type(state._origin) is not str or state._origin not in
++            ("LOCAL_APPEND_TRANSITIONS", "IMPORTED_NECESSARY_ONLY")):
++        raise ValueError("unknown state origin")
++    if state._origin == "LOCAL_APPEND_TRANSITIONS" and state._imported_prefix_n != 0:
++        raise ValueError("local state cannot contain an imported prefix")
++    if type(state._limits) is not tuple or state._limits != limits:
++        raise ValueError("stored statistic bounds changed")
++    run.work["input_statistics"] = dict(run.work["statistics"])
++    return state
++
++
++def _state(epoch, row, function, n, s1, s2, last_event, imported, origin, limits, run):
++    result = made(MomentState, _epoch=epoch, _row=row, _function=function,
++        _n=n, _s1=s1, _s2=s2, _last_event=last_event,
++        _imported_prefix_n=imported, _origin=origin, _limits=limits)
++    run.work["objects_created"] += 1
++    return result
++
++
++def empty_state(epoch, *, row_index, function_index, work, checkpoint):
++    with operation(work, checkpoint, "empty_state") as run:
++        row, function = bind_scope(epoch, row_index, function_index, run)
++        limits = statistics(0, 0, 0, None, run)
++        return run.finish(_state(epoch, row, function, 0, 0, 0, None, 0,
++            "LOCAL_APPEND_TRANSITIONS", limits, run))
++
++
++def import_statistics(epoch, *, row_index, function_index, n, s1, s2,
++                      last_event_id, work, checkpoint):
++    with operation(work, checkpoint, "import_statistics") as run:
++        row, function = bind_scope(epoch, row_index, function_index, run)
++        limits = statistics(n, s1, s2, last_event_id, run)
++        return run.finish(_state(epoch, row, function, n, s1, s2, last_event_id,
++            n, "IMPORTED_NECESSARY_ONLY", limits, run))
++
++
++def append_observation(epoch, state, *, event_id, u, work, checkpoint):
++    with operation(work, checkpoint, "append_observation") as run:
++        old = checked_state(epoch, state, run)
++        uint(event_id, MAX_EVENT, "event id", run)
++        uint(u, D0, "observation u", run)
++        if old._n == MAX_N:
++            raise ValueError("observation count exhausted")
++        if old._last_event is not None and event_id <= old._last_event:
++            raise ValueError("event id must strictly increase from the supplied state")
++        run.work["observation"] = dict(event_id=str(event_id), u=str(u))
++        run.tick("before_append_arithmetic")
++        n, s1, s2 = old._n + 1, old._s1 + u, old._s2 + u * u
++        run.work["local_append_arithmetic_completed"] += 1
++        limits = statistics(n, s1, s2, event_id, run)
++        result = _state(epoch, old._row, old._function, n, s1, s2, event_id,
++            old._imported_prefix_n, old._origin, limits, run)
++        return run.finish(result)
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_bounds.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_bounds.py
+new file mode 100644
+index 0000000..103d19b51281e3069cb3da031379c22128609f8f
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/science_repo/two_moment_stitched_v1/_bounds.py
+@@ -0,0 +1,78 @@
++"""The single stitched two-moment scheme; no future drift or NDU evaluation."""
++from math import isqrt
++from ._types import D0, MomentBounds, made, ratio_record
++from ._statistics import checked_state
++from ._work import operation
++
++
++def enclose_moments(epoch, state, *, work, checkpoint):
++    with operation(work, checkpoint, "enclose_moments") as run:
++        current = checked_state(epoch, state, run)
++        if current._n == 0:
++            run.work["intervals"] = dict(status="UNKNOWN_NO_OBSERVATIONS",
++                empirical_mean=None, empirical_second=None, radius=None,
++                mean_interval=None, second_interval=None)
++            result = made(MomentBounds, _state=current,
++                _status="UNKNOWN_NO_OBSERVATIONS", _mean=None, _second=None,
++                _radius=None, _mean_interval=None, _second_interval=None,
++                _tilt=None, _stitch=None)
++            run.work["objects_created"] += 1
++            return run.finish(result)
++        n = current._n
++        j = n.bit_length() - 1
++        target = (4 * len(epoch._rows) * len(epoch._functions) *
++                  (j + 1) * (j + 2) * epoch._alpha.denominator)
++        left, ell = epoch._alpha.numerator, 0
++        run.work["stitch"] = dict(j=j, ell=ell, ell_left=str(left),
++            ell_target=str(target), ceil_radicand=None, floor_root=None, q=None,
++            D_j=None, raw_radius_numerator=None, raw_radius_denominator=None)
++        if target.bit_length() > 101 or not 0 <= j <= 40:
++            raise ArithmeticError("declared stitched domain bound failed")
++        while left < target:
++            if ell == 101:
++                raise ArithmeticError("ell doubling cap exhausted")
++            run.tick("ell_doubling")
++            left <<= 1
++            ell += 1
++            run.work["ell_doublings"] += 1
++            run.work["stitch"].update(ell=ell, ell_left=str(left))
++        if left.bit_length() > 102 or ell < 3:
++            raise ArithmeticError("ell endpoint bound failed")
++        divisor = 1 << (j & 1)
++        radicand = (8 * ell * D0 * D0 + divisor - 1) // divisor
++        run.work["stitch"]["ceil_radicand"] = str(radicand)
++        run.tick("before_integer_sqrt")
++        run.work["integer_sqrt_calls"] += 1
++        floor_root = isqrt(radicand)
++        run.work["stitch"]["floor_root"] = str(floor_root)
++        q = floor_root + (1 if floor_root * floor_root < radicand else 0)
++        dj = D0 << (j // 2)
++        numerator = q * q * n + 8 * ell * dj * dj
++        denominator = 8 * dj * q * n
++        run.work["stitch"].update(q=str(q), D_j=str(dj),
++            raw_radius_numerator=str(numerator), raw_radius_denominator=str(denominator))
++        if (not 0 < q < (1 << 29) or dj > (1 << 44)
++                or numerator.bit_length() > 99 or denominator.bit_length() > 116):
++            raise ArithmeticError("radius integer bound failed")
++        run.tick("before_exact_intervals")
++        raw_radius = run.ratio(numerator, denominator)
++        zero, one = run.ratio(0), run.ratio(1)
++        radius = min(one, raw_radius)
++        tilt = run.ratio(q, dj)
++        mean = run.ratio(current._s1, n * D0)
++        second = run.ratio(current._s2, n * D0 * D0)
++        mean_interval = (max(zero, run.sub(mean, radius)),
++                         min(one, run.add(mean, radius)))
++        second_interval = (max(zero, run.sub(second, radius)),
++                           min(one, run.add(second, radius)))
++        run.work["intervals"] = dict(status="BOUNDED", empirical_mean=ratio_record(mean),
++            empirical_second=ratio_record(second), radius=ratio_record(radius),
++            mean_interval=[ratio_record(x) for x in mean_interval],
++            second_interval=[ratio_record(x) for x in second_interval])
++        result = made(MomentBounds, _state=current, _status="BOUNDED",
++            _mean=mean, _second=second, _radius=radius,
++            _mean_interval=mean_interval, _second_interval=second_interval,
++            _tilt=tilt, _stitch=(j, ell, left, target, q, dj, radicand,
++                               numerator, denominator))
++        run.work["objects_created"] += 1
++        return run.finish(result)
+diff --git a/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/tests/two_moment_core_tests.py b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/tests/two_moment_core_tests.py
+new file mode 100644
+index 0000000..decb5f23865571b0b83cc4c17fe56eab86f10a9e
+--- /dev/null
++++ b/research/ndu_portfolio_continuation_20261229/two_moment_stitched_core_v1/tests/two_moment_core_tests.py
+@@ -0,0 +1,157 @@
++"""Eight finite behavior groups. SOURCE_ONLY until a separately retained Runtime run."""
++import unittest
++from dataclasses import FrozenInstanceError
++from fractions import Fraction
++import two_moment_stitched_v1 as core
++
++D = 1 << 24
++NMAX = 1 << 40
++EMAX = (1 << 64) - 1
++
++
++class TwoMomentCoreTests(unittest.TestCase):
++    def epoch(self, **changes):
++        args = dict(task_id="task-1", encoder_id="encoder-1", model_id="model-bundle-1",
++                    objective_id="objective-1", epoch_id="epoch-1", row_ids=("row-1",),
++                    function_ids=("function-1",), alpha=Fraction(1))
++        args.update(changes)
++        return core.freeze_epoch(**args, work={}, checkpoint=lambda: None)
++
++    def empty(self, epoch):
++        return core.empty_state(epoch, row_index=0, function_index=0,
++                                work={}, checkpoint=lambda: None)
++
++    def imported(self, epoch, n, s1, s2, last):
++        return core.import_statistics(epoch, row_index=0, function_index=0,
++            n=n, s1=s1, s2=s2, last_event_id=last, work={}, checkpoint=lambda: None)
++
++    def test_empty_unknown_without_empirical_center(self):
++        epoch = self.epoch()
++        state = self.empty(epoch)
++        work = {}
++        result = core.enclose_moments(epoch, state, work=work, checkpoint=lambda: None)
++        self.assertEqual((result.status, result.empirical_mean, result.empirical_second,
++            result.radius, result.mean_interval, result.second_interval,
++            work["integer_sqrt_calls"]), ("UNKNOWN_NO_OBSERVATIONS", None, None,
++            None, None, None, 0))
++
++    def test_actual_append_and_atomic_rejections(self):
++        epoch = self.epoch()
++        empty = self.empty(epoch)
++        first = core.append_observation(epoch, empty, event_id=4, u=D // 2,
++                                        work={}, checkpoint=lambda: None)
++        state = core.append_observation(epoch, first, event_id=9, u=D,
++                                        work={}, checkpoint=lambda: None)
++        record = state.record()
++        self.assertEqual(tuple(record[k] for k in ("N", "S1", "S2", "last_event_id")),
++            ("2", str(3 * D // 2), str(5 * D * D // 4), "9"))
++        for event, u in ((9, 0), (8, 0), (10, D + 1), (True, 0), (10, True)):
++            work = {}
++            with self.assertRaises((TypeError, ValueError)):
++                core.append_observation(epoch, state, event_id=event, u=u,
++                                        work=work, checkpoint=lambda: None)
++            self.assertEqual(state.record(), record)
++            self.assertFalse(work["completed"])
++        with self.assertRaises(FrozenInstanceError):
++            state._n = 0
++        self.assertEqual((empty.n, first.n, state.n), (0, 1, 2))
++
++    def test_import_never_claims_integer_stream_realizability(self):
++        epoch = self.epoch()
++        # With N=1 and S1=1 the only integer observation is 1, whose square is 1.
++        state = self.imported(epoch, 1, 1, 2, 0)
++        next_state = core.append_observation(epoch, state, event_id=1, u=0,
++                                             work={}, checkpoint=lambda: None)
++        record = next_state.record()
++        self.assertEqual((record["origin"], record["imported_prefix_N"],
++            record["local_appends"], record["original_stream_realizability_verified"]),
++            ("IMPORTED_NECESSARY_ONLY", "1", "1", False))
++
++    def test_invalid_statistics_and_wrong_epoch_object(self):
++        epoch = self.epoch()
++        state = self.empty(epoch)
++        equal_declaration = self.epoch()
++        self.assertEqual(epoch.record(), equal_declaration.record())
++        with self.assertRaises(ValueError):
++            core.enclose_moments(equal_declaration, state, work={}, checkpoint=lambda: None)
++        for args in ((0, 0, 1, None), (1, D + 1, D * D, 0), (1, 0, 1, 0),
++                     (2, 2 * D, D * D, 1), (2, 0, 0, 0), (True, 0, 0, 0),
++                     (NMAX + 1, 0, 0, NMAX), (1, True, 0, 0)):
++            with self.assertRaises((TypeError, ValueError)):
++                self.imported(epoch, *args)
++        nonempty = {"retained": "unchanged"}
++        with self.assertRaises(TypeError):
++            core.enclose_moments(epoch, state, work=nonempty, checkpoint=lambda: None)
++        self.assertEqual(nonempty, {"retained": "unchanged"})
++
++    def test_exact_odd_epoch_anchor_and_even_neighbor(self):
++        epoch = self.epoch()
++        state = self.imported(epoch, 1023, 0, 0, 1022)
++        result = core.enclose_moments(epoch, state, work={}, checkpoint=lambda: None)
++        radius = Fraction(1535, 21824)
++        self.assertEqual((result.radius, result.mean_interval, result.second_interval),
++                         (radius, (Fraction(0), radius), (Fraction(0), radius)))
++        neighbor = self.imported(epoch, 1024, 512 * D, 256 * D * D, 1023)
++        result = core.enclose_moments(epoch, neighbor, work={}, checkpoint=lambda: None)
++        self.assertTrue(Fraction(69, 1000) < result.radius < Fraction(7, 100))
++        saved = result.record()["stitch"]
++        q = int(saved["q"])
++        self.assertTrue((q - 1) ** 2 < 80 * D * D <= q * q)
++        self.assertEqual((saved["j"], saved["ell"], saved["D_j"]), ("10", "10", str(32 * D)))
++        self.assertEqual((result.empirical_mean, result.empirical_second),
++                         (Fraction(1, 2), Fraction(1, 4)))
++
++    def test_maximum_count_and_catalog_widths(self):
++        epoch = self.epoch(row_ids=tuple("r" + str(i) for i in range(4096)),
++            function_ids=tuple("f" + str(i) for i in range(4096)), alpha=Fraction(1, EMAX))
++        state = self.imported(epoch, NMAX, 1 << 64, 1 << 88, NMAX - 1)
++        work = {}
++        result = core.enclose_moments(epoch, state, work=work, checkpoint=lambda: None)
++        algebra = state.record()["necessary_algebra"]
++        self.assertEqual((algebra["S1_squared"], algebra["N_times_S2"]),
++                         (str(1 << 128), str(1 << 128)))
++        self.assertEqual((result.empirical_mean, result.empirical_second), (Fraction(1), Fraction(1)))
++        self.assertEqual(work["ell_doublings"], 101)
++        self.assertTrue(0 < result.radius < Fraction(1, 1024))
++        before = state.record()
++        with self.assertRaises(ValueError):
++            core.append_observation(epoch, state, event_id=NMAX, u=0,
++                                    work={}, checkpoint=lambda: None)
++        self.assertEqual(state.record(), before)
++
++    def test_first_and_final_checkpoint_preserve_primary_and_partial(self):
++        epoch = self.epoch()
++        state = self.imported(epoch, 1023, 0, 0, 1022)
++        before = state.record()
++        for stop in (1, 15):  # ell=9; entry/scope/stats, nine shifts, sqrt/interval/return.
++            marker = RuntimeError("unique-checkpoint-object")
++            count, work = [0], {}
++            def checkpoint():
++                count[0] += 1
++                if count[0] == stop:
++                    raise marker
++            with self.assertRaises(RuntimeError) as caught:
++                core.enclose_moments(epoch, state, work=work, checkpoint=checkpoint)
++            self.assertIs(caught.exception, marker)
++            self.assertIs(marker.two_moment_work, work)
++            self.assertEqual(state.record(), before)
++            self.assertFalse(work["completed"])
++            if stop == 15:
++                self.assertTrue(work["result_ready"])
++                self.assertEqual(work["intervals"]["radius"], ["1535", "21824"])
++
++    def test_catalog_admission_and_context_identity(self):
++        for changes in (
++                {"alpha": Fraction(0)}, {"alpha": Fraction(2)}, {"alpha": True},
++                {"alpha": Fraction(1, 1 << 64)}, {"row_ids": ()},
++                {"row_ids": ("same", "same")}, {"function_ids": ("bad name",)},
++                {"row_ids": tuple("r" + str(i) for i in range(4097))}):
++            with self.assertRaises((TypeError, ValueError)):
++                self.epoch(**changes)
++        left = self.epoch(row_ids=("a", "b"))
++        right = self.epoch(row_ids=("a", "b"), objective_id="objective-2")
++        self.assertNotEqual(left.record()["catalog_sha256"], right.record()["catalog_sha256"])
++
++
++if __name__ == "__main__":
++    unittest.main()

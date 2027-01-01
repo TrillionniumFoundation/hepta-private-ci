@@ -1,0 +1,263 @@
+{
+  "schema": "hepta.research.finite-observation-owner-budget-clock-review.v1",
+  "source_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+  "status": "static_source_audit_no_runtime_qualification",
+  "report": {
+    "path": "research/cell_system_review_20261231/FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md",
+    "bytes": 26125,
+    "sha256": "f300c5e113d188bdd11369be27e64908963095948778302efa9ec3737fce1e2c"
+  },
+  "execution_counts": {
+    "scientific_runs": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "provider_dispatches": 0,
+    "rust_build_or_test_invocations": 0,
+    "new_tests_executed": 0,
+    "production_source_changes": 0,
+    "branch_updates": 0
+  },
+  "findings": {
+    "existing_budget_owner": "AuthBusAuthorityHost",
+    "quota_invariant": "available + reserved + consumed == limit within fixed period",
+    "successful_observation_owner_composition": "not_established",
+    "actual_paid_money": "not_implied_by_generic_quota_unit_or_flat_Bao_charge",
+    "absolute_deadline_and_clock_epoch_reset": "forbidden_by_proposed_consumption_contract",
+    "program_cell_no_match": "successful_kernel_transition_with_preserved_state_bits_and_zero_rule_output_segment; not pre_observation_admission_rejection",
+    "new_owner_created": false,
+    "patch_implemented": false
+  },
+  "source_count": 33,
+  "sources": [
+    {
+      "path": "tools/hcsn/binary_stopping_field_20261231/finite_observation.py",
+      "git_blob": "a5effed1e863ef3dc43f5fa8c691166e57113a21",
+      "sha256": "c032112fca4e33a9c1152820fb295f3a67ed10f346d97012f13ed4cd5333a464",
+      "bytes": 12879,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/program_cell.rs",
+      "git_blob": "3c3c3cf0653fd7c3d0e165f13efb1d80911f7de9",
+      "sha256": "9c5a891ef8904d57baacecbb1d91d9c8291bf28f547b44c0ea3f08fc93ebf4db",
+      "bytes": 12131,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "git_blob": "b81663a30ba6c5d684a43b7d83589a744bb32402",
+      "sha256": "b24a3b5c1a35c7146464280b47e9904d8fecad8e97f2db5f65a36c9dfaf01491",
+      "bytes": 10815,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+      "git_blob": "511b3a587dc8d174bc5bcf2b85f5ad2b85fe4b4d",
+      "sha256": "1fa679da3b1e3ae7d04cd3fc6615bfa91da7889969198af5f3ea5fea535fa86c",
+      "bytes": 8267,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "git_blob": "c0e88c8b6e5eabd21429f44c298e527207393303",
+      "sha256": "8852b095b072607552f3c0e3ab4127ed38745912012b66c9ccb20f22bc694eca",
+      "bytes": 17020,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "git_blob": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471",
+      "sha256": "424400305768215e4b1d5cf44b3fac376353f31ab785879272c4b462fd0a1232",
+      "bytes": 12945,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "git_blob": "6d73fd5a3aca796a641265f447b0e9567698573d",
+      "sha256": "2d4054f16df6598363d87875690a04eca786229dde780ccfeee24da9097a8493",
+      "bytes": 12090,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/execution_attempt.rs",
+      "git_blob": "1412ed76b1fb7ea8378cbffcc278ea1254c757a2",
+      "sha256": "f7fcc3cbac3d4a8d2a33fde4f68a01339b15c25ceec63f42bc16362d8c67d9d0",
+      "bytes": 26001,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+      "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331",
+      "sha256": "5319900801f28e2fc28cfdae872cf68460f85f0060773650c7faf8ba3f7ffd95",
+      "bytes": 38637,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/trusted_clock.rs",
+      "git_blob": "79f39fd3d7683f13ef92afdf1d6c29f7e9f5ea75",
+      "sha256": "c8653be9f241eea338e3174a6f4d07c36a24e527d75328d73b1a4c57848628b9",
+      "bytes": 3861,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "git_blob": "e44544bf6b43173e500e767c278ecaafdedee7ca",
+      "sha256": "8c432ae17b8196dd6a37c6e17fb1cf356f752a9f2afcf8174686706f0fb48bdd",
+      "bytes": 31982,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+      "git_blob": "6ffa7664bf85da25822008c4afbe92d12e38bc7d",
+      "sha256": "dc04f61f74b83d17895adc41dd9aa7eaec2d13ef339b1796ec8e72166823c2e3",
+      "bytes": 9071,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "git_blob": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "sha256": "928eea38bc41288f259503bc4183c24ff32158fdc446fee9cdb900eaa66e0362",
+      "bytes": 10876,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+      "git_blob": "d3ccd7ac0948c3fdac464ba7a817f3df2df5a55f",
+      "sha256": "7d5de81194a0cbeaa284e729dbe40034a191de92daef789951e4fb700928e5ff",
+      "bytes": 7502,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "git_blob": "989c4058e88a7966772a638f96b78b66c1ad1670",
+      "sha256": "760d6745e47b3bc6ee50b40b389e61cc6709feebc0ba622acdcb42711021fa60",
+      "bytes": 35416,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+      "git_blob": "af3cb49414aac6c3a62730874bb1d64d5acd8173",
+      "sha256": "ab9e59c8977d6b827f4fe3e126645ab4cc7d9bf567d6c495e7540fb15b4dd43f",
+      "bytes": 6337,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_clock_host.rs",
+      "git_blob": "21521e2dc70dae26306d910745c23c19aa07e100",
+      "sha256": "61c74f7e011dcc2211dd08a6dfca1f498ee943781f0f48b1efb4b30242d9c7bf",
+      "bytes": 8582,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota.rs",
+      "git_blob": "8640126ce4a6e4e53fb661c6cd7e744491c482c8",
+      "sha256": "d51df54e498a157cfddd188dfbf4b0cdaf373dcfc8fa989021f76164f255254d",
+      "bytes": 1746,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/quota_store.rs",
+      "git_blob": "076e5ad5839833e13d68a3469f96b1b11fc25ed4",
+      "sha256": "21660a6ff377fc52cce45046cfb9a9d4e2f9ddfc7a86785b078408297e2005de",
+      "bytes": 22692,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement.rs",
+      "git_blob": "cbaa2baacffc63e9be95c1cfa5f7cdd480d3a3ac",
+      "sha256": "953113fe291dcd8d0afe98770ec6ae753de73c4b210798062e8089a9754737f3",
+      "bytes": 4454,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/settlement_store.rs",
+      "git_blob": "7c5287550181ecd961442a0bde8dcedbd5c4c5af",
+      "sha256": "3dad02fadbe55caf16de5ec8430d08a79e9b49c2f5bbbf15c90c2b06a1e566cb",
+      "bytes": 15683,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/host.rs",
+      "git_blob": "fe6c50a8f0922bd39340fe83d5c7ba36ea81ca46",
+      "sha256": "52690348bbdafd9c6adfa9a55e2e65969ed2d140f5a19569abec8c11ecbd98bc",
+      "bytes": 19101,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/recovery.rs",
+      "git_blob": "4e632ce769cb2577fb109cfb49427e0f88175fdb",
+      "sha256": "3f36226630d31a3e4d8c7d2bb7c38faeafd4790edc64f7e4e32e36c53e0f4cb1",
+      "bytes": 17589,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority.rs",
+      "git_blob": "a7db14c60eec2ebd5d57d8d28896c1a4642dd493",
+      "sha256": "3d904fecf0785eff0d038ba00fe33316e3a71407e871c828980051cb6ec503d9",
+      "bytes": 6833,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/authority_store.rs",
+      "git_blob": "1ba2599b4fd1b4b8a2c784330e2d7caeabe03f79",
+      "sha256": "a953850c3bad81d72f753fbae3c16a6f882b4a9e0c728de0af2b79accf98d476",
+      "bytes": 18349,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/trust.rs",
+      "git_blob": "e57ef9ec5d97ab4d572496a4d1beaf7cb804db4f",
+      "sha256": "fe2edfeebae33225bca32e3b99b91e345c2c1ee6b6f6c422791ec789ca2783fa",
+      "bytes": 4041,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/trust_store.rs",
+      "git_blob": "4d8f1c47db23d85512f0ff471550e61af03d72b9",
+      "sha256": "62d685ee39d2cc9ce4813761bec9df541234ac03ea8edac07cb9ec15fcc32e3e",
+      "bytes": 12795,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "git_blob": "2fc9ce3431897ee1a9bce4485fc5d8a230a05066",
+      "sha256": "78ebb074a9a9a1fc359be8bbf760f50dbd3fa2f644863556075947c6b0009e20",
+      "bytes": 21468,
+      "review_scope": "relevant_owner_interfaces_and_failure_paths_read"
+    },
+    {
+      "path": "docs/lane-a-foundation/auth.authbus/CURRENT_IMPLEMENTATION.md",
+      "git_blob": "605d62175089088df412c46fc60ff4178fd2fe91",
+      "sha256": "58636ec5ab54f71028d0919620ec68989f8becef290a21d6a3018fb21ee093bf",
+      "bytes": 8707,
+      "review_scope": "full_source_read"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "git_blob": "51f277c7a3529680c62f7eb482b790db46eb0a93",
+      "sha256": "10572597965dd61ae9c1c63e1807674699c26a7e882b9187f892d3ac058b597c",
+      "bytes": 53282,
+      "review_scope": "owner_summary_resource_candidate_definitions_and_resource_filter_read"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999",
+      "sha256": "0bf73a10bbdaede9756361b66dd24323c2302d295b73855cd55e742ecb79834e",
+      "bytes": 9256,
+      "review_scope": "context_budget_interface_search_only"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "git_blob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21",
+      "bytes": 15639,
+      "review_scope": "directory_identity_only_proposed_patch_entry_not_implementation_review"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "git_blob": "96f4f186493ad17fd096fb2ff165280907849ffd",
+      "bytes": 17465,
+      "review_scope": "directory_identity_only_proposed_patch_entry_not_implementation_review"
+    }
+  ],
+  "method": "Fixed-commit source reads and interface/state-transition inspection. No model, filtration, optimization, qualification generator, scientific seed, provider, or Rust test was invoked. Proposed invariants and acceptance tests are not executed evidence."
+}

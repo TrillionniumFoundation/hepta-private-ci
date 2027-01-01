@@ -26,7 +26,9 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
+#[cfg(any(not(feature = "hia-native"), test))]
 use sha2::Digest;
+#[cfg(any(not(feature = "hia-native"), test))]
 use sha2::Sha256;
 use sqlx::Row;
 use sqlx::Sqlite;
@@ -40,12 +42,15 @@ use crate::MemoryRevisionRecord;
 use crate::ProjectionGeneration;
 use crate::SourceRevisionId;
 use crate::cognitive_intelligence_writer::CanonicalFactSet;
-use crate::cognitive_intelligence_writer::canonical_entity_id;
-use crate::cognitive_intelligence_writer::canonical_relation_id;
+use crate::cognitive_intelligence_writer::ExpectedIdentities;
 use crate::cognitive_intelligence_writer::occurrence_edge_id;
-use crate::cognitive_intelligence_writer::occurrence_node_id;
 use crate::cognitive_store::unavailable;
+#[cfg(any(not(feature = "hia-native"), test))]
 use crate::framing::frame_part;
+
+#[path = "cognitive_projection_occurrence_ids.rs"]
+mod occurrence_ids;
+use occurrence_ids::ExpectedOccurrenceNodeIds;
 
 pub(crate) const MAX_SCOPE_HEADS: usize = 10_000;
 pub(crate) const MAX_SCOPE_NODES: usize = 10_000;
@@ -249,9 +254,10 @@ pub(crate) fn canonical_generation_from_projection(
         },
     )
     .map_err(|error| {
-        CognitiveStoreError::Corrupt(format!(
-            "canonical hepta-kg V2 generation rejected SQLite projection: {error}"
-        ))
+        CognitiveStoreError::from_knowledge_generation(
+            error,
+            "canonical hepta-kg V2 generation rejected SQLite projection",
+        )
     })
 }
 
@@ -260,6 +266,23 @@ pub(crate) async fn load_canonical_generation_tx(
     projection_scope: &str,
     generation: i64,
 ) -> Result<KnowledgeGenerationV2, CognitiveStoreError> {
+    let (generation, _, _) =
+        load_canonical_projection_tx(transaction, projection_scope, generation).await?;
+    Ok(generation)
+}
+
+pub(crate) async fn load_canonical_projection_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    projection_scope: &str,
+    generation: i64,
+) -> Result<
+    (
+        KnowledgeGenerationV2,
+        Vec<ProjectionNode>,
+        Vec<ProjectionEdge>,
+    ),
+    CognitiveStoreError,
+> {
     if generation <= 0 {
         return Err(CognitiveStoreError::Corrupt(
             "KG generation must be positive".to_string(),
@@ -346,13 +369,14 @@ pub(crate) async fn load_canonical_generation_tx(
             "historical KG projection exceeds the canonical node limit".to_string(),
         ));
     }
+    let mut expected_occurrences = ExpectedOccurrenceNodeIds::default();
     let mut nodes = Vec::with_capacity(node_rows.len());
     for row in node_rows {
         let memory_id: String = row.try_get("memory_id").map_err(unavailable)?;
         let memory_revision: i64 = row.try_get("memory_revision").map_err(unavailable)?;
         let entity_key: String = row.try_get("entity_key").map_err(unavailable)?;
         nodes.push(ProjectionNode {
-            node_id: occurrence_node_id(&memory_id, memory_revision, &entity_key),
+            node_id: expected_occurrences.node_id(&memory_id, memory_revision, &entity_key),
             canonical_entity_id: row.try_get("canonical_entity_id").map_err(unavailable)?,
             entity_type: row.try_get("entity_type").map_err(unavailable)?,
             label: row.try_get("label").map_err(unavailable)?,
@@ -416,8 +440,12 @@ pub(crate) async fn load_canonical_generation_tx(
         edges.push(ProjectionEdge {
             edge_id: occurrence_edge_id(&memory_id, memory_revision, &relation_key),
             canonical_relation_id: row.try_get("canonical_relation_id").map_err(unavailable)?,
-            from_node_id: occurrence_node_id(&memory_id, memory_revision, &from_entity_key),
-            to_node_id: occurrence_node_id(&memory_id, memory_revision, &to_entity_key),
+            from_node_id: expected_occurrences.node_id(
+                &memory_id,
+                memory_revision,
+                &from_entity_key,
+            ),
+            to_node_id: expected_occurrences.node_id(&memory_id, memory_revision, &to_entity_key),
             relation: row.try_get("relation").map_err(unavailable)?,
             valid_from: row
                 .try_get("valid_from_unix_seconds")
@@ -450,7 +478,7 @@ pub(crate) async fn load_canonical_generation_tx(
                 .to_string(),
         ));
     }
-    Ok(rebuilt)
+    Ok((rebuilt, nodes, edges))
 }
 
 pub(crate) async fn load_compact_edge_support_index_tx(
@@ -717,12 +745,7 @@ fn framed_sha256_hex(domain: &[u8], parts: &[&[u8]]) -> String {
 }
 
 fn framed_digest32(domain: &[u8], parts: &[&[u8]]) -> Digest32 {
-    let mut hasher = Sha256::new();
-    frame_part(&mut hasher, domain);
-    for part in parts {
-        frame_part(&mut hasher, part);
-    }
-    let output = hasher.finalize();
+    let output = crate::cognitive_intelligence_writer::framed_digest_memo::expected(domain, parts);
     let mut bytes = [0_u8; 32];
     bytes.copy_from_slice(&output);
     Digest32::from_array(bytes)
@@ -740,6 +763,8 @@ impl CognitiveStore {
         trigger_source: &SourceRevisionId,
         trigger_facts: &CanonicalFactSet,
     ) -> Result<CognitiveProjectionReceipt, CognitiveStoreError> {
+        #[cfg(test)]
+        let projection_started = std::time::Instant::now();
         let projection_scope = scope.projection_key();
         let projection_scope_exists: bool = sqlx::query_scalar(
             "SELECT EXISTS(
@@ -824,7 +849,8 @@ impl CognitiveStore {
                 fact_set_sha256,
             });
         }
-        let input_heads_sha256 = input_heads_digest(&projection_scope, &heads);
+        let input_heads_sha256 =
+            crate::memory_projection_digest::input_heads_digest(&projection_scope, &heads)?;
         let generation_vector_digest = graph_source_vector_digest_tx(
             transaction,
             self.owner_agent_id.as_str(),
@@ -832,6 +858,9 @@ impl CognitiveStore {
             digest32_from_sha256(&input_heads_sha256)?,
         )
         .await?;
+
+        #[cfg(test)]
+        let heads_elapsed = projection_started.elapsed();
 
         let entity_rows = sqlx::query(
             "SELECT e.memory_id, e.memory_revision, e.entity_key,
@@ -860,7 +889,9 @@ impl CognitiveStore {
                 "KG projection exceeds the {MAX_SCOPE_NODES}-node scope limit"
             )));
         }
+        let mut expected_ids = ExpectedIdentities::default();
         let mut canonical_shapes = BTreeMap::<String, (String, String)>::new();
+        let mut expected_occurrences = ExpectedOccurrenceNodeIds::default();
         let mut nodes = Vec::with_capacity(entity_rows.len());
         for row in entity_rows {
             let memory_id: String = row.try_get("memory_id").map_err(unavailable)?;
@@ -868,9 +899,12 @@ impl CognitiveStore {
             let entity_key: String = row.try_get("entity_key").map_err(unavailable)?;
             let stored_canonical_entity_id: String =
                 row.try_get("canonical_entity_id").map_err(unavailable)?;
-            let expected_canonical_entity_id =
-                canonical_entity_id(&self.owner_agent_id, scope, &entity_key);
-            if stored_canonical_entity_id != expected_canonical_entity_id {
+            if !expected_ids.entity_matches(
+                &self.owner_agent_id,
+                scope,
+                &entity_key,
+                &stored_canonical_entity_id,
+            ) {
                 return Err(CognitiveStoreError::Corrupt(
                     "KG entity identity does not match its canonical scoped key".to_string(),
                 ));
@@ -890,7 +924,7 @@ impl CognitiveStore {
                 );
             }
             nodes.push(ProjectionNode {
-                node_id: occurrence_node_id(&memory_id, memory_revision, &entity_key),
+                node_id: expected_occurrences.node_id(&memory_id, memory_revision, &entity_key),
                 canonical_entity_id: stored_canonical_entity_id,
                 entity_type,
                 label,
@@ -904,6 +938,9 @@ impl CognitiveStore {
                 source_revision: row.try_get("source_revision").map_err(unavailable)?,
             });
         }
+
+        #[cfg(test)]
+        let nodes_elapsed = projection_started.elapsed();
 
         let relation_rows = sqlx::query(
             "SELECT q.memory_id, q.memory_revision, q.relation_key,
@@ -949,14 +986,16 @@ impl CognitiveStore {
             let relation: String = row.try_get("relation").map_err(unavailable)?;
             let stored_canonical_relation_id: String =
                 row.try_get("canonical_relation_id").map_err(unavailable)?;
-            let expected_canonical_relation_id = canonical_relation_id(
+            if !expected_ids.relation_matches(
                 &self.owner_agent_id,
                 scope,
-                &from_canonical_entity_id,
-                &relation,
-                &to_canonical_entity_id,
-            );
-            if stored_canonical_relation_id != expected_canonical_relation_id {
+                (
+                    &from_canonical_entity_id,
+                    &relation,
+                    &to_canonical_entity_id,
+                ),
+                &stored_canonical_relation_id,
+            ) {
                 return Err(CognitiveStoreError::Corrupt(
                     "KG relation identity does not match its canonical endpoints".to_string(),
                 ));
@@ -964,8 +1003,16 @@ impl CognitiveStore {
             edges.push(ProjectionEdge {
                 edge_id: occurrence_edge_id(&memory_id, memory_revision, &relation_key),
                 canonical_relation_id: stored_canonical_relation_id,
-                from_node_id: occurrence_node_id(&memory_id, memory_revision, &from_entity_key),
-                to_node_id: occurrence_node_id(&memory_id, memory_revision, &to_entity_key),
+                from_node_id: expected_occurrences.node_id(
+                    &memory_id,
+                    memory_revision,
+                    &from_entity_key,
+                ),
+                to_node_id: expected_occurrences.node_id(
+                    &memory_id,
+                    memory_revision,
+                    &to_entity_key,
+                ),
                 relation,
                 valid_from: row
                     .try_get("valid_from_unix_seconds")
@@ -977,7 +1024,11 @@ impl CognitiveStore {
                 source_revision: row.try_get("source_revision").map_err(unavailable)?,
             });
         }
-        let output_sha256 = output_digest(&projection_scope, &nodes, &edges);
+        let output_sha256 =
+            crate::memory_projection_digest::output_digest(&projection_scope, &nodes, &edges)?;
+
+        #[cfg(test)]
+        let projection_elapsed = projection_started.elapsed();
 
         sqlx::query(
             "INSERT INTO kg_projection (projection_scope, generation)
@@ -1005,16 +1056,21 @@ impl CognitiveStore {
             &nodes,
             &edges,
         )?;
+        #[cfg(test)]
+        let candidate_elapsed = projection_started.elapsed();
         let predecessor = if current == 0 {
             None
         } else {
             Some(load_canonical_generation_tx(transaction, &projection_scope, current).await?)
         };
+        #[cfg(test)]
+        let predecessor_elapsed = projection_started.elapsed();
         let publication =
             publish_generation(predecessor.as_ref(), &candidate).map_err(|error| {
-                CognitiveStoreError::Corrupt(format!(
-                    "canonical hepta-kg V2 publication rejected SQLite projection: {error}"
-                ))
+                CognitiveStoreError::from_knowledge_generation(
+                    error,
+                    "canonical hepta-kg V2 publication rejected SQLite projection",
+                )
             })?;
         let generation_sha256 = sha256_from_digest32(candidate.generation_digest)?;
         let publication_sha256 = sha256_from_digest32(publication.publication_digest)?;
@@ -1091,6 +1147,25 @@ impl CognitiveStore {
                 "projection trigger source is not the revision's exact citation".to_string(),
             ));
         }
+        #[cfg(test)]
+        if next_u64.is_power_of_two() {
+            eprintln!(
+                "KG_PROJECTION_PHASE generation={next_u64} heads_ns={} nodes_ns={} edges_and_digest_ns={} build_candidate_ns={} rebuild_predecessor_ns={} publish_and_write_ns={}",
+                heads_elapsed.as_nanos(),
+                nodes_elapsed.saturating_sub(heads_elapsed).as_nanos(),
+                projection_elapsed.saturating_sub(nodes_elapsed).as_nanos(),
+                candidate_elapsed
+                    .saturating_sub(projection_elapsed)
+                    .as_nanos(),
+                predecessor_elapsed
+                    .saturating_sub(candidate_elapsed)
+                    .as_nanos(),
+                projection_started
+                    .elapsed()
+                    .saturating_sub(predecessor_elapsed)
+                    .as_nanos(),
+            );
+        }
         Ok(CognitiveProjectionReceipt {
             generation: ProjectionGeneration(
                 u64::try_from(next).map_err(|_| {
@@ -1110,6 +1185,7 @@ impl CognitiveStore {
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 pub(crate) fn input_heads_digest(scope: &str, heads: &[ProjectionHead]) -> Sha256Digest {
     let mut hasher = Sha256::new();
     frame_part(&mut hasher, b"hepta:cognitive:kg-projection-input:v1");
@@ -1129,6 +1205,7 @@ pub(crate) fn input_heads_digest(scope: &str, heads: &[ProjectionHead]) -> Sha25
     finish_digest(hasher)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 pub(crate) fn output_digest(
     scope: &str,
     nodes: &[ProjectionNode],
@@ -1179,6 +1256,7 @@ pub(crate) fn output_digest(
     finish_digest(hasher)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn finish_digest(hasher: Sha256) -> Sha256Digest {
     Sha256Digest::from_sha256_output(hasher.finalize())
 }

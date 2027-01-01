@@ -682,3 +682,7 @@ fn private_owner_trust_refuses_unsupported_platform_ownership() {
         "AuthBus text: private owner configuration currently requires Unix ownership checks"
     );
 }
+
+#[cfg(feature = "hia-native")]
+#[path = "event_buffer_route_tests.rs"]
+mod event_buffer_route_tests;

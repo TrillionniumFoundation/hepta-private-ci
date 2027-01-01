@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.r19.independent-fix-review.v1",
+  "purpose": "Verify the two known fail-closed repairs and a small adjacent admitted domain; no uniform numerical claim.",
+  "rejections": [
+    "Original age=nextafter(1,0), t=0.75*(1-age), h=1",
+    "Original beta=-1e-162, D=5e-324, s=1",
+    "D=nextafter(sys.float_info.min,0), s=1",
+    "D=sys.float_info.min, s=2"
+  ],
+  "required_rejection_class": "ArithmeticError",
+  "age_controls": [
+    {"id":"ordinary", "age":"1/2", "time":"1/4", "expected_kind":"refractory", "expected_coordinate":"3/4", "follow_time":"1/4"},
+    {"id":"nearest_representable", "age":"1-2**-52", "time":"2**-53", "expected_kind":"refractory", "expected_coordinate":"1-2**-53", "follow_time":"2**-53"},
+    {"id":"exact_release", "age":"3/4", "time":"1/4", "expected_kind":"active", "expected_coordinate":"1/2"},
+    {"id":"zero_time", "age":"0", "time":"0", "expected_kind":"refractory", "expected_coordinate":"0"}
+  ],
+  "cdf_controls": [
+    {"id":"min_negative", "nu":"min", "beta_factor":-1, "distance_factor":1, "time":1, "scale":1},
+    {"id":"min_zero", "nu":"min", "beta_factor":0, "distance_factor":1, "time":1, "scale":1},
+    {"id":"min_positive", "nu":"min", "beta_factor":1, "distance_factor":1, "time":1, "scale":1},
+    {"id":"next_negative", "nu":"next", "beta_factor":-1, "distance_factor":1, "time":1, "scale":1},
+    {"id":"next_positive", "nu":"next", "beta_factor":1, "distance_factor":1, "time":1, "scale":1},
+    {"id":"double_negative", "nu":"double", "beta_factor":-1, "distance_factor":1, "time":1, "scale":1},
+    {"id":"double_positive", "nu":"double", "beta_factor":1, "distance_factor":1, "time":1, "scale":1},
+    {"id":"scaled_min_negative", "nu":"min", "beta_factor":-1, "distance_factor":1, "time":1, "scale":2},
+    {"id":"subnormal_product", "nu":"min", "beta_factor":-1, "distance_factor":0.5, "time":0.5, "scale":1},
+    {"id":"subnormal_variance_product", "nu":"min", "beta_factor":1, "distance_factor":1, "time":0.25, "scale":1}
+  ],
+  "cdf_parameter_construction": "min=sys.float_info.min; next=nextafter(min,+infinity); double=2*min; physical drift=beta_factor*sqrt(min), distance=distance_factor*sqrt(min), stored beta=physical drift*scale, stored D=nu*scale",
+  "oracle": "100-digit original two-normal-CDF formula using exact binary64 inputs promoted to mpmath; no candidate CDF or erfcx formula reused",
+  "gates": {"cdf_absolute_error":3e-14,"atom_mass_error":0.0,"atom_count_error":0.0,"source_hashes_unchanged":true},
+  "limits": "Ten CDF inputs, four invalid inputs, six atom/continuation controls only. No larger panel, diffusion-density qualification, full parameter enclosure, or probability clipping."
+}

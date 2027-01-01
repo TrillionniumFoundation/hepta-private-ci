@@ -9,3 +9,131 @@ codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json text eol=lf
 codex-rs/hepta-evidence/migrations/*.sql text eol=lf
 codex-rs/hepta-memory/migrations/*.sql text eol=lf
 codex-rs/hepta-supervisor/fixtures/robrix-control-v2/** text eol=lf
+
+# Keep the frozen Memory oracle source and selected blocks exact on Windows.
+hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt text eol=lf
+hia/tests/fixtures/memory_outcome_transition/original_step.rs text eol=lf
+
+# Byte-exact original Rust source used by the output-plan oracle.
+hia/tests/fixtures/neuron_output_plan/original_runtime_output.rs.txt text eol=lf
+hia/tests/fixtures/neuron_output_plan/original_plan.rs.txt text eol=lf
+
+# Preserve the original calibration predicate and type fixture bytes on Windows.
+hia/tests/fixtures/neuron_calibration_profile/*.rs.txt text eol=lf
+
+# Preserve the original tick-input predicate and type fixture bytes on Windows.
+hia/tests/fixtures/neuron_tick_input/*.rs.txt text eol=lf
+
+# Preserve the exact legacy inference admission fixtures on Windows.
+hia/tests/fixtures/inference_admission/*.rs.txt text eol=lf
+
+# Preserve the exact native Reserve predicate and helper fixtures on Windows.
+hia/tests/fixtures/native_reserve_admission/*.rs.txt text eol=lf
+
+# Preserve the exact native Dispatch predicate, type and helper fixtures on Windows.
+hia/tests/fixtures/native_dispatch_admission/*.rs.txt text eol=lf
+
+# Preserve the exact native event predicates, types and helper fixtures on Windows.
+hia/tests/fixtures/native_event_admission/*.rs.txt text eol=lf
+
+# Preserve exact original observation source, manifests and signed commit bytes.
+hia/tests/fixtures/native_observation_admission/** text eol=lf
+hia/tests/fixtures/knowledge_query_rules/*.rs.txt text eol=lf
+hia/tests/fixtures/ndu_recursive/*.rs.txt text eol=lf
+
+# Preserve byte-exact Memory recall oracle source on every checkout platform.
+hia/tests/fixtures/memory_recall_decision/*.rs.txt text eol=lf
+
+# Frozen Rust oracles are hashed and split using their exact LF source bytes.
+hia/tests/fixtures/**/*.rs text eol=lf
+hia/tests/fixtures/**/*.rs.txt text eol=lf
+
+hia/tests/fixtures/prompt_request_admission/*.rs.txt text eol=lf
+# Preserve exact original portfolio source and differential fixtures on Windows.
+hia/tests/fixtures/prompt_portfolio_selection/** text eol=lf
+
+# Preserve the exact calibrated selector and original Rust oracle sources.
+hia/tests/fixtures/intuition_selection/** text eol=lf
+
+hia/tests/fixtures/intuition_assignment/*.rs.txt text eol=lf
+
+hia/tests/fixtures/intuition_distribution/*.rs.txt text eol=lf
+hia/tests/fixtures/intuition_distribution/*.json text eol=lf
+hia/tests/fixtures/intuition_distribution/*.zlib -text
+
+# These exact historical bytes are checked by their source-authority hashes.
+hia/tests/fixtures/ndu_original_reference/dependency-authority/upstream/cpufeatures-0.2.17/Cargo.toml.txt -whitespace
+hia/tests/fixtures/prompt_portfolio_selection/source.commit.raw -whitespace
+hia/tests/fixtures/prompt_request_admission/original_optimizer.rs.txt -whitespace
+
+# Original compaction capacity oracle remains byte-identical on every host.
+hia/tests/fixtures/compact_capacity/*.rs.txt text eol=lf
+
+# Frozen original compaction retention qualification bytes.
+hia/tests/fixtures/compact_retention/original_qualified.rs.txt -text
+hia/tests/fixtures/compact_retention/original_loop.rs.txt -text
+hia/tests/fixtures/compact_retention/original_loop_expression.rs.txt -text
+hia/tests/fixtures/compact_retention/original_checked_add.rs.txt -text
+hia/tests/fixtures/supervisor_lifecycle/*.rs.txt -text
+
+# Fleet release content and its bound work profile use exact committed bytes.
+codex-rs/hepta-fleet/tests/fixtures/chain_catalog/modules-a09f6a41.json.txt text eol=lf
+docs/modules/MODULES.json text eol=lf
+codex-rs/third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol/config/pon/work-profile-v1.json text eol=lf
+
+# Preserve the complete two frozen NDU research payloads byte-for-byte.
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/SOURCE_FREEZE_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/API_AND_INTEGRATION_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/AUTHOR_SCOPE_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/BASIS_IDENTITIES_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/ADAPTIVE_SAMPLING_TIME_UNIFORM_NDU_V2_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/CONTROLLED_DRIFT_INDEPENDENT_MATH_REVIEW_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/CONTROLLED_DRIFT_REVIEW_MANIFEST_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/runtime/research_count_confidence_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/runtime/research_count_confidence.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/runtime/research_time_uniform_confidence_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/runtime/research_time_uniform_confidence.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/TIME_UNIFORM_DELTA_REVIEW_V2.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/TIME_UNIFORM_METHOD_V2_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/TIME_UNIFORM_SOURCE_FREEZE_V2.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/basis/TIME_UNIFORM_SOURCE_REVIEW_V1_BLOCKED.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/DEPENDENCY_CLOSURE_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/LIBRARY_EXPORTS_V1.rs.fragment text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/MANUAL_ANCHORS_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/METHOD_AND_BOUNDS_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/QUALIFICATION_PLAN_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/QUALIFICATION_PROTOCOL_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/source/research_drift_ledger_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/controlled_drift_ledger_v1/source/research_drift_ledger.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/SOURCE_FREEZE_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/AUTHOR_METADATA_READBACK_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/AUTHOR_SCOPE_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/AUTHOR_STATIC_REVIEW_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/BASIS_IDENTITIES_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/DEPENDENCY_CLOSURE_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/LIBRARY_EXPORTS_V1.rs.fragment text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/METHOD_AND_BOUNDS_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/QUALIFICATION_PLAN_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/QUALIFICATION_PROTOCOL_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/README_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/AGENTS.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/live_paths/CRATE_CARGO_TOML text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/live_paths/ROOT_JUSTFILE text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/API_AND_INTEGRATION_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/METHOD_AND_BOUNDS_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/basis/runtime/research_count_confidence.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/basis/runtime/research_count_confidence_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/basis/runtime/research_time_uniform_confidence.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/basis/runtime/research_time_uniform_confidence_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/source/research_drift_ledger.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/old_ledger/source/research_drift_ledger_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/restart_theory/ADAPTIVE_RESTART_AND_SEGMENTED_NDU_V1_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/restart_theory/PREIMPLEMENTATION_CONTRACT_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/restart_theory/ROOT_MATH_REVIEW_V1.json text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/basis/restart_theory/basis/TIME_UNIFORM_METHOD_V2_ZH.md text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/source/research_restart_family.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/source/research_restart_family_boundaries_tests.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/source/research_restart_family_ops.rs text eol=lf
+research/ndu_portfolio_continuation_20261229/restart_family_source_v1/source/research_restart_family_tests.rs text eol=lf

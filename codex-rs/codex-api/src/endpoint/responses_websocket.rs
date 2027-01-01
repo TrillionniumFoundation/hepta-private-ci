@@ -5,13 +5,12 @@ use crate::common::ResponseStream;
 use crate::common::ResponsesWsRequest;
 use crate::common::SafetyBufferingTreatment;
 use crate::common::WS_REQUEST_HEADER_TRACEPARENT_CLIENT_METADATA_KEY;
+use crate::dispatch_metadata::RequestDispatchGuard;
 use crate::dispatch_metadata::RequestDispatchMetadata;
 use crate::error::ApiError;
 use crate::provider::Provider;
-use crate::rate_limits::parse_rate_limit_event;
 use crate::safety_buffering::treatment_from_headers;
 use crate::sse::ResponsesStreamEvent;
-use crate::sse::process_responses_event;
 use crate::telemetry::WebsocketTelemetry;
 use codex_client::TransportError;
 use codex_http_client::HttpClientFactory;
@@ -39,7 +38,6 @@ use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::protocol::CloseFrame;
 use tracing::Instrument;
 use tracing::Span;
-use tracing::debug;
 use tracing::error;
 use tracing::info;
 use tracing::instrument;
@@ -48,16 +46,28 @@ use tungstenite::extensions::compression::deflate::DeflateConfig;
 use tungstenite::protocol::WebSocketConfig;
 use url::Url;
 
+#[path = "responses_websocket_error_payload.rs"]
+mod error_payload;
+#[path = "hia_websocket_state.rs"]
+mod hia_websocket_state;
+#[path = "responses_websocket_state.rs"]
+mod stream_state;
+#[cfg(test)]
+#[path = "responses_websocket_state_tests.rs"]
+mod stream_state_tests;
+
 struct WsStream {
     tx_command: mpsc::Sender<WsCommand>,
     rx_message: mpsc::UnboundedReceiver<Result<Message, WsError>>,
     pump_task: tokio::task::JoinHandle<()>,
+    dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
 }
 
 enum WsCommand {
     Send {
         message: Message,
         tx_result: oneshot::Sender<Result<(), WsError>>,
+        dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
     },
 }
 
@@ -75,8 +85,18 @@ impl WsStream {
                             break;
                         };
                         match command {
-                            WsCommand::Send { message, tx_result } => {
-                                let result = inner.send(message).await;
+                            WsCommand::Send { message, tx_result, dispatch_guard } => {
+                                // The queue may have waited after the Core/API handoff.
+                                // Recheck at the actual socket invocation as well.
+                                let admission = dispatch_guard.as_ref().map_or(Ok(()), |guard| {
+                                    guard.revalidate().map_err(|error| {
+                                        WsError::Io(std::io::Error::other(error))
+                                    })
+                                });
+                                let result = match admission {
+                                    Ok(()) => inner.send(message).await,
+                                    Err(error) => Err(error),
+                                };
                                 let should_break = result.is_err();
                                 let _ = tx_result.send(result);
                                 if should_break {
@@ -123,6 +143,7 @@ impl WsStream {
             tx_command,
             rx_message,
             pump_task,
+            dispatch_guard: None,
         }
     }
 
@@ -138,8 +159,12 @@ impl WsStream {
     }
 
     async fn send(&self, message: Message) -> Result<(), WsError> {
-        self.request(|tx_result| WsCommand::Send { message, tx_result })
-            .await
+        self.request(|tx_result| WsCommand::Send {
+            message,
+            tx_result,
+            dispatch_guard: self.dispatch_guard.clone(),
+        })
+        .await
     }
 
     async fn next(&mut self) -> Option<Result<Message, WsError>> {
@@ -251,6 +276,7 @@ impl ResponsesWebsocketConnection {
             connection_reused,
             turn_state,
             /*dispatch_metadata*/ None,
+            /*dispatch_guard*/ None,
         )
         .await
     }
@@ -272,6 +298,27 @@ impl ResponsesWebsocketConnection {
             connection_reused,
             turn_state,
             Some(dispatch_metadata),
+            /*dispatch_guard*/ None,
+        )
+        .await
+    }
+
+    /// Checks the actual host configuration after waiting for the connection
+    /// task and before handing it the synchronous dispatch permit.
+    pub async fn stream_request_with_dispatch_guard(
+        &self,
+        request: ResponsesWsRequest<'_>,
+        connection_reused: bool,
+        turn_state: Option<Arc<OnceLock<String>>>,
+        dispatch_metadata: Option<RequestDispatchMetadata>,
+        dispatch_guard: Arc<dyn RequestDispatchGuard>,
+    ) -> Result<ResponseStream, ApiError> {
+        self.stream_request_with_optional_dispatch(
+            request,
+            connection_reused,
+            turn_state,
+            dispatch_metadata,
+            Some(dispatch_guard),
         )
         .await
     }
@@ -282,6 +329,7 @@ impl ResponsesWebsocketConnection {
         connection_reused: bool,
         turn_state: Option<Arc<OnceLock<String>>>,
         dispatch_metadata: Option<RequestDispatchMetadata>,
+        dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
     ) -> Result<ResponseStream, ApiError> {
         let (tx_event, rx_event) =
             mpsc::channel::<std::result::Result<ResponseEvent, ApiError>>(1600);
@@ -316,13 +364,15 @@ impl ResponsesWebsocketConnection {
             connection_reused,
         };
         let request_text = serialize_websocket_request(&request)?;
-        let (dispatch_ready_tx, dispatch_ready_rx) = if dispatch_metadata.is_some() {
-            let (tx, rx) = oneshot::channel();
-            (Some(tx), Some(rx))
-        } else {
-            (None, None)
-        };
+        let (dispatch_ready_tx, dispatch_ready_rx) =
+            if dispatch_metadata.is_some() || dispatch_guard.is_some() {
+                let (tx, rx) = oneshot::channel();
+                (Some(tx), Some(rx))
+            } else {
+                (None, None)
+            };
 
+        let transport_dispatch_guard = dispatch_guard.clone();
         let current_span = Span::current();
         tokio::spawn(
             #[expect(
@@ -346,7 +396,7 @@ impl ResponsesWebsocketConnection {
                 if tx_event.is_closed() {
                     return;
                 }
-                let result = {
+                let outcome = {
                     let Some(ws_stream) = guard.as_mut() else {
                         let _ = tx_event
                             .send(Err(ApiError::Stream(
@@ -366,9 +416,12 @@ impl ResponsesWebsocketConnection {
                         }
                     }
 
-                    tokio::select! {
+                    ws_stream.dispatch_guard = transport_dispatch_guard;
+                    let mut machine = stream_state::Machine::default();
+                    let result = tokio::select! {
                         biased;
-                        result = run_websocket_response_stream(
+                        result = stream_state::run(
+                            &mut machine,
                             ws_stream,
                             tx_event.clone(),
                             request_text,
@@ -376,14 +429,13 @@ impl ResponsesWebsocketConnection {
                             telemetry,
                             turn_state.as_deref(),
                             &timing_log_context,
-                        ) => result,
-                        _ = tx_event.closed() => Err(ApiError::Stream(
-                            "response event consumer dropped".to_string(),
-                        )),
-                    }
+                        ) => stream_state::WorkerResult::Finished(result),
+                        _ = tx_event.closed() => stream_state::WorkerResult::ConsumerClosed,
+                    };
+                    machine.finish(result)
                 };
 
-                if let Err(err) = result {
+                if let stream_state::Outcome::Retire(err) = outcome {
                     // A terminal stream error should reach the caller immediately. Waiting for a
                     // graceful close handshake here can stall indefinitely and mask the error.
                     let failed_stream = guard.take();
@@ -395,15 +447,18 @@ impl ResponsesWebsocketConnection {
             .instrument(current_span),
         );
 
-        if let (Some(dispatch_metadata), Some(dispatch_ready_rx)) =
-            (dispatch_metadata, dispatch_ready_rx)
-        {
+        if let Some(dispatch_ready_rx) = dispatch_ready_rx {
             let dispatch_permit = dispatch_ready_rx.await.map_err(|_| {
                 ApiError::Stream("websocket request became unavailable before dispatch".to_string())
             })?;
+            if let Some(guard) = dispatch_guard {
+                guard.revalidate().map_err(ApiError::Stream)?;
+            }
             // Mark before releasing the task. The permit send is synchronous,
             // but the spawned task may run on another worker immediately.
-            dispatch_metadata.mark_transport_invoked();
+            if let Some(dispatch_metadata) = dispatch_metadata {
+                dispatch_metadata.mark_transport_invoked();
+            }
             dispatch_permit.send(()).map_err(|_| {
                 ApiError::Stream("websocket request dispatch task stopped".to_string())
             })?;
@@ -689,6 +744,7 @@ struct WrappedWebsocketErrorEvent {
     headers: Option<JsonMap<String, Value>>,
 }
 
+#[cfg(test)]
 fn parse_wrapped_websocket_error_event(payload: &str) -> Option<WrappedWebsocketErrorEvent> {
     let event: WrappedWebsocketErrorEvent = serde_json::from_str(payload).ok()?;
     if event.kind != "error" {
@@ -697,47 +753,25 @@ fn parse_wrapped_websocket_error_event(payload: &str) -> Option<WrappedWebsocket
     Some(event)
 }
 
+#[cfg(test)]
 fn map_wrapped_websocket_error_event(
     event: WrappedWebsocketErrorEvent,
     original_payload: String,
 ) -> Option<ApiError> {
-    let WrappedWebsocketErrorEvent {
-        status,
-        error,
-        headers,
-        ..
-    } = event;
-
-    if let Some(error) = error.as_ref()
-        && let Some(code) = error.code.as_deref()
-        && let Some(fallback_message) = match code {
-            WEBSOCKET_CONNECTION_LIMIT_REACHED_CODE => {
-                Some(WEBSOCKET_CONNECTION_LIMIT_REACHED_MESSAGE)
-            }
-            PREVIOUS_RESPONSE_NOT_FOUND_CODE => Some(PREVIOUS_RESPONSE_NOT_FOUND_MESSAGE),
-            _ => None,
-        }
-    {
-        return Some(ApiError::Retryable {
-            message: error
-                .message
-                .clone()
-                .unwrap_or_else(|| fallback_message.to_string()),
-            delay: None,
-        });
-    }
-
-    let status = StatusCode::from_u16(status?).ok()?;
-    if status.is_success() {
-        return None;
-    }
-
-    Some(ApiError::Transport(TransportError::Http {
-        status,
-        url: None,
-        headers: headers.as_ref().map(json_headers_to_http_headers),
-        body: Some(original_payload),
-    }))
+    // Keep the existing mapping regressions on the same checked native
+    // classifier used by the ordinary WebSocket lifecycle.
+    let reply = hia_websocket_state::transition(
+        hia_websocket_state::Phase::Text,
+        hia_websocket_state::Observation::WrappedDecoded,
+        hia_websocket_state::Evidence {
+            input: true,
+            pending_send: false,
+        },
+        Some(hia_websocket_state::WrappedFields::from(&event)),
+    )
+    .expect("checked wrapped websocket error decision");
+    error_payload::mapped_error(reply.action, event, &original_payload)
+        .expect("checked wrapped websocket error operands")
 }
 
 fn json_headers_to_http_headers(headers: &JsonMap<String, Value>) -> HeaderMap {
@@ -762,168 +796,6 @@ fn json_header_value(value: &Value) -> Option<HeaderValue> {
         _ => return None,
     };
     HeaderValue::from_str(&value).ok()
-}
-
-async fn run_websocket_response_stream(
-    ws_stream: &mut WsStream,
-    tx_event: mpsc::Sender<std::result::Result<ResponseEvent, ApiError>>,
-    request_text: String,
-    idle_timeout: Duration,
-    telemetry: Option<Arc<dyn WebsocketTelemetry>>,
-    turn_state: Option<&OnceLock<String>>,
-    timing_log_context: &ResponsesWebsocketTimingLogContext,
-) -> Result<(), ApiError> {
-    let mut last_server_model: Option<String> = None;
-    let mut safety_buffering_treatment = SafetyBufferingTreatment::default();
-    send_websocket_request(
-        ws_stream,
-        request_text,
-        idle_timeout,
-        telemetry.as_ref(),
-        timing_log_context.connection_reused,
-    )
-    .await?;
-
-    loop {
-        let poll_start = Instant::now();
-        let response = tokio::time::timeout(idle_timeout, ws_stream.next())
-            .await
-            .map_err(|_| ApiError::Stream("idle timeout waiting for websocket".into()));
-        if let Some(t) = telemetry.as_ref() {
-            t.on_ws_event(&response, poll_start.elapsed());
-        }
-        let message = match response {
-            Ok(Some(Ok(msg))) => msg,
-            Ok(Some(Err(err))) => {
-                return Err(ApiError::Stream(err.to_string()));
-            }
-            Ok(None) => {
-                return Err(ApiError::Stream(
-                    "stream closed before response.completed".into(),
-                ));
-            }
-            Err(err) => {
-                return Err(err);
-            }
-        };
-
-        match message {
-            Message::Text(text) => {
-                if let Some(wrapped_error) = parse_wrapped_websocket_error_event(&text)
-                    && let Some(error) =
-                        map_wrapped_websocket_error_event(wrapped_error, text.to_string())
-                {
-                    return Err(error);
-                }
-
-                let event = match serde_json::from_str::<ResponsesStreamEvent>(&text) {
-                    Ok(event) => event,
-                    Err(err) => {
-                        debug!("failed to parse websocket event: {err}, data: {text}");
-                        continue;
-                    }
-                };
-                emit_responses_websocket_timing_event(
-                    event.kind(),
-                    text.as_str(),
-                    timing_log_context,
-                );
-                if event.kind() == "codex.response.metadata"
-                    && let Some(etag) =
-                        event
-                            .headers
-                            .as_ref()
-                            .and_then(Value::as_object)
-                            .and_then(|headers| {
-                                json_headers_to_http_headers(headers)
-                                    .get(X_MODELS_ETAG_HEADER)
-                                    .and_then(|value| value.to_str().ok())
-                                    .map(str::to_string)
-                            })
-                {
-                    let _ = tx_event.send(Ok(ResponseEvent::ModelsEtag(etag))).await;
-                }
-                if let Some(response_turn_state) = event.turn_state()
-                    && let Some(turn_state) = turn_state
-                {
-                    let _ = turn_state.set(response_turn_state);
-                }
-                let model_verifications = event.model_verifications();
-                let turn_moderation_metadata = event.turn_moderation_metadata();
-                let safety_buffering =
-                    safety_buffering_for_event(&event, &mut safety_buffering_treatment);
-                if event.kind() == "codex.rate_limits" {
-                    if let Some(snapshot) = parse_rate_limit_event(&text) {
-                        let _ = tx_event.send(Ok(ResponseEvent::RateLimits(snapshot))).await;
-                    }
-                    continue;
-                }
-                if let Some(model) = event.response_model()
-                    && last_server_model.as_deref() != Some(model.as_str())
-                {
-                    let _ = tx_event
-                        .send(Ok(ResponseEvent::ServerModel(model.clone())))
-                        .await;
-                    last_server_model = Some(model);
-                }
-                if let Some(verifications) = model_verifications
-                    && tx_event
-                        .send(Ok(ResponseEvent::ModelVerifications(verifications)))
-                        .await
-                        .is_err()
-                {
-                    return Err(ApiError::Stream(
-                        "response event consumer dropped".to_string(),
-                    ));
-                }
-                if let Some(metadata) = turn_moderation_metadata
-                    && tx_event
-                        .send(Ok(ResponseEvent::TurnModerationMetadata(metadata)))
-                        .await
-                        .is_err()
-                {
-                    return Err(ApiError::Stream(
-                        "response event consumer dropped".to_string(),
-                    ));
-                }
-                if let Some(buffering) = safety_buffering
-                    && tx_event
-                        .send(Ok(ResponseEvent::SafetyBuffering(buffering)))
-                        .await
-                        .is_err()
-                {
-                    return Err(ApiError::Stream(
-                        "response event consumer dropped".to_string(),
-                    ));
-                }
-                match process_responses_event(event) {
-                    Ok(Some(event)) => {
-                        let is_completed = matches!(event, ResponseEvent::Completed { .. });
-                        let _ = tx_event.send(Ok(event)).await;
-                        if is_completed {
-                            break;
-                        }
-                    }
-                    Ok(None) => {}
-                    Err(error) => {
-                        return Err(error.into_api_error());
-                    }
-                }
-            }
-            Message::Binary(_) => {
-                return Err(ApiError::Stream("unexpected binary websocket event".into()));
-            }
-            Message::Close(_) => {
-                return Err(ApiError::Stream(
-                    "websocket closed by server before response.completed".into(),
-                ));
-            }
-            Message::Frame(_) => {}
-            Message::Ping(_) | Message::Pong(_) => {}
-        }
-    }
-
-    Ok(())
 }
 
 fn emit_responses_websocket_timing_event(
@@ -1091,6 +963,7 @@ mod tests {
             tx_command,
             rx_message,
             pump_task,
+            dispatch_guard: None,
         };
         let connection = connection_with_stream(Some(stream));
         let dispatch_metadata = RequestDispatchMetadata::new();
@@ -1457,3 +1330,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "responses_websocket_dispatch_tests.rs"]
+mod configuration_dispatch_tests;

@@ -1,0 +1,320 @@
+{
+  "schema": "codex.hia.nextest-source-review.v2",
+  "scope": "Core, App Server and Supervisor source admission for the combined Worker WAL and login callback schedules",
+  "source_path": "codex-rs/.config/nextest.toml",
+  "current": {
+    "bytes": 10655,
+    "git_blob": "475488627a84f6dba72a209f93c0ea125774a224",
+    "sha256": "74de4be3fc73f97ff774b1087fa64569e689e2784cd5e66e47b504752eafdb8c",
+    "commit": null
+  },
+  "previous": {
+    "bytes": 9739,
+    "git_blob": "faec84157c9702311eefb9e1a5265d69596c450c",
+    "sha256": "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
+    "commit": "32f9f43d1f44b2cd062da9989addd66b87abb385"
+  },
+  "review": {
+    "inserted_overrides": [
+      {
+        "profile": "default",
+        "index": 4,
+        "override": {
+          "filter": "package(codex-login) & kind(test) & test(falls_back_to_registered_fallback_port_when_default_port_is_in_use)",
+          "test-group": "app_server_integration"
+        }
+      },
+      {
+        "profile": "local",
+        "index": 0,
+        "override": {
+          "filter": "package(codex-app-server) & kind(test) & test(/^suite::v2::account::(login_account_chatgpt_(start_can_be_cancelled|uses_debug_oauth_overrides|redirects_to_hosted_success_page|includes_forced_workspace(_allowlist)?_query_param)|set_auth_token_cancels_active_chatgpt_login)$/)",
+          "test-group": "app_server_integration"
+        }
+      }
+    ],
+    "existing_override_order_equal": true,
+    "existing_profile_configuration_equal": true,
+    "existing_test_groups_equal": true,
+    "existing_watchdogs_and_retries_equal": true,
+    "worker_wal_schedule_preserved": true,
+    "source_binding_action": "Renew only the three nextest source pins. Preserve every other source pin and the full parsed configuration equality after removing only the absolute store directory.",
+    "product_qualification_claim": false,
+    "runtime_tests_executed_for_this_review": false
+  },
+  "previous_reviews": [
+    {
+      "source_commit": "205e4da70e4a52f1998ab4f984be6c559d42c28a",
+      "bytes": 6741,
+      "git_blob": "32fd350285caad1957248eba60d2a42a2b3f6cd1",
+      "sha256": "61b23dc0f15017edace828c05200437edae814d2d25a8b16abf817150d63cd88",
+      "record": {
+        "schema": "codex.hia.nextest-source-review.v1",
+        "scope": "Core and App support source admission after the merged Worker metrics WAL schedule",
+        "source_path": "codex-rs/.config/nextest.toml",
+        "current": {
+          "bytes": 9739,
+          "git_blob": "faec84157c9702311eefb9e1a5265d69596c450c",
+          "sha256": "b6632c6995603c7f8d7459ffaaea33b2a9a9a53f8b8a57c134a4758e91ad152e",
+          "commit": "32f9f43d1f44b2cd062da9989addd66b87abb385"
+        },
+        "previous": {
+          "bytes": 9266,
+          "commit": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+          "git_blob": "a24edacc8e87a9a91d9582e7ce9bf5c4ce2bae0d",
+          "sha256": "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689"
+        },
+        "reviewed_source_commit": "32f9f43d1f44b2cd062da9989addd66b87abb385",
+        "review": {
+          "added_test_groups": {},
+          "additional_schedule_scope": [
+            "codex-hepta-infer-worker-host::full_metrics_wal_rejects_batch_before_backend"
+          ],
+          "inserted_default_overrides": [
+            {
+              "filter": "package(codex-hepta-infer-worker-host) & test(full_metrics_wal_rejects_batch_before_backend)",
+              "test-group": "hepta_durable_capacity",
+              "slow-timeout": {
+                "period": "30s",
+                "terminate-after": 6
+              },
+              "retries": 0
+            }
+          ],
+          "core_and_app_selectors_unchanged": true,
+          "default_retries": 1,
+          "default_watchdog": {
+            "period": "30s",
+            "terminate-after": 2
+          },
+          "existing_override_order_equal": true,
+          "existing_profile_configuration_equal": true,
+          "existing_test_groups_equal": true,
+          "full_validator_cli_retries": 0,
+          "worker_capacity_group_max_threads": 1,
+          "worker_harness_watchdog_seconds": 180,
+          "durability_note": "The existing production 64 MiB metrics WAL case retains its full durable public append workload and rejection-before-backend assertion. Its already merged harness schedule is serial in hepta_durable_capacity, has a 180-second watchdog and no retries. This source-binding update changes neither the configuration nor test bodies.",
+          "product_qualification_claim": false,
+          "runtime_tests_executed_for_this_review": false,
+          "source_binding_action": "Renew the exact nextest byte pins to the reviewed current configuration. Preserve mandatory source hashes and full parsed equality between repository configuration and each run configuration after removing only its absolute store directory.",
+          "text_change": "Insert the retained 473-byte Worker WAL schedule block at line 151. Removing only this block yields all 9266 previous bytes exactly, in their original order.",
+          "retained_inserted_text": "# Fill the unchanged production 64 MiB metrics WAL through durable public\n# appends, then verify refusal before backend dispatch. Serialize the real fsync\n# workload with the other capacity cases and keep a bounded harness watchdog.\n[[profile.default.overrides]]\nfilter = 'package(codex-hepta-infer-worker-host) & test(full_metrics_wal_rejects_batch_before_backend)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 6 }\nretries = 0\n\n"
+        },
+        "prior_reviews": [
+          {
+            "git_blob": "d7cf7ddba74451bd6a0658e4c65b96a5c7f3bb84",
+            "bytes": 3018,
+            "sha256": "6a8c2f31aa213b57fd0f62878bd60792042fa240b30e91b6e10a1ecbe6188924",
+            "record": {
+              "current": {
+                "bytes": 9266,
+                "commit": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+                "git_blob": "a24edacc8e87a9a91d9582e7ce9bf5c4ce2bae0d",
+                "sha256": "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689"
+              },
+              "introduced_by_merge": "29ef593359e5c599b98c268f579448d175172e23",
+              "previous": {
+                "bytes": 8196,
+                "commit": "1aa73af0cf980d9318939260b29d978001d47cfb",
+                "git_blob": "276b91c7a506e0963c89b23004e070fe52099a86",
+                "sha256": "bdd1af24c34397ed3cc6664f12be6a870ad7cb4ea559e595fb52a8918e64f450"
+              },
+              "review": {
+                "added_test_groups": {
+                  "hepta_memory_owner": {
+                    "max-threads": 4
+                  }
+                },
+                "additional_schedule_scope": [
+                  "codex-hepta-memory",
+                  "codex-hepta-memory-retrieval",
+                  "codex-hepta-memory-federation"
+                ],
+                "appended_default_overrides": [
+                  {
+                    "filter": "package(=codex-hepta-memory) & test(=local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress)",
+                    "retries": 0,
+                    "slow-timeout": {
+                      "period": "30s",
+                      "terminate-after": 20
+                    },
+                    "test-group": "hepta_durable_capacity"
+                  },
+                  {
+                    "filter": "package(=codex-hepta-memory) & test(=local_compact_executor_tests::host_restart_reopen_replay_process_soak)",
+                    "retries": 0,
+                    "slow-timeout": {
+                      "period": "30s",
+                      "terminate-after": 20
+                    },
+                    "test-group": "hepta_durable_capacity"
+                  },
+                  {
+                    "filter": "package(codex-hepta-memory)",
+                    "test-group": "hepta_memory_owner"
+                  }
+                ],
+                "core_and_app_selectors_unchanged": true,
+                "default_retries": 1,
+                "default_watchdog": {
+                  "period": "30s",
+                  "terminate-after": 2
+                },
+                "durability_note": "The two exact Memory qualification cases retain their 1,000-operation workload and internal deadlines; their existing merged harness limit is 600 seconds and retries are disabled. This review changes neither the configuration nor test bodies.",
+                "existing_override_order_equal": true,
+                "existing_profile_configuration_equal": true,
+                "existing_test_groups_equal": true,
+                "full_validator_cli_retries": 0,
+                "product_qualification_claim": false,
+                "scope_note": "The broad package(codex-hepta-memory) selector is a substring match. Earlier explicit retrieval measurement and durable-case overrides retain their order and test groups. None of the added selectors matches codex-core or codex-app-server.",
+                "source_binding_action": "Update the two exact byte pins. Preserve mandatory source hashes and the full parsed equality check between repository nextest configuration and each run configuration after removing only its absolute store directory.",
+                "text_change": "Append 24 lines only; all preceding source bytes are identical."
+              },
+              "schema": "codex.hia.nextest-source-review.v1",
+              "scope": "Core and App support source admission after the merged Memory fixture schedule",
+              "source_path": "codex-rs/.config/nextest.toml"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_commit": "70c3ae7a764768d5cd0a7a4c6a27653ad6a2ee29",
+      "bytes": 6807,
+      "git_blob": "78806cee1dae3ee762575fca45ba48d56e441726",
+      "sha256": "5145f34c76f9dcbfc18daa393750da7cc3112160b1fed17cdc82960702eb6ecf",
+      "record": {
+        "schema": "codex.hia.nextest-source-review.v2",
+        "scope": "Core, App Server and Supervisor source admission after reviewed login callback scheduling",
+        "source_path": "codex-rs/.config/nextest.toml",
+        "current": {
+          "bytes": 10182,
+          "sha256": "924722da503cda6845541f8829cf6455f253aab8734f7401433c5bab1a80f03d",
+          "git_blob": "6d635d7aa82f94f3f66482c8ea9553ee02d4e081"
+        },
+        "previous": {
+          "commit": "3e96d6538f7b6d9797143ffdd2c29b9130d5f2db",
+          "bytes": 9266,
+          "sha256": "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689",
+          "git_blob": "a24edacc8e87a9a91d9582e7ce9bf5c4ce2bae0d"
+        },
+        "review": {
+          "incoming_rust_postimage": {
+            "bytes": 6597,
+            "sha256": "b3853ec43cafbf4014e08d335b752fc1b463517bb7109fa6266cc147bad42e72",
+            "git_blob": "70c06313e56995d92e9df04baca7ce61f5fc6c29"
+          },
+          "inserted_overrides": [
+            {
+              "profile": "default",
+              "index": 4,
+              "override": {
+                "filter": "package(codex-login) & kind(test) & test(falls_back_to_registered_fallback_port_when_default_port_is_in_use)",
+                "test-group": "app_server_integration"
+              }
+            },
+            {
+              "profile": "local",
+              "index": 0,
+              "override": {
+                "filter": "package(codex-app-server) & kind(test) & test(/^suite::v2::account::(login_account_chatgpt_(start_can_be_cancelled|uses_debug_oauth_overrides|redirects_to_hosted_success_page|includes_forced_workspace(_allowlist)?_query_param)|set_auth_token_cancels_active_chatgpt_login)$/)",
+                "test-group": "app_server_integration"
+              }
+            }
+          ],
+          "existing_test_groups_equal": true,
+          "existing_profile_configuration_equal": true,
+          "existing_override_order_equal": true,
+          "existing_watchdogs_and_retries_equal": true,
+          "restoring_only_inserted_text_is_exact_previous_source": true,
+          "inserted_text": [
+            {
+              "before_line": 71,
+              "after_line": 71,
+              "text": "# This login-crate case reserves the same registered callback ports as the\n# app-server login tests. Coordinate across both test binaries.\nfilter = 'package(codex-login) & kind(test) & test(falls_back_to_registered_fallback_port_when_default_port_is_in_use)'\ntest-group = 'app_server_integration'\n\n[[profile.default.overrides]]\n"
+            },
+            {
+              "before_line": 74,
+              "after_line": 80,
+              "text": "test-group = 'app_server_integration'\n\n[[profile.local.overrides]]\n# Login callbacks use a fixed port. nextest runs each test in its own process,\n# so the in-process serial(login_port) lock does not coordinate these tests.\n# Keep this override before the general local app-server concurrency override.\nfilter = 'package(codex-app-server) & kind(test) & test(/^suite::v2::account::(login_account_chatgpt_(start_can_be_cancelled|uses_debug_oauth_overrides|redirects_to_hosted_success_page|includes_forced_workspace(_allowlist)?_query_param)|set_auth_token_cancels_active_chatgpt_login)$/)'\n"
+            }
+          ],
+          "schedule_scope": "One login fallback-port test joins the existing serial app-server group in the default profile. Six exact app-server account/login cases join that group before the broader local app-server override.",
+          "source_binding_action": "Update only the three exact nextest source SHA256 pins. Preserve every other source pin and the complete parsed configuration equality check after removing only the absolute store directory.",
+          "product_qualification_claim": false
+        },
+        "previous_reviews": [
+          {
+            "current": {
+              "bytes": 9266,
+              "commit": "4d3be07f7b4241dbcc3347780c021406c9c520c5",
+              "git_blob": "a24edacc8e87a9a91d9582e7ce9bf5c4ce2bae0d",
+              "sha256": "ec975c253deb141b7b568b7e9d27df4458580840f8b72e66458078c7d2e8d689"
+            },
+            "introduced_by_merge": "29ef593359e5c599b98c268f579448d175172e23",
+            "previous": {
+              "bytes": 8196,
+              "commit": "1aa73af0cf980d9318939260b29d978001d47cfb",
+              "git_blob": "276b91c7a506e0963c89b23004e070fe52099a86",
+              "sha256": "bdd1af24c34397ed3cc6664f12be6a870ad7cb4ea559e595fb52a8918e64f450"
+            },
+            "review": {
+              "added_test_groups": {
+                "hepta_memory_owner": {
+                  "max-threads": 4
+                }
+              },
+              "additional_schedule_scope": [
+                "codex-hepta-memory",
+                "codex-hepta-memory-retrieval",
+                "codex-hepta-memory-federation"
+              ],
+              "appended_default_overrides": [
+                {
+                  "filter": "package(=codex-hepta-memory) & test(=local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress)",
+                  "retries": 0,
+                  "slow-timeout": {
+                    "period": "30s",
+                    "terminate-after": 20
+                  },
+                  "test-group": "hepta_durable_capacity"
+                },
+                {
+                  "filter": "package(=codex-hepta-memory) & test(=local_compact_executor_tests::host_restart_reopen_replay_process_soak)",
+                  "retries": 0,
+                  "slow-timeout": {
+                    "period": "30s",
+                    "terminate-after": 20
+                  },
+                  "test-group": "hepta_durable_capacity"
+                },
+                {
+                  "filter": "package(codex-hepta-memory)",
+                  "test-group": "hepta_memory_owner"
+                }
+              ],
+              "core_and_app_selectors_unchanged": true,
+              "default_retries": 1,
+              "default_watchdog": {
+                "period": "30s",
+                "terminate-after": 2
+              },
+              "durability_note": "The two exact Memory qualification cases retain their 1,000-operation workload and internal deadlines; their existing merged harness limit is 600 seconds and retries are disabled. This review changes neither the configuration nor test bodies.",
+              "existing_override_order_equal": true,
+              "existing_profile_configuration_equal": true,
+              "existing_test_groups_equal": true,
+              "full_validator_cli_retries": 0,
+              "product_qualification_claim": false,
+              "scope_note": "The broad package(codex-hepta-memory) selector is a substring match. Earlier explicit retrieval measurement and durable-case overrides retain their order and test groups. None of the added selectors matches codex-core or codex-app-server.",
+              "source_binding_action": "Update the two exact byte pins. Preserve mandatory source hashes and the full parsed equality check between repository nextest configuration and each run configuration after removing only its absolute store directory.",
+              "text_change": "Append 24 lines only; all preceding source bytes are identical."
+            },
+            "schema": "codex.hia.nextest-source-review.v1",
+            "scope": "Core and App support source admission after the merged Memory fixture schedule",
+            "source_path": "codex-rs/.config/nextest.toml"
+          }
+        ]
+      }
+    }
+  ]
+}

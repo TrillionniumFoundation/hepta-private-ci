@@ -1,0 +1,597 @@
+{
+  "schema": "hepta.hcsn.public-main-audit-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "audit_date": "2026-12-31",
+  "base_commit": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+  "main_blob_paths": 41008,
+  "keyword_selected_main_blob_paths": 5769,
+  "selected_head_refs": 273,
+  "selection": "Supplied HCSN/FBSDE/rollover named branch refs; fixed SHAs; not all repository branches.",
+  "head_refs_enumerated": true,
+  "all_head_trees_fetched": true,
+  "complete_path_and_blob_differences": true,
+  "ancestry_compares": {
+    "completed": 273,
+    "errors": 0,
+    "diverged": 273,
+    "api_files_at_300_cap": 247,
+    "cap_resolution": "Separate complete head tree versus exact main tree path/blob comparison; no patch output."
+  },
+  "scope_limitations": [
+    "Full path/blob comparison is not full semantic code or proof review.",
+    "Keyword-named refs do not cover every branch.",
+    "Ancestry divergence does not imply that every branch change is missing from main.",
+    "Branch paths absent from main can include historical evidence and relocated copies; absence does not authorize deletion or adoption.",
+    "No model performance claim follows from repository coverage."
+  ],
+  "newton_candidate": {
+    "branch": "feature/hcsn-newton-completion-20261231-ed6d",
+    "head": "8d1dd4dbd400b7e1bb4f6c20127d0a36065eca91",
+    "module": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d",
+    "files": 42,
+    "bytes": 6327296,
+    "exact_git_blob_identity": true,
+    "original_main_dependencies_match": "12/12",
+    "saved_evidence_checks_recomputed": "31/31; five path assignments relocated in memory, original source bytes unchanged",
+    "new_scientific_solves": 0,
+    "runtime_adopted": false
+  },
+  "selected_new_only_paths": [
+    {
+      "sha": "88302c8958ae0e12526097e0062ae1b02782a387",
+      "ref": "refs/heads/codex/hcsn-resolvent-fbd3-20261230",
+      "base": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+      "main_absent_paths": [
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/RESOLVENT_RESULTS.json",
+          "branch_blob": "16af78c58ef93143cab7436b23482ffa655abee3",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/RESOLVENT_THEORY.zh.md",
+          "branch_blob": "70f5532369fb39b43bb51cdaa33d44b0a60d6db8",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/resolvent_flow_20261230/resolvent.py",
+          "branch_blob": "b14e54401a93f9ee69a6a9c9d6cb261ff3d2f5b6",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/resolvent_flow_20261230/verify.py",
+          "branch_blob": "343a759ac30c2a7ead146eae8f4a8df7582d7e9d",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        }
+      ],
+      "different_blobs": [
+        {
+          "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+          "main_blob": "36e96c4569ed2d9af192a8dbe3b447522b91407c",
+          "branch_blob": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af"
+        },
+        {
+          "path": "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py",
+          "main_blob": "8ef20817f29958cfe0a738026662df60b94f8080",
+          "branch_blob": "71ac2beeba7a6b6e6ce4822243f590689d516352"
+        },
+        {
+          "path": "tools/hcsn/direct_stem_20261227/program.py",
+          "main_blob": "dea5f6e00ac187ce3538e9e5f9c7c45d171fc950",
+          "branch_blob": "e7350cec2264428df460ec605a3f2a3ac7a60668"
+        }
+      ],
+      "modules": {
+        "research/hcsn_free_boundary_flow_20261230": {
+          "main_absent_paths": 2,
+          "new_blob_paths": 2
+        },
+        "tools/hcsn/resolvent_flow_20261230": {
+          "main_absent_paths": 2,
+          "new_blob_paths": 2
+        },
+        "tools/hcsn/direct_stem_20261227": {
+          "different_blobs": 3
+        }
+      }
+    },
+    {
+      "sha": "0d5dda91e10167520ae21d84f34dc46f37ada9e7",
+      "ref": "refs/heads/codex/hcsn-theta-projection-fbd3-20261230",
+      "base": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+      "main_absent_paths": [
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/THETA_INDEPENDENT_REVIEW.zh.md",
+          "branch_blob": "8f6ece2fec3309ec258bdf8819ba69d468d4d36b",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/THETA_PFT_REVIEW.zh.md",
+          "branch_blob": "2c39e0f95cd83d06cc4d0c802c7244bfead7b54f",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/THETA_PROJECTION_RESULTS.json",
+          "branch_blob": "dc98b9f2cc029fb2003cfbbc915f0c5d76cba923",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/theta_variable_projection_20261230/README.md",
+          "branch_blob": "e3b240e661c1078a6982c97d4d609cc1894a62ab",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/theta_variable_projection_20261230/projection.py",
+          "branch_blob": "5879e6f6e680cca4c89e1471666ec14565b0c925",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/theta_variable_projection_20261230/qualification/PROTOCOL.json",
+          "branch_blob": "010422e9559df7f11cdd7b129132f3870169a39d",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/theta_variable_projection_20261230/qualification/SPECTRA.json",
+          "branch_blob": "73d470073e2790a16aa0752ae679b5f6b76d5644",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/theta_variable_projection_20261230/qualify.py",
+          "branch_blob": "850c5c3531eadf4c7cb0611f80d748849833bea4",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        }
+      ],
+      "different_blobs": [
+        {
+          "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+          "main_blob": "36e96c4569ed2d9af192a8dbe3b447522b91407c",
+          "branch_blob": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af"
+        },
+        {
+          "path": "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py",
+          "main_blob": "8ef20817f29958cfe0a738026662df60b94f8080",
+          "branch_blob": "71ac2beeba7a6b6e6ce4822243f590689d516352"
+        },
+        {
+          "path": "tools/hcsn/direct_stem_20261227/program.py",
+          "main_blob": "dea5f6e00ac187ce3538e9e5f9c7c45d171fc950",
+          "branch_blob": "e7350cec2264428df460ec605a3f2a3ac7a60668"
+        }
+      ],
+      "modules": {
+        "research/hcsn_free_boundary_flow_20261230": {
+          "main_absent_paths": 3,
+          "new_blob_paths": 3
+        },
+        "tools/hcsn/theta_variable_projection_20261230": {
+          "main_absent_paths": 5,
+          "new_blob_paths": 5
+        },
+        "tools/hcsn/direct_stem_20261227": {
+          "different_blobs": 3
+        }
+      }
+    },
+    {
+      "sha": "7fb7f9fa399dca21734f4b0fd6102dafd871c65f",
+      "ref": "refs/heads/codex/hcsn-time-flow-fbd3-20261230",
+      "base": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+      "main_absent_paths": [
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_INDEPENDENT_CONTROLS.json",
+          "branch_blob": "b4e31a475040eda7924d4390658bed0dc200067e",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_RESULTS.local.v1.json",
+          "branch_blob": "ee614836862671fef77b09c59b82ad76e26acfd7",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/TIME_FLOW_RESULTS.local.v2.json",
+          "branch_blob": "a29389b0915aa41117fda52b875435a1af76ff83",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "research/hcsn_free_boundary_flow_20261230/time_flow_archive_v1.zip",
+          "branch_blob": "8a0689f446ddefe6f1ab41426e8676882152f837",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/time_ordered_flow_20261230/PROTOCOL.json",
+          "branch_blob": "fed35fb4c87d25e55298db609ad294f0049872fe",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/time_ordered_flow_20261230/README.md",
+          "branch_blob": "c66c5a724b58f5cad6739554924e0d093914d918",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/time_ordered_flow_20261230/flow.py",
+          "branch_blob": "cf010085f8160478889187e6c07a8f914342b050",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/time_ordered_flow_20261230/independent_review.py",
+          "branch_blob": "a0236668b128fbd6c0a5007f80a8f899d6205422",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/time_ordered_flow_20261230/qualify.py",
+          "branch_blob": "5b1ed6c9ca160762f61ac9246618a46ad010213f",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        }
+      ],
+      "different_blobs": [
+        {
+          "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+          "main_blob": "36e96c4569ed2d9af192a8dbe3b447522b91407c",
+          "branch_blob": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af"
+        },
+        {
+          "path": "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py",
+          "main_blob": "8ef20817f29958cfe0a738026662df60b94f8080",
+          "branch_blob": "71ac2beeba7a6b6e6ce4822243f590689d516352"
+        },
+        {
+          "path": "tools/hcsn/direct_stem_20261227/program.py",
+          "main_blob": "dea5f6e00ac187ce3538e9e5f9c7c45d171fc950",
+          "branch_blob": "e7350cec2264428df460ec605a3f2a3ac7a60668"
+        }
+      ],
+      "modules": {
+        "research/hcsn_free_boundary_flow_20261230": {
+          "main_absent_paths": 4,
+          "new_blob_paths": 4
+        },
+        "tools/hcsn/time_ordered_flow_20261230": {
+          "main_absent_paths": 5,
+          "new_blob_paths": 5
+        },
+        "tools/hcsn/direct_stem_20261227": {
+          "different_blobs": 3
+        }
+      }
+    },
+    {
+      "sha": "8d1dd4dbd400b7e1bb4f6c20127d0a36065eca91",
+      "ref": "refs/heads/feature/hcsn-newton-completion-20261231-ed6d",
+      "base": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+      "main_absent_paths": [
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/EXECUTION_MANIFEST.json",
+          "branch_blob": "255042872c3729565c3a6728d424dae7a08d371a",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/EXECUTION_MANIFEST.sha256",
+          "branch_blob": "8991f76cbce615322ac76fd08a8a4c8cfc646ef8",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/PROTOCOL.json",
+          "branch_blob": "5b5507e70cdc5ac4a1ba8dc65055bfc3aa88e588",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/PROTOCOL_ZH.md",
+          "branch_blob": "932587138efdbbe86d851377aaf5c938489bd4f4",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/README_ZH.md",
+          "branch_blob": "43b95e86de9507779e48962e7731f8acafe0e08e",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/SOURCE_REQUIREMENTS.json",
+          "branch_blob": "8a0ae72d26a9dfd4ebe4ff88f3e759542f94a62f",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/STATIC_PREPARATION.json",
+          "branch_blob": "45f7c3a97ae30cd6e99f3638635e6fc2b439d13d",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/completion_contract.py",
+          "branch_blob": "ac81655c7c6aae11eef70404ebffef37460790d2",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/qualify_newton.py",
+          "branch_blob": "2f4acafc540776f093b71391dbcc5e811dd8df42",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_owned_newton.py",
+          "branch_blob": "027c135aa761fee66ce53f533f7066dd982bd670",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/EVIDENCE_ARCHIVE_RECEIPT.json",
+          "branch_blob": "89fc92ed4d18699b8bd61a336ce3c2f017ca3831",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/LAUNCH_INTENT.json",
+          "branch_blob": "ab9a4d66acd3baf37c0e079c4d3e5afc2a3e9397",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ORIGINAL_INPUT_RECOVERY.json",
+          "branch_blob": "2dc12b0754f4f8e0c0f3ab228b77404a031a5794",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/POST_RUN_READBACK_INITIAL_ERROR.txt",
+          "branch_blob": "637fd27a80ef61935d8f27f91d1aa882352a27f4",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/PUBLICATION_MANIFEST.json",
+          "branch_blob": "ecc7f0fb75b1755e75a70cbe59019b69f37e86fa",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ROOT_COMPACT_RESULT.json",
+          "branch_blob": "29c1102f36f8bd40ae28f1427c56cf0d2d33d877",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ROOT_STATIC_REVIEW.json",
+          "branch_blob": "cd36d7331d3f774238bbcc3975fcaf0725e01ed7",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/AUDIT_EXECUTION.json",
+          "branch_blob": "b9b70353722c8eb6f3cc54493a5525fb69db1c48",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/DELIVERY_MANIFEST.json",
+          "branch_blob": "8a2a80201af7b09eec457c896ac5086b43bd32b4",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/INDEPENDENT_ACCEPTANCE_ZH.md",
+          "branch_blob": "d4b8e3000ff99f8d9a01ee6217ebef3597b3a282",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/INDEPENDENT_RESULTS.json",
+          "branch_blob": "b10db1710b66036ede90a678fe4fd7864db54890",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/audit.stderr.txt",
+          "branch_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "same_blob_exists_main": true,
+          "same_blob_main_paths_sample": [
+            "codex-rs/core/src/agent/builtins/explorer.toml",
+            "codex-rs/third_party/imbl-6.1.0/.rustfmt.toml",
+            "codex-rs/third_party/matrix-sdk-sqlite-0.18.0/README.md"
+          ]
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/audit.stdout.txt",
+          "branch_blob": "0589f9bb8642db266d292488442bdfc8026d89aa",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/independent_acceptance/audit_saved_run.py",
+          "branch_blob": "651e2b47c65ceaed00aca5d188a2a4ce9105ce7f",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/OWNED_REQUEST.json",
+          "branch_blob": "3698305ccace02404ab29e2b31256152f4440326",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/RESOURCE_HANDSHAKE.json",
+          "branch_blob": "013941f90519612a7553ad827b71d6be77ca8cc9",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/SCIENCE_GO.json",
+          "branch_blob": "df4bc14b46c363aac9a455b52f6719dfc5aabcb4",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/WORKER_CONFIG.json",
+          "branch_blob": "61904a836e8de8a7f4435d87f9cec4b1a25b386e",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/WORKER_READY.json",
+          "branch_blob": "8e34904d09d5df121614bbad688f0ecc4793b4f5",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/WORKER_STDERR.txt",
+          "branch_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "same_blob_exists_main": true,
+          "same_blob_main_paths_sample": [
+            "codex-rs/core/src/agent/builtins/explorer.toml",
+            "codex-rs/third_party/imbl-6.1.0/.rustfmt.toml",
+            "codex-rs/third_party/matrix-sdk-sqlite-0.18.0/README.md"
+          ]
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/WORKER_STDOUT.txt",
+          "branch_blob": "d24e2d445869c4496f1ecd4b88a50a090e963828",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/ownership/WRAPPER_STATUS.json",
+          "branch_blob": "ddafe5f5613dcf248f793e57b8ac388597caa1c8",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/EDIT_RESULTS.json",
+          "branch_blob": "91069421f39da7f08e5208e4343bf9f96fbf174a",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/LAST_PROGRESS.json",
+          "branch_blob": "3758d2245fa82c5d92b2818fe74a5ec3dbe62544",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/RESULTS.json",
+          "branch_blob": "c60fbb58af41e8be22348fdb4a2288edfa6c1bb6",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/STEP_EVENTS.jsonl.gz",
+          "branch_blob": "66518de54dc831423f3d888076f3fa204bf1f4bd",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/SUMMARY.json",
+          "branch_blob": "14890e34637a6f8df31f730e1745b17b09095302",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/edit/PROPOSED_F32.bin",
+          "branch_blob": "c05f167d919753143775fa278645e5fcc292ddf3",
+          "same_blob_exists_main": true,
+          "same_blob_main_paths_sample": [
+            "tools/hcsn/joint_rate_fano_compile_20261231_r13/run_v1/fields/PROPOSED_F32.bin",
+            "tools/hcsn/joint_rate_fano_compile_20261231_r13/run_v1/fields/QUALIFIED_F32.bin"
+          ]
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/edit/PROPOSED_F64.bin",
+          "branch_blob": "f95619ff0f9449fcbc29a345c6a288dd073a2942",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/edit/QUALIFIED_F32.bin",
+          "branch_blob": "c05f167d919753143775fa278645e5fcc292ddf3",
+          "same_blob_exists_main": true,
+          "same_blob_main_paths_sample": [
+            "tools/hcsn/joint_rate_fano_compile_20261231_r13/run_v1/fields/PROPOSED_F32.bin",
+            "tools/hcsn/joint_rate_fano_compile_20261231_r13/run_v1/fields/QUALIFIED_F32.bin"
+          ]
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/run_v1/science/edit/QUALIFIED_F64.bin",
+          "branch_blob": "f95619ff0f9449fcbc29a345c6a288dd073a2942",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        },
+        {
+          "path": "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/verify_completion.py",
+          "branch_blob": "d07a43cef378cf987ecb30b2519a2b708dc68deb",
+          "same_blob_exists_main": false,
+          "same_blob_main_paths_sample": []
+        }
+      ],
+      "different_blobs": [
+        {
+          "path": "research/hcsn_free_boundary_audit_20261230/R2_BLOCKER_LEDGER.json",
+          "main_blob": "761fa462b1f283e2c040349f7bb7df50f21c0c61",
+          "branch_blob": "0e5ee54e1499673f8960484fcefe811023aa9d2d"
+        },
+        {
+          "path": "research/hcsn_free_boundary_audit_20261230/R2_RESEARCH_ZH.md",
+          "main_blob": "2f882801c587422fc78ff4f721ce1679b313aef7",
+          "branch_blob": "0cfedf5003a0916e2498f82c14748437fbdedb15"
+        }
+      ],
+      "modules": {
+        "tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d": {
+          "main_absent_paths": 42,
+          "new_blob_paths": 38
+        },
+        "research/hcsn_free_boundary_audit_20261230": {
+          "different_blobs": 2
+        }
+      }
+    }
+  ],
+  "private_material_included": false,
+  "newton_publication": {
+    "schema": "hepta.audit.newton.publication-ancestry.v1",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "publication_commit": "e59b9a5136c8457a6e7921e7e71d66b0e57579d4",
+    "source_branch": "feature/hcsn-newton-completion-20261231-ed6d",
+    "source_head": "8d1dd4dbd400b7e1bb4f6c20127d0a36065eca91",
+    "original_audit_baseline": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+    "comparison_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/e59b9a5136c8457a6e7921e7e71d66b0e57579d4...8d1dd4dbd400b7e1bb4f6c20127d0a36065eca91?per_page=1&page=1",
+    "source_head_against_publication": {
+      "status": "diverged",
+      "ahead_by": 1,
+      "behind_by": 427,
+      "merge_base": "e06730e5416b708598fc3e6968afcb005a75b6a5"
+    },
+    "publication_validation_reported_by_parent": {
+      "source_files_read_back": 42,
+      "source_files_expected": 42,
+      "latest_main_dependencies_matched": 12,
+      "latest_main_dependencies_expected": 12,
+      "validation_provenance": "Parent agent publication report; the child independently rechecks ancestry here, not those 42 remote file bytes."
+    },
+    "interpretation": "Additive integration of the selected 42-file module is complete. The source branch remains divergent; this is not a whole-branch merge. Original baseline deltas remain historical evidence."
+  },
+  "selected_new_only_paths_scope": "Historical differences against fixed base_commit; the selected Newton 42-file module has since been additively published, as recorded in newton_publication."
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "unsmoothed-head-multimodal.basis.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "latest_multimodal_source_packet": {
+    "blob": "15343c280781bf08739592d83b3dd8b77dabaa5f",
+    "bytes": 323367,
+    "sha256": "5c71f9b7c94f42c4a05761decebc99e9a63332a58788a82298b3dd36625de404"
+  },
+  "unsmoothed_bridge_method_packet": {
+    "blob": "6fbecbd5da42c1d7ae387e317946c3dac5fe9b16",
+    "bytes": 168535,
+    "sha256": "e0b9b6915c16ff55b1cdaadec3a0caf81b1fe1addc5dd49e1d438f7ec734debb"
+  },
+  "method_acceptance": {
+    "blob": "79012c53a8f4fb51ce2371ddea39c8942564e80c",
+    "scope": "method and single-modality design; new64-row implementation has not been independently accepted"
+  },
+  "latest_multimodal_acceptance": {
+    "blob": "e8603ce7c89e62c7a2a6d019b35c5528b8ddd630"
+  },
+  "old_probability_bridge": {
+    "blob": "727e4bca7d197a1a0bc148cc08e41ea8d9e689b1",
+    "changed": false,
+    "called": 0
+  },
+  "unchanged_qualification": {
+    "packet": "0e139e2bc3790e5739584ac2994b5218571f27eb",
+    "root_acceptance": "3e20803eed1be03c568350e92b6fb12ee5f27136",
+    "changed": false,
+    "called": 0
+  },
+  "inherited_runtime": [
+    {
+      "path": "science_repo/fixed_law_head_multimodal_optimizer_v1/control.py",
+      "git_blob": "2f6327145a601bc3cdc58f3e7b1fd7d99ebf7830",
+      "bytes": 3459,
+      "sha256": "2ac5d5de051784f9405fb43178a02918a17363605bd4f2d35a2bf8eaa40f8595"
+    },
+    {
+      "path": "science_repo/fixed_law_head_multimodal_optimizer_v1/evaluation.py",
+      "git_blob": "9c129fb4539b2fa2296596a12266810f8cb750c0",
+      "bytes": 5709,
+      "sha256": "9ded5b812b12d923398a5ece04614e017b7c37bece111079dd795430a34472ff"
+    },
+    {
+      "path": "science_repo/categorical256_ndu_interval_v1/__init__.py",
+      "git_blob": "6066cee75de58a6e009ba93a5ef8c28e082e53e5",
+      "bytes": 63,
+      "sha256": "4a9eb6400ec935af0ab3557639ac74c961c74276380644c913256605b6086fbe"
+    },
+    {
+      "path": "science_repo/categorical256_ndu_interval_v1/interval_fixed.py",
+      "git_blob": "7d7bf149a0492c24849bdfc3a28a302202d7a437",
+      "bytes": 4212,
+      "sha256": "f99a073a08fd2b35fac942d008ebfa62cce90dc4d5995d01c0904159839df3e9"
+    },
+    {
+      "path": "science_repo/categorical256_ndu_interval_v1/elementary.py",
+      "git_blob": "93b1fec5081d5a3f045ec24a180ab40dde261b9e",
+      "bytes": 3933,
+      "sha256": "f7b3ee2ccd45cfd71f12338d345100568d93938ac29afe6e0225fb52d4e3aae0"
+    }
+  ],
+  "decimal_reference": {
+    "path": "reference/independent_decimal.py",
+    "git_blob": "1ec959f436dad5547deaf7b59874dff9f06b9b83",
+    "sha256": "2b76699ad0af22fef77716b85c04f431a5f2b3b3882cf5cc6facd50f305cf202",
+    "bytes": 6757,
+    "changed": false,
+    "called": 0
+  },
+  "source_changes": [
+    {
+      "old_path": "science_repo/fixed_law_multimodal_optimizer_v2/__init__.py",
+      "new_path": "science_repo/fixed_law_head_multimodal_optimizer_v1/__init__.py",
+      "parent_blob": "45d5acda2d7b4bd7206858856a765a8098baafa2",
+      "changed": true,
+      "lines": 8
+    },
+    {
+      "old_path": "science_repo/fixed_law_multimodal_optimizer_v2/contract.py",
+      "new_path": "science_repo/fixed_law_head_multimodal_optimizer_v1/contract.py",
+      "parent_blob": "e83426fdcfdd747f7b4639fcb393d5f41d4d4147",
+      "changed": true,
+      "lines": 226
+    },
+    {
+      "old_path": "science_repo/fixed_law_multimodal_optimizer_v2/control.py",
+      "new_path": "science_repo/fixed_law_head_multimodal_optimizer_v1/control.py",
+      "parent_blob": "2f6327145a601bc3cdc58f3e7b1fd7d99ebf7830",
+      "changed": false,
+      "lines": 87
+    },
+    {
+      "old_path": "science_repo/fixed_law_multimodal_optimizer_v2/interval_math.py",
+      "new_path": "science_repo/fixed_law_head_multimodal_optimizer_v1/interval_math.py",
+      "parent_blob": "2c01e690377be3a1c3eb104b18a66fda74d09bd1",
+      "changed": true,
+      "lines": 93
+    },
+    {
+      "old_path": "science_repo/fixed_law_multimodal_optimizer_v2/evaluation.py",
+      "new_path": "science_repo/fixed_law_head_multimodal_optimizer_v1/evaluation.py",
+      "parent_blob": "9c129fb4539b2fa2296596a12266810f8cb750c0",
+      "changed": false,
+      "lines": 126
+    },
+    {
+      "old_path": "science_repo/fixed_law_multimodal_optimizer_v2/optimizer.py",
+      "new_path": "science_repo/fixed_law_head_multimodal_optimizer_v1/optimizer.py",
+      "parent_blob": "c2d3fe981f2159e1b3f7ea4fd287536b3f2cb560",
+      "changed": true,
+      "lines": 187
+    }
+  ],
+  "original_packets_are_full_text": true,
+  "aggregate_scope": "4 modalities x4 contexts x4 models; <=64complete rows; 128row/8context training layout unsupported",
+  "no_claims": [
+    "fresh local filesystem materialization",
+    "runtime import closure tested",
+    "AST passed",
+    "full128row head binding",
+    "natural calibration",
+    "ideal F64 producer error"
+  ]
+}

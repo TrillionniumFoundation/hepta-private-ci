@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.gaussian-rule.root-source-review.r0",
+  "status": "accepted_for_bounded_qualification_envelope_preparation",
+  "reviewed_files": [
+    {
+      "path": "tools/hcsn/truncated_beta_gaussian_20261231/gaussian_rule.py",
+      "bytes": 10138,
+      "sha256": "7b48182454ec578fdbaf2c1d3330006e0e0d1c0fddc09bb5e4ee6ea1542545ac",
+      "git_blob": "03732605298e8c85e6f44df0a1098cb0aa6b9a5d"
+    },
+    {
+      "path": "tools/hcsn/truncated_beta_gaussian_20261231/audit_rule.py",
+      "bytes": 14894,
+      "sha256": "d7d3238c723c60bdbca20d19333aa7cf51c3640466511dd17fbd0e8d5889f0bf",
+      "git_blob": "e3eda7d318202549f589e0b2f03366ae5e543dd2"
+    },
+    {
+      "path": "tools/hcsn/truncated_beta_gaussian_20261231/qualify_rules.py",
+      "bytes": 11871,
+      "sha256": "c9f9ed3abf2482455567803c2307ae3568c38969575ad54443338b36e5271b8b",
+      "git_blob": "978311aa0584c6762261ff460d75762a01c565fa"
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_continuous_prior/gaussian_rule_r0/THEORY_ZH.md",
+      "bytes": 10312,
+      "sha256": "c580bbf4f4712d76df5b2b942c5e62dd64808549be1cfec9291305b44a03232c",
+      "git_blob": "b5b67bb51e0fa5bbec4c632e8f532d76113e4703"
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_continuous_prior/gaussian_rule_r0/QUALIFICATION_PROTOCOL_R0.json",
+      "bytes": 5331,
+      "sha256": "67c04e2abcc5cfd835a2ab4e6d58ddd858c40925dd59c6abee1520adc8e4e488",
+      "git_blob": "3363f05b3ac7043022b2b62b9e548cf2a3a30709"
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_continuous_prior/gaussian_rule_r0/STATUS_R0.json",
+      "bytes": 1992,
+      "sha256": "24aee25e2e2565adedccc0c49a62e6771ab3b9f237663a51ff09c0016c141bb7",
+      "git_blob": "8fe28aaa8caea0bfbece913957a06f393d38e01d"
+    }
+  ],
+  "source_read_scope": "all three Python sources and complete theory/protocol",
+  "checks": [
+    "moments cover degrees 0 through 2n-1 and exactly suffice for Pn and Hn-1",
+    "monic Stieltjes recurrence, norm ratios, endpoint and ordinal root counts agree",
+    "two independent integral formulas and explicit monomial orthogonality",
+    "positive Christoffel-Darboux weights with exact interval endpoints",
+    "projected float literals are separately audited as exact dyadic rational moments",
+    "moment-enclosure-only outward 2^-192 grid does not modify roots or weights",
+    "input/record bounds, canonical encodings, zero/no-authority flags and create-only outputs",
+    "fixed counts independently recomputed: ten rules, 204 roots, 408 moments, 3374 orthogonality, 276 reflection, 20 rejection"
+  ],
+  "resources_still_required": {
+    "ordinary_Colab_current_profile_artifact_bytes": 33554432,
+    "raw_tree_bytes": 67108864,
+    "compressed_public_archive_cap_bytes": 31457280,
+    "profile_wall_seconds": 600,
+    "proposed_scientific_wrapper_wall_seconds": 570,
+    "main_wall_seconds": 500,
+    "cpu_soft_seconds": 520,
+    "cpu_hard_seconds": 525,
+    "address_space_per_process_bytes": 1073741824,
+    "minimum_free_disk_bytes": 268435456
+  },
+  "remaining_execution_precondition": "independent fresh -I -S -B cloud Python identity/syntax preparation, freeze original environment receipt and complete one-shot bounded execution envelope",
+  "executed_scientific_calls": 0,
+  "scope": "source/math review only; no all-shape completion, F64 filter, task benefit, HIA or owner qualification"
+}

@@ -1,5 +1,24 @@
 # 真实三请求 Completion NDU 控制：冻结 V3 的实际结果
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot completion-ndu-control-v1 --destination /tmp/completion-ndu-control-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `completion-ndu-control-v1` | `science_repo` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 ## 结论与范围
 
 固定的三个 MAC 预算、九种策略全部完成了真实模型执行，共 27 次部署、972 个决策槽；另一个故意注入的前向失败按预留扣账并拒绝重试。原生有限 DAG 求解器、实际文本/图像/语音适配器与同一个 SQLite 预算 owner 已完成接线。文本使用自己的采样字节继续推进，图像与语音使用既有训练权重完成一次真实解码；规划本身不执行未来模型，不消耗采样 RNG。

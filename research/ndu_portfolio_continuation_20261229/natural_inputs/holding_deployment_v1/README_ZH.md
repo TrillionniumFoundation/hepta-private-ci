@@ -1,5 +1,24 @@
 # 持有费用的真实部署：等待逆序消失，完整费用仍有负结果
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot holding-deployment-v1 --destination /tmp/holding-deployment-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `holding-deployment-v1` | `frozen_repo` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 本阶段完成三个固定 MAC 预算下九种预声明策略的全部 27 条真实轨迹。三个 native 策略通过原数值门，实际均没有相邻 WAIT-A 逆序；然而计入规划费用后，三个档的 native 都严格输给至少一个固定基线。资格通过不代表 native 必须获胜，全部负结果保留。
 
 唯一科学作业为 HeptaRuntime ROG `1a2c2b94371-49c7-18313`，权威终态 succeeded、退出码 0。原 QUALIFICATION.json 为 224,813 字节，SHA-256 `88c880a350bff7656de2445d50bd05c3b63dbfc3c904e96be75d661d3c382897`。科学树耗时 34.856002902 秒，driver 到归档完成耗时 35.162084292 秒。所有后续审阅仅读取原件，没有新增模型/native 调用。

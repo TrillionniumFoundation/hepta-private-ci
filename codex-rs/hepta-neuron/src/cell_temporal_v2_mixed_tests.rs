@@ -182,7 +182,7 @@ fn sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds() {
     };
     assert!(state.trace_q61()[0] > 0);
     assert_eq!(state.trace_q24().collect::<Vec<_>>(), vec![0, 0]);
-    let bytes = checked(std::fs::read(fixture.0.join("mixed-versions")));
+    let bytes = journal_bytes(&mut owner);
     drop(owner);
     let mut owner = open_versions(&fixture, table.clone());
     let restored: Vec<_> = table
@@ -190,10 +190,7 @@ fn sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds() {
         .map(|spec| checked(owner.snapshot(&spec.scope)))
         .collect();
     assert_eq!(restored, snapshots);
-    assert_eq!(
-        checked(std::fs::read(fixture.0.join("mixed-versions"))),
-        bytes
-    );
+    assert_eq!(journal_bytes(&mut owner), bytes);
     assert_eq!(
         (
             model.trace.calls,

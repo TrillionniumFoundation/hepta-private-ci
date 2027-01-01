@@ -1,0 +1,967 @@
+{
+  "schema": "hepta.clean-c1-terminal.qualification.protocol.v3",
+  "status": "frozen_proposed_not_dispatched_pending_root_review",
+  "candidate_capsule": {
+    "git_blob": "933763b72f32ffc037398e9f2f8afdbdac77d278",
+    "bytes": 615599,
+    "sha256": "f9b8aceb292c05ffe6558493ad99612d2299d4d1c61d0418a183830a8e6c9c54",
+    "source_count": 39,
+    "new_paths": 20,
+    "existing_paths": 19,
+    "source_bytes": 579499
+  },
+  "actual_execution_base": {
+    "description": "Verified complete fixed-57a codex-rs content plus required unchanged root files/scripts/.cargo, with an explicit local baseline commit; not a full upstream main checkout and no old Stage1/34 overlays",
+    "upstream_reference": "57a18477555f9479b32fd0eb1790f26ef8d31386",
+    "local_head": "8f344bd8503b8314dcfea5c0bba0d860b7767cab",
+    "codex_tree": "5956334cf26dff12bd5ae6147c7516e28838b8f0",
+    "source_manifest_sha256": "0c0f3d1038393d0aba00d898f4aead86f3ca576a337b2da3c09c3262ca3be77d",
+    "source_inventory_sha256": "2edc32dba2e6a445a6101d67a112f30bc1b4f034a7c7a3749e1b72a2cf1c12ff",
+    "source_entries": 10802,
+    "materialization_result_git_blob": "7e19ba3738cd79cb596f356ca2ba9060ba919689",
+    "c1_transport_git_blob": "94059816b3dc0a28a7c12e236ff3271db9a8794f",
+    "published_six_commit": "0f60f63c2e30d26c5ce8ed1d82b5cf26cbdffb19",
+    "n1_included": false
+  },
+  "guidance": {
+    "path": "AGENTS.md",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "rules": [
+      "Original just fmt from real local baseline",
+      "Project-scoped original just test, no cargo test or --all-features",
+      "Scoped just fix after successful tests; no tests rerun after final fix/fmt",
+      "Original Cargo lock/manifests/config remain byte-exact"
+    ],
+    "nested_agents_only": "codex-rs/tui/src/bottom_pane/AGENTS.md is outside selected crates"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-agent-protocol/src/cognitive_learning_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 5944,
+        "sha256": "60ef5adfd5227033b4879c6b3e59ba470e2eb8658c989e00e476a9c22ee6b55e",
+        "git_blob": "7d9cc36402118054f1c93215006f6d30129891f8"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agent-protocol/src/cognitive_learning.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 5588,
+        "sha256": "1744824f03cf65d921b3f8f1fef0ff48ce8a3357b084fb14bb0af5aed43f70d7",
+        "git_blob": "dfce97662db06a1db145011c399fa86872a9a1b6"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "before": {
+        "bytes": 47023,
+        "sha256": "64f2f5a57515153f92076fdc6eff2db69cf57962b9d540bfd86bc85e87d41f8e",
+        "git_blob": "cc664cece280c87e6281035c3895efe9c37e8948"
+      },
+      "candidate": {
+        "bytes": 47516,
+        "sha256": "be68c7a9d08aed49342ce9c7a6bdbf6d1c0af69a196367491ab95970250b888a",
+        "git_blob": "9aeb25f397a6de2c71184bab72eb2d184a32e2f2"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client_cognitive_learning_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 7613,
+        "sha256": "004bb1c0b23926b35e6fe74fd468ab714dab18a8c08012b126015058519d9075",
+        "git_blob": "135ac23e8c2d9baa2b8926aa29da804c8b00b4bc"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client_cognitive_learning.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 7177,
+        "sha256": "d4a2dd6584bc04219a1a16bb674e925a911a09628095102dc848783e9d3e5004",
+        "git_blob": "9c561580214de5928d5d069b788b7a95cb3ea3c0"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client_cognitive_operation_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 4662,
+        "sha256": "cdc356e64f38296b955728bc9872319f23b423a68e3593656a7fa8e33c6e19ab",
+        "git_blob": "5953d38e6a572c7dbfcb5e29b4e1369fddf963b5"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client_retrieval_identity_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 2211,
+        "sha256": "e11985e67d3618aee3ce35883042006693e5486cf3a6a9574b422df3d0aac518",
+        "git_blob": "7adfe87571bee5b675bf2b542cc35a0c3a15cad1"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client.rs",
+      "before": {
+        "bytes": 25950,
+        "sha256": "e13456dc3678a7d0bf34614a4a69cfb430df425099ae7711b08a8e152b4b7cc6",
+        "git_blob": "cbafcfb553ee8d7a2699878e12c7eda5f91a4a95"
+      },
+      "candidate": {
+        "bytes": 26157,
+        "sha256": "5c248a835e2a5dd9947102fd2044b2438172a52aa6bb4ea935c2375da47de81c",
+        "git_blob": "f4c27305acf19907b4ebee6d8bdff87d83458f54"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "before": {
+        "bytes": 28223,
+        "sha256": "59003660f96603ac9d416e89fddf12ff5596155661e9f94a795ab36284f91a9d",
+        "git_blob": "4e3d21695929f1459d96df6f22355e532ed03806"
+      },
+      "candidate": {
+        "bytes": 27985,
+        "sha256": "fdcff72d78269f6bed665ec9846c0a43e455761c0aaf9d12c1dee5b1dde588fd",
+        "git_blob": "e8ac5d6f7c97ec17ec5634748069f93872206b5e"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_learning_receipt_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 4731,
+        "sha256": "680298e5c17813747945bd79df9d54075e9a7c0bd6686d0131a254d93e810378",
+        "git_blob": "097c97726a498f8a8b53a1968112867b60ae70a9"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_recording.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 4363,
+        "sha256": "6b10abd818a533b915839ee7fd886534d52d477c618e8cad854618b90c1b2c3c",
+        "git_blob": "ebf26ee11153765b6125f43057d382bd0a2a3126"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "before": {
+        "bytes": 20664,
+        "sha256": "db935a5f36a94ab936585877970aa2ce5880324d7ae325e9541cd3d7b43a7f2c",
+        "git_blob": "3fc00b99c1f4a63e35712b4307f782179c815471"
+      },
+      "candidate": {
+        "bytes": 23506,
+        "sha256": "b5c41d5eb165200a1d4a8a326e2706eea23151fea7834ebc99b298ddd3f26129",
+        "git_blob": "86ab1f33c38d1738e0e2341052daad04362305a6"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_identity.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 4141,
+        "sha256": "dacbbd6d58389e5dc50ac62a4c536f6b90ba50c7f088fd754f9b3e0390b94b72",
+        "git_blob": "83b423bad6d778937120fd431a4df1d482031cc3"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "before": {
+        "bytes": 10534,
+        "sha256": "2ab4af6563d844aeebc1c6fe048ef6a930c222c46feeea91fb52dfd90ddeb2bc",
+        "git_blob": "dade398e970aeb9d60077cd391b0077f22ac2ac5"
+      },
+      "candidate": {
+        "bytes": 15840,
+        "sha256": "53823c4c53d279128994f223ce56dfc51374fbd58e87ef238f761ec9a509bd8d",
+        "git_blob": "72e977192949f7bb7f1efe7fa7067f985759d858"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "before": {
+        "bytes": 4004,
+        "sha256": "952760739493f54f00e877c73793a7f447fd7041f65c053afeba6b5f21590e7c",
+        "git_blob": "4f1b1376da8c068e643ca00d329d4e599771c7e9"
+      },
+      "candidate": {
+        "bytes": 4828,
+        "sha256": "0db3d4fe1fb2871c1c0860927a1f2e632b6e5c95b45d3646aed35ba7599509cd",
+        "git_blob": "8004072d8ec3108cecc14f7ce2d43acd3955ffb6"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_recording_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 9442,
+        "sha256": "7e6182061515e16dc351410b9ddee288b1e5d85230f0cfe2d14356c6fa2de237",
+        "git_blob": "c86bbc875deffdb58d0ef04bf00e29ea823b046d"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_recording.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 10960,
+        "sha256": "49599aa40ef749d79297c8fdf78da4f04720d6529663703df03d07490b701c16",
+        "git_blob": "b605a9d45ce9371078765f425ce2efb326001bcf"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_wire.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 5718,
+        "sha256": "027ae3c2f8fdeab946a0c80eff436b29b5d2fb33769c8d5556d170429024b84d",
+        "git_blob": "88ae9fc05996448a28a1a3f91e330748c3717a49"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+      "before": {
+        "bytes": 13409,
+        "sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576",
+        "git_blob": "5a21330ff6b4058c8dc4699bed2a173d7339996f"
+      },
+      "candidate": {
+        "bytes": 13425,
+        "sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df",
+        "git_blob": "515dfec7c198890178e1f4c65ed1effe0dfe77fe"
+      },
+      "origin": "exact_published_two_closure_fix_0f60f63c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "before": {
+        "bytes": 27317,
+        "sha256": "f8adc47ed2bb4fe95f55b553e9e32173b0deb3f30a421d6a06ac93406a7c42c2",
+        "git_blob": "99170ecab726e935755579eb874d26a9481a8742"
+      },
+      "candidate": {
+        "bytes": 28476,
+        "sha256": "2083a001285957c01d5eff772036978e6c902047e1dd82a1b5f721a595486ef1",
+        "git_blob": "696968cd2abf5e403f4e6e65e43f12e37ce1c6d3"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "before": {
+        "bytes": 18671,
+        "sha256": "4c84a896c876f26b840b206f136144a3e43468c3bd14eef9cabde9b5475ec748",
+        "git_blob": "37b1fcadfb63b0aa0f50493212eb0a98b0b92a09"
+      },
+      "candidate": {
+        "bytes": 18844,
+        "sha256": "29f46c036e77fd33ef57750554521e25e7f127cc492a6f8bfac3de8e09b7d0bd",
+        "git_blob": "315015886c9b329344c8a259207420e32a002b3d"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+      "before": {
+        "bytes": 8591,
+        "sha256": "cb762a0669c2fed2ccda5577c7e7e95ccca1f78a95baafba832df7fd7e1219f5",
+        "git_blob": "479f89ebae722a62b42c1b591d3eef426bb10f13"
+      },
+      "candidate": {
+        "bytes": 8822,
+        "sha256": "c64fdd6e20c6c49f84ec61b198a7b94cc60e4c0f65c5f829e063e77db67464c6",
+        "git_blob": "61e1d182efc53171ed93b5d60db04bd69660ca69"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+      "before": {
+        "bytes": 6790,
+        "sha256": "4470394ede91581d20b6b7e4f33556e962d4479d0b9f9bea8bcbc6cef87374a3",
+        "git_blob": "2add4143971f286240a27e91f7cc6789435e311e"
+      },
+      "candidate": {
+        "bytes": 7431,
+        "sha256": "22d9cd46d2090e2952742b79bc06fec565a592b4eb83287da614e490239b9aad",
+        "git_blob": "f3b4e6d78c07769b2868e0b912875398b3b5c09c"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_test_support.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 7417,
+        "sha256": "23376913cdf59fab65a8cde4337ef3003df40e1bdb1940318232caadcdb1a630",
+        "git_blob": "3d1a4869277f8113aa1e9e2a5af6a0b5eb48a933"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 14875,
+        "sha256": "efa5d49680fe209885600626ab307cb5036f740f3af5d40dfd9744ece0ec5032",
+        "git_blob": "e49f64901a650917d63339b449ef6c29f076b094"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_cognitive_learning_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 9676,
+        "sha256": "5d81de035d401234fb070c5edfd1ebdf1c365f9f754060f596dde00497a53857",
+        "git_blob": "65015fc0f13c837e7c6297c277c1ce3de39a9061"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_cognitive_learning.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 10265,
+        "sha256": "606d0b66aeef00f8904547e9a249bdf57161b628defdea1909d500d6de3fb5c9",
+        "git_blob": "19cbae0e01f6e48f78149084f9d99c8d0b64d22c"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_cognitive_operation_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 5014,
+        "sha256": "ab1e7cce61c741e3fc39478eb1c688b9dfffcb1a4faa11d0ff1b0daa72169254",
+        "git_blob": "db3c7e775878d032aaeab777c8bf55bfa9ecb1d6"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "before": {
+        "bytes": 58178,
+        "sha256": "f5ce2460262b189d8f47e38bd46602549667e05754fc339772ea38de74a42aca",
+        "git_blob": "c9bd9de5c5747b8aabee43d9ee45aed2771e3e2c"
+      },
+      "candidate": {
+        "bytes": 59145,
+        "sha256": "a94e744f4717a495e3f3afdc7b7fc0e62b7e6f17f0e60b2c03cbd3fff6c82d45",
+        "git_blob": "4d1c8a5b596b70274a155c62cf3c31f0044a2912"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "before": {
+        "bytes": 31982,
+        "sha256": "8c432ae17b8196dd6a37c6e17fb1cf356f752a9f2afcf8174686706f0fb48bdd",
+        "git_blob": "e44544bf6b43173e500e767c278ecaafdedee7ca"
+      },
+      "candidate": {
+        "bytes": 32082,
+        "sha256": "1f7f2942db39021eb9cfa41a3d584ddfd2da9125e3811e86a0824d55aebddf9c",
+        "git_blob": "8bcd5fdf05a91519b15620c19670108200321297"
+      },
+      "origin": "exact_published_TerminalRead_0f60f63c"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+      "before": {
+        "bytes": 14903,
+        "sha256": "4a1fe46ee1fd46b79097181303793476aeeb9523a4ae7db758dd6eac0314a726",
+        "git_blob": "a2d50203e1997c276af9b5d1c6ceb025c5067aa6"
+      },
+      "candidate": {
+        "bytes": 14965,
+        "sha256": "367a98e5e949fce8760b2079a55018d8692ca4f928eb776a60d2881bba343dff",
+        "git_blob": "deb570ff58e8614bc47d7dfc8994369628c363db"
+      },
+      "origin": "exact_published_TerminalRead_0f60f63c"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_terminal_read_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 12042,
+        "sha256": "32e760d9c464c53bad6712e09fd5dc8f960efdbe94db5ebd6920174697235c92",
+        "git_blob": "436ad69961e1988c59a4e4c930d4b5a0ffc9c010"
+      },
+      "origin": "exact_published_TerminalRead_0f60f63c"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_terminal_read.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 3075,
+        "sha256": "e503e2603f497bf36e6eec1dda7db48840c87578c0fb0be71fcbc1304d4efa2a",
+        "git_blob": "e82f2059205e10d156294393195fc56fa03282b7"
+      },
+      "origin": "exact_published_TerminalRead_0f60f63c"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "before": {
+        "bytes": 15134,
+        "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+        "git_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b"
+      },
+      "candidate": {
+        "bytes": 15020,
+        "sha256": "8b75a48550aacb22bac3e5a19d3c1958b9866bcd0729d1ef4239020a5d447b6b",
+        "git_blob": "55bc66bbbe596fd483929f5c1f3771610ceac1c3"
+      },
+      "origin": "exact_published_TerminalRead_0f60f63c"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+      "before": {
+        "bytes": 18588,
+        "sha256": "540a9bd4b1dccd8909ce4cfb3d963002680f370924ca72dd480c13a13c92fc3a",
+        "git_blob": "af1fe185fa6abb920de7824d6e3bc479efd9f4b3"
+      },
+      "candidate": {
+        "bytes": 18663,
+        "sha256": "4a0a9b58be5eaec360273db4c1446f11f3ce8743f5430de9fe84bb07f3c7ad4c",
+        "git_blob": "8925463ab1ee2b32e18afd44a03f8ae354b9dc01"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "before": {
+        "bytes": 13097,
+        "sha256": "c3d3645582cda8007f1b8e53885f495db56e1161d6e060809a75ec90a5a15fc2",
+        "git_blob": "38aeeb6ff00c0256caee840729766582a09184b8"
+      },
+      "candidate": {
+        "bytes": 15343,
+        "sha256": "f7891ac05f95dba27f189b9bd9d3be89439d4531703c00eebb8a0b7ce14685eb",
+        "git_blob": "0f6d93d77184cf3c8c943c3705015a77cf3dae7d"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_tests.rs",
+      "before": null,
+      "candidate": {
+        "bytes": 9634,
+        "sha256": "a8b4205678b353b999ca5328cedbb0f619a9c38927fcc561e123e55d2d5fbce8",
+        "git_blob": "5c0472978613fde428938ccb4c1913cc72d929f2"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "before": {
+        "bytes": 8366,
+        "sha256": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3",
+        "git_blob": "abec485dc9d752fa8f588d3f06ee54a671990d96"
+      },
+      "candidate": {
+        "bytes": 8419,
+        "sha256": "0f015b527506952bd999ad1f875f12636fb2a382e3262b3812b6181c45fa39bb",
+        "git_blob": "196ec07e7d8a4d6e35df5255d05d9481a3255e8f"
+      },
+      "origin": "exact_C1_frozen_33"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "before": {
+        "bytes": 48424,
+        "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+        "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980"
+      },
+      "candidate": {
+        "bytes": 48484,
+        "sha256": "e7600805774cb92e1f43caeeada8e3bc33f1e5e5d2932ee15da49eef04f5ed86",
+        "git_blob": "9cb665cde3c2a4c4d5ddebfc8e6118219dcfcc86"
+      },
+      "origin": "exact_C1_frozen_33"
+    }
+  ],
+  "source_dependency_pins": [
+    {
+      "bytes": 347,
+      "git_blob": "997a73ad9294548674ff7c9dd8f2b0fb8e38c00f",
+      "mode": "100644",
+      "path": ".cargo/config.toml",
+      "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a"
+    },
+    {
+      "bytes": 22519,
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "mode": "100644",
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "bytes": 5681,
+      "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+      "mode": "100644",
+      "path": "codex-rs/.config/nextest.toml",
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1"
+    },
+    {
+      "bytes": 419908,
+      "git_blob": "4282ddd6d27002ef7340edef74dfb6cfe0614878",
+      "mode": "100644",
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "3967109243b8cffcb463901efb6af68b3c5aaf5281f082a7fe38df309f41b932"
+    },
+    {
+      "bytes": 23519,
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "mode": "100644",
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    {
+      "bytes": 78,
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "mode": "100644",
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    {
+      "bytes": 7838,
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "mode": "100644",
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "bytes": 18117,
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "mode": "100644",
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "mode": "100644",
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    {
+      "bytes": 10206,
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "mode": "100644",
+      "path": "scripts/run-nextest.py",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    }
+  ],
+  "integration_source_pins": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "git_blob": "b1551301e3c8083cfcb282e6e49b0623fcbc9edf"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_history.rs",
+      "git_blob": "431f2510b8c060687bac71d2e930800f8d5f0229"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "git_blob": "a2af4607e95de3b1e4b43001b5830d5168ad154d"
+    }
+  ],
+  "mandatory_lib_tests": [
+    {
+      "package": "codex-hepta-agentd",
+      "name": "shared_adapter_replays_exact_assignment_after_signed_owner_progress",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::shared_adapter_replays_exact_assignment_after_signed_owner_progress",
+      "origin": "pr1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "shared_adapter_error_does_not_erase_record_after_real_witness_failure",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::shared_adapter_error_does_not_erase_record_after_real_witness_failure",
+      "origin": "pr1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "signed_chain_and_sqlite_assignment_survive_all_old_owner_drops",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::signed_chain_and_sqlite_assignment_survive_all_old_owner_drops",
+      "origin": "pr1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "shared_opt_in_preserves_required_inputs_and_both_legacy_exclusions",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::shared_opt_in_preserves_required_inputs_and_both_legacy_exclusions",
+      "origin": "pr1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "adapter_derivation_rejects_changed_identity_and_a_different_original_writer",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::adapter_derivation_rejects_changed_identity_and_a_different_original_writer",
+      "origin": "pr1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "source_drift_before_shared_assignment_keeps_learning_bytes_unchanged",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::source_drift_before_shared_assignment_keeps_learning_bytes_unchanged",
+      "origin": "pr1"
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "name": "retrieval_history_keeps_original_fact_after_later_append_and_cold_reopen",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_keeps_original_fact_after_later_append_and_cold_reopen",
+      "origin": "pr2"
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "name": "retrieval_history_distinguishes_absence_from_binding_episode_and_kind_conflicts",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_distinguishes_absence_from_binding_episode_and_kind_conflicts",
+      "origin": "pr2"
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "name": "retrieval_history_returns_stored_canonical_fact_without_inventing_exposure",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_returns_stored_canonical_fact_without_inventing_exposure",
+      "origin": "pr2"
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "name": "retrieval_history_rejects_poison_and_preserves_unacknowledged_commit_after_reopen",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_rejects_poison_and_preserves_unacknowledged_commit_after_reopen",
+      "origin": "pr2"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "typed_exact_history_after_b_and_reopen_never_appends_or_advances_witness",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::recording::typed_exact_history_after_b_and_reopen_never_appends_or_advances_witness",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "actual_witness_failure_retains_known_commit_and_recovery_does_not_repair_ack",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::recording::actual_witness_failure_retains_known_commit_and_recovery_does_not_repair_ack",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "dropped_receiver_and_earlier_not_observed_do_not_redispatch_original_worker",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::recording::dropped_receiver_and_earlier_not_observed_do_not_redispatch_original_worker",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "real_sqlite_wrapper_failure_keeps_ack_and_complete_original_intent",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::receipt::real_sqlite_wrapper_failure_keeps_ack_and_complete_original_intent",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "drift_before_append_retains_not_submitted_and_zero_learning_mutation",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::receipt::drift_before_append_retains_not_submitted_and_zero_learning_mutation",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agent-protocol",
+      "name": "separately_versioned_methods_keep_schema_two_and_strict_fields",
+      "full_name": "codex-hepta-agent-protocol::cognitive_learning::tests::separately_versioned_methods_keep_schema_two_and_strict_fields",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agent-protocol",
+      "name": "maximum_owner_assignment_and_bounded_context_fit_original_frame",
+      "full_name": "codex-hepta-agent-protocol::cognitive_learning::tests::maximum_owner_assignment_and_bounded_context_fit_original_frame",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "final_state_denial_preserves_ack_and_draining_history_uses_original_identity",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::final_state_denial_preserves_ack_and_draining_history_uses_original_identity",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "wrong_prebound_owner_pin_never_appends_and_status_never_retrieves",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::wrong_prebound_owner_pin_never_appends_and_status_never_retrieves",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "real_control_socket_carries_ack_and_readonly_history_without_reretrieval",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::real_control_socket_carries_ack_and_readonly_history_without_reretrieval",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "lost_socket_reply_is_recovered_only_by_querying_original_commit",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::lost_socket_reply_is_recovered_only_by_querying_original_commit",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "two_clients_same_rpc_have_distinct_operations_and_reconnect_keeps_original",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::operations::two_clients_same_rpc_have_distinct_operations_and_reconnect_keeps_original",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "concurrent_initial_operation_reads_twice_but_commits_once_and_returns_one_context",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::operations::concurrent_initial_operation_reads_twice_but_commits_once_and_returns_one_context",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "name": "response_key_requires_all_canonical_identity_fields",
+      "full_name": "codex-hepta-agentd::client::cognitive_learning::tests::response_key_requires_all_canonical_identity_fields",
+      "origin": "frozen_r1"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_borrows_exact_original_without_capture_or_writes",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_borrows_exact_original_without_capture_or_writes",
+      "origin": "published_TerminalRead"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_preserves_pending_and_response_across_original_file_reopen",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_preserves_pending_and_response_across_original_file_reopen",
+      "origin": "published_TerminalRead"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_slot",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_slot",
+      "origin": "published_TerminalRead"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_keeps_failed_cancelled_and_lost_authority_facts",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_keeps_failed_cancelled_and_lost_authority_facts",
+      "origin": "published_TerminalRead"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_rejects_old_capture_after_real_usage_revision_without_repair",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_rejects_old_capture_after_real_usage_revision_without_repair",
+      "origin": "published_TerminalRead"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_poison_fences_existing_and_missing_until_explicit_reopen",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_poison_fences_existing_and_missing_until_explicit_reopen",
+      "origin": "published_TerminalRead"
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "name": "terminal_read_preserves_exact_request_capture_after_later_independent_terminal",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_preserves_exact_request_capture_after_later_independent_terminal",
+      "origin": "published_TerminalRead"
+    }
+  ],
+  "mandatory_integration_tests": [
+    "codex-hepta-agentd::native_terminal_capture_durable_history::cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+    "codex-hepta-agentd::native_terminal_capture_durable_driver::actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends"
+  ],
+  "execution": {
+    "host": "main",
+    "new_create_only_root": "clean_c1_terminal_combo_r2",
+    "source_copy": "Independent APFS COW files and Git metadata; preserve verified source immutable, never hardlink; no copied build cache",
+    "target": "New empty cargo-out, no dependence on vanished/shared targets",
+    "environment": {
+      "PATH": "Recorded existing Homebrew/rustup executables; actual versions and paths captured before compile",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "RUSTUP_AUTO_INSTALL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_TARGET_DIR": "isolated cargo-out",
+      "CARGO_BIN_EXE_codex": "same-source executable after successful build and hash pin",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE": "same exact executable",
+      "TMPDIR": "inherit unchanged; the frozen typed socket fixture itself creates its canonical short /tmp directory"
+    },
+    "phases": [
+      {
+        "name": "fmt_before",
+        "argv": [
+          "just",
+          "fmt"
+        ],
+        "max_wall_seconds": 180
+      },
+      {
+        "name": "build_codex",
+        "argv": [
+          "cargo",
+          "build",
+          "-p",
+          "codex-cli",
+          "--bin",
+          "codex",
+          "--locked",
+          "--offline"
+        ],
+        "max_wall_seconds": 3600
+      },
+      {
+        "name": "lib_test",
+        "argv": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-learning-ledger",
+          "-p",
+          "codex-hepta-infer-core",
+          "--lib",
+          "--locked",
+          "--offline",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0"
+        ],
+        "max_wall_seconds": 3600,
+        "scope": "All original four selected library suites, no -E or narrowed pass subset"
+      },
+      {
+        "name": "capture_test",
+        "argv": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "native_terminal_capture_durable_driver",
+          "--test",
+          "native_terminal_capture_durable_history",
+          "--locked",
+          "--offline",
+          "--test-threads",
+          "2",
+          "--retries",
+          "0"
+        ],
+        "max_wall_seconds": 1200,
+        "scope": "Two complete original integration targets, one case each"
+      },
+      {
+        "name": "fix",
+        "argv": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-agentd",
+          "-p",
+          "codex-hepta-agent-protocol",
+          "-p",
+          "codex-hepta-learning-ledger",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--locked",
+          "--offline"
+        ],
+        "max_wall_seconds": 1800
+      },
+      {
+        "name": "fmt_after",
+        "argv": [
+          "just",
+          "fmt"
+        ],
+        "max_wall_seconds": 180
+      }
+    ],
+    "budget": {
+      "wall_seconds": 7200,
+      "internal_deadline_trigger_seconds": 7185,
+      "per_phase_seconds": "Upper bounds above, always also limited by the remaining overall deadline",
+      "metadata_command_seconds": 30,
+      "copy_source_seconds": 180,
+      "output_bytes": 16777216,
+      "minimum_free_disk_bytes": 85899345920,
+      "compile_jobs": 2,
+      "test_threads": 2,
+      "retries": 0,
+      "hard_rss_limit": "not claimed on this host"
+    },
+    "schedule": "One original explicit candidate invocation after source/protocol/root review; no concurrent Cargo writer to this new target; no existing failed/unknown job is replayed",
+    "external_model_jobs": 0,
+    "provider_jobs": 0,
+    "scientific_jobs": 0,
+    "child_supervision": {
+      "original_child_process_group": "Each explicit phase owns its spawned new-session process group; leader exit does not imply descendant/group exit.",
+      "signal_custody": "Wrapper SIGTERM/SIGINT records the first signal. In the single-threaded Popen-to-active registration window the handler defers its exception; immediately after original active is assigned that recorded signal is raised into failure custody. Outside that window it raises immediately; later signals return. Spawn does not change the OS signal mask or install SIG_IGN. Cleanup alone is signal-masked; pending signals are delivered after bounded child-group cleanup and receipt custody.",
+      "normal_completion": "Require the leader's terminal exit, both pipe EOFs, and the original controlled process group no longer observable. If group or pipe remains 2 seconds after leader exit, fail and terminate the group.",
+      "termination": "Send TERM to the original still-observable process group even after leader exit; allow at most 1 second, then KILL with at most 1 second more. Record observed group state and leader exit separately; unconfirmed termination cannot pass.",
+      "output_drain": "Nonblocking pipe reads; after cleanup drain for at most 1 second and close remaining reader descriptors, marking output incomplete. No unbounded selector wait or subprocess wait.",
+      "ownership_limit": "Supervises the original process group; does not claim sandboxing or containment of a program that deliberately escapes it.",
+      "budget": "All original phase and overall triggers are unchanged; bounded termination/drain uses the existing 15-second outer cleanup margin."
+    }
+  },
+  "acceptance": [
+    "Exact full source baseline inventory, actual local HEAD/codex tree and clean status; all 19 existing before identities, 20 absent new paths and every dependency pin verified before writing.",
+    "All initial 39 candidates equal their frozen bytes; only these 39 paths may change through initial formatting. Save complete formatted test input and diff, then pin it through build and tests.",
+    "Build same-source Codex and bind both explicit fixture executable variables; regular executable bytes/SHA must remain equal after both suites.",
+    "All four selected library suites pass; all 31 exact fully qualified mandatory cases appear once; neither missing/cfg-hidden/ignored/skipped mandatory cases nor retry passes count.",
+    "Two exact capture cases each pass once. Capture actual original nextest/JUnit paths separately before next phase may overwrite them; preserve raw total/ignored/filtered counts.",
+    "Original just fix and final fmt each exit0 within reviewed scope; final source must equal actual tested source to qualify the final candidate. Any fix mutation is preserved as a new unqualified source identity, no automatic retest.",
+    "Authoritative outer0, every phase0, no timeout, both output EOFs and original controlled child group confirmed gone for every phase, complete original stdout/stderr/JUnit and original source unchanged. accepted fields alone are insufficient.",
+    "Source/compile/test/lint failures retain complete original terminal and partial artifacts; no source correction, budget change, package pruning, retry or alternate binary is automatic."
+  ],
+  "supersedes_for_this_gate": [
+    "C1 source-only gate plan expected unavailable full-upstream commit: this gate uses verified content-equivalent Rust scope and its distinct real local HEAD.",
+    "Original C1 proposal retained profile retries; this new gate explicitly freezes --retries 0 as authorized.",
+    "Original source-only C1 omitted integrations: this gate adds the reviewed six published files and actual two capture integration targets."
+  ],
+  "not_claimed": [
+    "default native C1 caller uses V2 stable operation",
+    "durable Memory attempt admission or single retrieval/cost under concurrency",
+    "retrieval episode equals original Decision run",
+    "retrieval assignment-to-RunStart/Decision/physical request delivery linkage",
+    "independent Outcome decoder or calibrated likelihood",
+    "all platform or integration suite qualification",
+    "full RSI or new model/provider performance",
+    "N1 new admission slice is not included.",
+    "This candidate uses reviewed complete Rust content scope, not all-repository or all-platform qualification.",
+    "Previous 23, TerminalRead122+2, or other prior passes are not counted as executions of this combined candidate."
+  ],
+  "candidate_file_mode": "100644 for all 39 Rust files; complete original support modes and symlink contents are preserved",
+  "revision": "R2",
+  "supersedes_preexecution_r0": {
+    "protocol_git_blob": "b0745d7a98e89560a862eac8c831b18845b27fba",
+    "protocol_sha256": "ad44310a1fbc476460a564e380b7d3cad0e3a8248e46ff2b02385ca7322a4a29",
+    "runner_sha256": "3b4dd6f80045a2f79a317e2eff6c92b522f2e5ac031a86f9454d0a015a2ece48",
+    "actual_remote_executions": 0
+  },
+  "supersedes_preexecution_r1": {
+    "protocol_git_blob": "d26427098732e804c719031a4c288f123674ad49",
+    "protocol_sha256": "7f3f75d98a0224f1e29cdc2ac3a0e27e7ae931e79c9d56dd7b33867a6ae7f807",
+    "runner_sha256": "5dc0164b83e98610293316690291aaedfe69b61c60b567e14057c4aa551b5f1c",
+    "actual_remote_executions": 0,
+    "reason": "Avoid inherited blocked/ignored SIGTERM and SIGINT while retaining registered-child cleanup."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "codex.hia.external-system-manifest-encoding.selection.v1",
+  "module": "external_system_manifest_encoding",
+  "status": "pending-current-locked-native-admission",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_external_system_manifest_encoding",
+  "target": "x86_64-unknown-linux-gnu",
+  "source": {
+    "path": "hia/external_system_manifest_encoding.hepta",
+    "bytes": 62860,
+    "sha256": "1f7f65771bc73bfe1ed5a5a9e604c6a7bf0b1472c384f15cb8b31cde30f093f9",
+    "git_blob": "2822ff5e41b7dcd1291de4ee9126eefc1013cb08"
+  },
+  "toolchain": {
+    "path": "hia/toolchain.json",
+    "bytes": 5905,
+    "sha256": "ad2476a9a05a327581d2e8abf77dcca66fc3afb2e9d9e7c0a3ec61b146e1c96b",
+    "git_blob": "03ed3b749a434f09b0440ea1565e705318624cee"
+  },
+  "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "compiler_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+  "object": {
+    "path": "external_system_manifest_encoding.namespaced.o",
+    "bytes": null,
+    "sha256": null,
+    "git_blob": null
+  },
+  "library": {
+    "path": "libcodex_hia_external_system_manifest_encoding.so",
+    "bytes": null,
+    "sha256": null,
+    "git_blob": null
+  },
+  "pending_reason": "The exact current complete native package must be built and admitted before selecting its object and library. A component compile or semantic receipt does not satisfy current-locked whole-package admission.",
+  "component_evidence": {
+    "official_compile": {
+      "job": "1a2cc3df2a6-13a23-493a",
+      "exit_code": 0,
+      "receipt_bytes": 5228194,
+      "receipt_sha256": "3b11789f85f3e40838e9ee946a01522ebc727180909069abfe68e7be6ba715e0",
+      "source_and_compiler_finally_equal": true
+    },
+    "flat_and_linked_f0_semantics": {
+      "job": "1a2cc5c3109-13a23-4b57",
+      "exit_code": 0,
+      "receipt_bytes": 5248275,
+      "receipt_sha256": "d43144b63c114d9441067aa892bac9f5b5621a617286e7496a00cad4f0492154",
+      "native_attempts": 4816,
+      "native_returns": 4816,
+      "source_and_compiler_finally_equal": true
+    },
+    "observed_namespaced_object": {
+      "filename": "external_system_manifest_encoding.namespaced.o",
+      "bytes": 43536,
+      "sha256": "904c023ac2dffb81b5fcc6430a883ea8b351716e3927e12f5c39bf9c1a1c2b07",
+      "git_blob": "007e7e6c93c904f4abfb49500dfbeaac912fca55"
+    },
+    "observed_namespaced_library": {
+      "filename": "libcodex_hia_external_system_manifest_encoding.so",
+      "bytes": 54096,
+      "sha256": "90363546938e8b359ff906006808e5a0dd94a93ad57aec06922076d16fb3804a",
+      "git_blob": "2d9ecc4d0463c4e9953f76b643ac4223b822580e"
+    },
+    "observed_artifact_scope": "Independent official B3 component compilation with original default GNU ld and objcopy commands. These observations are not an admitted current-locked package and are not copied into active selection fields."
+  },
+  "qualification": {
+    "current_locked_package_admitted": false,
+    "namespaced_symbol_executed": false,
+    "public_native_owner_qualified": false,
+    "formal_raw_abi_gate_passed": false,
+    "whole_external_manifest_validation_complete": false,
+    "historical_qualification_transferred": false
+  }
+}

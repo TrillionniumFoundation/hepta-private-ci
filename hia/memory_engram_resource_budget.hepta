@@ -1,0 +1,119 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_engram_resource_budget
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_valid:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_valid capacity(entry_s,entry_o) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf)
+  capacity_size:usize = buffer.len(capacity_o)
+  capacity_need:usize = const() {"value":16}
+  capacity_fits:bool = compare.ge(capacity_size,capacity_need)
+  branch capacity_fits compute(capacity_s,capacity_o) short()
+block compute(compute_s:readbuf,compute_o:mutbuf)
+  compute_tag:u64 = call(compute_s) {"function":"budget"}
+  compute_version:u64 = const() {"value":1}
+  compute_p0:usize = const() {"value":0}
+  compute_p8:usize = const() {"value":8}
+  _ = buffer.store.u64.le(compute_o,compute_p0,compute_version)
+  _ = buffer.store.u64.le(compute_o,compute_p8,compute_tag)
+  compute_written:u32 = const() {"value":16}
+  ret(compute_written)
+block invalid()
+  invalid_result:u32 = const() {"value":4294967295}
+  ret(invalid_result)
+block short()
+  short_result:u32 = const() {"value":4294967294}
+  ret(short_result)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_exact:usize = const() {"value":48}
+  entry_fits:bool = compare.eq(entry_size,entry_exact)
+  branch entry_fits header(entry_s) no()
+block header(header_s:readbuf)
+  header_p0:usize = const() {"value":0}
+  header_version:u64 = buffer.load.u64.le(header_s,header_p0)
+  header_one:u64 = const() {"value":1}
+  header_valid:bool = compare.eq(header_version,header_one)
+  header_index:usize = const() {"value":0}
+  branch header_valid counts(header_s,header_index) no()
+block counts(counts_s:readbuf,counts_i:usize)
+  counts_four:usize = const() {"value":4}
+  counts_more:bool = compare.lt(counts_i,counts_four)
+  branch counts_more word(counts_s,counts_i) steps(counts_s)
+block word(word_s:readbuf,word_i:usize)
+  word_stride:usize = const() {"value":8}
+  word_relative:usize = int.mul.checked(word_i,word_stride)
+  word_offset:usize = int.add.checked(word_relative,word_stride)
+  word_value:u64 = buffer.load.u64.le(word_s,word_offset)
+  word_max:u64 = const() {"value":4294967295}
+  word_valid:bool = compare.le(word_value,word_max)
+  word_one:usize = const() {"value":1}
+  word_next:usize = int.add.checked(word_i,word_one)
+  branch word_valid counts(word_s,word_next) no()
+block steps(steps_s:readbuf)
+  steps_offset:usize = const() {"value":40}
+  steps_value:u64 = buffer.load.u64.le(steps_s,steps_offset)
+  steps_max:u64 = const() {"value":255}
+  steps_valid:bool = compare.le(steps_value,steps_max)
+  ret(steps_valid)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn budget(entry_s:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_p40:usize = const() {"value":40}
+  entry_steps:u64 = buffer.load.u64.le(entry_s,entry_p40)
+  entry_zero:u64 = const() {"value":0}
+  entry_four:u64 = const() {"value":4}
+  entry_positive:bool = compare.gt(entry_steps,entry_zero)
+  entry_bounded:bool = compare.le(entry_steps,entry_four)
+  entry_valid:bool = bool.and(entry_positive,entry_bounded)
+  branch entry_valid candidates(entry_s,entry_steps) bad_steps()
+block candidates(candidates_s:readbuf,candidates_steps:u64)
+  candidates_p8:usize = const() {"value":8}
+  candidates_value:u64 = buffer.load.u64.le(candidates_s,candidates_p8)
+  candidates_max:u64 = const() {"value":512}
+  candidates_valid:bool = compare.le(candidates_value,candidates_max)
+  branch candidates_valid nodes(candidates_s,candidates_steps) bad_candidates()
+block nodes(nodes_s:readbuf,nodes_steps:u64)
+  nodes_p16:usize = const() {"value":16}
+  nodes_value:u64 = buffer.load.u64.le(nodes_s,nodes_p16)
+  nodes_max:u64 = const() {"value":4096}
+  nodes_valid:bool = compare.le(nodes_value,nodes_max)
+  branch nodes_valid active(nodes_s,nodes_steps,nodes_value) bad_nodes()
+block active(active_s:readbuf,active_steps:u64,active_expanded:u64)
+  active_p32:usize = const() {"value":32}
+  active_value:u64 = buffer.load.u64.le(active_s,active_p32)
+  active_max:u64 = const() {"value":448}
+  active_bounded:bool = compare.le(active_value,active_max)
+  active_available:bool = compare.le(active_value,active_expanded)
+  active_valid:bool = bool.and(active_bounded,active_available)
+  branch active_valid traversals(active_s,active_steps) bad_active()
+block traversals(traversals_s:readbuf,traversals_steps:u64)
+  traversals_p24:usize = const() {"value":24}
+  traversals_value:u64 = buffer.load.u64.le(traversals_s,traversals_p24)
+  traversals_per_step:u64 = const() {"value":32768}
+  traversals_max:u64 = int.mul.checked(traversals_per_step,traversals_steps)
+  traversals_valid:bool = compare.le(traversals_value,traversals_max)
+  branch traversals_valid ok() bad_traversals()
+block ok()
+  ok_tag:u64 = const() {"value":0}
+  ret(ok_tag)
+block bad_steps()
+  bad_steps_tag:u64 = const() {"value":1}
+  ret(bad_steps_tag)
+block bad_candidates()
+  bad_candidates_tag:u64 = const() {"value":2}
+  ret(bad_candidates_tag)
+block bad_nodes()
+  bad_nodes_tag:u64 = const() {"value":3}
+  ret(bad_nodes_tag)
+block bad_active()
+  bad_active_tag:u64 = const() {"value":4}
+  ret(bad_active_tag)
+block bad_traversals()
+  bad_traversals_tag:u64 = const() {"value":5}
+  ret(bad_traversals_tag)
+end

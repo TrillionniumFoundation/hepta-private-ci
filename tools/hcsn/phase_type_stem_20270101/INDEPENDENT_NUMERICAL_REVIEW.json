@@ -1,0 +1,47 @@
+{
+  "scope": "numerics_only; no_task_benchmark_or_holdout_labels_read",
+  "model_source_sha256": "5fe1d33e7aeef3dde5b62aee7c10149700c23a7b5cd71c1ad91473a09a95cef8",
+  "oracle_source_sha256": "c16d17e59711160a5a2174efdc492dcc80d9d66b5e40feb623a2dd2d7f9d2dde",
+  "matrix_cases": 60,
+  "observation_cases": 1200,
+  "rates": [
+    0.0625,
+    0.7,
+    1.0,
+    3.5,
+    100.0
+  ],
+  "dimensionless_arguments": [
+    0.0,
+    1e-14,
+    1e-09,
+    0.125,
+    0.499999,
+    0.5,
+    0.5000001,
+    1.0,
+    10.0,
+    39.99999,
+    40.0,
+    100.0
+  ],
+  "max_absolute_errors": {
+    "transition": 1.4432899320127035e-15,
+    "semigroup": 1.1102230246251565e-16,
+    "mass": 2.220446049250313e-16,
+    "posterior": 2.220446049250313e-16,
+    "evidence": 2.7755575615628914e-15,
+    "forecast": 4.218847493575595e-15,
+    "simultaneous": 5.273559366969494e-16
+  },
+  "minimum_transition_weight": 0.0,
+  "input_state_immutability_passed": true,
+  "same_runtime_roundtrip_passed": true,
+  "predeclared_tolerance": 2e-11,
+  "passed": true,
+  "limitations": [
+    "Finite numerical checks, not outward-rounded all-input proof.",
+    "Serialization checked only inside this runtime.",
+    "No statistical task quality or generalization claim."
+  ]
+}

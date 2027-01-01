@@ -187,6 +187,128 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
+    def test_native_v8_keeps_artifact_platform_and_sandbox_selection(self) -> None:
+        for runner, config, platform, cpu in (
+            ("Linux", "ci-v8-native", "linux_amd64", "x64"),
+            ("Linux", "ci-v8-native", "linux_arm64", "arm64"),
+            ("macOS", "ci-macos-native", "macos_arm64", "arm64"),
+        ):
+            for sandbox in (False, True):
+                with self.subTest(runner=runner, platform=platform, sandbox=sandbox):
+                    env = {
+                        "GITHUB_ACTIONS": "true",
+                        "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                        "RUNNER_OS": runner,
+                        "BUILDBUDDY_API_KEY": "test-only-token",
+                    }
+                    args = [
+                        "build",
+                        f"--config={config}",
+                        f"--platforms=@llvm//platforms:{platform}",
+                        "--config=rusty-v8-upstream-libcxx",
+                        f"--config=v8-target-{cpu}",
+                    ]
+                    if not sandbox:
+                        args.append("--config=v8-release-compat")
+                    args.extend(["--", "//third_party/v8:pair"])
+                    actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        args, env
+                    )
+                    self.assertEqual(
+                        actual,
+                        [
+                            "build",
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+
+    def test_native_v8_keeps_artifact_contract_with_optional_remote_cache(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for cpu, platform, target in (
+            ("x64", "linux_amd64", "x86_64_unknown_linux_gnu"),
+            ("arm64", "linux_arm64", "aarch64_unknown_linux_gnu"),
+            ("x64", "linux_amd64_musl", "x86_64_unknown_linux_musl"),
+            ("arm64", "linux_arm64_musl", "aarch64_unknown_linux_musl"),
+        ):
+            for variant in ("release", "sandbox_release"):
+                with self.subTest(cpu=cpu, platform=platform, variant=variant):
+                    args = [
+                        "build",
+                        f"--platforms=@llvm//platforms:{platform}",
+                        "--config=rusty-v8-upstream-libcxx",
+                        f"--config=v8-target-{cpu}",
+                        f"//third_party/v8:rusty_v8_{variant}_pair_{target}",
+                        "--config=ci-v8-native",
+                    ]
+                    if variant == "release":
+                        args.append("--config=v8-release-compat")
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
+                        [
+                            args[0],
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env | {"BUILDBUDDY_API_KEY": ""}
+                        ),
+                        args,
+                    )
+
+    def test_native_snapshot_generator_keeps_caller_configuration(self) -> None:
+        for runner_os, native_config, target in (
+            ("Linux", "ci-v8-native", "x86_64_unknown_linux_gnu"),
+            ("macOS", "ci-macos-native", "x86_64_apple_darwin"),
+        ):
+            env = {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                "RUNNER_OS": runner_os,
+                "BUILDBUDDY_API_KEY": "test-only-token",
+            }
+            args = [
+                "build",
+                f"--config={native_config}",
+                "--config=rusty-v8-upstream-libcxx",
+                "--config=v8-target-x64",
+                "--config=v8-native-mksnapshot",
+                f"//third_party/v8:rusty_v8_sandbox_release_pair_{target}",
+            ]
+            with self.subTest(runner_os=runner_os):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                    [
+                        args[0],
+                        "--config=buildbuddy-generic-native",
+                        "--remote_header=x-buildbuddy-api-key=test-only-token",
+                        *args[1:],
+                    ],
+                )
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                        args, env | {"BUILDBUDDY_API_KEY": ""}
+                    ),
+                    args,
+                )
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.remote_config(
+                        args + ["--remote_executor=grpcs://caller.example"], env
+                    ),
+                    "buildbuddy-generic",
+                )
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",

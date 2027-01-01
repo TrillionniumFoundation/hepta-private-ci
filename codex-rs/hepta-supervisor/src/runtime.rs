@@ -17,6 +17,7 @@ use crate::SupervisorConfig;
 use crate::SupervisorError;
 use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
+use crate::lease::MatrixProcessLeaseRemoval;
 use crate::lease::ProcessLeaseRemoval;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::signed_intent::SignedSupervisorIntent;
@@ -80,6 +81,9 @@ pub(crate) struct DeferredAgentAction {
 
 pub(crate) struct MatrixCompanionSlot<P> {
     pub runtime: Option<MatrixRuntime<P>>,
+    /// Consumed terminal observation retained until exact lease cleanup completes.
+    pub observed_exit: Option<ProcessExit>,
+    pub exit_lease_removal: Option<MatrixProcessLeaseRemoval>,
     pub configured: bool,
     pub degraded: bool,
     pub restart_attempt: u32,
@@ -95,6 +99,8 @@ impl<P> MatrixCompanionSlot<P> {
     fn new() -> Self {
         Self {
             runtime: None,
+            observed_exit: None,
+            exit_lease_removal: None,
             configured: false,
             degraded: false,
             restart_attempt: 0,
@@ -148,6 +154,9 @@ pub(crate) struct AgentSlot<P> {
     pub runtime: Option<AgentRuntime<P>>,
     /// Exact terminal observation retained until lease and lifecycle cleanup finish.
     pub observed_exit: Option<ProcessExit>,
+    /// A terminal driver observation whose HIA action has not yet been admitted.
+    #[cfg(feature = "hia-native")]
+    pub pending_exit_admission: Option<crate::lifecycle_transition::Request>,
     pub exit_lease_removal: Option<ProcessLeaseRemoval>,
     /// Preserve an automatic-restart fault across a fallible cleanup retry.
     pub observed_exit_restart_fault: Option<SupervisorError>,
@@ -183,6 +192,8 @@ impl<P> AgentSlot<P> {
         Self {
             runtime: None,
             observed_exit: None,
+            #[cfg(feature = "hia-native")]
+            pending_exit_admission: None,
             exit_lease_removal: None,
             observed_exit_restart_fault: None,
             matrix: MatrixCompanionSlot::new(),

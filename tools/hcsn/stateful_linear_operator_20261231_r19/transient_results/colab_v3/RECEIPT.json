@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.hcsn.r19.public-cloud-receipt.v1",
+  "request_id": "hcsn-f7fe-r19-transient-colab-v3",
+  "provider": "colab",
+  "orchestrator": "HeptaRuntime",
+  "compute_device": "CPU",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "capsule_sha256": "96aca25977fa2a12a7de0363f97f34b5c598a26e5fa30317d8cb3e47287409c3",
+  "adapter_job_id": "2a4994dd-2b91-4928-9fc0-eb347772d761",
+  "orchestrator_jobs": {
+    "staging": "1a2cffb208e-17916-664",
+    "plan": "1a2cffb7b49-17916-66b",
+    "execute": "1a2cffc0083-17916-677",
+    "collect": "1a2cffe1311-17916-696"
+  },
+  "router_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "requested_wall_limit_seconds": 60,
+  "scientific_qualification": "passed_fixed_724_check_panel",
+  "uniform_parameter_domain_qualified": false,
+  "sources_changed_during_execution": false,
+  "repeated_scientific_dispatches": 0,
+  "resource_ownership_confirmed": true,
+  "resource_release": {
+    "phase": "released",
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "same_original_provision_key_verified": true,
+    "effect_status": "confirmed"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2027-01-01T06:42:14.478975+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2027-01-01T06:42:25.877753+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2027-01-01T06:44:31.530482+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2027-01-01T06:42:40.244385+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2027-01-01T06:42:39.372052+00:00",
+      "status": "confirmed"
+    }
+  },
+  "artifact_manifest": {
+    "execution_manifest.json": {
+      "sha256": "1632e8790b159731f3a89d57fcac7e7b1c996d7c6853e768e18d16f77bf04d65",
+      "size": 3845
+    },
+    "results.json": {
+      "sha256": "9734f077d3578912bb215677c36503da0d417b9cd5c370c16a1e3f133c349bb8",
+      "size": 153130
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "c87c77826f619d2efcd7f85edb2ac97fdfb549b6eb5c437a300e2d46d605b1ed",
+      "size": 242
+    },
+    "stdout.log": {
+      "sha256": "f446beaea975ede651b28602f41bf8971d1e300028cf697373fb24fb873ca161",
+      "size": 1236
+    }
+  },
+  "events": [
+    {
+      "at": "2027-01-01T06:41:51.067358+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2027-01-01T06:42:09.923697+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2027-01-01T06:42:14.479005+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-01T06:42:25.872458+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2027-01-01T06:42:25.877766+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-01T06:42:39.368720+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2027-01-01T06:42:39.372064+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-01T06:42:40.235239+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2027-01-01T06:42:40.241984+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2027-01-01T06:42:40.244392+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-01T06:43:24.464263+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2027-01-01T06:43:33.054522+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-01T06:44:26.542554+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-01T06:44:31.525941+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2027-01-01T06:44:31.530492+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-01T06:44:43.898365+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2027-01-01T06:44:43.902530+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "no_unrelated_runtime_modified": true,
+  "prior_arbitrary_prior_request_superseded": false,
+  "scope_note": "Frozen v3 finite-panel qualification only. Post-dispatch independent review identified two untested numerical edge cases; this receipt is not a uniform-domain validity claim. Preserve this execution when qualifying a corrected version.",
+  "privacy_note": "Account identifiers, runtime endpoints, credentials, private host paths and full operational receipts are omitted."
+}

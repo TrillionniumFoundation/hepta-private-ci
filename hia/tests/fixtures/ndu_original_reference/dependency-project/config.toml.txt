@@ -1,0 +1,10 @@
+# Source-only template. A reviewed staging step must replace this entire sentinel
+# with the exact fresh, verified vendor directory before Cargo is invoked.
+[source.crates-io]
+replace-with = "ndu-original-locked-source"
+
+[source.ndu-original-locked-source]
+directory = "UNBOUND_ACTUAL_NDU_VENDOR_DIRECTORY"
+
+[net]
+offline = true

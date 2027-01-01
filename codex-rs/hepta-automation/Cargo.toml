@@ -13,6 +13,7 @@ doctest = false
 
 [features]
 default = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/automation-interval-math"]
 # Opt-in structural TaskFlow replay/frontier qualification for the separate
 # taskflow_kernel helpers. The durable production step outbox is default code
 # and remains authority-free by itself.
@@ -28,6 +29,7 @@ codex-hepta-paths = { workspace = true }
 codex-hepta-types = { workspace = true }
 codex-state = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sha2 = { workspace = true }

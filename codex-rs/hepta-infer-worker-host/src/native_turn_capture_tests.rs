@@ -217,3 +217,224 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
 
 #[path = "native_turn_source_tests.rs"]
 mod source_tests;
+
+// Field order closes the owned journal before removing its directory on all OSes.
+struct SettledJournal {
+    control: DurableInferenceControl,
+    _directory: tempfile::TempDir,
+}
+
+fn settled(output: &NativeRunOutput) -> SettledJournal {
+    let (directory, control, _) = journal(Some(output.clone()));
+    SettledJournal {
+        control,
+        _directory: directory,
+    }
+}
+
+#[test]
+fn capture_replay_retains_exact_payload_arcs_and_rejects_changed_output() {
+    let config = config();
+    let owner = NativeTurnObservationOwnerV1::new(
+        config.agent_id.clone(),
+        config.generation,
+        config.model.clone(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 2,
+            maximum_payload_bytes: 1024 * 1024,
+        },
+    )
+    .unwrap();
+    let (first, output) = pending();
+    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
+    let captured = owner.get("message-a").unwrap().unwrap();
+    let (again, same_output) = pending();
+    owner
+        .publish(&config, "message-a", again, &settled(&same_output).control)
+        .unwrap();
+    let same = owner.get("message-a").unwrap().unwrap();
+    assert_eq!(same.digest(), captured.digest());
+    assert_eq!(
+        same.request_payload().as_ptr(),
+        captured.request_payload().as_ptr()
+    );
+    assert_eq!(
+        same.terminal_payload().as_ptr(),
+        captured.terminal_payload().as_ptr()
+    );
+    assert_eq!(
+        same.output_payload().as_ptr(),
+        captured.output_payload().as_ptr()
+    );
+    let (changed, mut changed_output) = pending();
+    changed_output.output.push_str(" changed");
+    assert!(
+        owner
+            .publish(&config, "message-a", changed, &settled(&changed_output).control)
+            .is_err()
+    );
+    assert_eq!(owner.capacity_refusals().unwrap(), 0);
+    let retained = owner.take("message-a").unwrap().unwrap();
+    assert_eq!(retained.digest(), captured.digest());
+    assert_eq!(retained.output_payload(), captured.output_payload());
+    assert!(owner.get("").unwrap().is_none());
+    assert!(owner.get(&"x".repeat(129)).unwrap().is_none());
+    assert!(owner.take("absent").unwrap().is_none());
+}
+
+#[test]
+fn capture_capacity_precedes_replay_and_take_releases_only_owner_budget() {
+    let owner = owner(1024 * 1024);
+    let (first, output) = pending();
+    owner
+        .publish(&config(), "message-a", first, &settled(&output).control)
+        .unwrap();
+    let outside = owner.get("message-a").unwrap().unwrap();
+    let (replay, mut changed) = pending();
+    changed.output.push_str(" would differ");
+    owner
+        .publish(&config(), "message-a", replay, &settled(&changed).control)
+        .unwrap();
+    assert_eq!(owner.capacity_refusals().unwrap(), 1);
+    assert_eq!(
+        owner.get("message-a").unwrap().unwrap().digest(),
+        outside.digest()
+    );
+    let removed = owner.take("message-a").unwrap().unwrap();
+    assert_eq!(
+        removed.output_payload().as_ptr(),
+        outside.output_payload().as_ptr()
+    );
+    assert!(owner.take("message-a").unwrap().is_none());
+    let (next, mut next_output) = pending();
+    next_output.output.push_str(" newly observed");
+    owner
+        .publish(&config(), "message-a", next, &settled(&next_output).control)
+        .unwrap();
+    let next = owner.get("message-a").unwrap().unwrap();
+    assert_ne!(next.digest(), outside.digest());
+    assert_eq!(
+        serde_json::from_slice::<NativeRunOutput>(outside.output_payload()).unwrap(),
+        output
+    );
+    assert_eq!(
+        serde_json::from_slice::<NativeRunOutput>(next.output_payload()).unwrap(),
+        next_output
+    );
+    assert_eq!(owner.capacity_refusals().unwrap(), 1);
+}
+
+#[test]
+fn capture_serialized_payload_ceiling_refuses_without_publishing() {
+    let (probe, output) = pending();
+    let request_bytes = probe.payload.len();
+    let bounded = owner(request_bytes + 1);
+    bounded
+        .publish(&config(), "message-a", probe, &settled(&output).control)
+        .unwrap();
+    assert!(bounded.get("message-a").unwrap().is_none());
+    assert_eq!(bounded.capacity_refusals().unwrap(), 1);
+    let available = owner(1024 * 1024);
+    let (probe, output) = pending();
+    available
+        .publish(&config(), "message-a", probe, &settled(&output).control)
+        .unwrap();
+    let captured = available.get("message-a").unwrap().unwrap();
+    let exact_bytes = captured.request_payload().len()
+        + captured.terminal_payload().len()
+        + captured.output_payload().len();
+    let exact = owner(exact_bytes);
+    let (probe, output) = pending();
+    exact
+        .publish(&config(), "message-a", probe, &settled(&output).control)
+        .unwrap();
+    assert!(exact.get("message-a").unwrap().is_some());
+    assert_eq!(exact.capacity_refusals().unwrap(), 0);
+}
+
+#[test]
+fn capture_one_shared_owner_serializes_concurrent_replays_gets_and_take() {
+    let config = config();
+    let owner = Arc::new(
+        NativeTurnObservationOwnerV1::new(
+            config.agent_id.clone(),
+            config.generation,
+            config.model.clone(),
+            NativeTurnCaptureCapacityV1 {
+                maximum_records: 2,
+                maximum_payload_bytes: 1024 * 1024,
+            },
+        )
+        .unwrap(),
+    );
+    let (first, output) = pending();
+    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
+    let before = owner.get("message-a").unwrap().unwrap();
+    let threads: Vec<_> = (0..8)
+        .map(|_| {
+            let owner = owner.clone();
+            std::thread::spawn(move || {
+                for _ in 0..8 {
+                    let (replay, output) = pending();
+                    owner
+                        .publish(&self::config(), "message-a", replay, &settled(&output).control)
+                        .unwrap();
+                    assert!(owner.get("message-a").unwrap().is_some());
+                }
+            })
+        })
+        .collect();
+    for thread in threads {
+        thread.join().unwrap();
+    }
+    let after = owner.take("message-a").unwrap().unwrap();
+    assert_eq!(before.digest(), after.digest());
+    assert_eq!(
+        before.request_payload().as_ptr(),
+        after.request_payload().as_ptr()
+    );
+    assert!(owner.get("message-a").unwrap().is_none());
+    assert_eq!(owner.capacity_refusals().unwrap(), 0);
+}
+
+#[test]
+fn capture_large_replay_uses_complete_payloads_beyond_generic_buffer_capacity() {
+    let config = config();
+    let owner = NativeTurnObservationOwnerV1::new(
+        config.agent_id.clone(),
+        config.generation,
+        config.model.clone(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 2,
+            maximum_payload_bytes: 16 * 1024 * 1024,
+        },
+    )
+    .unwrap();
+    let (first, mut output) = pending();
+    // The original durable admission permits at most 1 MiB of raw output.
+    // Its complete serialized NativeRunOutput still exceeds the generic 1 MiB
+    // buffer, preserving this capture-state regression without bypassing settle.
+    output.output = "x".repeat(1024 * 1024);
+    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
+    let captured = owner.get("message-a").unwrap().unwrap();
+    assert!(captured.output_payload().len() > 1024 * 1024);
+    let (replay, _) = pending();
+    owner
+        .publish(&config, "message-a", replay, &settled(&output).control)
+        .unwrap();
+    let same = owner.get("message-a").unwrap().unwrap();
+    assert_eq!(same.digest(), captured.digest());
+    assert_eq!(
+        same.output_payload().as_ptr(),
+        captured.output_payload().as_ptr()
+    );
+    let (changed, _) = pending();
+    output.output.replace_range(1024 * 1024 - 1.., "y");
+    let error = owner
+        .publish(&config, "message-a", changed, &settled(&output).control)
+        .unwrap_err();
+    assert_eq!(error.to_string(), "native capture changed request replay");
+    let retained = owner.take("message-a").unwrap().unwrap();
+    assert_eq!(retained.output_payload(), captured.output_payload());
+    assert_eq!(owner.capacity_refusals().unwrap(), 0);
+}

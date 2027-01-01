@@ -313,7 +313,7 @@ fn frontmatter_end(rest: &str) -> Option<(usize, usize)> {
 }
 
 fn parse_command_description(raw_frontmatter: &str) -> Option<String> {
-    let mapping = codex_utils_yaml::scalar_mapping(raw_frontmatter).ok()??;
+    let mapping = codex_utils_yaml::scalar_mapping_untrusted(raw_frontmatter).ok()??;
     mapping.into_iter().find_map(|(key, value)| {
         if key.trim() == "description" {
             value

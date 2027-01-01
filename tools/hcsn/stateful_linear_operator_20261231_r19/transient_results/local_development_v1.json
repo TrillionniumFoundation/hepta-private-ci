@@ -1,0 +1,3062 @@
+{
+  "schema": "hepta.r19.transient-reference-result.v1",
+  "status": "failed",
+  "python": "3.12.16",
+  "scipy": "1.17.0",
+  "mpmath": "1.3.0",
+  "protocol": {
+    "schema": "hepta.r19.transient-reference-protocol.v1",
+    "theory_base": "7ef551bb88742cd8bf49d4dc5d80469ddc4505ed",
+    "theory_file": "EXACT_TRANSIENT_KERNEL_ZH.md",
+    "arithmetic": "binary64 candidate; independent mpmath 100 decimal digits and adaptive real-time convolution",
+    "models": [
+      {
+        "beta": 1.0,
+        "diffusion": 0.5,
+        "scale": 1.5,
+        "reset": 0.5,
+        "refractory": 0.25
+      },
+      {
+        "beta": 0.0,
+        "diffusion": 0.3,
+        "scale": 0.8,
+        "reset": 0.7,
+        "refractory": 0.2
+      },
+      {
+        "beta": -0.6,
+        "diffusion": 0.4,
+        "scale": 1.2,
+        "reset": 0.6,
+        "refractory": 0.3
+      }
+    ],
+    "sources": [
+      0.08,
+      0.4,
+      1.3
+    ],
+    "horizon_multipliers": [
+      0.5,
+      1.0,
+      2.5,
+      5.0
+    ],
+    "target_multipliers": [
+      0.001,
+      0.5,
+      1.0,
+      1.001,
+      3.0
+    ],
+    "cdf_extremes": [
+      {
+        "beta": 1000.0,
+        "diffusion": 0.5,
+        "distance": 1000.0,
+        "time": 1.0
+      },
+      {
+        "beta": -1000.0,
+        "diffusion": 0.5,
+        "distance": 0.001,
+        "time": 1.0
+      },
+      {
+        "beta": 0.5,
+        "diffusion": 0.3,
+        "distance": 100000.0,
+        "time": 1.0
+      },
+      {
+        "beta": 0.0,
+        "diffusion": 0.3,
+        "distance": 1e-06,
+        "time": 1e-12
+      }
+    ],
+    "semigroup": {
+      "source": 0.4,
+      "first": 0.31,
+      "second": 0.19
+    },
+    "resolvent": {
+      "source": 0.4,
+      "q": 0.8,
+      "discount_extent": 28.0
+    },
+    "limits": {
+      "cdf_abs": 3e-14,
+      "density_scaled": 2e-12,
+      "convolution_abs": 2e-10,
+      "mass_abs": 2e-10,
+      "semigroup_abs": 2e-09,
+      "flux_scaled": 2e-06,
+      "jump_scaled": 2e-06,
+      "resolvent_abs": 2e-10
+    },
+    "negative_controls": [
+      "drop existing age by resetting its mass immediately",
+      "replace a two-atom initial distribution by its mean",
+      "omit nonunit physical clock scale"
+    ],
+    "scope": "Fixed constant-clock model; complete terminal densities and atoms, finite event moments. Does not qualify nonconstant theta, controlled switching, grid projections, HIA, learned representation or real application returns.",
+    "no_renormalization": true,
+    "output_policy": "New output path only; preserve failed execution records; source hashes before and after must agree."
+  },
+  "source_hashes_before": {
+    "stateful_linear_operator_20261231_r19/qualify_transient.py": "8128d93fa09b8633628c3801b797296aac1eecd59fae2f6be7dec51db6111747",
+    "stateful_linear_operator_20261231_r19/transient_reference.py": "a0be9c98a98d846e05787010d6dec30fd80c8502e96c1f163f8b732e7b4c42ba",
+    "stateful_linear_operator_20261231_r19/TRANSIENT_PROTOCOL.json": "f5715651a66c45e5f5bf02719706f4eed1aef5310d08a077af8c7b6b48e76ec4",
+    "stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md": "9b1a652e0e4d7c32b5d143ad2d94cb98975fc6667d53c8cc2c101fad51320338",
+    "stateful_resolvent_20261231_r18/resolvent_reference.py": "ae1026944c52c4189e46301555c80a70f171aca8152f21327428508f7b083c5c"
+  },
+  "checks": [
+    {
+      "group": "cdf",
+      "error": 1.1102230246251565e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.3877787807814457e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.0863307723627376e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 9.357038694959009e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.3401511250213385e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5410945624959528e-21,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.125,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "cdf",
+      "error": 1.1102230246251565e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25
+    },
+    {
+      "group": "integrated_mass",
+      "error": 2.220446049250313e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0837054262264102e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.833760459159044e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.4504812266497896e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.901525980471141e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0837780726000156e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.25,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "cdf",
+      "error": 0.0,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.6653345369377348e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.710224865159942e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0841521048498402e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.688531614962936e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.308486414792074e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.612142447218065e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2668300347577348e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.6299047687515835e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.1133929138566714e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 5.179701024936477e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.755306529400507e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.5881863437210212e-22,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 2
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 1.1102230246251565e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "y": 0.25
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 7.771561172376096e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "y": 0.5
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 8.326672684688674e-17,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "y": 1.0
+    },
+    {
+      "group": "boundary_flux",
+      "error": 4.447492213046345e-12,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 0,
+      "x": 0.08
+    },
+    {
+      "group": "reset_derivative_jump",
+      "error": 8.900935935455213e-11,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 0,
+      "x": 0.08
+    },
+    {
+      "group": "cdf",
+      "error": 0.0,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.6653345369377348e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0164092157319013e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 5.418721534317976e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.166519274732443e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.2515721632641486e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.764559341220016e-22,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.431034776160431e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.160790412565101e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 5.690682153283871e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.4161981124916076e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.2763311042977166e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.710786892731141e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.280605239472551e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.297875280431384e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.7080938094697979e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.2763391971534396e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.711955366817682e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.282668493045039e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.0568283815574985e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.040140047008832e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.318260744803433e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0170232750753733e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 7.582120027044072e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.1359030486481437e-25,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.08,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 5
+    },
+    {
+      "group": "cdf",
+      "error": 2.7755575615628914e-17,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125
+    },
+    {
+      "group": "integrated_mass",
+      "error": 5.551115123125783e-17,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0472387581559502e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.0956525543894031e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.33546363965058e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.125,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "cdf",
+      "error": 5.551115123125783e-17,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.1102230246251565e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.599405237153571e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.292571336930281e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2928746748172546e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3768606768966232e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.25,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "cdf",
+      "error": 0.0,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625
+    },
+    {
+      "group": "integrated_mass",
+      "error": 2.220446049250313e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0835598135291628e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.165733482007068e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.7057665315414584e-21,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.5638027688862044e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.741622581967795e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.495480395521434e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.694960082219204e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0151808394903639e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.347503717877857e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.384426957557488e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3383809487562616e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.886122392495613e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.101927295615749e-25,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 2
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 1.1102230246251565e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "y": 0.25
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 1.0769163338864018e-14,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "y": 0.5
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 5.551115123125783e-17,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "y": 1.0
+    },
+    {
+      "group": "boundary_flux",
+      "error": 3.122723694707383e-11,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 0,
+      "x": 0.4
+    },
+    {
+      "group": "reset_derivative_jump",
+      "error": 1.5089690467634745e-10,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 0,
+      "x": 0.4
+    },
+    {
+      "group": "cdf",
+      "error": 1.1102230246251565e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25
+    },
+    {
+      "group": "integrated_mass",
+      "error": 4.440892098500626e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.709997782673268e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.1670328189063561e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0834411582505185e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.0653551516878606e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0753347915195568e-23,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.592856117541559e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.477509359878085e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.683193392695626e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.6189766919788546e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.470267453986035e-21,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.789044032026786e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.265880336998184e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2336097949150922e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.7101829212600814e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2629898665106813e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.133507987270308e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.825895293869596e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.701895323415605e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3550924573200254e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.701610286234391e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3323246350973222e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0298489974972916e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.252104644369822e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 5.169878828330272e-26,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 0.4,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 5
+    },
+    {
+      "group": "cdf",
+      "error": 1.0164395367051604e-19,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.1102230246251565e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2705456177325306e-21,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5889480491846202e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.9140799548436664e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.1978324199000582e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.125,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "cdf",
+      "error": 8.673617379884035e-19,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25
+    },
+    {
+      "group": "integrated_mass",
+      "error": 2.220446049250313e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.355033771813943e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5413711735352906e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.581187135638894e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3433960934582682e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.25,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "cdf",
+      "error": 2.7755575615628914e-17,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625
+    },
+    {
+      "group": "integrated_mass",
+      "error": 2.220446049250313e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0833835361616513e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.032783494456669e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0255191767873092e-29,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.0005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.529241127696399e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.014039448025386e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5849394139300694e-25,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.25,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.712507885721555e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5512948722255484e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3234889417873165e-23,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 7.423531205246919e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2759664399142238e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3565761657731418e-22,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 0.5005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.989138942455664e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.404464913088367e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 5.115751414778595e-35,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 0.625,
+      "y": 1.5,
+      "n": 2
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 6.938893903907228e-18,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "y": 0.25
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 1.4960255256823984e-14,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "y": 0.5
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 4.7704895589362195e-18,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "y": 1.0
+    },
+    {
+      "group": "boundary_flux",
+      "error": 8.97242502559742e-11,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 0,
+      "x": 1.3
+    },
+    {
+      "group": "reset_derivative_jump",
+      "error": 2.8305469386044936e-10,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 0,
+      "x": 1.3
+    },
+    {
+      "group": "cdf",
+      "error": 0.0,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.1102230246251565e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.0835542680193174e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.1673137743274035e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3551150491708343e-20,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.435218187286659e-21,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.5893171187555925e-29,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.0005,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.512685703831925e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.309893901023652e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.9804898319346066e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.3004853146875809e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.0696155543518053e-26,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.25,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.1273588022722234e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.774360018962634e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.7311088315974586e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.032505482558637e-24,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 8.253882372835683e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.1522937214034534e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5167778909677724e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.327807629604815e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 5.376673976787826e-24,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 0.5005,
+      "n": 5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.7195782423248692e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 9.754069710593582e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.617443757134917e-22,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 3
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.4296388720906425e-33,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 4
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 0,
+      "x": 1.3,
+      "t": 1.25,
+      "y": 1.5,
+      "n": 5
+    },
+    {
+      "group": "cdf",
+      "error": 1.1102230246251565e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1
+    },
+    {
+      "group": "integrated_mass",
+      "error": 1.9984014443252818e-15,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1,
+      "y": 0.0007,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1,
+      "y": 0.35,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.829818736954139e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1,
+      "y": 0.7,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.5543058654869216e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1,
+      "y": 0.7006999999999999,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.019483917361326e-27,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.1,
+      "y": 2.0999999999999996,
+      "n": 0
+    },
+    {
+      "group": "cdf",
+      "error": 1.1102230246251565e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2
+    },
+    {
+      "group": "integrated_mass",
+      "error": 3.4416913763379853e-15,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.0007,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.0007,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.35,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.35,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.825127188837658e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.7,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.7,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 2.4132643408732152e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.7006999999999999,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 0.7006999999999999,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 4.446917902544523e-21,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 2.0999999999999996,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.2,
+      "y": 2.0999999999999996,
+      "n": 1
+    },
+    {
+      "group": "cdf",
+      "error": 2.220446049250313e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5
+    },
+    {
+      "group": "integrated_mass",
+      "error": 3.3306690738754696e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.0007,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.0007,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 9.926167168815205e-24,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.0007,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.2826051446495506e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.35,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 7.360247725873807e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.35,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 7.587194680353437e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.35,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.260756389210197e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.7,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.091097358388042e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.7,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.3840738910096796e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.7,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 0.0,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.7006999999999999,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.8275071967276305e-16,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.7006999999999999,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 3.384678289856452e-17,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 0.7006999999999999,
+      "n": 2
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.494353473125403e-19,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 2.0999999999999996,
+      "n": 0
+    },
+    {
+      "group": "density_high_precision",
+      "error": 6.894291795286903e-18,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 2.0999999999999996,
+      "n": 1
+    },
+    {
+      "group": "density_high_precision",
+      "error": 1.262177448353587e-28,
+      "limit": 2e-12,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 0.5,
+      "y": 2.0999999999999996,
+      "n": 2
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "y": 0.35
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 2.823297151621773e-13,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "y": 0.7
+    },
+    {
+      "group": "renewal_convolution",
+      "error": 1.1102230246251565e-16,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "y": 1.4
+    },
+    {
+      "group": "boundary_flux",
+      "error": 3.1213014462850666e-11,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 1,
+      "x": 0.08
+    },
+    {
+      "group": "reset_derivative_jump",
+      "error": 1.5195903965947347e-10,
+      "limit": 2e-06,
+      "passed": true,
+      "model": 1,
+      "x": 0.08
+    },
+    {
+      "group": "cdf",
+      "error": 1.1102230246251565e-16,
+      "limit": 3e-14,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 1.0
+    },
+    {
+      "group": "mass_identity",
+      "error": 0.0,
+      "limit": 2e-10,
+      "passed": true,
+      "model": 1,
+      "x": 0.08,
+      "t": 1.0
+    }
+  ],
+  "error": "ValueError('target age must be in [0,h)')",
+  "source_hashes_after": {
+    "stateful_linear_operator_20261231_r19/qualify_transient.py": "8128d93fa09b8633628c3801b797296aac1eecd59fae2f6be7dec51db6111747",
+    "stateful_linear_operator_20261231_r19/transient_reference.py": "a0be9c98a98d846e05787010d6dec30fd80c8502e96c1f163f8b732e7b4c42ba",
+    "stateful_linear_operator_20261231_r19/TRANSIENT_PROTOCOL.json": "f5715651a66c45e5f5bf02719706f4eed1aef5310d08a077af8c7b6b48e76ec4",
+    "stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md": "9b1a652e0e4d7c32b5d143ad2d94cb98975fc6667d53c8cc2c101fad51320338",
+    "stateful_resolvent_20261231_r18/resolvent_reference.py": "ae1026944c52c4189e46301555c80a70f171aca8152f21327428508f7b083c5c"
+  },
+  "wall_seconds": 0.0709425850000116,
+  "cpu_seconds": 0.07090890999999999,
+  "groups": {
+    "boundary_flux": {
+      "checks": 4,
+      "max_error": 8.97242502559742e-11
+    },
+    "cdf": {
+      "checks": 16,
+      "max_error": 2.220446049250313e-16
+    },
+    "density_high_precision": {
+      "checks": 210,
+      "max_error": 2.1133929138566714e-16
+    },
+    "integrated_mass": {
+      "checks": 15,
+      "max_error": 3.4416913763379853e-15
+    },
+    "mass_identity": {
+      "checks": 16,
+      "max_error": 0.0
+    },
+    "renewal_convolution": {
+      "checks": 12,
+      "max_error": 2.823297151621773e-13
+    },
+    "reset_derivative_jump": {
+      "checks": 4,
+      "max_error": 2.8305469386044936e-10
+    }
+  }
+}

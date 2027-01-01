@@ -173,7 +173,6 @@ impl ReconciliationCursor {
 #[cfg(test)]
 mod tests {
     use std::io;
-    use std::path::PathBuf;
     use std::sync::Arc;
     use std::sync::Barrier;
     use std::thread;
@@ -185,11 +184,7 @@ mod tests {
     type TestResult<T> = Result<T, Box<dyn std::error::Error>>;
 
     fn identity_fixture() -> io::Result<Arc<DurableWriterLock>> {
-        // Distinct cursor identities only; neither file grants a writer fence.
-        Ok(Arc::new(DurableWriterLock {
-            _file: tempfile::tempfile()?,
-            _path: PathBuf::from("cursor-identity-fixture"),
-        }))
+        DurableWriterLock::identity_fixture()
     }
 
     fn scope(owner: &Arc<DurableWriterLock>, destination: &str) -> Scope {

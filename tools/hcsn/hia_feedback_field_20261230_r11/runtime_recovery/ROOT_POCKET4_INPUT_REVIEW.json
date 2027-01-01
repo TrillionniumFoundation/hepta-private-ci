@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hcsn.observer.root-pocket4-input-review.v1",
+  "reviewed_commit": "a6d0ebfe48c3b3da21d14b7f1b09ba3cbe0dff1c",
+  "plan_commit": "83ae2f4f7b76967462dcb31db8601e64ec29aa37",
+  "root_full_read": [
+    "runtime_recovery/restore_observer_inputs.py",
+    "runtime_recovery/POCKET4_INPUT_MANIFEST.json",
+    "runtime_recovery/POCKET4_TRANSFER_PLAN_ZH.md"
+  ],
+  "restorer_sha256": "0e05749602ca349e52301b009b7e39575198bbd2a96755af149ba2b271126175",
+  "qualifier_sha256": "e2830d13f46628c9afb52d4665767a1aef0097b8718efaac7aeb5f8ab1c5788a",
+  "findings": [
+    "Original failed RAW6 identity retained; private receipt excluded from public source archive",
+    "Exactly923 regular tar members:922 fixed source files plus snapshot manifest; duplicate/link/extra/path escape rejected",
+    "Full per-member size/SHA/Gitblob/mode checks and before/after original file identities",
+    "New source directory is exclusively created; original runtime/source never rewritten",
+    "Unchanged6GiB disk gate and outer60/70s,512MiB,CPU1 preparation contract",
+    "Qualifier and launcher byte identities unchanged; functional qualification still requires actual restored inputs/nextest/version and its own fixed invocation"
+  ],
+  "authorization": "One input-restoration stage on pocket4 under frozen limits; no old HIA/scientific request replay or deployment",
+  "new_compiler_calls_by_review": 0,
+  "new_fixture_calls_by_review": 0
+}

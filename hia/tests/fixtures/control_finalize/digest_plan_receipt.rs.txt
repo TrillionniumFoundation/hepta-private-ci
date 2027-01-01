@@ -1,0 +1,25 @@
+fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"hepta.control.feasible-plan-receipt.v1");
+    push_id(&mut bytes, &receipt.plan_id);
+    push_digest(&mut bytes, receipt.objective_digest);
+    push_u64(&mut bytes, receipt.body_generation.get());
+    push_digest(&mut bytes, receipt.configuration_digest);
+    push_digest(&mut bytes, receipt.revocation_frontier_digest);
+    push_digest(&mut bytes, receipt.snapshot_digest);
+    push_digest(&mut bytes, receipt.source_candidate_set_digest);
+    push_digest(&mut bytes, receipt.candidate_set_digest);
+    push_digest(&mut bytes, receipt.prepared_digest);
+    push_digest(&mut bytes, receipt.resource_profile_digest);
+    push_ids(&mut bytes, &receipt.resource_rejected_candidate_ids);
+    push_digest(&mut bytes, receipt.evaluation_policy_digest);
+    push_digest(&mut bytes, receipt.ndu_evaluation_digest);
+    push_digest(&mut bytes, receipt.ndu_binding_digest);
+    bytes.push(receipt.evaluation_disposition.tag());
+    push_optional_id(&mut bytes, receipt.chosen_candidate_id.as_ref());
+    push_optional_digest(&mut bytes, receipt.chosen_plan_digest);
+    push_digest(&mut bytes, receipt.uncertainty_digest);
+    push_u64(&mut bytes, receipt.expires_at_micros);
+    bytes.push(receipt.search_disclosure.tag());
+    Digest32::of_bytes(&bytes)
+}

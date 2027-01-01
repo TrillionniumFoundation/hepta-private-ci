@@ -1,0 +1,137 @@
+{
+  "scope": "read-only arithmetic consistency of original saved rows; no candidate import or solver execution",
+  "source_sha256": "b1be6a177c3972c4b3f2fd139ebc18591dd35523ea520b7786cfbcfb5c20dc70",
+  "rows": 1800,
+  "enumeration_rows": 54,
+  "enumerated_policy_sum": 18972,
+  "unique_row_keys": 1800,
+  "checks": [
+    "exact DP/reference value, action, Q for all1800 rows",
+    "reward-cost*attempts=value",
+    "observations=eta*attempts",
+    "0<=attempts<=a and0<=observations<=h",
+    "54 enumeration rows match retained reference values/actions/reward/attempts/observations"
+  ],
+  "errors": [],
+  "witness": [
+    {
+      "law": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "posterior": {
+        "action": "stop_zero",
+        "q_observe": [
+          17,
+          40
+        ],
+        "value": [
+          1,
+          2
+        ]
+      },
+      "reference": {
+        "action": "stop_zero",
+        "attempts": [
+          0,
+          1
+        ],
+        "observations": [
+          0,
+          1
+        ],
+        "q_observe": [
+          17,
+          40
+        ],
+        "reward": [
+          1,
+          2
+        ],
+        "value": [
+          1,
+          2
+        ],
+        "visited_nodes": 4
+      },
+      "state": [
+        1,
+        1
+      ]
+    },
+    {
+      "law": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "posterior": {
+        "action": "observe",
+        "q_observe": [
+          11,
+          20
+        ],
+        "value": [
+          11,
+          20
+        ]
+      },
+      "reference": {
+        "action": "observe",
+        "attempts": [
+          1,
+          1
+        ],
+        "observations": [
+          1,
+          1
+        ],
+        "q_observe": [
+          11,
+          20
+        ],
+        "reward": [
+          3,
+          4
+        ],
+        "value": [
+          11,
+          20
+        ],
+        "visited_nodes": 4
+      },
+      "state": [
+        1,
+        1
+      ]
+    }
+  ],
+  "execution_count": 0
+}

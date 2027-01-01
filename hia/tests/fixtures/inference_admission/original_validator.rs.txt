@@ -1,0 +1,53 @@
+fn validate(
+    now_ms: u64,
+    request: &InferenceRequest,
+    lease: &AuthorityLease,
+    reservation: &Reservation,
+) -> Result<(), Error> {
+    if request.model_digest.is_zero() {
+        return Err(Error::EmptyDigest("model"));
+    }
+    if request.prompt_digest.is_zero() {
+        return Err(Error::EmptyDigest("prompt"));
+    }
+    if request.maximum_tokens == 0 || request.maximum_tokens > MAX_TOKENS {
+        return Err(Error::InvalidMaximumTokens);
+    }
+    if now_ms >= request.deadline_ms {
+        return Err(Error::RequestExpired);
+    }
+    if lease.revoked {
+        return Err(Error::LeaseRevoked);
+    }
+    if now_ms >= lease.expires_at_ms {
+        return Err(Error::LeaseExpired);
+    }
+    if reservation.cancelled {
+        return Err(Error::ReservationCancelled);
+    }
+    if now_ms >= reservation.valid_until_ms {
+        return Err(Error::ReservationExpired);
+    }
+    if lease.request_id != request.request_id {
+        return Err(Error::IdentityMismatch("lease request"));
+    }
+    if reservation.request_id != request.request_id {
+        return Err(Error::IdentityMismatch("reservation request"));
+    }
+    if reservation.reservation_id != request.reservation_id {
+        return Err(Error::IdentityMismatch("reservation"));
+    }
+    if lease.model_digest != request.model_digest {
+        return Err(Error::ModelMismatch("lease"));
+    }
+    if reservation.model_digest != request.model_digest {
+        return Err(Error::ModelMismatch("reservation"));
+    }
+    if reservation.maximum_tokens < request.maximum_tokens {
+        return Err(Error::ReservationTooSmall);
+    }
+    if lease.payload_digest.is_zero() {
+        return Err(Error::EmptyDigest("lease payload"));
+    }
+    Ok(())
+}

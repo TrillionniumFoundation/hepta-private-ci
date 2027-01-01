@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.hcsn.r8.signed-qualifier-independent-static-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+  "scope": "Full static source and contract review; no imports, no arithmetic qualification, no transform jets, no ODE.",
+  "sources": {
+    "signed_qualify.py": {
+      "bytes": 27722,
+      "sha256": "7ddc056d353f7ddec21628ceada64b001f9c25270c031f0c29e30437e11e5f47",
+      "git_blob": "88d1a6b875b8c9a50726d67b318a1d99befa99a2"
+    },
+    "arithmetic.py": {
+      "bytes": 14487,
+      "sha256": "a055db0870d8cb0f7413bd7a6619ecb1b3301b8adcb7ba62c78e8b49014ab149",
+      "git_blob": "0b2b059483677b8e768f97f11016e11495568280"
+    }
+  },
+  "arithmetic_exact_text_identity_with_fbb": true,
+  "also_read": [
+    "THEORY_ZH.md",
+    "PROTOCOL_ZH.md",
+    "SOURCE_MANIFEST.json",
+    "fbbbf511ddacd43750ce9a0f9e725f3c6130258a/qualify.py"
+  ],
+  "checks": [
+    {
+      "item": "input provenance versus new decision",
+      "result": "pass",
+      "detail": "A pinned complete new input execution is required; the lost original execution ID is rejected. Original bound_method_rejected and acceptance=false are admitted as source states, while all six rows, original parameters/source binding, primitive checks, attempt completion and every node must be complete."
+    },
+    {
+      "item": "full frequency coverage",
+      "result": "pass",
+      "detail": "Unique roots and node IDs, parent links, exact dyadic partitions, acyclic exhaustive traversal and contiguous ordered terminal leaves cover [0,4096]. No omitted leaf is silently accepted."
+    },
+    {
+      "item": "whole derivative rectangle bound",
+      "result": "pass",
+      "detail": "The saved M2 is checked exactly through Fraction(m2)^2 >= max|Re Zss|^2 + max|Im Zss|^2; finite ordered decimal endpoints are preserved without binary-float conversion."
+    },
+    {
+      "item": "signed cell formula",
+      "result": "pass",
+      "detail": "Z_omega=i Z_s gives the positive Z_s multiplier 2(vt cos(vt)-sin(vt))/t^2. Shared phase and actual complex center rectangles enter both channel sums; no midpoint replacement."
+    },
+    {
+      "item": "frequency remainder and time derivative",
+      "result": "pass",
+      "detail": "S=sum M2*v^3/3; K=(exp(qT)/pi)*sum sqrt(q^2+right^2)*local.upper. The saved local field is the raw absolute frequency integral, not a previously time-scaled bound."
+    },
+    {
+      "item": "continuous time coverage",
+      "result": "pass",
+      "detail": "The 128 centers are strictly positive, avoiding division by zero. The closed cells cover [0,6/5], including t=0, through STEP*K/2. The high-frequency tail is not differentiated."
+    },
+    {
+      "item": "complete outward gate",
+      "result": "pass",
+      "detail": "Absolute upper endpoint of the signed center interval, center frequency remainder, time cover, high-frequency tail and upper escape are added with outward arithmetic. All six fixed channel maxima must meet 1/50; a failed sufficient bound is not a true-error lower bound."
+    },
+    {
+      "item": "request and failure accounting",
+      "result": "pass_static",
+      "detail": "Input/tree, configuration, time/frequency cells, phases and primitive operations count attempts before work. Rows/cells are attached early; completed preparation and last completed sum prefixes survive caught exceptions. OS kill can retain only already written progress, as documented."
+    },
+    {
+      "item": "unchanged numerical primitive",
+      "result": "pass",
+      "detail": "The entire arithmetic.py text and Git blob exactly equal the previously reviewed fbb source. Runtime records actual Python/Decimal/libmpdec and requires precision 48 and fixed finite process limits."
+    },
+    {
+      "item": "scope and cost honesty",
+      "result": "pass",
+      "detail": "New signed arithmetic and I/O are timed despite zero new ODE/jet/financial/reference calls. Inherited source construction cost is separate. There is no parameter-field write or runtime adoption."
+    }
+  ],
+  "remaining_execution_prerequisites": [
+    "Freeze and read back the complete durable input, actual SHA256 and distinct execution UUID.",
+    "Freeze and independently review parent/child resource caps, hard deadline, PDEATHSIG/cleanup and durable archive wrapper before execution.",
+    "Inspect actual runtime receipt, all six scientific channel gates, counts, partial failures and full archive after the one authorized execution."
+  ],
+  "conclusion": "No static mathematical or connection blocker found in the fixed scientific source. This review is not a numerical result or execution authorization for an unreviewed wrapper.",
+  "reviewer_execution_counts": {
+    "imports": 0,
+    "scientific_runs": 0,
+    "ODE": 0,
+    "transform_jets": 0,
+    "gaussian_reference_calls": 0
+  }
+}

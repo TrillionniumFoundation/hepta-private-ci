@@ -32,6 +32,20 @@ mod wire;
 pub use wire::NativeTerminalSignedOutcomeWireV1;
 pub use wire::decode_native_terminal_capture_payload_v1;
 
+#[path = "native_retrieval_terminal_capture.rs"]
+mod retrieval;
+pub use retrieval::NativeRetrievalTerminalCaptureBindingV2;
+pub use retrieval::NativeRetrievalTerminalInputV1;
+pub use retrieval::NativeRetrievalTerminalUseV1;
+pub use retrieval::PreparedNativeRetrievalTerminalCaptureV2;
+pub use retrieval::decode_native_retrieval_terminal_capture_payload_v2;
+pub use retrieval::native_retrieval_terminal_capture_payload_v2;
+pub use retrieval::native_retrieval_terminal_outcome_relation_payload_v2;
+#[path = "native_terminal_decision_wire.rs"]
+mod decision_wire;
+pub use decision_wire::decode_native_terminal_decision_v1;
+pub use decision_wire::encode_native_terminal_decision_v1;
+
 impl SharedTerminalRuntimeOwnerV1 {
     pub(super) async fn prepare_native_terminal(
         &self,

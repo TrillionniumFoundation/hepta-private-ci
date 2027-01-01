@@ -1,0 +1,34 @@
+--- a/basis/m9_qualification_templates/q_capture.py
++++ b/science_repo/unsmoothed_head_bridge_qualification_v2/q_capture.py
+@@ -4,8 +4,11 @@
+ import struct
+ 
+ FIELDS = {
+-    "Case": ("name", "operation", "problem", "mask", "weights",
+-             "max_evaluations", "operation_limit", "expected_exception"),
++    "BridgeCase": ("name", "words", "expected_exception", "expected_code", "checkpoint_mode", "work_seed"),
++    "PointCase": ("name", "problem", "weights", "expected_exception"),
++    "BatchCase": ("name", "rows", "expected_exception", "expected_code", "checkpoint_mode", "operation_limit"),
++    "QuantizedRow": ("source_words", "exact_source_sum", "source_common_units_sum",
++                     "counts", "probabilities", "remainder_increments", "work_items"),
+     "Problem": ("task_id", "law_id", "fee_catalog_id", "utility_id", "model_ids",
+                 "modalities", "eta", "nodes", "supports", "information_scope"),
+     "Modality": ("modality_id", "label_ids", "context_ids", "predictions"),
+@@ -18,7 +21,7 @@
+     visits = [0]
+     def visit(x, depth):
+         visits[0] += 1
+-        if visits[0] > 100000 or depth > 64:
++        if visits[0] > 200000 or depth > 64:
+             raise ValueError("CAPTURE_STRUCTURE_CAP")
+         t = type(x)
+         if x is None or t is bool:
+@@ -61,7 +64,7 @@
+         return n
+     def visit(x, depth):
+         visits[0] += 1
+-        if visits[0] > 100000 or depth > 64 or type(x) is not dict or set(x) != {"t", "v"}:
++        if visits[0] > 200000 or depth > 64 or type(x) is not dict or set(x) != {"t", "v"}:
+             raise ValueError("CAPTURE_SCHEMA")
+         tag, v = x["t"], x["v"]
+         if tag == "none" and v is None:

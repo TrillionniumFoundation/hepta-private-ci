@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.tv-extremal-law.static-bounds.v1",
+  "scope": "Static integer identities only; no candidate/reference/fixture executed.",
+  "widths": {
+    "N": "1099511627776",
+    "B": "18446744073709551615",
+    "A": "18446744073709551614",
+    "D": "20282409603651670422847739658240",
+    "D_bits": 104,
+    "radius_mass": "20282409603651670421748228030464",
+    "radius_mass_bits": 104,
+    "unclipped_final_cdf": "40564819207303340844595967688704",
+    "unclipped_bits": 105,
+    "identity_exact": true,
+    "value_comparison_cross_product_bit_upper": 8192
+  },
+  "logical_limits": {
+    "L": 256,
+    "merge_depth": 8,
+    "sort_assignments": 2048,
+    "sort_pair_decisions": 1793,
+    "merge_blocks": 255,
+    "checkpoints": 306,
+    "all_python_operations_or_cpu": false
+  },
+  "outside_monotonic_domain_counterexample": {
+    "beta": 3,
+    "M": 1,
+    "X": "constant -1",
+    "Y": "(-1,0) with probabilities(3/4,1/4)",
+    "F_X": "-1",
+    "F_Y": "(9-3sqrt(19))/4",
+    "less_than_minus_one_from": true
+  },
+  "shared_parameter_counterexample": {
+    "beta": 0,
+    "h": "2u",
+    "same_p_two_nodes": "(-1,0) and (0,-1)",
+    "root_weights": "(1/2,1/2)",
+    "true_root": "-1/8",
+    "independent_row_relaxation_lower": "-1/4"
+  }
+}

@@ -1,0 +1,58 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ScoringCommitmentV1 {
+    pub model_artifact_digest: Digest32,
+    pub feature_snapshot_digest: Digest32,
+    pub feature_schema_digest: Digest32,
+    pub scorer_contract_digest: Digest32,
+    pub candidate_set_digest: Digest32,
+    pub scored_outputs_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub policy_generation: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum AssignmentCommitmentV1 {
+    Deterministic,
+    CounterBased {
+        /// Stable identity of the owner/authority that emitted this draw.
+        rng_owner_digest: Digest32,
+        random_stream_digest: Digest32,
+        /// Canonical counter. Current V1 requires it to equal request.sequence.
+        counter: u64,
+        draw: ProbabilityQ32,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum RuntimeCommitmentError {
+    Policy(CalibratedError),
+    Profile(QualifiedCalibratedError),
+    EmptyDigest(&'static str),
+    ScoringIdentityMismatch(&'static str),
+    ScoringDigestMismatch,
+    AssignmentModeMismatch,
+    AssignmentStreamMismatch,
+    AssignmentCounterMismatch,
+    AssignmentDrawMismatch,
+}
+
+impl fmt::Display for RuntimeCommitmentError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl StdError for RuntimeCommitmentError {}
+
+impl From<CalibratedError> for RuntimeCommitmentError {
+    fn from(value: CalibratedError) -> Self {
+        Self::Policy(value)
+    }
+}
+
+impl From<QualifiedCalibratedError> for RuntimeCommitmentError {
+    fn from(value: QualifiedCalibratedError) -> Self {
+        Self::Profile(value)
+    }
+}
+

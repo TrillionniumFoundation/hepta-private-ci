@@ -10,6 +10,14 @@ use crate::WireError;
 use crate::WireV2Error;
 use crate::WireVersion;
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct FrameHeader {
+    pub(crate) schema_end: usize,
+    pub(crate) producer_end: usize,
+    pub(crate) payload_end: usize,
+    pub(crate) generation: Generation,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum DecodedEnvelope {
     V1(WireEnvelope),

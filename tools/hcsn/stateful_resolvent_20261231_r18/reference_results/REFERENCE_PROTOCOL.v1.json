@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.hcsn.r18.positive-reference-protocol.v1",
+  "upstream_commit": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+  "purpose": "finite-panel numerical qualification of the positive physical resolvent",
+  "cases": [
+    [0.5, 0.32, 1.0, 1.0, 0.0, 0.85, 0.2, 0.5],
+    [0.5, 0.32, 1.0, 1.0, 0.6, 0.85, 0.2, 0.5],
+    [0.5, 0.32, 1.0, 1.0, -0.6, 0.85, 0.2, 0.5],
+    [0.5, 0.32, 1.0, 1.0, 0.95, 0.85, 0.2, 0.05],
+    [0.5, 0.32, 1.0, 1.0, -0.95, 0.85, 0.2, 0.05],
+    [0.5, 0.32, 1.0, 1.0, 0.4, 0.85, 0.2, 2.0],
+    [0.5, 0.32, 1.0, 1.0, -0.4, 0.85, 0.2, 2.0],
+    [1.0, 1.0, 1.0, 1.0, 0.3, 1.0, 0.3, 0.75],
+    [1.0, 1.0, 1.0, 1.0, -0.3, 1.0, 0.3, 0.75]
+  ],
+  "case_fields": ["beta", "diffusion", "alpha", "scale", "theta", "reset", "refractory", "q"],
+  "active_sources": [0.05, 0.25, 0.85, 1.5],
+  "kernel_targets": [0.01, 0.2, 0.85, 1.5, 3.0],
+  "thresholds": {
+    "relative_mass": 1e-8,
+    "relative_killed_mass": 1e-8,
+    "boundary_flux_absolute": 1e-7,
+    "independent_bvp_absolute": 1e-7,
+    "zero_clock_kernel_absolute": 1e-10
+  },
+  "integration": "split at kernel kink; positive scaled reduction of order; infinite right tail quadrature",
+  "independent_reference": "second-order BVP without 0F1; theta=0 exponential Green function",
+  "scope": "floating-point named finite panel; no uniform interval bound, state projection, deterministic-time propagation, HIA or task-quality claim",
+  "runtime_adopted": false
+}

@@ -9,24 +9,61 @@ _UNIT_TEST_DEPENDENCIES = {
     "//codex-rs/hepta-intelligence-eval": "//codex-rs/hepta-intelligence-eval:hepta-intelligence-eval-test-lib",
     "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
     "//codex-rs/hepta-prompt-optimizer": "//codex-rs/hepta-prompt-optimizer:hepta-prompt-optimizer-test-lib",
+    "//codex-rs/state": "//codex-rs/state:state-test-support",
 }
 
-_HCSN_PEN_FIXTURES = [
+# These integration roots compile the shared legacy-ledger fault fixture and
+# exchange Agentd types with Infer Worker. Keep one test-only crate identity
+# across both normal and development dependencies, without enabling new features.
+_NATIVE_TERMINAL_TEST_DEPENDENCIES = _UNIT_TEST_DEPENDENCIES | {
+    "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
+    "//codex-rs/hepta-infer-worker-host": "//codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-agentd-test-lib",
+    "//codex-rs/hepta-supervisor": "//codex-rs/hepta-supervisor:hepta-supervisor-agentd-test-lib",
+}
+
+_HCSN_MODEL_FIXTURES = [
+    "//codex-rs/hepta-neuron:fixtures/hcsn-lattice-stopping-v1.json",
+    "//codex-rs/hepta-neuron:fixtures/hcsn-three-step-stopping-v1.json",
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1.bin",
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
 _CELL_TEST_SUPPORT = ["//codex-rs/hepta-neuron:src/cell_test_support.rs"]
 
+# The crate macro filters this list while loading. Keep the platform choice
+# in a native rule so tests receive the worker's files and runfiles after analysis.
+filegroup(
+    name = "infer-worker-test-data",
+    testonly = True,
+    srcs = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["//codex-rs/hepta-infer-worker-host:hepta-infer-worker"],
+    }),
+    visibility = ["//visibility:private"],
+)
+
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES + _CELL_TEST_SUPPORT,
+    compile_data = _HCSN_MODEL_FIXTURES + _CELL_TEST_SUPPORT + [
+        "//hia:agent_run_deadline_original_fixture",
+        "//hia:agent_run_transition_original_fixture",
+        "//hia:agent_run_start_cancel_original_fixture",
+        "//hia:agentd_intuition_parity_original_fixture",
+        "src/lane_b_context_original.rs.txt",
+    ],
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"],
+    integration_test_dependency_replacements = {
+        "hepta-agentd-native_terminal_capture_driver-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+        "hepta-agentd-native_terminal_capture_durable_driver-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+        "hepta-agentd-native_terminal_capture_durable_history-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+    },
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
+    test_data_extra = [":infer-worker-test-data"],
+    unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
 
@@ -43,7 +80,13 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _CELL_TEST_SUPPORT,
+    compile_data = _HCSN_MODEL_FIXTURES + _CELL_TEST_SUPPORT + [
+        "//hia:agent_run_deadline_original_fixture",
+        "//hia:agent_run_transition_original_fixture",
+        "//hia:agent_run_start_cancel_original_fixture",
+        "//hia:agentd_intuition_parity_original_fixture",
+        "src/lane_b_context_original.rs.txt",
+    ],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
@@ -54,6 +97,7 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
+    compile_data = ["//codex-rs/state:sqlite-test-fixture-source"],
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
@@ -138,6 +182,37 @@ workspace_root_test(
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
 
+# Exercise the real host across cloned handles and multiple destinations with
+# the same explicit writer qualification profile used by the Cargo test.
+rust_test(
+    name = "hepta-agentd-grant-capacity-qualification-test-bin",
+    srcs = ["tests/production_writer_grant_capacity.rs"],
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "production_writer_grant_capacity",
+    crate_root = "tests/production_writer_grant_capacity.rs",
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-grant-capacity-qualification-test",
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    test_bin = ":hepta-agentd-grant-capacity-qualification-test-bin",
+    test_threads = 1,
+    visibility = ["//visibility:public"],
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
 # Caller evidence inspected by the Hepta contracts tests.
 exports_files(
     [
@@ -150,4 +225,17 @@ exports_files(
         "tests/supervisord_product_e2e.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+rust_binary(
+    name = "agentd-intuition-parity-oracle",
+    testonly = True,
+    srcs = ["examples/agentd_intuition_parity_oracle.rs"],
+    compile_data = ["//hia:agentd_intuition_parity_original_fixture"],
+    crate_name = "agentd_intuition_parity_oracle",
+    crate_root = "examples/agentd_intuition_parity_oracle.rs",
+    edition = "2024",
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd"] + all_crate_deps(normal = True),
 )

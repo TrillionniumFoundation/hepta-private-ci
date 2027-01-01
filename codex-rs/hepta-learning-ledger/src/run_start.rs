@@ -11,15 +11,20 @@ use std::fmt;
 use std::fs::File;
 use std::fs::TryLockError;
 use std::io;
+#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::AuthorityFlagsV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
+
+#[path = "run_start_recovery.rs"]
+mod recovery;
 
 const MAGIC: &[u8; 8] = b"HEPTRS01";
 const HEADER: usize = 72;
@@ -260,8 +265,7 @@ impl DurableRunStartJournal {
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
         file.0.seek(SeekFrom::Start(0))?;
-        file.0
-            .write_all(&header)
+        crate::durable_io::write_all(&mut file.0, &header)
             .and_then(|()| file.0.sync_all())
             .map_err(|_| RunStartStoreError::Indeterminate)?;
         Ok(Self {
@@ -270,44 +274,6 @@ impl DurableRunStartJournal {
             by_run: BTreeMap::new(),
             max_records,
             durable_length: HEADER as u64,
-            poisoned: false,
-        })
-    }
-
-    /// Recover complete frames and, only after validating an optional external
-    /// acknowledgement anchor, truncate an incomplete unacknowledged tail.
-    pub fn recover(
-        file: File,
-        binding: Digest32,
-        max_records: usize,
-        recovery: RunStartRecovery,
-    ) -> Result<Self, RunStartStoreError> {
-        validate_domain(binding, max_records)?;
-        validate_recovery(recovery, max_records)?;
-        let mut file = LockedRunStartFile::acquire(file)?;
-        let (records, by_run, cursor, length) = replay_frames(&mut file.0, binding, max_records)?;
-        if let RunStartRecovery::Acknowledged(anchor) = recovery {
-            let record = records
-                .get((anchor.sequence - 1) as usize)
-                .ok_or(RunStartStoreError::AcknowledgedHistoryMissing)?;
-            if record.chain_digest != anchor.chain_digest {
-                return Err(RunStartStoreError::AnchorMismatch);
-            }
-        }
-        if cursor != length {
-            file.0
-                .set_len(cursor)
-                .map_err(|_| RunStartStoreError::Indeterminate)?;
-            file.0
-                .sync_all()
-                .map_err(|_| RunStartStoreError::Indeterminate)?;
-        }
-        Ok(Self {
-            file,
-            records,
-            by_run,
-            max_records,
-            durable_length: cursor,
             poisoned: false,
         })
     }
@@ -394,9 +360,7 @@ impl DurableRunStartJournal {
         if self.file.0.seek(SeekFrom::End(0))? != self.durable_length {
             return Err(RunStartStoreError::Corrupt);
         }
-        self.file
-            .0
-            .write_all(&frame)
+        crate::durable_io::write_all(&mut self.file.0, &frame)
             .and_then(|()| self.file.0.sync_all())
             .map_err(|_| RunStartStoreError::Indeterminate)?;
         let index = self.records.len();
@@ -463,6 +427,31 @@ impl DurableRunStartJournal {
             .and_then(|index| self.records.get(*index))
             .and_then(|value| match &value.record {
                 StoredRunStartRecord::Run(record) => Some(record.as_ref()),
+                StoredRunStartRecord::Conflict(_) => None,
+            }))
+    }
+
+    /// Observe the immutable receipt for an existing successful publication.
+    /// This is a read: no append, predecessor mutation, new signature, or retry
+    /// authorization occurs. Its disposition therefore denotes existing data.
+    pub fn publication_receipt(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<RunStartAppendReceipt>, RunStartStoreError> {
+        if self.poisoned {
+            return Err(RunStartStoreError::Poisoned);
+        }
+        Ok(self
+            .by_run
+            .get(run_id)
+            .and_then(|index| self.records.get(*index))
+            .and_then(|value| match &value.record {
+                StoredRunStartRecord::Run(_) => Some(RunStartAppendReceipt {
+                    disposition: RunStartAppendDisposition::IdempotentReplay,
+                    sequence: value.sequence,
+                    record_digest: value.record_digest,
+                    chain_digest: value.chain_digest,
+                }),
                 StoredRunStartRecord::Conflict(_) => None,
             }))
     }
@@ -935,7 +924,7 @@ fn replay_frames(
     }
     file.seek(SeekFrom::Start(0))?;
     let mut header = [0_u8; HEADER];
-    file.read_exact(&mut header)?;
+    crate::durable_io::read_exact(file, &mut header)?;
     if &header[..8] != MAGIC || Digest32::of_bytes(&header[..40]).as_array() != &header[40..] {
         return Err(RunStartStoreError::Corrupt);
     }
@@ -951,7 +940,7 @@ fn replay_frames(
             break;
         }
         let mut prefix = [0_u8; 8];
-        file.read_exact(&mut prefix)?;
+        crate::durable_io::read_exact(file, &mut prefix)?;
         let size = u32::from_be_bytes(
             prefix[..4]
                 .try_into()
@@ -974,7 +963,7 @@ fn replay_frames(
         }
         let mut frame = vec![0_u8; total];
         frame[..8].copy_from_slice(&prefix);
-        file.read_exact(&mut frame[8..])?;
+        crate::durable_io::read_exact(file, &mut frame[8..])?;
         if Digest32::of_bytes(&frame[..total - 32]).as_array() != &frame[total - 32..] {
             return Err(RunStartStoreError::Corrupt);
         }

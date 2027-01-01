@@ -1,0 +1,148 @@
+{
+  "schema": "root.rectangular-tv-joint-bounded.source-review.v1",
+  "status": "SOURCE_ACCEPTED_ORDINARY_NINE_PENDING_BOUND_TRANSPORT",
+  "reviewer": "/root",
+  "author": "/root/general_ndu_solver",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "packet": {
+    "git_blob": "f745dca35685f1c714326f7792d8c3ab9c40e697",
+    "bytes": 278989,
+    "sha256": "d0aee60166d3034a325f94a976b34159e53cb71fe5c50d786f3cda7ea2da5e13"
+  },
+  "map": {
+    "git_blob": "58a429a7b9c380af49e1d1e13f837d905d367f97",
+    "bytes": 13242
+  },
+  "freeze": {
+    "git_blob": "b54902ff9c506a1a3e25b4fc4cc200b134d2e17c",
+    "bytes": 12800
+  },
+  "runtime_generation": "5af633b24c12f2e00d280f2a10e6012adc356552d52f9637019146568281f189",
+  "independent_source_read": {
+    "new_runtime_full_files": 4,
+    "new_runtime_lines": 272,
+    "ordinary_test_full_files": 1,
+    "ordinary_test_lines": 141,
+    "ordinary_methods": 9,
+    "method_full": true,
+    "method_blob": "d808afdda1c4a793a9b77d51fd932ad4acb84061",
+    "fixed_p0_runtime_fulltext_equal": 19,
+    "fixed_p0_packet": "eb038e6f3bf3492c4640ff6f1b0b9faa31d67030",
+    "tv24_exact_law_fulltext_equal": true,
+    "tv24_exact_law": "97f1e433d607ab66fda066e86c6a6fedc57e8e29",
+    "individual_git_blobs_fulltext_equal": 42,
+    "all_utf8_byte_counts_verified": true,
+    "all_declared_line_counts_verified": true,
+    "freeze_identities_checked": 40,
+    "runtime_generation_identities_checked": 25,
+    "add_patch_files_reconstructed_exact": 5,
+    "hash_scope": "ROOT compared complete text, UTF-8 byte counts and all supplied identity fields. ROOT did not independently recompute SHA256 or Git SHA1 hashes in a scientific process.",
+    "metadata_checks": {
+      "packet_count": 42,
+      "freeze_count": 40,
+      "unique_paths": true,
+      "bytes": true,
+      "lines": true,
+      "freeze": true,
+      "generation_same": true,
+      "map_exact": true,
+      "runtime25": true,
+      "patches": [
+        {
+          "patch": "ADD_RECTANGULAR_LOWER_V1.patch",
+          "path": "science_repo/rectangular_tv_joint_bounded_v1/contract.py",
+          "exact": true
+        },
+        {
+          "patch": "ADD_RECTANGULAR_LOWER_V1.patch",
+          "path": "science_repo/rectangular_tv_joint_bounded_v1/extrema_call.py",
+          "exact": true
+        },
+        {
+          "patch": "ADD_RECTANGULAR_LOWER_V1.patch",
+          "path": "science_repo/rectangular_tv_joint_bounded_v1/lower.py",
+          "exact": true
+        },
+        {
+          "patch": "ADD_RECTANGULAR_LOWER_V1.patch",
+          "path": "science_repo/rectangular_tv_joint_bounded_v1/__init__.py",
+          "exact": true
+        },
+        {
+          "patch": "ADD_ORDINARY_TESTS_V1.patch",
+          "path": "tests/test_rectangular_tv.py",
+          "exact": true
+        }
+      ],
+      "all_patch_exact": true
+    }
+  },
+  "mathematical_review": [
+    "Within fixed M=9, Delta=1, original rho/lambda/beta and fees, beta*M<=1 gives monotonicity of Phi in ordered child random variables; original increasing inverse preserves order.",
+    "TV24 worst CDF is first-order stochastically minimal on the complete ordered axis, including zero center mass, ties, singleton, radius zero and radius one.",
+    "Outward child lower endpoints remain in the shared box. Selecting each row at those endpoints and applying unchanged scalar Phi/inverse yields a lower bound for every complete model in the product set.",
+    "An acyclic shared node has one continuation value and one selected row. Topological choices attain the exact mathematical product-set infimum; numerical intervals remain conservative. Unequal depth does not add artificial backup steps.",
+    "For a coupled subset of the product set the lower bound is conservative, but separately feasible rows do not establish that any complete P0 lies in the coupled set.",
+    "The reported upper and signed gradient are from the same freshly evaluated complete P0 at the same weight point. No lower-extremal-row gradient is labelled robust gradient.",
+    "The full U0-L inner discrepancy is preserved. A reversed order is rejected, never clipped to zero.",
+    "Concavity and the future tangent bound apply to a fixed graph/policy and fixed report, fees and uncertainty set across the declared face. A maximum over policies is not covered."
+  ],
+  "implementation_review": [
+    "Fresh nominal Progress; caller-owned Work, persistent absolute deadline and counters; no budget reset.",
+    "One genuine fixed-P0 evaluate, all original admissions and TV membership checks retained; original returned leaf intervals reused without a second leaf evaluation.",
+    "Complete counts, original ordered children, radius numerator/denominator and independently derived expected row scope are retained.",
+    "TV24 receives exact P256 child endpoints, original beta and box. Its fresh work dictionary and both returned laws remain attached to Progress.",
+    "Unreduced A/B is handled by exact positive integer C/Cprime scaling; full original words and axis are restored and checked by original CommonDenominatorLaw/enclose.",
+    "Scalar _phi and inverse are the unchanged original helpers; no fabricated zero gradients or widened Fraction32 acceptance.",
+    "Every raw TV result, rescaling, row conversion, node Phi/rhs/inverse and final provisional is attached before later failure checks.",
+    "Original exception object and traceback survive. Final outer check failure does not report a completed Bound.",
+    "Extra reservations include the full scalar lower pass and both-law TV computation. They are logical accounting bounds, not measured physical cost.",
+    "The stated worst-case reservation 104373208 exceeds original Work limit 100000000; source does not raise the limit. Large admitted graphs may terminate with a retained prefix."
+  ],
+  "ordinary_test_review": {
+    "module": "test_rectangular_tv",
+    "class": "RectangularTests",
+    "planned_bound_calls": 9,
+    "planned_returns": 6,
+    "planned_refusals": 3,
+    "cases": [
+      "unreduced radius with exact scaling",
+      "zero radius and stable ties",
+      "retained nominal zero-mass child",
+      "singleton full radius zero utility",
+      "full radius equal values",
+      "shared node and unequal depth",
+      "scope refusal before lower work",
+      "genuine shared-budget refusal after complete P0",
+      "final check preserving complete provisional"
+    ],
+    "separate_reference_calls": 0,
+    "new_runner": false,
+    "transport_required": "Reuse existing original ordinary-nine launcher and existing supervisor with only concrete source/module/root binding changes. Freeze and independently review the transport before actual execution; retain complete originals and Library ZIP."
+  },
+  "execution": {
+    "root_scientific_calls": 0,
+    "root_ast": 0,
+    "root_imports": 0,
+    "root_tests": 0,
+    "actual_bound_calls": 0,
+    "executor": "runtime_compute_only",
+    "scientific_model_claim": "none"
+  },
+  "remaining": [
+    "Original nine ordinary tests not yet run at this review.",
+    "Gap22 consuming adapter is a separate source increment.",
+    "Natural paired four-modal content calibration, complete H36 quality continuation producer and objective lifecycle are unresolved.",
+    "Coupled-model feasibility and global dynamic-policy or all-neural-parameter optimality are not established.",
+    "This source acceptance grants no model/provider/owner-action authority."
+  ],
+  "public_output_defaults": {
+    "robust_gradient": null,
+    "global_policy_gap": null,
+    "coupled_target_gap": null,
+    "physical_cost": null,
+    "calibration_coverage": null,
+    "execution_permission": "DENY_ALL"
+  },
+  "git_ref_writes": 0
+}

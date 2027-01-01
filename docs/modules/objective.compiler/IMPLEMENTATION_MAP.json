@@ -84,7 +84,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834"
     },
     {
       "operation": "admit_and_compile_objective_v1",
@@ -125,7 +125,7 @@
       "delegatedCallees": [],
       "sourcePathExists": true,
       "productRole": "compatibility_not_canonical_product_path",
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834"
     },
     {
       "operation": "check_feasibility_v1",
@@ -182,15 +182,58 @@
         {
           "path": "codex-rs/hepta-objective/src/compiler_tests.rs",
           "symbol": "contradictory_hard_bounds_return_inclusion_minimal_pair"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+          "symbol": "complete_original_compiler_matches_native_plan_at_original_bounds"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+          "symbol": "original_full_overlap_replay_and_scalar_first_precedence_are_preserved"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+          "symbol": "corrupt_native_plans_never_publish_partial_original_objects"
+        },
+        "hia/tests/test_objective_compile_plan_abi.py",
+        {
+          "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+          "symbol": "multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen"
         }
       ],
       "designOperation": "compile",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/compiler.rs",
+          "symbol": "compile_with_published_conflict"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+          "symbol": "canonicalize"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_codec.rs",
+          "symbol": "encode"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_reply.rs",
+          "symbol": "decode"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/objective_compile_plan.rs",
+          "symbol": "objective_compile_plan"
+        },
+        {
+          "path": "hia/objective_compile_plan.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
       "publicCompatibilityEntrypoint": "compile_prevalidated_legacy_objective_v1",
       "publicCompatibilityFeature": "qualification-legacy-compile",
-      "sourceBlob": "74d3da0017f74320ac47839e46988f8cd051c587"
+      "sourceBlob": "0b61ff3e29cb15eeb56d1b7db4168faff4746e15",
+      "sourceSemantics": "Under hia-native, compile_with_published_conflict first executes the unchanged validate_source checks, then delegates stable ordering of all five original collections, forbidden-ID deduplication, the complete ordered action-overlap sequence, intrinsic abstain insertion and compile disposition to objective_compile_plan. The typed adapter checks complete permutations, stable adjacent order, dedup bits, lower-bound predecessor/successor witnesses, counts, echoes and abstain boundaries before moving any original objects. It does not sort or compute a replacement plan. All original 256/128/128/128/64 collection bounds, the 127 caller slots without abstain, 128-byte IDs and complete numeric/evidence/confirmation payloads remain intact. The existing scalar-conflict call remains before action-conflict publication, and the full overlap sequence preserves legacy published_conflict_digest replay. Native failure returns OBJ-E010 with no Rust fallback. Default Rust compilation, validation, canonical hashes, admission, journals and authority remain with their existing owners. This is a source-wired canonical-plan slice, not whole-owner migration or target activation."
     },
     {
       "operation": "encode_objective_function_v1",
@@ -229,7 +272,7 @@
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "sourceBlob": "f094bef888dd30b7e314a30fbf9ae4eb1b312f06"
     },
     {
       "operation": "admit_objective_v1",
@@ -249,13 +292,68 @@
         {
           "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
           "symbol": "two_phase_admission_matches_convenience_wrapper"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "utc_parser_preserves_epoch_maximum_and_fraction_scale"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "utc_parser_rejects_invalid_calendar_clock_and_text_without_abi_error"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "native_utc_parser_matches_original_for_all_supported_leap_year_edges"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+          "symbol": "native_utc_parser_matches_original_for_ascii_mutations_and_prefixes"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+          "symbol": "native_timestamp_reply_distinguishes_epoch_and_semantic_rejection"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+          "symbol": "native_timestamp_reply_rejects_wrong_extent_protocol_echo_or_status"
+        },
+        "hia/tests/test_objective_timestamp_abi.py",
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+          "symbol": "timestamp_admission_keeps_observation_clock_and_deadline_error_order"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+          "symbol": "timestamp_admission_retains_required_missing_before_and_expired_deadlines"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+          "symbol": "timestamp_epoch_and_maximum_reach_real_admission_and_compilation"
         }
       ],
       "designOperation": "admit_objective_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+          "symbol": "parse_current_utc_micros"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+          "symbol": "parse"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+          "symbol": "objective_timestamp"
+        },
+        {
+          "path": "hia/objective_timestamp.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834",
+      "sourceSemantics": "Under the hia-native feature, the existing UTC parser uses the bounded objective_timestamp HIA kernel for Gregorian calendar validation and exact microsecond conversion. Observation parsing still precedes clock, future and stale checks; deadline parsing remains at its original later callsite. Epoch zero, years 1970 through 9999 and optional one-to-six fractional digits preserve the original behavior. Invalid text retains its original semantic rejection and field-specific OBJ-E001 mapping; native invocation or reply failure propagates as OBJ-E010 without executing the Rust parser as a fallback. Other admission checks, destination journal ownership and product activation remain unchanged. The separate compile operation documents its feature-gated canonical-plan delegation."
     },
     {
       "operation": "compile_admitted_objective_v1",
@@ -282,10 +380,23 @@
           "path": "codex-rs/hepta-objective/src/compiler.rs",
           "symbol": "crate::compiler::compile",
           "role": "source_declaration"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+          "symbol": "compile_admitted_objective_for_replay_v1"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler.rs",
+          "symbol": "compile_with_published_conflict"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+          "symbol": "canonicalize"
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "0c9df81e868e1051b84bad62d023ccf7af8e3834",
+      "sourceSemantics": "The opaque admitted-objective product entry reaches compiler::compile and, under hia-native, the objective_compile_plan canonical-plan kernel. Authenticated replay continues through compile_admitted_objective_for_replay_v1 and compile_with_published_conflict with the original published digest. Admission, scalar feasibility, canonical digest construction and destination-owned publication retain their existing behavior; source wiring grants no deployment or whole-owner qualification."
     },
     {
       "operation": "decode_objective_function_v1",
@@ -310,7 +421,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "sourceBlob": "f094bef888dd30b7e314a30fbf9ae4eb1b312f06"
     }
   ],
   "canonicalReadinessProtocols": [
@@ -349,8 +460,8 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "233bc2994369c95c46bec5a5e12fa0c676913273",
+    "tree": "a6da2827827fe2e99fb9d6d09fe55056d3419509"
   },
   "repositoryControlledGaps": [
     "Obtain successful exact-head and deterministic synthetic-merge workflow receipts for one final canonical candidate checkout.",
@@ -432,23 +543,39 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
-      "object": "1bbc54f28975f1939e280148407cb366ef4408ff"
+      "object": "d3dc0fc59874b4d71356542f6e94e321e2713932"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
-      "object": "9654be61d6b50157405efcb029459cb6080dc102"
+      "object": "1002933fa5d4f6067ca3a2f8663601ff0ea4ee40"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
-      "object": "2d45cdb87dbee3d10858f7ea6d61ac91b1efbd4c"
+      "object": "cb23ac036efbe49cfb515f1c267b3dbc8b29eb32"
     },
     {
       "path": "codex-rs/hepta-objective",
-      "object": "970822134cca0cfe4dee8d4932b925313eb5b078"
+      "object": "268aeab5d73be64134664bf495e488b9a4463a0c"
     },
     {
       "path": "codex-rs/hepta-objective/src/compiler.rs",
-      "object": "24c56904504effc64cc7964149a3a845ec83217c"
+      "object": "0b61ff3e29cb15eeb56d1b7db4168faff4746e15"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/compiler_plan_codec.rs",
+      "object": "81daad37f1306a557aaa22fc8a49a049a995b05d"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+      "object": "60cbb02e37fd61699a53eeb9f23d2e8c999dadf3"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/compiler_plan_reply.rs",
+      "object": "6e2628b2e76ea1a7bbf23c41ebebb8b0244fc234"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+      "object": "f1c2786c950bde29345916ff759b5ae9ad4c2cff"
     },
     {
       "path": "codex-rs/hepta-objective/src/compiler_tests.rs",
@@ -468,15 +595,27 @@
     },
     {
       "path": "codex-rs/hepta-objective/src/objective_admission.rs",
-      "object": "427e6c01db0629c2b1609509bfca972ec6470f4c"
+      "object": "0c9df81e868e1051b84bad62d023ccf7af8e3834"
     },
     {
       "path": "codex-rs/hepta-objective/src/objective_admission_tests.rs",
-      "object": "7945a31db9081111c4288db5c90a2c09cb5e6544"
+      "object": "215d653c38622367f00583b3c3aa3109ef2ba2c0"
     },
     {
       "path": "codex-rs/hepta-objective/src/objective_function_v1.rs",
-      "object": "9a04b17f4b18ed352bdb285f0334b00755e6866e"
+      "object": "f094bef888dd30b7e314a30fbf9ae4eb1b312f06"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+      "object": "ed50e59af1b3744725ad64fe1e37bfb9f4a86b06"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+      "object": "826f1d284ee858b353656114dc24716a0fc984bc"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+      "object": "54f9e99383adfe8dcba143ad8c3c657bc4c58aa7"
     },
     {
       "path": "codex-rs/hepta-objective/src/source_envelope_json.rs",
@@ -495,8 +634,69 @@
       "object": "5dc5676e23de3b4a661e1520a0c5ae4a1dc2020d"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/objective_compile_plan.rs",
+      "object": "158c7eb8499ea5b29180ec1c90e64b5942497945"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+      "object": "a2d10b12f036c97f560c8d542f63180a82195e70"
+    },
+    {
       "path": "docs/modules/objective.compiler/TECHNICAL.md",
-      "object": "6c627878c86207f41091eb56fedf701b1e49ddd4"
+      "object": "ad8a45d442d6ce8ba46a3723e163ce7dc51de371"
+    },
+    {
+      "path": "hia/objective_compile_plan.hepta",
+      "object": "04df999ba7cd9e232aa9b7eacfc1064b6eecec70"
+    },
+    {
+      "path": "hia/objective_timestamp.hepta",
+      "object": "fca41eb88bc2f0be566b20e8f115d6225187b5da"
+    },
+    {
+      "path": "hia/tests/test_objective_compile_plan_abi.py",
+      "object": "c61bb655b4f45d51fa9994903f0b4c2da506d256"
+    },
+    {
+      "path": "hia/tests/test_objective_timestamp_abi.py",
+      "object": "2fc9ea673f79190b538ff2df16b72623a22b0376"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-agentd/src/objective_runtime.rs",
+    "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+    "codex-rs/hepta-objective",
+    "codex-rs/hepta-objective/src/compiler.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_codec.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_reply.rs",
+    "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+    "codex-rs/hepta-objective/src/compiler_tests.rs",
+    "codex-rs/hepta-objective/src/feasibility.rs",
+    "codex-rs/hepta-objective/src/feasibility_exhaustive_tests.rs",
+    "codex-rs/hepta-objective/src/feasibility_tests.rs",
+    "codex-rs/hepta-objective/src/objective_admission.rs",
+    "codex-rs/hepta-objective/src/objective_admission_tests.rs",
+    "codex-rs/hepta-objective/src/objective_function_v1.rs",
+    "codex-rs/hepta-objective/src/objective_timestamp_native.rs",
+    "codex-rs/hepta-objective/src/objective_timestamp_native_tests.rs",
+    "codex-rs/hepta-objective/src/objective_timestamp_tests.rs",
+    "codex-rs/hepta-objective/src/source_envelope_json.rs",
+    "codex-rs/hepta-objective/src/source_envelope_json_tests.rs",
+    "codex-rs/hepta-objective/src/source_envelope_v1_tests.rs",
+    "codex-rs/hepta-objective/src/source_envelope_validation.rs",
+    "codex-rs/utils/hia-native/src/objective_compile_plan.rs",
+    "codex-rs/utils/hia-native/src/objective_timestamp.rs",
+    "docs/modules/objective.compiler/TECHNICAL.md",
+    "hia/objective_compile_plan.hepta",
+    "hia/objective_timestamp.hepta",
+    "hia/tests/test_objective_compile_plan_abi.py",
+    "hia/tests/test_objective_timestamp_abi.py"
   ]
 }

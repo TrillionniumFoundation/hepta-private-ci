@@ -18,6 +18,47 @@ sys.path.insert(0, str(ROOT))
 from tools.hcsn.qualification_20261229.renewal_inputs import preflight, receipt_matches
 
 
+ANALYTIC_INPUTS = (
+    "theta_edit_selection_20261229/HOLDOUT_EVALUATION.started.json",
+    "theta_edit_selection_20261229/PREREGISTRATION.json",
+    "theta_edit_selection_20261229/PROTOCOL.json",
+    "theta_edit_selection_20261229/README.md",
+    "theta_edit_selection_20261229/RESULTS.local.json",
+    "theta_edit_selection_20261229/SELECTION.lock.json",
+    "theta_edit_selection_20261229/SELECTION.seal.json",
+    "theta_edit_selection_20261229/qualify.py",
+    "theta_memory_20261229/README.md",
+    "theta_memory_20261229/RESULTS.local.json",
+    "theta_memory_20261229/RESULTS.portable_v5.json",
+    "theta_memory_20261229/memory.py",
+    "theta_memory_20261229/qualify.py",
+)
+
+
+def bind_analytic_inputs(root, report):
+    """Capture this checkout's required inputs even if the directory is sparse."""
+    observed, missing = {}, []
+    for name in ANALYTIC_INPUTS:
+        try:
+            data = (root / "tools/hcsn" / name).read_bytes()
+        except OSError:
+            missing.append(name)
+        else:
+            observed[name] = hashlib.sha256(data).hexdigest()
+    report["analytic_preflight"] = {"observed_sha256": observed,
+                                    "missing": missing, "passed": not missing}
+    return not missing
+
+
+def analytic_receipt_matches(preflight, result):
+    if not preflight["passed"] or not isinstance(result, dict):
+        return False
+    return all(isinstance(result.get(key), dict) and
+               all(result[key].get(name) == value
+                   for name, value in preflight["observed_sha256"].items())
+               for key in ("old_files_before_sha256", "old_files_after_sha256"))
+
+
 def qualify(output, report, renewal_risk_only):
     report["stage"] = "input_preflight"
     report["input_preflight"] = preflight(ROOT)
@@ -25,6 +66,9 @@ def qualify(output, report, renewal_risk_only):
         json.dumps(report["input_preflight"], indent=2) + "\n")
     if not report["input_preflight"]["passed"]:
         report["scope"] = "Input completeness rejected before numerical execution."
+        return
+    if not renewal_risk_only and not bind_analytic_inputs(ROOT, report):
+        report["scope"] = "Missing analytic history before numerical execution."
         return
     report["stage"] = "source_sha256"
     paths = [
@@ -46,6 +90,7 @@ def qualify(output, report, renewal_risk_only):
         "positive_weight_q48_20261229/compiler.py", "positive_weight_q48_20261229/qualify.py",
         "positive_weight_q48_20261229/PROTOCOL.json",
         "theta_edit_selection_20261229/RESULTS.local.json",
+        "theta_edit_selection_20261229/SELECTION.lock.json",
     ]
     report["source_sha256"] = {}
     for relative in ["tools/hcsn/" + p for p in paths] + [
@@ -55,6 +100,10 @@ def qualify(output, report, renewal_risk_only):
         report["source_sha256"][relative] = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
     report.pop("active_source", None)
     if not renewal_risk_only:
+        report["source_sha256"].update({
+            "tools/hcsn/" + name: digest
+            for name, digest in report["analytic_preflight"]["observed_sha256"].items()
+        })
         report["stage"] = "torch_long_duration"
         try:
             with (output / "torch.log").open("w", encoding="utf-8") as log:
@@ -107,9 +156,11 @@ def qualify(output, report, renewal_risk_only):
             if name in {"hx_renewal", "hx_opposed", "analytic_target", "renewal_risk", "positive_weight_q48"}:
                 passed = passed and payload.get("all_checks_passed") is True
             if name == "theta_memory":
-                passed = passed and payload.get("checked") == payload.get("passed") == 42
+                passed = passed and payload.get("checked") == payload.get("passed") == 45
             if name == "analytic_target":
                 passed = passed and payload.get("checked") == payload.get("passed") == 41
+                analytic_bound = analytic_receipt_matches(report["analytic_preflight"], payload)
+                passed = passed and analytic_bound
             if name == "renewal_risk":
                 passed = passed and payload.get("checked") == payload.get("passed") == 1550
                 input_binding_passed = payload is not None and receipt_matches(report["input_preflight"], payload)
@@ -117,6 +168,8 @@ def qualify(output, report, renewal_risk_only):
             if name == "positive_weight_q48":
                 passed = passed and payload.get("checked") == payload.get("passed") == 195
             section["passed"] = bool(passed)
+            if name == "analytic_target":
+                section["required_input_binding_passed"] = analytic_bound
             if name == "renewal_risk":
                 section["required_input_binding_passed"] = input_binding_passed
         except subprocess.TimeoutExpired:

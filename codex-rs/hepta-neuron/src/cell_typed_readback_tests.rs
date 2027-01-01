@@ -239,7 +239,7 @@ fn typed_readback_does_not_acknowledge_or_repair_unwitnessed_tails() {
     let proposal = checked(decide_cell(inferred, /*now_micros*/ 12));
     let acknowledged = checked(owner.witness.current());
     let path = fixture.0.join(JOURNAL_FILE);
-    let accepted_bytes = checked(fs::read(&path));
+    let accepted_bytes = journal_bytes(&mut owner);
     fail.store(true, Ordering::SeqCst);
     assert_eq!(
         commit_cell_step(&mut owner, proposal, /*now_micros*/ 13),

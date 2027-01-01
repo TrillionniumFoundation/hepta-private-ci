@@ -1,0 +1,187 @@
+{
+  "schema": "source-materialization-static.v1",
+  "official_hia_validation": false,
+  "numerical_cases_executed": 0,
+  "compilations": 0,
+  "core_vm_cases": 0,
+  "native_calls": 0,
+  "functions": 9,
+  "blocks": 65,
+  "instructions": 423,
+  "structural_checks": 833,
+  "opcodes": [
+    "bit.or",
+    "bool.and",
+    "buffer.copy_range",
+    "buffer.fill_range",
+    "buffer.len",
+    "buffer.load",
+    "buffer.load.u64.le",
+    "buffer.store",
+    "buffer.store.u64.le",
+    "call",
+    "compare.eq",
+    "compare.ge",
+    "compare.le",
+    "compare.lt",
+    "const",
+    "int.add.checked",
+    "int.cast",
+    "int.mul.checked",
+    "int.shl.checked",
+    "int.shr.checked",
+    "int.sub.checked",
+    "select"
+  ],
+  "function_summaries": [
+    {
+      "name": "pc_load32",
+      "params": [
+        "readbuf",
+        "usize"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "blocks": 1,
+      "instructions": 29
+    },
+    {
+      "name": "pc_store32",
+      "params": [
+        "mutbuf",
+        "usize",
+        "u32"
+      ],
+      "returns": "u32",
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "blocks": 1,
+      "instructions": 25
+    },
+    {
+      "name": "pc_validate_prefix",
+      "params": [
+        "readbuf",
+        "usize"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "blocks": 6,
+      "instructions": 19
+    },
+    {
+      "name": "pc_validate_counts_ro",
+      "params": [
+        "readbuf",
+        "usize"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "blocks": 12,
+      "instructions": 55
+    },
+    {
+      "name": "pc_validate_counts_rw",
+      "params": [
+        "mutbuf",
+        "usize"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "blocks": 12,
+      "instructions": 55
+    },
+    {
+      "name": "pc_add_output",
+      "params": [
+        "mutbuf",
+        "usize",
+        "usize",
+        "usize",
+        "u64",
+        "u64"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "blocks": 4,
+      "instructions": 18
+    },
+    {
+      "name": "pc_seed_first",
+      "params": [
+        "mutbuf",
+        "usize"
+      ],
+      "returns": "u32",
+      "effects": [
+        "write",
+        "trap"
+      ],
+      "blocks": 4,
+      "instructions": 23
+    },
+    {
+      "name": "pc_transition",
+      "params": [
+        "readbuf",
+        "mutbuf",
+        "usize",
+        "usize"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "blocks": 11,
+      "instructions": 61
+    },
+    {
+      "name": "pred_count_step_v1",
+      "params": [
+        "readbuf",
+        "readbuf",
+        "mutbuf"
+      ],
+      "returns": "u32",
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "blocks": 14,
+      "instructions": 138
+    }
+  ],
+  "candidate_source": {
+    "bytes": 22122,
+    "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4",
+    "lines": 572
+  },
+  "source_blob": "52dc8f809d41212661585834121233205d527056",
+  "materialization_method": "JavaScript source construction with local SSA/scope/edge/call/op-type assertions; no HIA parser, VM or native execution",
+  "maximum_static_call_depth": 3,
+  "terminators": 65,
+  "assembly_operations_including_terminators": 488,
+  "maximum_line_bytes": 115,
+  "qualification": "authored only; generator assertions are not compiler tests or numerical cases"
+}

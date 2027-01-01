@@ -262,15 +262,18 @@ async fn selected_memory_actual_canonical_runner_consumes_commits_and_keeps_owne
             .expect("original bounded runner")
             .with_evaluation_trust(trust)
             .expect("evaluation trust");
+        let expected_request = value.inputs.intuition_request.clone();
         let outcome = runner
-            .prepare_for_run_start(&case.record, value.request, value.inputs, Some(run.clone()))
+            .prepare_selected_cells_for_run_start(&case.record, value.request, value.inputs, Some(run.clone()))
             .await;
         if stale {
             assert!(outcome.is_err());
             assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
         } else {
+            let result = outcome.expect("original seven-owner path");
+            assert_eq!(result.intuition_request, Some(expected_request));
             let AgentdIntelligenceProductOutcomeV1::Ready(prepared) =
-                outcome.expect("original seven-owner path").outcome
+                result.outcome
             else {
                 panic!("expected original ready envelope");
             };
@@ -395,3 +398,90 @@ fn selected_memory_binds_legal_support_at_invocation_and_port() {
 
 #[path = "memory_cell_run_observation_tests.rs"]
 mod observation_tests;
+
+
+#[test]
+fn selected_cells_and_current_memory_port_refuse_before_either_source_is_consumed() {
+    let value = fresh_fixture();
+    let mut case = Case::new(
+        &value,
+        value.request.run_id.as_str(),
+        /*version*/ 2,
+        /*count*/ 1,
+        /*invalid*/ None,
+    );
+    let run = case.open().expect("original selected Cell owner");
+    let body_generation = value.request.snapshot.body_generation().get();
+    let (memory, _retained_owner) =
+        memory_owner::retain_memory_fixture_for_canonical_request(&value.request, value.inputs);
+    let mut ports = AgentdOwnerPortsV1::new_memory(
+        memory,
+        /*evaluation_session*/ None,
+        body_generation,
+        wall_clock_ms().expect("clock") + 60_000,
+    );
+    assert!(ports.effective_intuition_request.is_none());
+    assert!(ports.memory_cells.is_none());
+    ports.memory_cells = Some(run);
+    assert!(ports.collect_neural_signal(&case.stage).is_err());
+    assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+    assert!(ports.current_memory.is_some());
+    assert!(ports.memory_observation.is_none());
+
+    // The rejected mixed route neither consumed the original weak read source
+    // nor ran the selected Cell. Removing the explicit extra source still lets
+    // the original current-Memory observation be checked by its real owner.
+    ports.memory_cells = None;
+    ports
+        .collect_neural_signal(&case.stage)
+        .expect("original current-Memory source remains available");
+    assert!(ports.memory_observation.is_some());
+    assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn selected_cells_with_current_memory_invocation_refuse_and_release_original_budget() {
+    let value = fresh_fixture();
+    let mut case = Case::new(
+        &value,
+        value.request.run_id.as_str(),
+        /*version*/ 2,
+        /*count*/ 1,
+        /*invalid*/ None,
+    );
+    let run = case.open().expect("original selected Cell owner");
+    let (memory, _retained_owner) =
+        memory_owner::retain_memory_fixture_for_canonical_request(&value.request, value.inputs);
+    let directory = tempfile::tempdir().expect("private authority directory");
+    let runner = AgentdIntelligenceProductRunnerV1::new(
+        directory.path().join("authority-not-created.json"),
+        authority_verifier(),
+    )
+    .expect("original runner");
+    let budget = AgentdInvocationBudgetV1::reserve(&runner, &case.record)
+        .expect("one original authenticated budget");
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS - 1
+    );
+    let outcome = runner
+        .prepare_published_for_run_start(
+            &case.record,
+            value.request,
+            AgentdIntelligenceOwnerInputsV2::CurrentMemory(Box::new(memory)),
+            budget,
+            Some(run),
+        )
+        .await;
+    assert!(matches!(
+        outcome,
+        Err(AgentdIntelligenceProductError::CurrentNeuron(
+            AgentdMemoryNeuronErrorV1::RunBinding
+        ))
+    ));
+    assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS
+    );
+}

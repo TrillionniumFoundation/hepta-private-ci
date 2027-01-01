@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.ordinary-vertex-bundle.binding-delta.v1",
+  "parent_preparation": "efcb9425efcb54fa9808979df880501fab53f8b4",
+  "parent_acceptance": "17a8d872a134bb0ac89ca6fe8144afde4dcc6200",
+  "launcher": {
+    "before": {
+      "path": "RUN_ORDINARY_TESTS.py",
+      "bytes": 12766,
+      "sha256": "be848ec1da4d9204905d545ec868b207b746f0d81336022fb095363ea934e4fd",
+      "git_blob": "a108efa79c0d9e592dffbdc88eae26d767a7a017",
+      "lines": 299
+    },
+    "after": {
+      "path": "RUN_ORDINARY_TESTS.py",
+      "bytes": 12898,
+      "sha256": "da945a8433f07b140050576aa9d6283cd92b369f1f39325af84ccc0233160e8a",
+      "git_blob": "dba9617cb8a076f7f6bf8f28464a6b4938b4cfe3",
+      "lines": 301
+    },
+    "old_lines_replaced": [
+      124,
+      255
+    ],
+    "new_inserted_lines": [
+      128,
+      129
+    ],
+    "changes": [
+      "137 ->168 original count",
+      "Ran9 ->Ran8 summary",
+      "final manifest-inclusive4MiB gate before manifest write"
+    ]
+  },
+  "builder": {
+    "before": {
+      "path": "BUILD_ORDINARY_RUNS_V1.py",
+      "bytes": 6259,
+      "sha256": "df46fcb23649c35c91c99253a57e2eac4ff04cdabebb4907f3848dfd9ac23ad3",
+      "git_blob": "5ce7fdf8c35c5c2a3df5b5bf14afcd718eed562c",
+      "lines": 80
+    },
+    "after": {
+      "path": "BUILD_ORDINARY_RUNS_V1.py",
+      "bytes": 6502,
+      "sha256": "0382762eb61f8eba5dd9288b447ff0a7399826fd6abee429b789a9c5f872ff34",
+      "git_blob": "a53a06736a9ebcee3e066b26d9dfa2d80dda0ce0",
+      "lines": 81
+    },
+    "old_lines_replaced": [
+      8,
+      24,
+      44,
+      49,
+      64
+    ],
+    "changes": [
+      "fresh prep root",
+      "explicit requested CPU0 or refuse",
+      "5 exact roots",
+      "vertex-bundle module/file guard",
+      "RUN originals137 ->168"
+    ]
+  },
+  "supervisor": {
+    "path": "completion_supervisor.py",
+    "bytes": 10622,
+    "sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048",
+    "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+    "lines": 272
+  },
+  "supervisor_byte_exact": true,
+  "source_preservation": {
+    "original154": true,
+    "including_original123": true,
+    "original_runtime_generation": "8acc545c29cc668191bdb46865ebb5a0bf135b6601f9e06ebd366203ae623d49",
+    "scientific_text_changes": 0,
+    "ordinary_input_or_assertion_changes": 0
+  },
+  "counts": {
+    "source_before": 126,
+    "source_after": 157,
+    "normal_pre": 166,
+    "normal_total": 167,
+    "hard_pre": 168,
+    "hard_total": 169
+  },
+  "unchanged_caps": "20/5/45s, CPU20s, AS512MiB, input/source2MiB, expanded4MiB, ZIP2MiB, streams512KiB, free128MiB",
+  "source_time_limit_300_seconds_unchanged": true,
+  "new_science_or_runner_framework": false,
+  "raw_return_preservation": "No returned test file, stream or primary is rewritten on archive-cap failure. The archive field can remain null; prior test attempt remains consumed.",
+  "execution": "PREPARATION_ONLY_PENDING_ROOT_REVIEW_AND_FUTURE_CONCRETE_RUN"
+}

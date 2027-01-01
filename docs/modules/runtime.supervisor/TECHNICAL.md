@@ -178,6 +178,78 @@ Ambiguous signed transitions become `recovery_required`. Supervisord remains rea
 
 [Shared failure, recovery and rollback requirements](../README.md#shared-failure-and-recovery) remain mandatory.
 
+### HIA restart calculation boundary
+
+Explicit restart (`control.rs::restart_slot`) and automatic crash restart
+(`tick.rs`) call the same durable `restart_budget.rs::claim_restart` owner. The
+`codex-hepta-supervisor/hia-native` feature routes its pure claim decision and
+exponential backoff through `restart_calculation.rs`,
+`restart_calculation_native.rs` and `codex-utils-hia-native` to
+`hia/supervisor_restart.hepta`. The default feature set retains the Rust path.
+
+The HIA entry consumes an 88-byte versioned request, uses an empty workspace and
+returns a 120-byte reply with echoed inputs. The adapter checks length, version,
+operation, echoed fields, status and value bounds. Claim evaluation preserves
+schema and configured-limit checks before clock rollback, window expiry,
+pending replay and exhaustion. Backoff preserves the original `Duration`
+checked multiply with a shift capped at 16 and rejects overflow.
+
+The Rust owner reads time and the journal and writes the next eligible timestamp
+after calculation succeeds. Pending replay returns the recorded attempt and
+remaining delay without writing the journal or recomputing backoff.
+`complete_restart`, recovery hydration, process fences and the release journal
+keep their existing ownership. HIA receives observed values and performs no
+filesystem or process operation.
+
+`hia/toolchain.json` and `hia/joint_module_roles.json` register the module,
+compiler pin and source lineage. The original Rust oracle is retained in
+`hia/tests/fixtures/supervisor_restart_original.manifest.json`.
+`hia/tests/test_supervisor_restart_abi.py` compares both native symbols against
+that oracle, including statuses, capacities, malformed requests, buffer
+preservation and concurrent calls. `hia/validate.py` supplies the pinned compiler
+and Rust toolchain and retains reports for the selected owner feature modes.
+From `codex-rs`, execute both complete package modes:
+
+```sh
+just test -p codex-hepta-supervisor
+just test -p codex-hepta-supervisor --features codex-hepta-supervisor/hia-native
+```
+
+`restart_calculation_tests.rs`, `restart_calculation_native_tests.rs` and
+`restart_budget_calculation_tests.rs` cover pure decisions, reply rejection,
+pending replay, clock and bounds errors, overflow without journal mutation, and
+recovery of an expired pending attempt. Qualification binds the complete results
+to the selected source, compiler and feature mode.
+
+### HIA lifecycle admission and terminal-observation recovery
+
+The same feature delegates main-Agent lifecycle action selection to
+`hia/supervisor_lifecycle.hepta` through `lifecycle_transition.rs`. Its five
+stages cover retained exits, generation fencing, driver observations, exit
+finalization and pending restart eligibility. The adapter validates the complete
+request echo, scalar domains and action preconditions before effects proceed.
+ABI refusals and malformed replies return `SupervisorError` through the normal
+slot restoration path, retaining the exact runtime and process owner.
+
+A driver poll can consume a terminal observation. If HIA admission then fails,
+the slot retains that exit and the exact observation request in
+`pending_exit_admission`. The existing observed-exit command gate prevents
+further control signals. The next tick retries the retained request before
+another generation read or poll. Once admitted, restart eligibility is claimed
+before lease and lifecycle finalization, using the successful retry tick's
+current clock for backoff. Finalization failures retain the existing exit,
+restart fault and lease-removal witness for cleanup retry.
+
+`hia/tests/test_supervisor_lifecycle_recovery.py` compiles captured current
+owner methods with an explicit fault-injection ABI and counting effect seams.
+It checks repeated refusal, malformed replies, finalization refusal, generation
+changes and retry-time backoff. Its report identifies the scripted ABI and
+separates these owner-recovery cases from the actual HIA calls in
+`hia/tests/test_supervisor_lifecycle_abi.py`. Native ABI qualification, both
+complete package feature modes and target-host durable recovery remain separate
+checks. Process handles, clocks, durable journals and effect execution retain
+their existing Rust ownership during this migration.
+
 ## 9. Security, privacy and threat controls
 
 Owned threat entries:

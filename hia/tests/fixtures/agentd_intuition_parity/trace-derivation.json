@@ -1,0 +1,41 @@
+{
+  "schema": "hia.parity-original-trace-derivation.v1",
+  "original_closure_sha256": "8d827c80336b87d57bc978316582571621c042496859724dea44bc055ec59c0d",
+  "instrumented_sha256": "479d5290ff55b8d120f2a1f705cef7389847219850dbaadd3cb653c466d1e745",
+  "substitutions": [
+    {
+      "from": "fn require_outcome_parity(",
+      "to": "fn require_outcome_parity_trace(",
+      "occurrences": 1
+    },
+    {
+      "from": "fn require_decision_parity(",
+      "to": "fn require_decision_parity_trace(",
+      "occurrences": 1
+    },
+    {
+      "from": "propensities: &[codex_hepta_intuition::CalibratedCandidatePropensityV1],\n)",
+      "to": "propensities: &[codex_hepta_intuition::CalibratedCandidatePropensityV1],\n    visited: &mut Vec<usize>,\n)",
+      "occurrences": 2
+    },
+    {
+      "from": "=> require_decision_parity(",
+      "to": "=> require_decision_parity_trace(",
+      "occurrences": 1
+    },
+    {
+      "from": "            propensities,\n        ),",
+      "to": "            propensities,\n            visited,\n        ),",
+      "occurrences": 1
+    },
+    {
+      "from": "                .iter()\n                .filter(|row| &row.candidate_id == authenticated_id);",
+      "to": "                .iter()\n                .enumerate()\n                .filter(|(index, row)| {\n                    visited.push(*index);\n                    &row.candidate_id == authenticated_id\n                })\n                .map(|(_, row)| row);",
+      "occurrences": 1
+    }
+  ],
+  "exact_original_preserved": true,
+  "real_types_required": true,
+  "compiled": false,
+  "executed": false
+}

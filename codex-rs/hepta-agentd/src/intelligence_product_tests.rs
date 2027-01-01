@@ -969,7 +969,7 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         let (started, ready) = tokio::sync::oneshot::channel();
         let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
         let worker = runner
-            .spawn_owner_work(move || {
+            .spawn_owner_work(move |_permit| {
                 started.send(()).expect("announce worker start");
                 finish.recv().expect("test releases worker");
             })
@@ -1002,11 +1002,13 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         MAX_CANONICAL_OWNER_WORKERS
     );
     let ready = runner
-        .spawn_owner_work(|| 7_u32)
+        .spawn_owner_work(|_permit| 7_u32)
         .expect("capacity restored");
     assert_eq!(ready.await.expect("new work completes"), 7);
 }
 
+#[path = "intelligence_memory_request_fixture.rs"]
+pub(crate) mod memory_request_fixture;
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
@@ -1095,18 +1097,11 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
-    let expected_request = invocation.inputs.intuition_request.clone();
-    let result = runner
-        .prepare_for_run_start(
-            &record,
-            invocation.request,
-            invocation.inputs,
-            /*memory_cells*/ None,
-        )
+    let outcome = runner
+        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
         .await
         .expect("owner preparation");
-    assert_eq!(result.intuition_request, Some(expected_request));
-    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = result.outcome else {
+    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("expected ready fixture");
     };
     assert_eq!(prepared.run_snapshot().generation, running);
@@ -1123,3 +1118,36 @@ mod effective_request;
 
 #[path = "objective_handoff_fixture.rs"]
 pub(crate) mod handoff_fixture;
+
+#[path = "intelligence_prompt_request_tests.rs"]
+mod prompt_request_tests;
+
+#[path = "intelligence_intuition_selection_tests.rs"]
+mod intuition_selection_tests;
+
+#[path = "intelligence_intuition_assignment_tests.rs"]
+mod intuition_assignment_tests;
+
+#[path = "intelligence_intuition_distribution_tests.rs"]
+mod intuition_distribution_tests;
+
+#[path = "intelligence_memory_owner_tests.rs"]
+mod memory_owner;
+
+#[path = "intelligence_canonical_memory_fixture.rs"]
+mod canonical_memory_fixture;
+pub(crate) use canonical_memory_fixture::current_memory_prompt_invocation_fixture;
+
+#[path = "intelligence_invocation_budget_tests.rs"]
+mod invocation_budget_tests;
+
+#[cfg(unix)]
+#[path = "intelligence_authority_read_tests.rs"]
+mod authority_read_tests;
+
+#[path = "intelligence_intuition_request_admission_tests.rs"]
+mod intuition_request_admission_tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "intelligence_parity_admission_fixture.rs"]
+pub(crate) mod parity_admission_fixture;

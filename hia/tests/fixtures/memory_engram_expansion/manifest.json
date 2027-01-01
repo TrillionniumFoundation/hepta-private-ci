@@ -1,0 +1,36 @@
+{
+  "schema": "codex.hia.memory-engram-expansion-original.v1",
+  "revision": "aa76d309903ba14918963855d06795622dceeb3d",
+  "tree": "9a58ec5ea74241a344ed69bfdf6b00328b11d722",
+  "retained_files": [
+    {
+      "original_path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "fixture_path": "hia/tests/fixtures/memory_engram_expansion/original_engram.rs.txt",
+      "bytes": 65794,
+      "sha256": "047843b50f06595f195eb409ac05eaf3be03afe9d3d25962ed5d62311d48ab76",
+      "git_blob": "b67fe99f6437b2091be77511166496b25fddd8ac"
+    },
+    {
+      "original_path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "fixture_path": "hia/tests/fixtures/memory_engram_expansion/original_engram_tests.rs.txt",
+      "bytes": 92794,
+      "sha256": "455bd2b3affc9bebf3c0b5b3d13f938f1588ef4341c98f5fad66fa1073ab182f",
+      "git_blob": "ddaa38caab02c57fa2ed0d67e651a6a041e486e7"
+    }
+  ],
+  "section": {
+    "path": "hia/tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt",
+    "bytes": 1406,
+    "sha256": "c19c0685389e39f665be02863ecb7d4d3ad7ee63a51f379115a2089aa07a81d8",
+    "git_blob": "9a04dc807ed90602b2861ed929881c0bc66145ce"
+  },
+  "extraction": {
+    "start": "struct IndexedSnapshot<'a> {",
+    "end": "\nfn contribution(edge: &SynapseV1, source: FixedQ32)"
+  },
+  "scaffolding": "The complete original IndexedSnapshot struct and impl are byte-exact. The standalone driver projects only the node-distance, endpoint, relation and full i64 weight fields read by expand, and never implements expansion logic. Consumer tests include the same frozen struct/impl with the actual owner snapshot, synapse, relation and FixedQ32 types. The original full Engram test source is retained unchanged.",
+  "maximum_production_nodes": 4096,
+  "maximum_production_synapses": 32768,
+  "maximum_production_graph_hops": 2,
+  "private_expand_hops_domain": "Complete u8; original production policy still rejects values above 2."
+}

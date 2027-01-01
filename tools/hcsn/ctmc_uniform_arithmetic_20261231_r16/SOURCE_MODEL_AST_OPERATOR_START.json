@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,json,os,resource,sys,time\nfrom pathlib import Path\nstart=time.monotonic()\nos.sched_setaffinity(0,{2});resource.setrlimit(resource.RLIMIT_AS,(192*1024**2,192*1024**2))\nrequest=json.load(sys.stdin)\np=Path('/home/qian-qi/work/hcsn-audit-3c210f35677b/source_model_r16_static_b8da044_v1')\np.mkdir(mode=0o700,exist_ok=False)\nrows=[]\nfor name,text in request['files'].items():\n b=text.encode();(p/name).write_bytes(b);assert (p/name).read_bytes()==b\n if name.endswith('.py'):ast.parse(b,filename=name)\n rows.append({'path':name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\nr={'schema':'hepta.hcsn.r16.source-model-ast.v1','commit':'b8da0440258056a53c0406b06f28f74723780d31',\n 'files':rows,'ast_only':True,'source_imports':0,'derive_calls':0,'new_poisson_tables':0,\n 'new_cdf_queries':0,'new_matrix_powers':0,'new_ODEs':0,'elapsed_seconds':time.monotonic()-start,\n 'python':sys.version,'affinity':sorted(os.sched_getaffinity(0))}\ntext=json.dumps(r,indent=2,sort_keys=True)+'\\n';(p/'AST_HASH_REVIEW.json').write_text(text)\nprint(text,flush=True)\n"
+    ],
+    "created_unix_ms": 1798747611103,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cdb65fdf-13a23-58a7",
+    "idempotency_key": "hcsn-r16-source-model-static-b8da044-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cdb65fdf-13a23-58a7",
+    "request_digest": "53ce784cea0bee00015352ed93716991695607d7aa1404a85c4643e194359807",
+    "request_fingerprint": 6038896422089911808,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cdb65fdf-13a23-58a7"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cdb65fdf-13a23-58a7"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.pred-count.source-delivery.v1",
+  "revision": "R0",
+  "status": "authored_source_and_static_proof_only",
+  "instruction_source_commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "core_schema": "hepta.hia.program.v9",
+  "files": [
+    {
+      "path": "tools/hcsn/pred_observation_counts_20261231/count_step_v1.hia",
+      "git_blob": "52dc8f809d41212661585834121233205d527056",
+      "bytes": 22122,
+      "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4",
+      "git_readback_equal": true
+    },
+    {
+      "path": "tools/hcsn/pred_observation_counts_20261231/materialize_count_step_v1.mjs",
+      "git_blob": "0050bf461d187addcf5465c2cd39b6079464d9e2",
+      "bytes": 17935,
+      "sha256": "df22563a3b57ee006acf45f7edd3d0c41bd8b173bcd32694f731f6fbf65dfd5d",
+      "git_readback_equal": true
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_KERNEL_PROOF_ZH.md",
+      "git_blob": "21f71e1d793fd786bb9c65d6f187c565dfae5ea2",
+      "bytes": 9760,
+      "sha256": "eff9a34a0d351b44b55a2ddb13971d9bb1ccea58b87bcd018b9d52e483c4be26",
+      "git_readback_equal": true
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_KERNEL_ABI_V1.json",
+      "git_blob": "9eda248ecf927ae1af34c1d77ad723639751510d",
+      "bytes": 7783,
+      "sha256": "e56f4c86b57f9f3a7db727d8f6ba06e683cdd357a29614be8500e9eefd174532",
+      "git_readback_equal": true
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_KERNEL_OWNER_BOUNDARY_ZH.md",
+      "git_blob": "95e7697d51f3031e915b7548e22d72a6c00e2c75",
+      "bytes": 8431,
+      "sha256": "0e545630ab773901ec57670491df8ca7aa3c922d1cf954e5706d3462cbb219f8",
+      "git_readback_equal": true
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_KERNEL_STATIC_MATERIALIZATION.json",
+      "git_blob": "9cea9cb823325c82bfa10e605cd9debbaa1b12f9",
+      "bytes": 3650,
+      "sha256": "a2f451f4daf58f67fcfa746a7861ca0688136fb4061d4342027333bb22632ddc",
+      "git_readback_equal": true
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_KERNEL_SOURCE_INDEX.json",
+      "git_blob": "d53a7888d180a947751f63108488bae6e29ec9ab",
+      "bytes": 10075,
+      "sha256": "0766a80b02181994c8e2f6a5c794e3f4b0f843276bae2a0b4631f9665cf44fdd",
+      "git_readback_equal": true
+    },
+    {
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_KERNEL_QUALIFICATION_PLAN.json",
+      "git_blob": "a76d9025af1f325d2b3eeab23a498f11274ae1fc",
+      "bytes": 5255,
+      "sha256": "b117991d37e49d4981e98676399bffc37f150a3ade81c828bed1d2f3b375e7f3",
+      "git_readback_equal": true
+    }
+  ],
+  "total_bytes": 85011,
+  "qualification": {
+    "official_hia_parse": 0,
+    "compile": 0,
+    "core_vm": 0,
+    "native": 0,
+    "owner": 0,
+    "model": 0,
+    "weight_edits": 0,
+    "structural_materialization_checks": 833,
+    "structural_checks_are_not_tests_or_admission": true
+  },
+  "mathematical_scope": {
+    "T_max": 64,
+    "per_sign_total_at_T64": "9223372036854775808",
+    "both_sign_total_at_T64": "18446744073709551616",
+    "count_slots": 8320,
+    "payload_bytes": 66560,
+    "two_payloads_bytes": 133120,
+    "all_three_abi_buffers_bytes": 133408,
+    "full_T64_dense_additions": 349440,
+    "first_step_seed_writes": 2,
+    "vm_step_bound_proved": false
+  },
+  "remaining": [
+    "Official v9 source/toolchain admission and build",
+    "Independent full-frame numerical qualification including T64 and rejection cases",
+    "Original host current-version and observation-lineage integration",
+    "Separate Beta integration and normalization precision"
+  ],
+  "source_refs": "COUNT_KERNEL_SOURCE_INDEX.json",
+  "public_data_only": true,
+  "git_ref_updated": false
+}

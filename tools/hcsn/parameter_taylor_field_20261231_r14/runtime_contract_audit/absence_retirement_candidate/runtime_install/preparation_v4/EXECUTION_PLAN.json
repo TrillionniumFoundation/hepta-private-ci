@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.r14.immutable-build-execution.v4",
+  "approval_scope": "Pure file materialization only; active entries are observations, never CAS authority",
+  "frozen_scope_revision": "76066dd654595b9daaf4cea419ba67f3859df248",
+  "retained_static_readback": "cbeb6ac948dd125efdb603ebc46164374d467ce1",
+  "source_sha256": "e7b8d69eee3fd735d307cb0eb45b79e14c23a86582c7eb33ecd56f1961cf5342",
+  "plan_sha256": "adce9a672dcecbd67757e2470d7ad93180c2befb2e36375e2c30c99666f1cb71",
+  "material_request": {
+    "host": "rog",
+    "executable": "/usr/bin/timeout",
+    "args": [
+      "--signal=KILL",
+      "20s",
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-c",
+      "import os,signal,time\nSTART=time.monotonic()\nsignal.signal(signal.SIGALRM,signal.SIG_DFL)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})\nsignal.setitimer(signal.ITIMER_REAL,15)\nimport resource\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\nresource.setrlimit(resource.RLIMIT_CPU,(10,11))\nos.sched_setaffinity(0,{2});os.umask(0o077)\nimport hashlib,json,stat,sys,traceback,uuid\nfrom pathlib import Path\nROOT=Path(\"/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v4\")\nEXPECTED=\"2c0b3351c5659975398259405bee3111ed380ca37e89f3ea7d2830dc5964ff08\"\nresult={\"schema\":\"hepta.hcsn.r14.private-runtime-materialization.v4\",\"execution_id\":str(uuid.uuid4()),\"accepted\":False,\"writes\":[],\"provider_calls\":0,\"live_ledger_reads\":0,\"live_ledger_writes\":0,\"candidate_imports\":0,\"activation\":False}\ncreated=False\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef unique(pairs):\n d={}\n for k,v in pairs:\n  if k in d:raise ValueError(\"DUPLICATE_JSON_KEY\")\n  d[k]=v\n return d\ndef write_once(path,body,mode):\n fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n try:\n  with os.fdopen(fd,\"wb\",closefd=False) as f:f.write(body);f.flush();os.fsync(fd)\n  os.fchmod(fd,mode);os.fsync(fd)\n finally:os.close(fd)\ndef checkpoint():\n if not created:return\n b=(json.dumps(result,sort_keys=True,indent=2)+\"\\n\").encode()\n p=ROOT/\"MATERIALIZATION_PROGRESS.next\"\n fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600)\n try:\n  with os.fdopen(fd,\"wb\",closefd=False) as f:f.write(b);f.flush();os.fsync(fd)\n finally:os.close(fd)\n os.replace(p,ROOT/\"MATERIALIZATION_PROGRESS.json\")\n d=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY);os.fsync(d);os.close(d)\nexit_code=2\ntry:\n raw=sys.stdin.buffer.read(1048577)\n assert len(raw)<=1048576 and sha(raw)==EXPECTED\n obj=json.loads(raw,object_pairs_hook=unique)\n assert obj[\"schema\"]==\"hepta.hcsn.r14.private-runtime-material.v4\" and obj[\"root\"]==str(ROOT)\n assert len(obj[\"files\"])==17 and not os.path.lexists(ROOT)\n for p in [Path(\"/\"),*reversed(ROOT.parents)]:\n  s=p.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid in (0,os.geteuid()) and not s.st_mode&0o022\n fs=os.statvfs(ROOT.parent);result[\"available_bytes_before\"]=fs.f_bavail*fs.f_frsize\n assert result[\"available_bytes_before\"]>=8388608\n material={}\n for name,row in obj[\"files\"].items():\n  p=Path(name);assert not p.is_absolute() and \"..\" not in p.parts and p.parts\n  body=row[\"content\"].encode();assert sha(body)==row[\"sha256\"] and len(body)==row[\"bytes\"]\n  material[name]=body\n os.mkdir(ROOT,0o700);created=True\n result[\"input_sha256\"]=sha(raw);result[\"input_bytes\"]=len(raw);checkpoint()\n for name,body in material.items():\n  path=ROOT/name\n  for ancestor in reversed(path.relative_to(ROOT).parents):\n   if str(ancestor)==\".\":continue\n   d=ROOT/ancestor\n   if not d.exists():os.mkdir(d,0o700)\n  row={\"path\":str(path),\"sha256\":sha(body),\"bytes\":len(body),\"write_attempted\":True,\"write_completed\":False}\n  result[\"writes\"].append(row);checkpoint()\n  write_once(path,body,0o400)\n  fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)\n  try:\n   s=os.fstat(fd)\n   with os.fdopen(fd,\"rb\",closefd=False) as f:actual=f.read(len(body)+1)\n   assert actual==body and s.st_uid==os.geteuid() and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o400\n   row[\"version\"]=f\"{s.st_dev}:{s.st_ino}:{s.st_size}:{s.st_mtime_ns}:{s.st_ctime_ns}\"\n  finally:os.close(fd)\n  row[\"write_completed\"]=True;checkpoint()\n result[\"accepted\"]=len(result[\"writes\"])==17 and all(r[\"write_completed\"] for r in result[\"writes\"])\n assert result[\"accepted\"]\n exit_code=0\nexcept BaseException as exc:\n result[\"accepted\"]=False;result[\"failure\"]={\"type\":type(exc).__name__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\nfinally:\n result[\"elapsed_seconds\"]=time.monotonic()-START\n result[\"resources\"]={\"affinity\":sorted(os.sched_getaffinity(0)),\"AS\":resource.getrlimit(resource.RLIMIT_AS),\"CPU\":resource.getrlimit(resource.RLIMIT_CPU),\"peak_rss_bytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024}\n if created:\n  checkpoint()\n  body=(json.dumps(result,sort_keys=True,indent=2)+\"\\n\").encode()\n  write_once(ROOT/\"MATERIALIZATION_RECEIPT.json\",body,0o400)\n  d=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY);os.fsync(d);os.close(d)\n print(json.dumps(result,sort_keys=True))\nraise SystemExit(exit_code)\n"
+    ],
+    "cwd": "/home/qian-qi",
+    "timeout_seconds": 25,
+    "idempotency_key": "hcsn-r14-absence-immutable-build-material-v4-20261231",
+    "stdin_sha256": "2c0b3351c5659975398259405bee3111ed380ca37e89f3ea7d2830dc5964ff08",
+    "stdin_bytes": 479921
+  },
+  "prepare_request": {
+    "host": "rog",
+    "executable": "/usr/bin/timeout",
+    "args": [
+      "--signal=KILL",
+      "35s",
+      "/usr/bin/taskset",
+      "-c",
+      "2",
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v4/prepare_runtime.py",
+      "e7b8d69eee3fd735d307cb0eb45b79e14c23a86582c7eb33ecd56f1961cf5342"
+    ],
+    "cwd": "/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v4",
+    "timeout_seconds": 40,
+    "idempotency_key": "hcsn-r14-absence-immutable-build-v4-20261231"
+  },
+  "old_failed_jobs": [
+    "1a2ce0f9361-13a23-5dd4",
+    "1a2ce14e866-13a23-5e38",
+    "1a2ce21c685-13a23-5f6f"
+  ],
+  "activation_ready": false,
+  "entry_activation": false,
+  "provider_calls": 0,
+  "live_ledger_reads": 0,
+  "candidate_imports": 0,
+  "new_scientific_executions": 0,
+  "original_scientific_counts": null
+}

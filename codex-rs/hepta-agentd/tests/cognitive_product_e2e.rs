@@ -2229,9 +2229,26 @@ async fn read_kg_sqlite_evidence(
     expected_source_id: &str,
 ) -> Result<KgProjectionEvidence> {
     let database_path = agent.layout.cognitive_root().join("cognitive_1.sqlite3");
+    read_kg_sqlite_evidence_at(
+        agent,
+        &database_path,
+        memory_id,
+        memory_revision,
+        expected_source_id,
+    )
+    .await
+}
+
+async fn read_kg_sqlite_evidence_at(
+    agent: &AgentFixture,
+    database_path: &std::path::Path,
+    memory_id: &str,
+    memory_revision: u64,
+    expected_source_id: &str,
+) -> Result<KgProjectionEvidence> {
     let sqlite_home = AbsolutePathBuf::from_absolute_path(agent.layout.cognitive_root())?;
     let pool = SqliteConfig::from_sqlite_home(sqlite_home)
-        .open_read_only_pool(&database_path)
+        .open_read_only_pool(database_path)
         .await?;
     let memory_revision = i64::try_from(memory_revision)?;
     let (
@@ -2380,6 +2397,8 @@ async fn read_kg_sqlite_evidence(
          {memory_revision}: nodes {actual_node_count}/{node_count}, \
          edges {actual_edge_count}/{edge_count}"
     );
+    // Release evidence-reader SQLite workers before a subsequent exclusive recovery.
+    pool.close().await;
     Ok(KgProjectionEvidence {
         generation: u64::try_from(generation)?,
         fact_count: u64::try_from(immutable_entity_count + immutable_relation_count)?,
@@ -2487,3 +2506,10 @@ async fn seed_verified_agent_memory_with_receipt(
         citation,
     ))
 }
+
+#[cfg(all(
+    feature = "production-cognitive-write",
+    not(feature = "qualification-cognitive-write")
+))]
+#[path = "cognitive_product_e2e/production_tests.rs"]
+mod production;

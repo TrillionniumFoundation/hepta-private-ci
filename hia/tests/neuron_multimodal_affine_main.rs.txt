@@ -1,0 +1,57 @@
+use std::io::{self, Read, Write};
+
+#[cfg(hia_affine_native)]
+mod native_observer {
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    static CALLS: AtomicU64 = AtomicU64::new(0);
+    unsafe extern "C" {
+        fn __real_codex_hia_neuron_multimodal_affine(
+            source: *const u8, source_len: u64, output: *mut u8, output_len: u64,
+            workspace: *mut u8, workspace_len: u64,
+        ) -> u64;
+    }
+    #[unsafe(no_mangle)]
+    unsafe extern "C" fn __wrap_codex_hia_neuron_multimodal_affine(
+        source: *const u8, source_len: u64, output: *mut u8, output_len: u64,
+        workspace: *mut u8, workspace_len: u64,
+    ) -> u64 {
+        CALLS.fetch_add(1, Ordering::Relaxed);
+        // The production borrowed ABI supplies the original pointers and extents.
+        unsafe {
+            __real_codex_hia_neuron_multimodal_affine(
+                source, source_len, output, output_len, workspace, workspace_len,
+            )
+        }
+    }
+    pub fn take() -> u64 {
+        CALLS.swap(0, Ordering::Relaxed)
+    }
+}
+
+fn main() {
+    let count_path = std::env::args().nth(1).expect("fresh native-call observations path");
+    let mut counts = std::fs::OpenOptions::new().write(true).create_new(true)
+        .open(count_path).expect("create fresh observations");
+    let mut input = Vec::new();
+    io::stdin().lock().read_to_end(&mut input).expect("read frames");
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    let mut at = 0;
+    while at < input.len() {
+        assert!(at + 8 <= input.len());
+        let length = u64::from_le_bytes(input[at..at + 8].try_into().unwrap()) as usize;
+        at += 8;
+        assert!(length <= input.len() - at);
+        let result = codex_hepta_neuron::hia_multimodal_affine_transport(&input[at..at + length]);
+        at += length;
+        output.write_all(&(result.len() as u64).to_le_bytes()).expect("frame length");
+        output.write_all(&result).expect("complete original object");
+        #[cfg(hia_affine_native)]
+        let calls = native_observer::take();
+        #[cfg(not(hia_affine_native))]
+        let calls = 0_u64;
+        counts.write_all(&calls.to_le_bytes()).expect("call observations");
+    }
+    output.flush().expect("flush objects");
+    counts.flush().expect("flush observations");
+}

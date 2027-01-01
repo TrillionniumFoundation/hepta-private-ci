@@ -1,0 +1,632 @@
+{
+  "borrowed_buffer_capacity": 1048576,
+  "canonical": {
+    "10": "The private input plant state must satisfy its envelope and stopping margin before emergency acceleration.",
+    "2": "Words at 208,224,240,256 are booleans. Absent last-tick or last-now requires its value word to be zero.",
+    "3": "Words at 272,360,376 are booleans. The private input plant state must satisfy its envelope and stopping margin before dispatch.",
+    "5": "Sensor and actuator lengths are at most128; unused bytes of each128-byte ID area are zero.",
+    "6": "Actuator and dispatch lengths are at most128; unused ID bytes are zero. Authority is rejected semantically unless the entire word is zero.",
+    "9": "Mode and saturation words are booleans. The binding digest is excluded from its own preimage and its request area must be zero.",
+    "all_modes": "Version is LE64 one, operation is LE64 0..10. All request body bytes outside the listed ranges must be zero. Scalar words are LE64; signed values use their i64 two-complement bits."
+  },
+  "coverage_limits": [
+    "Existing synthetic Cart caller only; full SensorCalibrationManifestV1 consumer remains pending.",
+    "No physical adapter, hardware calibration, runtime authority or external effect is provided by this component.",
+    "Compiled private component and static boundary review do not qualify the complete owner or product."
+  ],
+  "functions": 21,
+  "historical_qualification_transferred": false,
+  "input_bytes": 928,
+  "modes": {
+    "0": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          16,
+          32
+        ]
+      ],
+      "operation": "validate_state",
+      "semantic_statuses": [
+        0,
+        1,
+        2
+      ]
+    },
+    "1": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          16,
+          112
+        ]
+      ],
+      "operation": "new_plant",
+      "semantic_statuses": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "10": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          16,
+          32
+        ]
+      ],
+      "operation": "emergency_acceleration",
+      "semantic_statuses": [
+        0
+      ]
+    },
+    "2": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          32,
+          264
+        ]
+      ],
+      "operation": "controller_command",
+      "semantic_statuses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "3": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          16,
+          112
+        ],
+        [
+          264,
+          512
+        ]
+      ],
+      "operation": "plant_advance",
+      "semantic_statuses": [
+        0,
+        1,
+        2,
+        7,
+        8
+      ]
+    },
+    "4": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          104,
+          112
+        ],
+        [
+          128,
+          136
+        ],
+        [
+          248,
+          256
+        ]
+      ],
+      "operation": "read_sensor",
+      "semantic_statuses": [
+        0,
+        4,
+        5
+      ]
+    },
+    "5": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          32,
+          104
+        ],
+        [
+          136,
+          208
+        ],
+        [
+          512,
+          528
+        ],
+        [
+          544,
+          800
+        ]
+      ],
+      "operation": "new_io",
+      "semantic_statuses": [
+        0,
+        9
+      ]
+    },
+    "6": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          520,
+          544
+        ],
+        [
+          672,
+          928
+        ]
+      ],
+      "operation": "dispatch_io",
+      "semantic_statuses": [
+        0,
+        10,
+        11
+      ]
+    },
+    "7": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          32,
+          112
+        ]
+      ],
+      "operation": "profile_preimage",
+      "semantic_statuses": [
+        0
+      ]
+    },
+    "8": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          112,
+          208
+        ]
+      ],
+      "operation": "observation_preimage",
+      "semantic_statuses": [
+        0
+      ]
+    },
+    "9": {
+      "allowed_body_byte_ranges_half_open": [
+        [
+          280,
+          384
+        ]
+      ],
+      "operation": "command_preimage",
+      "semantic_statuses": [
+        0
+      ]
+    }
+  },
+  "module": "control_cart",
+  "mutation": "The input and workspace remain unchanged. Only output[0:1280] is written after full request and output-capacity admission.",
+  "native_calling_convention": "borrowed-buffers-u32-v1",
+  "original_semantics": {
+    "advance": "Validate generation, observed tick, three exact opaque digest bindings, acceleration envelope and stop fence; then checked tick+1; explicit Euler uses the OLD velocity and acceleration independently, dividing by100 with nearest-even ties; validate prospective state before commit.",
+    "control": "Track request=-4*x-4*v. Latched or requested emergency request=-100*v. Acceleration is clamped to[-2S,2S]; saturation is exact requested-versus-clamped inequality.",
+    "controller_priority": "Identity including nonzero clock/calibration, expiry, future/age greater than2ticks, duplicate or regressing sample/time, state admission; then compute command.",
+    "digest": "Only the existing three preimages are constructed in HIA. Digest32::of_bytes remains the existing hashing implementation.",
+    "dispatch_io": "Deny-all authority precedes exact actuator identity. Planned plant advance and terminal preimage encoding complete before a single owner-state commit.",
+    "emergency_latch": "The existing explicit local emergency method latches before fallible work; rejected external emergency dispatch leaves the prior plant latch unchanged.",
+    "new_io": "Reject empty sensor/actuator IDs and mismatch in generation, clock or calibration before constructing owner.",
+    "read_io": "Expiry precedes future/age; the terminal digest result is fallible before returning a typed reading.",
+    "state_admission": "abs(x)<=S and abs(v)<=S, then100*abs(x)*S+25*abs(v)^2+abs(v)*S<=100*S^2 using exact integer arithmetic.",
+    "units": "Synthetic one-dimensional unit-mass cart, Q24 scale16777216, dt1/100 second; tick units are10ms."
+  },
+  "output_bytes": 1280,
+  "preimage_layouts": [
+    {
+      "full_exact_byte_coverage": true,
+      "length": 119,
+      "operation": "ProfileDigest",
+      "segments": [
+        [
+          0,
+          39,
+          "domain"
+        ],
+        [
+          39,
+          47,
+          "generation_be"
+        ],
+        [
+          47,
+          79,
+          "clock"
+        ],
+        [
+          79,
+          111,
+          "calibration"
+        ],
+        [
+          111,
+          119,
+          "expiry_be"
+        ]
+      ]
+    },
+    {
+      "full_exact_byte_coverage": true,
+      "length": 132,
+      "operation": "ObservationDigest",
+      "segments": [
+        [
+          0,
+          36,
+          "domain"
+        ],
+        [
+          36,
+          44,
+          "position_be"
+        ],
+        [
+          44,
+          52,
+          "velocity_be"
+        ],
+        [
+          52,
+          60,
+          "tick_be"
+        ],
+        [
+          60,
+          68,
+          "generation_be"
+        ],
+        [
+          68,
+          100,
+          "clock"
+        ],
+        [
+          100,
+          132,
+          "calibration"
+        ]
+      ]
+    },
+    {
+      "full_exact_byte_coverage": true,
+      "length": 122,
+      "operation": "CommandDigest",
+      "segments": [
+        [
+          0,
+          32,
+          "domain"
+        ],
+        [
+          32,
+          40,
+          "generation_be"
+        ],
+        [
+          40,
+          48,
+          "tick_be"
+        ],
+        [
+          48,
+          80,
+          "profile_digest"
+        ],
+        [
+          80,
+          112,
+          "observation_digest"
+        ],
+        [
+          112,
+          113,
+          "mode"
+        ],
+        [
+          113,
+          121,
+          "acceleration_be"
+        ],
+        [
+          121,
+          122,
+          "saturated"
+        ]
+      ]
+    }
+  ],
+  "productionImplementation": false,
+  "qualification": {
+    "compile_receipt": {
+      "bytes": 5227674,
+      "sha256": "b9b608a75a398147ffad1f93ca643ef5620e6d5b0626236d8fc8f22d4f87407d"
+    },
+    "component_compile_exit_code": 0,
+    "component_compile_job": "1a2cc867527-13a23-4e18",
+    "component_compile_relaunched": false,
+    "component_compile_state": "succeeded",
+    "formal_public_abi_qualified": false,
+    "full_compile_receipt_independent_readback": "complete: exact original 5227674-byte receipt; compiler and direct-input raw JSON tokens match before/finally",
+    "kernel_semantic_calls_executed": 0,
+    "same_request_reconciliation_reused": true,
+    "shared183_module_bundle_built": false,
+    "typed_owner_tests_executed": false
+  },
+  "qualification_inputs": [
+    {
+      "bytes": 1857,
+      "git_blob": "b1d6dc2544ceeacab802ea281871d3500b1889ae",
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "sha256": "ee035b15f2dd288c7aef1b9fad88b3d0540302ba99b7b3130e8cb53885201baa"
+    },
+    {
+      "bytes": 14567,
+      "git_blob": "fe54a91e19cb15f001156a3099e16454807cb797",
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart.rs",
+      "sha256": "a3d138cd46fcb88060ca8e6d795da70a0d9af0c7324c67b9153a3b45eb639ec8"
+    },
+    {
+      "bytes": 8057,
+      "git_blob": "41faba5487cb1fcc6dbf0f06b1a79abff976e13f",
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native.rs",
+      "sha256": "32771505f8a5d1002ac31ee09743f251405d366bc04833a604429fb741e7c11f"
+    },
+    {
+      "bytes": 2057,
+      "git_blob": "cfdb7d94502b595b563602248727cc2fb5542d25",
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_tests.rs",
+      "sha256": "c4ec669a539e8bcd7e4257b625c8f5cd7e2811c7be49fc085e71a208dadd4307"
+    },
+    {
+      "bytes": 12887,
+      "git_blob": "fc37f15402657d4b04a13c89ca83af07a039ad6a",
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport.rs",
+      "sha256": "aba4135a23b19475de57550e367b7db80b35ffa1276d3ae0c8dae936d0e4cbb6"
+    },
+    {
+      "bytes": 4827,
+      "git_blob": "2227d7985eca385b0cc0a9bab83bc7c0c4b461fd",
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs",
+      "sha256": "334705e5807b3c68ce9ffeb12eda06e04b7e3b71b2cef40deacef00460a5c75f"
+    },
+    {
+      "bytes": 10186,
+      "git_blob": "97779cb79ec85c3d214eee2dd2ad41a1511694de",
+      "path": "codex-rs/hepta-control-plane/src/embodiment/io.rs",
+      "sha256": "8a0658c6b6b0f05b3ce7d91dc35e76e3e2c42bc1c8e1cd50d231c365d4cab644"
+    },
+    {
+      "bytes": 5950,
+      "git_blob": "828b4e5c66bf272b8e32b6079c167ee238e952fa",
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "sha256": "b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3"
+    },
+    {
+      "bytes": 18481,
+      "git_blob": "c85623f7cbca3840df8a0fa99b314ed895e3edaf",
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "sha256": "6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5"
+    },
+    {
+      "bytes": 540,
+      "git_blob": "7cddef1ce6af31b157c6db5c13359932202519c9",
+      "path": "codex-rs/utils/hia-native/src/control_cart.rs",
+      "sha256": "a4392355e2eaf74742d92b96cef5c54c78226d44e064ce83680b30e733b470a8"
+    },
+    {
+      "bytes": 31919,
+      "git_blob": "d1767de8a9f2e3b7b4d6269900cedafb065c422a",
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "sha256": "a75dafaceef3e513d83ea77e130a5c0d139981f8e673615a7bb0e416076641ef"
+    },
+    {
+      "bytes": 44579,
+      "git_blob": "e706b71f32a88fd424deb20fdf1fb131a08ebe2c",
+      "path": "hia/control_cart.hepta",
+      "sha256": "e60a428b943b88f6aa556731d74b7b2f2cb7e2a793323da6f0238e81c1520a31"
+    },
+    {
+      "bytes": 6271,
+      "git_blob": "e58966cb604e8e8355ebb857a7d9d8ab76f40e8d",
+      "path": "hia/toolchain.json",
+      "sha256": "ddead03746358f04292fb9ebeb9ba60956b83f44efcb7e2800bd16b7b910fceb"
+    }
+  ],
+  "reference": {
+    "revision": "da8cdade9b8909c856f143e8bbd063017b95d624",
+    "tree": "4dece17fffd9ed79ec61999b8b85f3ba65f0df87"
+  },
+  "request": {
+    "0": "version LE64=1",
+    "104": "profile valid-until tick LE64",
+    "112": "sample position i64 LE",
+    "120": "sample velocity i64 LE",
+    "128": "sample tick LE64",
+    "136": "sample generation LE64",
+    "144": "sample clock digest32",
+    "16": "plant position i64 LE",
+    "176": "sample calibration digest32",
+    "208": "last-tick-present LE64 boolean",
+    "216": "last tick LE64",
+    "224": "last-now-present LE64 boolean",
+    "232": "last now LE64",
+    "24": "plant velocity i64 LE",
+    "240": "controller stopped LE64 boolean",
+    "248": "now tick LE64",
+    "256": "requested control mode LE64",
+    "264": "plant tick LE64",
+    "272": "plant stop latch LE64 boolean",
+    "280": "command generation LE64",
+    "288": "command observed tick LE64",
+    "296": "command profile digest32",
+    "32": "profile generation LE64",
+    "328": "command observation digest32",
+    "360": "command mode LE64",
+    "368": "command acceleration i64 LE",
+    "376": "command saturation LE64 boolean",
+    "384": "command binding digest32",
+    "40": "profile clock digest32",
+    "416": "expected profile digest32",
+    "448": "expected observation digest32",
+    "480": "expected binding digest32",
+    "512": "sensor ID length LE64",
+    "520": "actuator ID length LE64",
+    "528": "dispatch ID length LE64",
+    "536": "authority mask LE64",
+    "544": "sensor ID128-byte area",
+    "672": "actuator ID128-byte area",
+    "72": "profile calibration digest32",
+    "8": "operation LE64",
+    "800": "dispatch ID128-byte area"
+  },
+  "required_owner_regression_tests": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "typed_controller_and_plant_replay_the_explicit_euler_q24_golden"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "quantized_braking_reports_its_difference_from_the_rational_reference"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "rejected_dispatch_does_not_mutate_the_plant_and_stop_fences_old_work"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "stale_future_duplicate_generation_and_calibration_samples_are_rejected"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "controller_reports_saturation_and_keeps_stop_latched"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "rejected_emergency_requests_leave_the_controller_unchanged"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "rejected_regressing_emergency_request_preserves_prior_controller_state"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "rejected_dispatched_emergency_does_not_change_the_plant_latch"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "command_binding_covers_every_dispatched_field"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "external_tick_overflow_is_atomic_but_local_reflex_remains_latched"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_tests.rs",
+      "symbol": "successful_dispatched_emergency_latches_against_tracking_work"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/io.rs",
+      "symbol": "typed_sensor_controller_actuator_slice_returns_terminal_receipt"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/io.rs",
+      "symbol": "raw_authority_grants_and_wrong_actuator_are_rejected_without_mutation"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/io.rs",
+      "symbol": "sensor_age_and_calibration_expiry_fail_closed"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs",
+      "symbol": "every_preimage_byte_is_bound_to_the_original_request"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs",
+      "symbol": "header_echo_tail_and_workspace_corruption_fail_closed"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs",
+      "symbol": "advance_reply_preserves_state_tick_and_latch_invariants"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/embodiment/cart_native_tests.rs",
+      "symbol": "terminal_digest_failure_leaves_all_plant_state_unchanged"
+    }
+  ],
+  "result": {
+    "0": "version LE64=1",
+    "1184": "96 reserved zero bytes",
+    "16": "semantic status LE64",
+    "24": "value A LE64",
+    "256": "complete928-byte input echo",
+    "32": "value B LE64",
+    "40": "value C LE64",
+    "48": "value D LE64",
+    "56": "preimage length LE64",
+    "64": "192-byte zero-padded preimage area",
+    "8": "request operation LE64"
+  },
+  "result_values": {
+    "2,10": "A=acceleration i64 bits, B=effective mode, C=saturated, D=stopped",
+    "3": "A=position i64 bits, B=velocity i64 bits, C=next tick, D=stop latch",
+    "other_modes_and_semantic_errors": "All four value words are zero."
+  },
+  "return_codes": {
+    "1280": "Complete semantic reply; output tail is preserved.",
+    "4294967294": "Canonical request and output shorter than1280; every buffer unchanged.",
+    "4294967295": "Invalid extent, header or noncanonical request; every buffer unchanged."
+  },
+  "schema": "codex.hia.control-cart-buffer-contract.v1",
+  "source_bytes": 44579,
+  "source_functions": [
+    "CartStateV1::validate",
+    "CartSensorProfileV1::profile_digest",
+    "SyntheticCartObservationV1::observation_digest",
+    "CartCommandV1::calculated_binding_digest",
+    "CartSimulatorV1::new",
+    "CartSimulatorV1::emergency_brake",
+    "SyntheticCartPlant::advance",
+    "CartControllerV1::command",
+    "SyntheticCartIoV1::new",
+    "SyntheticCartIoV1::read_sensor",
+    "SyntheticCartIoV1::dispatch"
+  ],
+  "source_sha256": "e60a428b943b88f6aa556731d74b7b2f2cb7e2a793323da6f0238e81c1520a31",
+  "status": {
+    "0": "success",
+    "1": "OutsideEnvelope",
+    "10": "AuthorityNotDenied",
+    "11": "ActuatorIdentityMismatch",
+    "2": "StoppingMargin",
+    "3": "IdentityMismatch",
+    "4": "ExpiredCalibration",
+    "5": "StaleOrFutureSample",
+    "6": "ClockRegression",
+    "7": "InvalidCommand",
+    "8": "TickOverflow",
+    "9": "SensorIdentityMismatch"
+  },
+  "typed_admission": {
+    "advance_tick_latch_envelope_and_margin_checked": true,
+    "all_preimage_bytes_inverse_bound_to_request": true,
+    "existing_tests_required": 14,
+    "fallible_terminal_digest_precedes_owner_commit": true,
+    "full_input_echo_header_padding_workspace_checked": true,
+    "new_tests_required": 4,
+    "original_emergency_pre_latch_preserved": true,
+    "static_review": {
+      "bytes": 6824,
+      "git_blob": "3acb7565e9bef642b434ad8e6f3c581c597eb3fe",
+      "library_file_id": "libfile_fde3_f-7e5ab11f37708191a2a66528b42b50b6_8da960a3c0b48191a74898256d846263",
+      "sha256": "ccb7f95e572ff9c7a52346871a2156397e51573a491c9eff3818517695fc8b18"
+    },
+    "tests_executed": false
+  },
+  "whole_owner_migrated": false,
+  "whole_owner_qualified": false,
+  "whole_product_qualified": false,
+  "workspace": "Any length0..1048576; every byte preserved."
+}

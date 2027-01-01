@@ -1,5 +1,27 @@
 # 原生 NDU 策略、控制器和真实模型的联合持久化资格
 
+## 冻结源码恢复入口
+
+本阶段的嵌套源码树已从当前 checkout 归入固定 Git 历史，避免 Windows checkout 的路径长度失败。原文件逐项的 Git 对象、字节数、SHA256 和完整目录树身份保存在 [冻结源码索引说明](../../../source-snapshots/README.md)。以下原研究结论、freeze、执行回执和旧公共包路径保持其历史含义；独有源码也可恢复。
+
+在仓库根目录执行（目标必须是 checkout 外尚不存在的短目录）：
+
+```bash
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot joint-real-forward-v1 --destination /tmp/joint-real-forward-v1 --fetch
+python3 scripts/hepta_research_snapshots.py export \
+  --snapshot joint-real-forward-v1-history-v1 --destination /tmp/joint-real-forward-v1-history-v1 --fetch
+```
+
+Windows 可将 `/tmp/` 换成已存在的 `C:/hs/`。`--fetch` 仅在对象缺失时拉取索引固定提交，不切换或改写当前源码。导出的目录对应下表旧前缀的内部内容；原相对 import 与冻结字节均不变。
+
+| 快照 | 原目录前缀 |
+|---|---|
+| `joint-real-forward-v1` | `frozen_repo` |
+| `joint-real-forward-v1-history-v1` | `history/science_v1` |
+
+复现或复核时用导出目录替换原源码根路径；实际运行仍需原合同中的私有输入与资格二进制。源码身份核验可独立执行 `python3 scripts/hepta_research_snapshots.py verify --fetch`，任何缺失或不匹配均直接报错。
+
 本阶段完成了一次真实执行资格：有限时域 NDU 原生求解器产生的策略、控制器的进度，以及文字、图像、语音模型的状态，通过同一个持久化 owner 管理。服务动作先联合准入，再执行真实模型；控制器与模型的新状态、完成记录及输出在同一数据库事务中提交。一次实际进程退出发生在第 5 个文本字节已经联合提交、桥接调用尚未返回的位置；新 PID 恢复了整个组合并完成余下策略，没有重新求解 native，也没有重新编码已有文字状态。
 
 唯一科学作业是 HeptaRuntime ROG `1a2c2b46766-49c7-18270`，权威终态 `succeeded`、退出码 0。原始 1,007,359 字节资格报告包含正常运行、实际退出与恢复、所有模型状态比较和费用记录。独立只读审阅完成 3,877 项核对；这些核对没有增加模型或原生调用。

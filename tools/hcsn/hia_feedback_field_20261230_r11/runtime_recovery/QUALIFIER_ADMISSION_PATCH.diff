@@ -1,0 +1,42 @@
+--- 650ae158/qualify_observer.py
++++ admission-fix/qualify_observer.py
+@@ -8,6 +8,7 @@
+ import resource
+ import signal
+ import shutil
++import stat
+ import tarfile
+ import zipfile
+ import subprocess
+@@ -70,6 +71,22 @@
+   tmp.write_text(json.dumps(record,indent=2)+"\n")
+   os.replace(tmp,output/"QUALIFICATION.json")
+  def source_identity():
++  expected_paths={row["path"] for row in prep["files"]}|set(prep["formatted"])
++  if len(expected_paths)!=922:raise ValueError("Frozen source membership count")
++  if repo.is_symlink() or not repo.is_dir():raise ValueError("Source root must be a real directory")
++  actual_paths=set()
++  pending=[repo]
++  while pending:
++   directory=pending.pop()
++   with os.scandir(directory) as entries:
++    for entry in entries:
++     path=Path(entry.path);mode=entry.stat(follow_symlinks=False).st_mode
++     if stat.S_ISLNK(mode):raise ValueError("Source symlink is forbidden: "+str(path.relative_to(repo)))
++     if stat.S_ISDIR(mode):pending.append(path)
++     elif stat.S_ISREG(mode):actual_paths.add(path.relative_to(repo).as_posix())
++     else:raise ValueError("Nonregular source entry: "+str(path.relative_to(repo)))
++  if actual_paths!=expected_paths:
++   raise ValueError("Exact source set differs: "+json.dumps(dict(extra=sorted(actual_paths-expected_paths),missing=sorted(expected_paths-actual_paths))))
+   observed={}
+   for row in prep["files"]:
+    path=row["path"]
+@@ -92,6 +109,8 @@
+  signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
+  signal.signal(signal.SIGALRM,stop);signal.setitimer(signal.ITIMER_REAL,DURATION)
+  env=dict(os.environ)
++ record["removed_cargo_profile_override_names"]=sorted(name for name in env if name.startswith("CARGO_PROFILE_"))
++ for name in record["removed_cargo_profile_override_names"]:env.pop(name,None)
+  for name in ("RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS"):
+   env.pop(name,None)
+  env.update(PATH=str(binary_dir)+os.pathsep+str(Path.home()/".cargo/bin")+os.pathsep+env.get("PATH",""),

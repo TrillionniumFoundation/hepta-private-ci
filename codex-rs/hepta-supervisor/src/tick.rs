@@ -1,26 +1,35 @@
 use std::time::Instant;
 
 use codex_hepta_contracts::AgentId;
+#[cfg(not(feature = "hia-native"))]
 use codex_hepta_fleet::AgentLifecycle;
 
+#[cfg(not(feature = "hia-native"))]
 use crate::ManagedProcess;
 use crate::ProcessDriver;
 use crate::ProcessLog;
+#[cfg(not(feature = "hia-native"))]
 use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+#[cfg(not(feature = "hia-native"))]
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
+#[cfg(not(feature = "hia-native"))]
 use crate::lease::ProcessLease;
+#[cfg(not(feature = "hia-native"))]
 use crate::lease::ProcessLeaseRemoval;
 use crate::restart_budget::RestartBudgetError;
+#[cfg(not(feature = "hia-native"))]
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
+#[cfg(not(feature = "hia-native"))]
 use crate::runtime::RuntimePhase;
 use crate::runtime::deadline;
+#[cfg(not(feature = "hia-native"))]
 use crate::runtime::driver_error;
 
-enum RuntimeTickOutcome {
+pub(super) enum RuntimeTickOutcome {
     Keep,
     Exited {
         restart_fault: Option<SupervisorError>,
@@ -51,13 +60,31 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             }
         }
-        if slot.runtime.is_none()
+        #[cfg(not(feature = "hia-native"))]
+        let restart_ready = slot.runtime.is_none()
             && slot.release_change.is_none()
             && slot.restart_pending
             && slot
                 .restart_not_before
-                .is_none_or(|eligible| now >= eligible)
-        {
+                .is_none_or(|eligible| now >= eligible);
+        #[cfg(feature = "hia-native")]
+        let restart_ready =
+            crate::lifecycle_transition::transition(crate::lifecycle_transition::Request {
+                stage: crate::lifecycle_transition::Stage::PendingRestart,
+                runtime_present: slot.runtime.is_some(),
+                release_phase: crate::lifecycle_transition::ReleasePhase::from(
+                    slot.release_change.as_ref(),
+                ),
+                restart_pending: slot.restart_pending,
+                restart_not_before_present: slot.restart_not_before.is_some(),
+                restart_deadline_reached: slot
+                    .restart_not_before
+                    .is_some_and(|eligible| now >= eligible),
+                ..crate::lifecycle_transition::Request::default()
+            })?
+            .action
+                == crate::lifecycle_transition::Action::StartPendingRestart;
+        if restart_ready {
             let release = slot.active_release.clone().or_else(|| {
                 slot.last_command
                     .clone()
@@ -82,7 +109,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(())
     }
 
-    fn queue_automatic_restart_before_exit(
+    pub(super) fn queue_automatic_restart_before_exit(
         &self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
@@ -137,6 +164,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn tick_runtime(
         &mut self,
         agent_id: &AgentId,
@@ -202,6 +230,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             });
         }
         if runtime.fenced {
+            // A failed termination request retains the exact owner in Stopping.
+            // Retry that request at its deadline without admitting readiness or
+            // allowing the fenced process to re-enter normal lifecycle handling.
+            if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
+                runtime
+                    .process
+                    .kill()
+                    .map_err(|error| driver_error(agent_id, error))?;
+                runtime.phase = RuntimePhase::Killing;
+                slot.event(runtime.generation, SupervisorEventKind::KillRequested);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {
@@ -297,6 +336,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(RuntimeTickOutcome::Keep)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn finalize_exit(
         &mut self,
         agent_id: &AgentId,
@@ -352,7 +392,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(())
     }
 
-    fn push_logs(&self, slot: &mut AgentSlot<D::Process>, logs: Vec<ProcessLog>) {
+    pub(super) fn push_logs(&self, slot: &mut AgentSlot<D::Process>, logs: Vec<ProcessLog>) {
         for mut log in logs.into_iter().take(self.config.driver_poll_batch) {
             log.bytes.truncate(self.config.max_log_bytes);
             slot.logs.push(log);
@@ -363,3 +403,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 #[cfg(test)]
 #[path = "exit_finalization_tests.rs"]
 mod exit_finalization_tests;
+
+#[cfg(test)]
+#[path = "fenced_termination_tests.rs"]
+mod fenced_termination_tests;

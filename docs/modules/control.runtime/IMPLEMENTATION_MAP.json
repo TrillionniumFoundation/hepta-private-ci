@@ -14,42 +14,144 @@
   "productionWriterState": "not_composed",
   "operations": [
     {
-      "operation": "collect_snapshot",
-      "nativeSymbol": "codex_hepta_control_plane::collect_snapshot",
-      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "authority": "deny_all",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/snapshot_native.rs",
+          "symbol": "collect"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
+          "symbol": "control_collect_snapshot"
+        },
+        {
+          "path": "hia/control_collect_snapshot.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/owner_set_digest_native.rs",
+          "symbol": "digest_owner_set"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_owner_set_digest.rs",
+          "symbol": "control_owner_set_digest"
+        },
+        {
+          "path": "hia/control_owner_set_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs",
+          "symbol": "digest_snapshot"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs",
+          "symbol": "control_snapshot_digest"
+        },
+        {
+          "path": "hia/control_snapshot_digest.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "designOperation": "collect_snapshot",
       "inputs": [
         "SnapshotRequestV1",
         "OwnerSummaryV1 list"
       ],
+      "mappingClass": "owner_native",
+      "nativeSymbol": "codex_hepta_control_plane::collect_snapshot",
+      "operation": "collect_snapshot",
       "outputs": [
         "GlobalStateSnapshotV1"
       ],
-      "state": "source_implemented",
-      "authority": "deny_all",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The actual Agentd cognitive_context_core and cognitive_candidate_delivery routes call planner_context::plan_observed_context -> public planner_ingress::collect_snapshot. Under hia-native, both the public route and the private planner entry delegate to control_collect_snapshot with separate original error-order modes. HIA performs all request-domain and owner-domain decisions, stable canonical required/owner sorting, duplicate detection, bidirectional membership, missing/stale/unavailable observations and the exact minimum expiry. Public owner limits and unrequested-owner rejection precede the internal digest/time/duplicate checks; the private route retains its original digest/time-before-limit ordering. The complete 32 required IDs and 32 owner summaries, 128-byte IDs, every nonzero u64 generation/revision, full u64 time domain and exact original errors remain. The fixed source/reply/workspace sizes are 14272/15104/1024 bytes, below the unchanged 1 MiB per-buffer cap; oversized usize64 counts retain exact header values without reading any source rows. Typed Rust checks the full original-object echo, complete stable index permutations, bidirectional neighboring-key membership witnesses, original first-error constraints, classifications and minimum-expiry origin before moving complete objects into the sealed snapshot. It does not sort, perform a fallback selection or publish. The private digest_owner_set now delegates its complete original ordered owner slice to control_owner_set_digest HIA, which constructs the domain and saturated BE32 lengths and computes the original standard digest with bounded streaming frames. The actual snapshot adapter calls this helper. Empty sets, duplicates and owner order are preserved by the helper; the public snapshot route retains its separate existing 32-owner/sorting admission. Typed Rust only transports raw IDs, checks local progress and the same private native workspace, and returns the native digest; it constructs no canonical bytes or replacement hash. The helper has no artificial total-owner-count cap, and its complete original corpus includes 16384-owner streams exceeding 1 MiB while every borrowed frame stays within the existing per-buffer cap. Private workspace consistency is not arbitrary external workspace authentication. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The candidate-set and plan-receipt helpers have separate complete native delegations, alongside the existing grant-set, prepared-plan and NDU-evaluation helpers. ControlRuntimeOwnerV1 still chooses the trusted clock, authenticates owner envelopes, checks duplicate admissions, journals and publishes through its existing path. Missing, stale and unavailable owners remain representable observations and reach the unchanged later planning rejection. The full original planner/public ingress/types/tests/authenticated owner and actual caller sources are frozen from f006e7f5fbac5260daf77780f6a510525260d5b6. Default Rust remains intact for complete-object differential execution. This source delegation does not establish complete owner migration, target execution, production writer activation or release.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "missing_or_stale_required_owner_blocks_global_planning"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/snapshot_native_tests.rs",
+        "hia/tests/test_control_collect_snapshot_abi.py",
+        "hia/tests/fixtures/control_collect_snapshot/manifest.json",
+        "codex-rs/hepta-control-plane/src/owner_set_digest_native_tests.rs",
+        "hia/tests/test_control_owner_set_digest_abi.py",
+        "hia/tests/fixtures/control_owner_set_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json"
       ],
-      "designOperation": "collect_snapshot",
-      "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourceBlob": "ca74dac6d5d2cac471dd43c15ff7906a5466ea44"
     },
     {
-      "operation": "prepare_plan",
-      "nativeSymbol": "codex_hepta_control_plane::prepare_plan",
-      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "authority": "deny_all",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_native.rs",
+          "symbol": "prepare"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_prepare_plan.rs",
+          "symbol": "control_prepare_plan"
+        },
+        {
+          "path": "hia/control_prepare_plan.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/prepared_plan_digest_native.rs",
+          "symbol": "digest_prepared_plan"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_prepared_plan_digest.rs",
+          "symbol": "control_prepared_plan_digest"
+        },
+        {
+          "path": "hia/control_prepared_plan_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs",
+          "symbol": "digest_snapshot"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs",
+          "symbol": "control_snapshot_digest"
+        },
+        {
+          "path": "hia/control_snapshot_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs",
+          "symbol": "digest_candidates"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs",
+          "symbol": "control_candidate_digest"
+        },
+        {
+          "path": "hia/control_candidate_digest.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "designOperation": "prepare_plan",
       "inputs": [
         "GlobalStateSnapshotV1",
         "PlanningRequestV1"
       ],
+      "mappingClass": "owner_native",
+      "nativeSymbol": "codex_hepta_control_plane::prepare_plan",
+      "operation": "prepare_plan",
       "outputs": [
         "PreparedPlanInputV1"
       ],
-      "state": "source_implemented",
-      "authority": "deny_all",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing Agentd cognitive_context_core and cognitive_candidate_delivery paths call planner_context::plan_observed_context -> public planner_ingress::prepare_plan -> planner::prepare_plan. The opt-in hia-native path retains the unchanged public ingress and original snapshot digest/time/completeness authentication, then delegates the full preparation prefix, stable candidate/owner/payload/cost/reservation sorting, original domain checks, available-resource calculation, all candidate resource decisions and feasible-abstain requirement to control_prepare_plan HIA. The original 128 candidates, 32 resource axes and owners, 64 payloads, 128-byte IDs, complete signed i64 values, usize64 counts and first-error order remain. Each fixed input/output is below the existing 1 MiB per-buffer cap, including the maximum 612928-byte source and 647808-byte reply. Typed Rust verifies the complete source echo, canonical bijective order, first-error constraints, resource mappings and complete feasible/infeasible evidence before moving original complete objects. It contains no host sorting, availability calculation, selection or fallback. The complete private digest_prepared_plan now delegates to control_prepared_plan_digest HIA, preserving all original raw fields, nonzero-u64 generation, full-u64 expiry and the complete ordered/repeated rejected-ID slice through bounded streaming frames. Typed Rust transports fields and verifies local progress and its private native workspace before returning the HIA digest, without canonical encoding, hashing or fallback. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The complete private digest_candidates now delegates original stable candidate-ID ordering, owner-ID ordering, payload-byte ordering, resource-axis ordering with full signed i64 values, canonical encoding and standard digest to control_candidate_digest HIA. Equal candidate keys retain original positions and every nested duplicate remains. Typed Rust only transports complete original records and validates extent, metadata and private-workspace consistency before returning the native digest; it performs no canonical sorting, encoding or replacement hash. The dedicated candidate-owned-slice-extents-v1 full-B3 profile uses actual caller-owned slices and preserves legal objects whose source or workspace exceeds 1 MiB. It does not change the generic borrowed-buffer 1 MiB cap or impose new business-count limits; seed-only construction rejects this dedicated module. Plan-receipt encoding has a separate complete native delegation. Authority DENY_ALL, snapshot authentication decisions and opaque NDU owner execution retain their implementations; snapshot collection, inner NDU projection decisions, finalization and grant-request decisions have separate opt-in HIA delegations. The exact complete original planner, public ingress, type primitives, tests and callsites are frozen from bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4, planner blob 51f277c7a3529680c62f7eb482b790db46eb0a93. Default Rust remains available for full-object comparison. This source delegation does not establish whole-owner migration, target product execution, production writer activation or release.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
@@ -58,52 +160,181 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "missing_resource_axis_is_unavailable_not_zero_cost"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/planner_native_tests.rs",
+        "hia/tests/test_control_prepare_plan_abi.py",
+        "hia/tests/fixtures/control_prepare_plan/manifest.json",
+        "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
+        "hia/tests/test_control_prepared_plan_digest_abi.py",
+        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+        "hia/tests/test_control_candidate_digest_abi.py",
+        "hia/tests/fixtures/control_candidate_digest/manifest.json"
       ],
-      "designOperation": "prepare_plan",
-      "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourceBlob": "ca74dac6d5d2cac471dd43c15ff7906a5466ea44"
     },
     {
-      "operation": "bind_ndu_plan_evaluation_v1",
-      "nativeSymbol": "codex_hepta_control_plane::bind_ndu_plan_evaluation_v1",
-      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "authority": "deny_all",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/ndu_binding_native.rs",
+          "symbol": "bind"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/ndu_binding_admission.rs",
+          "symbol": "decode"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_ndu_binding.rs",
+          "symbol": "control_ndu_binding"
+        },
+        {
+          "path": "hia/control_ndu_binding.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native.rs",
+          "symbol": "digest_ndu_evaluation"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_ndu_evaluation_digest.rs",
+          "symbol": "control_ndu_evaluation_digest"
+        },
+        {
+          "path": "hia/control_ndu_evaluation_digest.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "designOperation": "bind_ndu_plan_evaluation_v1",
       "inputs": [
         "NduPlanEvaluationInputV1"
       ],
+      "mappingClass": "owner_native",
+      "nativeSymbol": "codex_hepta_control_plane::bind_ndu_plan_evaluation_v1",
+      "operation": "bind_ndu_plan_evaluation_v1",
       "outputs": [
         "NduPlanEvaluationV1"
       ],
-      "state": "source_implemented_owner_port_adapter",
-      "authority": "deny_all",
       "ownerBoundary": "utility.ndu computes the opaque evaluation digest; control.runtime binds only the consumed projection",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The real planner_ndu::evaluate_prepared_plan_with_ndu calls unchanged public planner_ingress::bind_ndu_plan_evaluation_v1 and consumes the sealed projection in finalize_plan. The opt-in HIA kernel owns the complete inner four-digest first-error sequence, original usize64 saturating count bound, three stable ID permutations, evaluated/rejected/Pareto duplicate priority, disjoint/subset constraints and all five disposition/advisory decisions. The original combined 128 evaluated/rejected IDs, 128 Pareto IDs, 128-byte ASCII IDs and full nonzero u64 generation remain. Public ingress still checks projection limits before inner digests. Fixed 52552-byte input and 57744-byte reply retain the 1 MiB per-buffer cap. Typed Rust verifies complete input echo, stable permutations, prior errors and every HIA lower-bound neighbor before moving original objects. It neither sorts nor searches for replacement set answers and has no Rust fallback. The complete private digest_ndu_evaluation now delegates the original canonical binding digest to control_ndu_evaluation_digest HIA, including all three ID vectors in their original order with duplicates, optional advisory ID, uncertainty and all five dispositions. Bounded streaming preserves the private helper's complete vector domain, which is separate from the unchanged public 128-ID limit. Typed Rust only transports fields and checks local progress and its private native workspace; it constructs no canonical bytes or replacement digest. Opaque NDU evaluation and DENY_ALL authority retain their implementations; the default bind function is unchanged. The original bf2 function is byte-equal to its d5 predecessor. Candidate qualification does not inherit historical passes. Snapshot collection, NDU owner computation, finalization, grants, durability, target activation and whole-owner migration remain outside this slice.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "tampered_ndu_binding_is_rejected"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/ndu_binding_tests.rs",
+        "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+        "hia/tests/test_control_ndu_binding_abi.py",
+        "hia/tests/fixtures/control_ndu_binding/manifest.json",
+        "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native_tests.rs",
+        "hia/tests/test_control_ndu_evaluation_digest_abi.py",
+        "hia/tests/fixtures/control_ndu_evaluation_digest/manifest.json"
       ],
-      "designOperation": "bind_ndu_plan_evaluation_v1",
-      "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourceBlob": "ca74dac6d5d2cac471dd43c15ff7906a5466ea44"
     },
     {
-      "operation": "finalize_plan",
-      "nativeSymbol": "codex_hepta_control_plane::finalize_plan",
-      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "authority": "deny_all",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native.rs",
+          "symbol": "finalize"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_admission.rs",
+          "symbol": "decode"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_finalize.rs",
+          "symbol": "control_finalize"
+        },
+        {
+          "path": "hia/control_finalize.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/prepared_plan_digest_native.rs",
+          "symbol": "digest_prepared_plan"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_prepared_plan_digest.rs",
+          "symbol": "control_prepared_plan_digest"
+        },
+        {
+          "path": "hia/control_prepared_plan_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native.rs",
+          "symbol": "digest_ndu_evaluation"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_ndu_evaluation_digest.rs",
+          "symbol": "control_ndu_evaluation_digest"
+        },
+        {
+          "path": "hia/control_ndu_evaluation_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs",
+          "symbol": "digest_snapshot"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs",
+          "symbol": "control_snapshot_digest"
+        },
+        {
+          "path": "hia/control_snapshot_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs",
+          "symbol": "digest_candidates"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs",
+          "symbol": "control_candidate_digest"
+        },
+        {
+          "path": "hia/control_candidate_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/plan_receipt_digest_native.rs",
+          "symbol": "digest_plan_receipt"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_plan_receipt_digest.rs",
+          "symbol": "control_plan_receipt_digest"
+        },
+        {
+          "path": "hia/control_plan_receipt_digest.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "designOperation": "finalize_plan",
       "inputs": [
         "GlobalStateSnapshotV1",
         "PreparedPlanInputV1",
         "NduPlanEvaluationV1",
         "current monotonic time"
       ],
+      "mappingClass": "owner_native",
+      "nativeSymbol": "codex_hepta_control_plane::finalize_plan",
+      "operation": "finalize_plan",
       "outputs": [
         "FeasiblePlanReceiptV1"
       ],
-      "state": "source_implemented",
-      "authority": "deny_all",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The unchanged public planner ingress checks the clock before inner finalize. Its opt-in HIA kernel preserves original snapshot/prepared/evaluation first-error order, candidate/evaluated/rejected set equality including duplicates and overlap, all five disposition rules, advisory/Pareto membership, last matching original candidate and receipt disclosure. Complete StableIds, full nonzero u64 generations, full u64 times including actually collected expired snapshots, and Some(Digest32::ZERO) are retained. The 74600-byte source and 77776-byte reply remain below the original 1 MiB per-buffer cap. The typed decoder binds the complete original-object input echo, first/absence membership witnesses, original error order, choice and disclosure before constructing the unchanged hashed receipt. The existing prepared-plan and NDU-evaluation validation calls now reach their complete HIA streaming digest helpers, preserving the original canonical sequences and full private-helper domains. Typed adapters return only native digests after local progress/private-workspace consistency checks, with no host encoding, hashing or fallback. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The complete private digest_candidates now delegates original stable candidate-ID ordering, owner-ID ordering, payload-byte ordering, resource-axis ordering with full signed i64 values, canonical encoding and standard digest to control_candidate_digest HIA. Equal candidate keys retain original positions and every nested duplicate remains. Typed Rust only transports complete original records and validates extent, metadata and private-workspace consistency before returning the native digest; it performs no canonical sorting, encoding or replacement hash. The dedicated candidate-owned-slice-extents-v1 full-B3 profile uses actual caller-owned slices and preserves legal objects whose source or workspace exceeds 1 MiB. It does not change the generic borrowed-buffer 1 MiB cap or impose new business-count limits; seed-only construction rejects this dedicated module. The complete private digest_plan_receipt now delegates the original canonical stream for the complete receipt object and standard digest to control_plan_receipt_digest HIA. The two optional chosen fields remain independent, including Some(Digest32::ZERO), and complete rejected-ID order and duplicates remain. Raw transport and local progress/private-workspace checks return only the HIA digest, without host canonical bytes, hash or fallback. The original sealed authority behavior and complete private-helper domain remain, with bounded frames under the unchanged borrowed cap. Public ingress, sealed DENY_ALL, snapshot authentication decisions, opaque NDU owner evaluation and grant/durable authority boundaries retain their implementations. The full original b65 planner and type/caller files are frozen and authenticated by real Git objects. Original Rust remains for default and full-object comparison, without a failed-native fallback. Authored 854-case oracle and four unit tests are not execution claims; all whole-owner, production, activation and release gates remain pending.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
@@ -116,29 +347,137 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "evaluation_policy_is_frozen_before_ndu_evaluation"
-        }
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_finalize_matches_complete_original_results_for_all_dispositions"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_public_clock_error_keeps_priority_over_snapshot_integrity"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_last_duplicate_choice_preserves_some_zero_digest"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+          "symbol": "native_actual_expired_owner_snapshot_keeps_original_error_order"
+        },
+        "hia/tests/test_control_finalize_abi.py",
+        "hia/tests/fixtures/control_finalize/manifest.json",
+        "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
+        "hia/tests/test_control_prepared_plan_digest_abi.py",
+        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native_tests.rs",
+        "hia/tests/test_control_ndu_evaluation_digest_abi.py",
+        "hia/tests/fixtures/control_ndu_evaluation_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+        "hia/tests/test_control_candidate_digest_abi.py",
+        "hia/tests/fixtures/control_candidate_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/plan_receipt_digest_native_tests.rs",
+        "hia/tests/test_control_plan_receipt_digest_abi.py",
+        "hia/tests/fixtures/control_plan_receipt_digest/manifest.json"
       ],
-      "designOperation": "finalize_plan",
-      "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourceBlob": "ca74dac6d5d2cac471dd43c15ff7906a5466ea44"
     },
     {
-      "operation": "request_execution_grants",
-      "nativeSymbol": "codex_hepta_control_plane::request_execution_grants",
-      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "authority": "deny_all",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/grant_requests_native.rs",
+          "symbol": "request"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_grant_requests.rs",
+          "symbol": "control_grant_requests"
+        },
+        {
+          "path": "hia/control_grant_requests.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/grant_request_digest_native.rs",
+          "symbol": "digest_grant_requests"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_grant_request_digest.rs",
+          "symbol": "control_grant_request_digest"
+        },
+        {
+          "path": "hia/control_grant_request_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/prepared_plan_digest_native.rs",
+          "symbol": "digest_prepared_plan"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_prepared_plan_digest.rs",
+          "symbol": "control_prepared_plan_digest"
+        },
+        {
+          "path": "hia/control_prepared_plan_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs",
+          "symbol": "digest_snapshot"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs",
+          "symbol": "control_snapshot_digest"
+        },
+        {
+          "path": "hia/control_snapshot_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs",
+          "symbol": "digest_candidates"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs",
+          "symbol": "control_candidate_digest"
+        },
+        {
+          "path": "hia/control_candidate_digest.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/plan_receipt_digest_native.rs",
+          "symbol": "digest_plan_receipt"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_plan_receipt_digest.rs",
+          "symbol": "control_plan_receipt_digest"
+        },
+        {
+          "path": "hia/control_plan_receipt_digest.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "designOperation": "request_execution_grants",
       "inputs": [
         "current GlobalStateSnapshotV1",
         "PreparedPlanInputV1",
         "FeasiblePlanReceiptV1",
         "current monotonic time"
       ],
+      "mappingClass": "owner_native",
+      "nativeSymbol": "codex_hepta_control_plane::request_execution_grants",
+      "nonClaim": "GrantRequestSetV1 is not a capability or execution acknowledgement",
+      "operation": "request_execution_grants",
       "outputs": [
         "GrantRequestSetV1"
       ],
-      "state": "source_implemented_request_only",
-      "authority": "deny_all",
-      "nonClaim": "GrantRequestSetV1 is not a capability or execution acknowledgement",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing public planner_ingress::request_execution_grants retains its original clock check before the private planner entry. ControlRuntimeOwnerV1::finalize_selected_plan reaches this route after its existing trusted-clock/finalization sequence. Under hia-native, the complete private grant-request operation delegates to control_grant_requests. HIA compares original recomputed and claimed snapshot/receipt/prepared/candidate digests, retains the exact snapshot and receipt first-error order, verifies all original object bindings and expiry checks, selects the first original candidate matching both chosen ID and chosen plan digest, and emits one complete request row for every original payload in its original order. The original 128 candidates, 64 payloads per candidate, 128-byte IDs, full nonzero u64 generation and full u64 time range remain. Missing choice, Some(ZERO) plan digests, zero payloads, duplicate matching candidates and opaque fields retain the original behavior; no prepared-expiry, plan-ID, sorting, deduplication or resource check is added. The fixed 303104-byte source, 331328-byte reply and unchanged 8-byte workspace are within the original 1 MiB per-buffer cap. Typed Rust validates the full source echo, each first-error predecessor, the first-match witness, exact request count and every projected field before constructing complete GrantRequestV1 objects. It neither reselects a candidate nor repairs/falls back from native output. Prepared-plan revalidation reaches the complete native streaming digest_prepared_plan helper. GrantRequestSetV1 construction now reaches control_grant_request_digest through the complete original digest_grant_requests helper: HIA owns the original domain, receipt digest, saturated BE32 request/ID lengths, ordered complete request fields, full-u64 expiry and standard digest. Empty lists, duplicates, original order and the private helper's uncapped list domain remain intact. Typed Rust transports raw fields and checks local progress and its private native workspace, without host canonical encoding, hash or fallback. The complete private digest_snapshot now delegates every field in its original canonical sequence, including owner records and each original ordered ID vector, to control_snapshot_digest HIA. Empty and repeated lists, full-u64 values, original owner order and canonical tag encoding remain. HIA constructs the canonical stream and standard digest; typed Rust transports raw fields and checks local progress and the same private native workspace before returning the native digest, with no host encoding, sorting, hash or fallback. Bounded frames retain the existing 1 MiB per-buffer cap without an artificial private-helper collection cap. The complete private digest_candidates now delegates original stable candidate-ID ordering, owner-ID ordering, payload-byte ordering, resource-axis ordering with full signed i64 values, canonical encoding and standard digest to control_candidate_digest HIA. Equal candidate keys retain original positions and every nested duplicate remains. Typed Rust only transports complete original records and validates extent, metadata and private-workspace consistency before returning the native digest; it performs no canonical sorting, encoding or replacement hash. The dedicated candidate-owned-slice-extents-v1 full-B3 profile uses actual caller-owned slices and preserves legal objects whose source or workspace exceeds 1 MiB. It does not change the generic borrowed-buffer 1 MiB cap or impose new business-count limits; seed-only construction rejects this dedicated module. The complete private digest_plan_receipt now delegates the original canonical stream for the complete receipt object and standard digest to control_plan_receipt_digest HIA. The two optional chosen fields remain independent, including Some(Digest32::ZERO), and complete rejected-ID order and duplicates remain. Raw transport and local progress/private-workspace checks return only the HIA digest, without host canonical bytes, hash or fallback. The original sealed authority behavior and complete private-helper domain remain, with bounded frames under the unchanged borrowed cap. The revalidation fields are supplied by these complete native digest helpers under hia-native. AuthorityPosture::DENY_ALL is unchanged. The complete original planner, public ingress, type primitives, tests, authenticated-context and actual runtime caller sources are frozen from 9829ec362bfd3e8f516b38d6c04aaed19451a453, planner blob e70b88732166e0df684c715e8ce497e8f6281767. Default Rust remains intact for whole-object differential comparison. These requests do not grant authority or acknowledge execution; authenticated owner admission, trusted clocks, grant issuance, journaling and publication remain at their existing boundaries. Source wiring alone does not prove target execution, whole-owner migration, production writer activation or release.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
@@ -155,27 +494,96 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "grant_request_revalidates_snapshot_masks_and_digest"
-        }
+        },
+        "codex-rs/hepta-control-plane/src/grant_requests_native_tests.rs",
+        "hia/tests/test_control_grant_requests_abi.py",
+        "hia/tests/fixtures/control_grant_requests/manifest.json",
+        "codex-rs/hepta-control-plane/src/grant_request_digest_native_tests.rs",
+        "hia/tests/test_control_grant_request_digest_abi.py",
+        "hia/tests/fixtures/control_grant_requests_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
+        "hia/tests/test_control_prepared_plan_digest_abi.py",
+        "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+        "hia/tests/test_control_snapshot_digest_abi.py",
+        "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+        "hia/tests/test_control_candidate_digest_abi.py",
+        "hia/tests/fixtures/control_candidate_digest/manifest.json",
+        "codex-rs/hepta-control-plane/src/plan_receipt_digest_native_tests.rs",
+        "hia/tests/test_control_plan_receipt_digest_abi.py",
+        "hia/tests/fixtures/control_plan_receipt_digest/manifest.json"
       ],
-      "designOperation": "request_execution_grants",
-      "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "sourceBlob": "ca74dac6d5d2cac471dd43c15ff7906a5466ea44"
     },
     {
-      "operation": "PlannerJournalV1",
-      "nativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
-      "sourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_native.rs",
+          "symbol": "append"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_planner_journal.rs",
+          "symbol": "control_planner_journal"
+        },
+        {
+          "path": "hia/control_planner_journal.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native.rs",
+          "symbol": "compare_and_advance"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_journal_anchor.rs",
+          "symbol": "control_journal_anchor"
+        },
+        {
+          "path": "hia/control_journal_anchor.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native.rs",
+          "symbol": "validate_committed_head"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+          "symbol": "atomic_replace"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+          "symbol": "sync_parent"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/fd_sync.rs",
+          "symbol": "sync_all"
+        },
+        {
+          "path": "hia/fd_sync.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "hia/fd_sync_syscalls.S",
+          "symbol": "codex_hia_fd_sync"
+        }
+      ],
+      "designOperation": "PlannerJournalV1",
       "inputs": [
         "snapshot, decision, selection and revocation records"
       ],
+      "mappingClass": "owner_native",
+      "nativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
+      "nonClaim": "not an activated production store or external-effect ledger",
+      "operation": "PlannerJournalV1",
       "outputs": [
         "bounded hash-chain bytes",
         "selected plan projection"
       ],
-      "state": "source_implemented_owner_local_durability_reference",
-      "authority": "none",
-      "nonClaim": "not an activated production store or external-effect ledger",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing complete in-memory PlannerJournalV1 append, reopen, export and head/selection operations delegate under hia-native to control_planner_journal. HIA retains the original 4096-record bound, ordered first-error behavior, exact replay/conflict handling, revocation and latest-selection rules, complete canonical bytes and entry digest chain. Rust transports sealed complete entries, admits the actual private request/reply and installs original entries and identity/decision/revocation caches; it performs no business replay, canonical encoding, replacement hash or failed-native fallback. Complete original default methods remain as the comparison authority. Physical file open/read/write, locks, atomic replacement, crash recovery and owner activation remain Rust responsibilities; native sync boundaries use the separately inventoried fd_sync platform component. Link forwarding alone does not establish downstream product execution or whole-owner migration. The existing anchor codec, advance validation and in-memory compare-and-advance delegate under hia-native to control_journal_anchor. The full-head Conflict checks in InMemoryPlannerJournalStoreV1::compare_and_commit, FilePlannerJournalStoreV1::compare_and_commit and FilePlannerJournalAnchorV1::compare_and_advance also delegate to the same native CAS operation with proposed equal to current, preserving original error priority and failure state. HIA preserves complete full-u64 sequences and opaque digest bytes, original wire encoding and distinct codec/advance domains. Typed Rust admits the complete native reply; invalid replies return NativeBoundary without a fallback. FilePlannerJournalStoreV1 post-write readback and DurablePlannerJournalV1::commit also check the complete returned head through the existing native CAS operation with proposed equal to current; Conflict maps to the original ForkDetected payload before local publication or anchor advancement. Under hia-native, atomic_replace delegates the temporary-file sync after write_all and before drop/rename through the borrowed-File fd_sync bridge; sync_parent delegates the opened parent directory after rename. The HIA policy and fixed platform adapter retain the descriptor, retry EINTR, and return success or the original terminal errno; the caller keeps the original io_error mapping. Complete non-native behavior is unchanged. The Anchor raw gate admits and links the platform component; real descriptor behavior and complete store execution are covered by their existing platform and owner gates. File locks, file open/read/write, atomic replacement, crash recovery, durable owner composition and production activation remain separate Rust responsibilities and execution obligations.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "tests": [
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
@@ -188,12 +596,168 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
           "symbol": "revocation_clears_selection_and_prevents_reselection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_native_tests.rs",
+          "symbol": "full_owned_state_round_trips_after_revocation"
+        },
+        {
+          "path": "hia/tests/test_control_planner_journal_abi.py",
+          "symbol": "execute"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+          "symbol": "durable_owner_round_trips_file_store_and_anchor"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+          "symbol": "recovery_advances_an_anchor_only_along_the_exact_durable_chain"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+          "symbol": "recovery_rejects_a_journal_behind_the_anchor"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+          "symbol": "compare_and_commit_rejects_stale_writers"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "native_codec_preserves_full_width_heads"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "native_codec_and_advancement_keep_distinct_original_domains"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "native_compare_and_advance_preserves_conflict_priority_and_state"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "typed_boundary_rejects_every_corrupted_cas_reply_byte"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "typed_boundary_binds_the_complete_error_payload"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "typed_boundary_binds_all_encoded_sequence_and_digest_bytes"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "typed_boundary_binds_decoded_head_and_corrupt_status_to_input_wire"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "typed_boundary_rejects_coherent_cas_success_and_error_forgeries"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+          "symbol": "typed_boundary_rejects_coherent_validate_status_changes"
+        },
+        {
+          "path": "hia/tests/test_control_journal_anchor_abi.py",
+          "symbol": "execute"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+          "symbol": "in_memory_store_compares_the_complete_head_before_changing_bytes"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+          "symbol": "file_store_rejects_stale_heads_before_replacing_journal_or_backup"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+          "symbol": "file_anchor_preserves_conflict_priority_and_the_durable_head"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+          "symbol": "file_store_reports_busy_before_reading_an_invalid_journal"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_keeps_local_state_and_anchor_when_store_fails"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_checks_full_sequence_and_digest_before_local_publication"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_advances_the_anchor_after_accepting_the_exact_receipt"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+          "symbol": "durable_commit_retains_real_file_state_and_recovers_after_anchor_error"
+        },
+        {
+          "path": "hia/tests/test_fd_sync_abi.py",
+          "symbol": "real_descriptors"
+        },
+        {
+          "path": "hia/tests/test_fd_sync_abi.py",
+          "symbol": "injected_archive"
         }
       ],
-      "designOperation": "PlannerJournalV1",
+      "sourceBlob": "7dec655ff77b4231e0f547774fc1d95766197748"
+    },
+    {
+      "authority": "deny_all",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/state_apply_native.rs",
+          "symbol": "apply"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/control_state_apply.rs",
+          "symbol": "control_state_apply"
+        },
+        {
+          "path": "hia/control_state_apply.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "designOperation": "apply",
+      "inputs": [
+        "ControlState",
+        "ControlIntent"
+      ],
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
-      "sourcePathExists": true
+      "nativeSymbol": "codex_hepta_control_plane::apply",
+      "nonClaim": "Desired control-state changes issue no capability or external effect. Public native API wiring does not prove a downstream product invocation.",
+      "operation": "apply",
+      "outputs": [
+        "Result<(ControlState,ControlReceipt),Error>"
+      ],
+      "sourcePath": "codex-rs/hepta-control-plane/src/lib.rs",
+      "sourcePathExists": true,
+      "sourceSemantics": "The existing public apply entry delegates the complete state operation under hia-native. HIA retains the seven original first-error checks, all five permitted mode/action transitions, checked full-u64 revision increment, unchanged epoch/configuration, complete original operation ID, and the entire next state and deny-all receipt. HIA computes the original 103-byte canonical state preimage and its complete standard SHA256 digest with four byte-identical existing HIA helpers. Typed Rust verifies the full request echo, original outcome constraints, returned transition, inverse revision relation, all state/receipt fields and zero authority before publication. An independent existing Digest32 check rejects digest pollution; its value never replaces the native digest. Default apply, transition and digest_state functions and all four original tests remain byte-identical after exact feature-wrapper projection. The frozen original whole types, functions and primitive sources produce every expected differential result. Public desired-state API availability and feature forwarding do not establish a downstream product call, hardware action, authority issuance, durable writer, whole Control migration, activation or release. The five planner native slices and their authentication, clock, journal and publication boundaries remain unchanged.",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "quarantine_updates_desired_state_without_effect_authority"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "stale_revision_is_rejected"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "stale_epoch_is_rejected"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+          "symbol": "invalid_transition_is_rejected"
+        },
+        "codex-rs/hepta-control-plane/src/state_apply_native_tests.rs",
+        "hia/tests/test_control_state_apply_abi.py",
+        "hia/tests/fixtures/control_state_apply/manifest.json"
+      ],
+      "sourceBlob": "70c6783dd8720838503529f7661e14ffc16b9717"
     }
   ],
   "canonicalDomainContracts": [
@@ -206,7 +770,12 @@
     "NduPlanEvaluationV1",
     "FeasiblePlanReceiptV1",
     "GrantRequestSetV1",
-    "PlannerJournalEntryV1"
+    "PlannerJournalEntryV1",
+    "ControlState",
+    "ControlIntent",
+    "ControlReceipt",
+    "ControlMode",
+    "ControlAction"
   ],
   "completion": {
     "specification": "complete",
@@ -240,16 +809,562 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "5187c4d3cd8aa987827c59ee2df6d3182062a0f8",
-    "tree": "3e133c4b19eaf6a997f874796f2d8add7d2562bf"
+    "commit": "c77944f836520481e68d296c1e612c767e1be812",
+    "tree": "e58d69059919f38dc59eae902109566abd7efdca"
   },
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
+    "Migrate the remaining snapshot authentication decisions, trusted-clock and authenticated-owner admission, opaque NDU owner computation, grant issuance and journal file-store ownership. All seven private planner canonical digest helpers now have complete opt-in native delegations, including the dedicated large-slice Candidate profile; their raw typed transport and private-workspace validation remain Rust dependencies. Snapshot collection, prepare_plan, NDU projection, finalization, grant-request and desired-state apply native delegations do not close the control.runtime owner. Exact-source execution and owner/store composition remain separate gates; public apply availability does not establish downstream product invocation.",
+    "Anchor codec, advance validation, complete store/anchor Conflict checks, file readback head admission and durable commit receipt admission have opt-in native delegation. Temporary-file and parent-directory sync now route under hia-native through the existing fd_sync platform component, with original ordering and errno mapping. File locks, file open/read/write, atomic replacement, crash recovery, native-only owner composition and production activation remain separate Rust responsibilities and unqualified on this joint source; the new sync integration requires the original real-descriptor platform gate and complete owner execution on the final joint source."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
     "product execution and target-host qualification",
     "operator acceptance, canary, promotion and release"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-control-plane",
+    "codex-rs/hepta-control-plane/src/candidate_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/finalize_admission.rs",
+    "codex-rs/hepta-control-plane/src/finalize_native.rs",
+    "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/grant_request_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/grant_request_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/grant_requests_native.rs",
+    "codex-rs/hepta-control-plane/src/grant_requests_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/journal_anchor_native.rs",
+    "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/lib.rs",
+    "codex-rs/hepta-control-plane/src/lib_tests.rs",
+    "codex-rs/hepta-control-plane/src/ndu_binding_admission.rs",
+    "codex-rs/hepta-control-plane/src/ndu_binding_native.rs",
+    "codex-rs/hepta-control-plane/src/ndu_binding_tests.rs",
+    "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/owner_set_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/owner_set_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/plan_receipt_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/plan_receipt_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_native.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_native.rs",
+    "codex-rs/hepta-control-plane/src/planner_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_tests.rs",
+    "codex-rs/hepta-control-plane/src/prepared_plan_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs",
+    "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/snapshot_native.rs",
+    "codex-rs/hepta-control-plane/src/snapshot_native_tests.rs",
+    "codex-rs/hepta-control-plane/src/state_apply_native.rs",
+    "codex-rs/hepta-control-plane/src/state_apply_native_tests.rs",
+    "codex-rs/utils/hia-native/src/control_candidate_digest.rs",
+    "codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
+    "codex-rs/utils/hia-native/src/control_finalize.rs",
+    "codex-rs/utils/hia-native/src/control_grant_request_digest.rs",
+    "codex-rs/utils/hia-native/src/control_grant_requests.rs",
+    "codex-rs/utils/hia-native/src/control_journal_anchor.rs",
+    "codex-rs/utils/hia-native/src/control_ndu_binding.rs",
+    "codex-rs/utils/hia-native/src/control_ndu_evaluation_digest.rs",
+    "codex-rs/utils/hia-native/src/control_owner_set_digest.rs",
+    "codex-rs/utils/hia-native/src/control_plan_receipt_digest.rs",
+    "codex-rs/utils/hia-native/src/control_planner_journal.rs",
+    "codex-rs/utils/hia-native/src/control_prepare_plan.rs",
+    "codex-rs/utils/hia-native/src/control_prepared_plan_digest.rs",
+    "codex-rs/utils/hia-native/src/control_snapshot_digest.rs",
+    "codex-rs/utils/hia-native/src/control_state_apply.rs",
+    "codex-rs/utils/hia-native/src/fd_sync.rs",
+    "docs/modules/control.runtime/TECHNICAL.md",
+    "hia/control_candidate_digest.hepta",
+    "hia/control_collect_snapshot.hepta",
+    "hia/control_finalize.hepta",
+    "hia/control_grant_request_digest.hepta",
+    "hia/control_grant_requests.hepta",
+    "hia/control_journal_anchor.hepta",
+    "hia/control_ndu_binding.hepta",
+    "hia/control_ndu_evaluation_digest.hepta",
+    "hia/control_owner_set_digest.hepta",
+    "hia/control_plan_receipt_digest.hepta",
+    "hia/control_planner_journal.hepta",
+    "hia/control_prepare_plan.hepta",
+    "hia/control_prepared_plan_digest.hepta",
+    "hia/control_snapshot_digest.hepta",
+    "hia/control_state_apply.hepta",
+    "hia/fd_sync.hepta",
+    "hia/fd_sync_syscalls.S",
+    "hia/tests/fixtures/control_candidate_digest/manifest.json",
+    "hia/tests/fixtures/control_collect_snapshot/manifest.json",
+    "hia/tests/fixtures/control_finalize/manifest.json",
+    "hia/tests/fixtures/control_grant_requests/manifest.json",
+    "hia/tests/fixtures/control_grant_requests_digest/manifest.json",
+    "hia/tests/fixtures/control_ndu_binding/manifest.json",
+    "hia/tests/fixtures/control_ndu_evaluation_digest/manifest.json",
+    "hia/tests/fixtures/control_owner_set_digest/manifest.json",
+    "hia/tests/fixtures/control_plan_receipt_digest/manifest.json",
+    "hia/tests/fixtures/control_prepare_plan/manifest.json",
+    "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+    "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+    "hia/tests/fixtures/control_state_apply/manifest.json",
+    "hia/tests/test_control_candidate_digest_abi.py",
+    "hia/tests/test_control_collect_snapshot_abi.py",
+    "hia/tests/test_control_finalize_abi.py",
+    "hia/tests/test_control_grant_request_digest_abi.py",
+    "hia/tests/test_control_grant_requests_abi.py",
+    "hia/tests/test_control_journal_anchor_abi.py",
+    "hia/tests/test_control_ndu_binding_abi.py",
+    "hia/tests/test_control_ndu_evaluation_digest_abi.py",
+    "hia/tests/test_control_owner_set_digest_abi.py",
+    "hia/tests/test_control_plan_receipt_digest_abi.py",
+    "hia/tests/test_control_planner_journal_abi.py",
+    "hia/tests/test_control_prepare_plan_abi.py",
+    "hia/tests/test_control_prepared_plan_digest_abi.py",
+    "hia/tests/test_control_snapshot_digest_abi.py",
+    "hia/tests/test_control_state_apply_abi.py",
+    "hia/tests/test_fd_sync_abi.py"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-control-plane",
+      "object": "d99e56e693a8484d947f129b98205fdbf0034ef0"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/candidate_digest_native.rs",
+      "object": "f0066bb7e7dae9f906672db0a0de79842eec7978"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/candidate_digest_native_tests.rs",
+      "object": "2097124ac9f5f4ac3517bd27f51c0978e9fa2c8e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_admission.rs",
+      "object": "8a64b38509cd55d787abfe98c5f99d1b7981bdb6"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_native.rs",
+      "object": "d5ebdeb6bac6b7280d0c11dd41ad9a68aec897ee"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/finalize_native_tests.rs",
+      "object": "6ee6bd1b8f96bd1bf7be00e2d699a31a66ae1f0e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/grant_request_digest_native.rs",
+      "object": "b810de4330942628af9b40a01e9aa0e8b7ebda71"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/grant_request_digest_native_tests.rs",
+      "object": "a72f0986b9fe53e05a0fc1032a9660fe0d3f8fa0"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/grant_requests_native.rs",
+      "object": "eab90fa9e9782969aa69fdcf8b3d5912e9595bfd"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/grant_requests_native_tests.rs",
+      "object": "ec02a56a13d1d6b7de243341660961109327f75f"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/journal_anchor_native.rs",
+      "object": "3dd39c4edc4c5769c643af3378fb9739eb9ffb67"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/journal_anchor_native_tests.rs",
+      "object": "6ee0b67eb476359b8b413a4bdaf440b943939afb"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "object": "70c6783dd8720838503529f7661e14ffc16b9717"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib_tests.rs",
+      "object": "7fc0c8af8e34d917a97c9dfcee7baf2df877bf92"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/ndu_binding_admission.rs",
+      "object": "480ba91923aacb0f8da1c0983b66f7174139dd59"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/ndu_binding_native.rs",
+      "object": "fd73b47e805c43a880a7b1acf4887241d7524f40"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/ndu_binding_tests.rs",
+      "object": "8c99b3a23ec7db427adcc1b5441d41330f117da1"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native.rs",
+      "object": "9a2007475c061c523825f82cfff1e9f9535ae194"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/ndu_evaluation_digest_native_tests.rs",
+      "object": "caea4078b6b9b10584cc23d892217b6979045a4e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/owner_set_digest_native.rs",
+      "object": "d9000b77eefe864a8373e4ca94988a2decb154ea"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/owner_set_digest_native_tests.rs",
+      "object": "f540238e8c4afdf53def51c194fc2a63970db690"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/plan_receipt_digest_native.rs",
+      "object": "46f203f37b2da87125a47729c9fc9e8cacce1692"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/plan_receipt_digest_native_tests.rs",
+      "object": "4a40ffe224a3f26b0726d2e29ff61be528db5aa1"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "object": "ca74dac6d5d2cac471dd43c15ff7906a5466ea44"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal.rs",
+      "object": "7dec655ff77b4231e0f547774fc1d95766197748"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_durable_commit_tests.rs",
+      "object": "5dc27dd33305897b2c3633e2db95a599cc5a3c73"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_native.rs",
+      "object": "d753a4c1dfa05ec9cbf1a3090cffa17405272b8e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_native_tests.rs",
+      "object": "536ca7abd7dd8de0338d4c064cd0336fde9ec2f6"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store.rs",
+      "object": "087ecb95f42251744aca4f52a43a3bdaa989bc75"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_cas_tests.rs",
+      "object": "7b1fc0e4321ea1ec72fc179bc4d9ee13c4f30adc"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_store_tests.rs",
+      "object": "ea7187860fdcf436cbff04b2f9e4bbcf7b067a49"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+      "object": "1ceb026d14128abcabd0e5ac857ac6749d3a0a87"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native.rs",
+      "object": "c4cdab260513089fb9552be9bfd2b05943ed9e10"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_native_tests.rs",
+      "object": "d05ffc96400a1c980edbbd94404c0ee6c7394375"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "object": "b136175cc0b09041d54e0e0674f4c4db4ea604db"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+      "object": "3a7236dc33f68d079229ca4aded4db5a9fac18f2"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/prepared_plan_digest_native.rs",
+      "object": "5707c5e84fe494fb63f69576c8fc9baabe26fce6"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/prepared_plan_digest_native_tests.rs",
+      "object": "91d9fbb0c5d95431f272efc782c225f08c7eb8ba"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native.rs",
+      "object": "80a318258b62fbe7c119a0fee9847a58450c91ce"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_digest_native_tests.rs",
+      "object": "cb3abd4a2c6f407f126cd9de165cf40c50173a89"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native.rs",
+      "object": "c56263a2be1d29ff985a064ecc92285af93f4527"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native_tests.rs",
+      "object": "4b993f6c5d949b2ded8f3e2e5d8743d14a7d8599"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/state_apply_native.rs",
+      "object": "4b342760454595147fcbc334fed88c5fd54b3a30"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/state_apply_native_tests.rs",
+      "object": "2b38fbf13db157e7b7a6fce001c5e4e3b5381d56"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_candidate_digest.rs",
+      "object": "e235bcf7163f8cd2a914a3a00e9852bdd8ca8bc3"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
+      "object": "3ddec416c1a167ecbce341b89cfa9ea0758cc12b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_finalize.rs",
+      "object": "37563e339ceab814a8fe59c68a0836e88851a312"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_grant_request_digest.rs",
+      "object": "84009d294242c9bcd5fbacf5d32a625bab466ad7"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_grant_requests.rs",
+      "object": "57ca37ccd6ebb7c2059892f27dae9002c88c691d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_journal_anchor.rs",
+      "object": "9f20905878c5ad8d5794df24145e2a9ac52a6870"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_ndu_binding.rs",
+      "object": "d535f897b6d52edac4307a52b865b07976c595a1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_ndu_evaluation_digest.rs",
+      "object": "d748914a5848feab2eb055df9358597a6cd899cc"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_owner_set_digest.rs",
+      "object": "cdd57806b54d8babb625de4be731d4691349291e"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_plan_receipt_digest.rs",
+      "object": "01d65c0b7bfb1c1e7fdd2d6aa1e9c77b941b2eb9"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_planner_journal.rs",
+      "object": "5aa9ea64c19743fad4545c6de9d8ce36c6b98953"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_prepare_plan.rs",
+      "object": "85f69a32ea830ac83e57ebf7dde60f8f70d82b8d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_prepared_plan_digest.rs",
+      "object": "a216a830c3d1d51ceaabbd1f42ce5600a4895555"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_snapshot_digest.rs",
+      "object": "53c7a52a951e357e215639422425ae39f1e14678"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_state_apply.rs",
+      "object": "ad5af35617b499d1aec205e7954049d767857669"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/fd_sync.rs",
+      "object": "541f73f2138be72b4fde74fc0ef268681dce1996"
+    },
+    {
+      "path": "docs/modules/control.runtime/TECHNICAL.md",
+      "object": "97a38e4e3a9ece8b296ba98cebdca690bf5e2516"
+    },
+    {
+      "path": "hia/control_candidate_digest.hepta",
+      "object": "693d6b714aaf79dc486f0b3b03e641d68030f408"
+    },
+    {
+      "path": "hia/control_collect_snapshot.hepta",
+      "object": "78498f396d3f1590e0bc5bbabf94f21efe5cf7aa"
+    },
+    {
+      "path": "hia/control_finalize.hepta",
+      "object": "7bf2af4cd2a9d19627d1e913425db403ae2503c1"
+    },
+    {
+      "path": "hia/control_grant_request_digest.hepta",
+      "object": "da4b44bba79f39db4bd93f3ec28f456db72677b2"
+    },
+    {
+      "path": "hia/control_grant_requests.hepta",
+      "object": "29af406644a1f922befc8af14a9663616acf525a"
+    },
+    {
+      "path": "hia/control_journal_anchor.hepta",
+      "object": "fe61893f99e9f98a27d55c1748899a84b5060a6b"
+    },
+    {
+      "path": "hia/control_ndu_binding.hepta",
+      "object": "d79ed8ecd971f6c31c13c243d110b2d965169803"
+    },
+    {
+      "path": "hia/control_ndu_evaluation_digest.hepta",
+      "object": "1c39cae7599696e2479ddc8951b1e36829e8fab4"
+    },
+    {
+      "path": "hia/control_owner_set_digest.hepta",
+      "object": "b966e833c091390a8f9c47ba76a50dbab3c55389"
+    },
+    {
+      "path": "hia/control_plan_receipt_digest.hepta",
+      "object": "88af0dc92bff583bf8136dca2c4e6cbd886438c5"
+    },
+    {
+      "path": "hia/control_planner_journal.hepta",
+      "object": "d43014d5dea27a71615ca215f216c72eb83f1cc2"
+    },
+    {
+      "path": "hia/control_prepare_plan.hepta",
+      "object": "92115f23e6e4daf4a6158f01a46069f2edcb1cfe"
+    },
+    {
+      "path": "hia/control_prepared_plan_digest.hepta",
+      "object": "a8e054cc1c23b8367f64872e5647e6828c088546"
+    },
+    {
+      "path": "hia/control_snapshot_digest.hepta",
+      "object": "53e86dfffdd0756dea380e543447f55e7f69e34e"
+    },
+    {
+      "path": "hia/control_state_apply.hepta",
+      "object": "1b41705395d80e769a1f61d62b823849200ed35c"
+    },
+    {
+      "path": "hia/fd_sync.hepta",
+      "object": "0ef1eb8e8cdc4416ec1f3aa31754fc57b90eb26f"
+    },
+    {
+      "path": "hia/fd_sync_syscalls.S",
+      "object": "cf61e7a6c33fc0501e6ef862fa5d99cf067acb17"
+    },
+    {
+      "path": "hia/tests/fixtures/control_candidate_digest/manifest.json",
+      "object": "fa1b3b621e0aba25e9c3e6018ceb9f7154704124"
+    },
+    {
+      "path": "hia/tests/fixtures/control_collect_snapshot/manifest.json",
+      "object": "4d766c87e57d8209fe100df159611f2f3229e348"
+    },
+    {
+      "path": "hia/tests/fixtures/control_finalize/manifest.json",
+      "object": "7f252516e6bcfc3d3429cb5b3ac67d5c635b6c2d"
+    },
+    {
+      "path": "hia/tests/fixtures/control_grant_requests/manifest.json",
+      "object": "676cae63348e7fe772579b9addaa23322ca0e746"
+    },
+    {
+      "path": "hia/tests/fixtures/control_grant_requests_digest/manifest.json",
+      "object": "ce30d702cb12329ed011dc2eaf5dc32c07faade3"
+    },
+    {
+      "path": "hia/tests/fixtures/control_ndu_binding/manifest.json",
+      "object": "dfdd551a120055301160ca2c935ed8fcf7cd5011"
+    },
+    {
+      "path": "hia/tests/fixtures/control_ndu_evaluation_digest/manifest.json",
+      "object": "b3b40be93721a0c2d1c99280f3855a3bdb614abd"
+    },
+    {
+      "path": "hia/tests/fixtures/control_owner_set_digest/manifest.json",
+      "object": "e7cccd990b9e67e70c0436973ea80301db5579ac"
+    },
+    {
+      "path": "hia/tests/fixtures/control_plan_receipt_digest/manifest.json",
+      "object": "e1289869d461c438034df2bfa6143a0b33d2dbb7"
+    },
+    {
+      "path": "hia/tests/fixtures/control_prepare_plan/manifest.json",
+      "object": "fc1ee307ad2f69211e058fdbff5d1f6dc8e4c373"
+    },
+    {
+      "path": "hia/tests/fixtures/control_prepared_plan_digest/manifest.json",
+      "object": "0f49d2460f572e9d27aca8cb9d46d1b52df20998"
+    },
+    {
+      "path": "hia/tests/fixtures/control_snapshot_digest/manifest.json",
+      "object": "cf5a063f917742d80731fca5a0b22eb910062fb9"
+    },
+    {
+      "path": "hia/tests/fixtures/control_state_apply/manifest.json",
+      "object": "3388f927367fd5fe486738726a0d803e7e1e0c09"
+    },
+    {
+      "path": "hia/tests/test_control_candidate_digest_abi.py",
+      "object": "5efa0774140c0ae2b453381d3e493107c6f24d12"
+    },
+    {
+      "path": "hia/tests/test_control_collect_snapshot_abi.py",
+      "object": "a246e2ea0ce48986a472431b6bad6fe36068112c"
+    },
+    {
+      "path": "hia/tests/test_control_finalize_abi.py",
+      "object": "b5c3165cb9768a9265208fbea3d26d0bc4953636"
+    },
+    {
+      "path": "hia/tests/test_control_grant_request_digest_abi.py",
+      "object": "8d98f37b0a7cf289ca13f4545db246f514ef6d76"
+    },
+    {
+      "path": "hia/tests/test_control_grant_requests_abi.py",
+      "object": "51bfbc43281a7b27e1cf0da821c14603e75b273f"
+    },
+    {
+      "path": "hia/tests/test_control_journal_anchor_abi.py",
+      "object": "b4bab10531835c43877defe08771efab8f46f6b7"
+    },
+    {
+      "path": "hia/tests/test_control_ndu_binding_abi.py",
+      "object": "9e4b8fb92303a5dc2b8575de53eef17a1dc59176"
+    },
+    {
+      "path": "hia/tests/test_control_ndu_evaluation_digest_abi.py",
+      "object": "283afd59df5d6dcd983f50484d4fb8cdbc1f674a"
+    },
+    {
+      "path": "hia/tests/test_control_owner_set_digest_abi.py",
+      "object": "ebd67815a52a4b582e30c3f6c5eeb9d5cf4236ad"
+    },
+    {
+      "path": "hia/tests/test_control_plan_receipt_digest_abi.py",
+      "object": "66de66b8817d06a1eea5d55d3941f699f3faf494"
+    },
+    {
+      "path": "hia/tests/test_control_planner_journal_abi.py",
+      "object": "7f4f25fc1890d83dd33e9db74f662537bc6953fb"
+    },
+    {
+      "path": "hia/tests/test_control_prepare_plan_abi.py",
+      "object": "f21b22d5a3cc6238275c102dffd720f529692cae"
+    },
+    {
+      "path": "hia/tests/test_control_prepared_plan_digest_abi.py",
+      "object": "058cb54c79e018e61487c452fa597dcd4ad9fe2b"
+    },
+    {
+      "path": "hia/tests/test_control_snapshot_digest_abi.py",
+      "object": "932a6468773b2a08c45ea7d846631f0271242d61"
+    },
+    {
+      "path": "hia/tests/test_control_state_apply_abi.py",
+      "object": "f75172957daf51f58c3ece22335ac77f22060ce6"
+    },
+    {
+      "path": "hia/tests/test_fd_sync_abi.py",
+      "object": "00dd1e6e7c5ddbcf47ae69bd48b8619f8c869324"
+    }
   ]
 }

@@ -18,6 +18,7 @@ pub(crate) struct CanonicalIntuitionAdmissionV2 {
     outcome: AgentdIntelligenceAdmittedOutcomeV1,
     policy_receipt: Option<AgentdIntuitionDecisionReceiptV2>,
     binding_digest: Option<Digest32>,
+    memory_turn: Option<crate::state::MemoryTurnAdmission>,
 }
 
 impl CanonicalIntuitionAdmissionV2 {
@@ -36,6 +37,9 @@ impl CanonicalIntuitionAdmissionV2 {
 
     pub(crate) fn disposition(&self) -> &'static str {
         match &self.outcome {
+            AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } if self.memory_turn.is_some() => {
+                "canonical_memory_turn_admitted"
+            }
             AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } => "canonical_ready",
             AgentdIntelligenceAdmittedOutcomeV1::Abstained => "canonical_abstained",
             AgentdIntelligenceAdmittedOutcomeV1::SlowPath => "canonical_slow_path",
@@ -48,6 +52,28 @@ impl CanonicalIntuitionAdmissionV2 {
 
     pub(crate) fn binding_digest(&self) -> Option<Digest32> {
         self.binding_digest
+    }
+
+    pub(crate) fn retain_memory_turn_admission(
+        &mut self,
+        turn: Option<crate::state::MemoryTurnAdmission>,
+    ) {
+        self.memory_turn = turn;
+    }
+
+    pub(crate) fn memory_turn_admission(&self) -> Option<&crate::state::MemoryTurnAdmission> {
+        self.memory_turn.as_ref()
+    }
+
+    pub(crate) fn retain_post_policy_failure(&self, source: AgentdError) -> AgentdError {
+        match &self.policy_receipt {
+            Some(receipt) => AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                receipt: receipt.clone(),
+                source: Box::new(source),
+            }
+            .into(),
+            None => source,
+        }
     }
 }
 
@@ -63,6 +89,7 @@ pub(crate) fn finish_canonical_admission(
             outcome,
             policy_receipt: None,
             binding_digest: None,
+            memory_turn: None,
         });
     };
     let bound = admission.and_then(|outcome| {
@@ -73,6 +100,7 @@ pub(crate) fn finish_canonical_admission(
             outcome,
             policy_receipt: Some(receipt),
             binding_digest: Some(digest),
+            memory_turn: None,
         }),
         Err(source) => Err(AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
             receipt,

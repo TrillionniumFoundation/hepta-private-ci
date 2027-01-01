@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.pred-continuous.conditional-roundoff-inequalities.v2",
+  "result": "pass",
+  "horizon": 64,
+  "exact_path_lower_exponent": -922,
+  "computed_state_lower_exponent": -923,
+  "additional_two_coefficient_product_lower_exponent": -940,
+  "conservative_division_lower_exponent": -942,
+  "factors_per_path_step": 6,
+  "unit_roundoff": "1/2^53",
+  "rows": [
+    {
+      "label": "direct_complement",
+      "per_factor_relative_error": "1/2^53",
+      "posterior_relative_error_upper": "85599e-18",
+      "positive_one_step_relative_error_upper": "86265e-18",
+      "accumulated_evidence_relative_error_upper": "50072e-18",
+      "covariance_absolute_error_envelope": "433543e-18"
+    },
+    {
+      "label": "baseline_subtraction",
+      "per_factor_relative_error": "146/2^53",
+      "posterior_relative_error_upper": "12449042e-18",
+      "positive_one_step_relative_error_upper": "12514101e-18",
+      "accumulated_evidence_relative_error_upper": "6231793e-18",
+      "covariance_absolute_error_envelope": "62572725e-18"
+    }
+  ],
+  "execution_scope": "exact rational inequality checks only",
+  "assumes_binary64_round_to_nearest": true,
+  "assumes_positive_fsum_relative_error_at_most": "2/2^53",
+  "assumes_signed_fsum_absolute_error_at_most": "2/2^53 times sum of absolute inputs",
+  "validates_runtime_fsum_implementation": false,
+  "model_calls": 0,
+  "hia_calls": 0,
+  "native_calls": 0
+}

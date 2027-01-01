@@ -1,0 +1,11 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct GrantRequestV1 {
+    pub operation_id: StableId,
+    pub candidate_id: StableId,
+    pub plan_digest: Digest32,
+    pub final_payload_digest: Digest32,
+    pub objective_digest: Digest32,
+    pub snapshot_digest: Digest32,
+    pub revocation_frontier_digest: Digest32,
+    pub expires_at_micros: u64,
+}

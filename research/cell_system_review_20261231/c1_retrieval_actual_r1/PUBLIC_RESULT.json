@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.shared-writer-ledger.r1.public-actual-result.v1",
+  "public_projection": true,
+  "status": "passed_selected_tests",
+  "original_host_and_account_paths_removed": true,
+  "pull_request_heads": {
+    "pr8921": "f011f614ad0b60f0bea0e71ac86bfcc0fab27747",
+    "pr8922": "efb0264b69a792a16ed1e86c64c652ae34dbe606"
+  },
+  "source_capsule_before_format": "909d55befa3c97c8cc1a45a9018b0123a6931295",
+  "protocol_blob": "d010c50e3ff6461337d6e95cd0ca200227205118",
+  "protocol_sha256": "367a1704976d498989299536777025db00724b5bf10ff550dce81570fe20d475",
+  "runner_sha256": "745c6138c2285a3e34fd5775e7f02878265703f7d595b74cf0c162309189efac",
+  "nextest": {
+    "run_id": "73d66a48-d773-449f-a56b-7b33accf4bcc",
+    "profile": "local",
+    "selected": 23,
+    "passed": 23,
+    "failed": 0,
+    "selected_skipped": 0,
+    "raw_summary_skipped": 444,
+    "raw_summary": "     Summary [   6.128s] 23 tests run: 23 passed, 444 skipped",
+    "elapsed_seconds": 6.128,
+    "retries": 0
+  },
+  "outer": {
+    "exit_code": 0,
+    "elapsed_seconds": 256.4937184168957,
+    "timed_out": false,
+    "output_complete": true,
+    "terminal_confirmed": true
+  },
+  "phases": [
+    {
+      "label": "copy_source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.9159686248749495,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "copy_cache",
+      "exit_code": 0,
+      "elapsed_seconds": 11.144911542069167,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "fmt",
+      "exit_code": 0,
+      "elapsed_seconds": 2.3534165830351412,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "test",
+      "exit_code": 0,
+      "elapsed_seconds": 233.44425425003283,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 55898,
+        "sha256": "ab93587b0bd3f104ce0615cd61a947c1d591f20ef0c18a7b10345d3425f28ee2"
+      }
+    }
+  ],
+  "source": {
+    "format_changed_paths": [
+      "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "codex-rs/hepta-agentd/src/config.rs",
+      "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+      "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_test_support.rs",
+      "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs"
+    ],
+    "parent_before_sha256": "fcd28949a6421f6f9e9828449bda91fdbb9b908ae586ee6b1003ebc3e282a5c4",
+    "parent_after_sha256": "fcd28949a6421f6f9e9828449bda91fdbb9b908ae586ee6b1003ebc3e282a5c4",
+    "parent_unchanged": true,
+    "only_allowed_formatter_changes": true,
+    "final_files": [
+      {
+        "bytes": 15773,
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "sha256": "6af703d81ee1cf34ced38e2972d5087c858b34247bbad84ccde08e91442c320e"
+      },
+      {
+        "bytes": 4212,
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+        "sha256": "b3ec4a496f96801b2cb6868c0aa7ebf7c8cdc4fa4b3d221c7a68be6ad5fe9265"
+      },
+      {
+        "bytes": 28476,
+        "path": "codex-rs/hepta-agentd/src/config.rs",
+        "sha256": "2083a001285957c01d5eff772036978e6c902047e1dd82a1b5f721a595486ef1"
+      },
+      {
+        "bytes": 8822,
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+        "sha256": "c64fdd6e20c6c49f84ec61b198a7b94cc60e4c0f65c5f829e063e77db67464c6"
+      },
+      {
+        "bytes": 7431,
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+        "sha256": "22d9cd46d2090e2952742b79bc06fec565a592b4eb83287da614e490239b9aad"
+      },
+      {
+        "bytes": 7417,
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_test_support.rs",
+        "sha256": "23376913cdf59fab65a8cde4337ef3003df40e1bdb1940318232caadcdb1a630"
+      },
+      {
+        "bytes": 14741,
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs",
+        "sha256": "80fbb32571131fb3f639bec091b4cf010383f4a4b079f4aa4582a3fc95c6a5c6"
+      },
+      {
+        "bytes": 18663,
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "sha256": "4a0a9b58be5eaec360273db4c1446f11f3ce8743f5430de9fe84bb07f3c7ad4c"
+      },
+      {
+        "bytes": 15343,
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+        "sha256": "f7891ac05f95dba27f189b9bd9d3be89439d4531703c00eebb8a0b7ce14685eb"
+      },
+      {
+        "bytes": 9634,
+        "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_tests.rs",
+        "sha256": "a8b4205678b353b999ca5328cedbb0f619a9c38927fcc561e123e55d2d5fbce8"
+      },
+      {
+        "bytes": 8460,
+        "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+        "sha256": "f314e52e1fa33727050f06f69337218669cd2a9b9b34f2710fbac0e10bac4379"
+      },
+      {
+        "bytes": 48585,
+        "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+        "sha256": "d4fd158d8638660665da219eead315c187acd5269fc0a35f57efc16634290b5b"
+      }
+    ],
+    "retained_overlay": "original Stage1 current_read module/export remains in two Ledger parents; this is a composed workspace qualification"
+  },
+  "original_artifact_hashes": {
+    "outer_terminal": {
+      "bytes": 11467,
+      "sha256": "e504890cdfdc369f86653b49403240b9a8362ad93eb615219defd1b14963e3b8"
+    },
+    "test_receipt": {
+      "bytes": 2540,
+      "sha256": "fa15d3dc1f69f8907c5181b49cd9c86ff86deee5de52bd4944f3a88f32c064bd"
+    },
+    "test_stderr": {
+      "bytes": 55898,
+      "sha256": "ab93587b0bd3f104ce0615cd61a947c1d591f20ef0c18a7b10345d3425f28ee2"
+    },
+    "junit": {
+      "bytes": 5837,
+      "sha256": "fb1c002ea0ef29607ab6251bf8ee646971569f590c46dc34a3c7fb7cdb1f8430",
+      "relative_path": "workspace/codex-rs/target/nextest/local/junit.xml"
+    }
+  },
+  "lint_status": "not_yet_executed",
+  "science_executions": 0,
+  "provider_executions": 0,
+  "qualification_attempts": 1,
+  "limits": [
+    "Not an unmodified clean PR checkout: two previously present current_read exports are retained.",
+    "Only the specified 23 tests were run; excluded 444 are not passing results.",
+    "Historical data readout does not close versioned wire ACK recovery, CLI activation, CURRENT lineage or observation decoder."
+  ]
+}

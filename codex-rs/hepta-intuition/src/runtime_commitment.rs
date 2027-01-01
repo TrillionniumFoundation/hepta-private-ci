@@ -133,6 +133,7 @@ pub fn canonical_scoring_commitment_digest_v1(
 /// Long-lived evaluator qualification payload. It binds the canonical profile,
 /// model/scorer lineage, frozen qualification datasets and accepted artifacts,
 /// but deliberately does not require a new evaluator signature for each request.
+#[cfg(not(feature = "hia-native"))]
 pub fn canonical_profile_qualification_payload_v1(
     profile: &CanonicalPolicyProfileV1,
 ) -> Result<Vec<u8>, RuntimeCommitmentError> {
@@ -148,6 +149,13 @@ pub fn canonical_profile_qualification_payload_v1(
     bytes.extend_from_slice(profile.calibration_artifact_digest.as_array());
     bytes.extend_from_slice(profile.ood_artifact_digest.as_array());
     Ok(bytes)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn canonical_profile_qualification_payload_v1(
+    profile: &CanonicalPolicyProfileV1,
+) -> Result<Vec<u8>, RuntimeCommitmentError> {
+    crate::profile_encoding_native::qualification_payload(profile)
 }
 
 fn validate_scoring(

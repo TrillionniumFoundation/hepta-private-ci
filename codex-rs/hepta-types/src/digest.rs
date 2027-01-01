@@ -12,18 +12,52 @@ use sha2::Sha256;
 #[derive(Clone, Copy, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct Digest32([u8; 32]);
 
+const DIGEST_BUFFER_BYTES: usize = 256;
+
 /// Incremental SHA-256 for producers whose exact byte stream arrives in parts.
-/// Retains only hash state; callers define framing and bound their own inputs.
-#[derive(Default)]
-pub struct Digest32Builder(Sha256);
+/// Uses a fixed buffer to batch small fragments; callers define framing and
+/// bound their own inputs.
+pub struct Digest32Builder {
+    hasher: Sha256,
+    buffer: [u8; DIGEST_BUFFER_BYTES],
+    buffered: usize,
+}
+
+impl Default for Digest32Builder {
+    fn default() -> Self {
+        Self {
+            hasher: Sha256::default(),
+            buffer: [0; DIGEST_BUFFER_BYTES],
+            buffered: 0,
+        }
+    }
+}
 
 impl Digest32Builder {
-    pub fn update(&mut self, bytes: &[u8]) {
-        self.0.update(bytes);
+    pub fn update(&mut self, mut bytes: &[u8]) {
+        if self.buffered != 0 {
+            let take = bytes.len().min(DIGEST_BUFFER_BYTES - self.buffered);
+            self.buffer[self.buffered..self.buffered + take].copy_from_slice(&bytes[..take]);
+            self.buffered += take;
+            bytes = &bytes[take..];
+            if self.buffered != DIGEST_BUFFER_BYTES {
+                return;
+            }
+            self.hasher.update(self.buffer.as_slice());
+            self.buffered = 0;
+        }
+        if bytes.len() >= DIGEST_BUFFER_BYTES {
+            let complete = bytes.len() - bytes.len() % DIGEST_BUFFER_BYTES;
+            self.hasher.update(&bytes[..complete]);
+            bytes = &bytes[complete..];
+        }
+        self.buffer[..bytes.len()].copy_from_slice(bytes);
+        self.buffered = bytes.len();
     }
 
-    pub fn finish(self) -> Digest32 {
-        Digest32::from_array(self.0.finalize().into())
+    pub fn finish(mut self) -> Digest32 {
+        self.hasher.update(&self.buffer[..self.buffered]);
+        Digest32::from_array(self.hasher.finalize().into())
     }
 }
 

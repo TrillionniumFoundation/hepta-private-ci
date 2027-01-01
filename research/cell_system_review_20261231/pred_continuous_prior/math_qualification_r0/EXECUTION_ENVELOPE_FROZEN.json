@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.continuous-prior-math.execution-envelope.r0",
+  "status": "authored_not_dispatched",
+  "scientific_source_identity_unchanged": true,
+  "sources": [
+    {
+      "name": "continuous_count.py",
+      "bytes": 8291,
+      "sha256": "a1344135ac643ed0848401b8934c26252e42ce8e18e5e2740a5f3d2a497d7c1f",
+      "git_blob": "f4500922c702a2963f15eef7a5fe35f4531f508b"
+    },
+    {
+      "name": "path_oracle.py",
+      "bytes": 3502,
+      "sha256": "79505c1bbb9efcf1a89b0eb07c7ebc4444cd5081696c0885cfdd2c6ddbf733c4",
+      "git_blob": "b0467cf8f3fe3fec81d66ab5b84384fda98e8367"
+    },
+    {
+      "name": "qualify_reference.py",
+      "bytes": 6309,
+      "sha256": "96d1b631a29814538f3089ffb543b196492b9bb26ac2c66e1ff5e8e331b0e268",
+      "git_blob": "b8ee085911afaa03ef10f4b4be3a285f907ad69d"
+    }
+  ],
+  "protocol_sha256": "e85af307b053e7adfab807f7e693f1dbbf538979ea39027725407d7a0fdbeaa4",
+  "protocol_bytes": 6304,
+  "runner_sha256": "20321bd5173038edb3abaf082ca6e924273b96d98ae9c9cb8ad26859d0ac7657",
+  "runner_bytes": 15454,
+  "payload_sha256": "c6506c8a3ee2acbfce38fe9f9930821643022e692c5ac998f596865934a82a43",
+  "payload_bytes": 25638,
+  "private_request_sha256": "35ccc602a954c0962282ae5f68d2ae7cec21c707bc2a2eeaf28a374450ab81cc",
+  "private_request_bytes": 43710,
+  "private_paths_omitted": true,
+  "required_runtime": {
+    "platform": "Linux x86_64",
+    "python_version": [
+      3,
+      14,
+      4
+    ],
+    "python_executable_bytes": 7477160,
+    "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "isolated_flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "source_directory_create_only": true,
+    "child_output_create_only": true,
+    "source_directory_contains_only_the_three_pinned_modules": true,
+    "no_site_or_external_packages": true,
+    "full_exit_stdout_stderr_and_partial_preserved": true,
+    "result_saved_before_final_deadline_check": true,
+    "outer_exit0_required": true,
+    "child_does_not_spawn": "The three frozen modules use no subprocess, fork, thread or external actor; this wrapper is limited to that reviewed child.",
+    "child_stdout_stderr": "Regular files, not pipes; the child inherits the h supervisor process group.",
+    "signal_handling": "SIGTERM/SIGINT set a flag; no asynchronous exception during Popen; the returned child handle is retained before bounded cleanup.",
+    "resource_timing": "Child timer excludes its final result write; child itself checks its deadline after that write. Outer custody checks include terminal write, then authoritative h exit 0 is required.",
+    "output_bound_scope": "Total 2 MiB is a monitored acceptance cap; per-file 2 MiB is a hard RLIMIT_FSIZE bound. Partial failure output is retained.",
+    "wrapper_cpu_limit_set_after_spawn": "The parent alone is lowered to 20/25 CPU seconds after Popen. The child retains sufficient inherited limits to install its frozen 100/105 CPU seconds.",
+    "saved_result_validation": "Independent enumeration of saved case IDs and counts without importing candidate modules; complete ordered 765 cases, 73686 comparisons, 196602 hidden path weights and 10 exact rejection names."
+  },
+  "bounds": {
+    "source_max_horizon": 64,
+    "shape_integer_range": [
+      1,
+      8
+    ],
+    "exact_fraction_bits": 1024,
+    "child_cpu_soft_seconds": 100,
+    "child_cpu_hard_seconds": 105,
+    "child_main_wall_seconds": 120,
+    "proposed_outer_seconds": 150,
+    "child_address_space_bytes": 536870912,
+    "proposed_total_output_cap_bytes": 2097152,
+    "automatic_retries": 0,
+    "outer_supervisor_seconds": 150,
+    "wrapper_guard_seconds": 140,
+    "wrapper_cpu_soft_seconds_after_spawn": 20,
+    "wrapper_cpu_hard_seconds_after_spawn": 25,
+    "wrapper_address_space_bytes": 805306368,
+    "per_file_hard_limit_bytes": 2097152,
+    "minimum_free_disk_bytes": 67108864,
+    "wrapper_poll_seconds": 0.05,
+    "known_child_terminate_grace_seconds": 2,
+    "known_child_kill_reap_seconds": 2,
+    "max_capsule_files": 32,
+    "max_capsule_directories": 8
+  },
+  "planned_counts": {
+    "prefix_cases": 765,
+    "enumeration_forward_step_calls": 5379,
+    "total_forward_step_calls_entered": 5383,
+    "total_forward_step_calls_completed": 5380,
+    "rejected_forward_step_calls": 3,
+    "exact_hidden_path_weights": 196602,
+    "joint_and_scalar_comparisons": 73686,
+    "rejected_input_cases": 10
+  },
+  "automatic_retries": 0,
+  "actual_dispatches": 0,
+  "actual_numerical_qualification": 0,
+  "remaining_gate": "Root review and explicit authorization of this exact single request; authoritative h outer 0 plus complete raw custody after execution",
+  "cloud_provider_jobs": 0,
+  "random_data_generation": 0,
+  "model_training": 0,
+  "HIA_native_calls": 0,
+  "old_512_diagnostic_unknown_untouched": true
+}

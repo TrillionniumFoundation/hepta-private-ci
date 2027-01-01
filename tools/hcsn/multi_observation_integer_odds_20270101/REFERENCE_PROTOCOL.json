@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.integer-odds-independent-protocol.v1",
+  "status_at_freeze": "not executed",
+  "candidate_source_read": false,
+  "candidate_numerical_calls": 0,
+  "oracle_numerical_calls": 0,
+  "stage": "Independent source and panel frozen before numerical qualification; root driver frozen separately.",
+  "reference_source": "independent_oracle.py",
+  "reference_sha256": "21b50cf9b7d13bb28f01adaa452775f6d115d074fda213b079719b12b9180e1e",
+  "cases_file": "CASES.json",
+  "cases_sha256": "aa107652a3fe1991c54e28f6115fe8659894c6b0a13f485405074d6c70f44f92",
+  "reference_api": "run_reference(task, limits=None, on_policy=None) -> exact JSON-compatible mapping; all optional limits can only decrease",
+  "execution_preference": "HeptaRuntime Colab CPU; no numerical invocation performed in this preparation stage",
+  "fixed_limits": {
+    "scan_radius": 32,
+    "max_interior_states": 9,
+    "max_channels": 3,
+    "max_step": 4,
+    "max_terminal_actions": 8,
+    "max_policies": 25000,
+    "input_bits": 32,
+    "fraction_bits": 8192,
+    "integer_bits": 16384,
+    "counted_work_units": 100000000
+  },
+  "counted_work_definition": "One unit per Arithmetic.integer/fraction call. Bounds and statistics concern explicit Bareiss integers and reduced Fraction results; Python Fraction internal GCD steps, JSON/hashing, comparisons, loop work and OS resources are not this counter.",
+  "temporary_arithmetic": "Fraction operations have bounded operands; their intermediate integer products are not separately instrumented. Reported maximum integer width covers explicit Bareiss and likelihood integer operations only.",
+  "expected": {
+    "cases": 18,
+    "policy_assignments_including_four_empty_policies": 21677,
+    "nonempty_dense_systems": 21673,
+    "policy_residual_equations": 186672,
+    "empty_interior_cases": 4,
+    "maximum_case_policies": 19683,
+    "maximum_interior_states": 9,
+    "claims_are_expected_not_observed": true
+  },
+  "independence": {
+    "candidate_imports": false,
+    "candidate_helpers_used": false,
+    "candidate_cache_used_for_reference": false,
+    "belief": "Independent two-hidden-state likelihood products from original integer grid.",
+    "domain": "Exhaustive [-32,32] scan with explicit endpoint-optimal-action tail bounds; refuse if either tail bound exceeds minimum cost.",
+    "optimal_value": "Enumerate every stop/channel stationary policy, solve each independent full policy system, take componentwise maxima, then check complete Bellman equations.",
+    "linear_algebra": "Row-denominator-cleared integer Bareiss elimination, exact-divisibility checks, rational back substitution, original-system exact residuals.",
+    "shared_foundations": "Same mathematical contract and Python standard-library Fraction; no claim of an independent arithmetic runtime."
+  },
+  "recording": {
+    "per_case": "Original task, fixed bounds, exact interior and saved indices, all rows/beliefs/Q/value/action/children, proved scan-tail bounds, counts, width maxima and exact residual completion.",
+    "policy_stream": "SHA-256 over each canonical ASCII ordinal/policy/A/b/x record plus LF in itertools.product lexicographic order. Source and task deterministically reconstruct the full stream.",
+    "matrices_saved_as_full_raw_files": false,
+    "optional_callback": "If root requests, on_policy receives a fresh JSON copy of every full policy record; that is a separate retention choice, not a second solve.",
+    "failure": "Root driver must retain completed cases, failed case, exception and source hashes. No automatic scientific retry or replacement of frozen cases."
+  },
+  "candidate_comparison_contract": [
+    "Compare full interior/saved-state/initial-row mapping and every row belief, Q, value, canonical action and child to oracle; allow only an explicit field-name adapter, no changed values.",
+    "All 18 fresh compiles must succeed inside the declared candidate profile or the qualification fails; no treating a refused in-profile fixed case as a passed scientific case.",
+    "Old baseline H/M must admit accepted_cost_edit and new_abstain without invoking a policy or linear solver; compare all saved rows with independent reference.",
+    "Old baseline H/M must refuse new_policy_required and expanded_envelope. Fresh compile of those already frozen cases must succeed and match the reference; refusal alone does not close reconstruction.",
+    "load_head, forward, observe and accepted edit paths must run with the candidate solver entry points disabled; counter zero alone is insufficient.",
+    "Exercise both observation signs on every stored row: selected-channel continuation returns the exact immutable child state; terminal rows refuse; wrong channel, wrong head/state and invalid signs refuse.",
+    "Retain parents and original serialized heads byte-for-byte; saved input rows and state identities must remain unchanged.",
+    "Corrupt H while preserving row mass, corrupt M, reorder cache state/boundary mappings, alter a saved Q and change the observation law; each must refuse at admission or edit.",
+    "Reject zero/negative costs, noncanonical ratios, bool-as-step, excessive state/iteration/arithmetic/output budgets and unsupported fields; freeze exact driver mutations and expected rejection classes before invoking."
+  ],
+  "excluded_claims": [
+    "arbitrary observation likelihoods without a common integer-odds base",
+    "dynamic hidden state",
+    "natural-task performance or same-objective capability gain",
+    "HIA/CoreVM/native owner qualification",
+    "cold-process persistence unless a distinct actual process test is added",
+    "all parameter domains",
+    "20-hour execution"
+  ]
+}

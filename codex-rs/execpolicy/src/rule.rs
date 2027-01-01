@@ -1,11 +1,14 @@
 use crate::decision::Decision;
 use crate::error::Error;
 use crate::error::Result;
+#[cfg(not(feature = "hia-native"))]
 use crate::policy::MatchOptions;
+#[cfg(not(feature = "hia-native"))]
 use crate::policy::Policy;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(not(feature = "hia-native"))]
 use shlex::try_join;
 use std::any::Any;
 use std::fmt::Debug;
@@ -19,6 +22,7 @@ pub enum PatternToken {
 }
 
 impl PatternToken {
+    #[cfg(not(feature = "hia-native"))]
     fn matches(&self, token: &str) -> bool {
         match self {
             Self::Single(expected) => expected == token,
@@ -43,6 +47,12 @@ pub struct PrefixPattern {
 }
 
 impl PrefixPattern {
+    #[cfg(feature = "hia-native")]
+    pub fn matches_prefix(&self, cmd: &[String]) -> Option<Vec<String>> {
+        crate::hia_native_prefix::matches_prefix(self, cmd)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn matches_prefix(&self, cmd: &[String]) -> Option<Vec<String>> {
         let pattern_length = self.rest.len() + 1;
         if cmd.len() < pattern_length || cmd[0] != self.first.as_ref() {
@@ -153,6 +163,12 @@ pub struct NetworkRule {
     pub justification: Option<String>,
 }
 
+#[cfg(feature = "hia-native")]
+pub(crate) fn normalize_network_rule_host(raw: &str) -> Result<String> {
+    crate::hia_native_network_host::normalize(raw)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn normalize_network_rule_host(raw: &str) -> Result<String> {
     let mut host = raw.trim();
     if host.is_empty() {
@@ -243,6 +259,7 @@ impl Rule for PrefixRule {
 }
 
 /// Count how many rules match each provided example and error if any example is unmatched.
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn validate_match_examples(
     policy: &Policy,
     rules: &[RuleRef],
@@ -279,6 +296,7 @@ pub(crate) fn validate_match_examples(
 }
 
 /// Ensure that no rule matches any provided negative example.
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn validate_not_match_examples(
     policy: &Policy,
     _rules: &[RuleRef],

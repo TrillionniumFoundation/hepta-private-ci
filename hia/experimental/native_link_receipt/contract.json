@@ -1,0 +1,71 @@
+{
+  "schema": "codex.hia.native-link-receipt-contract.v1",
+  "status": "component-contract",
+  "baseline": "2b248e64def040bc73deb4abd1e8c2f6b8149f2e",
+  "compiler": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "entry": "f0(source:readbuf,output:mutbuf,workspace:mutbuf)->u32",
+  "input": {
+    "byte_order": "little",
+    "header_bytes": 32,
+    "header_u64": [
+      "version=1",
+      "receipt_version=1..6",
+      "field_count=17..64",
+      "reserved=0"
+    ],
+    "field_u64": [
+      "key_bytes=1..64",
+      "value_bytes=1..1024"
+    ],
+    "field_payload": "key ASCII bytes immediately followed by value ASCII bytes",
+    "key": "[a-z][a-z0-9_]*; unique in the complete ordered field list",
+    "value": "nonempty printable ASCII 0x20..0x7e",
+    "bytes": "32..65536; no trailing bytes"
+  },
+  "output": {
+    "format": "codex.hia.static-link.v<version>\\n followed by each ordered key=value\\n",
+    "success": "returns exact emitted extent; all bytes beyond that extent remain unchanged",
+    "capacity": "0..65536 bytes",
+    "workspace_bytes": 0
+  },
+  "validation_order": [
+    "Outer input/output bounds and empty workspace",
+    "Header version, receipt version, field count and reserved zero",
+    "Every ordered field descriptor, extents, character constraints and uniqueness",
+    "Complete input exhaustion and bounded output extent",
+    "Output capacity after all input checks; no output writes on failure"
+  ],
+  "errors": {
+    "invalid_input": "0xffffffff",
+    "insufficient_output_capacity": "0xfffffffe"
+  },
+  "retained_host": [
+    "Immutable field capture and original static-link field selection",
+    "File I/O, allocation, process supervision and durable publication",
+    "Original source/object/archive/compiler/build-report admission and Cargo mutation refusals"
+  ],
+  "qualification": {
+    "independent_oracle": "Frozen hia/build.py::write_link_receipt at baseline",
+    "original_build_driver_sha256": "b30fe97a12990e1a93f1232c785d987c80b2a0a250ba14f5dd27982b64044534",
+    "observer": "Unchanged pinned tools.qualify_hia_selfhost.invoke and disposable child",
+    "per_call_cpu_seconds": 10,
+    "per_call_wall_seconds": 20,
+    "address_bytes": 268435456,
+    "stack_bytes": 8388608,
+    "file_bytes": 16777216,
+    "descriptors": 32,
+    "core_bytes": 0,
+    "core_dumpable": false,
+    "required": [
+      "Whole original receipt bytes",
+      "Malformed/duplicate/non-ASCII fields",
+      "No output mutation on error",
+      "Output tails unchanged",
+      "Selected source/compiler/object/image/observer custody",
+      "Actual original Cargo receipt admission and mutation refusals",
+      "Formal producer/validator selector and consumer route"
+    ]
+  },
+  "production_selected": false,
+  "whole_native_delivery_qualified": false
+}

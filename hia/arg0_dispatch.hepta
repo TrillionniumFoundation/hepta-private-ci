@@ -1,0 +1,179 @@
+hia-asm.v1 hepta.hia.program.v9 codex_arg0_dispatch
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  output_size:usize = buffer.len(output)
+  workspace_size:usize = buffer.len(workspace)
+  maximum_extent:usize = const() {"value":1048576}
+  header_extent:usize = const() {"value":16}
+  zero_extent:usize = const() {"value":0}
+  source_bounded:bool = compare.le(source_size,maximum_extent)
+  source_header:bool = compare.ge(source_size,header_extent)
+  source_valid:bool = bool.and(source_bounded,source_header)
+  output_bounded:bool = compare.le(output_size,maximum_extent)
+  workspace_empty:bool = compare.eq(workspace_size,zero_extent)
+  writable_valid:bool = bool.and(output_bounded,workspace_empty)
+  extents_valid:bool = bool.and(source_valid,writable_valid)
+  branch extents_valid header(source,output) invalid()
+block header(header_source:readbuf,header_output:mutbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  tags:u64 = buffer.load.u64.le(header_source,p0)
+  lengths:u64 = buffer.load.u64.le(header_source,p8)
+  mask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  version:u64 = bit.and(tags,mask)
+  flags:u64 = int.shr.checked(tags,shift)
+  name_length:u64 = bit.and(lengths,mask)
+  argument_length:u64 = int.shr.checked(lengths,shift)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  sixteen:u64 = const() {"value":16}
+  valid_version:bool = compare.eq(version,one)
+  valid_flags:bool = compare.le(flags,two)
+  payload_length:u64 = int.add.wrap(name_length,argument_length)
+  framed_length:u64 = int.add.wrap(sixteen,payload_length)
+  actual_extent:usize = buffer.len(header_source)
+  actual_length:u64 = int.cast(actual_extent) {"mode":"wrap"}
+  valid_length:bool = compare.eq(framed_length,actual_length)
+  valid_tags:bool = bool.and(valid_version,valid_flags)
+  valid_frame:bool = bool.and(valid_tags,valid_length)
+  branch valid_frame capacity(header_source,header_output,flags,name_length,argument_length) invalid()
+block capacity(capacity_source:readbuf,capacity_output:mutbuf,capacity_flags:u64,capacity_name:u64,capacity_argument:u64)
+  available:usize = buffer.len(capacity_output)
+  required:usize = const() {"value":8}
+  enough:bool = compare.ge(available,required)
+  branch enough dispatch(capacity_source,capacity_output,capacity_flags,capacity_name,capacity_argument) short()
+block dispatch(dispatch_source:readbuf,dispatch_output:mutbuf,dispatch_flags:u64,dispatch_name:u64,dispatch_argument:u64)
+  route:u64 = call(dispatch_source,dispatch_flags,dispatch_name,dispatch_argument) {"function":"classify"}
+  reply_shift:u64 = const() {"value":32}
+  reply_version:u64 = const() {"value":1}
+  reply_route:u64 = int.shl.checked(route,reply_shift)
+  reply:u64 = bit.or(reply_route,reply_version)
+  reply_offset:usize = const() {"value":0}
+  _ = buffer.store.u64.le(dispatch_output,reply_offset,reply)
+  written:u32 = const() {"value":8}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn classify(source:readbuf,flags:u64,name_length:u64,argument_length:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,flags:u64,name_length:u64,argument_length:u64)
+  name_offset:u64 = const() {"value":16}
+  argument_offset:u64 = int.add.wrap(name_offset,name_length)
+  execve_length:u64 = const() {"value":20}
+  execve_word0:u64 = const() {"value":8675390252319534947}
+  execve_word1:u64 = const() {"value":7021805805883515749}
+  execve_word2:u64 = const() {"value":1919250544}
+  execve_word3:u64 = const() {"value":0}
+  execve_matches:bool = call(source,name_offset,name_length,execve_length,execve_word0,execve_word1,execve_word2,execve_word3) {"function":"matches"}
+  sandbox_length:u64 = const() {"value":19}
+  sandbox_word0:u64 = const() {"value":7596496666587590499}
+  sandbox_word1:u64 = const() {"value":7236828798542968174}
+  sandbox_word2:u64 = const() {"value":7892834}
+  sandbox_word3:u64 = const() {"value":0}
+  sandbox_matches:bool = call(source,name_offset,name_length,sandbox_length,sandbox_word0,sandbox_word1,sandbox_word2,sandbox_word3) {"function":"matches"}
+  apply_length:u64 = const() {"value":11}
+  apply_word0:u64 = const() {"value":7021216794185592929}
+  apply_word1:u64 = const() {"value":6841204}
+  apply_word2:u64 = const() {"value":0}
+  apply_word3:u64 = const() {"value":0}
+  apply_matches:bool = call(source,name_offset,name_length,apply_length,apply_word0,apply_word1,apply_word2,apply_word3) {"function":"matches"}
+  apply_alias_length:u64 = const() {"value":10}
+  apply_alias_word0:u64 = const() {"value":8386107647953236065}
+  apply_alias_word1:u64 = const() {"value":26723}
+  apply_alias_word2:u64 = const() {"value":0}
+  apply_alias_word3:u64 = const() {"value":0}
+  apply_alias_matches:bool = call(source,name_offset,name_length,apply_alias_length,apply_alias_word0,apply_alias_word1,apply_alias_word2,apply_alias_word3) {"function":"matches"}
+  exec_helper_length:u64 = const() {"value":31}
+  exec_helper_word0:u64 = const() {"value":3276480210951941421}
+  exec_helper_word1:u64 = const() {"value":7002379856842225010}
+  exec_helper_word2:u64 = const() {"value":7162263158347818866}
+  exec_helper_word3:u64 = const() {"value":32199680874342445}
+  exec_helper_matches:bool = call(source,argument_offset,argument_length,exec_helper_length,exec_helper_word0,exec_helper_word1,exec_helper_word2,exec_helper_word3) {"function":"matches"}
+  fs_helper_length:u64 = const() {"value":24}
+  fs_helper_word0:u64 = const() {"value":3276480210951941421}
+  fs_helper_word1:u64 = const() {"value":7362667827031864690}
+  fs_helper_word2:u64 = const() {"value":8243118303831666035}
+  fs_helper_word3:u64 = const() {"value":0}
+  fs_helper_matches:bool = call(source,argument_offset,argument_length,fs_helper_length,fs_helper_word0,fs_helper_word1,fs_helper_word2,fs_helper_word3) {"function":"matches"}
+  windows_length:u64 = const() {"value":24}
+  windows_word0:u64 = const() {"value":8313976339542715693}
+  windows_word1:u64 = const() {"value":8320241313730098989}
+  windows_word2:u64 = const() {"value":8678263190454367021}
+  windows_word3:u64 = const() {"value":0}
+  windows_matches:bool = call(source,argument_offset,argument_length,windows_length,windows_word0,windows_word1,windows_word2,windows_word3) {"function":"matches"}
+  hidden_apply_length:u64 = const() {"value":26}
+  hidden_apply_word0:u64 = const() {"value":3276480210951941421}
+  hidden_apply_word1:u64 = const() {"value":7002379856842225010}
+  hidden_apply_word2:u64 = const() {"value":8386107321753563248}
+  hidden_apply_word3:u64 = const() {"value":26723}
+  hidden_apply_matches:bool = call(source,argument_offset,argument_length,hidden_apply_length,hidden_apply_word0,hidden_apply_word1,hidden_apply_word2,hidden_apply_word3) {"function":"matches"}
+  unix_flag:u64 = const() {"value":1}
+  windows_flag:u64 = const() {"value":2}
+  unix_platform:bool = compare.eq(flags,unix_flag)
+  windows_platform:bool = compare.eq(flags,windows_flag)
+  active_execve:bool = bool.and(unix_platform,execve_matches)
+  active_exec_helper:bool = bool.and(unix_platform,exec_helper_matches)
+  active_windows:bool = bool.and(windows_platform,windows_matches)
+  active_apply:bool = bool.or(apply_matches,apply_alias_matches)
+  route0:u64 = const() {"value":0}
+  route1:u64 = const() {"value":1}
+  route2:u64 = const() {"value":2}
+  route3:u64 = const() {"value":3}
+  route4:u64 = const() {"value":4}
+  route5:u64 = const() {"value":5}
+  route6:u64 = const() {"value":6}
+  route7:u64 = const() {"value":7}
+  selected0:u64 = select(hidden_apply_matches,route7,route0)
+  selected1:u64 = select(active_windows,route6,selected0)
+  selected2:u64 = select(fs_helper_matches,route5,selected1)
+  selected3:u64 = select(active_exec_helper,route4,selected2)
+  selected4:u64 = select(active_apply,route3,selected3)
+  selected5:u64 = select(sandbox_matches,route2,selected4)
+  selected6:u64 = select(active_execve,route1,selected5)
+  ret(selected6)
+end
+fn matches(source:readbuf,offset:u64,actual:u64,expected:u64,w0:u64,w1:u64,w2:u64,w3:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,offset:u64,actual:u64,expected:u64,w0:u64,w1:u64,w2:u64,w3:u64)
+  equal_length:bool = compare.eq(actual,expected)
+  zero:u64 = const() {"value":0}
+  branch equal_length loop(source,offset,expected,w0,w1,w2,w3,zero) no()
+block loop(loop_source:readbuf,loop_offset:u64,loop_length:u64,loop_w0:u64,loop_w1:u64,loop_w2:u64,loop_w3:u64,index:u64)
+  finished:bool = compare.eq(index,loop_length)
+  branch finished yes() byte(loop_source,loop_offset,loop_length,loop_w0,loop_w1,loop_w2,loop_w3,index)
+block byte(byte_source:readbuf,byte_offset:u64,byte_length:u64,byte_w0:u64,byte_w1:u64,byte_w2:u64,byte_w3:u64,byte_index:u64)
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  twenty_four:u64 = const() {"value":24}
+  seven:u64 = const() {"value":7}
+  byte_mask:u64 = const() {"value":255}
+  first_word:bool = compare.lt(byte_index,eight)
+  second_word:bool = compare.lt(byte_index,sixteen)
+  third_word:bool = compare.lt(byte_index,twenty_four)
+  high_word:u64 = select(third_word,byte_w2,byte_w3)
+  middle_word:u64 = select(second_word,byte_w1,high_word)
+  word:u64 = select(first_word,byte_w0,middle_word)
+  lane:u64 = bit.and(byte_index,seven)
+  shift:u64 = int.mul.wrap(lane,eight)
+  shifted:u64 = int.shr.checked(word,shift)
+  expected_byte:u64 = bit.and(shifted,byte_mask)
+  position:u64 = int.add.wrap(byte_offset,byte_index)
+  byte_position:usize = int.cast(position) {"mode":"wrap"}
+  actual_byte:u8 = buffer.load(byte_source,byte_position)
+  widened_byte:u64 = int.cast(actual_byte) {"mode":"wrap"}
+  equal_byte:bool = compare.eq(widened_byte,expected_byte)
+  one:u64 = const() {"value":1}
+  next_index:u64 = int.add.wrap(byte_index,one)
+  branch equal_byte loop(byte_source,byte_offset,byte_length,byte_w0,byte_w1,byte_w2,byte_w3,next_index) no()
+block yes()
+  matched:bool = const() {"value":true}
+  ret(matched)
+block no()
+  unmatched:bool = const() {"value":false}
+  ret(unmatched)
+end

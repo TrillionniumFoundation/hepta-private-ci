@@ -247,11 +247,11 @@ fn exact_program_owner_reopen_matches_continuous_and_deduplicates_operation() {
             .map(ProgramCellCheckpointV1::state_bits),
         Some(&[0, 1][..])
     );
-    let bytes = checked(std::fs::read(restarted.0.join(JOURNAL)));
+    let bytes = super::journal_bytes(&mut right);
     drop(right);
     let mut right = checked(open(&restarted, definition.clone()));
     assert_eq!(checked(right.snapshot(&scope("run1"))), snapshot);
-    assert_eq!(checked(std::fs::read(restarted.0.join(JOURNAL))), bytes);
+    assert_eq!(super::journal_bytes(&mut right), bytes);
     let replay = checked(enter_cell_step(
         &definition,
         &right,

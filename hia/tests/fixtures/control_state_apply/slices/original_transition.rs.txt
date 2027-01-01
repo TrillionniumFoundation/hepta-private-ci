@@ -1,0 +1,12 @@
+fn transition(mode: ControlMode, action: ControlAction) -> Result<ControlMode, Error> {
+    match (mode, action) {
+        (ControlMode::Ready, ControlAction::Quarantine) => Ok(ControlMode::Quarantined),
+        (ControlMode::Quarantined, ControlAction::BeginRecovery) => Ok(ControlMode::Recovering),
+        (ControlMode::Recovering, ControlAction::MarkReady) => Ok(ControlMode::Ready),
+        (ControlMode::Quarantined, ControlAction::RequestRollback)
+        | (ControlMode::Recovering, ControlAction::RequestRollback) => {
+            Ok(ControlMode::RollbackRequested)
+        }
+        _ => Err(Error::InvalidTransition),
+    }
+}

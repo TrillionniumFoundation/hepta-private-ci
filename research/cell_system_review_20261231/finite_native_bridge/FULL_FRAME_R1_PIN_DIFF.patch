@@ -1,0 +1,60 @@
+--- a/adapter.py
++++ b/adapter.py
+@@ -6,6 +6,7 @@
+ import os
+ from pathlib import Path
+ import platform
++import resource
+ import subprocess
+ import sys
+ import tempfile
+@@ -77,10 +78,46 @@
+     write_bytes(path, canonical(value)+b"\n")
+ 
+ 
++PIN_READ_LIMIT = 16384
++PIN_TIMEOUT_SECONDS = 10
++PIN_REAP_SECONDS = 2
++
++
++def _bounded_git(hepta, arguments):
++    """Bound each read-only git child; keep it in the original supervisor group."""
++    def child_limit():
++        resource.setrlimit(resource.RLIMIT_FSIZE, (PIN_READ_LIMIT,) * 2)
++
++    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
++        process = subprocess.Popen(["git", "-c", "core.fsmonitor=false", "-C", str(hepta),
++            *arguments], stdout=stdout, stderr=stderr, preexec_fn=child_limit)
++        try:
++            code = process.wait(timeout=PIN_TIMEOUT_SECONDS)
++        except BaseException as error:
++            try:
++                process.kill()
++            except ProcessLookupError:
++                pass
++            except BaseException as cleanup:
++                error.add_note("git child kill also failed: " + repr(cleanup))
++            try:
++                process.wait(timeout=PIN_REAP_SECONDS)
++            except BaseException as cleanup:
++                error.add_note("git child reap unresolved: " + repr(cleanup))
++            raise
++        stdout.seek(0)
++        stderr.seek(0)
++        output, errors = stdout.read(PIN_READ_LIMIT + 1), stderr.read(PIN_READ_LIMIT + 1)
++    if code != 0 or len(output) > PIN_READ_LIMIT or len(errors) > PIN_READ_LIMIT:
++        raise RuntimeError("bounded git source check failed: code=" + str(code))
++    if errors:
++        raise RuntimeError("bounded git source check wrote stderr")
++    return output.decode("utf-8")
++
++
+ def pin(hepta):
+-    actual = subprocess.check_output(["git", "-C", str(hepta), "rev-parse", "HEAD"], text=True).strip()
+-    dirty = subprocess.check_output(["git", "-C", str(hepta), "status",
+-        "--porcelain", "--untracked-files=no"], text=True)
++    actual = _bounded_git(hepta, ["rev-parse", "HEAD"]).strip()
++    dirty = _bounded_git(hepta, ["status", "--porcelain", "--untracked-files=no"])
+     if actual != PIN or dirty:
+         raise ValueError("exact unchanged Hepta pin required")
+ 

@@ -1,0 +1,44 @@
+{
+  "acceptance": {
+    "normalized_original_coordinate_gradient_l2": 1e-08,
+    "quadratic_gap_over_max_1_Jridge": 1e-09
+  },
+  "cpu_seconds_per_arm": 120.0,
+  "fixed_secondary": "Preconditioned conjugate-gradient from zero on same gradient/Hessian, <=512 iterations, normalized residual 1e-12, <=120 CPU sec; independently checks the same quadratic optimum, no test scoring",
+  "inputs": [
+    "train.npz",
+    "split.npz",
+    "FIT_DEV.json",
+    "PARITY.json",
+    "trained_raw.hcsnq",
+    "trained_anchored_folded.hcsnq",
+    "*.dev_features.npy"
+  ],
+  "labels": "fit rows only in optimizer; development used for reporting, no selection",
+  "method": "L-BFGS-B, unconstrained full-batch analytic gradient, delta starts zero; diagonal Hessian scaling from fit features only",
+  "new_candidates": "6 L-BFGS-B and 6 CG fit/dev-only controls. No replacing original 14 arms.",
+  "no_test_reopening_or_new_test_scores": true,
+  "objective": "Exactly original J(delta), same previously selected lambda per checkpoint/mask",
+  "options": {
+    "ftol": 1e-15,
+    "gtol": 1e-10,
+    "maxcor": 40,
+    "maxfun": 50000,
+    "maxiter": 20000,
+    "maxls": 50
+  },
+  "original_14_test_arms_unchanged": true,
+  "phase": "POST_TEST_FIT_DEV_ONLY",
+  "preconditioner": "delta=diag(1/sqrt(diag(H)))*u, u starts zero; objective and original-coordinate ridge penalty unchanged",
+  "prior_primary_protocol_sha256": "794e4d283096fbde735cd9883389e820a5a49979d7b509f3eff144542849d041",
+  "prior_test_has_been_evaluated": true,
+  "quadratic_gap": "0.5*sum((delta-delta_ridge)*(H@(delta-delta_ridge))); evaluated stably, no residual constant cancellation",
+  "resource": "rog 1 CPU, nice10,1GiB; measured feature and optimizer times",
+  "runtime": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "schema": "hcsn.fixed-body.posttest-convergence.v1",
+  "scope": "Resolve incomplete fixed-step Adam convergence on the already specified quadratic; cannot claim a new blind test",
+  "source_sha256": "850797d67985d6412d0c4fc827661491f56025cc3e9b937359fcdc7d1f77f082"
+}

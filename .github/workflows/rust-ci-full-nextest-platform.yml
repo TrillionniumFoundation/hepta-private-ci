@@ -74,6 +74,15 @@ jobs:
       NEXTEST_ARCHIVE_FILE: nextest-${{ inputs.artifact_id }}.tar.zst
       TEST_HELPERS_ARTIFACT: nextest-test-helpers-${{ inputs.artifact_id }}
     steps:
+      - name: Enable Windows Git long paths
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          "GIT_CONFIG_COUNT=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_KEY_0=core.longpaths" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_VALUE_0=true" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -310,6 +319,15 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
+      - name: Enable Windows Git long paths
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          "GIT_CONFIG_COUNT=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_KEY_0=core.longpaths" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_VALUE_0=true" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false

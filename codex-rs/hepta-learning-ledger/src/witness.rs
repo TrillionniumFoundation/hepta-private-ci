@@ -6,9 +6,11 @@
 //! the ledger file it is meant to protect.
 
 use std::fs::File;
+#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
+#[cfg(test)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -21,6 +23,11 @@ const MAGIC: &[u8; 8] = b"HEPTLW01";
 const HEADER: usize = 72;
 const FRAME: usize = 88;
 const NO_SEGMENT: u64 = u64::MAX;
+// Historical admission has the original durable byte budget. Keep only this
+// bounded prefix of successfully acknowledged witness frames. Reaching the
+// budget does not alter original append/recovery behavior: a later historical
+// proof not retained here fails closed; the exact current frontier remains valid.
+const MAX_HISTORY_FRONTIERS: usize = (crate::durable::MAX_BYTES as usize) / FRAME;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct LedgerWitnessFrontier {
@@ -48,8 +55,12 @@ pub struct LedgerWitnessStore {
     file: LockedFile,
     binding: Digest32,
     frontier: LedgerWitnessFrontier,
+    acknowledged_history: Vec<LedgerWitnessFrontier>,
     length: u64,
+    history_digest: Digest32,
     poisoned: bool,
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
+    qualification_append_file: Option<File>,
 }
 
 impl LedgerWitnessStore {
@@ -64,21 +75,34 @@ impl LedgerWitnessStore {
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
         file.seek(SeekFrom::Start(0))?;
-        file.write_all(&header)
+        crate::durable_io::write_all(&mut file, &header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         Ok(Self {
             file,
             binding,
             frontier: LedgerWitnessFrontier::empty(),
+            acknowledged_history: vec![LedgerWitnessFrontier::empty()],
             length: HEADER as u64,
+            history_digest: Digest32::of_bytes(&header),
             poisoned: false,
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
+            qualification_append_file: None,
         })
     }
 
     /// Recover the independently retained witness. Only an incomplete final
-    /// frame can be truncated; complete invalid history is corruption.
+    /// frame can be truncated; complete invalid history is corruption. Sync
+    /// recovered bytes before exposing a frontier, even without truncation.
     pub fn recover(file: File, binding: Digest32) -> Result<Self, DurableLedgerError> {
+        Self::recover_with_sync(file, binding, File::sync_all)
+    }
+
+    fn recover_with_sync(
+        file: File,
+        binding: Digest32,
+        sync_all: impl FnOnce(&File) -> std::io::Result<()>,
+    ) -> Result<Self, DurableLedgerError> {
         validate_binding(binding)?;
         let mut file = LockedFile::acquire(file)?;
         let length = file.metadata()?.len();
@@ -87,7 +111,7 @@ impl LedgerWitnessStore {
         }
         file.seek(SeekFrom::Start(0))?;
         let mut header = [0_u8; HEADER];
-        file.read_exact(&mut header)?;
+        crate::durable_io::read_exact(&mut file, &mut header)?;
         if &header[..8] != MAGIC
             || &header[8..40] != binding.as_array()
             || Digest32::of_bytes(&header[..40]).as_array() != &header[40..]
@@ -97,29 +121,37 @@ impl LedgerWitnessStore {
 
         let mut cursor = HEADER as u64;
         let mut frontier = LedgerWitnessFrontier::empty();
+        let mut acknowledged_history = vec![frontier];
+        let mut history_digest = Digest32::of_bytes(&header);
         while length - cursor >= FRAME as u64 {
             let mut frame = [0_u8; FRAME];
-            file.read_exact(&mut frame)?;
+            crate::durable_io::read_exact(&mut file, &mut frame)?;
             if Digest32::of_bytes(&frame[..FRAME - 32]).as_array() != &frame[FRAME - 32..] {
                 return Err(DurableLedgerError::Corrupt);
             }
             let next = decode_frontier(&frame[..FRAME - 32])?;
             validate_advance(frontier, next)?;
             frontier = next;
+            retain_frontier(&mut acknowledged_history, next);
+            history_digest = extend_history_digest(history_digest, &frame);
             cursor += FRAME as u64;
         }
         if cursor != length {
             file.set_len(cursor)
-                .and_then(|()| file.sync_all())
                 .map_err(|_| DurableLedgerError::Indeterminate)?;
         }
+        sync_all(&file).map_err(|_| DurableLedgerError::Indeterminate)?;
         file.seek(SeekFrom::Start(cursor))?;
         Ok(Self {
             file,
             binding,
             frontier,
+            acknowledged_history,
             length: cursor,
+            history_digest,
             poisoned: false,
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
+            qualification_append_file: None,
         })
     }
 
@@ -136,8 +168,20 @@ impl LedgerWitnessStore {
         }
     }
 
-    #[cfg(test)]
-    pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+    /// Read-only membership in frontiers recovered and synced by this handle,
+    /// or published only after a successful append sync. Full equality preserves
+    /// distinct sealed/open transitions at the same record sequence. No disk
+    /// scan, witness repair, or inference from the causal ledger occurs here.
+    pub(crate) fn has_acknowledged_frontier(
+        &self,
+        frontier: LedgerWitnessFrontier,
+    ) -> Result<bool, DurableLedgerError> {
+        let current = self.frontier()?;
+        Ok(frontier == current || self.acknowledged_history.contains(&frontier))
+    }
+
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
+    pub(crate) fn bytes_for_test(&self) -> std::io::Result<Vec<u8>> {
         self.file.bytes_for_test()
     }
 
@@ -160,17 +204,35 @@ impl LedgerWitnessStore {
         validate_advance(expected, next)?;
         let frame = encode_frontier(next)?;
         self.poisoned = true;
-        if self.file.seek(SeekFrom::End(0))? != self.length {
+        let file: &mut File = &mut self.file;
+        #[cfg(any(test, feature = "qualification-legacy-write"))]
+        let file = self.qualification_append_file.as_mut().unwrap_or(file);
+        if file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.file
-            .write_all(&frame)
-            .and_then(|()| self.file.sync_all())
+        crate::durable_io::write_all(file, &frame)
+            .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += frame.len() as u64;
+        self.history_digest = extend_history_digest(self.history_digest, &frame);
         self.frontier = next;
+        retain_frontier(&mut self.acknowledged_history, next);
         self.poisoned = false;
         Ok(next)
+    }
+}
+
+fn extend_history_digest(previous: Digest32, frame: &[u8]) -> Digest32 {
+    Digest32::of_parts(&[
+        b"hepta.learning-witness.original-history.v1\0",
+        previous.as_array(),
+        frame,
+    ])
+}
+
+fn retain_frontier(history: &mut Vec<LedgerWitnessFrontier>, frontier: LedgerWitnessFrontier) {
+    if history.len() < MAX_HISTORY_FRONTIERS {
+        history.push(frontier);
     }
 }
 
@@ -284,3 +346,14 @@ fn decode_frontier(bytes: &[u8]) -> Result<LedgerWitnessFrontier, DurableLedgerE
 #[cfg(test)]
 #[path = "witness_tests.rs"]
 mod tests;
+
+#[cfg(feature = "qualification-legacy-write")]
+#[path = "witness_qualification.rs"]
+mod qualification;
+
+#[path = "witness_current.rs"]
+mod current;
+
+#[cfg(test)]
+#[path = "witness_current_tests.rs"]
+mod current_tests;
