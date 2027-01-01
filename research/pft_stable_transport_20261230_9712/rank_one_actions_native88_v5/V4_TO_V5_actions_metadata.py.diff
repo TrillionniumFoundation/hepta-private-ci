@@ -1,0 +1,21 @@
+--- V4/actions_metadata.py
++++ V5/actions_metadata.py
+@@ -179,8 +179,16 @@
+         members = z.infolist()
+         need(len(members) <= 10000, "BOOTSTRAP_MEMBERS")
+         items = [x for x in members if x.filename.endswith(".dist-info/METADATA")]
+-        need(len(items) == 1 and items[0].file_size <= 1 << 20, "BOOTSTRAP_METADATA")
+-        pmsg = msg(z.read(items[0]))
++        roots = [x for x in items if x.filename.count("/") == 1 and
++                 len(x.filename.split("/", 1)[0]) > len(".dist-info")]
++        selection = {"all_dist_info_metadata_paths": [x.filename for x in items],
++                     "root_dist_info_metadata_paths": [x.filename for x in roots],
++                     "nested_dist_info_metadata_count": len(items) - len(roots),
++                     "metadata_path_inventory_complete": True}
++        RESULT["bootstrap_metadata_selection"] = selection
++        need(len(roots) == 1 and 0 < roots[0].file_size <= 1 << 20, "BOOTSTRAP_METADATA")
++        selection["selected_metadata_path"] = roots[0].filename
++        pmsg = msg(z.read(roots[0]))
+         need(norm(str(pmsg["Name"])) == "pip", "BOOTSTRAP_NAME")
+         RESULT["bootstrap_pip"] = {"basename": bootstrap.name, **bp, "version": str(pmsg["Version"]),
+                                   "scope": "executed directly from the pinned official CPython source wheel"}

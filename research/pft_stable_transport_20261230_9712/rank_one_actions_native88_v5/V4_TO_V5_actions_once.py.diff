@@ -1,0 +1,59 @@
+--- V4/actions_once.py
++++ V5/actions_once.py
+@@ -21,7 +21,7 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-rankone-actions-native88-v4"
++NAMESPACE = "pft971240-rankone-actions-native88-v5"
+ LOCK_SHA = "49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059"
+ LOCK_BYTES = 69357
+ SCIENCE_FREEZE_SHA = "3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"
+@@ -33,7 +33,7 @@
+ TASK_DISK_CAP = 4 << 30
+ PIP_BOOT = ("import runpy,sys;w=sys.argv.pop(1);sys.path.insert(0,w);"
+             "runpy.run_module('pip',run_name='__main__')")
+-RESULT = {"schema": "pft.rankone.actions-native88.owner.v4", "completed": False,
++RESULT = {"schema": "pft.rankone.actions-native88.owner.v5", "completed": False,
+           "scientific_completed": False, "scientific_gates_passed": False, "errors": [],
+           "phases": [], "io": {}, "automatic_retry": False, "provider": "github_actions",
+           "normal_hepta_compute_request": False, "old_cloud_request_replayed": False,
+@@ -628,7 +628,7 @@
+         ar, ap = read(Path(args.admission), 65536)
+         need(ap["sha256"] == args.admission_sha256, "ADMISSION_PIN")
+         admission = parse(ar)
+-        need(admission["schema"] == "pft.rankone.actions-native88.admission.v4" and
++        need(admission["schema"] == "pft.rankone.actions-native88.admission.v5" and
+              admission["root_admitted"] is True and admission["namespace"] == NAMESPACE and
+              admission["repository"] == REPOSITORY and admission["ref"] == REF and
+              admission["source_freeze_sha256"] == args.freeze_sha256, "ROOT_ADMISSION")
+@@ -637,10 +637,10 @@
+         need(event["before"] == admission["expected_before"] and event["after"] == head and
+              event["ref"] == REF and event["deleted"] is False, "FRESH_PUSH_BINDING")
+         RESULT.update(admission_identity=ap, push_event_identity=ep)
+-        fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V4.json", 65536)
++        fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V5.json", 65536)
+         need(fp["sha256"] == args.freeze_sha256, "ACTIONS_FREEZE_PIN")
+         freeze = parse(fr)
+-        need(freeze["schema"] == "pft.rankone.actions-native88.source-freeze.v4" and
++        need(freeze["schema"] == "pft.rankone.actions-native88.source-freeze.v5" and
+              len(freeze["files"]) == 24, "ACTIONS_FREEZE_SCHEMA")
+         source_before = source_check(freeze, time.monotonic() + 30)
+         RESULT["source_before"] = source_before
+@@ -681,6 +681,7 @@
+              bresult["original_class_gate_passed"] is True and
+              bresult["requirement_parser_controls_passed"] is True and
+              bresult["tag_parser_controls_passed"] is True and
++             bresult["metadata_roster_controls_passed"] is True and
+              bresult["requirement_parser"]["version"] == "25.0" and
+              bresult["large_file_content_executed"] is True, "B_GATE")
+         install_start = time.monotonic()
+@@ -724,7 +725,7 @@
+                     final_deadline = min(time.monotonic() + 30, SCIENTIFIC_DEADLINE - 2) if SCIENTIFIC_DEADLINE else time.monotonic() + 30
+                     RESULT["source_after"] = source_check(freeze, final_deadline)
+                     need(RESULT["source_after"] == source_before, "FINAL_SOURCE_CHANGED")
+-                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V4.json", 65536, fp, False, final_deadline)
++                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V5.json", 65536, fp, False, final_deadline)
+                     read(Path(args.admission), 65536, ap, False, final_deadline)
+                     read(base, 64 << 20, RESULT["base_executable_before"], False, final_deadline)
+                     RESULT["source_unchanged"] = True

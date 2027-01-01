@@ -1,3 +1,13 @@
+# 最新状态：Native88 V4实际终态与V5根metadata修正准入
+
+V4 run53129065821明确失败于第29个setuptools的WHEEL_METADATA_ROSTER。52对象、3类SHA、12依赖控制、12Tag控制和前28wheel通过；0安装/模型。完整两原ZIP及原6件主artifact已核，delivery6件seal全SHA、重复回执一致，UNKNOWN=false。A/B child CPU合计1.513433秒；owner前缀CPU0.106598秒、包含阶段wall7.079206474秒，未计算整个Actions成本。
+
+V5在独立静态审阅后选择唯一根dist-info/METADATA，保留nested vendor路径；8个新增目录控制仍待实际B执行。bundled pip observer同类根选择作预先静态修正，未声称实际pip失败。原Name/Version/Requires-Python/Requirement多重集合/全部Tag门保持。最终24源中21件不变，16科学源全部不变；最终freeze d894584ff4907667020c2eee372c884fb2c930bd4cdfb7a8a388965326d1f293，admission 590033d5b11e7cfa7454bdfaf34040f9d139856d30a036c1f67990fe5131f71f。仅新namespace/run_attempt1，不重放V4。88模型实验尚未由V4进入；V5实际结果待终态。
+
+详见rank_one_actions_native88_v5/ROOT_PROTOCOL_V5_ZH.md、rank_one_actions_native88_v5_static_peer_v1/、rank_one_actions_native88_v4_actual/ROOT_ACTUAL_V4_ZH.md。原全局头0/64严格保留负结果、真实分布外泛化、多运营商网络效率、生产完整lease/回滚仍保持各自原状态。
+
+---
+
 # 当前研究状态：共享 key 精确编辑、F32 全词表与可变 Cell 接线
 
 ## 完整父轨迹 first-hit 保留率理论与精确算术已完成

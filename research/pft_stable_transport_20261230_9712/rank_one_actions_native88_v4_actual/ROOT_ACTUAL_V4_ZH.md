@@ -1,0 +1,11 @@
+# Native88 V4 原件：标签修正通过，根层 metadata 识别仍阻塞
+
+run53129065821/job164521180347/source0d596c6已失败，原运行不重放。A52个正文GET/53次HTTP-open/1redirect、335617260B及全部固定对象身份通过。B重新核52对象和packaging wheel共53次完整hash；旧12依赖控制、新12压缩标签控制全通过。前28个wheel完成验证，第29个setuptools80.9.0在WHEEL_METADATA_ROSTER拒绝，尚未安装或加载模型。
+
+实际原件确认该包metadata roster检查失败。旧实现匹配归档任意深度的.dist-info/METADATA，混同根发行版与嵌套依赖元数据的风险明确；但V4尚未留存所有匹配路径，因此这里不伪造已观察到的vendor数量。V5将记录完整metadata路径并只选择根层唯一发行版，保留Name/Version/Requires-Python/Requires-Dist/完整Tag集合校验。
+
+原main ZIP138126B SHA b2303b7226d17e119eb93cc0c4534bb5b70aea61f38ca0fe489ecb27f64b665a；delivery ZIP16548B SHA1fb0956cfc5dc2cc262674297fa78be457977b6d30d576794b82df8c3fa751a2。6+2原成员全CRC/SHA留存，两份receipt字节相同；24源码前后同一。Root对保存记录核对12项通过，无解析器或模型重执行。
+
+A wait4 CPU1.076716s/RSS31868KiB/wall6.552499781s；B CPU.436717s/RSS31404KiB/wall.507150161s；两子进程CPU合1.513433s，均有权威终态、owned tree empty、UNKNOWN=false。owner前缀CPU.106598s、wall7.079206474s、RSS21160KiB；inclusive wall不与child相加。setup-python和整workflow成本未知。
+
+原16件科学源和12补丁实验未执行；不能把供应验证写成权重编辑性能/泛化通过。

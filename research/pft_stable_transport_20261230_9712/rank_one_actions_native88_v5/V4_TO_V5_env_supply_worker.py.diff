@@ -1,0 +1,97 @@
+--- V4/env_supply_worker.py
++++ V5/env_supply_worker.py
+@@ -19,7 +19,7 @@
+ import urllib.request
+ import zipfile
+ 
+-SCHEMA = "pft.rankone.environment-worker.v3"
++SCHEMA = "pft.rankone.environment-worker.v4"
+ ROOT_NAME = "pft971240-rankone-exact-env-v1"
+ SOURCE = Path(__file__).resolve().parent
+ CHUNK = 65536
+@@ -548,6 +548,55 @@
+     RESULT["tag_parser_controls_passed"] = len(records) == 12 and all(x["passed"] for x in records)
+ 
+ 
++def root_metadata_member(infos, record):
++    """Select the distribution root, preserving nested vendor metadata as payload."""
++    metadata = [i for i in infos if i.filename.endswith(".dist-info/METADATA")]
++    need(len(metadata) <= 256, "WHEEL_METADATA_PATH_CAP")
++    roots = [i for i in metadata if i.filename.count("/") == 1 and
++             len(i.filename.split("/", 1)[0]) > len(".dist-info")]
++    record.update(all_dist_info_metadata_paths=[i.filename for i in metadata],
++                  root_dist_info_metadata_paths=[i.filename for i in roots],
++                  nested_dist_info_metadata_count=len(metadata) - len(roots),
++                  metadata_path_inventory_complete=True)
++    need(len(roots) == 1, "WHEEL_METADATA_ROSTER")
++    need(0 < roots[0].file_size <= 1 << 20, "WHEEL_METADATA_CAP")
++    record["selected_metadata_path"] = roots[0].filename
++    return roots[0]
++
++
++def run_metadata_roster_controls():
++    def member(name, size=17):
++        info = zipfile.ZipInfo(name)
++        info.file_size = size
++        return info
++    primary = "sample-1.0.dist-info/METADATA"
++    nested = "sample/_vendor/vendor-2.0.dist-info/METADATA"
++    cases = [
++        ("one_distribution_root", [(primary, 17)], primary, None),
++        ("root_plus_nested_vendor", [(primary, 17), (nested, 19)], primary, None),
++        ("nested_is_not_distribution_root", [(nested, 19)], None, "WHEEL_METADATA_ROSTER"),
++        ("two_distribution_roots", [(primary, 17), ("other-1.0.dist-info/METADATA", 17)],
++         None, "WHEEL_METADATA_ROSTER"),
++        ("missing_metadata", [], None, "WHEEL_METADATA_ROSTER"),
++        ("wheel_is_not_metadata", [("sample-1.0.dist-info/WHEEL", 17)], None, "WHEEL_METADATA_ROSTER"),
++        ("metadata_size_bound", [(primary, (1 << 20) + 1)], None, "WHEEL_METADATA_CAP"),
++        ("empty_distribution_name", [(".dist-info/METADATA", 17)], None, "WHEEL_METADATA_ROSTER"),
++    ]
++    records = RESULT["metadata_roster_controls"] = []
++    for name, fixture, expected, error_code in cases:
++        record = {"name": name, "expected_selected": expected, "expected_rejection": error_code}
++        try:
++            found = root_metadata_member([member(path, size) for path, size in fixture], record)
++            record["observed_selected"] = found.filename
++            record["passed"] = error_code is None and found.filename == expected
++        except SupplyFailure as error:
++            record["observed_rejection"] = str(error)
++            record["passed"] = error_code is not None and str(error) == error_code
++        records.append(record)
++        need(record["passed"], "METADATA_ROSTER_CONTROL")
++    RESULT["metadata_roster_controls_passed"] = len(records) == 8 and all(r["passed"] for r in records)
++
++
+ def inspect_wheel(root, wheel):
+     tick()
+     record = {"name": wheel["name"], "version": wheel["version"], "validated": False}
+@@ -562,10 +611,8 @@
+             info.file_size for info in infos)
+         need(RESULT["wheel_member_count"] <= 100000 and
+              RESULT["wheel_uncompressed_bytes"] <= 2 << 30, "WHEEL_AGGREGATE_CAP")
+-        metadata_names = [i for i in infos if i.filename.endswith(".dist-info/METADATA")]
+-        need(len(metadata_names) == 1 and metadata_names[0].file_size <= 1 << 20,
+-             "WHEEL_METADATA_ROSTER")
+-        metadata = archive.read(metadata_names[0])
++        metadata_info = root_metadata_member(infos, record)
++        metadata = archive.read(metadata_info)
+         bump("wheel_metadata_bytes_returned", len(metadata))
+         msg = email.parser.BytesParser(policy=email.policy.default).parsebytes(metadata)
+         need(not msg.defects, "METADATA_PARSE_DEFECT")
+@@ -581,7 +628,7 @@
+         record.update(requires_dist_parsed=[str(REQUIREMENT(x)) for x in requires],
+                       requires_dist_lock_parsed=[str(REQUIREMENT(x)) for x in expected])
+         need(actual_counter == expected_counter, "WHEEL_DEPENDENCY_DECLARATION")
+-        wheel_name = metadata_names[0].filename.rsplit("/", 1)[0] + "/WHEEL"
++        wheel_name = metadata_info.filename.rsplit("/", 1)[0] + "/WHEEL"
+         wheel_info = archive.getinfo(wheel_name)
+         need(wheel_info.file_size <= 65536, "WHEEL_TAG_METADATA_CAP")
+         wheel_bytes = archive.read(wheel_info)
+@@ -715,6 +762,7 @@
+         RESULT["objects_before"].append({"id": obj["id"], **pin})
+     class_pins(lock, root, objects[0])
+     requirement_wheel = load_requirement_parser(root, lock)
++    run_metadata_roster_controls()
+     for wheel in lock["wheels"]:
+         inspect_wheel(root, wheel)
+     need(len(RESULT["wheel_checks"]) == 39 and all(r["validated"] for r in RESULT["wheel_checks"]),

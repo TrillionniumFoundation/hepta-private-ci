@@ -1,0 +1,48 @@
+{
+  "schema": "pft.native88.v4.root-saved-record-review.v1",
+  "checks": {
+    "all6_sealed_members": true,
+    "duplicate_receipt_byte_equal": true,
+    "source24_unchanged": true,
+    "A_complete_52": true,
+    "B_all53_hashes": true,
+    "requirement12_controls_pass": true,
+    "tag12_controls_pass": true,
+    "wheels28_validated_then_setuptools_roster_failure": true,
+    "all3_class_sources_equal": true,
+    "no_install_array_model": true,
+    "known_terminals": true,
+    "exact_phase_exits": true
+  },
+  "check_count": 12,
+  "source_commit": "0d596c67d682011d2c771bd7ab7fcfeed4d1b6b8",
+  "run": 53129065821,
+  "job": 164521180347,
+  "native_science_executions": 0,
+  "originals_preserved": true,
+  "phase_costs": [
+    {
+      "name": "A",
+      "CPU": 1.0767159999999998,
+      "RSS_KiB": 31868,
+      "wall": 6.5524997809999945
+    },
+    {
+      "name": "B",
+      "CPU": 0.43671699999999997,
+      "RSS_KiB": 31404,
+      "wall": 0.5071501610000126
+    }
+  ],
+  "known_phase_CPU": 1.5134329999999998,
+  "owner_cost": {
+    "cpu_system_seconds": 0.029441,
+    "cpu_user_seconds": 0.077157,
+    "includes_setup_python_action": false,
+    "peak_rss_kib": 21160,
+    "wall_seconds": 7.079206473999989
+  },
+  "whole_actions_cost_known": false,
+  "cause_precision": "Actual observed failure is WHEEL_METADATA_ROSTER for setuptools. V4 did not record all matching ZIP names. Nested vendored metadata is a code-inspection hypothesis, pending V5 complete path roster.",
+  "root_saved_review_first_attempt": "stopped because delivery receipt lives under artifacts/, then used observed member name; no scientific reexecution"
+}
