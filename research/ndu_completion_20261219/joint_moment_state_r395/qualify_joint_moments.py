@@ -81,7 +81,9 @@ def qualify(report):
         journal = {}
         report["current_case"] = label
         report["calls_entered"] += 1
-        report["candidate_calls"].append(dict(label=label, journal=journal))
+        call_row = dict(label=label, journal=journal, returned_value=None,
+                        returned_value_recorded=False)
+        report["candidate_calls"].append(call_row)
         try:
             result = function(*args, journal)
         except ValueError as error:
@@ -91,6 +93,8 @@ def qualify(report):
             report["expected_refusals"] += 1
             return None
         report["calls_returned"] += 1
+        call_row["returned_value"] = asdict(result)
+        call_row["returned_value_recorded"] = True
         require(refusal is None, "invalid input accepted: " + label)
         require(journal["status"] == "COMPLETE", "incomplete candidate journal")
         return result
