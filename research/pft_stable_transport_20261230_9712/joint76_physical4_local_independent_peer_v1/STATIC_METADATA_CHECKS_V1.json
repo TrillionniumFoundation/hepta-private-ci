@@ -1,0 +1,85 @@
+{
+  "schema": "pft.physical4.local-r1-static-metadata-checks.v1",
+  "source_tree": "e5abd886fb024f84658f7e4bf9350b8301e4a4b3",
+  "exact_patch_targets": [
+    {
+      "name": "physical4_entry.py.in",
+      "hunks": 11,
+      "exact": true
+    },
+    {
+      "name": "source/raw_replay_once.py",
+      "hunks": 1,
+      "exact": true
+    },
+    {
+      "name": "source/SOURCE_FREEZE_RAW_V1.json",
+      "hunks": 2,
+      "exact": true
+    },
+    {
+      "name": "source/BUNDLE_FREEZE_V1.json",
+      "hunks": 2,
+      "exact": true
+    }
+  ],
+  "generated_entry": {
+    "equal": true,
+    "bytes": 158149,
+    "sha256": "43faac88c3fe8c426150515c634429c3109fe913f57fd753d79d1d4e4658246a",
+    "five_placeholders_replaced": 5,
+    "payload_chars": 117199
+  },
+  "raw_driver_change": "Only exact version literal (3, 13, 18) -> (3, 12, 16); all other bytes equal.",
+  "raw_driver_exact_change": true,
+  "retrieved_freeze_texts": {
+    "count": 15,
+    "all_match": true
+  },
+  "unchanged_dependency_blob_count": 7,
+  "unchanged_dependencies_all_match": true,
+  "bytes_build_record_only": {
+    "zip_bytes": 93759,
+    "zip_sha256": "b8f89bc9b813f240e8431ec0ba73a5f3d4d1c6dc2d52a62aea611e7e7901c023",
+    "members": 10,
+    "unpacked_bytes": 92529,
+    "peer_did_not_decode": true
+  },
+  "static_limits": {
+    "parent_cpu_soft_hard_seconds": [
+      220,
+      230
+    ],
+    "parent_address_space": 536870912,
+    "child_cpu_soft_hard_seconds": [
+      120,
+      125
+    ],
+    "child_address_space": 268435456,
+    "preparation_seconds": 30,
+    "child_wall_seconds": 150,
+    "owner_alarm_seconds": 175,
+    "cleanup_seconds": 5,
+    "drain_seconds": 2,
+    "postread_seconds": 20,
+    "pack_seconds": 40,
+    "final_success_elapsed_less_than_seconds": 595
+  },
+  "planned_calls": {
+    "prepare": 1,
+    "generate": 4,
+    "merge": 1,
+    "Popen": 1
+  },
+  "observed_scientific_calls": 0,
+  "output_static_bound": {
+    "archive_bytes": 30274145,
+    "archive_cap": 31457280,
+    "operator_cap": 524288,
+    "two_artifacts_bytes": 30798433,
+    "inherited_32MiB_numeric_bound": 33554432,
+    "normal_provider_profile_applied": false,
+    "actual_bytes_not_observed": true
+  },
+  "prior_metadata_reconstruction_note": "A provisional metadata-only comparison had a placeholder substitution bookkeeping error; reapplying the five stored literal replacements produced exact entry equality. No source change or execution occurred."
+}

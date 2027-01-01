@@ -1,0 +1,295 @@
+--- a/physical4_entry.py.in
++++ b/physical4_entry.py.in
+@@ -1,8 +1,8 @@
+-"""Physical4 normal public transport; unchanged exact replay sources."""
++"""Physical4 session-local R1; unchanged math and bounded local byte copies."""
+ import os
+ import sys
+ if not (sys.flags.isolated == 1 and sys.dont_write_bytecode):
+-    os.execv(sys.executable, [sys.executable, "-I", "-B", os.path.abspath(__file__)])
++    os.execv(sys.executable, [sys.executable, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+ import base64
+ import hashlib
+ import importlib.util
+@@ -13,20 +13,17 @@
+ import resource
+ import selectors
+ import signal
+-import ssl
+ import stat
+ import subprocess
+ import time
+-import urllib.error
+-import urllib.parse
+-import urllib.request
+ import zipfile
+ 
+-TASK = "pft971240_joint76_physical4_raw_v1"
+-REQUEST_ID = "pft971240-joint76-physical4-raw-v1"
++TASK = "pft971240_joint76_physical4_local_v1r1"
++REQUEST_ID = "pft971240-joint76-physical4-local-v1r1"
++EXPECTED_PYTHON = "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+ PROFILE = "public-ml-600s-work1g-art32m-v1"
+ PROFILE_SHA = "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+-RAW_FREEZE = {"bytes":1587,"sha256":"115729cb8eafa818f5064ef42d0c8adb08a3d52635134ef23e7ee72d2071e151"}
++RAW_FREEZE = {"bytes":2126,"sha256":"a2df92e5c8d0bf80d38db2e36bffcca2fb2df5acbc27339bc464bfe4cbeecf85"}
+ BUNDLE_PIN = __BUNDLE_PIN__
+ ZIP_PIN = __ZIP_PIN__
+ ZIP_RAW_BYTES = __ZIP_RAW_BYTES__
+@@ -68,7 +65,7 @@
+     reason = getattr(error, "reason", None)
+     code = str(error) if type(error) in (ValueError, TimeoutError) else None
+     number = getattr(reason, "errno", getattr(error, "errno", None))
+-    status = error.code if isinstance(error, urllib.error.HTTPError) else None
++    status = None  # Local R1 performs no HTTP operation.
+     return {"stage": stage, "type": kind(error),
+             "code": code if code is not None and code.isascii() and code.replace("_", "").isalnum() and len(code) < 120 else None,
+             "http_status": status if type(status) is int and 100 <= status <= 599 else None,
+@@ -164,68 +161,31 @@
+     return pins,raw
+ 
+ 
+-class ManualRedirects(urllib.request.HTTPRedirectHandler):
+-    def http_error_302(self, request, response, code, message, headers):
+-        raise urllib.error.HTTPError(request.full_url, code, "REDIRECT_REJECTED", headers, response)
+-    http_error_301=http_error_303=http_error_307=http_error_308=http_error_302
+-
+-
+-def allowed(url):
+-    p=urllib.parse.urlsplit(url)
+-    require(p.scheme=="https" and p.hostname=="raw.githubusercontent.com" and
+-        p.port in (None,443) and p.username is None and p.password is None and
+-        not p.query and not p.fragment,"FIXED_GITHUB_ORIGIN")
+-    return p
+-
+-
+-def fetch_one(opener,target,asset,record,deadline):
++def copy_one(origin,target,asset,record,deadline):
+     begin,cpu=time.monotonic(),time.process_time()
+-    digest=hashlib.sha256()
+     pin={k:asset[k] for k in ("bytes","sha256")}
+-    record.update(status="attempted",expected=pin,canonical_url=asset["url"],
+-                  acquisition_attempted=1,acquisition_returned=0,acquisition_verified=0)
++    record.update(status="attempted",expected=pin,local_source=str(origin),
++                  acquisition_attempted=1,acquisition_returned=0,
++                  acquisition_verified=0,network_requests=0)
+     try:
+-        allowed(asset["url"])
+         require(time.monotonic()<deadline,"PREPARATION_DEADLINE")
+-        request=urllib.request.Request(asset["url"],method="GET",headers={
+-            "Accept":"application/octet-stream","Accept-Encoding":"identity",
+-            "User-Agent":"HeptaRuntime-joint76-physical4-raw-v1"})
+-        bump(record,"http_open_attempted")
+-        with opener.open(request,timeout=min(10.0,max(0.01,deadline-time.monotonic()))) as response:
+-            bump(record,"http_open_returned")
+-            record["last_http_status"]=response.status
+-            require(response.geturl()==asset["url"] and response.status==200 and
+-                    response.headers.get("Content-Encoding","identity").lower()=="identity","HTTP_RESPONSE")
+-            lengths=response.headers.get_all("Content-Length",[])
+-            require(not lengths or (len(lengths)==1 and lengths[0].isdecimal() and
+-                    int(lengths[0])==pin["bytes"]),"HTTP_LENGTH")
+-            bump(record,"writes_attempted")
+-            with target.open("xb") as stream:
+-                while True:
+-                    require(time.monotonic()<deadline,"PREPARATION_DEADLINE")
+-                    count=record.get("body_bytes_returned",0)
+-                    bump(record,"body_reads_attempted")
+-                    block=response.read(min(BLOCK,pin["bytes"]-count+1))
+-                    bump(record,"body_reads_returned"); bump(record,"body_bytes_returned",len(block))
+-                    require(record["body_bytes_returned"]<=pin["bytes"],"ASSET_BYTE_CAP")
+-                    if not block: break
+-                    bump(record,"buffer_writes_attempted"); n=stream.write(block)
+-                    bump(record,"buffer_writes_returned"); bump(record,"bytes_reported_written",n)
+-                    digest.update(block[:n]); require(n==len(block),"ASSET_SHORT_WRITE")
+-                stream.flush(); os.fsync(stream.fileno())
+-            bump(record,"writes_completed")
++        raw=read_file(origin,pin["bytes"],record)
++        record["source_bytes_returned"]=len(raw)
++        got=identity(raw); record["source_identity"]=got
++        require(got==pin,"LOCAL_ORIGINAL_FULL_IDENTITY")
++        write_file(target,raw,pin["bytes"],record)
+         record["acquisition_returned"]=1
+-        require(record["body_bytes_returned"]==pin["bytes"] and digest.hexdigest()==pin["sha256"],
+-                "ASSET_FULL_IDENTITY")
+-        raw=read_file(target,pin["bytes"],record)
+-        bump(record,"full_rehash_attempted"); got=identity(raw); bump(record,"full_rehash_returned")
+-        require(got==pin and time.monotonic()<deadline,"ASSET_REHASH_OR_DEADLINE")
+-        record.update(observed_identity=got,acquisition_verified=1,status="completed_verified")
++        again=read_file(target,pin["bytes"],record)
++        bump(record,"full_rehash_attempted")
++        copied=identity(again); bump(record,"full_rehash_returned")
++        require(copied==pin and again==raw and time.monotonic()<deadline,
++                "LOCAL_COPY_IDENTITY_OR_DEADLINE")
++        record.update(observed_identity=copied,acquisition_verified=1,
++                      status="completed_verified_local_copy")
+     except BaseException as error:
+-        record["status"]="failed"; record["error"]=safe_error(error,"fetch")
++        record["status"]="failed"; record["error"]=safe_error(error,"local_copy")
+         raise
+     finally:
+-        record["completed_write_prefix_sha256"]=digest.hexdigest()
+         record["wall_seconds"]=time.monotonic()-begin
+         record["cpu_seconds"]=time.process_time()-cpu
+ 
+@@ -257,7 +217,8 @@
+        "complete_child_cost_available":False,"observed_wait4_usage":None,
+        "raw_wait_status":None,"source_before":{},"source_after":{},
+        "input_before":{},"input_after":{},"raw_source_freeze":RAW_FREEZE,
+-       "bundle_freeze":BUNDLE_PIN,"normal_provider_cost":None,
++       "bundle_freeze":BUNDLE_PIN,"provider_service_cost":None,
++       "execution_route":"session-local-r1",
+        "pipe_capture":{name:{"reads_attempted":0,"reads_returned":0,"bytes_returned":0,
+                         "eof":False,"over_cap_first_byte_hex":None}
+                        for name in ("stdout","stderr")}})
+@@ -288,7 +249,7 @@
+                     raise ValueError("PIPE_BYTE_CAP")
+     signal.signal(signal.SIGALRM,alarm); signal.alarm(175)
+     try:
+-        require(sys.version_info[:3]==(3,13,18) and sys.platform=="linux"
++        require(sys.version_info[:3]==(3,12,16) and sys.platform=="linux"
+                 and sys.flags.isolated==1 and sys.dont_write_bytecode,"OWNED_RUNTIME")
+         require(max(len(str(x)) for x in (source,assets,actual))<=1536
+                 and len(sys.executable)<=1024 and
+@@ -610,14 +571,16 @@
+     start,cpu=time.monotonic(),time.process_time()
+     task=Path.cwd().resolve()/TASK
+     source,assets,actual=task/"source",task/"assets",task/"actual"
+-    own=False; pins=None; archive_api=None; before=None
++    own=False; pins=None; archive_api=None; before=None; local_inputs=None
+     owned={}
+-    result={"schema":"pft.physical4.normal-transport.v1","request_id":REQUEST_ID,
++    result={"schema":"pft.physical4.session-local.v1r1","request_id":REQUEST_ID,
+        "status":"entered","completed":False,"preparation_completed":False,
+        "owned_call_attempted":0,"owned_call_returned":0,"owned":owned,
+        "errors":[],"io":{},"assets":{},"archive_completed":False,
+        "source_archive":ZIP_PIN,"bundle_freeze":BUNDLE_PIN,"raw_freeze":RAW_FREEZE,
+-       "normal_profile":PROFILE,"normal_profile_contract_sha256":PROFILE_SHA,
++       "resource_limit_basis_profile":PROFILE,"basis_contract_sha256":PROFILE_SHA,
++       "normal_profile_applied":False,"execution_route":"session-local-r1",
++       "expected_python":EXPECTED_PYTHON,"network_requests":0,
+        "automatic_retry":False,"range_or_resume":False,"package_installations":0,
+        "model_assets":0,"model_calls":0,"new_candidate_solver_calls":0,
+        "old_unknown_jobs":"unchanged; this is one new physical-coordinate replay",
+@@ -630,7 +593,17 @@
+     try:
+         require(sys.platform=="linux" and sys.flags.isolated==1 and
+                 sys.dont_write_bytecode and sys.byteorder=="little" and
+-                sys.version_info[:3]==(3,13,18) and platform.machine()=="x86_64","RUNTIME_IDENTITY")
++                sys.version_info[:3]==(3,12,16) and platform.machine()=="x86_64" and
++                Path(sys.executable).resolve()==Path(EXPECTED_PYTHON).resolve(),"RUNTIME_IDENTITY")
++        require(len(sys.argv)==3 and sys.argv[1]=="--inputs","LOCAL_FIXED_ARGV")
++        local_inputs=Path(sys.argv[2])
++        require(local_inputs.is_absolute() and local_inputs.resolve(strict=True)==local_inputs
++                and local_inputs.is_dir() and not local_inputs.is_symlink()
++                and len(str(local_inputs))<=1536 and
++                all(32<=ord(c)<127 for c in str(local_inputs)),"LOCAL_INPUT_DIRECTORY")
++        result["local_input_directory"]=str(local_inputs)
++        result["actual_python"]={"executable":sys.executable,
++            "version":list(sys.version_info[:3]),"implementation":sys.implementation.name}
+         require(len(str(task))<=1024 and len(sys.executable)<=1024 and
+                 all(all(32<=ord(c)<127 for c in str(x))
+                     for x in (task,sys.executable)),"TRANSPORT_PATH_BOUND")
+@@ -647,13 +620,12 @@
+                 "FIXED_FOUR_ASSET_BINDING")
+         require(not any(name in sys.modules for name in ("numpy","torch","transformers","safetensors")),
+                 "NO_NUMERIC_IMPORT_IN_TRANSPORT")
+-        opener=urllib.request.build_opener(ManualRedirects(),
+-            urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+         for role in ORDER:
+             record={}; result["assets"][role]=record
+-            fetch_one(opener,assets/ASSETS[role]["name"],ASSETS[role],record,start+PREP_SECONDS)
+-        require(sum(r["body_bytes_returned"] for r in result["assets"].values())==2880097,
+-                "FOUR_ASSET_TOTAL_BYTES")
++            copy_one(local_inputs/ASSETS[role]["name"],assets/ASSETS[role]["name"],
++                     ASSETS[role],record,start+PREP_SECONDS)
++        require(sum(r["source_bytes_returned"] for r in result["assets"].values())==2880097,
++                "FOUR_LOCAL_INPUT_TOTAL_BYTES")
+         result["preparation_cost"]={"wall_seconds":time.monotonic()-start,
+              "cpu_seconds":time.process_time()-cpu,
+              "scope":"same PID; nested in later parent self CPU, not additive"}
+@@ -685,7 +657,7 @@
+                     result["entry_after"]=identity(read_file(Path(__file__).resolve(),262144,result["io"]))
+                     require(result["entry_after"]==before,"ENTRY_AFTER")
+                 pack_owned(task,source,assets,actual,owned,archive_api,result)
+-                require(time.monotonic()-start<595,"PROVIDER_FINAL_BUDGET_MARGIN")
++                require(time.monotonic()-start<595,"LOCAL_FINAL_BUDGET_MARGIN")
+         except BaseException as error:
+             result["errors"].append(safe_error(error,"retention"))
+         finally:
+@@ -703,7 +675,7 @@
+         result["accounting_note"]=(
+             "Parent phases overlap; wait4 child is separate. Driver TRACE IO stops before its own "
+             "store/readback and STATUS/stdout. Archive bytes/hashes are separately counted. "
+-            "HTTP body bytes exclude TLS/DNS/headers; provider costs remain unknown.")
++            "Local source copy/readback bytes are counted; no network/provider operation is performed.")
+         result["archive_scope"]=(
+             "All terminal scientific original files plus fixed source ZIP, preparation, owning "
+             "receipt and missing original input copies; UNKNOWN live files remain quarantined.")
+--- a/source/raw_replay_once.py
++++ b/source/raw_replay_once.py
+@@ -152,7 +152,7 @@
+ 
+ def limits():
+     need(sys.flags.isolated and sys.dont_write_bytecode and not sys.flags.optimize, "PYTHON_FLAGS")
+-    need(sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 13, 18), "PYTHON_VERSION")
++    need(sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 12, 16), "PYTHON_VERSION")
+     need(sys.platform == "linux" and os.uname().machine == "x86_64", "PLATFORM")
+     resource.setrlimit(resource.RLIMIT_CPU, (120, 125))
+     resource.setrlimit(resource.RLIMIT_AS, (256 * MIB, 256 * MIB))
+--- a/source/SOURCE_FREEZE_RAW_V1.json
++++ b/source/SOURCE_FREEZE_RAW_V1.json
+@@ -20,7 +20,7 @@
+     },
+     "raw_replay_once.py": {
+       "bytes": 15582,
+-      "sha256": "400ff474b5fee9c9470c28ecfa3ebfda7af517dcf8904bb58fc1554b5de5d52a"
++      "sha256": "a7ab160d125bc46cd491eb90392944a9dd3642db1ba168282b91c543087f2b78"
+     },
+     "raw_archive.py": {
+       "bytes": 9288,
+@@ -44,5 +44,22 @@
+   "outer_receipt_cap_bytes": 524288,
+   "profile_artifact_cap_bytes": 33554432,
+   "actual_calls": 0,
+-  "source_execution": 0
++  "source_execution": 0,
++  "runtime_adaptation": {
++    "schema": "pft.physical4.runtime-adaptation.local.v1r1",
++    "parent_raw_freeze": {
++      "bytes": 1587,
++      "sha256": "115729cb8eafa818f5064ef42d0c8adb08a3d52635134ef23e7ee72d2071e151"
++    },
++    "python_version": [
++      3,
++      12,
++      16
++    ],
++    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
++    "platform": "linux-x86_64",
++    "mathematical_core_changed": false,
++    "original_colab_package_changed": false,
++    "actual_scientific_runs": 0
++  }
+ }
+--- a/source/BUNDLE_FREEZE_V1.json
++++ b/source/BUNDLE_FREEZE_V1.json
+@@ -14,8 +14,8 @@
+       "sha256": "ac4edb580c4756123946df77c03ec65f846030e4f5b3e554487bfeb9732f1488"
+     },
+     "SOURCE_FREEZE_RAW_V1.json": {
+-      "bytes": 1587,
+-      "sha256": "115729cb8eafa818f5064ef42d0c8adb08a3d52635134ef23e7ee72d2071e151"
++      "bytes": 2126,
++      "sha256": "a2df92e5c8d0bf80d38db2e36bffcca2fb2df5acbc27339bc464bfe4cbeecf85"
+     },
+     "affine_actual_spec.py": {
+       "bytes": 6193,
+@@ -31,7 +31,7 @@
+     },
+     "raw_replay_once.py": {
+       "bytes": 15582,
+-      "sha256": "400ff474b5fee9c9470c28ecfa3ebfda7af517dcf8904bb58fc1554b5de5d52a"
++      "sha256": "a7ab160d125bc46cd491eb90392944a9dd3642db1ba168282b91c543087f2b78"
+     },
+     "wire_process_cleanup_v2.py": {
+       "bytes": 5292,

@@ -1,0 +1,54 @@
+{
+  "schema": "pft.physical4.local-preparation-scope.v1r1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "parent_tree": "e93896c691ef9a6853c47e760fe95cff96b34ab5",
+  "raw_parent_tree": "53596b5f98bb138067e634137cd9767fe8eb404c",
+  "unchanged_source_members": [
+    "physical_replay.py",
+    "affine_actual_spec.py",
+    "ORIGINAL_SOURCE_FREEZE_V1.json",
+    "FIXED_WITNESS_CAPACITY_V1.json",
+    "raw_archive.py",
+    "INPUT_BINDING_V1.json",
+    "wire_process_cleanup_v2.py"
+  ],
+  "changed_source_members": [
+    "raw_replay_once.py",
+    "SOURCE_FREEZE_RAW_V1.json",
+    "BUNDLE_FREEZE_V1.json"
+  ],
+  "driver_exact_change": "Only (3, 13, 18) -> (3, 12, 16); same 15582 bytes.",
+  "outer_change_scope": [
+    "Two version guards, exact observed interpreter path",
+    "Four pinned HTTP GETs replaced by local fixed-original byte copy/readback",
+    "New task/request/schema, --inputs argument, matching provenance/route/cost labels",
+    "Embedded source ZIP/freeze identity update"
+  ],
+  "math_core_changed": false,
+  "cleanup_changed": false,
+  "scientific_call_schedule_changed": false,
+  "resource_caps_changed": false,
+  "source_byte_build_attempts": 1,
+  "source_byte_builds_completed": 1,
+  "python_ast_import_compile": 0,
+  "scientific_runs": 0,
+  "local_inputs_read_or_copied": 0,
+  "remote_staging": 0,
+  "normal_plan_execute": 0,
+  "local_readonly_observations": [
+    {
+      "action": "pwd",
+      "result": "returned cwd; not scientific"
+    },
+    {
+      "action": "first rg file location",
+      "result": "CreateProcess transport failure before process creation; no file list and no scientific execution"
+    }
+  ],
+  "subsequent_environment_probes": 0,
+  "environment_current_availability": "Root reports latest normal metadata success, CPython3.12.16; preparing agent performed no new probe.",
+  "no_global_partial_claim": true,
+  "root_reported_input_staging_complete": true,
+  "last_metadata_only_prepared_tree": "22220aee34ab0953b0bf2bf537896e81f9c6f3aa",
+  "final_metadata_delta": "Only request/input locator and root-reported staging evidence; executable sources and bytebuild identities unchanged."
+}

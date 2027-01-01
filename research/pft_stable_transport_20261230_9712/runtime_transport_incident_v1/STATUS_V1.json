@@ -1,0 +1,86 @@
+{
+  "schema": "pft.runtime-transport-observation.v1",
+  "report_scope": "Task execution availability; public projection excludes account/session/endpoint contents.",
+  "original_cloud_requests": [
+    {
+      "request_id": "pft971240-joint76-physical4-raw-v1",
+      "source_bytes": 158907,
+      "source_sha256": "70463dd1c3663af60d49013c16f01166c3a9b928543161a08769b69ff9a6e92e",
+      "new_plan_calls": 0,
+      "new_execute_calls": 0,
+      "source_staging": "unknown",
+      "staging_tool_observation": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "followup_file_info": "MCP -32603 Internal error"
+    },
+    {
+      "request_id": "pft971240-joint76-retention64-colab-v1",
+      "source_bytes": 127974,
+      "source_sha256": "8a8282de407e2045bff5e0cd7702fefd50a4d38f317c62ad65184942e70b0220",
+      "new_plan_calls": 0,
+      "new_execute_calls": 0,
+      "source_staging": "not observed; read-only diagnostic could not establish it"
+    }
+  ],
+  "cross_interface_failures": [
+    {
+      "operation": "h.process_start",
+      "purpose": "bounded read-only source-presence diagnostic",
+      "observed": "MCP -32603 Internal error",
+      "job_id_observed": false,
+      "execution": "unknown"
+    },
+    {
+      "operation": "h.process_list_page",
+      "purpose": "read-only reconcile retained job metadata",
+      "observed": "MCP -32603 Internal error",
+      "cursor_observed": false
+    },
+    {
+      "operation": "h.host_list",
+      "observed": "MCP -32603 Internal error"
+    },
+    {
+      "operation": "h.effective_config",
+      "observed": "MCP -32603 Internal error"
+    }
+  ],
+  "local_outage": {
+    "reported_by": "interval_verify and greedy_and_frontier",
+    "observed": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "process_creation_observed": false,
+    "checkpoint_absence_inferred": false
+  },
+  "subsequent_local_recovery": {
+    "root_metadata_exit_code": 0,
+    "python": [
+      3,
+      12,
+      16
+    ],
+    "model_calls": 0,
+    "physical4_input_files": 4,
+    "physical4_input_total_bytes": 2880097,
+    "physical4_all_original_hashes_match": true,
+    "source_input_identity_only": true
+  },
+  "subsequent_heptaruntime_recovery_probe": {
+    "operation": "h.host_list",
+    "isError": true,
+    "observed": "MCP -32603 Internal error"
+  },
+  "permissions_changed": false,
+  "compute_profiles_changed": false,
+  "accounts_changed": false,
+  "does_not_establish": [
+    "EACCES or permission refusal",
+    "no file was written by an unknown outcome",
+    "no diagnostic process ever ran",
+    "scientific rejection of either experiment",
+    "cloud resource release for unrelated UNKNOWN jobs"
+  ],
+  "exact_previous_preparation_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4",
+  "original_cloud_contracts_unchanged": true,
+  "new_scientific_execution_in_this_report": 0
+}

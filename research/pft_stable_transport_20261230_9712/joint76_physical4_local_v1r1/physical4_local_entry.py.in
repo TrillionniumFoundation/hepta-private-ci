@@ -1,0 +1,705 @@
+"""Physical4 session-local R1; unchanged math and bounded local byte copies."""
+import os
+import sys
+if not (sys.flags.isolated == 1 and sys.dont_write_bytecode):
+    os.execv(sys.executable, [sys.executable, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+import base64
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import platform
+import resource
+import selectors
+import signal
+import stat
+import subprocess
+import time
+import zipfile
+
+TASK = "pft971240_joint76_physical4_local_v1r1"
+REQUEST_ID = "pft971240-joint76-physical4-local-v1r1"
+EXPECTED_PYTHON = "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+PROFILE = "public-ml-600s-work1g-art32m-v1"
+PROFILE_SHA = "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+RAW_FREEZE = {"bytes":2126,"sha256":"a2df92e5c8d0bf80d38db2e36bffcca2fb2df5acbc27339bc464bfe4cbeecf85"}
+BUNDLE_PIN = __BUNDLE_PIN__
+ZIP_PIN = __ZIP_PIN__
+ZIP_RAW_BYTES = __ZIP_RAW_BYTES__
+PAYLOAD = "__SOURCE_ZIP_BASE85__"
+PAYLOAD_CHARS = __PAYLOAD_CHARS__
+ASSETS = {"input":{"name":"AFFINE_INPUT_V1.json","bytes":86463,"sha256":"1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316","url":"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/662f99191c5589f05f67a6958355150452bdb1d1/research/pft_stable_transport_20261230_9712/kl_raw_array_audit_v1/actual/AFFINE_INPUT_V1.json"},"witness":{"name":"SCHUR_WITNESS.private.json","bytes":2778927,"sha256":"7dabb75f9ca4d16675b3b6fda055dc914668eedbdc5d1797c8dcabed1d4b3031","url":"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/662f99191c5589f05f67a6958355150452bdb1d1/research/pft_stable_transport_20261230_9712/joint_schur_actual_v1/actual_local_v1/science/SCHUR_WITNESS.private.json"},"summary":{"name":"SCHUR_SUMMARY.json","bytes":8293,"sha256":"a1436bcc61852f468775cde188afd1c1f2a6388b8cf695fae5bbb7d3f2550c21","url":"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/662f99191c5589f05f67a6958355150452bdb1d1/research/pft_stable_transport_20261230_9712/joint_schur_actual_v1/actual_local_v1/science/SCHUR_SUMMARY.json"},"terminal":{"name":"OUTER_RUN_RECEIPT.json","bytes":6414,"sha256":"bc8f378e67c796da6ed0e6e8f3f494b57178e38fd8817d6021535c9c9f08fd0a","url":"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/662f99191c5589f05f67a6958355150452bdb1d1/research/pft_stable_transport_20261230_9712/joint_schur_actual_v1/actual_local_v1/OUTER_RUN_RECEIPT.json"}}
+ORDER = ("input","witness","summary","terminal")
+BLOCK = 65536
+ARCHIVE_CAP, RECEIPT_CAP, INNER_CAP = 30 << 20, 512 << 10, 384 << 10
+PREP_SECONDS, CHILD_SECONDS, PACK_SECONDS = 30, 150, 40
+
+def require(ok, code):
+    if not ok:
+        raise ValueError(code)
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            require(type(k) is str and k not in out, "DUPLICATE_JSON_KEY")
+            out[k] = v
+        return out
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: require(False, "NONFINITE_JSON"))
+
+def bump(record, key, n=1):
+    record[key] = record.get(key, 0) + n
+
+def kind(value):
+    return type(value).__name__.encode("ascii", "backslashreplace").decode("ascii")[:80]
+
+def safe_error(error, stage):
+    reason = getattr(error, "reason", None)
+    code = str(error) if type(error) in (ValueError, TimeoutError) else None
+    number = getattr(reason, "errno", getattr(error, "errno", None))
+    status = None  # Local R1 performs no HTTP operation.
+    return {"stage": stage, "type": kind(error),
+            "code": code if code is not None and code.isascii() and code.replace("_", "").isalnum() and len(code) < 120 else None,
+            "http_status": status if type(status) is int and 100 <= status <= 599 else None,
+            "reason_type": kind(reason) if reason is not None else None,
+            "errno": number if type(number) is int and -(1 << 31) <= number < (1 << 31) else None,
+            "raw_exception_text_omitted": True}
+
+def read_file(path, cap, record):
+    bump(record, "opens_attempted")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    bump(record, "opens_returned")
+    try:
+        a = os.fstat(fd)
+        require(stat.S_ISREG(a.st_mode) and a.st_size <= cap, "READ_TYPE_SIZE")
+        bump(record, "reads_attempted")
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            raw = stream.read(cap + 1)
+            bump(record, "reads_returned")
+            bump(record, "bytes_returned", len(raw))
+        b = os.fstat(fd)
+        same = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
+        require(same(a) == same(b) and len(raw) == b.st_size <= cap, "READ_STABILITY")
+        bump(record, "reads_validated")
+        return raw
+    finally:
+        bump(record, "closes_attempted")
+        os.close(fd)
+        bump(record, "closes_returned")
+
+def write_file(path, raw, cap, record):
+    require(len(raw) <= cap, "WRITE_CAP")
+    bump(record, "writes_attempted")
+    with Path(path).open("xb") as stream:
+        n = stream.write(raw)
+        bump(record, "writes_returned")
+        bump(record, "bytes_reported_written", n)
+        require(n == len(raw), "WRITE_SHORT")
+        stream.flush()
+        os.fsync(stream.fileno())
+    bump(record, "writes_completed")
+    return identity(raw)
+
+def constrain():
+    values = ((resource.RLIMIT_CPU, 220, 230), (resource.RLIMIT_AS, 512 << 20, 512 << 20),
+              (resource.RLIMIT_FSIZE, 32 << 20, 32 << 20), (resource.RLIMIT_CORE, 0, 0),
+              (resource.RLIMIT_NOFILE, 128, 128))
+    observed = {}
+    for kind, soft, hard in values:
+        a, b = resource.getrlimit(kind)
+        hard = hard if b == resource.RLIM_INFINITY else min(hard, b)
+        soft = soft if a == resource.RLIM_INFINITY else min(soft, a)
+        resource.setrlimit(kind, (min(soft, hard), hard))
+        observed[str(kind)] = list(resource.getrlimit(kind))
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    if os.nice(0) < 15:
+        os.nice(15 - os.nice(0))
+    require(len(os.sched_getaffinity(0)) == 1 and os.nice(0) >= 15, "AFFINITY_NICE")
+    return {"rlimits": observed, "affinity": sorted(os.sched_getaffinity(0)), "nice": os.nice(0),
+            "AS_is_not_RSS_limit": True}
+
+
+def unpack_source(source, record):
+    bump(record,"base85_decodes_attempted")
+    require(len(PAYLOAD)==PAYLOAD_CHARS and PAYLOAD.isascii(),"SOURCE_ENCODING")
+    raw=base64.b85decode(PAYLOAD); bump(record,"base85_decodes_returned")
+    require(identity(raw)==ZIP_PIN and len(raw)<=131072,"SOURCE_ZIP_IDENTITY")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries=archive.infolist()
+        require(len(entries)==10 and len({x.filename for x in entries})==10,"SOURCE_ROSTER")
+        freeze_raw=archive.read("BUNDLE_FREEZE_V1.json")
+        require(identity(freeze_raw)==BUNDLE_PIN,"BUNDLE_IDENTITY")
+        freeze=parse(freeze_raw)
+        require(set(freeze)=={"schema","files"} and
+                freeze["schema"]=="pft.physical4.bundle-freeze.v1" and
+                len(freeze["files"])==9,"BUNDLE_SCHEMA")
+        pins=dict(freeze["files"]); pins["BUNDLE_FREEZE_V1.json"]=BUNDLE_PIN
+        require({x.filename for x in entries}==set(pins) and
+                sum(x.file_size for x in entries)==ZIP_RAW_BYTES,"SOURCE_FULL_ROSTER")
+        for entry in entries:
+            require(Path(entry.filename).name==entry.filename and
+                "\\" not in entry.filename and len(entry.filename)<=128 and
+                not entry.extra and not entry.comment and entry.flag_bits==0 and
+                entry.compress_type==zipfile.ZIP_STORED and
+                stat.S_ISREG(entry.external_attr>>16) and
+                entry.file_size==entry.compress_size==pins[entry.filename]["bytes"],"SOURCE_MEMBER")
+            bump(record,"source_members_attempted")
+            content=archive.read(entry); bump(record,"source_members_returned")
+            bump(record,"source_member_bytes_returned",len(content))
+            require(identity(content)==pins[entry.filename],"SOURCE_MEMBER_IDENTITY")
+            write_file(source/entry.filename,content,65536,record)
+            bump(record,"source_members_validated")
+    require(pins["SOURCE_FREEZE_RAW_V1.json"]==RAW_FREEZE,"RAW_FREEZE_BINDING")
+    return pins,raw
+
+
+def copy_one(origin,target,asset,record,deadline):
+    begin,cpu=time.monotonic(),time.process_time()
+    pin={k:asset[k] for k in ("bytes","sha256")}
+    record.update(status="attempted",expected=pin,local_source=str(origin),
+                  acquisition_attempted=1,acquisition_returned=0,
+                  acquisition_verified=0,network_requests=0)
+    try:
+        require(time.monotonic()<deadline,"PREPARATION_DEADLINE")
+        raw=read_file(origin,pin["bytes"],record)
+        record["source_bytes_returned"]=len(raw)
+        got=identity(raw); record["source_identity"]=got
+        require(got==pin,"LOCAL_ORIGINAL_FULL_IDENTITY")
+        write_file(target,raw,pin["bytes"],record)
+        record["acquisition_returned"]=1
+        again=read_file(target,pin["bytes"],record)
+        bump(record,"full_rehash_attempted")
+        copied=identity(again); bump(record,"full_rehash_returned")
+        require(copied==pin and again==raw and time.monotonic()<deadline,
+                "LOCAL_COPY_IDENTITY_OR_DEADLINE")
+        record.update(observed_identity=copied,acquisition_verified=1,
+                      status="completed_verified_local_copy")
+    except BaseException as error:
+        record["status"]="failed"; record["error"]=safe_error(error,"local_copy")
+        raise
+    finally:
+        record["wall_seconds"]=time.monotonic()-begin
+        record["cpu_seconds"]=time.process_time()-cpu
+
+
+def imported(name,path):
+    require(name not in sys.modules,"PRELOADED_TASK_MODULE")
+    spec=importlib.util.spec_from_file_location(name,path)
+    require(spec is not None and spec.loader is not None,"MODULE_SPEC")
+    mod=importlib.util.module_from_spec(spec)
+    sys.modules[name]=mod; spec.loader.exec_module(mod)
+    require(Path(mod.__file__).resolve()==path.resolve(),"MODULE_ORIGIN")
+    return mod
+
+def verify_sources(source,pins,r,field):
+    r[field]={}
+    for name,pin in sorted(pins.items()):
+        got=identity(read_file(source/name,pin["bytes"],r["io"]))
+        require(got==pin,"OWNED_SOURCE_IDENTITY")
+        r[field][name]=got
+
+
+def run_owned(source,assets,actual,pins,cleanup,archive_api,r):
+    require(type(r) is dict and not r,"EMPTY_OWNED_RECEIPT")
+    start=time.monotonic()
+    r.update({"schema":"pft.physical4.owned-outer.v1","status":"entered","completed":False,
+       "scientific_completed":False,"errors":[],"io":{},"artifacts":{},
+       "automatic_retry":False,"child_start_attempted":0,"child_handle_returned":0,
+       "child_terminal_received":False,"terminal_unknown":False,
+       "complete_child_cost_available":False,"observed_wait4_usage":None,
+       "raw_wait_status":None,"source_before":{},"source_after":{},
+       "input_before":{},"input_after":{},"raw_source_freeze":RAW_FREEZE,
+       "bundle_freeze":BUNDLE_PIN,"provider_service_cost":None,
+       "execution_route":"session-local-r1",
+       "pipe_capture":{name:{"reads_attempted":0,"reads_returned":0,"bytes_returned":0,
+                        "eof":False,"over_cap_first_byte_hex":None}
+                       for name in ("stdout","stderr")}})
+    process=selection=None
+    buffers={"stdout":bytearray(),"stderr":bytearray()}
+    streams={}
+    raw_freeze=None
+    child_started=None
+    created=False
+    science=actual/"science"
+    children_before=resource.getrusage(resource.RUSAGE_CHILDREN)
+    def alarm(unused_signum,unused_frame):
+        raise TimeoutError("OWNED_OUTER_PHASE_DEADLINE")
+    def drain(seconds):
+        for key,unused_mask in selection.select(seconds):
+            name=key.data; rec=r["pipe_capture"][name]
+            remaining=65536-len(buffers[name])
+            require(remaining>=0,"PIPE_ALREADY_OVER_CAP")
+            bump(rec,"reads_attempted")
+            raw=os.read(key.fd,min(16384,remaining+1))
+            bump(rec,"reads_returned"); bump(rec,"bytes_returned",len(raw))
+            if not raw:
+                rec["eof"]=True; selection.unregister(key.fileobj)
+            else:
+                buffers[name].extend(raw)
+                if len(buffers[name])>65536:
+                    rec["over_cap_first_byte_hex"]=bytes(buffers[name][65536:]).hex()
+                    raise ValueError("PIPE_BYTE_CAP")
+    signal.signal(signal.SIGALRM,alarm); signal.alarm(175)
+    try:
+        require(sys.version_info[:3]==(3,12,16) and sys.platform=="linux"
+                and sys.flags.isolated==1 and sys.dont_write_bytecode,"OWNED_RUNTIME")
+        require(max(len(str(x)) for x in (source,assets,actual))<=1536
+                and len(sys.executable)<=1024 and
+                all(all(32<=ord(c)<127 for c in str(x))
+                    for x in (source,assets,actual,sys.executable)),"OWNED_PATH_LENGTH")
+        actual.mkdir(mode=0o700,parents=False,exist_ok=False); created=True
+        verify_sources(source,pins,r,"source_before")
+        raw=read_file(source/"SOURCE_FREEZE_RAW_V1.json",RAW_FREEZE["bytes"],r["io"])
+        require(identity(raw)==RAW_FREEZE,"RAW_FREEZE_BEFORE"); raw_freeze=parse(raw)
+        for role in ORDER:
+            asset=ASSETS[role]; pin={k:asset[k] for k in ("bytes","sha256")}
+            require(identity(read_file(assets/asset["name"],pin["bytes"],r["io"]))==pin,
+                    "OWNED_INPUT_IDENTITY")
+            r["input_before"][role]=pin
+        argv=[sys.executable,"-I","-B",str(source/"raw_replay_once.py"),
+              "--inputs",str(assets),"--output",str(science),
+              "--freeze-sha256",RAW_FREEZE["sha256"]]
+        r["argv"]=argv
+        r["intent_identity"]=write_file(actual/"INTENT.json",encoded({
+            "schema":"pft.physical4.owned-intent.v1","argv":argv,
+            "source_before":r["source_before"],"input_before":r["input_before"],
+            "planned_calls":{"prepare":1,"generate":4,"merge":1},
+            "before_child":True,"automatic_retry":False}),16384,r["io"])
+        child_started=time.monotonic(); r["child_start_attempted"]=1
+        process=subprocess.Popen(argv,cwd=source,stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,close_fds=True)
+        r["child_handle_returned"]=1; r["owned_child_pid"]=process.pid
+        streams={"stdout":process.stdout,"stderr":process.stderr}
+        selection=selectors.DefaultSelector()
+        for name,stream in streams.items():
+            require(stream is not None,"PIPE_HANDLE")
+            os.set_blocking(stream.fileno(),False)
+            selection.register(stream,selectors.EVENT_READ,name)
+        r["wait4_attempted"]=r["wait4_returned"]=0
+        deadline=child_started+CHILD_SECONDS
+        while True:
+            require(r["wait4_attempted"]<4000,"OWNED_WAIT_POLL_CAP")
+            if time.monotonic()>=deadline:
+                raise TimeoutError("CHILD_150_SECOND_WALL_CAP")
+            drain(min(0.05,max(0.0,deadline-time.monotonic())))
+            if not r["child_terminal_received"]:
+                r["wait4_attempted"]+=1
+                waited=os.wait4(process.pid,os.WNOHANG); r["wait4_returned"]+=1
+                if cleanup.observe_terminal(process,r,waited,"normal_poll"):
+                    r["raw_wait_status"]=waited[1]
+            if time.monotonic()>=deadline:
+                raise TimeoutError("CHILD_TERMINAL_OR_EOF_AFTER_DEADLINE")
+            if r["child_terminal_received"] and all(x["eof"] for x in r["pipe_capture"].values()):
+                break
+        require(r["child_exit_code"]==0,"PHYSICAL_CHILD_NONZERO_EXIT")
+    except BaseException as error:
+        r["errors"].append(safe_error(error,"owned_run"))
+    finally:
+        signal.alarm(0)
+        try:
+            cleanup.cleanup_child(process,r)
+        except BaseException as error:
+            r["errors"].append(safe_error(error,"owned_cleanup"))
+            r["terminal_unknown"]=process is not None and not r["child_terminal_received"]
+        if selection is not None:
+            drain_deadline=time.monotonic()+2.0
+            try:
+                while selection.get_map() and time.monotonic()<drain_deadline:
+                    if any(len(x)>65536 for x in buffers.values()):
+                        break
+                    drain(min(0.05,max(0.0,drain_deadline-time.monotonic())))
+            except BaseException as error:
+                r["errors"].append(safe_error(error,"final_pipe_drain"))
+            finally:
+                selection.close()
+        for name,stream in streams.items():
+            if stream is None: continue
+            try: stream.close()
+            except BaseException as error: r["errors"].append(safe_error(error,"close_"+name))
+        child_wall=0.0 if child_started is None else time.monotonic()-child_started
+        try:
+            cleanup.finalize_cost(process,r,children_before,
+                                 resource.getrusage(resource.RUSAGE_CHILDREN),child_wall)
+        except BaseException as error:
+            r["errors"].append(safe_error(error,"cost"))
+            r.update(complete_child_cost_available=False,
+                     whole_child_tree_cpu_seconds=None,waited_process_peak_rss_kib=None)
+        if r["child_start_attempted"] and not r["child_handle_returned"]:
+            r.update(terminal_unknown=True,complete_child_cost_available=False,
+                     whole_child_tree_cpu_seconds=None,waited_process_peak_rss_kib=None,
+                     partial_child_work_may_be_unknown=True)
+        elif not r["child_start_attempted"]:
+            r.update(terminal_unknown=False,complete_child_cost_available=True,
+                     whole_child_tree_cpu_seconds=0.0,waited_process_peak_rss_kib=None)
+        # Preserve every cleanup event and bounded exact text samples.
+        # No path/command-bearing unbounded exception text enters the final OP.
+        old_errors=r.get("cleanup_errors",[])
+        require(type(old_errors) is list and len(old_errors)<=1002,"CLEANUP_EVENT_CAP")
+        projected=[]; samples={}
+        for item in old_errors:
+            message=item.get("error","")
+            require(type(message) is str,"CLEANUP_MESSAGE_TYPE")
+            message_bytes=message.encode("utf-8","surrogatepass")
+            h=hashlib.sha256(message_bytes).hexdigest()
+            stage=item.get("stage","unknown")
+            error_type=item.get("error_type","unknown")
+            require(stage in ("initial_poll","kill","reap") and
+                    type(error_type) is str and error_type.isascii() and
+                    len(error_type)<=80,"CLEANUP_EVENT_SCHEMA")
+            projected.append({"stage":stage,"type":error_type,
+                              "message_sha256":h,"message_bytes":len(message_bytes)})
+            if len(samples)<8 and len(message_bytes)<=128:
+                samples[h]=message
+        r["cleanup_errors"]=projected
+        r["cleanup_message_samples"]=samples
+        r["cleanup_message_policy"]="Every event has type/stage/full text length/SHA; at most 8 exact <=128B samples; other raw text omitted."
+        signal.signal(signal.SIGALRM,alarm); signal.alarm(20)
+        try:
+            if r["source_before"]:
+                verify_sources(source,pins,r,"source_after")
+                require(r["source_before"]==r["source_after"],"OWNED_SOURCE_AFTER")
+            for role,pin in r["input_before"].items():
+                require(identity(read_file(assets/ASSETS[role]["name"],pin["bytes"],r["io"]))==pin,
+                        "OWNED_INPUT_AFTER")
+                r["input_after"][role]=pin
+        except BaseException as error:
+            r["errors"].append(safe_error(error,"owned_after"))
+        if created:
+            for name,data in buffers.items():
+                rec=r["pipe_capture"][name]
+                rec["captured_prefix_bytes"]=min(65536,len(data))
+                rec["complete_stream_retained"]=rec["eof"] and len(data)<=65536
+                try:
+                    raw=bytes(data[:65536])
+                    r["artifacts"]["child."+name]=write_file(actual/("child."+name),raw,65536,r["io"])
+                except BaseException as error:
+                    r["errors"].append(safe_error(error,"retain_"+name))
+        if created and r["child_terminal_received"]:
+            try:
+                science.mkdir(mode=0o700,parents=False,exist_ok=True)
+                require(science.is_dir() and not science.is_symlink(),"SCIENCE_DIRECTORY")
+                for name in ("stdout","stderr"):
+                    raw=read_file(actual/("child."+name),65536,r["io"])
+                    write_file(science/("child."+name),raw,65536,r["io"])
+                if (science/"STATUS.json").is_file():
+                    raw=read_file(science/"STATUS.json",65536,r["io"])
+                    r["child_status_identity"]=identity(raw); child=parse(raw)
+                    require(len(encoded(child))<=8192,"CHILD_STATUS_RECEIPT_BOUND")
+                    r["child_reported"]=child
+                    raw=read_file(science/"TRACE.json",(1<<20)-65536-16384,r["io"])
+                    r["child_trace_identity"]=identity(raw); trace=parse(raw)
+                    calls={k:{"attempted":n,"returned":n,"validated":n}
+                           for k,n in (("prepare",1),("generate",4),("merge",1))}
+                    require(child.get("status")==trace.get("status")=="completed_exact_replay"
+                         and child.get("scientific_replay_complete") is True
+                         and child.get("errors")==trace.get("errors")==[]
+                         and child.get("calls")==trace.get("calls")==calls,"CHILD_COMPLETION")
+                    require(raw_freeze is not None and trace["source_before"]==
+                        trace["source_after"]==raw_freeze["files"] and
+                        trace["execution_freeze"]==RAW_FREEZE and
+                        trace["input_before"]==trace["input_after"]==r["input_before"],"CHILD_SOURCE_INPUT_CHAIN")
+                    require(child["context_sha256"]==trace["context_sha256"] and
+                        trace.get("core_completed") is True and
+                        trace.get("reply_encoding_changed") is False,"CHILD_CONTEXT")
+                    for name,record in trace["retained"].items():
+                        require(name in archive_api.FILE_CAPS,"CHILD_RETAINED_ROSTER")
+                        if "sha256" not in record: continue
+                        pin={k:record[k] for k in ("bytes","sha256")}
+                        require(type(pin["bytes"]) is int and 0<=pin["bytes"]<=archive_api.FILE_CAPS[name],
+                                "CHILD_RETAINED_CAP")
+                        require(record.get("write_closed") is True and
+                                record.get("readback_verified") is True,"CHILD_RETAINED_STATE")
+                        got=identity(read_file(science/name,pin["bytes"],r["io"]))
+                        require(got==pin,"CHILD_RETAINED_IDENTITY"); r["artifacts"][name]=got
+                    require(all("REPLY_%d.json"%i in r["artifacts"] for i in range(4))
+                            and "MERGED.json" in r["artifacts"],"FOUR_REPLIES_AND_MERGE")
+                    r["scientific_completed"]=True
+            except BaseException as error:
+                r["errors"].append(safe_error(error,"child_evidence"))
+        signal.alarm(0)
+        r["completed"]=(not r["errors"] and not r.get("cleanup_errors") and
+            r["child_terminal_received"] and r.get("child_exit_code")==0 and
+            r["scientific_completed"] and r["complete_child_cost_available"] and
+            not r["terminal_unknown"] and
+            all(x.get("complete_stream_retained") is True for x in r["pipe_capture"].values()))
+        r["status"]="accepted_exact_replay" if r["completed"] else "terminal_unknown" if r["terminal_unknown"] else "failed"
+        usage=resource.getrusage(resource.RUSAGE_SELF)
+        r["parent_cost_before_return"]={"wall_seconds":time.monotonic()-start,
+            "cpu_user_seconds":usage.ru_utime,"cpu_system_seconds":usage.ru_stime,
+            "peak_rss_kib":usage.ru_maxrss,
+            "scope":"same PID parent; self CPU includes preceding preparation; child/final transport packing excluded"}
+        r["trace_io_cutoff"]="Child TRACE was serialized before its own write/readback and later STATUS/stdout actions."
+        require(len(encoded(r))<=INNER_CAP,"FULL_OWNED_RECEIPT_CAP")
+        return r
+
+def pack_owned(task,source,assets,actual,owned,archive_api,result):
+    io_record=result["archive_io"]={}
+    records=result["archive_entries"]={}
+    files={}
+    def add(name,path,cap):
+        try: st=path.lstat()
+        except FileNotFoundError: return
+        require(stat.S_ISREG(st.st_mode) and st.st_nlink==1 and
+                0<=st.st_size<=cap,"ARCHIVE_INPUT_TYPE_SIZE")
+        require(len(name)<=160 and name not in files,"ARCHIVE_MEMBER_NAME")
+        files[name]={"path":path,"size":st.st_size,"cap":cap,"stat":st}
+    add("transport/PREPARATION.json",task/"PREPARATION.json",65536)
+    add("transport/SOURCE_ARCHIVE.zip",task/"SOURCE_ARCHIVE.zip",131072)
+    add("transport/OWNED_INTENT.json",actual/"INTENT.json",16384)
+    terminal=owned.get("child_terminal_received") is True
+    science=actual/"science"
+    if terminal and science.is_dir():
+        require(archive_api is not None and not science.is_symlink(),"ARCHIVE_SCIENCE_DIRECTORY")
+        names=sorted(x.name for x in science.iterdir())
+        require(len(names)<=32 and all(name in archive_api.FILE_CAPS for name in names),
+                "ARCHIVE_SCIENCE_ROSTER")
+        bad=[name for name in names if name.endswith(".bound_failed.json")]
+        require(len(bad)<=1 and not(bad and "MERGED.json" in names),"ARCHIVE_FAILURE_PHASE")
+        for name in names: add("science/"+name,science/name,archive_api.FILE_CAPS[name])
+        require(sum(item["size"] for name,item in files.items()
+                    if name.startswith("science/SOURCE__") or
+                       name=="science/EXECUTION_FREEZE.json")<=131072,"ARCHIVE_SOURCE_TOTAL")
+    else:
+        result["science_files_quarantined"]=bool(owned.get("child_start_attempted"))
+        for name in ("stdout","stderr"):
+            add("transport/child."+name,actual/("child."+name),65536)
+    result["input_archive_representation"]={}
+    for role in ORDER:
+        asset=ASSETS[role]; pin={k:asset[k] for k in ("bytes","sha256")}
+        name="science/INPUT__"+asset["name"]
+        complete=False
+        if name in files:
+            got=identity(read_file(files[name]["path"],pin["bytes"],io_record))
+            complete=(got==pin)
+        if complete:
+            result["input_archive_representation"][role]={"member":name,"identity":pin}
+        else:
+            fallback="transport/INPUT__"+asset["name"]
+            add(fallback,assets/asset["name"],pin["bytes"])
+            result["input_archive_representation"][role]={
+                "member":fallback if fallback in files else None,
+                "expected":pin,"actual_identity_in_archive_manifest":True}
+    owned_raw=encoded(owned)
+    require(len(owned_raw)<=INNER_CAP,"OWNED_ARCHIVE_RECEIPT_CAP")
+    inline={"transport/OWNED_OUTER_RESULT.json":owned_raw}
+    total=sum(x["size"] for x in files.values())+sum(map(len,inline.values()))
+    require(len(files)+len(inline)+1<=48 and total+65536+32768<=ARCHIVE_CAP,
+            "FINAL_ARCHIVE_PREBOUND")
+    path=task/"RESULTS_ARCHIVE.zip"
+    bump(io_record,"archive_opens_attempted")
+    with zipfile.ZipFile(path,"x",compression=zipfile.ZIP_STORED,allowZip64=False) as archive:
+        for name,item in sorted(files.items()):
+            rec={"bytes_read":0,"bytes_written":0,"closed":False}
+            records[name]=rec
+            bump(io_record,"member_opens_attempted")
+            fd=os.open(item["path"],os.O_RDONLY|os.O_NOFOLLOW)
+            bump(io_record,"member_opens_returned")
+            h=hashlib.sha256()
+            try:
+                before=os.fstat(fd)
+                stable=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+                require(stable(before)==stable(item["stat"]),"ARCHIVE_MEMBER_OPEN_STABLE")
+                zi=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
+                zi.create_system=3; zi.external_attr=(stat.S_IFREG|0o600)<<16
+                zi.compress_type=zipfile.ZIP_STORED; zi.file_size=item["size"]
+                with os.fdopen(fd,"rb",closefd=False) as stream, archive.open(zi,"w",force_zip64=False) as target:
+                    while True:
+                        bump(io_record,"member_reads_attempted")
+                        block=stream.read(min(BLOCK,item["size"]-rec["bytes_read"]+1))
+                        bump(io_record,"member_reads_returned")
+                        bump(io_record,"member_bytes_returned",len(block)); rec["bytes_read"]+=len(block)
+                        require(rec["bytes_read"]<=item["size"],"ARCHIVE_MEMBER_GROWTH")
+                        if not block: break
+                        h.update(block); bump(io_record,"member_writes_attempted")
+                        n=target.write(block); bump(io_record,"member_writes_returned")
+                        rec["bytes_written"]+=n; bump(io_record,"member_bytes_written",n)
+                        require(n==len(block),"ARCHIVE_MEMBER_SHORT_WRITE")
+                    require(rec["bytes_read"]==item["size"] and stable(os.fstat(fd))==stable(before),
+                            "ARCHIVE_MEMBER_FINAL_STABLE")
+                rec.update(bytes=item["size"],sha256=h.hexdigest(),closed=True)
+            finally:
+                rec["observed_read_prefix_sha256"]=h.hexdigest()
+                bump(io_record,"member_closes_attempted"); os.close(fd); bump(io_record,"member_closes_returned")
+        for name,raw in sorted(inline.items()):
+            zi=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
+            zi.create_system=3; zi.external_attr=(stat.S_IFREG|0o600)<<16
+            zi.compress_type=zipfile.ZIP_STORED
+            bump(io_record,"inline_writes_attempted")
+            archive.writestr(zi,raw); bump(io_record,"inline_writes_returned")
+            bump(io_record,"inline_bytes_written",len(raw)); records[name]=identity(raw)
+        manifest={"schema":"pft.physical4.transport-archive-manifest.v1",
+            "members":records,"scientific_terminal_confirmed":terminal,
+            "scientific_completed":owned.get("scientific_completed") is True,
+            "partial_files_do_not_imply_success":True,
+            "input_representation":result["input_archive_representation"],
+            "manifest_self_identity_external":True}
+        raw=encoded(manifest); require(len(raw)<=65536,"ARCHIVE_MANIFEST_CAP")
+        zi=zipfile.ZipInfo("ARTIFACT_MANIFEST.json",(1980,1,1,0,0,0))
+        zi.create_system=3; zi.external_attr=(stat.S_IFREG|0o600)<<16
+        zi.compress_type=zipfile.ZIP_STORED
+        archive.writestr(zi,raw); result["archive_manifest_identity"]=identity(raw)
+    bump(io_record,"archive_closed")
+    digest=hashlib.sha256(); count=0
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        before=os.fstat(fd)
+        require(stat.S_ISREG(before.st_mode) and before.st_size<=ARCHIVE_CAP,"ARCHIVE_FINAL_SIZE")
+        with os.fdopen(fd,"rb",closefd=False) as stream:
+            while True:
+                bump(io_record,"archive_hash_reads_attempted")
+                raw=stream.read(BLOCK)
+                bump(io_record,"archive_hash_reads_returned"); bump(io_record,"archive_hash_bytes",len(raw))
+                if not raw: break
+                count+=len(raw); require(count<=ARCHIVE_CAP,"ARCHIVE_HASH_CAP"); digest.update(raw)
+        after=os.fstat(fd)
+        fields=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+        require(count==before.st_size and fields(before)==fields(after),"ARCHIVE_FINAL_STABLE")
+    finally: os.close(fd)
+    result["results_archive_identity"]={"bytes":count,"sha256":digest.hexdigest()}
+    result["archive_completed"]=True
+    result["archive_input_bytes"]=total
+
+def main():
+    start,cpu=time.monotonic(),time.process_time()
+    task=Path.cwd().resolve()/TASK
+    source,assets,actual=task/"source",task/"assets",task/"actual"
+    own=False; pins=None; archive_api=None; before=None; local_inputs=None
+    owned={}
+    result={"schema":"pft.physical4.session-local.v1r1","request_id":REQUEST_ID,
+       "status":"entered","completed":False,"preparation_completed":False,
+       "owned_call_attempted":0,"owned_call_returned":0,"owned":owned,
+       "errors":[],"io":{},"assets":{},"archive_completed":False,
+       "source_archive":ZIP_PIN,"bundle_freeze":BUNDLE_PIN,"raw_freeze":RAW_FREEZE,
+       "resource_limit_basis_profile":PROFILE,"basis_contract_sha256":PROFILE_SHA,
+       "normal_profile_applied":False,"execution_route":"session-local-r1",
+       "expected_python":EXPECTED_PYTHON,"network_requests":0,
+       "automatic_retry":False,"range_or_resume":False,"package_installations":0,
+       "model_assets":0,"model_calls":0,"new_candidate_solver_calls":0,
+       "old_unknown_jobs":"unchanged; this is one new physical-coordinate replay",
+       "physical_network_bytes_including_headers_tls_dns":None,
+       "provider_service_cpu_rss_and_monetary_cost":None}
+    def alarm(unused_signum,unused_frame):
+        raise TimeoutError("TRANSPORT_PHASE_DEADLINE")
+    os.umask(0o077)
+    signal.signal(signal.SIGALRM,alarm); signal.alarm(PREP_SECONDS)
+    try:
+        require(sys.platform=="linux" and sys.flags.isolated==1 and
+                sys.dont_write_bytecode and sys.byteorder=="little" and
+                sys.version_info[:3]==(3,12,16) and platform.machine()=="x86_64" and
+                Path(sys.executable).resolve()==Path(EXPECTED_PYTHON).resolve(),"RUNTIME_IDENTITY")
+        require(len(sys.argv)==3 and sys.argv[1]=="--inputs","LOCAL_FIXED_ARGV")
+        local_inputs=Path(sys.argv[2])
+        require(local_inputs.is_absolute() and local_inputs.resolve(strict=True)==local_inputs
+                and local_inputs.is_dir() and not local_inputs.is_symlink()
+                and len(str(local_inputs))<=1536 and
+                all(32<=ord(c)<127 for c in str(local_inputs)),"LOCAL_INPUT_DIRECTORY")
+        result["local_input_directory"]=str(local_inputs)
+        result["actual_python"]={"executable":sys.executable,
+            "version":list(sys.version_info[:3]),"implementation":sys.implementation.name}
+        require(len(str(task))<=1024 and len(sys.executable)<=1024 and
+                all(all(32<=ord(c)<127 for c in str(x))
+                    for x in (task,sys.executable)),"TRANSPORT_PATH_BOUND")
+        result["limits"]=constrain()
+        before=identity(read_file(Path(__file__).resolve(),262144,result["io"]))
+        result["entry_before"]=before
+        task.mkdir(mode=0o700,parents=False,exist_ok=False); own=True
+        source.mkdir(mode=0o700); assets.mkdir(mode=0o700)
+        pins,payload=unpack_source(source,result["io"])
+        write_file(task/"SOURCE_ARCHIVE.zip",payload,131072,result["io"])
+        binding=parse(read_file(source/"INPUT_BINDING_V1.json",65536,result["io"]))
+        bound={a["role"]:{k:a[k] for k in ("name","bytes","sha256","url")} for a in binding["assets"]}
+        require(bound==ASSETS and set(bound)==set(ORDER) and binding["bytes_total"]==2880097,
+                "FIXED_FOUR_ASSET_BINDING")
+        require(not any(name in sys.modules for name in ("numpy","torch","transformers","safetensors")),
+                "NO_NUMERIC_IMPORT_IN_TRANSPORT")
+        for role in ORDER:
+            record={}; result["assets"][role]=record
+            copy_one(local_inputs/ASSETS[role]["name"],assets/ASSETS[role]["name"],
+                     ASSETS[role],record,start+PREP_SECONDS)
+        require(sum(r["source_bytes_returned"] for r in result["assets"].values())==2880097,
+                "FOUR_LOCAL_INPUT_TOTAL_BYTES")
+        result["preparation_cost"]={"wall_seconds":time.monotonic()-start,
+             "cpu_seconds":time.process_time()-cpu,
+             "scope":"same PID; nested in later parent self CPU, not additive"}
+        require(time.monotonic()<start+PREP_SECONDS,"PREPARATION_FINAL_DEADLINE")
+        result["preparation_completed"]=True
+        write_file(task/"PREPARATION.json",encoded(result),65536,result["io"])
+        cleanup=imported("physical4_frozen_cleanup",source/"wire_process_cleanup_v2.py")
+        archive_api=imported("physical4_frozen_archive",source/"raw_archive.py")
+        require(time.monotonic()<start+PREP_SECONDS,"PREPARATION_IMPORT_DEADLINE")
+        signal.alarm(0)
+        result["owned_call_attempted"]=1
+        run_owned(source,assets,actual,pins,cleanup,archive_api,owned)
+        result["owned_call_returned"]=1
+    except BaseException as error:
+        result["errors"].append(safe_error(error,"preparation_or_owned"))
+        if result["owned_call_attempted"] and not result["owned_call_returned"]:
+            owned["outer_return_incomplete"]=True
+            if owned.get("child_start_attempted") and not owned.get("child_terminal_received"):
+                owned.update(terminal_unknown=True,complete_child_cost_available=False,
+                             whole_child_tree_cpu_seconds=None,waited_process_peak_rss_kib=None)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM,alarm); signal.alarm(PACK_SECONDS)
+        try:
+            if own:
+                if not (task/"PREPARATION.json").exists():
+                    write_file(task/"PREPARATION.json",encoded(result),65536,result["io"])
+                if before is not None:
+                    result["entry_after"]=identity(read_file(Path(__file__).resolve(),262144,result["io"]))
+                    require(result["entry_after"]==before,"ENTRY_AFTER")
+                pack_owned(task,source,assets,actual,owned,archive_api,result)
+                require(time.monotonic()-start<595,"LOCAL_FINAL_BUDGET_MARGIN")
+        except BaseException as error:
+            result["errors"].append(safe_error(error,"retention"))
+        finally:
+            signal.alarm(0)
+        result["completed"]=(not result["errors"] and result["preparation_completed"] is True and
+            result["owned_call_returned"]==1 and owned.get("completed") is True and
+            result["archive_completed"] is True and owned.get("terminal_unknown") is False)
+        result["status"]="completed_exact_replay" if result["completed"] else (
+            "terminal_unknown" if owned.get("terminal_unknown") else "failed")
+        usage=resource.getrusage(resource.RUSAGE_SELF)
+        result["transport_self_cost_before_final_receipt"]={
+            "wall_seconds":time.monotonic()-start,"cpu_user_seconds":usage.ru_utime,
+            "cpu_system_seconds":usage.ru_stime,"peak_rss_kib":usage.ru_maxrss,
+            "scope":"same PID self through archive; child/final serialization/provider excluded"}
+        result["accounting_note"]=(
+            "Parent phases overlap; wait4 child is separate. Driver TRACE IO stops before its own "
+            "store/readback and STATUS/stdout. Archive bytes/hashes are separately counted. "
+            "Local source copy/readback bytes are counted; no network/provider operation is performed.")
+        result["archive_scope"]=(
+            "All terminal scientific original files plus fixed source ZIP, preparation, owning "
+            "receipt and missing original input copies; UNKNOWN live files remain quarantined.")
+        def final_bytes():
+            raw=(json.dumps(result,sort_keys=True,separators=(",",":"),ensure_ascii=True,
+                            allow_nan=False)+"\n").encode("ascii")
+            require(len(raw)<=RECEIPT_CAP,"FINAL_RECEIPT_CAP")
+            return raw
+        raw=final_bytes()
+        try:
+            if own:
+                write_file(task/"OPERATOR_RESULT.json",raw,RECEIPT_CAP,{})
+        except BaseException as error:
+            result["errors"].append(safe_error(error,"operator_file_write"))
+            result.update(completed=False,status="failed_receipt_publication",
+                          operator_artifact_may_be_partial_or_outdated=True)
+            raw=final_bytes()
+        # File failure never suppresses the independent complete stdout attempt.
+        try:
+            sys.stdout.write(raw.decode("ascii")); sys.stdout.flush()
+        except BaseException:
+            return 1
+    return 0 if result["completed"] else 1
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

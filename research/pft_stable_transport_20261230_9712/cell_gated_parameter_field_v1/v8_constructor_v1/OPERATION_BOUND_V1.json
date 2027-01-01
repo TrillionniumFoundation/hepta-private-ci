@@ -1,0 +1,59 @@
+{
+  "schema": "pft.cell-gate.v8.operation-bound.v1",
+  "preparation_only": true,
+  "rule_sha256": "4d408add4bf6764dd6daeea5272c6fe1ca68f3900f3ee6f39b815ea152acad01",
+  "source": {
+    "bytes": 20106,
+    "sha256": "9c68125df1d07df13be4d84ed168951abd0ed4f7048de03fb7176b0d71cd9301"
+  },
+  "calls": 1,
+  "quantization": {
+    "vectors": 76,
+    "words": 9728,
+    "byte_to_bigint": 38912,
+    "named_primitives_per_word_upper_bound": 60,
+    "named_primitives_upper_bound": 583680,
+    "enforced_cap": 600000,
+    "includes_all_runtime_or_metadata_operations": false
+  },
+  "distances": {
+    "pairs": 768,
+    "coordinates": 98304,
+    "subtract": 98304,
+    "multiply": 98304,
+    "add": 98304,
+    "explicit_arithmetic": 294912,
+    "enforced_cap": 300000,
+    "signed_integer_magnitude_bits": 58,
+    "maximum_sum_decimal": "144115188075855872"
+  },
+  "minimum_comparisons": 756,
+  "radius_divisions": 12,
+  "successful_hashes": 85,
+  "successful_raw_bytes_hashed": 232499,
+  "decoded_capsule_bytes": 42008,
+  "decoded_candidate_bytes": 1536,
+  "output": {
+    "center_signed32_bytes": 6144,
+    "radii_u64_bytes": 96,
+    "patch_bytes": 1536,
+    "numeric_body_bytes": 7776,
+    "body_base64_characters": 10368,
+    "complete_result_json_byte_cap": 262144
+  },
+  "resources": {
+    "execution_location": "functions.exec standard V8 only if Root separately admits",
+    "cpu_seconds": null,
+    "max_rss_bytes": null,
+    "wall_clock": "external Date.now observation; no benchmark claim",
+    "python_limits_inherited": false
+  },
+  "excluded": {
+    "new64_inputs": 0,
+    "model_calls": 0,
+    "tokenizer_calls": 0,
+    "solver_calls": 0,
+    "weight_rounding_calls": 0,
+    "native_gate_execution": false
+  }
+}

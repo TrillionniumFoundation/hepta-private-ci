@@ -1,4 +1,4 @@
-# 当前研究状态：真实 native88 已通过，推进新输入与物理 Cell
+# 当前研究状态：native88、整数 Cell 与四块合并已通过
 
 ## 当前最重要结果
 
@@ -31,8 +31,8 @@
 | 工作 | 已有证据 | 剩余步骤 |
 | --- | --- | --- |
 | 当前候选真实行为 | 原四门全部通过，88前向与恢复完整 | 此固定实例已闭合；四份完整NPZ已补齐Git |
-| 新未用于设计输入 | 现有64保护均为开发/已曝光点 | 固定新输入、去重、父/候选配对、完整词表原件与原阈值 |
-| 物理Cell数值合并 | 全局共同乘子/版本/完整ownership理论，已有未执行协议 | 正常资源范围内完整4/4消息、真实恢复/合并及通信/失败费用 |
+| 新未用于设计输入 | 新64文本、排重、128次配对调用源码已冻结并独立审阅；尚无新结果 | HeptaRuntime恢复后按原计划执行，保存完整词表原件与原阈值 |
+| 物理Cell数值合并 | 4/4完整响应、228精确零残差、384候选有理数与原解相同，真实wait4成本完整 | 此固定数值分解已闭合；多运营商执行、消息压缩及owner原子接纳仍待接线 |
 | 活跃模型闭环 | Runtime有inactive存储与来源版本接口 | 独立Outcome、owner接受、完整切换、下一次正常使用及回滚 |
 | HIA数值执行 | Core/资源/借用/机器身份接口；定点opcode与backend审阅 | 与此浮点工作负载相符的数值原语/FP环境/完整机器图和性能 |
 | 跨来源跨任务质量 | 有限正面构造；既有HCSN两候选质量失败保留 | 新任务的真实收益、跨族保持和长期回归 |
@@ -43,6 +43,30 @@
 [六仓固定提交增量报告](../current_repo_increment_review_v1/READONLY_INCREMENT_REVIEW_V1_ZH.md)列出14件直接全文、24件协作全文、1件定点覆盖，另有目录/commit/branch元数据。它没有把清单当源码全文，也没有把受API上限截断的跨分支compare称为全仓审完。
 
 HCSN已有固定观察律的typed停止参数消费者；多通道H/M缓存提供新目标值和全域Bellman再接受公式。HIA当前重新准入仍为READMITTED_UNEXECUTED；HeptaTorch有限功能通过但原CPU预算失败；Chain有模型来源/版本/有界读取接口，尚未接入本线完整数值merge。CI成功、cancelled与queued分别保留，定点观察不当部署资格。
+
+## 新增：整数 Cell 参数场已实际构造
+
+[实际报告](../cell_gated_parameter_field_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)与完整原件已加入。旧12teacher及64保护隐藏锚点全部合法；9728词精确量化、768个完整距离、12个正D_i与R_i=floor(D_i/4)已实际计算。7776B数值体SHA为61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744，所有teacher选W1、保护选W0的整数分离成立。生产构造并未额外运行76query或gated-native模型。
+
+规则先于新64揭盲封存在6b3a5c9a；未使用新64输出。一次V8构造Date.now观察366ms，CPU/RSS未知；完整JSON保留所有距离、中心、半径、body和计数。原native88结果可在相同body/state/完整head求值图条件下继承，真实门控模型接线仍需执行。独立数值复算另记，不预写成功。
+
+## 新增：一般端点反演的数学结论
+
+[非退化耦合FBSDE完整证明](../nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md)取sigma>0、alpha>0的耦合系统dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。给定每个theta都有唯一平方可积解；任意零积分扰动theta+c h却保持同一XT、整条Y/Z和端点分布。有限网格中间观察仍可留下无限维核。
+
+因此“仅两个端点一般唯一恢复历史全参数”不能作为等待更多算力便可完成的命题。可继续解决的是固定reference、metric、编辑支持及行为约束后的代表构造；目前真实native与整数Cell实验属于这条路线。新证明的独立审阅会单独保存。
+
+## 执行通道与新准备
+
+[通道观察记录](../runtime_transport_incident_v1/STATUS_V1.json)保留H文件/进程/主机/能力查询内部错误，以及一度本地exec断线、随后metadata恢复。它不推断权限拒绝、源文件不存在或科学失败。原两个新Colab任务都没有新plan/execute调用；Physical4源staging结果仍unknown。
+
+原[Physical4 Colab准备](../joint76_physical4_colab_v1/)和[retention64准备](../joint76_new_retention64_v1r1/)完整保留。由于本地恢复，独立[Physical4 local R1](../joint76_physical4_local_v1r1/)仅改三处Python版本门、固定解释器和四输入获取方式，原数学核心/预算/1prepare4generate1merge不变，normal_profile_applied=false。只执行一次，保存完整响应及失败，不把本地结果写成云完成。
+
+## 新增：Physical4实际通过
+
+[实际报告](../joint76_physical4_local_v1r1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)记录唯一1prepare/4generate/1merge：四完整响应、228精确零残差、384候选与原见证相同，child exit0、完整wait4/双EOF、错误和清理错误均为空。Root另作完整token核对，未重复计算。
+
+child CPU11.259702秒、wall11.851640517秒、RSS28064KiB。四reply3314404B、common590479B、packets81420B；四次共同消息单播加双向payload共5757740B，仅为序列化量，不是实测跨机流量。完整ZIP8080791B，科学原件交付清单会单独标明Git覆盖。本地R1没有执行原Colab任务，也不是4个独立运营商。
 
 ## 历史原件
 
