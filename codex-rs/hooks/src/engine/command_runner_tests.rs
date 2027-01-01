@@ -563,8 +563,7 @@ time.sleep(60)
             session_id: ThreadId::new(),
             turn_id: "blocked-stdin-turn".to_string(),
             subagent: None,
-            cwd: AbsolutePathBuf::try_from(temp.path().to_path_buf())
-                .expect("absolute hook cwd"),
+            cwd: AbsolutePathBuf::try_from(temp.path().to_path_buf()).expect("absolute hook cwd"),
             transcript_path: None,
             model: "test-model".to_string(),
             permission_mode: "default".to_string(),
