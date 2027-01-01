@@ -1,0 +1,85 @@
+{
+  "schema": "chain-660-recovery-ingress-callsite-inventory-v1",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "fixed_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "search_scope": "GitHub repository code index; both native REST search responses incomplete_results=false and all returned files bound to fixed 660 ref. This is not a byte scan of every tracked/generated file.",
+  "searches": [
+    {
+      "query": "bounded_ingress",
+      "total_count": 3,
+      "incomplete_results": false,
+      "paths": [
+        "trillionnium/crates/trnm-transport/src/proof_admission.rs",
+        "trillionnium/crates/trnm-transport/examples/pon_admission_load.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs"
+      ]
+    },
+    {
+      "query": "RecoveryIngress",
+      "total_count": 2,
+      "incomplete_results": false,
+      "paths": [
+        "trillionnium/crates/trnm-transport/src/proof_admission.rs",
+        "docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md"
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "path": "trillionnium/crates/trnm-transport/src/proof_admission.rs",
+      "ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "git_blob": "6cc0e1ff1f25dec1e71fe7c93624559659d371b1",
+      "bytes": 9208,
+      "sha256": "0b1e848c410be79e6cacf297099757de42e7d21ac92d7e11c4ccfcf3b60e81e3"
+    },
+    {
+      "path": "trillionnium/crates/trnm-transport/examples/pon_admission_load.rs",
+      "ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "git_blob": "c97cbe56f8e9ce02e6232d2dd1631950078dc7a2",
+      "bytes": 2869,
+      "sha256": "dd7a4d9f80eff0470cd190445776cf13406079657eb19fe0ddd60fec30a869ca"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "git_blob": "a9aef9689af378bd115a54c25a076941ef2cbb96",
+      "bytes": 221433,
+      "sha256": "b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f"
+    }
+  ],
+  "sites": [
+    {
+      "path": "trillionnium/crates/trnm-transport/src/proof_admission.rs",
+      "owner": "bounded_ingress constructor",
+      "kind": "constructor",
+      "use": "Creates a single Arc<Mutex<State>>; returns PublicIngress and local-only RecoveryIngress. Tuple field private."
+    },
+    {
+      "path": "trillionnium/crates/trnm-transport/src/proof_admission.rs",
+      "owner": "#[cfg(test)] module",
+      "kind": "six unit-test definitions",
+      "use": "Four tests retain/use recovery capability for acquire or stop/resume; two discard it. No test execution this review."
+    },
+    {
+      "path": "trillionnium/crates/trnm-transport/examples/pon_admission_load.rs",
+      "owner": "main",
+      "kind": "standalone controlled admission example",
+      "use": "Owns recovery from bounded_ingress; 16 synchronous recovery.try_acquire calls in for-loop, permit held around verifier call. Emits full_network_host=false and production_activation=false."
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "owner": "serve_inner",
+      "kind": "development server",
+      "use": "Owns _local_recovery only at constructor binding; no RecoveryIngress method call or handoff found in this complete file. Public clones passed to scoped workers."
+    },
+    {
+      "path": "docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md",
+      "git_blob": "8efeb1198e5fdae90c2d2fca68490bb8eeac324f",
+      "kind": "documentation search excerpt",
+      "use": "Describes a distinct local host capability; not a runtime call or production wiring proof."
+    }
+  ],
+  "actual_new_executions": 0,
+  "current_production_recovery_owner_found": false,
+  "conclusion": "Confirmed current capability ownership/use in component tests and standalone example; no direct consumption by the located serve_inner runtime. Do not infer absence of other recovery systems or whole-repository generated/aliased behavior from index search alone."
+}

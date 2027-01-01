@@ -1,0 +1,78 @@
+{
+  "schema": "chain-660-engineering-review-v1",
+  "fixed_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "report": {
+    "bytes": 19237,
+    "sha256": "1c5937d8d0117b26ee9e78479172ff49ea9f71f9e109b78c33bf77dc9e282f8f"
+  },
+  "source_index": {
+    "bytes": 10736,
+    "sha256": "f8756c42cf3cb4189895fd4b24703e8132a9fce6bd0784eba85aede4816cab21"
+  },
+  "source_index_count": 18,
+  "unknown_parameters_count": 18,
+  "all_unknown_parameters_null": true,
+  "proof_obligation_count": 13,
+  "all_proof_obligations_open": true,
+  "qualification_preserved": "HOLD_NO_GO",
+  "new_closed_joint_obligations": 0,
+  "new_target_imports": 0,
+  "new_target_calls": 0,
+  "new_native_commands": 0,
+  "new_models": 0,
+  "new_remote_runtime_dispatches": 0,
+  "repository_mutations": 0,
+  "main_page_mutations": 0,
+  "permitted_component_proof": {
+    "scope": "normal safe API transitions, private state, no mid-mutation allocator failure",
+    "public_limit": 3,
+    "recovery_limit": 1,
+    "per_peer_limit": 2,
+    "unique_live_key": "(recovery,digest)",
+    "drop_custody_required": true,
+    "global_cpu_memory_or_delivery_bound": false
+  },
+  "ingress_scope": {
+    "full_body_acquired": true,
+    "full_semantic_review": false,
+    "local_recovery_occurrences": 1,
+    "local_recovery_consumed_in_serve_inner": false,
+    "permit_kept_across_synchronous_dispatch_and_response": true,
+    "pre_admission_costs_outside_permit": true,
+    "frame_payload_bytes": 2097152,
+    "absolute_read_deadline_shared": true,
+    "hard_realtime_termination_claim": false
+  },
+  "historical_evidence": {
+    "implementation_commit": "242906bae4f281c738c60adbd2c053d2ded1eae5",
+    "old_admission_source_sha256": "7fdf20c394847f83a4036c00bbe88472b20e86854d2198510ab429729c3adebf",
+    "current_admission_source_sha256": "0b1e848c410be79e6cacf297099757de42e7d21ac92d7e11c4ccfcf3b60e81e3",
+    "saved_old_admission_ok_lines": 5,
+    "current_admission_test_definitions": 6,
+    "python_contract_log_count": 18,
+    "python_contract_log_manifest_matches": true,
+    "log20_custody": {
+      "path": "evidence/pon-v3/qualification/20.log",
+      "git_blob": "1b29b59e1272492809f65a573f0f20864fba49fa",
+      "original_utf8_pin": {
+        "bytes": 216306,
+        "sha256": "7db9790f51051f09fecffe0e24eb34e0ec78f3f8910f3fcfdeabf4eb4922638d"
+      },
+      "base64_decoded_pin": {
+        "bytes": 216306,
+        "sha256": "7db9790f51051f09fecffe0e24eb34e0ec78f3f8910f3fcfdeabf4eb4922638d"
+      },
+      "decoded_equals_utf8": true,
+      "manifest_expected_sha256": "892525020681b1c3c392b624b03214423cd21948c4aa2d5ca42b37aa2869fcf3",
+      "matches_manifest": false,
+      "readback_method": "independent GitHub file base64 transport decode; no test or target execution"
+    },
+    "old_result_inherited_as_current": false
+  },
+  "restricted_items": {
+    "status_preserved": true,
+    "research_not_performed": true
+  },
+  "deliverable_status": "READ_ONLY_SOURCE_AUDIT_AND_CONDITIONAL_ENGINEERING_PROOF"
+}

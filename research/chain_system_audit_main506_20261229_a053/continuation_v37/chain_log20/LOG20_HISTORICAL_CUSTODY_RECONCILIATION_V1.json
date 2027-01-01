@@ -1,0 +1,96 @@
+{
+  "schema": "chain-v3-log20-historical-custody-reconciliation-v1",
+  "fixed_current_ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "original_log": {
+    "ref": "6cdbf9551aae1754e489773bac29bc0598e20a9b",
+    "git_blob": "3365272c259159e398cc7a06ff8cc0c5cd25ad0b",
+    "bytes": 237693,
+    "sha256": "892525020681b1c3c392b624b03214423cd21948c4aa2d5ca42b37aa2869fcf3"
+  },
+  "original_equals_pre_redaction_parent": true,
+  "original_equals_redaction_record_source_ref": true,
+  "current_log": {
+    "ref": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "git_blob": "1b29b59e1272492809f65a573f0f20864fba49fa",
+    "bytes": 216306,
+    "sha256": "7db9790f51051f09fecffe0e24eb34e0ec78f3f8910f3fcfdeabf4eb4922638d"
+  },
+  "current_equals_redaction_commit_result": true,
+  "original_manifest_equals_current_bytes": true,
+  "original_report_equals_current_bytes": true,
+  "manifest_expected_sha256": "892525020681b1c3c392b624b03214423cd21948c4aa2d5ca42b37aa2869fcf3",
+  "manifest_matches_original": true,
+  "formal_conversion": {
+    "path": "docs/security/public-evidence-redaction-20261224-r004-batch-026.json",
+    "git_blob": "1d24406656505e3f20d487f8b15e4521d8aeff15",
+    "bytes": 40335,
+    "sha256": "e7e7f5069d82532536a6b716e6a8b3c7a5417ba4235fd6d22b7b107cd566046e",
+    "schema": "public-evidence-redaction.v2",
+    "scope": "Verified raw evidence local paths. Redacted derivatives are not original hash-bound evidence.",
+    "source_ref": "821b87f24c26478a6a29614a90dbbebe47647d22",
+    "batch": 26,
+    "source_backup_sha256": "9551ec732a1362354cfd6511006e0792d7605e0a6dd9c2c5ebcd75eb578e8c6a",
+    "selected_row": {
+      "path": "evidence/pon-v3/qualification/20.log",
+      "source_sha256": "892525020681b1c3c392b624b03214423cd21948c4aa2d5ca42b37aa2869fcf3",
+      "redacted_sha256": "7db9790f51051f09fecffe0e24eb34e0ec78f3f8910f3fcfdeabf4eb4922638d",
+      "redactions": 253
+    },
+    "backup_archive_retrieved": false,
+    "all_116_paths_reviewed": false
+  },
+  "selected_row_matches_both_actual_bodies": true,
+  "comparison": {
+    "same_line_count": true,
+    "line_segments_including_final_empty": 3222,
+    "changed_line_count": 253,
+    "placeholder_occurrences": 253,
+    "declared_redactions": 253,
+    "declared_count_matches": true,
+    "distinct_placeholders": 253,
+    "all_non_path_line_literals_unchanged": true,
+    "replaced_spans_absolute_paths_without_whitespace": true,
+    "unmatched_lines": []
+  },
+  "measured_ref_log_fetch": {
+    "ref": "242906bae4f281c738c60adbd2c053d2ded1eae5",
+    "path": "evidence/pon-v3/qualification/20.log",
+    "observed": "GitHub API 404 NOT_FOUND at this exact path",
+    "interpretation": "measurement source identity is not the evidence-publication commit"
+  },
+  "history": {
+    "path_specific_commits": [
+      {
+        "sha": "4400136dd06ac9f6e96269719fc349331bb1b0da",
+        "parents": [
+          "d7477d1cda16741f82e8b00337f401c56196cafb"
+        ],
+        "tree": "a35979ed8685e9aa7b1121bb5d842dcf6ec28c41",
+        "message": "privacy: redact verified raw evidence local paths, batch 26",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/4400136dd06ac9f6e96269719fc349331bb1b0da",
+        "committed_at": "2026-12-24T11:46:55Z"
+      },
+      {
+        "sha": "6cdbf9551aae1754e489773bac29bc0598e20a9b",
+        "parents": [
+          "5d59b9540268914794a62e8fa237caf999499314"
+        ],
+        "tree": "521ea862cd063904aaf3acb949208ac87dc0d762",
+        "message": "PoN: executable invariants, native execution and verified recovery evidence\n\nIntegrate the existing PoN candidate with four counterexample repairs, bounded state lifecycles, source-bound module invariants, actual twelve-command native execution, block-scoped signature preparation and measured physical-host parity. Preserve exact historical and current evidence, negative learning outcomes, dependency-alert limitations, unimplemented ordinary Hepta integration and false production/independent-acceptance flags. No PoCO/BFT fallback is restored; root README remains blank.",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/6cdbf9551aae1754e489773bac29bc0598e20a9b",
+        "committed_at": "2026-09-29T06:19:21Z"
+      }
+    ],
+    "page1_count": 2,
+    "page2_count": 0
+  },
+  "effect_counts": {
+    "target_imports": 0,
+    "target_runs": 0,
+    "Git_mutations": 0,
+    "manifest_mutations": 0,
+    "log_rewrites": 0
+  },
+  "status": "ORIGINAL_LOG_AND_DECLARED_REDACTED_DERIVATIVE_LOCATED_AND_BYTE_BOUND",
+  "qualifications_unchanged": true
+}
