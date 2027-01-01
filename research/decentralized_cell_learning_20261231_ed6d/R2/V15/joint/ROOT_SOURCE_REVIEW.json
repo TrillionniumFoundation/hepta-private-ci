@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.joint-readout.direct001.root-static-review.v1",
+  "review_utc": "2027-01-01T04:34:00Z",
+  "source_bundle_git": "942e651e7a64404248407cf0d3aa1ac382c6cb36",
+  "bundle_byte_proof": {
+    "key": "joint_direct001_bundle",
+    "bytes": 365015,
+    "sha256": "d99dd541c5413671a94695c41d0eff64c1a977745780fb37fafe9fe0900645b8",
+    "git": "942e651e7a64404248407cf0d3aa1ac382c6cb36",
+    "files": 31,
+    "mismatches": []
+  },
+  "fully_read_in_this_review": [
+    "DIRECT.py",
+    "owned_io.py",
+    "reference_adapter.py",
+    "EXECUTION_PLAN.json",
+    "OUTER_PROTOCOL.json",
+    "DESIGN_ZH.md"
+  ],
+  "primary_review": "All nine original primary modules, original case/data roster and independent reference were reviewed earlier; source pins unchanged.",
+  "findings": [
+    "The complete primary result is saved and read back before reference import; input mutation is checked against the original saved input.",
+    "Reference optimization recomputes from original rows using Gauss-Jordan and independent 2x2 adjugates, with single-RHS inverse columns within the reference interface.",
+    "SUM/MEAN, altered prior, basis transform, real encoded objective and anchor margins are evaluated under their declared actual objectives.",
+    "Invalid inputs are retained as typed primary rejections; the intentionally smaller reference API does not override primary admission.",
+    "The return path requires 18 primary groups, 34 rejections, 47 reference fits, the exact API roster and 41 events; acceptance still needs external terminal and readback.",
+    "CPU, address-space, wall, output and source checks are bounded and fail closed for this trusted same-process finite study.",
+    "The original primary function may lose in-memory partial groups on abrupt interruption; protocol states this limit and forbids replay of unknown history.",
+    "The source-only count is not an executed count and no native/model/user/production result follows from this review."
+  ],
+  "blocking_findings": [],
+  "status": "STATIC_REVIEW_PASS_PENDING_INDEPENDENT_PEER_AND_UNIQUE_EXTERNAL_EXECUTION",
+  "scientific_executions_by_this_review": 0,
+  "executor_observation": "Root executor returned explicit 502 connection failure on 2027-01-01; no study dispatch occurred."
+}

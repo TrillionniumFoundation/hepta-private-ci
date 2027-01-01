@@ -1,0 +1,60 @@
+{
+  "schema": "direct005-postrun-external-terminal-addendum-v1",
+  "prior_review_git": "38e1b5b5ceb78f081f5f3ea491e005b9542244cd",
+  "original_review_unchanged": true,
+  "now_independently_read_external_original": true,
+  "external_exit_code": 0,
+  "scientific_reexecutions": 0,
+  "files": {
+    "ROOT_DISPATCH_INTENT.json": {
+      "bytes": 517,
+      "sha256": "4cc08938f670b0d79b95d075501c85806847852b80f9d7063c6a302e9f773192",
+      "content": {
+        "schema": "hepta.trajectory-confidence.direct005.root-dispatch.v1",
+        "observed_utc": "2027-01-01 04:13:54 UTC",
+        "source_bundle": "5aaec01b3664745f1357f55aa20d011a844a0f29",
+        "independent_review": "7bc821cf34b84b2bb719d77ac63e565f9686826a",
+        "actual_plan_sha256": "7b705e13e97fd002ecf16666c60169217937dd5ca945b966f14383725906af56",
+        "output": "/tmp/hepta_ed6d_r2_artifacts/trajectory_confidence_direct005_execution001",
+        "launches_authorized": 1,
+        "automatic_retries": 0,
+        "status": "INTENT_NOT_RESULT"
+      }
+    },
+    "ORIGINAL_TOOL_TERMINAL.json": {
+      "bytes": 1283,
+      "sha256": "1640000ab5473880d775b2b217c4ba29a4a210f7bbb50ee0975657e5656d4939",
+      "content": {
+        "schema": "hepta.trajectory-confidence.direct005.original-tool-terminal.v1",
+        "intent": {
+          "schema": "hepta.trajectory-confidence.direct005.root-dispatch.v1",
+          "observed_utc": "2027-01-01 04:13:54 UTC",
+          "source_bundle": "5aaec01b3664745f1357f55aa20d011a844a0f29",
+          "independent_review": "7bc821cf34b84b2bb719d77ac63e565f9686826a",
+          "actual_plan_sha256": "7b705e13e97fd002ecf16666c60169217937dd5ca945b966f14383725906af56",
+          "output": "/tmp/hepta_ed6d_r2_artifacts/trajectory_confidence_direct005_execution001",
+          "launches_authorized": 1,
+          "automatic_retries": 0,
+          "status": "INTENT_NOT_RESULT"
+        },
+        "dispatch": {
+          "chunk_id": "7b77a9",
+          "wall_time_seconds": 1.000962243,
+          "session_id": 82945,
+          "original_token_count": 0,
+          "output": ""
+        },
+        "terminal": {
+          "chunk_id": "cfde1d",
+          "wall_time_seconds": 2.0281e-05,
+          "exit_code": 0,
+          "original_token_count": 53,
+          "output": "{\"accepted_provisional\": true, \"error_type\": null, \"external_exit_and_readback_still_required\": true, \"scientific_calls_returned\": 1, \"scientific_entry_attempts\": 1, \"source_declared_fork_exec_popen_calls\": 0}\n"
+        },
+        "scope": "Original tool stdout and exit status. Full artifact independent readback remains separately recorded."
+      }
+    }
+  },
+  "conclusion": "Internal complete byte readback plus original external terminal exit0 now both independently read; qualification remains finite synthetic study only."
+}
+
