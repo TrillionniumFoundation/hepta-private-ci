@@ -10,6 +10,7 @@ use codex_app_server_protocol::ClientInfo;
 use codex_app_server_protocol::ClientRequest;
 use codex_app_server_protocol::InitializeCapabilities;
 use codex_app_server_protocol::JSONRPCError;
+use codex_app_server_protocol::JSONRPCErrorError;
 use codex_app_server_protocol::JSONRPCMessage;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::SortDirection;
@@ -178,8 +179,15 @@ async fn thread_revert_replaces_paginated_history_before_turn() -> Result<()> {
     )
     .await??;
     assert_eq!(
-        invalid_revert_error.error.message,
-        "turn not found: missing-turn"
+        invalid_revert_error,
+        JSONRPCError {
+            id: RequestId::Integer(invalid_revert_id),
+            error: JSONRPCErrorError {
+                code: -32600,
+                data: None,
+                message: "turn not found: missing-turn".to_string(),
+            },
+        }
     );
 
     let third_turn = mcp
@@ -214,6 +222,102 @@ async fn thread_revert_replaces_paginated_history_before_turn() -> Result<()> {
         .await?,
         vec![turn_ids[0].clone(), third_turn.turn.id]
     );
+    Ok(())
+}
+
+#[tokio::test]
+async fn thread_revert_preserves_mutation_error_when_reload_also_fails() -> Result<()> {
+    let server = create_mock_responses_server_repeating_assistant("Done").await;
+    let codex_home = TempDir::new()?;
+    MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build()
+        .await?;
+    initialize_experimental(&mut mcp).await?;
+    let ThreadStartResponse { thread, .. } = mcp
+        .start_thread(ThreadStartParams {
+            history_mode: Some(ThreadHistoryMode::Paginated),
+            ..Default::default()
+        })
+        .await?;
+    let completed = mcp
+        .start_turn_and_wait_for_completion(TurnStartParams {
+            thread_id: thread.id.clone(),
+            input: vec![UserInput::Text {
+                text: "materialize the rollout".to_string(),
+                text_elements: Vec::new(),
+            }],
+            ..Default::default()
+        })
+        .await?;
+    let rollout_path = thread.path.as_ref().expect("thread rollout path");
+    let original = tokio::fs::read_to_string(rollout_path).await?;
+    let mut metadata: serde_json::Value =
+        serde_json::from_str(original.lines().next().expect("persisted session metadata"))?;
+    assert_eq!(metadata["type"], serde_json::json!("session_meta"));
+    assert_eq!(
+        metadata["payload"]["history_mode"],
+        serde_json::json!("paginated")
+    );
+    metadata["payload"]["history_mode"] = serde_json::json!("invalid-revert-test");
+    // This single damaged header causes distinct errors in the actual revert and reload reads.
+    // Unknown history mode fails at the header even if shutdown appends pending events later.
+    tokio::fs::write(
+        rollout_path,
+        format!("{}\n", serde_json::to_string(&metadata)?),
+    )
+    .await?;
+    let metadata_error = codex_rollout::read_session_meta_line(rollout_path)
+        .await
+        .expect_err("invalid persisted history mode must be rejected")
+        .to_string();
+    assert!(metadata_error.starts_with("invalid session metadata history_mode:"));
+
+    let revert_id = mcp
+        .send_raw_request(
+            "thread/revert",
+            Some(serde_json::to_value(ThreadRevertParams {
+                thread_id: thread.id,
+                before_turn_id: completed.turn.id,
+            })?),
+        )
+        .await?;
+    let actual = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.read_stream_until_error_message(RequestId::Integer(revert_id)),
+    )
+    .await??;
+    let path = rollout_path.display();
+    let revert_error = JSONRPCErrorError {
+        code: -32603,
+        data: None,
+        message: format!(
+            "failed to revert session: thread-store internal error: failed to read current paginated rollout {path}: {metadata_error}"
+        ),
+    };
+    let reload_error = JSONRPCErrorError {
+        code: -32603,
+        data: None,
+        message: format!(
+            "failed to read thread: thread-store internal error: failed to read session metadata {path}: thread-store internal error: failed to read session metadata {path}: {metadata_error}"
+        ),
+    };
+    assert_eq!(
+        actual,
+        JSONRPCError {
+            id: RequestId::Integer(revert_id),
+            error: JSONRPCErrorError {
+                code: revert_error.code,
+                message: revert_error.message.clone(),
+                data: Some(serde_json::json!({
+                    "revertError": revert_error,
+                    "reloadError": reload_error,
+                })),
+            },
+        }
+    );
+    timeout(DEFAULT_READ_TIMEOUT, mcp.shutdown_gracefully()).await??;
     Ok(())
 }
 

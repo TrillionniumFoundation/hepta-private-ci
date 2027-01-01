@@ -2432,7 +2432,7 @@ impl ThreadRequestProcessor {
             })
             .await
             .map_err(|err| thread_store_mutation_error("revert", err));
-        let response = self
+        let reload_result = self
             .reload_paginated_thread(
                 request_id,
                 thread_id,
@@ -2440,8 +2440,23 @@ impl ThreadRequestProcessor {
                 app_server_client_name,
                 app_server_client_version,
             )
-            .await?;
-        revert_result?;
+            .await;
+        // Reload still restores runtime state after a failed revert. Select the error only
+        // after both operations finish, retaining both complete RPC errors when both fail.
+        let response = match (revert_result, reload_result) {
+            (Ok(()), Ok(response)) => response,
+            (Err(revert_error), Err(reload_error)) => {
+                return Err(JSONRPCErrorError {
+                    code: revert_error.code,
+                    message: revert_error.message.clone(),
+                    data: Some(serde_json::json!({
+                        "revertError": revert_error,
+                        "reloadError": reload_error,
+                    })),
+                });
+            }
+            (Err(error), Ok(_)) | (Ok(()), Err(error)) => return Err(error),
+        };
         Ok((response, thread_id.to_string()))
     }
 
