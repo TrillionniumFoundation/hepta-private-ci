@@ -2,6 +2,10 @@
 
 ## 当前综合结论、数值资格与真实 native 历史
 
+[PRED解析学习信号](prior_score_eligibility_r0/THEORY_AND_HIA_ELIGIBILITY_ZH.md)已用独立前向tangent核对63条历史/126个下一观察/504个导数分量，10项汇总通过；同时保留Q24零和的1 LSB残差及同历史posterior重装prior的证据重复计数。它补的是具体损失的解析信号，未接入owner采用。
+
+[低维连续先验与HIA开发](continuous_prior_mixture_r0/THEORY_AND_NATIVE_PRIOR_PLAN_ZH.md)用4个归一化非负基密度保持连续参数，11项汇总/127条历史/4064分量统计与独立路径积分一致；378个下一观察的1512个导数分量相同。当前seed仅能初始化两轴乘积，相关prior不能直接塞入旧格式；先研究可分的hazard双分量，再单独资格化34×33的相关prior。两项独立静审与全部原件在[完整包](pred_prior_learning_r0/PRED_PRIOR_LEARNING_R0.zip)，不新增科学样本或HIA调用。
+
 [最新计算神经科学增量](plasticity_gate_reference_r0/NEUROSCIENCE_UPDATE_20261231_ZH.md)将上下文树突门控、分布式credit、保持与稀疏更新映射到已有七族。相邻[门控精确参考](plasticity_gate_reference_r0/THEORY_AND_HIA_PLAN_ZH.md)一次实际完成10项汇总/120个条件律：错误门可以反转梯度，无偏校正后仍需处理方差和全部费用。独立静审完成；没有将论文摘要或更新次数当成Hepta生产收益。
 
 [纯先验编辑与状态迁移](prior_edit_state_reference_r0/THEORY_AND_HIA_MIGRATION_ZH.md)一次实际完成13项汇总/252个完整联合状态对照、248个更新交换式，并保存支持扩张、动力学变化和零新证据拒绝。全部分数、前后状态与独立静审在[完整原件包](prior_edit_state_reference_r0/PRIOR_EDIT_STATE_REFERENCE_R0.zip)。[最新Weight-Space原文与现有研究的对应](plasticity_gate_reference_r0/WSP_STEM_STATE_SEMANTICS_20261231_ZH.md)区分先验、动力学、读出与坐标编辑。

@@ -1,0 +1,115 @@
+{
+  "budgets": {
+    "address_space_bytes": 536870912,
+    "cpu_hard_seconds": 46,
+    "cpu_soft_seconds": 45,
+    "maximum_single_output_file_bytes": 8388608,
+    "retry_count": 0,
+    "wall_seconds": 60
+  },
+  "dependency": {
+    "relative_path": "../pred_horizon_reprojection_r0/exact_count_history.py",
+    "sha256": "1338d5ae3bcecb627e523b0a3ebf9748077f97141bf9a6f94467c4dcdc398cc4"
+  },
+  "design": {
+    "all_binary_histories_lengths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "component_indices": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "component_observation_normalizations": 28,
+    "component_scalar_comparisons": 4064,
+    "conditional_mean_cases": 189,
+    "density_ratio_checks": 225,
+    "density_uv_grid": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "domain": {
+      "h": [
+        "0",
+        "1/2"
+      ],
+      "p": [
+        "1/2",
+        "1"
+      ]
+    },
+    "history_count": 127,
+    "independent_hidden_paths_including_initial_signs": 5462,
+    "mixture_observation_normalizations": 21,
+    "score_cases": 378,
+    "score_coordinates": 1512,
+    "score_prefix_histories": 63,
+    "summary_checks": 11,
+    "weights": {
+      "diagonal": [
+        "4/10",
+        "1/10",
+        "1/10",
+        "4/10"
+      ],
+      "forward": [
+        "1/10",
+        "2/10",
+        "3/10",
+        "4/10"
+      ],
+      "uniform": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ]
+    }
+  },
+  "schema": "hepta.continuous-prior-mixture.protocol.r0",
+  "scope": {
+    "HIA_native_calls": 0,
+    "owner_adoptions": 0,
+    "quadrature_degree_analysis_is_not_native_execution": true,
+    "random_draws": 0,
+    "scientific_samples": 0,
+    "trained_weight_updates": 0
+  },
+  "source": {
+    "bernstein_prior.py": {
+      "bytes": 4404,
+      "sha256": "d528934cba65c3bd7513ffacec53f8ae18b5d3a46e5661dde31a798900f91037"
+    },
+    "path_integral_oracle.py": {
+      "bytes": 2278,
+      "sha256": "7bde600bedc7dcdc6cabf6d7a1420f437b56757091a0b52921a233cf7d57711f"
+    },
+    "verify_mixture.py": {
+      "bytes": 9444,
+      "sha256": "c28e3a83acd322839727590f434fa5f5e76e3254d87da1894e9251f93f44ad9f"
+    }
+  },
+  "status": "frozen-before-first-execution"
+}

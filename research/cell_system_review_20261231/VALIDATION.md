@@ -931,3 +931,12 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 84源R0完整门真实outer1/993.356秒。codex和worker实际构建及五lib/三integration编译与完整枚举均0；1323非ignored lib、2 ignored、7 integration列全。封套把3 target误当3 case，因此实际测试0；144归档成员内143原件逐件核对，FAILURE存在、RESULT不存在，源码未变。修订R1仅更正完整7身份并复用同源产物，开始即被完整编译后target大小触发自设32GiB容量门；约8.21秒exit1，测试0。容量修订按实际完整产物和余量另行冻结，两次原失败保留。
 
 Gaussian owned R3正式重绑定固定e6d，191模块/2平台组件outer0，机器码/对象/归档与R2相同；focused Rust恢复1/1、4静态拒绝/output不变，未重跑全530。原530项529通过/1失败、随后两次源身份拒绝均保持。24源完整payload与manifest是固定基线参考，不激活当前主树；Phase及新锁组合另行资格。calloc NULL trap与业务owner故障恢复仍开放。
+
+
+## 97. PRED先验score与连续低维先验的独立精确参考
+
+prior-score唯一执行exit0，外层0.7775411829970835秒；两源及固定依赖前后不变。10项汇总、63全部短历史、126个下一观察、504个独立前向tangent导数对照、126个反馈前分支对照及63个模型条件均值通过。完整334422B原RESULT SHA bf45bf8bbde8f9d82e46bca9edb433ceeefde9814b8fdb7335ccaddbba62363d。保留精确zero-sum在Q24下变为−1的实际反例，以及同历史prior重复拟合的Var(L)/Z证据增量。
+
+continuous-prior-mixture唯一执行exit0，外层2.0874887309983023秒；三源及固定count-history依赖前后不变。11项汇总、127历史、4064分量统计、5462隐路径访问（含初始符号）、28分量/21混合观察归一化、378下一观察/1512导数分量、189模型条件均值、25网格点/225密度比核对通过。完整1496953B原RESULT SHA 3d331ff8d3acc6bfa927c22f662c042ff67a67be60b986c2f667b953a2ca96ac。全域密度界与34×33次数覆盖是带前提的数学推导；网格核对不替代证明，未运行新quadrature/F64/HIA。
+
+两份独立静审全文审阅各自源码、理论和原结果身份/计数，没有导入候选或重跑。第二份明确区分component likelihood平方与连续θ likelihood平方，并确认四个component posterior不能代替joint state。所有原源码、结果、协议、stdout/stderr、理论、审阅及未修改固定依赖进入完整包，逐件CRC/SHA/字节核对。新随机样本、独立科学样本、训练更新、native调用及owner adoption全部0。现有Gaussian/Phase工程门和旧Colab原outer失败保持各自独立身份。

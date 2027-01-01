@@ -1,0 +1,186 @@
+{
+  "HIA_native_calls": 0,
+  "checks": [
+    "all_component_statistics_equal_independent_hidden_paths_and_power_integrals",
+    "four_component_priors_normalized",
+    "all_observation_laws_normalized",
+    "uniform_mixture_recovers_original_uniform_prior_summaries",
+    "mixture_logit_scores_equal_independent_likelihood_derivatives",
+    "predictive_moments_equal_successor_evidence_ratios",
+    "score_zero_sum_bounds_and_model_conditional_mean",
+    "positive_density_bounds_on_frozen_grid",
+    "density_ratio_bounds_on_frozen_grid",
+    "positive_zero_negative_prior_covariance_formula",
+    "invalid_inputs_rejected"
+  ],
+  "component_observation_normalizations": 28,
+  "component_scalar_comparisons": 4064,
+  "conditional_mean_cases": 189,
+  "density_grid_points": 25,
+  "density_ratio_checks": 225,
+  "dependency_sha256": "1338d5ae3bcecb627e523b0a3ebf9748077f97141bf9a6f94467c4dcdc398cc4",
+  "full_original_result": {
+    "archive_member": "continuous_prior_mixture_r0/RESULT_R0.json",
+    "bytes": 1496953,
+    "sha256": "3d331ff8d3acc6bfa927c22f662c042ff67a67be60b986c2f667b953a2ca96ac"
+  },
+  "history_count_through_six": 127,
+  "independent_hidden_path_visits_including_initial_signs": 5462,
+  "independent_score_coordinates": 1512,
+  "initial_covariances": {
+    "diagonal": {
+      "covariance": {
+        "denominator": "240",
+        "numerator": "1"
+      },
+      "h": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "ph": {
+        "denominator": "120",
+        "numerator": "23"
+      }
+    },
+    "forward": {
+      "covariance": {
+        "denominator": "1800",
+        "numerator": "-1"
+      },
+      "h": {
+        "denominator": "15",
+        "numerator": "4"
+      },
+      "p": {
+        "denominator": "60",
+        "numerator": "47"
+      },
+      "ph": {
+        "denominator": "24",
+        "numerator": "5"
+      }
+    },
+    "uniform": {
+      "covariance": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "h": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "ph": {
+        "denominator": "16",
+        "numerator": "3"
+      }
+    }
+  },
+  "mixture_observation_normalizations": 21,
+  "next_observation_score_cases": 378,
+  "owner_adoptions": 0,
+  "quadrature_degree_analysis_only": {
+    "Gauss_F64_HIA_executions": 0,
+    "T": 64,
+    "gauss_degree_capacity": [
+      67,
+      65
+    ],
+    "nodes": 1122,
+    "previous_nodes": 1089,
+    "prior_degrees": [
+      1,
+      1
+    ],
+    "proposed_orders": [
+      34,
+      33
+    ],
+    "sufficient_target_integrand_degrees": [
+      66,
+      65
+    ]
+  },
+  "random_draws": 0,
+  "rejections": {
+    "outside_domain": "exact coordinates in the original rectangle required",
+    "reference_horizon": "finite reference is qualified only through six observations",
+    "unnormalized_weights": "four positive normalized exact mixture weights required",
+    "zero_weight_finite_logit": "four positive normalized exact mixture weights required"
+  },
+  "schema": "hepta.continuous-prior-mixture.exact-reference.r0",
+  "scientific_samples": 0,
+  "scope": "Finite exact continuous-prior and score reference; no native quadrature or learned performance qualification.",
+  "source_sha256": {
+    "bernstein_prior.py": "d528934cba65c3bd7513ffacec53f8ae18b5d3a46e5661dde31a798900f91037",
+    "path_integral_oracle.py": "7bde600bedc7dcdc6cabf6d7a1420f437b56757091a0b52921a233cf7d57711f",
+    "verify_mixture.py": "c28e3a83acd322839727590f434fa5f5e76e3254d87da1894e9251f93f44ad9f"
+  },
+  "status": "passed",
+  "summary_check_count": 11,
+  "trained_weight_updates": 0,
+  "wall_seconds_before_result": 1.6200544810017163,
+  "weights": {
+    "diagonal": [
+      {
+        "denominator": "5",
+        "numerator": "2"
+      },
+      {
+        "denominator": "10",
+        "numerator": "1"
+      },
+      {
+        "denominator": "10",
+        "numerator": "1"
+      },
+      {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    ],
+    "forward": [
+      {
+        "denominator": "10",
+        "numerator": "1"
+      },
+      {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      {
+        "denominator": "10",
+        "numerator": "3"
+      },
+      {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    ],
+    "uniform": [
+      {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    ]
+  }
+}
