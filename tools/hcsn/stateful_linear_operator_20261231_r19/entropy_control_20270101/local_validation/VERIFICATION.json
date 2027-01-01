@@ -1,0 +1,280 @@
+{
+  "actual_call_categories": {
+    "candidate": 34,
+    "guards": 24,
+    "reference": 34
+  },
+  "archive_members_verified": 155,
+  "automatic_retry": false,
+  "call_phase_counts": {
+    "entered": 92,
+    "failed": 24,
+    "returned": 68
+  },
+  "cases": 34,
+  "check_journal_equals_result": true,
+  "checks": 3265,
+  "cloud_execution_claimed": false,
+  "cloud_local_changed_files": [
+    "INPUT_MANIFEST.json",
+    "QUALIFICATION_PROTOCOL.json"
+  ],
+  "cloud_local_protocol_metadata_delta": {
+    "execution_environment_revision": {
+      "cloud_v1": null,
+      "local_v2": "v2: local fallback after original HeptaRuntime preflight read/status MCP timeouts; Colab v1 has zero plan/execute/scientific dispatch and is paused."
+    },
+    "external_process_timeout_seconds": {
+      "cloud_v1": null,
+      "local_v2": 540
+    },
+    "predecessor_colab_input_manifest_sha256": {
+      "cloud_v1": null,
+      "local_v2": "adc39d4d9a6143f091cd7beb47cdb6206d723d894ae3b8c6dc7a37ff8f605d82"
+    },
+    "provider_timeout_seconds": {
+      "cloud_v1": 600,
+      "local_v2": null
+    },
+    "resource": {
+      "cloud_v1": "HeptaRuntime Colab CPU preferred",
+      "local_v2": "local workspace CPU fallback"
+    },
+    "runtime_profile": {
+      "cloud_v1": "public-ml-600s-work1g-art32m-v1",
+      "local_v2": null
+    }
+  },
+  "configured_event_limit": 64,
+  "coupled_cell_module_included": false,
+  "current_frozen_hashes_match_executed_identities": true,
+  "environment": {
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "scipy": "1.17.0"
+  },
+  "historical_archive_members_verified": 54,
+  "input_identities_match_frozen_manifest": true,
+  "input_manifest_sha256": "df01029ef05f534a414c04fa46c197d60becad7ac42b35016d4d27c51470439e",
+  "mathematical_sources_cases_gates_unchanged": true,
+  "maxima": {
+    "V_T": {
+      "actual": 101.24026512381847,
+      "name": "rare_survival_intermediate_counts_high_cost:V_T",
+      "reference": 101.2402651238177,
+      "scale": 102.2402651238177,
+      "scaled_error": 7.644708358194886e-15
+    },
+    "V_x": {
+      "actual": -10.504844405841544,
+      "name": "rare_survival_single_event_high_cost:V_x",
+      "reference": -10.504844405841558,
+      "scale": 11.504844405841558,
+      "scaled_error": 1.235206163065228e-15
+    },
+    "V_xx": {
+      "actual": 1.4951329979274846,
+      "name": "rare_survival_intermediate_counts_high_cost:V_xx",
+      "reference": 1.4951329979272017,
+      "scale": 2.4951329979272017,
+      "scaled_error": 1.1337464852955441e-13
+    },
+    "V_z": {
+      "actual": -0.4640977683158365,
+      "name": "age_future_beta_negative_kappa_negative:V_z",
+      "reference": -0.4640977683158363,
+      "scale": 1.4640977683158363,
+      "scaled_error": 1.1374476301902862e-16
+    },
+    "Z": {
+      "actual": -14.85609342936025,
+      "name": "rare_survival_single_event_high_cost:Z",
+      "reference": -14.856093429360268,
+      "scale": 15.856093429360268,
+      "scaled_error": 1.1202991754015665e-15
+    },
+    "baseline": {
+      "actual": 0.269804652099797,
+      "name": "temperature_quarter_kappa_positive:baseline",
+      "reference": 0.2698046520997968,
+      "scale": 1.2698046520997968,
+      "scaled_error": 1.3114887665467872e-16
+    },
+    "count_moments": {
+      "actual": 3.56599275325238,
+      "name": "temperature_quarter_kappa_negative:optimal_moments:second_moment",
+      "reference": 3.565992753252382,
+      "scale": 4.565992753252382,
+      "scaled_error": 3.890406611212735e-16
+    },
+    "count_probabilities": {
+      "actual": 1.0000000000000029,
+      "name": "rare_survival_intermediate_counts_high_cost:count:0:optimal",
+      "reference": 0.9999999999999993,
+      "scale": 1.9999999999999993,
+      "scaled_error": 1.7763568394002513e-15
+    },
+    "coupled_control": {
+      "actual": 21.009688811683088,
+      "name": "rare_survival_single_event_high_cost:coupled_control",
+      "reference": 21.00968881168309,
+      "scale": 22.00968881168309,
+      "scaled_error": 1.6141589775293254e-16
+    },
+    "energy_cost": {
+      "actual": 96.1330086779239,
+      "name": "rare_survival_intermediate_counts_high_cost:energy_cost",
+      "reference": 96.13300867792358,
+      "scale": 97.13300867792358,
+      "scaled_error": 3.2186669391771937e-15
+    },
+    "hjb_residual": {
+      "actual": 4.831690603168681e-13,
+      "name": "rare_survival_intermediate_counts_high_cost:hjb_residual",
+      "reference": -2.207579489209291e-69,
+      "scale": 424.18404222951744,
+      "scaled_error": 1.139055250115786e-15
+    },
+    "kl": {
+      "actual": 96.1330086779239,
+      "name": "rare_survival_intermediate_counts_high_cost:kl",
+      "reference": 96.13300867792358,
+      "scale": 97.13300867792358,
+      "scaled_error": 3.2186669391771937e-15
+    },
+    "linear_residual": {
+      "actual": 3.7951267585978615e-16,
+      "name": "matrix_beta_negative_kappa_negative:linear_residual",
+      "reference": 0.0,
+      "scale": 5.15894348259093,
+      "scaled_error": 7.356403053076033e-17
+    },
+    "log_psi": {
+      "actual": -1.6197468461328262,
+      "name": "temperature_quarter_kappa_positive:log_psi",
+      "reference": -1.619746846132825,
+      "scale": 2.6197468461328253,
+      "scaled_error": 4.2379019418003204e-16
+    },
+    "objective": {
+      "actual": 96.13300867792394,
+      "name": "rare_survival_intermediate_counts_high_cost:objective",
+      "reference": 96.13300867792363,
+      "scale": 97.13300867792363,
+      "scaled_error": 3.218666939177192e-15
+    },
+    "objective_identity": {
+      "actual": 96.13300867792394,
+      "name": "rare_survival_intermediate_counts_high_cost:objective_identity",
+      "reference": 96.1330086779236,
+      "scale": 97.1330086779236,
+      "scaled_error": 3.511273024556938e-15
+    },
+    "passive_regret": {
+      "actual": 103.8669913220764,
+      "name": "rare_survival_single_event_high_cost:passive_regret",
+      "reference": 103.86699132207637,
+      "scale": 104.86699132207637,
+      "scaled_error": 2.7102626929681666e-16
+    },
+    "probability_mass": {
+      "actual": 1.0000000000000036,
+      "name": "rare_survival_intermediate_counts_high_cost:mass:optimal",
+      "reference": 1.0,
+      "scale": 2.0,
+      "scaled_error": 1.7763568394002505e-15
+    },
+    "psi": {
+      "actual": 90.50393624595114,
+      "name": "temperature_quarter_kappa_negative:psi",
+      "reference": 90.50393624595108,
+      "scale": 91.50393624595108,
+      "scaled_error": 6.212128263861792e-16
+    },
+    "psi_T": {
+      "actual": 74.5947389336503,
+      "name": "eight_layers_negative_kappa:psi_T",
+      "reference": 74.59473893365033,
+      "scale": 75.59473893365033,
+      "scaled_error": 3.759747018287847e-16
+    },
+    "psi_x": {
+      "actual": -127.99943498234227,
+      "name": "eight_layers_negative_kappa:psi_x",
+      "reference": -127.9994349823423,
+      "scale": 128.99943498234228,
+      "scaled_error": 2.2032429393426747e-16
+    },
+    "psi_xx": {
+      "actual": 378.4859998076391,
+      "name": "eight_layers_negative_kappa:psi_xx",
+      "reference": 378.48599980763925,
+      "scale": 379.48599980763925,
+      "scaled_error": 4.49371667647464e-16
+    },
+    "psi_z": {
+      "actual": 2.2382107179763997,
+      "name": "age_future_beta_positive_kappa_negative:psi_z",
+      "reference": 2.2382107179763993,
+      "scale": 3.2382107179763993,
+      "scaled_error": 1.3714030633793338e-16
+    },
+    "regret_identity": {
+      "actual": 0.033439969532826685,
+      "name": "temperature_three_kappa_positive:stable_passive_regret",
+      "reference": 0.03343996953282694,
+      "scale": 1.033439969532827,
+      "scaled_error": 2.484315315969712e-16
+    },
+    "terminal_shift": {
+      "actual": -1.875,
+      "name": "terminal_shift:value",
+      "reference": -1.875,
+      "scale": 2.875,
+      "scaled_error": 0.0
+    },
+    "u_star": {
+      "actual": 21.009688811683088,
+      "name": "rare_survival_single_event_high_cost:u_star",
+      "reference": 21.009688811683116,
+      "scale": 22.009688811683116,
+      "scaled_error": 1.2913271820234587e-15
+    },
+    "value": {
+      "actual": 0.2363646825669703,
+      "name": "temperature_three_kappa_positive:value",
+      "reference": 0.23636468256696982,
+      "scale": 1.2363646825669699,
+      "scaled_error": 3.816388417744481e-16
+    }
+  },
+  "maximum_actual_complete_event_bound": 8,
+  "measured_kernel_calls": {
+    "cdf_derivatives": 82,
+    "passage_cdf": 102,
+    "passage_density": 79,
+    "passage_survival": 100
+  },
+  "outer_process_wall_seconds": 2.5867265920005593,
+  "passed": 3265,
+  "post_execution_archive_sha256": "1384faa354948041c1dc462d4dbb81eb3896e3e0d380272521b332a8434e700d",
+  "process_reaped": true,
+  "protocol_sha256": "b4df7004b68accb62321b1e660a1b39110baea1b6a30df9e1cbda957b167df70",
+  "provider": "local_workspace_cpu",
+  "qualification_entry_attempts": 1,
+  "request_id": "hcsn-f7fe-entropy-control-local-v2",
+  "result_sha256": "a7ad7df3315e31a71c7086fcb75ed43a6489665277df5e5fb8cd231758d9b8c4",
+  "schema": "hepta.entropy-control.public-evidence-verification.v2",
+  "scientific_cpu_seconds": 3.506888264,
+  "scientific_file_count": 142,
+  "scientific_invocations": 1,
+  "scientific_replays_in_packaging": 0,
+  "scientific_wall_seconds": 2.419993040000918,
+  "source_bytes": 74332,
+  "source_files": 9,
+  "status": "passed_frozen_finite_panel",
+  "unexpected_failed_calls": 0,
+  "universal_outward_error_bound_proven": false
+}
