@@ -1,0 +1,21 @@
+{
+  "schema": "pft.codec-v2.supervisor.r1.text-delta",
+  "original_blob": "a9fa7e9acdef80b9d8e10bed8ec16cb401fd41f5",
+  "edits": [
+    {
+      "from": "def main():\n",
+      "to": "def retain_partial(out, stdout, stderr, exc):\n    values=(getattr(exc,\"output\",None),getattr(exc,\"stderr\",None))\n    out.setdefault(\"partial_observations\",[]).append({\n        \"stdout\":identity(values[0]) if type(values[0]) is bytes else None,\n        \"stderr\":identity(values[1]) if type(values[1]) is bytes else None})\n    selected=[]\n    for old,new in zip((stdout,stderr),values):\n        if new is None:\n            selected.append(old);continue\n        require(type(new) is bytes,\"PARTIAL_BYTES_TYPE\")\n        if len(new)>=len(old):\n            require(new.startswith(old),\"PARTIAL_PREFIX_INCONSISTENCY\")\n            selected.append(new)\n        else:\n            require(old.startswith(new),\"PARTIAL_PREFIX_INCONSISTENCY\")\n            selected.append(old)\n    return tuple(selected)\n\ndef main():\n"
+    },
+    {
+      "from": "        except subprocess.TimeoutExpired:\n            out[\"timed_out\"]=True\n            os.killpg(proc.pid,signal.SIGKILL)\n            stdout,stderr=proc.communicate(timeout=CLEANUP_WALL)\n",
+      "to": "        except subprocess.TimeoutExpired as exc:\n            out[\"timed_out\"]=True\n            stdout,stderr=retain_partial(out,stdout,stderr,exc)\n            raise TimeoutError(\"CHILD_WALL_CAP\")\n"
+    },
+    {
+      "from": "        if proc is not None and proc.returncode is None:\n            try:\n                os.killpg(proc.pid,signal.SIGKILL)\n            except ProcessLookupError:\n                pass\n            except BaseException as exc:\n                fault(out,\"kill_owned_group\",exc)\n            try:\n                stdout,stderr=proc.communicate(timeout=CLEANUP_WALL)\n                out[\"child_termination_confirmed\"]=proc.returncode is not None\n                out[\"child_exit_code\"]=proc.returncode\n                out[\"child_stdout_complete\"]=out[\"child_stderr_complete\"]=True\n            except BaseException as exc:\n                fault(out,\"bounded_reap\",exc)\n",
+      "to": "        if proc is not None and proc.returncode is None:\n            cleanup0=time.monotonic()\n            cleanup_deadline=cleanup0+CLEANUP_WALL\n            out[\"cleanup\"]={\"attempted\":True,\"budget_seconds\":CLEANUP_WALL,\n                            \"communicate_calls\":0,\"deadline_exceeded\":False}\n            try:\n                os.killpg(proc.pid,signal.SIGKILL)\n            except ProcessLookupError:\n                pass\n            except BaseException as exc:\n                fault(out,\"kill_owned_group\",exc)\n            try:\n                remaining=cleanup_deadline-time.monotonic()\n                require(remaining>0,\"CLEANUP_DEADLINE_BEFORE_REAP\")\n                out[\"cleanup\"][\"communicate_calls\"]=1\n                stdout,stderr=proc.communicate(timeout=remaining)\n                out[\"child_termination_confirmed\"]=proc.returncode is not None\n                out[\"child_exit_code\"]=proc.returncode\n                out[\"child_stdout_complete\"]=out[\"child_stderr_complete\"]=True\n                out[\"child_wall_to_terminal_observation_seconds\"]=time.monotonic()-child0\n                require(time.monotonic()<=cleanup_deadline,\"CLEANUP_TERMINAL_OBSERVED_LATE\")\n            except subprocess.TimeoutExpired as exc:\n                stdout,stderr=retain_partial(out,stdout,stderr,exc)\n                fault(out,\"bounded_reap\",exc)\n            except BaseException as exc:\n                fault(out,\"bounded_reap\",exc)\n            out[\"cleanup\"][\"wall_seconds\"]=time.monotonic()-cleanup0\n            out[\"cleanup\"][\"deadline_exceeded\"]=time.monotonic()>cleanup_deadline\n"
+    }
+  ],
+  "bundle_unchanged": true,
+  "scientific_sources_unchanged": true,
+  "execution_before_fix": 0
+}

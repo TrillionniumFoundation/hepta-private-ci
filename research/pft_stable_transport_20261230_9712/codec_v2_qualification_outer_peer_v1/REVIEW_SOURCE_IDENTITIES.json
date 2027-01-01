@@ -1,0 +1,98 @@
+{
+  "schema": "pft.codec-v2.outer-r1.independent-static-review.v1",
+  "source_check": {
+    "schema": "pft.codec-v2.outer-r1.static-identity-check",
+    "original": {
+      "blob": "a9fa7e9acdef80b9d8e10bed8ec16cb401fd41f5",
+      "bytes": 13047,
+      "sha256": "f1a647fb5c9a1c32a29eb8fd37315775badd4dfddcb056d47ea47ecb401b3765"
+    },
+    "revision": {
+      "blob": "f1dcc26a9b8df1e50bcdfaf5ef90d85794f317e8",
+      "bytes": 14768,
+      "sha256": "39d947fbecb062d52280b74c872ff3df490336df7a7f264d727be99774ca4ad4"
+    },
+    "delta": {
+      "blob": "90b2823457ba5fab76f8b98597a9c70234715146",
+      "bytes": 3962,
+      "sha256": "e62490204dfa8ebe4ff47a790631815600f1aa82c74e72bb952abdb65833c3d2"
+    },
+    "edits": [
+      {
+        "index": 0,
+        "occurrences": 1
+      },
+      {
+        "index": 1,
+        "occurrences": 1
+      },
+      {
+        "index": 2,
+        "occurrences": 1
+      }
+    ],
+    "exact_reconstruction": true,
+    "python_executed": false
+  },
+  "bundle_check": {
+    "blob": "f70011aaaf5779260880ce5933a6883f703b89ca",
+    "bytes": 93188,
+    "sha256": "76568e472d65471bb847b118e607715e27f89c3cbff05afcefeff986577f7ccb",
+    "files": [
+      {
+        "path": "source/codec_v2_contract.py",
+        "same": true
+      },
+      {
+        "path": "source/codec_v2_exact.py",
+        "same": true
+      },
+      {
+        "path": "source/codec_v2.py",
+        "same": true
+      },
+      {
+        "path": "source/codec_v2_gate.py",
+        "same": true
+      },
+      {
+        "path": "source/qualify_codec_v2.py",
+        "same": true
+      },
+      {
+        "path": "source/run_qualification.py",
+        "same": true
+      },
+      {
+        "path": "input/LEGACY_INPUT_ORIGINAL.json",
+        "same": true
+      },
+      {
+        "path": "API_AND_BOUNDS_V2_ZH.md",
+        "same": true
+      },
+      {
+        "path": "QUALIFICATION_PROTOCOL_V2_ZH.md",
+        "same": true
+      },
+      {
+        "path": "ALGORITHM_SOURCE_FREEZE_V2.json",
+        "same": true
+      },
+      {
+        "path": "PREPARATION_STATUS_V2.json",
+        "same": true
+      },
+      {
+        "path": "SOURCE_FREEZE_V2.json",
+        "same": true
+      }
+    ],
+    "qualification_executed": false
+  },
+  "qualification_executed": false,
+  "model_calls": 0,
+  "process_dispatches": 0,
+  "ref_updates": 0,
+  "conclusion": "R1_no_remaining_must_fix_with_reported_cost_and_failure_scope"
+}

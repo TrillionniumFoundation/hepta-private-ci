@@ -1,0 +1,68 @@
+{
+  "schema": "pft.codec-v2.qualification.root-admission.v1",
+  "status": "ADMITTED_ONCE",
+  "prepared_tree": "71ee38ffb901cc6540fd22e46fc27dbcae4480d5",
+  "root_review": {
+    "four_core_files_full_read": true,
+    "qualification_full_read": true,
+    "protocol_and_api_full_read": true,
+    "freeze_members_matched": 11
+  },
+  "independent_algorithm_review": {
+    "agent": "/root/greedy_and_frontier",
+    "status": "FULL_STATIC_REVIEW_PASSED_NO_MUST_FIX",
+    "report_blob": null,
+    "report_preservation": "Completed review conclusion received; full report preservation follows."
+  },
+  "supervisor": {
+    "blob": "f1dcc26a9b8df1e50bcdfaf5ef90d85794f317e8",
+    "bytes": 14768,
+    "sha256": "39d947fbecb062d52280b74c872ff3df490336df7a7f264d727be99774ca4ad4",
+    "peer_blob": "3ba3fe7ef1008c8617e0c709da4f39b40fc51cb0",
+    "original_v1_blob": "a9fa7e9acdef80b9d8e10bed8ec16cb401fd41f5",
+    "original_v1_executed": false
+  },
+  "bundle": {
+    "blob": "f70011aaaf5779260880ce5933a6883f703b89ca",
+    "bytes": 93188,
+    "sha256": "76568e472d65471bb847b118e607715e27f89c3cbff05afcefeff986577f7ccb"
+  },
+  "resource_clarification_blob": "a47f84251530f857996186d3d291b44bec8f6115",
+  "host": "rog",
+  "key": "pft971240-codec-v2-qualification-v1",
+  "limits": {
+    "child_cpu": [
+      20,
+      25
+    ],
+    "child_address_space": 536870912,
+    "child_wall_seconds": 40,
+    "one_cleanup_wall_seconds": 5,
+    "controller_timeout_seconds": 70,
+    "controller_cpu_percent": 100,
+    "controller_memory_bytes": 805306368,
+    "nice": 10
+  },
+  "expected": {
+    "calls": 46,
+    "returned": 12,
+    "specified_rejections": 34
+  },
+  "permitted": {
+    "scientific_children": 1,
+    "old_suite_executions": 0,
+    "model_calls": 0,
+    "NPZ_reads": 0,
+    "gate_queries": 0,
+    "native_HIA_executions": 0,
+    "production_CAS": 0
+  },
+  "requirements": [
+    "Create-only source/output root, no existing-file overwrite.",
+    "Full frozen source and input bytes before and after execution.",
+    "Retain original complete or explicitly partial stdout/stderr and authoritative durable terminal.",
+    "No automatic retry or new identity after an unknown start.",
+    "Observed counts and outcome determine success; expected values are not results."
+  ],
+  "actual_execution_at_admission": false
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "pft.codec-v2.qualification.resource-clarification.v1",
+  "prepared_tree": "71ee38ffb901cc6540fd22e46fc27dbcae4480d5",
+  "qualification_source_blob": "31018f9964d1dcfbff5bfd7c67bc42efe0d60306",
+  "changes_to_source_or_cases": false,
+  "per_api_major_gate": {
+    "limit": 2000000,
+    "timing": "before each Work.op fn invocation"
+  },
+  "aggregate_major_gate": {
+    "limit": 3000000,
+    "timing": "after each API returns or rejects; admission condition, not a per-operation global hard ceiling"
+  },
+  "fixed_case_static_upper_bound": {
+    "major_attempts": 843326,
+    "terms": [
+      361741,
+      74957,
+      136946,
+      269682
+    ],
+    "scope": "Only the frozen 46 cases and their fixed source; deliberately bounds early rejections by a complete N1 or N12 path. Not CPython, SHA, memory, wall-time or hardware-operation accounting."
+  },
+  "external_child_limits": {
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 25,
+    "address_space_bytes": 536870912,
+    "one_cpu": true,
+    "wall_seconds": 40,
+    "cleanup_seconds": 5
+  },
+  "source_or_fixture_execution": false
+}

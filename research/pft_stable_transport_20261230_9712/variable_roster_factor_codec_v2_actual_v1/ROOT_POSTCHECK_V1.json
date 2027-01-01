@@ -1,0 +1,555 @@
+{
+  "schema": "pft.codec-v2.root-saved-record-postcheck.v1",
+  "status": "passed",
+  "checks_passed": 128,
+  "checks": [
+    {
+      "name": "retained_outer_full_identity",
+      "passed": true
+    },
+    {
+      "name": "retained_child_full_identity",
+      "passed": true
+    },
+    {
+      "name": "single_known_completed_child",
+      "passed": true
+    },
+    {
+      "name": "complete_child_outputs",
+      "passed": true
+    },
+    {
+      "name": "fixed_46_case_outcome",
+      "passed": true
+    },
+    {
+      "name": "zero_model_gate_old_V1_or_production_calls",
+      "passed": true
+    },
+    {
+      "name": "source_name_set",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:source/codec_v2_contract.py",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:source/codec_v2_exact.py",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:source/codec_v2.py",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:source/codec_v2_gate.py",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:source/qualify_codec_v2.py",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:source/run_qualification.py",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:input/LEGACY_INPUT_ORIGINAL.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:API_AND_BOUNDS_V2_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:QUALIFICATION_PROTOCOL_V2_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:ALGORITHM_SOURCE_FREEZE_V2.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:PREPARATION_STATUS_V2.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_source_before_after:SOURCE_FREEZE_V2.json",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:01_encode_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:01_encode_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:02_decode_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:02_decode_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:03_body_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:03_body_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:04_decode_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:04_decode_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:05_body_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:05_body_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:06_original_v1_byte_wrap_only",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:06_original_v1_byte_wrap_only",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:07_append_thirteenth_structure",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:07_append_thirteenth_structure",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:08_ties_and_signed_zero",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:08_ties_and_signed_zero",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:09_nonzero_subnormal_hidden_zero_center",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:09_nonzero_subnormal_hidden_zero_center",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:10_synthetic_legacy12_export",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:10_synthetic_legacy12_export",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:11_codec_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:11_codec_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:12_body_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:12_body_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:13_gate_radius_over_cap",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:13_gate_radius_over_cap",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:14_zero_radius_not_legacy_export",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:14_zero_radius_not_legacy_export",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:15_encode_empty",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:15_encode_empty",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:16_encode_n65",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:16_encode_n65",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:17_short_header",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:17_short_header",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:18_short_payload",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:18_short_payload",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:19_trailing_byte",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:19_trailing_byte",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:20_header_n65",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:20_header_n65",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:21_payload_length_u64_max",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:21_payload_length_u64_max",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:22_unknown_flags",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:22_unknown_flags",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:23_duplicate_context_key",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:23_duplicate_context_key",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:24_bool_not_integer",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:24_bool_not_integer",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:25_extra_context_field",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:25_extra_context_field",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:26_depth_cap",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:26_depth_cap",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:27_context_wrong_parent",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:27_context_wrong_parent",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:28_roster_duplicate_id",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:28_roster_duplicate_id",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:29_roster_bool_index",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:29_roster_bool_index",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:30_extra_roster_field",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:30_extra_roster_field",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:31_roster_generation_leading_zero",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:31_roster_generation_leading_zero",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:32_expected_generation_not_string",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:32_expected_generation_not_string",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:33_wrong_pinned_identity",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:33_wrong_pinned_identity",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:34_parent_nan",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:34_parent_nan",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:35_hidden_inf",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:35_hidden_inf",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:36_delta_nan",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:36_delta_nan",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:37_zero_hidden",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:37_zero_hidden",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:38_hidden_outside_domain",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:38_hidden_outside_domain",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:39_codec_radius_over_cap",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:39_codec_radius_over_cap",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:40_finite_delta_weight_overflow",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:40_finite_delta_weight_overflow",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:41_append_old_id",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:41_append_old_id",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:42_append_generation_overflow",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:42_append_generation_overflow",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:43_append_n64_capacity",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:43_append_n64_capacity",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:44_nonempty_trace_preflight",
+      "passed": true
+    },
+    {
+      "name": "nonempty_trace_unchanged",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:45_encode_u64_generation_overflow",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:45_encode_u64_generation_overflow",
+      "passed": true
+    },
+    {
+      "name": "case_status_and_input_record:46_context_raw_byte_cap",
+      "passed": true
+    },
+    {
+      "name": "case_trace_caps:46_context_raw_byte_cap",
+      "passed": true
+    },
+    {
+      "name": "aggregate_major_attempted_exact",
+      "passed": true
+    },
+    {
+      "name": "literal_patch_words:02_decode_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "literal_centers_and_norm:02_decode_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "literal_patch_words:04_decode_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "literal_centers_and_norm:04_decode_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "literal_patch_words:11_codec_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "literal_centers_and_norm:11_codec_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "literal_ties_even_signed_zero_words",
+      "passed": true
+    },
+    {
+      "name": "subnormal_nonzero_norm_zero_center_patch",
+      "passed": true
+    },
+    {
+      "name": "literal_entire_body:03_body_n1_r0",
+      "passed": true
+    },
+    {
+      "name": "literal_entire_body:05_body_n64_r0",
+      "passed": true
+    },
+    {
+      "name": "literal_entire_body:12_body_radius_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "real_legacy_6528_byte_wrap_only",
+      "passed": true
+    },
+    {
+      "name": "append_thirteenth_preserves_old_bytes_and_roster",
+      "passed": true
+    },
+    {
+      "name": "codec_2pow57_exact_cap",
+      "passed": true
+    },
+    {
+      "name": "all_returned_binary_identities",
+      "passed": true
+    },
+    {
+      "name": "whole_child_resource_bound",
+      "passed": true
+    }
+  ],
+  "method": "Read retained original JSON, compare frozen source identities and fixed expected status/oracles, independently parse literal output words and packed body bytes. No API, old suite, model, gate, solver or child was rerun.",
+  "actual_job_id": "1a2d018ec6d-17916-8af",
+  "original_child_sha256": "95744b3b46ba001da6759cf736f4d51549c030edfbf6e6eb25103833f701c15e",
+  "original_outer_sha256": "fa50a4ccaa15cbf601a26115da51242686009e9f0e9b8f64e1f021c499d172da",
+  "actual_counts": {
+    "cases": 46,
+    "normal_returns": 12,
+    "expected_rejections": 34,
+    "major_attempted": 362231,
+    "maximum_case_major_attempted": 215053,
+    "maximum_checked_integer_bits": 2247
+  },
+  "cost": {
+    "whole_child_user_seconds": 0.256094,
+    "whole_child_system_seconds": 0.010961,
+    "whole_child_cpu_seconds": 0.267055,
+    "whole_child_peak_rss_kib": 20128,
+    "child_wall_to_terminal_observation_seconds": 0.2675559780000185,
+    "parent_snapshot": {
+      "peak_rss_kib": 20716,
+      "system_seconds": 0.00568,
+      "user_seconds": 0.014769,
+      "wall_seconds": 0.288265532002697
+    },
+    "h_controller_whole_cost": null
+  },
+  "limitations": {
+    "gate_Core_implemented": false,
+    "legacy_real_patch_numeric_redecode": false,
+    "legacy_real_payload_byte_wrap_only": true,
+    "native_or_model_verified": false,
+    "new_version_finite_qualification_only": true,
+    "old_V1_executed": false,
+    "old_suite_executed": false,
+    "production_CAS_or_adoption": false
+  }
+}

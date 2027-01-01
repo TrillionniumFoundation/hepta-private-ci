@@ -1,6 +1,10 @@
-# 当前研究状态：原门控完整保全，HIA布尔门已执行，12份局部补丁与版本扩展推进
+# 当前研究状态：V2资格完成，索引门保全中，局部补丁推进实际模型验收
 
 ## 最新结论
+
+[V2可变Cell格式的唯一实际资格](../variable_roster_factor_codec_v2_actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成46次API调用：12正常返回、34指定拒绝，Root128项原存记录核查通过。完整321670B原stdout和5034B外层回执已保全；单科学子进程CPU0.267055秒、峰值RSS20128KiB、362231主要操作尝试。N1..64、R0、浮点舍入和第13项结构追加通过固定样例。真实旧6528B仅包装，不重解码；V2 gate-body尚未成为新HIA gate，结构追加不执行几何或生产CAS。
+
+本轮12个独立patch的正常Colab请求在提交前因COLAB_RUNTIME_NOT_TASK_OWNED被拒，0科学执行。正常Kaggle现配三个账号的唯一readiness观察均HTTP401、not-ready；其认证remote_effect_unknown原诊断与科学0提交分别保留。继续核验现有本地有界运输条件，不重试云认证、不改变所有权门。
 
 [Append-only几何的唯一实际资格](../append_only_cell_geometry_qualification_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成24次API调用，10次正常返回、14次指定拒绝，321断言及139项Root后验核查通过。10592次主要操作；单科学子进程CPU0.048199秒、RSS21016KiB。全部是明示合成控制，0模型/旧query/生产CAS，不能升级为活动模型采纳。
 
@@ -149,9 +153,9 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 
 ## 扩展格式与下一项有限资格的冻结准备
 
-[V2格式设计](../variable_roster_factor_codec_v2_design/FORMAT_AND_TYPES_V2_ZH.md)及[迁移/ABI](../variable_roster_factor_codec_v2_design/MIGRATION_AND_GATE_ABI_V2_ZH.md)已完整冻结：192B头、544B旧record原样、N1..64与R0合法；未来gate采用32+520N的packed-u32布局及高位错误码。原codec V1、固定12 Core及活动generation不变；V2实现和资格继续推进。
+[V2格式设计](../variable_roster_factor_codec_v2_design/FORMAT_AND_TYPES_V2_ZH.md)及[迁移/ABI](../variable_roster_factor_codec_v2_design/MIGRATION_AND_GATE_ABI_V2_ZH.md)已完整冻结：192B头、544B旧record原样、N1..64与R0合法；未来gate采用32+520N的packed-u32布局及高位错误码。原codec V1、固定12 Core及活动generation不变；新V2实现及46例实际资格已完成，结果见文件开头，V2 HIA gate仍未实现。
 
-[indexed13独立准备](../hia_q16_indexed13_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)冻结13个手算边界，正常inline为62331字符，计划26VM+26native；Root全文审协调器、checker、请求、协议、预言和ABI，并核94项字面原件身份。当前是SOURCE_ONLY，独立peer及明确准入后才打开唯一正常context。没有把准备包写成实际成功或140原始hidden资格。
+[indexed13独立准备](../hia_q16_indexed13_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)冻结13个手算边界，正常inline为62331字符，计划26VM+26native；Root全文审协调器、checker、请求、协议、预言和ABI，并核94项字面原件身份。准备时状态为SOURCE_ONLY；独立peer及明确准入后已经执行本namespace唯一正常context，8阶段链已结束，完整保全与冻结checker结果仍待返回。没有把执行链结束直接写成全部科学验收通过，也不称140原始hidden资格。
 
 
 ## 2027-01-01 R4：同目标原预算的严格排除与新边界资格
