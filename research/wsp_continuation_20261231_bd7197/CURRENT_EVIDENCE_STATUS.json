@@ -224,7 +224,7 @@
     "new_native_calls": 0,
     "new_optimizer_steps": 0
   },
-  "updated_at_utc": "2027-01-01T15:40:52Z",
+  "updated_at_utc": "2027-01-01 16:35:03 UTC",
   "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57",
   "upstream_latest_observed_main": {
     "private_ci": "57c7b86a93a38bf70923f0cdc548aec957c2a6b6",
@@ -1973,7 +1973,7 @@
     "archive_library_file_id": "libfile_fde3_f-40bc5f39669c8191ac2c03e6426e79dc_8da960a3c0b48191a74898256d846263",
     "numerical_Dec9_reproduction_completed": false
   },
-  "latest_publication_scope": "Fresh disjoint-seed diagnostic actually completed; fullnorm private custody recovered and checked; failed finalizer evidence retained; target-word IR integration source review.",
+  "latest_publication_scope": "Independent PRED v4 saved-only audit passed actual exit0; private archive transport continues. Consumer value/action route pinned; five-arm actual48 diagnostic source prepared, not executed.",
   "pocket_current_metadata_v7": {
     "path": "read_only_chain_v7/README_ZH.md",
     "source_tree": "847993b0d21e01e59d8017e373094c07f539b3d0",
@@ -2331,7 +2331,7 @@
     }
   },
   "next_predictive_joint_protocol": {
-    "status": "FRESH_V4_ACTUAL_EXTERNAL_AND_CHILD_EXIT0_INDEPENDENT_ARCHIVE_AUDIT_IN_PROGRESS",
+    "status": "FRESH_V4_AND_INDEPENDENT_SAVED_AUDIT_COMPLETE_ARCHIVE_TRANSFER_IN_PROGRESS",
     "upstream_pin": "5965ebe7f99e8214a2352b40e2cf7920cd7c9d06",
     "prior_protocol_is_not_fresh": true,
     "old_seed_bases": [
@@ -2757,16 +2757,99 @@
         }
       }
     },
-    "independent_saved_audit_completed": false,
+    "independent_saved_audit_completed": true,
     "complete_archive_library_custody_completed": false,
     "pocket_checkpoint_quality_or_NDU_gain_claim": false,
-    "production_adoption": false
+    "production_adoption": false,
+    "independent_saved_audit": {
+      "source_tree": "4a173c481fac60b9d849d231c45cccc78be76ddf",
+      "preparation_tree": "e739164473e0f186a8858136b234b735df23510e",
+      "source_freeze_sha256": "b31a190c7d66dccbdee4a0a78153f4455eb065250676e211164505f61e58bef2",
+      "job_id": "1a2d201b27d-5600-1369",
+      "request_digest": "2ae4ee94fbc746c5315007db16ea058522890d03f52e6d46ebc9f6bbcd847216",
+      "external": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "timed_out": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true
+      },
+      "terminal": {
+        "all_saved_metrics_and_original_traces_retained": true,
+        "audit_result": {
+          "bytes": 128781,
+          "sha256": "f593385da7defb26ff8359bed79627a332778c731c24c218a44b07522b266ec3"
+        },
+        "authoritative_audit_external_exit0_still_required": true,
+        "counter_snapshot_precedes_terminal_hash_and_serialization_reads": true,
+        "counters": {
+          "JSON_documents_decoded": 8417,
+          "archive_members_checked": 14,
+          "baseline_log_slabs": 8320,
+          "explicit_file_bytes_read": 2714987632,
+          "hash_files_completed": 4482,
+          "pair_metric_values": 2240,
+          "runtime_files_hashed": 4152,
+          "saved_records": 64,
+          "saved_score_rows_aggregated": 20480,
+          "source_members_checked": 35,
+          "trace_frames": 8320,
+          "trace_slots": 20775168,
+          "trace_stored_words": 16576760
+        },
+        "counts_are_completed_instrumented_operations_not_OS_syscall_tracing": true,
+        "elapsed_before_final_fsync_seconds": 11.98604065499967,
+        "maxrss_bytes": 45592576,
+        "new_target_calls_all_zero": true,
+        "no_original_file_writes": true,
+        "original_case_bytes": 293049605,
+        "original_case_files": 73,
+        "original_provider_job_id": "1a2d1dda2fa-5600-11c7",
+        "original_source_runtime_and_case_unchanged": true,
+        "pair_aggregates": {
+          "bytes": 580931,
+          "sha256": "2a9430d0f0fee5e3f6d50d252ce88c0fa42e18ae88c339a8b385861eba75b25d"
+        },
+        "private_archive": {
+          "all_original_case_files_included_directly": true,
+          "bytes": 265874792,
+          "compressed_container_is_new_not_original_run_ZIP": true,
+          "members": 92,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-v4-saved-audit-bd719729-v2/actual_once/PRED_V4_SAVED_AUDIT_COMPLETE.private.zip",
+          "sha256": "a6892b59c0b33ccadb80e0cb006d697be4f3dd804c1b0bfe22179b919dc9a6c2"
+        },
+        "private_capability_values_not_published": true,
+        "process_cpu_seconds": 10.785309,
+        "production_adoption_admitted": false,
+        "saved_audit_pass": true,
+        "schema": "hepta.pred-v4-saved-audit-terminal.v1",
+        "status": "completed"
+      },
+      "public_source_and_result_path": "pred_saved_audit_v2",
+      "bootstrap_indices_not_saved_no_endpoint_reproduction_claim": true,
+      "new_target_calls": {
+        "RNG": 0,
+        "SDK": 0,
+        "VM": 0,
+        "actor": 0,
+        "bootstrap": 0,
+        "model": 0,
+        "native": 0,
+        "process_spawn": 0,
+        "reference_transition": 0,
+        "score_function": 0,
+        "training": 0
+      },
+      "private_archive_library_status": "TRANSFER_IN_PROGRESS",
+      "original_saved_review_status_retained": true
+    }
   },
   "remaining_blockers_current": [
     {
       "id": "VALUE_SEMANTICS",
       "status": "OPEN",
-      "detail": "Actual ACT/ESCALATE heads and fused analytic features are not separate financial Call/Put continuation values. Need actual causal value/action integration with NDU endpoint."
+      "detail": "Actual source route pinned: current negative-Brier Q32 utility is computed after candidate formation, feeds a proposal digest, and is neither action-conditioned continuation Q nor global mean-variance NDU. Genuine value-to-action coupling remains open."
     },
     {
       "id": "FRESH_POCKET_DATA",
@@ -2780,8 +2863,8 @@
     },
     {
       "id": "PROSPECTIVE_JOINT_STATE",
-      "status": "ACTUAL_DIAGNOSTIC_COMPLETE_AUDIT_AND_VALUE_TRANSFER_OPEN",
-      "detail": "Disjoint 32-pair v4 completed with full traces. Higher-hazard gains and lower-hazard losses preserved; independent original-archive review and actual 48-feature/value transfer remain open."
+      "status": "ACTUAL_DIAGNOSTIC_AND_SAVED_AUDIT_COMPLETE_VALUE_TRANSFER_OPEN",
+      "detail": "Disjoint 32-pair v4 completed; independent saved-only audit external exit0 with all adverse metrics retained. Full private archive transport underway. Actual48 five-arm fixed-head diagnostic source prepared but not executed; causal value integration open."
     },
     {
       "id": "COLAB_FINALIZATION",
@@ -2852,5 +2935,49 @@
     "always_restore_authority_preserved": true,
     "same_image_norm_and_new_current_native_transaction_not_yet_composed": true,
     "library_file_id": "libfile_fde3_f-6f0420fbdb2881918eef2ffffb77595d_8da960a3c0b48191a74898256d846263"
+  },
+  "actual_consumer_route": {
+    "status": "SCOPED_SAVED_SOURCE_REVIEW_COMPLETE_NO_NEW_SERVING_EXECUTION",
+    "trader_commit": "9fee87aae9ce09e34ca3f8aea1bce0fd4c7ab6ad",
+    "source_tree": "eced352d7d83c416aa7d100f54cc584ce1593eb8",
+    "sources_read_utc": "2027-01-01T15:27:16Z",
+    "sources_are_not_an_atomic_or_serving_binary_snapshot": true,
+    "predictive_utility": "After measurement and before PRICEv3 fit; negative Brier/N with elapsed-time discounts; Q32 clamped recurrence and terminal zero",
+    "not_global_mean_variance_NDU": true,
+    "not_action_conditioned_Q": true,
+    "selected_proposal_uses_digest_without_value_optimization": true,
+    "actual_checkpoint_parameter_change": 0,
+    "report_library": {
+      "library_file_id": "libfile_fde3_f-771601dd30d48191afebe680c1219bbf_8da960a3c0b48191a74898256d846263",
+      "version": 0,
+      "bytes": 22593,
+      "sha256": "baca2346cc74f4e2d5958fcc4280d3a79e6be47d8cb30932e56023ae4d628032"
+    }
+  },
+  "representation48_diagnostic_preparation": {
+    "status": "SOURCE_ONLY_UNEXECUTED",
+    "tree": "4e84365e5388bccee36dc861f848195b06d7e115",
+    "protocol_git_blob": "7e81806ac927e7f6d0326785bc6eb140cbfd5107",
+    "actual_protocol_identity": {
+      "bytes": 12419,
+      "sha256": "571429a2c4d554555cc0bbe6f255e590379867f1a6cb7c4e6a6c068a3183ced0",
+      "git_blob_sha1": "7e81806ac927e7f6d0326785bc6eb140cbfd5107"
+    },
+    "fixed_fields": 6,
+    "arms": 5,
+    "new_actor_calls": 0,
+    "new_weights_changed": 0,
+    "prior_panel_exposed": true,
+    "new_blind_holdout": false,
+    "source_closure_and_runtime_owner_pending": true,
+    "public_path": "representation48_plan_v1"
+  },
+  "target_word_ir_integration_v2_preparation": {
+    "status": "PRE_EXECUTION_UNKNOWN_BRANCH_DEFECT_FOUND_FIX_IN_PROGRESS",
+    "original_unexecuted_tree": "dc6596f80805e1ed529655d4911bce537a2071ba",
+    "original_cases": 82,
+    "actual_test_executions": 0,
+    "defect": "Returned malformed/non-staged response could leave unknown_preserved false. New scope will default attempted stage to UNKNOWN until original restore and postcommit are confirmed.",
+    "new_native_calls": 0
   }
 }

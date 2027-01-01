@@ -1,8 +1,8 @@
 # Hepta Weight-Space Programming 连续研究
 
-更新：2027-01-01T15:40:52Z。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
+更新：2027-01-01 16:35:03 UTC。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
 
-**已完成：**32 独立新种子对、五方法完整后验诊断；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
+**已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
 
 ## 当前入口
 
@@ -17,6 +17,8 @@
 | 最小权重编辑与固定法则 NDU | [protected_value_planner_v2](protected_value_planner_v2) |
 | 最新 v3 主文与版本差异 | [vision_repair_v3_primary_review](vision_repair_v3_primary_review) |
 | 目标字语义、回滚与统计负对照 | [vision_repair_component_v1](vision_repair_component_v1) |
+| PRED 原字独审与实际外部终态 | [pred_saved_audit_v2](pred_saved_audit_v2/README_ZH.md) |
+| 实际 48 维五设计诊断（未执行） | [representation48_plan_v1](representation48_plan_v1/README_ZH.md) |
 | 新种子五方法实际结果 | [pred_fresh_seed_v4/actual_root](pred_fresh_seed_v4/actual_root) |
 | 目标字 IR 与真实 HIA 接口 | [target_word_ir_v1](target_word_ir_v1) |
 | Dec9 两次打包失败与容器保全限制 | [dec9_finalizer_two_failures_v1](dec9_finalizer_two_failures_v1) |
@@ -24,7 +26,7 @@
 
 ## 两个必须保留的语义纠正
 
-ACT40 的 ACT 选择次数为 0，表示全部 40 行选择 ESCALATE。当前 Pocket 两输出不能改称 BUY/SELL 或 Call/Put。上游新 PRED 协议的原 32 个种子与已执行 cohort 重合；它们继续作为暴露历史。另行冻结的不重合 v4 种子已实际执行，其全包独审与价值接线继续跟踪。
+ACT40 的 ACT 选择次数为 0，表示全部 40 行选择 ESCALATE。当前 Pocket 两输出不能改称 BUY/SELL 或 Call/Put。上游新 PRED 协议的原 32 个种子与已执行 cohort 重合；它们继续作为暴露历史。另行冻结的不重合 v4 种子已实际执行，其独立保存件核验已通过，完整私包传输与价值接线继续推进。
 
 ## 关联工程
 

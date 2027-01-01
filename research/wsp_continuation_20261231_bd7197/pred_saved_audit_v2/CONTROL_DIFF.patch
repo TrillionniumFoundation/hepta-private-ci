@@ -1,0 +1,35 @@
+--- r1/audit_saved_once.py
++++ r2/audit_saved_once.py
+@@ -88,7 +88,12 @@
+     for k in ('source_postcheck','runtime_postcheck','actual_seed_identity_check','old_run_statuses_unchanged'):A.need(t[k] is True,'OWNER_GATE:'+k)
+     A.need(t['production_adoption'] is False and t['automatic_retry'] is False,'UNPROMOTED_NO_RETRY')
+     A.need(0<=t['aggregate_cpu_seconds']<=300 and 0<=t['elapsed_before_terminal_fsync_seconds']<390,'RECORDED_OWNER_BOUNDS')
+-    A.need(abs(t['aggregate_cpu_seconds']-(t['owner_cpu_seconds']+st['child_cpu_seconds']))<1e-5,'ACTUAL_CPU_SUM')
++    A.need(A.finite(t['owner_cpu_seconds'])>=0 and A.finite(st['child_cpu_seconds'])>=0
++           and t['aggregate_cpu_seconds']>=t['owner_cpu_seconds']+st['child_cpu_seconds'],
++           'ORDERED_NONNEGATIVE_CPU_SNAPSHOTS')
++    # The original owner samples self CPU twice while constructing its terminal.
++    # There is no source-backed 10-microsecond bound between those two samples.
++    cpu_snapshot_gap=t['aggregate_cpu_seconds']-(t['owner_cpu_seconds']+st['child_cpu_seconds'])
+     intent=A.document(run/'DISPATCH_INTENT.json',65536);started=A.document(run/'PROCESS_STARTED.json',65536)
+     A.need(intent['schema']=='hepta.pred-fresh-owned-intent.v4' and intent['source_freeze_sha256']==A.SOURCE_FREEZE_SHA,'ORIGINAL_OWNER_INTENT')
+     A.need(intent['planned_scientific_children']==1 and intent['automatic_retry'] is False and intent['full_main_wall_seconds']==360 and intent['outer_total_seconds']==390,'ORIGINAL_UNCHANGED_ATTEMPT_LIMITS')
+@@ -108,7 +113,8 @@
+     public_owner['state']={k:st[k] for k in ('popen_attempts','direct_children_created','group_cleanup_attempted',
+                  'group_cleanup_signal_sent','group_absent_at_cleanup','reaped','child_exit_code',
+                  'child_cpu_seconds','child_maxrss_bytes','pid','pgid','exit_observed_WNOWAIT') if k in st}
+-    return {'owner':public_owner,'child_interpreter_matches_metadata':True,'nominal_child_command_verified':True,
++    return {'owner':public_owner,'aggregate_minus_earlier_component_snapshot_seconds':cpu_snapshot_gap,
++            'sequential_CPU_snapshots_not_an_exact_simultaneous_sum':True,'child_interpreter_matches_metadata':True,'nominal_child_command_verified':True,
+             'running_cgroup_quota_observation_present':False,'late_inactive_cgroup_observation_not_admission':True,
+             'requested_limits_and_recorded_usage_are_not_a_claim_of_observed_live_cgroup_limits':True}
+ def numeric_receipts(science,protocol):
+@@ -206,7 +212,7 @@
+                and admission['scientific_calls_admitted']==0 and admission['audit_attempts_admitted']==1
+                and admission['automatic_retries']==0,'ROOT_ONCE_SAVED_ONLY_AUTHORITY')
+         out=A.path(c['output_root'])
+-        expected=Path('/home/qian-qi/HeptaRuntimeTasks/wsp-pred-v4-saved-audit-bd719729-v1/actual_once')
++        expected=Path('/home/qian-qi/HeptaRuntimeTasks/wsp-pred-v4-saved-audit-bd719729-v2/actual_once')
+         A.need(out==expected and not out.exists() and not out.is_relative_to(A.CASE)
+                and admission['output_root']==str(out),'FRESH_SEPARATE_AUDIT_OUTPUT')
+         limits={'cpu_quota_percent':100,'memory_max_bytes':536870912,'nice':15,'timeout_seconds':125}

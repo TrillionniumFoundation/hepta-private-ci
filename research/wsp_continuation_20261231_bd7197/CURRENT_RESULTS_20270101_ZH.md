@@ -1,6 +1,6 @@
 # 本轮连续研究结果与当前阻塞项（2027-01-01）
 
-本轮继续完成了独立新种子的五方法后验诊断，并闭合 582 项 HIA 原生精确范数的完整私包保全；此前 SCAN 暴露×顺序消融及正常 HeptaRuntime Colab 上 Dec9 当前源码比较仍全部保留。研究、实现、原始失败和负结果一起保留。生产采用与真实交易仍为 0；当前不能宣布所有阻塞项闭合或已完成 20 小时连续研究。
+本轮继续完成了独立新种子的五方法后验诊断，以及其独立保存件审计，并闭合 582 项 HIA 原生精确范数的完整私包保全；此前 SCAN 暴露×顺序消融及正常 HeptaRuntime Colab 上 Dec9 当前源码比较仍全部保留。研究、实现、原始失败和负结果一起保留。生产采用与真实交易仍为 0；当前不能宣布所有阻塞项闭合或已完成 20 小时连续研究。
 
 ## 1. 直接编辑与训练的实际质量
 
@@ -40,7 +40,7 @@
 
 固定路径法则和仿射收益下，NDU 的均值—方差形式可写为凹目标与二阶锥约束，能够先算全局可行目标再反推权重。该结论依赖固定路径法则；状态、策略及后续转移一起改变时，不能把同一结论直接称为原系统全局最优。完整因果控制相同才推出同路径收益相同；缓存类别相同本身不足。
 
-实际 Pocket 48 维状态已有 24 个联合 Belief 分量，不能误诊为“没有联合信念”。其当前两输出为 ACT/ESCALATE，Call/Put/首达值已融合为特征，不能把输出名称解释成金融双通道价值。下一步必须落到实际消费者函数和完整行动成本，再决定改读出、状态交互、reset 或 continuation Q。旧 r5 的 ACT 选择次数为 0，语义是 40 行全部 ESCALATE；原指标不变，说明文字已在 Trader 提交修正。
+实际 Pocket 48 维状态已有 24 个联合 Belief 分量，不能误诊为“没有联合信念”。其当前两输出为 ACT/ESCALATE，Call/Put/首达值已融合为特征，不能把输出名称解释成金融双通道价值。实际消费者已逐源钉住：当前 predictive utility 在候选训练/测量之后计算，以负 Brier/N 为瞬时值，再做带时钟折扣的 Q32 投影递推，最终作为 proposal 的 digest。它没有在这条路径上求解动作条件 Q 或全局均值—方差 NDU。预测头、PRICEv3、ACT、稀疏轨迹编码和执行收益数据仍是不同空间；完整依据见 [Trader 消费路径](https://github.com/TrillionniumFoundation/heptatrader/tree/9fee87aae9ce09e34ca3f8aea1bce0fd4c7ab6ad/docs/research/wsp_checkpoint_20261231_bd719)。旧 r5 的 ACT 选择次数为 0，语义是 40 行全部 ESCALATE；原指标不变，说明文字已在 Trader 提交修正。
 
 ## 5. 最新论文与原生目标字语义
 
@@ -55,7 +55,7 @@
 | Pocket 最新数据链 | v8：tools.sock 缺失、execution 自动重启；未取得新成熟样本 | 按实际消费者与服务来源定位；不把陈旧行情或旧评估当新样本 |
 | 实际金融价值语义 | 现有 ACT/ESCALATE 与融合特征尚未构成 Call/Put、Continuation Q、NDU 完整价值链 | 钉住函数与参数映射，构造可验证最小接入 |
 | 全 A 浮点前向域 | 条件几何曾排除 31/32 原始目标；实际域排除仍为 0 | 将后端与舍入误差域绑定到真实 forward；范数通过不代替前向证明 |
-| 新联合状态实验 | 原协议暴露身份保留；不重合 32 种子 v4 已实际完成，见第 7 节 | 独立原包复核；将预测与真实 48 维状态、行动价值接线分开验证 |
+| 新联合状态实验 | 不重合 32 种子 v4 及独立保存件审计已完成，见第 7 节 | 完整私包正在传回；五设计的实际 48 维固定读出诊断已准备，待完整源/环境与 owner 接入 |
 | Colab 收尾 | 原科学保存结果独审通过；两次打包测试均外层失败，v2 功能全过但 CPU 超门 | 保留全部失败；原 Colab 剩余 CPU 内完成仍无证明，不扩大预算后改称原方案通过 |
 | 精确作者 REA 复现 | 当前源码和机制已比较，原作者完整会话/隐藏材料不全 | 继续区分作者结果、独立复现、改编与新实验 |
 
@@ -82,14 +82,20 @@ Dec9 收尾的具体机制是 owner 函数在同一外层进程降低累计 CPU 
 
 Gaussian 与 direct-complement 在本面板的 summary 最大绝对差 5.55e−16、evidence 最大相对差 1.45e−15。原保存件验证器读取 8,320 帧、20,775,168 槽与 20,480 分数行；29 类 entered/completed 均相等、failed 均为 0。baseline 权重保持原字，本轮属于表示与推断对照。新实验不产生 Pocket checkpoint 编辑质量或金融收益结论。
 
-唯一实际外层任务 `1a2d1dda2fa-5600-11c7`、owner 和 child 均 exit0。owner 前缀 42.2619 秒、child CPU 40.701142 秒、owner+child CPU 41.649977 秒，属于不同口径；child maxrss 97,943,552 B。两个原 RAW.zip 分别为 72,545,220 与 72,477,792 B，均保留。cgroup 只读观察到达时 unit 已结束，返回的默认 infinity 不证明运行中的限额；请求中的 1 CPU/1 GiB 与实际活跃 cgroup 观察分列。外部独立全包审计正在进行，当前不把这项写成已完成。
+唯一实际外层任务 `1a2d1dda2fa-5600-11c7`、owner 和 child 均 exit0。owner 前缀 42.2619 秒、child CPU 40.701142 秒、owner+child CPU 41.649977 秒，属于不同口径；child maxrss 97,943,552 B。两个原 RAW.zip 分别为 72,545,220 与 72,477,792 B，均保留。cgroup 只读观察到达时 unit 已结束，返回的默认 infinity 不证明运行中的限额；请求中的 1 CPU/1 GiB 与实际活跃 cgroup 观察分列。独立保存件审计已由真实外部 exit 0 确认完成。新审计读取 8,320 帧、20,775,168 槽、20,480 保存分数行并精确聚合 2,240 配对指标，未重跑原评分函数或状态递推；CPU 10.785309 秒，RSS 45,592,576 B。原 bootstrap 未存重采样索引，端点不声称独立重现。92 成员、265,874,792 B 的完整私包正传回，Library 保全仍在进行；审计成功与整包保全分列。详见 [独立审计源码与实际终态](pred_saved_audit_v2/README_ZH.md)。
 
 [配对差图](pred_fresh_seed_v4/figures/PRED_FRESH_V4_COMPARISON_20270101.svg) 同时显示隐态、下一观察和终值 NLL。图只使用已存区间与 96 个配对差，没有新增 RNG、模型调用或重采样。
 
 ## 8. 实际原生接入与最新研究增量
 
-现有 PagedF32Owner 已执行精确目标字 triples。新降低器提案复用原 Scorer3AOwner.stage：分别绑定有／无换行的写集摘要，为 stage 和 rollback 预留两个 epoch，并把原完整 typed head、选中 A、完整 adapter 及数值事实来源绑定。当前原 issuer 强制 AlwaysRestore，数值 PASS 不授予正向采用权。fullnorm582 捕获的是保存的 selected A；它尚未与一次新 native stage 组成同图像事务。详见 [接口审查](target_word_ir_v1/TARGET_WORD_HIA_INTEGRATION_ZH.md)，降低器实际执行目前为 0。
+现有 PagedF32Owner 已执行精确目标字 triples。新降低器提案复用原 Scorer3AOwner.stage：分别绑定有／无换行的写集摘要，为 stage 和 rollback 预留两个 epoch，并把原完整 typed head、选中 A、完整 adapter 及数值事实来源绑定。当前原 issuer 强制 AlwaysRestore，数值 PASS 不授予正向采用权。fullnorm582 捕获的是保存的 selected A；它尚未与一次新 native stage 组成同图像事务。详见 [接口审查](target_word_ir_v1/TARGET_WORD_HIA_INTEGRATION_ZH.md)，降低器实际执行目前为 0。新 82 病例包在执行前被 Root 找到 UNKNOWN 分类缺口：stage 返回非 staged/畸形内容不应被当作已知终止。正在保留旧未执行包的基础上，修订默认 UNKNOWN 和对应故障分支，再做一次独立资格运行。
 
 12 月 30 日的 [A Systematic Study into Weight-Space Programming](https://arxiv.org/abs/2612.48142v1) 报告：权重计算有助于语义识别，但写整网仍依赖数据拟合且落后于完整 BP；每条件仅一次 writer run。其结论支持继续以可验证的局部电路和任务知识为编辑对象，不能据此推断 Hepta 收益。
 
 最新 main `57c7b86a` 相对实验 pin 新增 27 提交、157 路径。已定向读取 PhaseBelief 的真实 HIA 数值入口、Cell 状态和 NDU 模块门结果；这些上游代码／测试属于各自版本，未改动本轮科学 pin。当前 Gaussian 生产单入口已有独立固定点和有限实际资格，其与新 main 的组合仍须自身验证。完整范围见 [上游增量](LATEST_MAIN_INTEGRATION_20270101_ZH.md)。
+
+## 9. 固定实际读出的五设计诊断
+
+[新诊断源码](representation48_plan_v1/README_ZH.md) 保留原 old24 与六个 2×48 F32 字段，依次使用原 joint、去掉原关联、仅换 Gaussian 符号边际、换 Gaussian 假设质量及完整 Gaussian joint 粗分格。真实 2×33×33 状态按固定节点映射聚合，不从六个摘要重构。每条派生 joint 的精确总量与原 q 相同，F64 坐标舍入与原两行 dot 的点误差分别保存。
+
+对当前二元 Z 的 Bayes 分类与 proper-score，准确符号边际已充分；完整 joint 是否帮助固定受限 head，必须由这组诊断决定。该面板已经观察过，不是新盲测。未来运行拟新增 8,320 Core 步、1,920 次原 score 与 640 个精确关联恒等式检查；当前均为 0。完整原输入/源依赖、正常 Colab 运行时和唯一 owner 正在准备。固定头的理想 posterior 单纯形区间也不能扩成允许权重域或实际全域浮点证明。
