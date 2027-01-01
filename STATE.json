@@ -7,9 +7,9 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 18,
+  "sequence": 19,
   "created_ms": 1798810276165,
-  "previous_commit": "0398a08a378fa45e6bebbc1dbe53c3fc26642ae9",
+  "previous_commit": "62bd3c26073d20679ffed47a1256fa4a87d1805f",
   "phase": "READ_BATCH_RESERVED",
   "science": {
     "reserved": true,
@@ -308,11 +308,11 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810429191,
+    "last_clock_ms": 1798810442070,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
-    "attempted_binary_reads": 4,
+    "attempted_binary_reads": 8,
     "attempted_file_info": 1,
     "next_offset": 0,
     "volumes": [],
@@ -368,9 +368,54 @@
           "limit": 65536,
           "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
           "charged_before_call": true
+        },
+        {
+          "offset": 262144,
+          "limit": 65536,
+          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
+          "charged_before_call": true
+        },
+        {
+          "offset": 327680,
+          "limit": 65536,
+          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
+          "charged_before_call": true
+        },
+        {
+          "offset": 393216,
+          "limit": 65536,
+          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
+          "charged_before_call": true
+        },
+        {
+          "offset": 458752,
+          "limit": 65536,
+          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
+          "charged_before_call": true
         }
       ],
-      "known_results": []
+      "known_results": [
+        {
+          "offset": 0,
+          "bytes": 65536,
+          "sha256": "264391917679325e4863d0fe1a7befda997dc48b2ae9d105159a6f7ba8e9de3a"
+        },
+        {
+          "offset": 65536,
+          "bytes": 65536,
+          "sha256": "6ae0ef6cdba3adf62b20c11636b8cc43f136c0f932028c2adaafedec8c9ef58e"
+        },
+        {
+          "offset": 131072,
+          "bytes": 65536,
+          "sha256": "a616bd36bfd95db5e60ee666830b44b0d449204d1899828807c059a3b12198aa"
+        },
+        {
+          "offset": 196608,
+          "bytes": 65536,
+          "sha256": "bd3c5581dcc9973a29100bafd89d2d5c40aa4e38361aa3d272f1ec4448c22de6"
+        }
+      ]
     },
     "info": {
       "path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
@@ -462,5 +507,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810429191
+  "updated_ms": 1798810442070
 }
