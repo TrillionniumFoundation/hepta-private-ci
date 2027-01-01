@@ -1,0 +1,38 @@
+{
+  "schema": "ndu.repository.bridge10.root-acceptance.v1",
+  "status": "PASS",
+  "fixed_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "fixed_denominator": 3898,
+  "accepted_before": 1990,
+  "accepted_after": 2000,
+  "remaining_before": 1908,
+  "remaining_after": 1898,
+  "complete_packet_members_checked": 33,
+  "new_source_bytes": 59465,
+  "new_source_lines": 1542,
+  "complete_packet_and_remaining_git_readbacks_equal": true,
+  "ordered_full_field_delta_checked": true,
+  "root_fresh_ten_source_identity": "8849d1af11a157f8d8a7fb8965f1df3048d6e9c7",
+  "root_semantic_basis": "Delegated ten complete EOF reads, root complete notes and explicit owner/cancellation/audit contexts.",
+  "root_additional_source_reads": [
+    "execution_scope.rs 1-53",
+    "rpc_server_requests.rs 1-170",
+    "local_process.rs 300-340",
+    "client.rs 1710-1740"
+  ],
+  "root_did_not_reread_all_ten_source_bodies": true,
+  "support_credit": 0,
+  "current_identity_credit": 0,
+  "counterevidence": [
+    "Actual RPC sender has 256 in-flight slots and a Drop guard that removes pending calls.",
+    "Execution scope closes a watch lifetime consumed by the remote decision future.",
+    "The normal core caller creates fresh registration and attribution identifiers.",
+    "Client audit resolves the current session before using its audit context."
+  ],
+  "remaining_contract": "Managed Unix path lowercase comparison versus exact runtime path comparison needs complete real configuration/reload caller analysis.",
+  "model_boundary": "Best-effort policy notifications and log_only audit are not a complete mandatory NDU fee or output-quality ledger.",
+  "h_calls": 0,
+  "rust_runs": 0,
+  "model_runs": 0,
+  "library_file_id": "libfile_fde3_f-24e2eed437dc8191a4265db5ede0673a_8da960a3c0b48191a74898256d846263"
+}
