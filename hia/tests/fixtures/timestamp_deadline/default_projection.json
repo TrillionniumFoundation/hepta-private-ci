@@ -3880,19 +3880,30 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "6ce57033123da9c12311619ddd5d67cb01f7d1d5dff77e516c2f35e1af05d1d2",
+      "current_sha256": "6363e61bd80a8aa4332066e1875c2f8b2df7c8e292a49b69a9e8115d98bf15b7",
       "changes": [
         {
-          "current_start": 6,
-          "current_end": 45,
+          "current_start": 5,
+          "current_end": 55,
           "current_lines": [
+            "fn main() -> Result<(), Box<dyn std::error::Error>> {\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_PHASE_BELIEF\").is_some() {\n",
             "        link_native(\"neuron_phase_belief\");\n",
             "        // link_native has admitted and captured these exact archive bytes.\n",
             "        let out =\n",
-            "            std::path::PathBuf::from(std::env::var_os(\"OUT_DIR\").expect(\"Cargo output directory\"));\n",
-            "        let archive = std::fs::read(out.join(\"libcodex_hia_neuron_phase_belief.a\"))\n",
-            "            .expect(\"read admitted Phase archive from Cargo output directory\");\n",
+            "            std::path::PathBuf::from(std::env::var_os(\"OUT_DIR\").ok_or_else(|| {\n",
+            "                std::io::Error::other(\"Cargo output directory OUT_DIR is not set\")\n",
+            "            })?);\n",
+            "        let archive_path = out.join(\"libcodex_hia_neuron_phase_belief.a\");\n",
+            "        let archive = std::fs::read(&archive_path).map_err(|error| {\n",
+            "            std::io::Error::new(\n",
+            "                error.kind(),\n",
+            "                format!(\n",
+            "                    \"read admitted Phase archive {}: {error}\",\n",
+            "                    archive_path.display()\n",
+            "                ),\n",
+            "            )\n",
+            "        })?;\n",
             "        println!(\n",
             "            \"cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}\",\n",
             "            hia_sha256(&archive)\n",
@@ -3926,11 +3937,13 @@
             "        link_native(\"timestamp_calendar\");\n",
             "    }\n"
           ],
-          "original_lines": []
+          "original_lines": [
+            "fn main() {\n"
+          ]
         },
         {
-          "current_start": 93,
-          "current_end": 96,
+          "current_start": 103,
+          "current_end": 106,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
@@ -3939,8 +3952,8 @@
           "original_lines": []
         },
         {
-          "current_start": 196,
-          "current_end": 205,
+          "current_start": 206,
+          "current_end": 215,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
@@ -3955,8 +3968,8 @@
           "original_lines": []
         },
         {
-          "current_start": 264,
-          "current_end": 273,
+          "current_start": 274,
+          "current_end": 283,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
@@ -3971,8 +3984,8 @@
           "original_lines": []
         },
         {
-          "current_start": 427,
-          "current_end": 430,
+          "current_start": 437,
+          "current_end": 440,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
             "        link_native(\"control_cart\");\n",
@@ -3981,8 +3994,8 @@
           "original_lines": []
         },
         {
-          "current_start": 439,
-          "current_end": 451,
+          "current_start": 449,
+          "current_end": 462,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -3995,7 +4008,8 @@
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_MEMORY_PROJECTION_CANONICALIZE\").is_some() {\n",
             "        link_native(\"memory_projection_canonicalize\");\n",
-            "    }\n"
+            "    }\n",
+            "    Ok(())\n"
           ],
           "original_lines": []
         }
