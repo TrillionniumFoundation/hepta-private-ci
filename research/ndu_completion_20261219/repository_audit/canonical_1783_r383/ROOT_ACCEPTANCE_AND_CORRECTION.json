@@ -1,0 +1,52 @@
+{
+  "schema": "root-canonical-audit-ordered-join-v1",
+  "baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "total": 3898,
+  "accepted_before": 1772,
+  "new_full_read": 11,
+  "accepted_after": 1783,
+  "remaining": 2115,
+  "joins": [
+    {
+      "package_blob": "ed66d8725448fe65f6045f5d2b4950a5b181415d",
+      "package_pin": {
+        "bytes": 74618,
+        "sha256": "cd5a042b87db48df3c5fa1f84bace15558596b4455cad35c7e20366a1bac1aba"
+      },
+      "added": 6,
+      "after_remaining": {
+        "count": 2120,
+        "bytes": 359792,
+        "sha256": "ab3f57e3dabf730e6de738ed5a40ac8d414dca0da3d324c66fd412cb4be04ca1"
+      }
+    },
+    {
+      "package_blob": "7369733cd7c815aa4d53bb959b359e43e4508a5a",
+      "package_pin": {
+        "bytes": 285503,
+        "sha256": "0ac20c300a2d697347b7d836b975ee6ee142def9bd7614d250415414dba42e94"
+      },
+      "added": 5,
+      "after_remaining": {
+        "count": 2115,
+        "bytes": 359050,
+        "sha256": "4559cfcfca3ff0ca97b8cd4fa74df4549270b2387649e45584f0d4ebdc94bfc7"
+      }
+    }
+  ],
+  "root_review": "All member pins, complete per-file ranges and EOF, ordered remaining-list identities, current full Git text readbacks, all notes and finding reviewed.",
+  "fresh_ref": "0c6dc29d8443f39c8ee8e9b6ef61d8aed447ea9a",
+  "fresh_source_bytes": 260141,
+  "correction": {
+    "finding": "metadata5/FINDING_PAGINATED_GIT_NULL_ZH.md",
+    "valid_issue": "stale rollout refresh can resurrect a paginated Git tuple explicitly cleared to NULL",
+    "withdrawn_proposal": "Globally preserve paginated Git columns on every generic upsert.",
+    "reason": "Literal combined Git and model/title/path updates use generic upsert and must remain legal.",
+    "replacement": "Explicit snapshot-refresh write intent; preserve tuple only for refresh/reconcile callers, with literal combined-patch regressions.",
+    "candidate_blob_before_rebase": "d04da855075309b22b2f8ebab092764fdbf2e538",
+    "candidate_status": "source-only, pending exact rebase onto SQLite ownership-gate change and normal Rust test gate"
+  },
+  "new_test_execution": 0,
+  "canonical_credit_for_support_or_tests": 0,
+  "status": "ROOT_ACCEPTED_PENDING_PUBLICATION"
+}
