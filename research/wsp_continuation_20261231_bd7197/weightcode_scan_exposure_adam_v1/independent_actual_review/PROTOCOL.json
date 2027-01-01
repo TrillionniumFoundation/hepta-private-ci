@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.weightcode.scan.exposure-saved-audit-protocol.v1",
+  "authorization": "Root explicitly authorized one bounded local saved-only audit of the complete 63-member archive; no H or model-science dispatch.",
+  "audit_id": "scan_exposure_independent_actual_audit_v1",
+  "source": {
+    "path": "audit_saved_once.py",
+    "bytes": 23860,
+    "sha256": "803f7fd48e0f79d213546f21861df6c242fd2739fc308f9baa85e22ef67429c5"
+  },
+  "input_zip": {
+    "path": "/dev/shm/bd719729_wsp/SCAN_Exposure_Adam_Actual_20270101_bd7197.zip",
+    "bytes": 954165,
+    "sha256": "b571b1b9a1ab3e4fa6827790f6bf4901e1fe65e37567c4c6cc9799989e3d6b6a"
+  },
+  "scope": [
+    "all63 ZIP member CRC and exact local bytes",
+    "original48 artifact manifest and6 source freeze bindings",
+    "15 saved NPZ and63 NPY header/body/canonical identities",
+    "saved teacher mapping, masks, source records",
+    "two saved permutation bijections and existing schedule",
+    "4 saved gradient finite/nonzero vectors and8 saved replacement arrays",
+    "20 prediction-array structure checks only",
+    "3757 saved events,600 ordered existing batch groups",
+    "producer summary arithmetic only"
+  ],
+  "forbidden": [
+    "NumPy/Torch/model/official module imports",
+    "new forward/backward/optimizer/RNG/ref calls",
+    "test-row generation or metric recomputation against absent test gold",
+    "modification of original archive or members"
+  ],
+  "limits": {
+    "wall_s": 40,
+    "cpu_soft_hard_s": [
+      30,
+      31
+    ],
+    "address_space_bytes": 536870912,
+    "affinity_cores": 1
+  },
+  "automatic_retry": false,
+  "test_gold_present": false,
+  "full_parent_child_binaries_present": false,
+  "phase": "frozen_before_single_local_audit"
+}

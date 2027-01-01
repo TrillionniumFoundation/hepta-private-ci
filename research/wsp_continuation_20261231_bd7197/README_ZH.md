@@ -1,3 +1,15 @@
+## 当前实际进展（2027-01-01 06:33 America/New_York）
+
+[教师暴露对齐的SCAN对照](weightcode_scan_exposure_adam_v1/README_ZH.md)已完成并通过完整63文件/15 NPZ独审。原直接编辑2563/2568；固定主Adam（0.001，300步）2317/2568，另一固定末快照（0.01，300步）2489/2568。全部8快照保留，包括一项旧任务降为995/1000的负结果。旧65-gold Adam全零不能解释成BP不能修复。信息和算力尚未完全对齐，测试输入已暴露；当前独审未从缺失的test gold重算EM。
+
+[Runtime实际SDK事务](https://github.com/TrillionniumFoundation/hepta-runtime/tree/a8b6aaf329637ecc91f47f9dc501d1eaa9b4f93a/experiments/weight/pocket_scorer3_factor_owner_v2/sdk_route_recovery_v4)已推送：4编译入口、4 VM、4 native代码资格后，两个实际768字候选完成10 native事务与2原父模型CPU范数检查，新lease释放，9988 B adapter及私有receiver恢复一致。原v3失败与历史未知计数保留。当前通过的是borrowed artifact buffers；线上模型指针、原生范数和质量采用仍分别推进。
+
+[Trader全A条件几何实际包](https://github.com/TrillionniumFoundation/HeptaTrader/tree/226d17d7f108108274a2046961da5a3420edf9e4/docs/research/wsp_checkpoint_20261231_bd719/scorer3_wholeA_actual_v1)及整数独审已推：在列明假设下，32行中的31行不能翻转；这不是实际完整浮点后端的全域结论。Pocket已完成的直接编辑/BP对照仍是小幅Brier改善、命中9/32和ACT全0，尚未取得真实收益改善。
+
+[最新主干集成](LATEST_MAIN_INTEGRATION_20270101_ZH.md)已读取完整phase状态、HIA owner ABI与Trader PFT边界的新进展。12月9日论文所需4个官方MNIST原件哈希一致，当前源码数值适配正在实现；历史panel/config缺失与版本漂移保留。12月30日论文公开代码仍未发布。
+
+生产采用0、真实下单0、全部blocker尚未闭合。下面保留历史阶段原记录，其中当时的“未执行/待完成”不覆盖上述当前结果。
+
 ## 本轮实际推进（2027-01-01T10:27:58Z）
 
 SCAN 的8组全因子消融和两条Adam轨迹已实际完成并通过独立的保存证据复核。完整编辑2563/2568、E+B2044/2568、仅B600/2568；全部旧任务996/1000。八个Adam快照新任务均0/2568，但确实都改变257个参数。两方法的语法信息暴露及计算预算不同，结论限定于固定机制对照。完整50文件ZIP、源、63项实验交付及两轮审计见 [REPORT_ZH.md](weightcode_scan_factorial_adam_v1/REPORT_ZH.md)。

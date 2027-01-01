@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.weightcode.scan.exposure-source-review.v1",
+  "review_pass": true,
+  "scientific_execution_admitted": true,
+  "reviewer": "root",
+  "review_scope": "One fixed teacher-exposure mini-batch Adam experiment after full source and independent review, with official parent/forward primitives retained",
+  "execution_id": "wsp-bd719729-weightcode-scan-exposure-adam-once-v1",
+  "science_key": "wsp-bd719729-weightcode-scan-exposure-adam-once-v1",
+  "execution_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once",
+  "source_freeze_sha256": "3481281aa26a3cf2fe7b810c7018779f7adf27dbb59940365f7e6947538beb9b",
+  "input_freeze_sha256": "045daf1f47dc4de3463d6eaefe137ce3651b74c1fa436db814f7a4804737582f",
+  "independent_review_sha256": "7f7c2f4c04a5f8c023b706072ca363458ab131a0232d42279303820c2cd6df0d",
+  "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+  "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+  "forward_import_has_no_model_calls": true,
+  "parent_canonical_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "resources": {
+    "success_wall_s": 600,
+    "hard_wall_s": 604,
+    "provider_wall_s": 605,
+    "aggregate_cgroup_cpu_s": 2400,
+    "cpu_quota_cores": 4,
+    "physical_memory_max_bytes": 2147483648,
+    "program_address_space_bytes": 8589934592,
+    "numpy_threads": 4,
+    "worker_cpu_soft_hard_s": [
+      2400,
+      2401
+    ],
+    "supervisor_cpu_soft_hard_s": [
+      20,
+      21
+    ]
+  },
+  "program_behavior": {
+    "teacher_old_grammar_rows": 13203,
+    "teacher_jump_grammar_rows": 964,
+    "official_supervised_rows": 65,
+    "combined_fit_rows": 14232,
+    "adam_trajectories": 2,
+    "adam_snapshots": 8,
+    "numpy_forward_calls": 55,
+    "numpy_forward_rows": 49912,
+    "gradient_steps": 600,
+    "optimizer_steps": 600,
+    "mutable_coordinates": 257,
+    "minibatch_rows": 65,
+    "test_selected_winners": 0,
+    "new_LLM_calls": 0,
+    "old_grammar_teacher_calls": 13,
+    "jump_reference_teacher_calls": 1,
+    "parity_NumPy_calls": 1,
+    "test_arms": 10,
+    "test_NumPy_calls_per_arm": 4,
+    "new_test_rows_per_arm": 2568,
+    "old_test_rows_per_arm": 1000,
+    "numpy_internal_512_chunks_source_inferred": 109,
+    "training_Torch_forwards_observed_by_adapter": 600,
+    "checkpoint_loss_Torch_forwards_observed_by_adapter": 8,
+    "parity_Torch_forward_source_inferred": 1,
+    "total_Torch_model_forwards": 609,
+    "total_Torch_rows": 39585,
+    "gradient_mask_applications": 1800,
+    "gradient_diagnostic_vectors": 4,
+    "gradient_diagnostic_words": 1028,
+    "coordinate_archives": 8,
+    "prediction_archives": 1,
+    "total_NPZ_archives": 15,
+    "no_original_update_program_execution": true,
+    "official_SG_adam_checkpoints_not_called": true
+  },
+  "source_reviewed_members": [
+    {
+      "relative_path": "source/once_common.py",
+      "bytes": 11887,
+      "sha256": "2ab85a30f495ecac7c9ed4c26bace3db1bcc8dbefa8da53d99eae2dadb37edcd"
+    },
+    {
+      "relative_path": "source/run_once_supervisor.py",
+      "bytes": 17460,
+      "sha256": "9ff136d5f4f6e9392f433b7e34a0175b2e4f027336b89f0fb9d160630abc495f"
+    },
+    {
+      "relative_path": "source/scan_exposure_worker.py",
+      "bytes": 44589,
+      "sha256": "0b39fc0eab3d07bbe94189dcc3e0e2a5a6917a67af15ac381b17228ab61ffe15"
+    },
+    {
+      "relative_path": "PROTOCOL_ZH.md",
+      "bytes": 7312,
+      "sha256": "143f06aa70a46b2c5620f8db0a80c7f0a2a86d471d8c72fec9c1fb0d6f3f370b"
+    },
+    {
+      "relative_path": "INPUT_FREEZE.json",
+      "bytes": 111636,
+      "sha256": "045daf1f47dc4de3463d6eaefe137ce3651b74c1fa436db814f7a4804737582f"
+    },
+    {
+      "relative_path": "PREPARATION_COSTS.json",
+      "bytes": 1256,
+      "sha256": "08f236fa1bfb1c07bad136b6619c38767b359988c812b7c4d2264ab6e6d0a65d"
+    }
+  ],
+  "restrictions": {
+    "single_dispatch_authority": "root",
+    "automatic_retry": false,
+    "primary_reference": "adam_lr0.001_step300",
+    "all_eight_checkpoints_retained": true,
+    "parameter_coordinate_mask": 257,
+    "other_coordinates_bitwise_fixed": true,
+    "teacher_and_schedule_durable_before_fit": true,
+    "full_original_parameter_children_only_for_postfit_comparison": true,
+    "official_test_gold_constructed_after_both_fits_and_eight_durable_snapshots": true,
+    "training_or_selection_from_true_test_labels": false,
+    "new_LLM_calls": 0,
+    "production_adoption": false,
+    "fresh_Hepta_or_profit_conclusion": false,
+    "exact_information_or_compute_match_claimed": false
+  },
+  "accounting": {
+    "new_adapter_not_official_adam_checkpoints": true,
+    "original_65_gold_plus_14167_parent_pseudo_labels": true,
+    "training_steps_and_optimizer_updates_separately_observed": true,
+    "gradient_diagnostics_first_and_last_batch_from_existing_backwards": true,
+    "checkpoint_losses_current_minibatch_only": true,
+    "success_requires_authoritative_exit0_complete_and_durable": true,
+    "source_input_runtime_recheck_before_success": true,
+    "preparation_total_unmeasured": true,
+    "overlapping_timers_not_additive": true
+  },
+  "notes": [
+    "Root and independent reviewer read the frozen common, worker, supervisor, protocol and required original model/evidence primitives. The full 355 original payload descriptors are verified by the metadata stager and checked again by the worker/owner.",
+    "This post-publication experiment addresses the 65-row-only training exposure mismatch. It does not establish full information or compute equivalence to the direct centroid-and-margin program.",
+    "Fixed public benchmark inputs can overlap the teacher grammar; overlap is reported after fitting. No prospective unseen-data result is claimed.",
+    "Existing aggregate records have been seen. All two rates and eight dependent checkpoints are published without heldout winner selection.",
+    "SIGXCPU/ALRM/TERM/INT are masked only while registering the owned child; the child unblocks inherited signals, and cleanup uses WNOWAIT and pidfd where applicable."
+  ]
+}
