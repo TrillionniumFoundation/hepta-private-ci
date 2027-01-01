@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.canonical-generation-phase-root-review.v1",
+  "job_id": "1a2d20685d6-5600-139d",
+  "unique_cases": 1,
+  "original_retries": 1,
+  "exit_code": 100,
+  "original_deadline_seconds": 2,
+  "source_restoration_verified_in_original_receipt": true,
+  "original_junit_bytes": 14359,
+  "original_junit_sha256": "a37d4cd5fc9df89c5093831119b5a919df7a517c34c7e770e4c4a2aafbf7f2c2",
+  "analysis_sha256": "5981eb8015654cae16720746f6ba634ff99e0098536720b1581e6a6cffb0438d",
+  "attempts": [
+    {
+      "attempt": "initial",
+      "case_elapsed_seconds": "15.999",
+      "failure": "Error: agentd protocol error: agentd control read timed out",
+      "control_deadline_seconds": 2.002243853,
+      "prepare_seconds": 0.544716176,
+      "prompt_helper_seconds": 1.446801314,
+      "fixture_elapsed_at_prompt_compiled_seconds": 2.049505991,
+      "close_seconds": 0.00422353,
+      "fixture_thread": "ThreadId(15)",
+      "deadline_thread": "ThreadId(4)",
+      "count_samples": {
+        "capacity": 14,
+        "reserved": 6,
+        "retained_rows": 6,
+        "phase_wall_ns_sums": {
+          "host_verify_before": 351130130,
+          "worker_request": 468762006,
+          "host_verify_after": 473986763,
+          "response_validate": 552883
+        },
+        "sampled_total_ns": 1294457163,
+        "all_sampled_returned_ok": true,
+        "payload_lengths": [
+          51,
+          64,
+          51,
+          64,
+          277,
+          277
+        ]
+      }
+    },
+    {
+      "attempt": "retry",
+      "case_elapsed_seconds": "12.712",
+      "failure": "Error: agentd protocol error: agentd returned an invalid bounded response frame: reason=empty; bytes=0",
+      "control_deadline_seconds": 2.001200956,
+      "prepare_seconds": 0.551342896,
+      "prompt_helper_seconds": 1.757623929,
+      "fixture_elapsed_at_prompt_compiled_seconds": 2.363066173,
+      "close_seconds": 0.004234123,
+      "fixture_thread": "ThreadId(33)",
+      "deadline_thread": "ThreadId(3)",
+      "count_samples": {
+        "capacity": 14,
+        "reserved": 6,
+        "retained_rows": 6,
+        "phase_wall_ns_sums": {
+          "host_verify_before": 389427175,
+          "worker_request": 477991508,
+          "host_verify_after": 460682220,
+          "response_validate": 546170
+        },
+        "sampled_total_ns": 1328672472,
+        "all_sampled_returned_ok": true,
+        "payload_lengths": [
+          51,
+          64,
+          51,
+          64,
+          277,
+          277
+        ]
+      }
+    }
+  ],
+  "finding": "qualification-only provider constructs fixed Prompt registry material inside current request; actual control thread reaches its original deadline while blocking provider continues",
+  "production_provider_defect_established": false,
+  "current_objective_compile_may_be_cached_or_skipped": false,
+  "next_change": "move fixed-history setup to pre-request qualification, retain current Objective compilation, exact physical tokenizer count and every original assertion",
+  "rust_reruns_by_root": 0
+}
