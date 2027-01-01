@@ -38,12 +38,9 @@ pub(super) fn normalize(
     };
     let mut output = vec![0xa5; HEADER_BYTES + encoded_count * 8];
     let mut workspace = vec![0; encoded_count * 16];
-    let written = codex_utils_hia_native::knowledge_support_normalize(
-        &source,
-        &mut output,
-        &mut workspace,
-    )
-    .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
+    let written =
+        codex_utils_hia_native::knowledge_support_normalize(&source, &mut output, &mut workspace)
+            .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
     let reply = decode(&source, supports.len(), written, &output)?;
     if reply.status == 1 {
         return Err(KnowledgeGenerationErrorV2::SupportLimitExceeded);
@@ -63,8 +60,8 @@ fn encode(
     supports: &[KnowledgeSupportV2],
     action: u64,
 ) -> Result<Vec<u8>, KnowledgeGenerationErrorV2> {
-    let count = u64::try_from(supports.len())
-        .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
+    let count =
+        u64::try_from(supports.len()).map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
     let encoded_count = if supports.len() <= MAX_SUPPORTS_PER_RELATION_V2 {
         supports.len()
     } else {
@@ -100,11 +97,7 @@ fn encode(
             /* offset */ 208,
             support.valid_from_unix_seconds,
         );
-        put_option(
-            record,
-            /* offset */ 224,
-            support.valid_to_unix_seconds,
-        );
+        put_option(record, /* offset */ 224, support.valid_to_unix_seconds);
         put(record, /* offset */ 240, u64::from(support.tombstoned));
     }
     Ok(source)
@@ -183,8 +176,7 @@ fn decode(
     }
     let mut destinations = vec![usize::MAX; count];
     for (destination, bytes) in output[HEADER_BYTES..].chunks_exact(8).enumerate() {
-        let original =
-            usize::try_from(word(bytes, /* offset */ 0)).map_err(|_| boundary())?;
+        let original = usize::try_from(word(bytes, /* offset */ 0)).map_err(|_| boundary())?;
         let slot = destinations.get_mut(original).ok_or_else(boundary)?;
         if *slot != usize::MAX {
             return Err(boundary());

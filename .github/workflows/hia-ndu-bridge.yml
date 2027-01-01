@@ -184,19 +184,28 @@ jobs:
                           "codex-hepta-bellman-operator", "codex-hepta-neuron"):
               if "hia-native" not in features[package]:
                   raise ValueError("bridge omitted native owner feature: " + package)
+          # Owner hia-native features explicitly require the coefficient profile,
+          # multimodal affine, joint-action table and world-model probability modules.
           expected = {
-              "binary64-affine", "default", "hia-native", "memory-cell-q12",
-              "ndu-aggregation", "ndu-candidate-admission", "ndu-pareto",
-              "ndu-preference", "ndu-recursive", "ndu-scalarization",
-              "neuron-calibration", "neuron-calibration-profile", "neuron-f32-q24",
-              "neuron-f32le-q24", "neuron-interval-plan", "neuron-output-plan",
+              "binary64-affine", "default", "hia-native", "joint-action-table-owner",
+              "memory-cell-q12", "ndu-aggregation", "ndu-candidate-admission",
+              "ndu-coefficient-profile", "ndu-pareto", "ndu-preference",
+              "ndu-recursive", "ndu-scalarization", "neuron-calibration",
+              "neuron-calibration-profile", "neuron-f32-q24", "neuron-f32le-q24",
+              "neuron-interval-plan", "neuron-multimodal-affine", "neuron-output-plan",
               "neuron-plasticity", "neuron-runtime-config", "neuron-sparse",
               "neuron-temporal-credit", "neuron-temporal-trace", "neuron-tick-input",
               "numeric-rescale", "tabular-cell-bounds", "tabular-grid-lookup",
               "tabular-statistics", "types-fixed", "types-identity",
+              "world-model-probabilities",
           }
-          if features["codex-utils-hia-native"] != expected:
-              raise ValueError("bridge native module closure changed and requires review")
+          actual = features["codex-utils-hia-native"]
+          if actual != expected:
+              raise ValueError(
+                  "bridge native module closure changed and requires review: "
+                  + json.dumps({"missing": sorted(expected - actual),
+                                "unexpected": sorted(actual - expected)}, sort_keys=True)
+              )
           PY
       - name: Run real Rust protocol tests through just
         shell: bash

@@ -142,16 +142,12 @@ fn every_reply_byte_and_unused_output_tail_are_admitted_before_hashing() {
     let (specification, covariance, conversion) = fixture();
     let source = request(&specification, &covariance, &conversion);
     let mut output = [SENTINEL; REPLY_BYTES + GUARD_BYTES];
-    let written =
-        codex_utils_hia_native::ndu_coefficient_profile(&source, &mut output, &mut [])
-            .expect("actual HIA reply");
+    let written = codex_utils_hia_native::ndu_coefficient_profile(&source, &mut output, &mut [])
+        .expect("actual HIA reply");
     let payload = decode(&source, &output, written).expect("canonical reply");
-    let expected = super::super::admit_ndu_coefficient_profile_rust(
-        specification,
-        &covariance,
-        &conversion,
-    )
-    .expect("original admission");
+    let expected =
+        super::super::admit_ndu_coefficient_profile_rust(specification, &covariance, &conversion)
+            .expect("original admission");
     assert_eq!(Digest32::of_bytes(payload), expected.digest());
     for index in 0..output.len() {
         let mut changed = output;
@@ -189,11 +185,16 @@ fn native_failure_never_constructs_an_admitted_profile_or_uses_a_fallback() {
         assert_eq!(result, Err(NduCoefficientProfileError::NativeBoundary));
         assert_eq!(calls, 1);
     }
-    let result = admit_with(specification, &covariance, &conversion, |source, output, workspace| {
-        let written = codex_utils_hia_native::ndu_coefficient_profile(source, output, workspace)?;
-        output[PAYLOAD_AT] ^= 1;
-        Ok(written)
-    });
+    let result = admit_with(
+        specification,
+        &covariance,
+        &conversion,
+        |source, output, workspace| {
+            let written =
+                codex_utils_hia_native::ndu_coefficient_profile(source, output, workspace)?;
+            output[PAYLOAD_AT] ^= 1;
+            Ok(written)
+        },
+    );
     assert_eq!(result, Err(NduCoefficientProfileError::NativeBoundary));
 }
-

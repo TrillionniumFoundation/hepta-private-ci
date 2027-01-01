@@ -19,9 +19,14 @@ impl fmt::Display for KnowledgeSupportNormalizeAbiError {
         match self {
             Self::InvalidExtent => formatter.write_str("support-normalization extent is invalid"),
             Self::InvalidRequest => formatter.write_str("support-normalization frame is invalid"),
-            Self::InsufficientBuffer => formatter.write_str("support-normalization output is short"),
+            Self::InsufficientBuffer => {
+                formatter.write_str("support-normalization output is short")
+            }
             Self::InvalidResult(value) => {
-                write!(formatter, "support-normalization returned invalid status {value}")
+                write!(
+                    formatter,
+                    "support-normalization returned invalid status {value}"
+                )
             }
         }
     }
@@ -52,10 +57,10 @@ pub fn knowledge_support_normalize(
     {
         return Err(KnowledgeSupportNormalizeAbiError::InvalidExtent);
     }
-    let source_len =
-        u64::try_from(source.len()).map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
-    let output_len =
-        u64::try_from(output.len()).map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
+    let source_len = u64::try_from(source.len())
+        .map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
+    let output_len = u64::try_from(output.len())
+        .map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
     let workspace_len = u64::try_from(workspace.len())
         .map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
     // SAFETY: The three disjoint live borrows are retained for this fixed

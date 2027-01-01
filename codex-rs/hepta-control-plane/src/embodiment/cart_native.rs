@@ -2,6 +2,8 @@
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+use super::super::io::EmbodimentIoError;
+use super::super::io::TypedActuatorDispatchV1;
 use super::CartCommandV1;
 use super::CartControlMode;
 use super::CartControllerV1;
@@ -11,8 +13,6 @@ use super::CartSimulatorV1;
 use super::CartStateV1;
 use super::SyntheticCartObservationV1;
 use super::SyntheticCartPlant;
-use super::super::io::EmbodimentIoError;
-use super::super::io::TypedActuatorDispatchV1;
 
 #[path = "cart_native_transport.rs"]
 mod transport;
@@ -26,10 +26,7 @@ pub(super) fn validate_state(state: CartStateV1) -> Result<(), CartError> {
     packet.invoke()?.cart_result()
 }
 
-pub(super) fn new_plant(
-    state: CartStateV1,
-    profile: CartSensorProfileV1,
-) -> Result<(), CartError> {
+pub(super) fn new_plant(state: CartStateV1, profile: CartSensorProfileV1) -> Result<(), CartError> {
     let mut packet = Packet::new(Operation::NewPlant);
     packet.state(state);
     packet.profile(profile);
@@ -84,9 +81,18 @@ pub(super) fn command(
     let mut packet = Packet::new(Operation::Command);
     packet.profile(controller.profile);
     packet.sample(*sample);
-    packet.word(/*offset*/ 208, u64::from(controller.last_tick.is_some()));
-    packet.word(/*offset*/ 216, controller.last_tick.unwrap_or_default());
-    packet.word(/*offset*/ 224, u64::from(controller.last_now.is_some()));
+    packet.word(
+        /*offset*/ 208,
+        u64::from(controller.last_tick.is_some()),
+    );
+    packet.word(
+        /*offset*/ 216,
+        controller.last_tick.unwrap_or_default(),
+    );
+    packet.word(
+        /*offset*/ 224,
+        u64::from(controller.last_now.is_some()),
+    );
     packet.word(/*offset*/ 232, controller.last_now.unwrap_or_default());
     packet.word(/*offset*/ 240, u64::from(controller.stopped));
     packet.word(/*offset*/ 248, now_tick);
@@ -189,8 +195,14 @@ pub(crate) fn admit_io(
     let mut packet = Packet::new(Operation::NewIo);
     packet.profile_identity(profile);
     packet.sample_identity(sample);
-    packet.id(/*length_offset*/ 512, /*data_offset*/ 544, sensor_id)?;
-    packet.id(/*length_offset*/ 520, /*data_offset*/ 672, actuator_id)?;
+    packet.id(
+        /*length_offset*/ 512, /*data_offset*/ 544, sensor_id,
+    )?;
+    packet.id(
+        /*length_offset*/ 520,
+        /*data_offset*/ 672,
+        actuator_id,
+    )?;
     match packet.invoke()?.status {
         0 => Ok(()),
         9 => Err(EmbodimentIoError::SensorIdentityMismatch),
@@ -216,9 +228,20 @@ pub(crate) fn admit_dispatch(
     dispatch: &TypedActuatorDispatchV1,
 ) -> Result<(), EmbodimentIoError> {
     let mut packet = Packet::new(Operation::DispatchIo);
-    packet.id(/*length_offset*/ 520, /*data_offset*/ 672, actuator_id)?;
-    packet.id(/*length_offset*/ 528, /*data_offset*/ 800, &dispatch.actuator_id)?;
-    packet.word(/*offset*/ 536, u64::from(dispatch.authority.flags().wire_mask()));
+    packet.id(
+        /*length_offset*/ 520,
+        /*data_offset*/ 672,
+        actuator_id,
+    )?;
+    packet.id(
+        /*length_offset*/ 528,
+        /*data_offset*/ 800,
+        &dispatch.actuator_id,
+    )?;
+    packet.word(
+        /*offset*/ 536,
+        u64::from(dispatch.authority.flags().wire_mask()),
+    );
     match packet.invoke()?.status {
         0 => Ok(()),
         10 => Err(EmbodimentIoError::AuthorityNotDenied),

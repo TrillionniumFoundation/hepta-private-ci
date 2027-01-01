@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.gaussian-packed.allocator.progress.v1",
+  "observation_status": "formal_build_passed_scoped_tests_one_failure_lint_recovery_requires_new_source_bound_receipt",
+  "source": {
+    "repository_base": "e6d6f5762658bcf672ebe6f77546613b0cd2b2e8",
+    "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "HIA_source_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+    "new_lock_sha256": "d1a108039a9be5ca6c693a9abe12f7ad10ff41512789175165d342c38799fcf5",
+    "profile": "libc-calloc-free-v1",
+    "legacy_six_section_profile_changed": false
+  },
+  "production_build_r2": {
+    "outer_exit": 0,
+    "status": "complete_locked_production_build_passed",
+    "modules": 191,
+    "platform_components": 2,
+    "B1_B2_B3_identical_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "native_compiler_calls": 196,
+    "raw_ET_REL_bytes": 56152,
+    "raw_ET_REL_sha256": "629b8e55254cbf33852e3a38a8f7cefc2ad912143834355fc8dc25814304ea9b",
+    "named_ET_REL_sha256": "3f21344cdf8a4dbfa7ef551bce2e90fe6ff62cc651b69a7bbb157544a77df132",
+    "archive_sha256": "14e73d89eb9f6c2a75567c59a776c37362e3036166ce6bdb2fc5f5ec619c4d5b",
+    "allowed_undefined_symbols": [
+      "calloc",
+      "free"
+    ],
+    "owned_link_sha256": "ea61ddaa28d56b15a1a2478507a508815b8f67dd928347cca7bea240e617eb67",
+    "build_report_sha256": "a979275ea6b7294c5c6b4bd7f44a26e13be28e57b8ab54e57e513039d5c3835f",
+    "result_sha256": "febe54bffb88a123b5b6b958edc5efe2d9e44ebd092351dc0fa859de47a5a832",
+    "Gaussian_VM_calls": 0,
+    "Gaussian_native_calls": 0,
+    "business_owner_calls": 0
+  },
+  "scoped_rust_r0": {
+    "outer_exit": 1,
+    "test_command_exit": 100,
+    "tests_run": 530,
+    "passed": 529,
+    "failed": 1,
+    "nextest_skipped": 1,
+    "JUnit_cases": 530,
+    "JUnit_skipped": 0,
+    "retries": 0,
+    "test_reported_seconds": 34.029,
+    "command_elapsed_seconds": 58.864899764,
+    "failed_case": "gaussian_pairwise_native::tests::linked_native_input_numeric_and_terminal_rejections_preserve_output",
+    "failure_label": "numeric",
+    "JUnit_sha256": "e92dca9e957f11de6039596ed91e56d83463c9b72ea57d694255b90df4c9e5e7",
+    "stderr_sha256": "f2110b3325cd647735170540f4cd31eb12be48ba67ec1b0b98b1377353c73c32",
+    "full_suite_passed": false,
+    "ignored_case_name": "not yet resolved in this frozen observation"
+  },
+  "fixture_correction": {
+    "previous_packed_range": [
+      96,
+      104
+    ],
+    "corrected_packed_range": [
+      160,
+      168
+    ],
+    "reason": "Model starts at packed offset32. Model numeric p starts at128; packed96 is an opaque pin field, not the numeric domain under test.",
+    "production_parser_changed": false,
+    "assertion_weakened": false,
+    "corrected_test_sha256": "1af8653104dfb8a0100f0ccdc37e4b9977e9301f4f25a6f5b464ab2bf4d7d7d4"
+  },
+  "scoped_recovery_r1": {
+    "outer_exit": 1,
+    "scoped_fix_exit": 101,
+    "scoped_fix_seconds": 6.411061021997739,
+    "focused_tests_executed": 0,
+    "new_Gaussian_native_calls": 0,
+    "new_HIA_compilation_calls": 0,
+    "cause": "Clippy changed table % 8 == 0 to table.is_multiple_of(8). The original link's helper SHA check then rejected the modified source.",
+    "original_object_helper_sha256": "d2373f4ad0dec9fec767b243be02f70b1658de7c39653d3a4becaaef2e61791a",
+    "after_auto_fix_sha256": "3a36008fb4ff560c67ec6ef35b4cacae304d07979494a5c203260f1f1586d1de",
+    "failure_sha256": "e56a814ffb6cc8173f1b131928538b539110fb834ed07b5b54f661588fa9bc35",
+    "source_guard_relaxed": false
+  },
+  "revised_helpers": {
+    "status": "formatted_and_checked_new_formal_build_not_yet_started_at_this_observation",
+    "formatter_outer_exit": 0,
+    "automatic_fix_retained": true,
+    "expect_to_explicit_panic_changes": 13,
+    "admission_accepted_set_changed": false,
+    "source_snapshot_bytes": 453146,
+    "source_snapshot_sha256": "426e0f81b6e046ee920e43fe9767291dafd1bc5728b8e7e801291c373cca9206",
+    "build_helper_sha256": "e672b826587b2e61eddfd6a903809fb09cb7a36be3d04455e16b1bd7fcb769bb",
+    "object_helper_sha256": "5a9ff8718832c976f124daf6ca34affd29fd581a1e800bad11d63db3bc073be9"
+  },
+  "remaining": {
+    "new_helper_bound_formal_build": true,
+    "focused_rejection_recovery": true,
+    "current_main_three_way_integration": true,
+    "business_owner_and_journal_admission": true,
+    "allocation_failure_process_recovery": true
+  },
+  "scope": "Research ET_DYN results are not inherited. calloc returning NULL can trap via ud2; it is not a typed error with automatic rollback. The typed checkpoint and static ABI do not confer business observation or adoption authority."
+}

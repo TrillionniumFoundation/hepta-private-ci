@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.current84.gate-r1.public-result.v1",
+  "status": "rejected_before_test_execution",
+  "outer_exit_code": 1,
+  "elapsed_seconds_after_result_publication": 8.207477250136435,
+  "format_calls": 0,
+  "format_check_calls": 0,
+  "test_execution_calls": 0,
+  "executed_testcases": 0,
+  "source_changes": 0,
+  "failure": {
+    "stage": "retained_storage_before_test",
+    "cause": "Retained source-built target exceeds the envelope-specific32GiB monitored logical-size bound",
+    "user_or_platform_quota": false
+  },
+  "old_r0_evidence_guard_complete": true,
+  "original_source_unchanged": true,
+  "readonly_storage_observation": {
+    "cache_writes": 0,
+    "cargo_calls": 0,
+    "directories": {
+      "cargo_home": {
+        "allocated_bytes_unique_inode": 1281241088,
+        "categories": {
+          "(root)": {
+            "allocated_bytes_unique_inode": 200704,
+            "files": 3,
+            "logical_bytes": 200704
+          },
+          "git/CACHEDIR.TAG": {
+            "allocated_bytes_unique_inode": 4096,
+            "files": 1,
+            "logical_bytes": 177
+          },
+          "git/checkouts": {
+            "allocated_bytes_unique_inode": 65253376,
+            "files": 4903,
+            "logical_bytes": 50955605
+          },
+          "git/db": {
+            "allocated_bytes_unique_inode": 372736,
+            "files": 199,
+            "logical_bytes": 6724414
+          },
+          "registry/CACHEDIR.TAG": {
+            "allocated_bytes_unique_inode": 4096,
+            "files": 1,
+            "logical_bytes": 177
+          },
+          "registry/cache": {
+            "allocated_bytes_unique_inode": 219492352,
+            "files": 1211,
+            "logical_bytes": 217038477
+          },
+          "registry/index": {
+            "allocated_bytes_unique_inode": 94707712,
+            "files": 1542,
+            "logical_bytes": 91400778
+          },
+          "registry/src": {
+            "allocated_bytes_unique_inode": 901206016,
+            "files": 42681,
+            "logical_bytes": 794720270
+          }
+        },
+        "entries": 60610,
+        "filesystem_free_bytes": 198977753088,
+        "logical_bytes": 1161040602,
+        "regular_files": 50541,
+        "unique_regular_inodes": 50427
+      },
+      "target": {
+        "allocated_bytes_unique_inode": 40403533824,
+        "categories": {
+          "(root)": {
+            "allocated_bytes_unique_inode": 8192,
+            "files": 2,
+            "logical_bytes": 1866
+          },
+          "debug/.cargo-artifact-lock": {
+            "allocated_bytes_unique_inode": 0,
+            "files": 1,
+            "logical_bytes": 0
+          },
+          "debug/.cargo-build-lock": {
+            "allocated_bytes_unique_inode": 0,
+            "files": 1,
+            "logical_bytes": 0
+          },
+          "debug/.cargo-lock": {
+            "allocated_bytes_unique_inode": 0,
+            "files": 1,
+            "logical_bytes": 0
+          },
+          "debug/.fingerprint": {
+            "allocated_bytes_unique_inode": 30732288,
+            "files": 7299,
+            "logical_bytes": 2866710
+          },
+          "debug/build": {
+            "allocated_bytes_unique_inode": 337788928,
+            "files": 1801,
+            "logical_bytes": 333427055
+          },
+          "debug/codex": {
+            "allocated_bytes_unique_inode": 551346176,
+            "files": 1,
+            "logical_bytes": 551346072
+          },
+          "debug/codex-hepta-agentd": {
+            "allocated_bytes_unique_inode": 499920896,
+            "files": 1,
+            "logical_bytes": 499920000
+          },
+          "debug/codex.d": {
+            "allocated_bytes_unique_inode": 610304,
+            "files": 1,
+            "logical_bytes": 610255
+          },
+          "debug/deps": {
+            "allocated_bytes_unique_inode": 14057144320,
+            "files": 70945,
+            "logical_bytes": 19168880053
+          },
+          "debug/hepta-agentd-browser": {
+            "allocated_bytes_unique_inode": 40615936,
+            "files": 1,
+            "logical_bytes": 40614248
+          },
+          "debug/hepta-infer-worker": {
+            "allocated_bytes_unique_inode": 502521856,
+            "files": 1,
+            "logical_bytes": 502520320
+          },
+          "debug/hepta-infer-worker.d": {
+            "allocated_bytes_unique_inode": 585728,
+            "files": 1,
+            "logical_bytes": 585585
+          },
+          "debug/incremental": {
+            "allocated_bytes_unique_inode": 24382259200,
+            "files": 66007,
+            "logical_bytes": 24255117540
+          }
+        },
+        "entries": 149366,
+        "filesystem_free_bytes": 198976749568,
+        "logical_bytes": 45355889704,
+        "regular_files": 146063,
+        "unique_regular_inodes": 83783
+      }
+    },
+    "elapsed_seconds": 5.591621707892045,
+    "schema": "hepta.current84.retained-storage-readonly.v1",
+    "source_writes": 0
+  },
+  "proposed_r2_target_limit": {
+    "bytes": 48318382080,
+    "gib": 45,
+    "calculation": "ceil(measured logical bytes/GiB)+2GiB",
+    "remaining_logical_margin_bytes": 2962492376,
+    "free_disk_floor_gib": 80,
+    "cargo_home_limit_gib": 4,
+    "entry_limit": 500000,
+    "new_science_or_cargo_calls": 0
+  },
+  "r2_dispatches": 0
+}
