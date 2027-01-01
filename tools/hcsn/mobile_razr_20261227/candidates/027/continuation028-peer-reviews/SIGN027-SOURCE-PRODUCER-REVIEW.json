@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.sign027-independent-source-producer-review.v1",
+  "scope": "SOURCE_AND_ACTUAL_RECOVERY_PRODUCER_FIELDS_ONLY",
+  "signer": {
+    "bytes": 12157,
+    "sha256": "e98c03b02903d69136c4fae68fd39a4ab113ec4d7449f584db364b10aebc9b24"
+  },
+  "parent_signer": {
+    "bytes": 12157,
+    "sha256": "776d3534be8a35aff5aa83280c2eec88e79c7d17b4dbfa192e75f7cb00cece96"
+  },
+  "preparer": {
+    "bytes": 7925,
+    "sha256": "64ebf28982280b04e2afdf0b272b62b1781946639fcb90bad4d3fb8a2020121c"
+  },
+  "same_helper_functions": [
+    "need",
+    "sha",
+    "read_regular",
+    "fixed",
+    "ref",
+    "publish",
+    "inventory",
+    "credential_nodes",
+    "sandbox"
+  ],
+  "signer_changes": [
+    "026 to 027 product/output identities and diagnostic labels",
+    "apksigner sign and verify min SDK 30 to 31"
+  ],
+  "unchanged_guards": [
+    "fixed original certificate and key identity records",
+    "single signer invocation and exclusive execution intent",
+    "tool and evidence byte pins",
+    "network-unshared tool sandbox and credential environment handling",
+    "post-sign payload equality and standard certificate verification"
+  ],
+  "actual_build_and_audit_field_shape_matches": true,
+  "actual_recovery_field_predicates_verified": true,
+  "actual_recovery_inputs": [
+    {
+      "slot": "release-result",
+      "bytes": 5324,
+      "sha256": "6237228f9d39769148cbc2d48fa1b7d616ef30aa15c79d0477705dc823c784aa"
+    },
+    {
+      "slot": "release-state",
+      "bytes": 32377,
+      "sha256": "da38973bc7a954fce396a339ec073fc9687c8829325c0ae26b17e1ce5b8b66c2"
+    },
+    {
+      "slot": "runtime-config",
+      "bytes": 738,
+      "sha256": "245ecf3417354c9897823be950272e60e4b2129146a7c900d9116c2e1e9893d7"
+    }
+  ],
+  "prepare_import_does_not_call_signer_main": true,
+  "prepare_does_not_call_key_or_credential_helpers": true,
+  "prepare_evidence_values_are_fixed_reference_records": true,
+  "qualification_scope_explicitly_host_only": true,
+  "live_idle_and_installer_guards_not_replaced_by_historical_release": true,
+  "concrete_producer_interface_error_found": false,
+  "private_key_read": false,
+  "credential_source_read": false,
+  "executed_preparer": false,
+  "executed_signer": false,
+  "tests_rerun": false,
+  "phone_operations": 0
+}
