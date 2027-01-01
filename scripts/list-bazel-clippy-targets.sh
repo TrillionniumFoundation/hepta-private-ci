@@ -57,6 +57,17 @@ manual_rust_test_targets="$(
       -e "//codex-rs/hepta-memory-retrieval:hepta-memory-retrieval-hia-gnu-owner-tests-bin" || true
 )"
 
+# Explicit incompatible targets fail Bazel analysis on non-Linux hosts. Keep
+# both opt-in qualification targets in Linux lint, including local Linux runs.
+if [[ "${RUNNER_OS:-$(uname -s)}" != "Linux" ]]; then
+  manual_rust_test_targets="$(
+    printf '%s\n' "${manual_rust_test_targets}" |
+      grep -Fxv \
+        -e "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-crypto-migration-qualification-test" \
+        -e "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-synapse-qualification-test" || true
+  )"
+fi
+
 printf '%s\n' \
   "//codex-rs/..." \
   "-//codex-rs/v8-poc:all"

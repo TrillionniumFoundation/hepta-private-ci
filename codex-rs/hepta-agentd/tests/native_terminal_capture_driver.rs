@@ -22,7 +22,7 @@ type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_objective_product_evaluation.rs"]
 mod objective_evaluation;
 #[path = "support/native_objective_product_inputs.rs"]
@@ -36,9 +36,9 @@ mod objective_policy;
 #[path = "support/native_objective_product_source.rs"]
 mod objective_source;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 use host::DriverHost;
 use observer::Observer;
 use observer::ObserverMode;

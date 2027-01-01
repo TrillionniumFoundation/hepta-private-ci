@@ -8,11 +8,23 @@ publish = false
 [features]
 default = []
 qualification-failpoints = []
+crypto-migration-qualification = []
+synapse-sdk-qualification = []
 
 [lib]
 name = "codex_hepta_matrix_sdk"
 path = "src/lib.rs"
 doctest = false
+
+[[test]]
+name = "crypto_store_upgrade"
+path = "tests/crypto_store_upgrade.rs"
+required-features = ["crypto-migration-qualification"]
+
+[[test]]
+name = "synapse_sdk_upgrade"
+path = "tests/synapse_sdk_upgrade.rs"
+required-features = ["synapse-sdk-qualification"]
 
 [lints]
 workspace = true
@@ -30,7 +42,13 @@ tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "ti
 tokio-util = { workspace = true, features = ["rt"] }
 url = { workspace = true }
 
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
+
 [dev-dependencies]
+blake3 = "=1.8.7"
+matrix-sdk-crypto = { version = "=0.20.1", default-features = false }
+rusqlite = { version = "=0.41.1", default-features = false }
 ed25519-dalek = { workspace = true }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }

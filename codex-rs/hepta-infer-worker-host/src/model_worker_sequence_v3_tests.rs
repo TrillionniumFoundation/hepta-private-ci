@@ -1,4 +1,5 @@
 use super::*;
+use crate::tests::FixtureValue as _;
 
 use codex_hepta_infer_core::sequence_feature_v3::FeatureCoordinatesV3;
 use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
@@ -7,10 +8,10 @@ use codex_hepta_types::Generation;
 fn identity(modality: FeatureModalityV3) -> FeatureSequenceIdentityV3 {
     FeatureSequenceIdentityV3 {
         base: SharedFeatureIdentityV2 {
-            principal_id: StableId::new("principal:a").expect("principal"),
-            purpose_id: StableId::new("reasoning").expect("purpose"),
-            scope_id: StableId::new("scope:stem-research".to_owned()).expect("scope"),
-            generation: Generation::new(5).expect("generation"),
+            principal_id: StableId::new("principal:a").fixture_value("principal"),
+            purpose_id: StableId::new("reasoning").fixture_value("purpose"),
+            scope_id: StableId::new("scope:stem-research".to_owned()).fixture_value("scope"),
+            generation: Generation::new(5).fixture_value("generation"),
             authority_epoch: 3,
             encoder_digest: Digest32::of_bytes(b"real-frozen-encoder-contract"),
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -43,7 +44,7 @@ fn snapshot(
             Arc::from(mask),
             Arc::from(coords),
         )
-        .expect("immutable source"),
+        .fixture_value("immutable source"),
     )
 }
 
@@ -56,7 +57,7 @@ fn head(
     Arc::new(
         SequenceCellHeadV3::new(
             SequenceHeadBindingV3 {
-                cell_id: StableId::new(cell).expect("cell"),
+                cell_id: StableId::new(cell).fixture_value("cell"),
                 encoder_digest: id.base.encoder_digest,
                 tokenizer_digest: id.base.tokenizer_digest,
                 normalizer_digest: id.base.normalizer_digest,
@@ -74,7 +75,7 @@ fn head(
                 bias_q24: 0,
             },
         )
-        .expect("head"),
+        .fixture_value("head"),
     )
 }
 
@@ -116,8 +117,10 @@ fn one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authorit
     ];
     assert_eq!(heads[0].parameter_count(), 9);
     let original_count = Arc::strong_count(&sequence);
-    let one = evaluate_sequence_heads_v3(&fence(&sequence), &sequence, &heads).expect("batch");
-    let two = evaluate_sequence_heads_v3(&fence(&sequence), &sequence, &heads).expect("replay");
+    let one =
+        evaluate_sequence_heads_v3(&fence(&sequence), &sequence, &heads).fixture_value("batch");
+    let two =
+        evaluate_sequence_heads_v3(&fence(&sequence), &sequence, &heads).fixture_value("replay");
     assert_eq!(one, two);
     assert_eq!(one.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(one.cells.len(), 2);
@@ -144,8 +147,8 @@ fn reversing_two_facts_changes_a_causal_readout_not_just_its_digest() {
         SequenceAttentionPolicyV3::Causal,
         vec![Q24, 0],
     );
-    let first = evaluate_sequence_heads_v3(&fence(&a), &a, &[Arc::clone(&cell)]).expect("a");
-    let reversed = evaluate_sequence_heads_v3(&fence(&b), &b, &[cell]).expect("b");
+    let first = evaluate_sequence_heads_v3(&fence(&a), &a, &[Arc::clone(&cell)]).fixture_value("a");
+    let reversed = evaluate_sequence_heads_v3(&fence(&b), &b, &[cell]).fixture_value("b");
     assert_eq!(first.cells[0].score_q24, 10_485_760);
     assert_eq!(reversed.cells[0].score_q24, 5_592_405);
     assert_ne!(first.observation_digest, reversed.observation_digest);
@@ -168,8 +171,9 @@ fn masked_padding_never_adds_context_or_changes_the_numeric_readout() {
         vec![Q24, 0],
     );
     let before = evaluate_sequence_heads_v3(&fence(&original), &original, &[Arc::clone(&cell)])
-        .expect("original");
-    let after = evaluate_sequence_heads_v3(&fence(&padded), &padded, &[cell]).expect("padded");
+        .fixture_value("original");
+    let after =
+        evaluate_sequence_heads_v3(&fence(&padded), &padded, &[cell]).fixture_value("padded");
     assert_eq!(before.cells[0].score_q24, after.cells[0].score_q24);
     assert_eq!(before.attention_pairs, after.attention_pairs);
     assert_ne!(before.feature_content_digest, after.feature_content_digest);
@@ -199,9 +203,9 @@ fn patch_and_time_coordinates_change_relational_scores() {
     );
     let result_a =
         evaluate_sequence_heads_v3(&fence(&same_place), &same_place, &[Arc::clone(&image_head)])
-            .expect("nearby");
+            .fixture_value("nearby");
     let result_b = evaluate_sequence_heads_v3(&fence(&moved_patch), &moved_patch, &[image_head])
-        .expect("distant");
+        .fixture_value("distant");
     assert_eq!(result_a.attention_pairs, 4);
     assert_ne!(result_a.cells[0].score_q24, result_b.cells[0].score_q24);
 
@@ -226,8 +230,9 @@ fn patch_and_time_coordinates_change_relational_scores() {
         vec![Q24, 0],
     );
     let first = evaluate_sequence_heads_v3(&fence(&close), &close, &[Arc::clone(&audio_head)])
-        .expect("close");
-    let last = evaluate_sequence_heads_v3(&fence(&late), &late, &[audio_head]).expect("late");
+        .fixture_value("close");
+    let last =
+        evaluate_sequence_heads_v3(&fence(&late), &late, &[audio_head]).fixture_value("late");
     assert_ne!(first.cells[0].score_q24, last.cells[0].score_q24);
 }
 
@@ -250,7 +255,7 @@ fn stale_source_cross_principal_and_changed_full_input_are_rejected() {
     );
     request = fence(&sequence);
     request.expected_identity.base.principal_id =
-        StableId::new("principal:b").expect("other principal");
+        StableId::new("principal:b").fixture_value("other principal");
     assert_eq!(
         evaluate_sequence_heads_v3(&request, &sequence, &[Arc::clone(&cell)]),
         Err(SequenceReadErrorV3::InvalidFeatureIdentity),
@@ -299,7 +304,7 @@ fn invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed() {
     assert!(matches!(
         SequenceCellHeadV3::new(
             SequenceHeadBindingV3 {
-                cell_id: StableId::new("bad-cell").expect("cell"),
+                cell_id: StableId::new("bad-cell").fixture_value("cell"),
                 encoder_digest: id.base.encoder_digest,
                 tokenizer_digest: id.base.tokenizer_digest,
                 normalizer_digest: id.base.normalizer_digest,
@@ -365,7 +370,7 @@ fn extreme_q24_inputs_saturate_and_receipt_remains_deterministic() {
         SequenceAttentionPolicyV3::Causal,
         vec![Q24, 0],
     );
-    let report = evaluate_sequence_heads_v3(&fence(&seq), &seq, &[cell]).expect("bounded");
+    let report = evaluate_sequence_heads_v3(&fence(&seq), &seq, &[cell]).fixture_value("bounded");
     assert!(report.cells[0].score_q24.abs() <= Q24_BOUND);
     assert!(!report.observation_digest.is_zero());
     assert_eq!(report.attention_pairs, 3);
@@ -385,7 +390,7 @@ fn same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt() {
             Arc::from(vec![1_u8, 1]),
             Arc::from(vec![FeatureCoordinatesV3::default(); 2]),
         )
-        .expect("extended snapshot"),
+        .fixture_value("extended snapshot"),
     );
     assert_eq!(first.content_digest(), extended.content_digest());
     let cell = head(
@@ -395,8 +400,9 @@ fn same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt() {
         vec![Q24, 0],
     );
     let a = evaluate_sequence_heads_v3(&fence(&first), &first, &[Arc::clone(&cell)])
-        .expect("short-lived");
-    let b = evaluate_sequence_heads_v3(&fence(&extended), &extended, &[cell]).expect("extended");
+        .fixture_value("short-lived");
+    let b =
+        evaluate_sequence_heads_v3(&fence(&extended), &extended, &[cell]).fixture_value("extended");
     assert_eq!(a.cells, b.cells);
     assert_ne!(a.observation_digest, b.observation_digest);
 }

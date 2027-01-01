@@ -3,14 +3,24 @@ include!("../../../hia/cargo_fd_build.rs");
 include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
-fn main() {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     if std::env::var_os("CARGO_FEATURE_NEURON_PHASE_BELIEF").is_some() {
         link_native("neuron_phase_belief");
         // link_native has admitted and captured these exact archive bytes.
         let out =
-            std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
-        let archive = std::fs::read(out.join("libcodex_hia_neuron_phase_belief.a"))
-            .expect("read admitted Phase archive from Cargo output directory");
+            std::path::PathBuf::from(std::env::var_os("OUT_DIR").ok_or_else(|| {
+                std::io::Error::other("Cargo output directory OUT_DIR is not set")
+            })?);
+        let archive_path = out.join("libcodex_hia_neuron_phase_belief.a");
+        let archive = std::fs::read(&archive_path).map_err(|error| {
+            std::io::Error::new(
+                error.kind(),
+                format!(
+                    "read admitted Phase archive {}: {error}",
+                    archive_path.display()
+                ),
+            )
+        })?;
         println!(
             "cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}",
             hia_sha256(&archive)
@@ -446,4 +456,5 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_MEMORY_PROJECTION_DIGEST").is_some() {
         link_native("memory_projection_digest");
     }
+    Ok(())
 }

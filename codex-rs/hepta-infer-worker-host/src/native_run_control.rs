@@ -10,6 +10,7 @@ use tokio_util::sync::CancellationToken;
 use super::AppServerModelDriver;
 use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
+use super::NativeRunRequest;
 use super::NativeRunStatus;
 use super::Result;
 
@@ -163,11 +164,13 @@ impl AppServerModelDriver {
         match self
             .run_once(
                 control,
-                &request_id,
-                prompt,
-                context_query,
-                intelligence,
-                cancellation,
+                NativeRunRequest {
+                    request_id: &request_id,
+                    prompt,
+                    context_query,
+                    intelligence,
+                    cancellation,
+                },
                 &mut pending_capture,
             )
             .await

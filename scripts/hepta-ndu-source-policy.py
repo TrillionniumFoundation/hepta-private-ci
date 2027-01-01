@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +17,33 @@ ALLOWED = {
 
 
 def main() -> None:
+    try:
+        inventory = subprocess.run(
+            ["git", "ls-files", "--cached", "--full-name", "-z", "--", "codex-rs/"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(
+            "FAIL_NDU_LEGACY_CALLER_POLICY: cannot inventory tracked Rust sources"
+        ) from exc
+    tracked = {
+        Path(os.fsdecode(name))
+        for name in inventory.stdout.split(b"\0")
+        if name.endswith(b".rs")
+    }
+    if not tracked:
+        raise SystemExit(
+            "FAIL_NDU_LEGACY_CALLER_POLICY: no tracked Rust sources to scan"
+        )
+    missing = sorted(path for path in tracked if not (ROOT / path).is_file())
+    if missing:
+        raise SystemExit(
+            "FAIL_NDU_LEGACY_CALLER_POLICY: incomplete Rust checkout; missing "
+            + ", ".join(str(path) for path in missing[:10])
+            + f" ({len(missing)} total)"
+        )
     violations: list[str] = []
     for path in sorted((ROOT / "codex-rs").glob("**/*.rs")):
         rel = path.relative_to(ROOT)

@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31。既有 Mixed Rust 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；仓库树清单已续核至 `3b7267c608aaf59e5e042518d722d05b912b8384`，保留此前40条研究新增及PR8936合并后的31条净变更；后一组包括Cargo/Bazel锁、若干native adapter和CI。树清单核对不等于对并发改动逐项作语义验证，正在执行的门仍只赋予原冻结源码与锁资格，后续组合须保留并重新核对这些改动。此前`fa4b030e`的Phase HIA接入18个活动路径已作源码增量审阅，其新测试未由本审阅重跑。各研究、编译后端和调用结果分别保留自身资格。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
+日期按用户时区记为 2026-12-31。既有 Mixed Rust 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；主分支已复核到 `57c7b86a93a38bf70923f0cdc548aec957c2a6b6`，其中活动代码包括 `3b7267c608aaf59e5e042518d722d05b912b8384` 的主树增量，保留此前40条研究新增及PR8936合并后的31条净变更；后一组包括Cargo/Bazel锁、若干native adapter和CI。树清单核对不等于对并发改动逐项作语义验证，正在执行的门仍只赋予原冻结源码与锁资格，后续组合须保留并重新核对这些改动。此前`fa4b030e`的Phase HIA接入18个活动路径已作源码增量审阅，其新测试未由本审阅重跑。各研究、编译后端和调用结果分别保留自身资格。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。 发布前主线又合入 `3d7ef8c15f402afd165e5e231f5fb716ffed4c89`（PR8938），保留原 `57c7b86` 作为第一父提交。本次24路径仅发布研究材料，按该新主树追加并保留其他路径。三个既有研究索引已逐字核对与 `57c7b86` 相同；完整Cell研究子树也已检查新增路径碰撞。此次没有把新合并的Rust代码、依赖锁或CI变更视为已通过本轮固定源码测试，最新活动代码仍需自己的组合验证。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -87,6 +87,14 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 [门控参考](plasticity_gate_reference_r0/THEORY_AND_HIA_PLAN_ZH.md)实际10项汇总/120个精确条件律通过并独立静审。在p=1/4、q=2/5时，当前错误门把Brier平均梯度从+3/10变成−3/10；正概率加权恢复均值，但7/16的更新次数伴随更大方差，原步长会使风险变坏。减少更新次数不是净能耗或目标收益证明。最新Neuron、Nature、Neural Computation及ICML研究仅用于生成可检验机制，具体接线与原文范围见[研究增量](plasticity_gate_reference_r0/NEUROSCIENCE_UPDATE_20261231_ZH.md)。
 
 [纯先验迁移参考](prior_edit_state_reference_r0/THEORY_AND_HIA_MIGRATION_ZH.md)实际13项汇总、252完整joint迁移、248一步交换式通过；新状态逐项等于独立隐路径oracle和新模型重放，cursor不变。扩大支持、改动力学或零新证据必须另行重建或拒绝。它为Weight-Space编辑提供条件明确的状态迁移路线，未执行HIA或生产采用；有限节点精确性不自动扩展为任意连续先验和既有q33规则的资格。
+
+### 3.9 PRED解析eligibility与有界连续先验
+
+固定同一先验与动力学，下一观察NLL的prior-logit导数等于反馈前后的参数posterior差。两个可能观察的score可以由反馈前joint状态准备；真实反馈只选择对应分支。[实际参考](prior_score_eligibility_r0/THEORY_AND_HIA_ELIGIBILITY_ZH.md)10项汇总通过，63条历史、126个下一观察、504个独立导数分量一致。Q24独立RNE出现整数和−1的真实反例，保留该残差；posterior装成新prior再保留同历史会重复利用证据，in-sample证据上涨不构成独立收益。
+
+源码同时确认现有eligibility维度上限256，而Gaussian参数节点1089，不能直接逐节点接入。新的[连续四基密度参考](continuous_prior_mixture_r0/THEORY_AND_NATIVE_PRIOR_PLAN_ZH.md)用4混合权重/3自由度表示连续prior；127条历史的4064个统计量与独立路径积分相等，378个下一观察/1512个score分量及189个模型条件均值通过，11项汇总完成。四个混合posterior不能替代完整参数—隐状态joint。两项各执行一次，独立静审不重跑；HIA、训练和owner采用仍为0。
+
+当前已读Gaussian seed只乘两条一维权重数组。相关四分量prior具有可验证的非零p/h covariance，需新seed及明确形状版本，T64所列积分的统一充分节点数为34×33。较小首片只改变hazard的双分量连续prior，仍可分、33×33的理想次数界仍够；F64和原生资格必须另做。该分阶段路线保留原历史、模型身份与owner，不能通过重seed或修改reserved字段省略迁移。[完整原结果与协议](pred_prior_learning_r0/PRED_PRIOR_LEARNING_R0.zip)
 
 ## 4. 对框架的三项增量重构
 

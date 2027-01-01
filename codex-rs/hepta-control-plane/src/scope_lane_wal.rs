@@ -12,6 +12,7 @@ use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs::File;
+#[cfg(not(unix))]
 use std::fs::OpenOptions;
 use std::fs::TryLockError;
 use std::io::Read;
@@ -19,11 +20,25 @@ use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
 use std::path::Path;
+use std::path::PathBuf;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+#[cfg(unix)]
+use rustix::fs::Mode;
+#[cfg(unix)]
+use rustix::fs::OFlags;
+#[cfg(unix)]
+use rustix::fs::open;
+#[cfg(unix)]
+use rustix::fs::openat;
+
+#[path = "scope_lane_wal_fence.rs"]
+mod fence;
+
+use fence::verify_live_writer_path;
 
 const MAGIC: &[u8; 8] = b"HCSLWA01";
 const HEADER_BYTES: usize = MAGIC.len();
@@ -290,33 +305,35 @@ impl ScopeLaneWalV1 {
 /// every successful append reaches `sync_all` before the projection advances.
 pub struct ScopeLaneFileWalV1 {
     file: LockedFile,
+    path: PathBuf,
+    expected_len: u64,
     wal: ScopeLaneWalV1,
     poisoned: bool,
 }
 
 impl ScopeLaneFileWalV1 {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, ScopeLaneWalError> {
-        // Windows append-only handles cannot truncate incomplete tails.
-        // Use write access there; the exclusive lock and append_frame's seek
-        // preserve append order. Keep kernel append mode on other platforms.
-        let mut options = OpenOptions::new();
-        options.create(true).truncate(false).read(true);
-        #[cfg(windows)]
-        options.write(true);
-        #[cfg(not(windows))]
-        options.append(true);
-        // Never follow an attacker-swapped final component into an unrelated
-        // file. This is defense in depth: callers still must own a trusted
-        // parent directory and validate their run-root lineage.
+        let requested_path = path.as_ref();
+        let path = std::path::absolute(requested_path)?;
         #[cfg(unix)]
-        {
-            use std::os::unix::fs::OpenOptionsExt;
-            options.custom_flags(libc::O_NOFOLLOW);
-            options.mode(0o600);
-        }
-        let file = options
-            .open(path.as_ref())
-            .map_err(ScopeLaneWalError::from)?;
+        let (file, directory) = open_unix_wal(requested_path)?;
+        #[cfg(not(unix))]
+        let file = {
+            // Windows append-only handles cannot truncate incomplete tails.
+            // The exclusive lock and append_frame's seek preserve append order.
+            let mut options = OpenOptions::new();
+            options.create(true).truncate(false).read(true);
+            #[cfg(windows)]
+            {
+                use std::os::windows::fs::OpenOptionsExt;
+                options
+                    .write(true)
+                    .share_mode(fence::WINDOWS_WAL_SHARE_MODE);
+            }
+            #[cfg(not(windows))]
+            options.append(true);
+            options.open(&path)?
+        };
         let mut file = LockedFile::acquire(file)?;
         #[cfg(unix)]
         {
@@ -328,21 +345,23 @@ impl ScopeLaneFileWalV1 {
             }
         }
         let physical_len = file.0.metadata().map_err(ScopeLaneWalError::from)?.len();
+        verify_live_writer_path(&path, &file.0, physical_len)?;
         if physical_len == 0 {
+            // Persist the filename before the first header write. If directory
+            // sync fails, the next open can retry while the file is still empty.
+            #[cfg(unix)]
+            File::from(
+                openat(
+                    &directory,
+                    ".",
+                    OFlags::RDONLY | OFlags::DIRECTORY | OFlags::CLOEXEC,
+                    Mode::empty(),
+                )
+                .map_err(std::io::Error::from)?,
+            )
+            .sync_all()?;
             file.0.write_all(MAGIC).map_err(ScopeLaneWalError::from)?;
             file.0.sync_all().map_err(ScopeLaneWalError::from)?;
-            // Persist the filename itself, not merely its inode contents.
-            #[cfg(unix)]
-            {
-                let parent = path
-                    .as_ref()
-                    .parent()
-                    .filter(|parent| !parent.as_os_str().is_empty())
-                    .unwrap_or_else(|| Path::new("."));
-                File::open(parent)
-                    .and_then(|directory| directory.sync_all())
-                    .map_err(ScopeLaneWalError::from)?;
-            }
         } else {
             if physical_len < HEADER_BYTES as u64 {
                 return Err(ScopeLaneWalError::CorruptHeader);
@@ -363,6 +382,7 @@ impl ScopeLaneFileWalV1 {
         while offset < physical_len {
             let remaining = physical_len - offset;
             if remaining < 4 {
+                verify_live_writer_path(&path, &file.0, physical_len)?;
                 truncate_tail(&mut file.0, offset)?;
                 break;
             }
@@ -381,6 +401,7 @@ impl ScopeLaneFileWalV1 {
                 .and_then(|value| value.checked_add(32))
                 .ok_or(ScopeLaneWalError::FrameTooLarge)?;
             if remaining < frame_bytes {
+                verify_live_writer_path(&path, &file.0, physical_len)?;
                 truncate_tail(&mut file.0, offset)?;
                 break;
             }
@@ -419,8 +440,11 @@ impl ScopeLaneFileWalV1 {
         file.0
             .seek(SeekFrom::End(0))
             .map_err(ScopeLaneWalError::from)?;
+        verify_live_writer_path(&path, &file.0, offset)?;
         Ok(Self {
             file,
+            path,
+            expected_len: offset,
             wal,
             poisoned: false,
         })
@@ -438,22 +462,71 @@ impl ScopeLaneFileWalV1 {
         if self.poisoned {
             return Err(ScopeLaneWalError::Poisoned);
         }
+        if let Err(error) = verify_live_writer_path(&self.path, &self.file.0, self.expected_len) {
+            self.poisoned = true;
+            return Err(error);
+        }
         let (receipt, pending) = self.wal.prepare_append(&envelope)?;
         let Some(entry) = pending else {
             return Ok(receipt);
         };
         let body = encode_entry_body(&entry);
+        let expected_len = self
+            .expected_len
+            .checked_add(4 + body.len() as u64 + 32)
+            .ok_or(ScopeLaneWalError::FrameTooLarge)?;
         // If write/fsync fails, a partial physical frame may be present.
         // Poison this open handle until a fresh locked reopen repairs its tail.
         self.poisoned = true;
         append_frame(&mut self.file.0, &body)?;
+        // A lock follows its inode, not a pathname replaced during the write.
+        // Check the predicted frame length before advancing or acknowledging.
+        verify_live_writer_path(&self.path, &self.file.0, expected_len)?;
         let committed = self.wal.append(envelope)?;
         if committed != receipt {
             return Err(ScopeLaneWalError::CorruptEntryDigest);
         }
+        self.expected_len = expected_len;
         self.poisoned = false;
         Ok(receipt)
     }
+}
+
+#[cfg(unix)]
+fn open_unix_wal(path: &Path) -> std::io::Result<(File, std::os::fd::OwnedFd)> {
+    use std::os::unix::ffi::OsStrExt;
+
+    let filename = path
+        .as_os_str()
+        .as_bytes()
+        .rsplit(|byte| *byte == b'/')
+        .next()
+        .filter(|name| !matches!(*name, b"" | b"." | b".."))
+        .ok_or_else(|| std::io::Error::from(std::io::ErrorKind::InvalidInput))?;
+    let parent = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    #[cfg(any(target_os = "linux", target_os = "android"))]
+    let search = OFlags::PATH;
+    #[cfg(target_vendor = "apple")]
+    let search = OFlags::from_bits_retain(libc::O_SEARCH as u32);
+    #[cfg(not(any(target_os = "linux", target_os = "android", target_vendor = "apple")))]
+    let search = OFlags::RDONLY;
+    // Callers still own and validate the ancestor directory. Pin the parent
+    // so the WAL open and the first successful fsync use the same directory.
+    let directory = open(
+        parent,
+        search | OFlags::DIRECTORY | OFlags::CLOEXEC,
+        Mode::empty(),
+    )?;
+    let file = openat(
+        &directory,
+        std::ffi::OsStr::from_bytes(filename),
+        OFlags::RDWR | OFlags::APPEND | OFlags::CREATE | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+        Mode::from_raw_mode(0o600),
+    )?;
+    Ok((file.into(), directory))
 }
 
 struct LockedFile(File);

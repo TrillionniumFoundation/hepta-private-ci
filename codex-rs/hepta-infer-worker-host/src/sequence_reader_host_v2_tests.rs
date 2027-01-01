@@ -1,6 +1,7 @@
 //! Actual Unix cancellation/acquisition and the existing Q24 provider. All
 //! authority/source/reservation selections here are fixtures, not deployment.
 use super::*;
+use crate::tests::FixtureValue as _;
 #[path = "cell_sequence_bridge_tests.rs"]
 mod cell_bridge;
 use crate::NeuronFeatureAcquisitionFenceErrorV2;
@@ -53,7 +54,7 @@ fn metrics(host: &Host) -> issuer::Result<NeuronMetricsGroupCommitWriterV1> {
     Ok(NeuronMetricsGroupCommitWriterV1::open(
         file,
         host.context.scope_digest,
-        Generation::new(/*value*/ 1).expect("generation"),
+        Generation::new(/*value*/ 1).fixture_value("generation"),
     )?)
 }
 
@@ -63,7 +64,7 @@ fn open_host(
 ) -> issuer::Result<SequenceReaderHostV2> {
     Ok(authorizer.into_sequence_reader_host(
         host.context.worker_id.clone(),
-        Generation::new(/*value*/ 1).expect("generation"),
+        Generation::new(/*value*/ 1).fixture_value("generation"),
         host.context.scope_digest,
         metrics(host)?,
     )?)

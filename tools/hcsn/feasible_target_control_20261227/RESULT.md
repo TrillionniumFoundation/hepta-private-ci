@@ -3,7 +3,7 @@
 The sole prespecified execution completed with **24/24 procedural and numerical
 checks passing**. The six stored shared parameters, four free coordinates,
 two-dimensional inputs, 64 times and eight-update budget were unchanged from
-the parent configuration. No target or optimizer setting was retuned after the
+the parent configuration. No target or optimizer setting was tuned again after the
 outcome. The reviewed source files remain byte-identical to the 15 identities
 recorded in the result.
 

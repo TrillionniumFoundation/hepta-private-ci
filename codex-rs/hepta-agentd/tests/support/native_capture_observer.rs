@@ -20,7 +20,7 @@ use super::owners::digest;
 use super::owners::id;
 use super::owners::{self};
 
-pub(super) enum ObserverMode {
+pub enum ObserverMode {
     Censored,
     NeverReturns,
     /// Independent deterministic evaluation target for this test only. Physical
@@ -39,7 +39,7 @@ pub(super) enum ObserverMode {
     },
 }
 
-pub(super) struct Observer {
+pub struct Observer {
     signing: Arc<Signing>,
     mode: ObserverMode,
     pub entered: Notify,

@@ -11,6 +11,8 @@ use crate::receipt_store::persist_final_acceptance;
 use crate::receipt_store::signature_binding;
 use crate::receipt_store::validate_idempotent_replay;
 use crate::receipt_store::validate_receipt;
+#[cfg(windows)]
+use crate::test_support::TestMust;
 use crate::test_support::private_tempdir;
 use crate::trust::VerifiedSignature;
 
@@ -364,4 +366,21 @@ fn challenge(evidence: &EvidenceBinding, operator: &OperatorBinding) -> Acceptan
         scope: ACCEPTANCE_SCOPE.to_string(),
         signature_algorithm: SIGNATURE_ALGORITHM.to_string(),
     }
+}
+
+#[cfg(windows)]
+#[test]
+fn windows_sidecar_lock_is_exclusive_until_owner_drop() {
+    let temporary = private_tempdir("Windows sidecar owner lock");
+    let root = temporary
+        .path()
+        .canonicalize()
+        .must("canonical sidecar root");
+    let first = crate::durable::lock_sidecar(&root).must("initial exclusive lock");
+    assert!(
+        crate::durable::lock_sidecar(&root).is_err(),
+        "another handle must not enter the same sidecar writer"
+    );
+    drop(first);
+    crate::durable::lock_sidecar(&root).must("previous owner release must unlock");
 }

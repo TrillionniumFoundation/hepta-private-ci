@@ -1,0 +1,76 @@
+name: Hepta Supervisor P0 Cross-Platform Restart Qualification
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-supervisor/**"
+      - ".github/workflows/hepta-supervisor-p0-crossplatform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-linux-restart:
+    name: Restart and signed recovery (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - ubuntu-24.04
+    defaults:
+      run:
+        working-directory: codex-rs
+        shell: bash
+    steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
+
+      - name: Checkout exact PR head without write credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Install pinned Rust and canonical components
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: rustfmt, clippy
+      - name: Install pinned nextest
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest@0.9.103
+      - name: Verify exact source and locked Cargo graph
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          cargo metadata --locked --no-deps --format-version 1 > /dev/null
+      - name: Verify full-workspace canonical Rust format on Linux
+        if: runner.os == 'Linux'
+        run: cargo fmt --all -- --check
+      - name: Verify Supervisor canonical Rust format on Windows
+        if: runner.os == 'Windows'
+        # Keep the owner scope below the Windows command-line length limit.
+        # Linux independently checks the complete workspace above.
+        run: cargo fmt -p codex-hepta-supervisor -- --check
+      - name: Execute restart budget, repeated recovery and signed intent recovery
+        run: >-
+          just test --locked -p codex-hepta-supervisor
+          --test restart_budget --test restart_budget_recovery
+          --test signed_intent_recovery
+          --no-tests=fail --retries 0 --no-capture
+      - name: Strict Supervisor Clippy
+        run: cargo clippy --locked -p codex-hepta-supervisor --all-targets -- -D warnings

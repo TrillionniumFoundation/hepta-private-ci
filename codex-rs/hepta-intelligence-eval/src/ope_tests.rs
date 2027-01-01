@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::fmt::Debug;
 
 fn must<T, E: Debug>(result: Result<T, E>) -> T {
@@ -248,8 +249,8 @@ fn maximum_ess_requires_equal_original_propensity_ratios() {
     for row in &mut rows {
         row.actions[0].behavior_probability = must(ProbabilityQ32::from_raw(unit - 1));
         row.actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(unit - 2));
-        row.actions[1].behavior_probability = must(ProbabilityQ32::from_raw(1));
-        row.actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(2));
+        row.actions[1].behavior_probability = must(ProbabilityQ32::from_raw(/*raw*/ 1));
+        row.actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(/*raw*/ 2));
     }
     assert_eq!(
         must(estimate_ope(&plan, &rows)).effective_sample_size,
@@ -260,8 +261,8 @@ fn maximum_ess_requires_equal_original_propensity_ratios() {
     // and (S - 3)/(S - 2) are not equal, so the exact ESS is below four.
     rows[0].actions[0].behavior_probability = must(ProbabilityQ32::from_raw(unit - 2));
     rows[0].actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(unit - 3));
-    rows[0].actions[1].behavior_probability = must(ProbabilityQ32::from_raw(2));
-    rows[0].actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(3));
+    rows[0].actions[1].behavior_probability = must(ProbabilityQ32::from_raw(/*raw*/ 2));
+    rows[0].actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(/*raw*/ 3));
     assert_eq!(
         estimate_ope(&plan, &rows),
         Err(OpeError::InsufficientSupport)

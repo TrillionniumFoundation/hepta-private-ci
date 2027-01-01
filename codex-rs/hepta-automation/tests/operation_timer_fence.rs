@@ -19,6 +19,7 @@ use codex_hepta_operations::DestinationApplyDisposition;
 use codex_hepta_paths::HeptaAgentLayout;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Generation;
+use pretty_assertions::assert_eq;
 
 struct Fixture {
     _directory: tempfile::TempDir,
