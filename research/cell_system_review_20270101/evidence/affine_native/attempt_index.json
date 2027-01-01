@@ -1,0 +1,71 @@
+{
+  "attempts": [
+    {
+      "local_raw_receipt_available": false,
+      "name": "full-workload-inline",
+      "original_request_key": "cell-e6465d-affine-workload-v1",
+      "reason": "773026 B exceeds inline 65536 B contract",
+      "retained_evidence": "original conversation tool response and README diagnostic; no artifact created",
+      "status": "rejected"
+    },
+    {
+      "local_raw_receipt_available": false,
+      "name": "full-workload-path",
+      "original_request_key": "cell-e6465d-affine-workload-path-v1",
+      "reason": "HIA_ADMISSION_REFUSED: HIA capture path is outside its fixed worker and artifact policy",
+      "retained_evidence": "original conversation tool response and README diagnostic; no intake-policy change",
+      "status": "rejected"
+    },
+    {
+      "evidence": "hia_tool_receipts.json#follow4_0",
+      "name": "HIA-encoding-context-v1",
+      "reason": "E_HIA_BUDGET: context total wall budget has expired",
+      "status": "rejected"
+    },
+    {
+      "evidence": "cloud_tool_observations.json#root_info0",
+      "name": "Colab-v1",
+      "reason": "argparse rejected extra code.py argument before scientific computation",
+      "status": "failed"
+    },
+    {
+      "evidence": "cloud_tool_observations.json#cloud_v2_execute_full",
+      "name": "Colab-v2",
+      "reason": "COLAB_RUNTIME_NOT_TASK_OWNED",
+      "status": "rejected"
+    },
+    {
+      "evidence": "cloud_tool_observations.json#artifact_ready3",
+      "name": "Colab-v3-cli-first",
+      "reason": "execute did not accept --json; no cloud submission from this invocation",
+      "status": "rejected"
+    },
+    {
+      "evidence": "cloud_tool_observations.json#encoding_v2_start3",
+      "name": "cloud-result-read-process",
+      "reason": "INVALID_ARGUMENT on process API; complete artifact then read via h_view and exact SHA reconstructed",
+      "status": "rejected"
+    },
+    {
+      "name": "canonical-workload-public-copy-first",
+      "reason": "text patch added a newline; removed the added byte and matched frozen workload SHA; no numeric rerun",
+      "status": "local_integrity_check_failed_then_corrected"
+    },
+    {
+      "evidence": "native_full136_result.json",
+      "name": "native136",
+      "status": "passed"
+    },
+    {
+      "evidence": "canonical32_evaluation.json",
+      "name": "canonical32",
+      "status": "unchanged"
+    },
+    {
+      "evidence": "evidence_index.json#cloud_final_readback",
+      "name": "Colab-v3-compute",
+      "status": "succeeded_and_owned_resources_released"
+    }
+  ],
+  "schema": "hepta.cell.affine-attempt-index.v1"
+}

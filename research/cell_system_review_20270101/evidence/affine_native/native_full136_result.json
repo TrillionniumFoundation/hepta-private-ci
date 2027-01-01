@@ -1,0 +1,86 @@
+{
+  "child_result": {
+    "after_identities": {
+      "expected": "7e5cac30490c75087e2c3a61b08ba4fcfa8d9c0ca2f4565a20c2671a258fd79f",
+      "harness": "01de437226d1401223fd1af9441a1b61ead02f6873e8d3680c8ff1b15541106d",
+      "native": "11f6ebf4f8d7feca737e7e01cf07d0c81afff3a642cf900f5e102de4a95c9cba",
+      "oracle": "7caf627432f3be3d4db687e530049783d4b574a82f26680626041b0c5f082470",
+      "source": "dd5ea84872edd38ec646112694f108b8de7dc36a71163e46edf69d1c2fcce148",
+      "workload": "de96fca7c219d1dea88d3d683644ad3ffcfba9cf727a16e46af54e339ad3a0fd"
+    },
+    "all_input_refinement_proved": false,
+    "candidate_adopted": false,
+    "canonical_hia_evaluate": false,
+    "elapsed_seconds_including_snapshot_io": 0.041249010999308666,
+    "failures": [],
+    "identities": {
+      "expected": "7e5cac30490c75087e2c3a61b08ba4fcfa8d9c0ca2f4565a20c2671a258fd79f",
+      "harness": "01de437226d1401223fd1af9441a1b61ead02f6873e8d3680c8ff1b15541106d",
+      "native": "11f6ebf4f8d7feca737e7e01cf07d0c81afff3a642cf900f5e102de4a95c9cba",
+      "oracle": "7caf627432f3be3d4db687e530049783d4b574a82f26680626041b0c5f082470",
+      "source": "dd5ea84872edd38ec646112694f108b8de7dc36a71163e46edf69d1c2fcce148",
+      "workload": "de96fca7c219d1dea88d3d683644ad3ffcfba9cf727a16e46af54e339ad3a0fd"
+    },
+    "input_identities_unchanged": true,
+    "native_attempts": 136,
+    "native_passed": 136,
+    "native_symbol": "f0",
+    "observed_zero_extended_returns": 136,
+    "passed": true,
+    "performance_benefit_measured": false,
+    "product_qualification": false,
+    "raw_u64_return_counts": {
+      "32": 69,
+      "4294967294": 16,
+      "4294967295": 51
+    },
+    "resource_limits": {
+      "address_space_bytes": 536870912,
+      "core_dump_bytes": 0,
+      "cpu_seconds": 30,
+      "output_file_bytes": 33554432
+    },
+    "runtime": {
+      "byteorder": "little",
+      "machine": "x86_64",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "pointer_bits": 64,
+      "python": "3.12.16"
+    },
+    "schema": "hepta.cell.affine-independent-native.v1",
+    "semantic_reply_status_counts": {
+      "0": 63,
+      "1": 6
+    },
+    "transcript_bytes": 2385100,
+    "transcript_sha256": "3f1caed12310acd67e10f14cee47879a184908454dbc7e72597e0d681989f6a5",
+    "upper_return_bits_are_abi_obligation": false
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "<TASK_REPOSITORY>/research/cell_system_review_20270101/evidence/affine_native/run_native_audit.py",
+    "--child",
+    "--native",
+    "<NATIVE_ARTIFACT_PATH>",
+    "--native-sha256",
+    "11f6ebf4f8d7feca737e7e01cf07d0c81afff3a642cf900f5e102de4a95c9cba",
+    "--workload",
+    "<TASK_WORKSPACE>/affine_workload/workload.json",
+    "--expected",
+    "<TASK_WORKSPACE>/affine_workload/expected.json",
+    "--source",
+    "<TASK_REPOSITORY>/hia/neuron_multimodal_affine.hepta",
+    "--report-dir",
+    "<NATIVE_RUN_DIR>"
+  ],
+  "compressed_transcript_sha256": "28e4285dac7df438c420e977b8bbbfa01b51884097a50704848a9cfe35a6faa7",
+  "elapsed_seconds": 0.17569823400117457,
+  "passed": true,
+  "returncode": 0,
+  "schema": "hepta.cell.affine-native-supervision.v1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "931d7d7df262220ac9993f4f881b93214596d8796ce86dd3fab4ba37ea04a2dd",
+  "timed_out": false
+}

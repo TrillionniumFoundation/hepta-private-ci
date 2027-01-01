@@ -1,0 +1,285 @@
+--- a/source/serial_wire_v1.js
++++ b/source/serial_wire_v1.js
+@@ -96,9 +96,16 @@
+   }
+   function parse(raw) {
+     need(object(raw) && raw.isError !== true, "MCP_ERROR");
++    if (raw.structuredContent !== undefined && raw.structuredContent !== null) {
++      need(object(raw.structuredContent), "MCP_STRUCTURED_OBJECT");
++      return raw.structuredContent;
++    }
+-    if (raw.structuredContent !== undefined) return raw.structuredContent;
+     need(Array.isArray(raw.content), "MCP_CONTENT");
++    const parts = raw.content.filter(x => object(x) && x.type === "text");
++    need(parts.length > 0 && parts.every(x => typeof x.text === "string"), "MCP_TEXT_CONTENT");
++    const value = JSON.parse(parts.map(x => x.text).join("\n"));
++    need(object(value), "MCP_OBJECT");
++    return value;
+-    return JSON.parse(raw.content.filter(x => x.type === "text").map(x => x.text).join("\n"));
+   }
+   function named(x) {
+     need(object(x) && typeof x.id === "string" && NAME.test(x.id) && typeof x.sha256 === "string" && HASH.test(x.sha256), "NAMED_ID");
+--- a/source/serial_journal_v1.js
++++ b/source/serial_journal_v1.js
+@@ -106,8 +106,23 @@
+   async function raw(kind, value, force = false) {
+     const key = keep("raw_" + state.journal.raw_records, value);
+     state.journal.raw_records++;
++    let privateReceipt;
++    try {
++      W.need(state.journal.private_records.length < B.private_retention.records, "PRIVATE_RECORD_CAP");
++      const original = JSON.stringify(value), bytes = W.utf8(original);
++      W.need(bytes.length <= B.private_retention.single_bytes, "PRIVATE_SINGLE_CAP");
++      W.need(state.journal.private_bytes + bytes.length <= B.private_retention.data_bytes, "PRIVATE_TOTAL_CAP");
++      const serializedKey = prefix + "private_raw_" + (state.journal.raw_records - 1);
++      privateReceipt = {sequence: state.journal.raw_records - 1, kind, raw_cache_key: key,
++        serialized_cache_key: serializedKey, offset: state.journal.private_bytes,
++        bytes: bytes.length, sha256: W.sha256(bytes)};
++      store(serializedKey, original);
++      state.journal.private_records.push(privateReceipt);
++      state.journal.private_bytes += bytes.length;
++    } catch (primary) { state.journal.private_incomplete = true; throw primary; }
+     const copy = W.publicCopy(value);
++    await append(kind, {raw_cache_key: key, private_original: privateReceipt,
++      raw_public_value: copy.value, redactions: copy.redactions}, force);
+-    await append(kind, {raw_cache_key: key, raw_public_value: copy.value, redactions: copy.redactions}, force);
+     return key;
+   }
+   function first(error, where) {
+@@ -125,6 +140,30 @@
+     try { keep("state", state); } catch (_) { state.state_cache_lost = true; }
+   }
+   async function finish(report) {
++    const c = state.counters, expected = c.effect_attempts + c.artifact_read_attempts +
++      c.effect_terminal_recovery_attempts + c.read_terminal_recovery_attempts +
++      c.process_wait_attempts + c.process_read_attempts;
++    const covered = !state.journal.private_incomplete &&
++      state.journal.private_records.length === state.journal.raw_records &&
++      state.journal.raw_records === expected;
++    const manifest = {schema: "hepta.hia-renderer.private-original-manifest.v1", run_id: B.run_id,
++      encoding: "UTF-8 JSON.stringify of each complete Journal.raw value; no field redaction",
++      layout: "concatenate records in sequence; split bytes at chunk_bytes; offsets refer to this concatenation",
++      limits: B.private_retention, records: state.journal.private_records,
++      data_bytes: state.journal.private_bytes, expected_response_attempts: expected,
++      all_attempts_have_registered_response: covered, collection_deadline_ms: state.clock.collection_deadline_ms,
++      cache_is_persistent_delivery: false, Library_complete: false};
++    const privateText = JSON.stringify(manifest, null, 2) + "\n", privateBytes = W.utf8(privateText);
++    W.need(privateBytes.length <= B.private_retention.manifest_bytes, "PRIVATE_MANIFEST_CAP");
++    W.need(state.journal.private_bytes + privateBytes.length + B.private_retention.delivery_receipt_bytes <= B.private_retention.total_bytes, "PRIVATE_SET_CAP");
++    W.need(Math.ceil(state.journal.private_bytes / B.private_retention.chunk_bytes) + 2 <= B.private_retention.files, "PRIVATE_FILE_CAP");
++    const privateKey = keep("private_manifest", privateText);
++    report.private_originals = {manifest_cache_key: privateKey, bytes: privateBytes.length,
++      sha256: W.sha256(privateBytes), data_bytes: state.journal.private_bytes,
++      registered_records: state.journal.private_records.length, all_attempts_have_registered_response: covered,
++      collection_deadline_ms: state.clock.collection_deadline_ms, included_in_public_union: false,
++      Library_complete: false, cache_is_persistent_delivery: false};
++    if (state.primary === null) W.need(covered, "PRIVATE_RESPONSE_COVERAGE");
+     await flush();
+     report.raw_frames.flushed_bytes = state.journal.flushed_bytes;
+     report.raw_frames.complete = state.journal.flushed_bytes === state.journal.serialized_bytes;
+--- a/source/serial_window_v1.js
++++ b/source/serial_window_v1.js
+@@ -1,7 +1,7 @@
+ async function hiaRendererSerialWindowV1(B) {
+   const W = hiaSerialWireV1();
+   W.need(B.schema === "hepta.hia-renderer.serial-window-binding.v1" &&
++    B.run_id === "ndu-hia-renderer12-ca8ebade3ce1-v3-serial2", "FROZEN_BINDING");
+-    B.run_id === "ndu-hia-renderer12-ca8ebade3ce1-v3-serial1", "FROZEN_BINDING");
+   W.need(load(B.cache_prefix + "submitted") === undefined, "SERIAL_WINDOW_ALREADY_ATTEMPTED");
+   const t0 = Date.now();
+   W.need(Number.isSafeInteger(t0), "CLOCK_TYPE");
+@@ -14,7 +14,8 @@
+       artifact_read_attempts: 0, read_terminal_recovery_attempts: 0,
+       process_wait_attempts: 0, process_read_attempts: 0,
+       git_create_attempts: 0, git_readback_attempts: 0},
++    journal: {frames: 0, raw_records: 0, serialized_bytes: 0, flushed_bytes: 0, blobs: [], unverified_blob: null,
++      private_records: [], private_bytes: 0, private_incomplete: false},
+-    journal: {frames: 0, raw_records: 0, serialized_bytes: 0, flushed_bytes: 0, blobs: [], unverified_blob: null},
+     calls: [], results: {}, artifacts: [], collected_artifact_bytes: 0,
+     primary: null, secondary: [], secondary_lost: 0, postcheck_binding: null,
+     scientific_pass: false, independent_postcheck_executed: false, Library_complete: false
+@@ -117,7 +118,7 @@
+     original_window_retained: B.prior, old_actual_counts: B.prior_actual_counts,
+     clock: state.clock, new_actual_tool_attempts: state.counters, calls: state.calls, results: state.results,
+     artifacts: state.artifacts, collected_artifact_bytes: state.collected_artifact_bytes,
++    raw_frames: {schema: "ordered public-projection NDJSON frames, exact concatenation in blob order", ...state.journal},
+-    raw_frames: {schema: "ordered NDJSON frames, exact concatenation in blob order", ...state.journal},
+     first_failure: state.primary, secondary_failures: state.secondary, secondary_lost: state.secondary_lost,
+     failure_retention_gaps: {primary_cache: state.primary_cache_lost === true,
+       primary_diagnostic: state.primary_diagnostic_lost === true, state_cache: state.state_cache_lost === true},
+@@ -143,7 +144,8 @@
+   const outcome = {run_id: B.run_id, complete_git_carrier: receipt,
+     status: state.primary === null ? provisional.status : "PRESERVED_PREFIX_NOT_SCIENTIFIC_PASS",
+     first_failure: state.primary, scientific_pass: false, independent_postcheck_executed: false,
++    Library_complete: false, private_originals_complete: false,
++    private_originals: provisional.private_originals ?? null, original_job_ids: state.calls.filter(row => row.changing && row.operation).map(row => row.operation),
+-    Library_complete: false, original_job_ids: state.calls.filter(row => row.changing && row.operation).map(row => row.operation),
+     original_read_jobs: state.calls.filter(row => !row.changing && row.operation).length,
+     actual_tool_attempts: state.counters, collection_deadline_ms: state.clock.collection_deadline_ms};
+   try { J.keep("outcome", outcome); }
+--- a/SERIAL_BINDING_V1_TO_V2.json
++++ b/SERIAL_BINDING_V1_TO_V2.json
+@@ -1,9 +1,9 @@
+ {
+   "schema": "hepta.hia-renderer.serial-window-binding.v1",
++  "run_id": "ndu-hia-renderer12-ca8ebade3ce1-v3-serial2",
+-  "run_id": "ndu-hia-renderer12-ca8ebade3ce1-v3-serial1",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
++  "request_prefix": "ndu-hia-renderer12-ca8ebade3ce1-v3-serial2",
++  "cache_prefix": "runtime_hia_renderer12_v3_serial2_",
+-  "request_prefix": "ndu-hia-renderer12-ca8ebade3ce1-v3-serial1",
+-  "cache_prefix": "runtime_hia_renderer12_v3_serial1_",
+   "host": "x230",
+   "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+   "profiles": {
+@@ -69,8 +69,8 @@
+   },
+   "core_sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+   "old_context": {
++    "id": "ctx-a34f54ad04d44f638c9874ff76514ddd",
++    "sha256": "99b7e7ae3762b6709d9b45708836999cdafc4441c942c2865f7d8c5184164ba1"
+-    "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+-    "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+   },
+   "old_candidate": {
+     "id": "a-33fa5cd289c5422d886b8af634f2e704",
+@@ -102,7 +102,71 @@
+     "original_expanded_bytes": 3488452,
+     "old_science_deadline_elapsed": true,
+     "old_emit": 0,
++    "old_evaluate": 0,
++    "serial1": {
++      "run_id": "ndu-hia-renderer12-ca8ebade3ce1-v3-serial1",
++      "source_packet": "d19b2cdd0148d211e7f3ce43b56fa2f2d415a24d",
++      "source_generation": "f7cf7a6fdd5b57720114e3c2be0a2f8fc79967751177942498e478772dab57aa",
++      "failure_carrier": "c6bb53a8f0da00a77e7a2b72e6a15302cba96264",
++      "public_wait": "718b38beaf6ef40a18735ee5bb3653a275beade8",
++      "original_job_readback": "e0a34eb3674e80a15477267140c4ffb4aea5a222",
++      "original_operation": {
++        "host": "x230",
++        "job_id": "1a2d096d654-5600-5c",
++        "request_sha256": "1759b4021502b3ab3e75650d80b3048cc26420bba526956b5a75a895ba964ff0"
++      },
++      "context": {
++        "id": "ctx-a34f54ad04d44f638c9874ff76514ddd",
++        "sha256": "99b7e7ae3762b6709d9b45708836999cdafc4441c942c2865f7d8c5184164ba1"
++      },
++      "window_closed_by_parser_failure": true,
++      "science_clock_not_reused": true,
++      "worker_context_completed": true,
++      "context_is_execution_authority": false,
++      "resource_reservation_held": false,
++      "initial_effect_attempts": 1,
++      "recorded_tool_attempts_at_failed_carrier": {
++        "effect_attempts": 1,
++        "effect_terminal_recovery_attempts": 0,
++        "artifact_read_attempts": 0,
++        "read_terminal_recovery_attempts": 0,
++        "process_wait_attempts": 1,
++        "process_read_attempts": 0,
++        "git_create_attempts": 4,
++        "git_readback_attempts": 4
++      },
++      "later_original_job_read_attempts": 1,
++      "candidate": 0,
++      "core_verify": 0,
++      "emit": 0,
++      "evaluate": 0,
++      "VM": 0,
++      "native": 0,
++      "postcheck": 0,
++      "adopt": 0,
++      "scientific_pass": false
++    },
++    "original_prefix_context": {
++      "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
++      "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
++    },
++    "prior_actual_counts_before_serial1": {
++      "prepare_calls": 1,
++      "oracle_calls": 12,
++      "oracle_round_words": 19520,
++      "oracle_domain_checks": 48800,
++      "oracle_search_comparisons": 585424,
++      "h_artifact": 4,
++      "context": 1,
++      "candidate": 1,
++      "core_verify": 1,
++      "emit": 0,
++      "evaluate": 0,
++      "VM": 0,
++      "native": 0,
++      "postcheck": 0,
++      "adopt": 0
++    }
+-    "old_evaluate": 0
+   },
+   "prior_actual_counts": {
+     "prepare_calls": 1,
+@@ -111,7 +175,7 @@
+     "oracle_domain_checks": 48800,
+     "oracle_search_comparisons": 585424,
+     "h_artifact": 4,
++    "context": 2,
+-    "context": 1,
+     "candidate": 1,
+     "core_verify": 1,
+     "emit": 0,
+@@ -177,7 +241,10 @@
+     "collection_does_not_extend_science": true,
+     "original_checker_unchanged": true,
+     "old_CLOCK_immutable": true,
++    "full_native_raw_output_available": false,
++    "mcp_structured_content_requires_nonnull_object": true,
++    "mcp_text_fallback_requires_object": true,
++    "new_run_is_not_serial1_retry": true
+-    "full_native_raw_output_available": false
+   },
+   "installed_scope": {
+     "catalog_complete_input_schemas": 9,
+@@ -191,5 +258,45 @@
+     "checked_release_available": false,
+     "whole_native_delivery_qualified": false,
+     "independent_buffer_native_refinement": "unsupported"
++  },
++  "history_retention": {
++    "serial1_public_safe_control_refs": [
++      "c6bb53a8f0da00a77e7a2b72e6a15302cba96264",
++      "718b38beaf6ef40a18735ee5bb3653a275beade8",
++      "e0a34eb3674e80a15477267140c4ffb4aea5a222"
++    ],
++    "serial1_private_first_responses": "retain separately through Runtime existing raw caller originals; public nonce-redacted copies are not replacements",
++    "serial1_cache_prefix": "runtime_hia_renderer12_v3_serial1_",
++    "serial1_added_to_current_union": false,
++    "current_union_exact_scope": "original prepare 115 members plus serial2 execution sources and bounded PUBLIC-projection NDJSON/carrier only",
++    "whole_history_combined_capacity_proved": false,
++    "private_history_complete_library_delivery_inferred": false,
++    "old_bytes_deleted_or_refunded": false,
++    "serial2_private_set_in_current_union": false,
++    "serial2_private_set_cap": {
++      "bytes": 67108864,
++      "files": 64
++    },
++    "serial2_two_sets_hard_cap_sum": {
++      "bytes": 134217728,
++      "files": 320
++    },
++    "serial2_private_cached_is_library_delivered": false
++  },
++  "private_retention": {
++    "schema": "hepta.hia-renderer.private-retention-limits.v1",
++    "records": 6154,
++    "single_bytes": 8388608,
++    "data_bytes": 62914560,
++    "manifest_bytes": 3145728,
++    "chunk_bytes": 1048576,
++    "files": 64,
++    "total_bytes": 67108864,
++    "included_in_public_union": false,
++    "window": "same collection_deadline_ms; no new clock",
++    "destination": "Runtime private Library originals; no launch_nonce in Git",
++    "completion_requires": "actual complete Library receipts, byte/hash/offset reconciliation, original deadline",
++    "delivery_receipt_bytes": 1048576,
++    "layout": "up to 60 one-MiB data chunks plus bounded manifest and actual delivery receipt; at most 62 normal files"
+   }
+ }

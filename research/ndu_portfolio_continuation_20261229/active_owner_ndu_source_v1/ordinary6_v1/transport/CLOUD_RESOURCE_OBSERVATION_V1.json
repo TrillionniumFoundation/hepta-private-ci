@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.active455.current-cloud-route-observation.v1",
+  "invocation": "edd4461acfb36d3e11b74b7a1ad666be8ed0a590",
+  "installed_identity": {
+    "path": "/home/qian-qi/.hepta-compute-releases/0.1.2-20261109-allocation-evidence-v1/hepta_compute.py",
+    "bytes": 71368,
+    "sha256": "e54d1078ae64dec2cf1337c4bca52d7904eb37004f2450a3128a12936691b1ca",
+    "version": "66306:42086429:71368:1794248794334415901:1794248794336374965",
+    "parser_lines": [
+      1173,
+      1224
+    ],
+    "evaluate_lines": [
+      466,
+      545
+    ]
+  },
+  "authority": {
+    "at_unix_ms": 1798801057654,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2d0e58f88-5600-486",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3477,
+        "stored": 3477
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"ok\": true, \"result\": {\"schema\": \"hepta-compute-evaluation-v1\", \"observed_at\": \"2027-01-01T10:57:37.591461+00:00\", \"elapsed_seconds\": 21.906, \"candidates\": [{\"provider\": \"kaggle\", \"account\": \"qiqian\", \"observed_at\": \"2027-01-01T10:57:15.686051+00:00\", \"authenticated\": false, \"ready\": false, \"blockers\": [\"HTTP_ERROR\", \"ACCOUNT_RESERVED\"], \"resource\": {\"accelerator\": \"cpu\"}, \"completed_at\": \"2027-01-01T10:57:19.559407+00:00\", \"reservation\": {\"provider\": \"kaggle\", \"account\": \"qiqian\", \"request_id\": \"theta-clock-99458750af60-20261214\", \"state\": \"RECONCILIATION_REQUIRED\"}}, {\"provider\": \"kaggle\", \"account\": \"sunfo\", \"observed_at\": \"2027-01-01T10:57:15.686322+00:00\", \"authenticated\": false, \"ready\": false, \"blockers\": [\"HTTP_ERROR\", \"ACCOUNT_RESERVED\"], \"resource\": {\"accelerator\": \"cpu\"}, \"completed_at\": \"2027-01-01T10:57:20.439400+00:00\", \"reservation\": {\"provider\": \"kaggle\", \"account\": \"sunfo\", \"request_id\": \"nho-20261214-adam-confirm-c-v1\", \"state\": \"RECONCILIATION_REQUIRED\"}}, {\"provider\": \"kaggle\", \"account\": \"tomas\", \"observed_at\": \"2027-01-01T10:57:15.686584+00:00\", \"authenticated\": false, \"ready\": false, \"blockers\": [\"HTTP_ERROR\", \"ACCOUNT_RESERVED\"], \"resource\": {\"accelerator\": \"cpu\"}, \"completed_at\": \"2027-01-01T10:57:20.561240+00:00\", \"reservation\": {\"provider\": \"kaggle\", \"account\": \"tomas\", \"request_id\": \"dqn-reaudit-walsh-tail-0104c9-v2\", \"state\": \"RECONCILIATION_REQUIRED\"}}, {\"provider\": \"colab\", \"account\": \"qiqian\", \"observed_at\": \"2027-01-01T10:57:15.687376+00:00\", \"authenticated\": true, \"ready\": false, \"blockers\": [\"ACCOUNT_RESERVED\"], \"resource\": {\"accelerator\": \"cpu\", \"eligible\": true, \"eligibility_evidence\": \"public_runtime_specs_eligible_true\"}, \"account_identity_sha256\": \"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\", \"active_runtime_count\": 0, \"profile_binding_ready\": true, \"allocation_blockers\": [], \"completed_at\": \"2027-01-01T10:57:32.332401+00:00\", \"reservation\": {\"provider\": \"colab\", \"account\": \"qiqian\", \"request_id\": \"ndu-owned-generation8-282018-colab-qiqian-v1\", \"state\": \"RECONCILIATION_REQUIRED\"}}, {\"provider\": \"colab\", \"account\": \"sunfo\", \"observed_at\": \"2027-01-01T10:57:15.688092+00:00\", \"authenticated\": true, \"ready\": false, \"blockers\": [\"ACCOUNT_RESERVED\"], \"resource\": {\"accelerator\": \"cpu\", \"eligible\": true, \"eligibility_evidence\": \"public_runtime_specs_eligible_true\"}, \"account_identity_sha256\": \"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\", \"active_runtime_count\": 0, \"profile_binding_ready\": true, \"allocation_blockers\": [], \"completed_at\": \"2027-01-01T10:57:37.447282+00:00\", \"reservation\": {\"provider\": \"colab\", \"account\": \"sunfo\", \"request_id\": \"hcsn-f7fe-arbitrary-prior-colab-v3\", \"state\": \"RECONCILIATION_REQUIRED\"}}, {\"provider\": \"colab\", \"account\": \"tomas\", \"observed_at\": \"2027-01-01T10:57:15.688999+00:00\", \"authenticated\": true, \"ready\": false, \"blockers\": [\"ACCOUNT_RESERVED\"], \"resource\": {\"accelerator\": \"cpu\", \"eligible\": true, \"eligibility_evidence\": \"public_runtime_specs_eligible_true\"}, \"account_identity_sha256\": \"b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0\", \"active_runtime_count\": 0, \"profile_binding_ready\": true, \"allocation_blockers\": [], \"completed_at\": \"2027-01-01T10:57:34.257136+00:00\", \"reservation\": {\"provider\": \"colab\", \"account\": \"tomas\", \"request_id\": \"pon1098-r14-history-forward-01\", \"state\": \"RECONCILIATION_REQUIRED\"}}], \"quota_is_allocation_guarantee\": false, \"automatic_account_rotation\": false}}\n",
+  "stdout_identity": {
+    "bytes": 3477,
+    "sha256": "d4e8901ef36891cc758d41669b203b4ae91c73a58a6c21f7ed57616b853b3bb3",
+    "git_blob": "4b1c51e68e14d5d5a6252dcf209f964508ebf051",
+    "lines": 1
+  },
+  "stderr": "",
+  "all_configured_candidates_not_ready": true,
+  "decision": "Use current local stdlib ordinary route. Colab CPU authentication/eligibility/profile are available, but all three accounts are reserved by other unresolved task records. Kaggle reports HTTP_ERROR plus reservations. No resource takeover, cancellation, allocation, provider execution or account rotation was attempted.",
+  "router_local_metadata_may_write": true,
+  "tests": 0,
+  "models": 0,
+  "provider_plan": 0,
+  "provider_execute": 0
+}
