@@ -1,0 +1,229 @@
+{
+  "schema": "hepta.moment-ci-read-only-tool-observations.v1",
+  "record_kind": "reserialized_tool_responses_not_raw_HTTP",
+  "observations": [
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/rulesets?includes_parents=true",
+      "tool_result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "content": "[]",
+            "title": "rulesets",
+            "modified_date": null,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/rulesets?includes_parents=true",
+            "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/rulesets?includes_parents=true",
+            "display_title": "rulesets",
+            "structuredContent": {
+              "title": "rulesets",
+              "content": "[]",
+              "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/rulesets?includes_parents=true"
+            }
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches/main/protection",
+      "tool_result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"403\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"403\"}",
+            "error_code": "FORBIDDEN",
+            "error_data": {
+              "message": "Resource not accessible by integration",
+              "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+              "status": "403"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/permissions",
+      "tool_result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+            }
+          ],
+          "structuredContent": {
+            "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "blocking_workflow": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "content": "{\"id\":336746106,\"node_id\":\"W_kwDOTrgxoM4UElZ6\",\"name\":\"blocking-ci\",\"path\":\".github/workflows/blocking-ci.yml\",\"state\":\"active\",\"created_at\":\"2026-08-18T02:37:56.000-04:00\",\"updated_at\":\"2026-08-18T02:37:56.000-04:00\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/336746106\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/blob/main/.github/workflows/blocking-ci.yml\",\"badge_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/workflows/blocking-ci/badge.svg\"}",
+        "title": "blocking-ci.yml",
+        "modified_date": null,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/blocking-ci.yml",
+        "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/blocking-ci.yml",
+        "display_title": "blocking-ci.yml",
+        "structuredContent": {
+          "title": "blocking-ci.yml",
+          "content": "{\"id\":336746106,\"node_id\":\"W_kwDOTrgxoM4UElZ6\",\"name\":\"blocking-ci\",\"path\":\".github/workflows/blocking-ci.yml\",\"state\":\"active\",\"created_at\":\"2026-08-18T02:37:56.000-04:00\",\"updated_at\":\"2026-08-18T02:37:56.000-04:00\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/336746106\",\"html_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/blob/main/.github/workflows/blocking-ci.yml\",\"badge_url\":\"https://github.com/TrillionniumFoundation/hepta-private-ci/workflows/blocking-ci/badge.svg\"}",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/workflows/blocking-ci.yml"
+        }
+      },
+      "isError": false
+    }
+  },
+  "tool_contracts": [
+    {
+      "name": "mcp__codex_apps__github_create_commit",
+      "description": "Create a commit pointing to tree_sha with one or more parents. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_commit(args: {\n  // Additional ordered commit parent SHAs. Defaults to no additional parents.\n  additional_parent_shas?: Array<string> | null;\n  // Commit message to use for the new commit.\n  message: string;\n  // Parent commit SHA for the new commit.\n  parent_sha: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Tree SHA to point the new commit at.\n  tree_sha: string;\n}): Promise<CallToolResult<{\n  // SHA of the created Git object.\n  sha: string;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_create_file",
+      "description": "Create a new UTF-8 text file through GitHub's contents API. To make the first commit in an empty repository, omit branch. Returns only the resulting commit SHA, not GitHub's full content/commit payload. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_file(args: {\n  // Optional existing branch for the new file. Omit to use the default branch. To target a new named branch, call create_branch first.\n  branch?: string | null;\n  // Complete UTF-8 text contents to write. This wrapper base64-encodes the text for GitHub's contents API.\n  content: string;\n  // Commit message for the new file.\n  message: string;\n  // New file path within the repository. The path must not already exist on the target branch. To replace an existing file, call fetch_file first and pass its current blob SHA to update_file.\n  path: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n}): Promise<CallToolResult<{\n  // SHA of the commit that changed the file.\n  commit_sha: string;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_create_tree",
+      "description": "Create a tree object in the repository from the given elements. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_create_tree(args: {\n  // Optional base tree SHA to build on. Leave null to create from scratch.\n  base_tree_sha?: string | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Tree entries to include in the new tree object.\n  tree_elements: Array<{ [key: string]: unknown; }>;\n}): Promise<CallToolResult<{\n  // SHA of the created Git object.\n  sha: string;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_download_workflow_artifact",
+      "description": "Download a GitHub Actions workflow artifact ZIP archive. GitHub serves this endpoint through a temporary redirect; the underlying client follows that redirect before returning a reusable file reference for the ZIP bytes. Docs: https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_download_workflow_artifact(args: {\n  // GitHub Actions workflow artifact ID.\n  artifact_id: number;\n  // Optional ZIP file name for the returned file reference.\n  file_name?: string | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // GitHub Actions workflow artifact ID.\n  artifact_id: number;\n  // Materialized artifact ZIP file name.\n  file_name: string;\n  // File reference for the downloaded GitHub Actions artifact ZIP.\n  file_uri: { download_url: string; file_id: string; file_name?: string | null; mime_type?: string | null; };\n  // MIME type for the materialized artifact ZIP.\n  mime_type: string;\n  structuredContent: { [key: string]: unknown | null; };\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_fetch",
+      "description": "Fetch approved public GitHub repository resources and repository files. Supports repositories, repository label lists, directories, code and issue search, and blob or raw file URLs. Pull requests, issues, commits, branches, workflow runs, releases, Git data, commit statuses, and rulesets include their collections and subresources via GET only, including branch-protection and ruleset reads. Fetch an individual workflow to check whether it is enabled. List a repository's Actions artifacts across workflow runs, with sizes and expiration dates. The active connection's repository permissions still apply. Managed GitHub App installation connections exclude administration access, so they cannot read branch-protection endpoints that require that permission. Unlisted API endpoints and non-public-GitHub hosts are rejected. Sensitive endpoint families, such as user, organization, and secrets APIs, are not supported. Contents URLs without a ref use the repository's default branch. JSON responses are returned unchanged; oversized or non-UTF-8 responses are rejected, so binary downloads are not supported. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch(args: {\n  // Approved public GitHub repository, file, directory, issue, pull request, commit, branch, blob, README, workflow run, release, Git data, commit status, ruleset, code-search, or issue-search URL. Includes collections and subresources of pull requests, issues, commits, branches, workflow runs, releases, Git data, statuses, and rulesets. List repository labels at https://api.github.com/repos/owner/repo/labels or Actions artifacts at https://api.github.com/repos/owner/repo/actions/artifacts with page and per_page for pagination. Read a workflow by ID or filename, for example https://api.github.com/repos/owner/repo/actions/workflows/ci.yml. Responses must contain UTF-8 text. Supports github.com, GitHub REST API (api.github.com), and raw.githubusercontent.com URLs. Examples: https://github.com/owner/repo/blob/main/README.md, https://api.github.com/repos/owner/repo/contents/README.md, and https://raw.githubusercontent.com/owner/repo/main/README.md. A blob URL with a line anchor like #L42 or #L42-L50 returns only the selected lines. Remove the anchor to read the whole file. Contents URLs without a ref use the repository's default branch.\n  url: string;\n}): Promise<CallToolResult<{\n  // Fetched document or page content.\n  content: string;\n  display_title: string | null;\n  display_url: string | null;\n  // Last modified timestamp for the fetched content, when available.\n  modified_date?: string | null;\n  structuredContent: { [key: string]: unknown; };\n  // Title inferred for the fetched content.\n  title?: string | null;\n  // Canonical GitHub URL for the fetched content.\n  url?: string | null;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_get_repo",
+      "description": "Retrieve metadata for a GitHub repository. You must populate exactly one of `repository_full_name`, `repository_id`, or `repository_url`: - `repository_full_name`: `owner/name`, such as `octocat/Hello-World`. Maps to GitHub REST `owner` and `repo` path parameters. - `repository_id`: numeric GitHub repository ID, such as `1296269`. - `repository_url`: repository URL or nested repository URL, such as a PR, issue, branch, file, REST API, GitHub Enterprise Server `/api/v3`, or GHE.com API URL. GitHub REST repository docs: https://docs.github.com/en/rest/repos/repos#get-a-repository GitHub Enterprise Server REST docs: https://docs.github.com/en/enterprise-server@latest/rest/using-the-rest-api/getting-started-with-the-rest-api GHE.com API host docs: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency#api-access. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_get_repo(args: {\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name?: string | null;\n  // Numeric GitHub repository ID, such as `1296269`. Use this only when the stable repository `id` from a GitHub repository object is available: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_id?: number | null;\n  // GitHub repository URL, or a nested repository URL such as a pull request, issue, branch, or file URL. Examples: `https://github.com/octocat/Hello-World/pull/123`, `https://api.github.com/repos/octocat/Hello-World`, `https://github.example.com/api/v3/repos/octo/repo`. Supports GitHub Enterprise Server custom hostnames and GHE.com API hosts. Docs: https://docs.github.com/en/rest/repos/repos#get-a-repository and https://docs.github.com/en/enterprise-server@latest/rest/using-the-rest-api/getting-started-with-the-rest-api and https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency#api-access\n  repository_url?: string | null;\n}): Promise<CallToolResult<{ allow_auto_merge: boolean | null; allow_merge_commit: boolean | null; allow_rebase_merge: boolean | null; allow_squash_merge: boolean | null; allow_update_branch: boolean | null; archived?: boolean | null; clone_url: string; default_branch: string; git_commits_url: string; git_refs_url: string; git_url: string; id: string; is_code_search_indexed?: boolean | null; master_branch: string | null; name: string; owner: { avatar_url: string; id: number; login: string; type: string; url: string; }; permissions: { admin: boolean; maintain: boolean; pull: boolean; push: boolean; triage: boolean; }; repository_full_name: string; size: number; visibility: string; }>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_get_repo_collaborator_permission",
+      "description": "Return the collaborator permission level for a user on a repository. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_get_repo_collaborator_permission(args: {\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // GitHub username to check against the repository.\n  username: string;\n}): Promise<CallToolResult<{\n  // Repository permission level for the requested collaborator.\n  permission?: string | null;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_update_file",
+      "description": "Replace a UTF-8 text file through GitHub's contents API. Returns the resulting commit SHA and content blob SHA. Use `content_sha` for a subsequent sequential update. Do not run update/delete writes for the same path in parallel. Docs: https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28#create-or-update-file-contents. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_file(args: {\n  // Optional branch to update. Leave null to use the default branch.\n  branch?: string | null;\n  // Complete replacement UTF-8 text contents. This wrapper base64-encodes the text for GitHub's contents API.\n  content: string;\n  // Commit message for the file update.\n  message: string;\n  // Path for the existing file within the repository.\n  path: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Current blob SHA of the file being updated, usually from `fetch_file`.\n  sha: string;\n}): Promise<CallToolResult<{\n  // SHA of the commit that changed the file.\n  commit_sha: string;\n  // New blob SHA to use for the next update or deletion.\n  content_sha: string;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_update_ref",
+      "description": "Move a branch ref to a commit, rejecting a mismatched expected_sha. Inspect the new branch head before retrying a rejected lease. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_update_ref(args: {\n  // Branch name to create or update.\n  branch_name: string;\n  // Expected branch head SHA; combine with force=true for force-with-lease.\n  expected_sha?: string | null;\n  // Force the ref update even if it is not a fast-forward.\n  force?: boolean;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // Commit SHA.\n  sha: string;\n}): Promise<CallToolResult<{\n  // Whether the operation succeeded.\n  success: boolean;\n}>>; };\n```"
+    }
+  ],
+  "workflow_tools": [
+    {
+      "name": "mcp__codex_apps__github_download_workflow_artifact",
+      "description": "Download a GitHub Actions workflow artifact ZIP archive. GitHub serves this endpoint through a temporary redirect; the underlying client follows that redirect before returning a reusable file reference for the ZIP bytes. Docs: https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_download_workflow_artifact(args: {\n  // GitHub Actions workflow artifact ID.\n  artifact_id: number;\n  // Optional ZIP file name for the returned file reference.\n  file_name?: string | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // GitHub Actions workflow artifact ID.\n  artifact_id: number;\n  // Materialized artifact ZIP file name.\n  file_name: string;\n  // File reference for the downloaded GitHub Actions artifact ZIP.\n  file_uri: { download_url: string; file_id: string; file_name?: string | null; mime_type?: string | null; };\n  // MIME type for the materialized artifact ZIP.\n  mime_type: string;\n  structuredContent: { [key: string]: unknown | null; };\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_fetch_commit_workflow_runs",
+      "description": "Fetch up to 100 GitHub Actions runs with the given head commit SHA and trigger event. The event defaults to `pull_request`. Use `schedule` for scheduled runs or `push` for runs triggered by a push. Docs: https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#list-workflow-runs-for-a-repository. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch_commit_workflow_runs(args: {\n  // Commit SHA.\n  commit_sha: string;\n  // GitHub event that triggered the workflow.\n  event?: string;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Workflow runs associated with the commit.\n  workflow_runs: Array<{ [key: string]: unknown; }>;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_fetch_workflow_job_logs",
+      "description": "Fetch decoded logs for a GitHub Actions workflow job. GitHub serves this endpoint through a temporary redirect; the underlying client follows that redirect before decoding the bytes. Docs: https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#download-job-logs-for-a-workflow-run-job. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch_workflow_job_logs(args: {\n  // GitHub Actions workflow job ID.\n  job_id: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Raw log content for the GitHub workflow job.\n  content: string;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_fetch_workflow_job_steps",
+      "description": "Fetch steps for a GitHub Actions workflow job. Returns only step summaries, not the full job payload. Docs: https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#get-a-job-for-a-workflow-run. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch_workflow_job_steps(args: {\n  // GitHub Actions workflow job ID.\n  job_id: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Steps belonging to the selected GitHub workflow job.\n  steps: Array<{ [key: string]: unknown; }>;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_fetch_workflow_run_artifacts",
+      "description": "Fetch artifacts for a GitHub Actions workflow run. This wrapper returns the first page only. Docs: https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#list-workflow-run-artifacts. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch_workflow_run_artifacts(args: {\n  // Optional artifact name to filter by.\n  name?: string | null;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n  // GitHub Actions workflow run ID.\n  run_id: number;\n}): Promise<CallToolResult<{\n  // Artifacts belonging to the selected GitHub workflow run.\n  artifacts: Array<{ [key: string]: unknown; }>;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_fetch_workflow_run_jobs",
+      "description": "Fetch jobs for a GitHub Actions workflow run. This wrapper returns the latest attempt's jobs from the first page only. Docs: https://docs.github.com/en/rest/actions/workflow-jobs?apiVersion=2022-11-28#list-jobs-for-a-workflow-run. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_fetch_workflow_run_jobs(args: {\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n  // GitHub Actions workflow run ID.\n  run_id: number;\n}): Promise<CallToolResult<{\n  // Jobs belonging to the selected GitHub workflow run.\n  jobs: Array<{ [key: string]: unknown; }>;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_get_repo_collaborator_permission",
+      "description": "Return the collaborator permission level for a user on a repository. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_get_repo_collaborator_permission(args: {\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repository_full_name: string;\n  // GitHub username to check against the repository.\n  username: string;\n}): Promise<CallToolResult<{\n  // Repository permission level for the requested collaborator.\n  permission?: string | null;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_rerun_failed_workflow_run_jobs",
+      "description": "Re-run all failed jobs in a GitHub Actions workflow run. Use this to retry only the failed jobs from a workflow run, instead of starting a full new attempt for successful jobs too. The linked GitHub app or token must have GitHub Actions write permission for the repository. Docs: https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#re-run-failed-jobs-from-a-workflow-run. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_rerun_failed_workflow_run_jobs(args: {\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n  // GitHub Actions workflow run ID.\n  run_id: number;\n}): Promise<CallToolResult<{\n  // Whether the GitHub action completed successfully.\n  success: boolean;\n}>>; };\n```"
+    },
+    {
+      "name": "mcp__codex_apps__github_rerun_workflow_job",
+      "description": "Re-run one GitHub Actions workflow job. Use this when a specific failed or cancelled job should be retried without re-running every failed job in the workflow run. The linked GitHub app or token must have GitHub Actions write permission for the repository. Docs: https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#re-run-a-job-from-a-workflow-run. This tool is part of plugin `GitHub`.\n\nAccess repositories, issues, and pull requests. Required for some features such as Codex\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__github_rerun_workflow_job(args: {\n  // GitHub Actions workflow job ID to re-run.\n  job_id: number;\n  // Repository in `owner/name` form, such as `octocat/Hello-World`. This maps to GitHub REST `owner` and `repo` path parameters: https://docs.github.com/en/rest/repos/repos#get-a-repository\n  repo_full_name: string;\n}): Promise<CallToolResult<{\n  // Whether the GitHub action completed successfully.\n  success: boolean;\n}>>; };\n```"
+    }
+  ],
+  "absent_nested_agents": [
+    {
+      "path": ".github/AGENTS.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/AGENTS.md",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "preservation_note": "Explicit parent authorization to preserve prior record in immutable Git objects. Source snapshots belong under report package; no live workflow path or ref modified."
+}

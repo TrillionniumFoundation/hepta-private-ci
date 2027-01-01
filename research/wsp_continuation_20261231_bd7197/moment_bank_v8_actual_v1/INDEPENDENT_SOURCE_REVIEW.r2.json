@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.moment-bank-hmm.v8-independent-source-review.v1",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "scientific_execution_admitted": true,
+  "execution_id": "bd719729-v8-moment-bank-memory-v1-once",
+  "maximum_scientific_invocations": 1,
+  "sole_dispatch_owner": "root",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "04f1e16ab90a6488141ede96a757db4e7fd19177",
+  "source_freeze_sha256": "e9c415bf167e52889a0990d1d4635dd19da2e47b429aaca436ec5828ddd718ad",
+  "experiment_source_sha256": "0ab92d819babab36aea5481c575faa0219e6c8579b4596e4f2e418be6d431295",
+  "bindings": [
+    {
+      "path": "METADATA_PARSE_ONLY.json",
+      "bytes": 367,
+      "sha256": "72ab53a74752e4e7594079db3f8eb6375b7e36907b56f8e6c35898e92ecfc8ed",
+      "git_blob_sha": "fd81b62bc02256ace1cd24167f93f168164963bc"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 5104,
+      "sha256": "78a0ecbe5ed4762dad00a40ff8b0fa9089c5de2d1b2b04d106d48d6c265fd38e",
+      "git_blob_sha": "d34b1f7d6b2396265fc64e3bc6861f53c39ad3ec"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 1290,
+      "sha256": "e9c415bf167e52889a0990d1d4635dd19da2e47b429aaca436ec5828ddd718ad",
+      "git_blob_sha": "78b7e44473be57daa8bb6b851edf265725b65f28"
+    },
+    {
+      "path": "source/CONFIG.json",
+      "bytes": 843,
+      "sha256": "a8617aa382be7f3acacd863f8853fb9c308cc461af914d5e868f06e1af3a4c1a",
+      "git_blob_sha": "2167d4fe227f8133e87662d4827c1ae5ba5e39a3"
+    },
+    {
+      "path": "source/experiment.js",
+      "bytes": 14216,
+      "sha256": "0ab92d819babab36aea5481c575faa0219e6c8579b4596e4f2e418be6d431295",
+      "git_blob_sha": "b5e8ad7421d411bd657f2d8cb7a75f449f65e0f4"
+    }
+  ],
+  "all_five_git_files_read_in_full": true,
+  "all_four_source_freeze_entries_matched": true,
+  "metadata_parse_only_report_bound": true,
+  "reviewer_invoked_scientific_function": false,
+  "reviewer_compile_or_parse_invocations": 0,
+  "checks": [
+    {
+      "id": "model_and_information",
+      "pass": true,
+      "explanation": "State and observation indices0/1 meanminus/plus. A continue action pays-1cent, transitions with7/8 stay and1/8 flip, then observes with4/5 correct. Stop guesses pay0 or-100cents. The controller knows one of four frozen initial joint laws and its six moments, not the realized initialZ orR. This is the same finite policy class as the independent Python draft, not an execution of that draft."
+    },
+    {
+      "id": "integer_moment_backup",
+      "pass": true,
+      "explanation": "At horizonh useD_h=40^h, withd andf the conditional first/second moment numerators in cents. Stop moments are scaled byD_h. For a continue branch withweightw andDprev, expanding(-1+G') and(-1+G')^2 givesw*(d_child-Dprev) andw*(f_child-2*d_child+Dprev). Summing both observations and next states produces exactly the denominator40*Dprev; matrix direction and cost placement are correct."
+    },
+    {
+      "id": "complete_trees",
+      "pass": true,
+      "explanation": "N0=2 andNh=2+Nprev^2 gives2,6,38,1446. Children are indexednegative-observation thenpositive-observation, with left index outermost. Acrosslevels this constructs1492nodes and1484continue backups. The conclusion is for this complete observation-feedback class, not the previous shared2x48/F32/L1 class."
+    },
+    {
+      "id": "independent_path_law",
+      "pass": true,
+      "explanation": "fullLaw independently enumerates hidden transition/observation paths, never readingd/f. Integer probability factors7/1 and4/1 and the40^(3-depth) stopping fill give exact normalized conditional laws withdenominator64000. Tree syntax and frozen model constants are shared intentionally. Recurrence totals174956node visits and131940terminal paths agree with the predeclared counts."
+    },
+    {
+      "id": "initial_joint_moments",
+      "pass": true,
+      "explanation": "Four initial laws haveprobability numeratorsp_z over4 and accumulated rewardR_z in cents. Direct complete-law combination is compared withsum p_z(R_zD+d_z) andsum p_z(R_z^2D+2R_zd_z+f_z). Denominators are256000 forlaw mass,25600000 formean,2560000000 forsecond moment, and655360000000000 forvariance. vn=qnum*massDen-mnum^2 is correct. Every one of5784cases verifies mass,support,nonnegative exactvariance and bothmoment identities."
+    },
+    {
+      "id": "common_denominator_objective",
+      "pass": true,
+      "explanation": "ForS=10^60, S is divisible bymeanDen. isqrt(floor((varianceDen+vn)*S^2/varianceDen)) is checked withboth integer-square inequalities. F endpoints withdenominator10S arehi=10*mnum*(S/meanDen)+S-k andlo=hi-1 unless the root is exact. Both endpoint signs and the common scale are correct."
+    },
+    {
+      "id": "ordering_quantifiers",
+      "pass": true,
+      "explanation": "Exactmean andvariance numerators identify the tie groups because denominators are common. Sorting lower endpoints and checking every adjacent upper<nextlower certifies the full order by transitivity. Distinct-moment exact ties or inseparable intervals cause qualification failure. Same-moment groups are not incorrectly split byactual floating scores. The selected actual index must belong to the whole exact optimum set."
+    },
+    {
+      "id": "actual_f32_memory",
+      "pass": true,
+      "explanation": "Coefficients are formed as exactBigInt rationals in original payoff units, converted byNumber division, and actually stored little-endian withDataView.setFloat32. A newUint8Array copies the69408-byte buffer. The head coefficients are decoded fromthatcopy bygetFloat32; getUint32 independently exposes eachword for exact dyadic coefficient error checks. Both buffers are compared before andafter consumption. No files ornative target buffer are involved."
+    },
+    {
+      "id": "float_decoding",
+      "pass": true,
+      "explanation": "exact32 correctly extracts sign,8-bit exponent,23-bit fraction, hidden bit andsubnormal exponent-149. exact64 uses the analogous52-bit fraction andsubnormal exponent-1074. Nonfinite values are rejected; loss ofsigned-zero in rational comparisons doesnot discard the separately saved rawbits. Initial feature dyadics are checked exactly representable. In this finite bank the rational coefficient numerators anddenominators are small enough toconvert exactly toNumber before thedeclared division/F32 rounding."
+    },
+    {
+      "id": "actual_heads_and_selection",
+      "pass": true,
+      "explanation": "Each of5784heads evaluates two six-term sequentialbinary64 product/sum loops fromdecoded weightcoefficients. Actualmean,second moment,variance andobjective bitsare saved. Negativevariance andnonfinite results fail withoutclamping. Strictgreater-than updates select the first/smallest index onbinary64ties. Math.sqrt is notassumed correctlyrounded: exact optimum-set membership, not itsreported value, establishes finite-policy quality. Ifexact ordering passes butselection fails, a rigorous regret interval isretained."
+    },
+    {
+      "id": "operation_accounting",
+      "pass": true,
+      "explanation": "Counters increment atactual codeoperations andfinalization demands thefull expected totals:2892conditional laws,5784initial lawcomparisons,5784integer roots,17352F32stores/decodes/rawwordreads,1memoryclone of69408bytes,5784dualheads,11568rowdots,69408multiplications and69408additions. These are source-level arithmetic/typed-memory operations, not claimed hardwareinstruction orOS I/O counts.",
+      "qualification": "f32_consumption_bytes counts clonepayload, not allRAMtraffic. Rawwordchecks, byte comparisons andhex serialization are separate auxiliary work; they must notbe described as diskreads, nativecalls, or additionalmodelheads."
+    },
+    {
+      "id": "sampled_clock_fix",
+      "pass": true,
+      "explanation": "Revision2 keepslastClock andrequires each observednow>=lastClock, aswell as0<=elapsed<=20000ms. Successful returnusescheckedElapsedMs fromthelast passedcheck; failureuses theexplicitly labelledlast-successful-checksnapshot. This resolves theoriginalsource's missingbetween-check backwards-clock guard. Reversingonly theseclockchanges recovers theentire originalsource byte-for-byte.",
+      "qualification": "This detects sampledclock regressions only. It is acooperative timecheck, not acontinuousmonotonic-clock guarantee orOS harddeadline. Returned failuretime neednotbe total timeuntil failure; post-return storage time isseparate."
+    },
+    {
+      "id": "return_and_unknown_boundary",
+      "pass": true,
+      "explanation": "The function returns success only after fullcounter andbytechecks; scientificqualification additionallyrequiresallfourfullorders andallfourselections. A completed-but-unqualified result remainsrejected. Exceptionsreturn actual availablecounters andpreserved completedlawrecords without implying allpartial records werepersisted. The caller owns actual invocation/return evidence andretainsUNKNOWN withoutretry ifno return isobserved."
+    },
+    {
+      "id": "identity_and_isolation",
+      "pass": true,
+      "explanation": "Allfive source/protocol/config/parse/freeze files were readfrom immutableGit andhashed; thefour nestedfreezebindingsmatch exactbytes. Configlaw ordering andinformation flags are checked incode. The functioncontainsno tools,network,filesystem,model,gradient orRNG APIs. Its in-memory results do notqualify theoldPython/nativeprotocols, actualHeptaTradercheckpoint, traditionaltrainingcomparison, orout-of-distribution performance."
+    }
+  ],
+  "dispatch_requirements": [
+    "Use only the exact admitted source/config/freeze/review bytes; retain the source freeze's historical scientific_dispatch_admitted=false without editing it.",
+    "Root must first store an exclusive execution intent under the frozen execution_id; if an intent or unknown prior status exists, do not invoke again.",
+    "Invoke runMomentBankV8 exactly once. Persist the actual returned success or failure and actual counters. A tool interruption without a known return remainsUNKNOWN and is not replayed.",
+    "After return preserve all tree/ranking/law/readout records and actual memory-weight hex; compute any raw-weight SHA on decoded bytes, separately from the SHA of hex text.",
+    "Treat the20s sampled clock checks as cooperative safeguards only, with no OS CPU/RSS enforcement. Failed wall_elapsed_ms is the last successful clock-check snapshot, not complete elapsed execution time.",
+    "This admission does not authorize the original Python experiment, native HIA shadow, original panel replay, checkpoint edit, training, or production adoption."
+  ],
+  "new_review_operations": {
+    "model_calls": 0,
+    "weight_array_reads": 0,
+    "scientific_function_invocations": 0,
+    "reference_calls": 0,
+    "head_calls": 0,
+    "native_calls": 0,
+    "enumerations": 0,
+    "training_steps": 0,
+    "production_adoptions": 0
+  },
+  "unresolved_static_blockers": [],
+  "preserved_prior_draft": {
+    "tree": "dd4f5faa2508fa48ab49211b6ab72af4a6cd2b0b",
+    "scientific_invocations": 0,
+    "source_sha256": "5ba49996954d1eb1f953816530ea81aedb652399c02039c7708c26ce7edb3b80",
+    "identified_issue": "Onlychecking now-started>=0 missed sampledclock rollback that remained afterstarted; r2 fixes theclock andlabels timing snapshots.",
+    "scientific_rules_changed_in_r2": false
+  }
+}

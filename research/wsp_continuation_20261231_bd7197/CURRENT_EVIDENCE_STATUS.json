@@ -7,10 +7,12 @@
   "all_requested_blockers_closed": false,
   "continuous_twenty_hour_research_completed": false,
   "runtime_availability": {
-    "execution_host": "OFFLINE: root read-only pwd creation rejected; recovery timed out; new native shadow not dispatched",
-    "heptaruntime": "host_list and effective_config still returned tunnel_client_not_seen after executor recovery",
-    "latest_successful_pocket_resource_observation_utc": "2026-12-31T21:32:18Z",
-    "new_remote_resource_measurement": false
+    "execution_host": "RECOVERED; original native shadow completed once",
+    "heptaruntime": "AVAILABLE; Pocket4 completed and normal Colab plan/execute/collect completed",
+    "latest_successful_pocket_resource_observation_utc": "2027-01-01T01:13:37Z",
+    "new_remote_resource_measurement": true,
+    "normal_colab_cpu_verified": true,
+    "private_large_checkpoint_cloud_route_qualified": false
   },
   "preserved_science": {
     "decoder_arms": 10,
@@ -22,8 +24,8 @@
     "saved_numeric_v4_complete_original_archive_recovered": false,
     "saved_numeric_v5_status": "strict contract FAILED; actual external exit 1; numeric work completed; 4 denied unbound task read attempts",
     "pocket_planned_full_forwards": 170,
-    "pocket_actual_full_forwards": 0,
-    "joint_field_native_shadow_calls": 0,
+    "pocket_actual_full_forwards": 170,
+    "joint_field_native_shadow_calls": 18,
     "installed_v9_terminal": "UNKNOWN",
     "saved_numeric_v5_freeze_sha256": "3947da6722acbf65733c8dfa67eb088590f3b39448e948511452df292c5c74d0",
     "saved_numeric_v5_source_review_sha256": "623607fd98391979f01aa6c9026f52b12edd5aa983e69b8a44c230a0165a24dc",
@@ -40,21 +42,46 @@
     "new_shadow_data_origin_prerequisites_pass": true,
     "new_shadow_source_contract_admitted": true,
     "new_shadow_final_binding_review_sha256": "1658867be34f19fd37fa45b9620cac967e43bb95e1d330e34f7d344ec6d1341f",
-    "new_shadow_scientific_dispatches": 0,
+    "new_shadow_scientific_dispatches": 1,
     "guard_fixture_external_exit_code": 0,
     "guard_fixture_source_only_denied_reads": 0,
-    "guard_fixture_default_denied_reads": 4
+    "guard_fixture_default_denied_reads": 4,
+    "pocket_evaluation_rows": 85,
+    "pocket_parent_correct": 5,
+    "pocket_child_correct": 5,
+    "pocket_price_answer_changes": 0,
+    "pocket_action_choice_changes": 0,
+    "pocket_raw_softmax_only": true,
+    "pocket_fixed_calibration_followup_status": "SOURCE_V3_INDEPENDENT_REVIEW_PASSED; unique saved-logits-only postprocessing authorized; actual terminal pending; no new forwards",
+    "new_shadow_external_exit_code": 0,
+    "new_shadow_actual_head_calls": 9216,
+    "new_shadow_actual_row_dots": 18432,
+    "new_shadow_all_restore_checks_passed": true,
+    "new_shadow_quality_pass": false,
+    "new_shadow_independent_result_review_sha256": "74ac0b400152033298163333ecbe1e270f4fa727a63dfbd09b4b536977e4cb56",
+    "v8_hmm_actual_dual_heads": 5784,
+    "colab_hmm_actual_dual_heads": 5784,
+    "colab_hmm_external_child_exit_code": 0,
+    "colab_hmm_provider_state": "succeeded",
+    "colab_hmm_collection_state": "COLLECTED",
+    "colab_hmm_owned_runtime_phase": "released",
+    "colab_hmm_independent_review_sha256": "b7b97a0c67270f7125de6f428006f73d10c1da6c184d88d1d8994f679321f128",
+    "q29_native_preparation_frozen": true,
+    "q29_native_actual_calls": 0,
+    "q29_colab_metadata": "SOURCE_TRANSPORT_LAUNCH_UNKNOWN; original job 1a2cf08e159-13a23-629c on rog; plan/execute/science all 0"
   },
   "storage": {
-    "github_study_base_commit": "6b10376f5497738146388dbca5a7d4df130cf185",
-    "library_evidence_version": 4,
+    "github_study_base_commit": "a401a7a5588124a77e1a3b0a6297171a11ab79ac",
+    "library_evidence_version": 6,
     "library_evidence_filename": "WSP_Hepta_Checkpoint_Evidence_20261231.private.zip",
-    "library_evidence_bytes": 18707346,
-    "library_evidence_sha256": "3b2970ac2c2903de59f8fca11a6f4e265be58fd72f91087f8c54633a621ea283",
+    "library_evidence_bytes": 23623344,
+    "library_evidence_sha256": "13268fc27f638e36093482e95a5f2be16501893d143b5fa8744a40de5978eb56",
     "library_report_current_version": 2,
     "library_report_is_latest": false,
     "subsequent_new_math_source": "current research branch",
-    "library_report_snapshot_commit": "c364cbc301f71898cb1b0b7b79a8c479e4602708"
+    "library_report_snapshot_commit": "c364cbc301f71898cb1b0b7b79a8c479e4602708",
+    "runtime_actual_commit": "2ba9141b7daf2049bf6184f4f5391327d24d6cd3",
+    "pocket_actual_commit": "2c549454ad1439e6fac7e4a8d0fd812c3551e648"
   },
   "distinction": "Old successful terminal observations remain historical evidence; unavailable original proof bytes are not recreated from hashes. New draft code, new proofs, and new execution counts are distinct.",
   "counters_for_this_status_and_report_write": {
@@ -65,6 +92,8 @@
     "rng_calls": 0,
     "training_steps": 0
   },
-  "updated_at_utc": "2027-01-01T00:26:44Z",
-  "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57"
+  "updated_at_utc": "2027-01-01T02:22:54.292Z",
+  "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+  "upstream_latest_observed_main": "997da6981c92f05d3a1fbac476046ab7a1dda0d6",
+  "upstream_latest_deep_reviewed_main": "4a5867e73cb34d5ce532768e6c295c4739046b57"
 }

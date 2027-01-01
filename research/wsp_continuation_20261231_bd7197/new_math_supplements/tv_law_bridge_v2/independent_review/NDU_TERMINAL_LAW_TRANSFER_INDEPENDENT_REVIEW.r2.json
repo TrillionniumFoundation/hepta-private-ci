@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.ndu-terminal-law-transfer.independent-math-review.v1",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "review_kind": "PURE_MATHEMATICS_AND_EXACT_TEXT_IDENTITY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "git_tree": "d6abf3ab64c8493ab84ee43e46869cf537933a52",
+    "git_blob_sha": "7f2e5e2ba9f4817bbe548b5176b011205e748878",
+    "bytes": 6836,
+    "sha256": "1d58522d0aef520ad1ec31902e1887e8e4508fe62e078ddf18e0710df2fe71dd",
+    "read_in_full": true
+  },
+  "previous_source": {
+    "git_blob_sha": "d03243054f594acb5843a7046bd1fc3f32b13a8f",
+    "bytes": 6330,
+    "sha256": "3d1f7a9e8430cd293edb048fbb01c26ede9a080e604d41a9dfc438919cc7deed",
+    "preserved": true,
+    "identified_issue": "The product coupling bound needs each TV upper bound in[0,1]. A nonnegative valid but loose upper bound need not already satisfy that.",
+    "counterexample": "With delta0=0 and two loose upper bounds delta1=delta2=2, the uncorrected product gives1-(-1)^2=0 even when terminal laws are disjoint. Clip each valid bound to[0,1] first."
+  },
+  "assumptions": [
+    "beta>=0, Delta>0, M>0 and both compared complete terminal laws are supported in the same interval[-M,0].",
+    "TV means sup_A|P(A)-Q(A)|, not twice that value. Check every upper bound nonnegative, then replace it by min(1,bound).",
+    "The processes share information structure, legal action meanings and a common terminal reward map; any needed stochastic payoff belongs to the joint history/state.",
+    "A policy is the same measurable history-to-action rule in both environments. Randomized policies use coupled equal action draws on matched histories.",
+    "Step bounds cover every joint history/state-action pair needed while paths match; cached frequencies alone do not supply uniform bounds.",
+    "Global-optimality transfer requires the same policy class and a bound uniform over that class. Pair acceptance only needs valid bounds for those actual candidates."
+  ],
+  "checks": [
+    {
+      "id": "expectation_tv",
+      "pass": true,
+      "proof": "For measurable f with range lengthL, subtract its infimum, divide byL and integrate level-set indicator differences. Thus |E_P f-E_Q f|<=L*TV, with no extra factor2 under the stated convention."
+    },
+    {
+      "id": "variance_tv",
+      "pass": true,
+      "proof": "Var_P(Y)=inf_{b in[-M,0]} E_P(Y-b)^2. Each squared-loss function has range length at mostM^2, so a uniform expectation bound transfers to the infima: |vP-vQ|<=M^2*TV. From Y(Y+M)<=0, v<=-Mm-m^2<=M^2/4, giving the further min(TV,1/4) cap."
+    },
+    {
+      "id": "square_root_modulus",
+      "pass": true,
+      "proof": "For fixed d>=0, sqrt(1+t+d)-sqrt(1+t) decreases in t>=0. Its maximum is sqrt(1+d)-1<=d/2. This gives the stated nonlinear Omega_TV and linear coefficientM+beta*M^2/2. Delta cancels only in the linear envelope."
+    },
+    {
+      "id": "local_sharpness",
+      "pass": true,
+      "proof": "Compare mass at0 with(1-delta) mass at0 plusdelta mass at-M. Mean loss isM*delta and variance isM^2*delta*(1-delta). Dividing the exact F loss bydelta and takingdelta down to0 yieldsM+beta*M^2/2. This proves the universal local linear constant, not global sharpness of every nonlinear envelope."
+    },
+    {
+      "id": "wasserstein",
+      "pass": true,
+      "proof": "For any coupling, |(Y-b)^2-(Y'-b)^2|<=2M|Y-Y'|. The infimum argument gives |vP-vQ|<=2M E|Y-Y'|; adding the variance cap yields Omega_W. Infimizing or using near-optimal couplings givesW1. Mean difference<=W1. Distinct nearby point masses show small payoff error does not imply smallTV."
+    },
+    {
+      "id": "finite_horizon_coupling",
+      "pass": true,
+      "proof": "Couple the initial joint laws maximally. While histories match, use equal actions and step couplings with mismatch probability at mostdelta_t. Induction gives survival probability at least(1-delta0)*product(1-delta_t). A common measurable terminal map cannot increaseTV. The product union bound uses the corrected factors in[0,1].",
+      "conditions": "Finite/discrete models admit direct construction. General spaces require measurable kernels and suitable measurable coupling selections or an alternative proved path-law bound. An insufficient state label omitting predictive hidden payoff or memory cannot replace the required joint state."
+    },
+    {
+      "id": "actual_compiled_pair_acceptance",
+      "pass": true,
+      "proof": "For i=0,1 apply |F(P_i)-F(Q_i)|<=Omega_i and |F(Q_i)-Fhat_i|<=epsilon_i. Subtract the old upper bound from the new lower bound. A strictly positive result certifies true F improvement for these actual compiled policies.",
+      "conditions": "Bounds must apply to the selected policies. Estimated bounds need their own valid confidence/post-selection treatment; this theorem does not supply them. Do not count an error twice if already included in a law or estimate bound."
+    },
+    {
+      "id": "uniform_supremum",
+      "pass": true,
+      "proof": "For everypi in the samePi, F(P_pi)<=F(Q_pi)+Omega and F(P_pihat)>=F(Q_pihat)-Omega. ApproximateQ optimality bounds each true-policy difference byepsilon_opt+2Omega. Taking a supremum remains valid without an attained maximizer.",
+      "conditions": "pihat must belong toPi. Ideal-tree optimization does not prove compilation feasibility or optimality in an old shared F32/L1 family. A few certified policies do not establish a uniform bound."
+    },
+    {
+      "id": "fixed_policy_meaning",
+      "pass": true,
+      "proof": "Planningpi usingQ is compatible with fixingpi and evaluating it underP andQ. Equal parameter bytes alone do not establish this premise when feature pipelines, action masks, belief updates, initial information or reward semantics differ."
+    },
+    {
+      "id": "u_conversion",
+      "pass": true,
+      "proof": "Strictly increasingh transfers a strict F-improvement sign to U=h^-1(F). On the involved interval, h'<=L>0 givesDeltaU>=b/L fromDeltaF>=b>0. Conversely h'>=ell>0 gives |DeltaU|<=e/ell from |DeltaF|<=e. The revision distinguishes these directions."
+    }
+  ],
+  "current_application_status": {
+    "real_checkpoint_terminal_law_error_certified": false,
+    "real_kernel_tv_upper_bounds_measured": false,
+    "uniform_policy_class_bound_available": false,
+    "new_candidate_accepted": false,
+    "old_twelve_quality_gates_changed": false,
+    "old_failure_records_changed": false,
+    "scientific_execution_admitted": false
+  },
+  "new_operations": {
+    "model_calls": 0,
+    "weight_array_reads": 0,
+    "head_calls": 0,
+    "native_calls": 0,
+    "environment_references": 0,
+    "enumerations": 0,
+    "random_samples": 0,
+    "optimization_calls": 0,
+    "training_steps": 0,
+    "production_adoptions": 0
+  },
+  "remaining_mathematical_blockers": [],
+  "revision_validation": {
+    "only_three_textual_clarifications_found": true,
+    "tv_bounds_clipped_before_product": true,
+    "randomized_action_coupling_explicit": true,
+    "u_derivative_bound_directions_separated": true,
+    "main_moduli_and_acceptance_formulas_unchanged": true
+  }
+}

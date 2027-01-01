@@ -1,0 +1,191 @@
+{
+  "compiled_source_files": 2,
+  "configuration": {
+    "automatic_retry": false,
+    "continue_reward": {
+      "denominator": 100,
+      "numerator": -1
+    },
+    "continue_transition_then_observation": true,
+    "execution_id": "bd719729-moment-bank-hmm-v1-once",
+    "expected_conditional_full_law_references": 2892,
+    "expected_initial_law_tree_pairs": 5784,
+    "expected_reference_recursive_node_visits": 174956,
+    "expected_reference_terminal_paths": 131940,
+    "expected_root_tree_count": 1446,
+    "f32_bytes": 69408,
+    "f32_compilation": "Fraction -> binary64 float -> IEEE binary32 little-endian struct.pack; actual serialized bytes are read back and decoded before use.",
+    "f32_shape": [
+      1446,
+      2,
+      6
+    ],
+    "float_selection_tie_rule": "Smallest predeclared tree index among exactly equal binary64 objective values.",
+    "hidden_state_order": [
+      -1,
+      1
+    ],
+    "horizon": 3,
+    "information_structure": {
+      "completeness_scope": "All deterministic finite observation-feedback trees for this information structure.",
+      "controller_knows_which_initial_joint_law": true,
+      "controller_receives_six_initial_moments": true,
+      "future_observations": "Only noisy binary observations after continuation; continuation cost is deterministic.",
+      "realized_initial_accumulated_reward_observed": false,
+      "realized_initial_hidden_state_observed": false
+    },
+    "initial_laws": [
+      {
+        "accumulated_reward_cents": [
+          0,
+          0
+        ],
+        "id": "uniform_r0",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          2,
+          2
+        ]
+      },
+      {
+        "accumulated_reward_cents": [
+          -200,
+          -200
+        ],
+        "id": "prior_plus_3_4_r_minus2",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          1,
+          3
+        ]
+      },
+      {
+        "accumulated_reward_cents": [
+          -100,
+          -300
+        ],
+        "id": "uniform_r_minus1_minus3",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          2,
+          2
+        ]
+      },
+      {
+        "accumulated_reward_cents": [
+          -300,
+          -100
+        ],
+        "id": "uniform_r_minus3_minus1",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          2,
+          2
+        ]
+      }
+    ],
+    "input_order": [
+      "p_minus",
+      "p_plus",
+      "s_minus",
+      "s_plus",
+      "t_minus",
+      "t_plus"
+    ],
+    "ndu_profile": {
+      "U_not_computed": true,
+      "beta": {
+        "denominator": 10,
+        "numerator": 1
+      },
+      "delta": 1,
+      "objective": "F=m-beta*(sqrt(1+variance)-1)"
+    },
+    "observation_correct_probability": {
+      "denominator": 5,
+      "numerator": 4
+    },
+    "observation_order": [
+      -1,
+      1
+    ],
+    "resources": {
+      "address_space_bytes": 268435456,
+      "cpu_affinity_count": 1,
+      "cpu_seconds": 60,
+      "external_kill_after_seconds": 1,
+      "external_term_seconds": 64,
+      "finalization_deadline_seconds_from_program_entry": 63,
+      "main_deadline_seconds_from_program_entry": 58,
+      "maximum_output_bytes": 33554432,
+      "minimum_free_disk_bytes_before_intent": 34603008,
+      "wall_seconds": 65
+    },
+    "schema": "hepta.moment-bank-hmm.frozen-config.v1",
+    "scientific_scope": {
+      "model_training_steps": 0,
+      "original_budget_reused": false,
+      "original_checkpoint_reads": 0,
+      "original_panel_rows_used": 0,
+      "random_samples": 0,
+      "random_seed_searches": 0,
+      "reference_calls_are_new_finite_hmm_algebra": true
+    },
+    "square_root_decimal_digits": 60,
+    "stop_correct_reward": 0,
+    "stop_incorrect_reward": -1,
+    "tie_rule": "Identical exact (mean,variance) groups are objective ties; all distinct groups must have strictly disjoint 60-digit integer-square-root intervals.",
+    "transition_hazard": {
+      "denominator": 8,
+      "numerator": 1
+    },
+    "tree_counts_by_horizon": [
+      2,
+      6,
+      38,
+      1446
+    ]
+  },
+  "execution_id": "bd719729-moment-bank-hmm-v1-once",
+  "free_disk_bytes_at_metadata_preparation": 115549913088,
+  "head_calls": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "optimization_level": 0,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python_executable": "/usr/bin/python3",
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "real_external_exit_required_for_any_execution_success_claim": true,
+  "reference_calls": 0,
+  "schema": "hepta.moment-bank-hmm.source-freeze.v1",
+  "scientific_executions": 0,
+  "source_files": [
+    {
+      "bytes": 35264,
+      "path": "source/experiment.py",
+      "sha256": "e3537224cc3197326fa0edc4ac40d63b5c053f5578be83420405a24d2a4245ce"
+    },
+    {
+      "bytes": 3263,
+      "path": "source/prepare.py",
+      "sha256": "cdb2bb7c08e078480d18e3fd2dcd8b0e554200a1c6a0dd4a8ca023a6bfeaec23"
+    },
+    {
+      "bytes": 3776,
+      "path": "source/CONFIG.json",
+      "sha256": "817ac613229398b8abd24ea3611bdc1185c49bcf8b31eab8076dbc2bff86927d"
+    },
+    {
+      "bytes": 7868,
+      "path": "source/PROTOCOL_ZH.md",
+      "sha256": "bb6a4a80ee579542f95974cc83e0a887ec5c2fbda92a6c1842063cdceee7c0b2"
+    },
+    {
+      "bytes": 5352,
+      "path": "source/DERIVATION_ZH.md",
+      "sha256": "6d3d2c9e36c51df1d72fc60a3eb268dcb934387e200e5fd73c590f72f618e85f"
+    }
+  ],
+  "source_imports": 0,
+  "source_review_required_before_dispatch": true
+}

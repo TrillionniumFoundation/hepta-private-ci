@@ -1,0 +1,399 @@
+{
+  "actual_affinity": [
+    0
+  ],
+  "actual_external_exit_is_not_inferred_from_this_file": true,
+  "actual_f32_weight_bank": {
+    "bytes": 69408,
+    "maximum_absolute_coefficient_error_exact": {
+      "denominator": "655360000",
+      "numerator": "39"
+    },
+    "path": "MOMENT_HEADS_F32LE.bin",
+    "sha256": "c65a91c5422ce5a301a1168fba1c6d5b5468cbf874a24b5dbf59a884302c01b8"
+  },
+  "all_11568_scalar_moment_equalities_pass": true,
+  "all_5784_exact_moment_pairs_pass": true,
+  "all_four_actual_f32_selections_are_exact_optima": true,
+  "all_four_exact_global_orders_pass": true,
+  "complete_reference_laws": {
+    "bytes": 5573007,
+    "path": "EXACT_MOMENTS_LAWS_AND_F32_READOUTS.jsonl",
+    "sha256": "3b925fb533f645197d5803467e4e198dbf52fed6b5e301a98e3bbb0bb15550dc"
+  },
+  "counters": {
+    "binary64_objective_sqrt_calls": 5784,
+    "conditional_law_reference_calls_completed": 2892,
+    "conditional_law_reference_calls_started": 2892,
+    "distinct_moment_group_adjacent_separations_verified": 4762,
+    "exact_f32_coefficient_error_checks": 17352,
+    "exact_mean_comparisons_passed": 5784,
+    "exact_second_moment_comparisons_passed": 5784,
+    "exact_sqrt_enclosures_verified": 5784,
+    "explicit_rng_api_calls": 0,
+    "f32_consumption_file_readbacks": 1,
+    "f32_consumption_read_attempts": 1,
+    "f32_consumption_serialized_bytes_read": 69408,
+    "f32_dual_output_head_calls": 5784,
+    "f32_scalars_decoded": 17352,
+    "f32_scalars_serialized": 17352,
+    "f32_selected_trees_qualified": 4,
+    "f64_additions": 69408,
+    "f64_multiplications": 69408,
+    "f64_row_dots": 11568,
+    "initial_law_tree_distributions_constructed": 5784,
+    "integer_square_root_calls": 5784,
+    "model_training_steps": 0,
+    "moment_continuation_backups": 1484,
+    "moment_policy_nodes_constructed": 1492,
+    "native_calls": 0,
+    "original_checkpoint_reads": 0,
+    "original_panel_rows": 0,
+    "random_samples": 0,
+    "reference_recursive_node_visits": 174956,
+    "reference_terminal_paths": 131940
+  },
+  "counts_finalized": true,
+  "error": null,
+  "execution_id": "bd719729-moment-bank-hmm-v1-once",
+  "expected_completed_operation_counts": {
+    "binary64_objective_sqrt_calls": 5784,
+    "conditional_law_reference_calls_completed": 2892,
+    "conditional_law_reference_calls_started": 2892,
+    "exact_f32_coefficient_error_checks": 17352,
+    "exact_mean_comparisons_passed": 5784,
+    "exact_second_moment_comparisons_passed": 5784,
+    "exact_sqrt_enclosures_verified": 5784,
+    "f32_consumption_file_readbacks": 1,
+    "f32_consumption_read_attempts": 1,
+    "f32_consumption_serialized_bytes_read": 69408,
+    "f32_dual_output_head_calls": 5784,
+    "f32_scalars_decoded": 17352,
+    "f32_scalars_serialized": 17352,
+    "f64_additions": 69408,
+    "f64_multiplications": 69408,
+    "f64_row_dots": 11568,
+    "initial_law_tree_distributions_constructed": 5784,
+    "integer_square_root_calls": 5784,
+    "moment_continuation_backups": 1484,
+    "moment_policy_nodes_constructed": 1492,
+    "reference_recursive_node_visits": 174956,
+    "reference_terminal_paths": 131940
+  },
+  "external_exit_zero_required_for_execution_qualification": true,
+  "f32_integrity_io_snapshot_before_manifest": {
+    "completed_bytes": 69408,
+    "completed_reads": 1,
+    "read_attempts": 1
+  },
+  "forbidden_process_network_or_import_attempts": [],
+  "full_result_count": 5784,
+  "independent_source_review_sha256": "0664403cd78d1b2892374325d5fdb1d19ec9e466ceccc5210e039d7c50eeb7a0",
+  "law_summaries": [
+    {
+      "complete_ranking": {
+        "bytes": 339633,
+        "path": "LAW_0_EXACT_ORDER.json",
+        "sha256": "34bd97cf7c736fd42e6696e304d2532211b14319909500f3e3ee5a785a063528"
+      },
+      "distinct_exact_mean_variance_groups": 476,
+      "exact_global_best_tree_indices": [
+        213
+      ],
+      "input_features_exact": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      "law": {
+        "accumulated_reward_cents": [
+          0,
+          0
+        ],
+        "id": "uniform_r0",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          2,
+          2
+        ]
+      },
+      "law_index": 0,
+      "same_mean_variance_ties_only_claimed_when_strict_order_passes": true,
+      "schema": "hepta.moment-bank-hmm.exact-global-order.v1",
+      "selected_actual_binary64_objective_hex": "-0x1.41c27a916684ep-3",
+      "selected_actual_f32_tree_index": 213,
+      "selected_tree_is_true_global_optimum": true,
+      "selected_tree_true_objective_regret_interval": {
+        "lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "strict_interval_order_for_all_distinct_groups": true,
+      "unseparated_distinct_group_representatives": []
+    },
+    {
+      "complete_ranking": {
+        "bytes": 991192,
+        "path": "LAW_1_EXACT_ORDER.json",
+        "sha256": "076b7ea79b0a5d446acb04830060322c2fae31bb22a563d8f3bed721e25958dc"
+      },
+      "distinct_exact_mean_variance_groups": 1430,
+      "exact_global_best_tree_indices": [
+        193
+      ],
+      "input_features_exact": [
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-3"
+        },
+        {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        {
+          "denominator": "1",
+          "numerator": "3"
+        }
+      ],
+      "law": {
+        "accumulated_reward_cents": [
+          -200,
+          -200
+        ],
+        "id": "prior_plus_3_4_r_minus2",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          1,
+          3
+        ]
+      },
+      "law_index": 1,
+      "same_mean_variance_ties_only_claimed_when_strict_order_passes": true,
+      "schema": "hepta.moment-bank-hmm.exact-global-order.v1",
+      "selected_actual_binary64_objective_hex": "-0x1.12e03d6928526p+1",
+      "selected_actual_f32_tree_index": 193,
+      "selected_tree_is_true_global_optimum": true,
+      "selected_tree_true_objective_regret_interval": {
+        "lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "strict_interval_order_for_all_distinct_groups": true,
+      "unseparated_distinct_group_representatives": []
+    },
+    {
+      "complete_ranking": {
+        "bytes": 983863,
+        "path": "LAW_2_EXACT_ORDER.json",
+        "sha256": "9c85d6de27aea0bb50cbe896a45baa59a36644dfc817e8863acb2d4e70859735"
+      },
+      "distinct_exact_mean_variance_groups": 1430,
+      "exact_global_best_tree_indices": [
+        213
+      ],
+      "input_features_exact": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-3"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "9"
+        }
+      ],
+      "law": {
+        "accumulated_reward_cents": [
+          -100,
+          -300
+        ],
+        "id": "uniform_r_minus1_minus3",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          2,
+          2
+        ]
+      },
+      "law_index": 2,
+      "same_mean_variance_ties_only_claimed_when_strict_order_passes": true,
+      "schema": "hepta.moment-bank-hmm.exact-global-order.v1",
+      "selected_actual_binary64_objective_hex": "-0x1.1936bc2fd358fp+1",
+      "selected_actual_f32_tree_index": 213,
+      "selected_tree_is_true_global_optimum": true,
+      "selected_tree_true_objective_regret_interval": {
+        "lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "strict_interval_order_for_all_distinct_groups": true,
+      "unseparated_distinct_group_representatives": []
+    },
+    {
+      "complete_ranking": {
+        "bytes": 983863,
+        "path": "LAW_3_EXACT_ORDER.json",
+        "sha256": "f928d2752d4710612a9c3f03733a59789eec6ef324c178a99347958f1a3164c3"
+      },
+      "distinct_exact_mean_variance_groups": 1430,
+      "exact_global_best_tree_indices": [
+        213
+      ],
+      "input_features_exact": [
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-3"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "9"
+        },
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      "law": {
+        "accumulated_reward_cents": [
+          -300,
+          -100
+        ],
+        "id": "uniform_r_minus3_minus1",
+        "probability_denominator": 4,
+        "probability_numerators": [
+          2,
+          2
+        ]
+      },
+      "law_index": 3,
+      "same_mean_variance_ties_only_claimed_when_strict_order_passes": true,
+      "schema": "hepta.moment-bank-hmm.exact-global-order.v1",
+      "selected_actual_binary64_objective_hex": "-0x1.1936bc2fd358fp+1",
+      "selected_actual_f32_tree_index": 213,
+      "selected_tree_is_true_global_optimum": true,
+      "selected_tree_true_objective_regret_interval": {
+        "lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "upper": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "strict_interval_order_for_all_distinct_groups": true,
+      "unseparated_distinct_group_representatives": []
+    }
+  ],
+  "maximum_absolute_actual_mean_error_exact": {
+    "denominator": "5242880000",
+    "numerator": "153"
+  },
+  "maximum_absolute_actual_second_moment_error_exact": {
+    "denominator": "52428800000",
+    "numerator": "6847"
+  },
+  "no_automatic_retry": true,
+  "not_a_2_by_48_checkpoint_edit": true,
+  "not_a_training_baseline_comparison": true,
+  "not_an_out_of_distribution_guarantee": true,
+  "original_360_second_contract_reused": false,
+  "original_v5_strict_failure_changed": false,
+  "process_initialization_entropy_not_instrumented": true,
+  "production_adoption_count": 0,
+  "resource_snapshot_before_terminal_write": {
+    "address_space_soft_hard": [
+      268435456,
+      268435456
+    ],
+    "cpu_soft_hard": [
+      60,
+      60
+    ],
+    "elapsed_seconds_from_program_entry": 3.7195015750000096,
+    "maximum_rss_bytes": 37814272,
+    "process_cpu_seconds_since_process_start": 2.019487,
+    "snapshot_within_declared_limits": true
+  },
+  "schema": "hepta.moment-bank-hmm.scientific-result.v1",
+  "scientific_qualification_pass": true,
+  "source_freeze_sha256": "d1da5c749713020545e88320798ae13e1380da452b01b6ff759c53bb6daf1917",
+  "source_preparation_is_not_scientific_execution": true,
+  "sources_unchanged_after_computation": true,
+  "status": "scientific_calculations_complete",
+  "worker_proposed_exit_code": 0
+}

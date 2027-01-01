@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.moment-bank-hmm.draft-source-independent-review.v1",
+  "reviewer": "shadow_resume",
+  "review_kind": "STATIC_SOURCE_AND_MATHEMATICS_ONLY",
+  "review_pass": true,
+  "static_source_review_pass": true,
+  "scientific_execution_admitted": false,
+  "source_freeze_sha256": null,
+  "real_metadata_prepare_exit_observed": false,
+  "python_compile_executions": 0,
+  "source_import_executions": 0,
+  "scientific_executions": 0,
+  "new_reference_calls": 0,
+  "new_f32_head_calls": 0,
+  "new_native_calls": 0,
+  "reviewed_repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_tree": "a6dc3a902abac9f1b56112c87b73ea56cfdf40ef",
+  "preserved_previous_draft_tree": "1d59158b5eb96ce5cb2643469d004fab88b56e97",
+  "bindings": [
+    {
+      "path": "DRAFT_STATUS.json",
+      "git_blob_sha": "b3071aba3e1761014f5f9862ad3310ecbdffd718",
+      "bytes": 2103,
+      "sha256": "70e5b3cdd8f4996fb219e302b84460ed78a410062aaae849fe9056ca76c05f27"
+    },
+    {
+      "path": "README_ZH.md",
+      "git_blob_sha": "73faeac4f97145f03a557398dfbdb6764a044b5e",
+      "bytes": 2243,
+      "sha256": "060f767981570064e5e547e69723aa3786a02e1a7766e3647a6b6d9e59556ecd"
+    },
+    {
+      "path": "source/CONFIG.json",
+      "git_blob_sha": "fe9b1eae5f789ed887cb67034b496196b119aa10",
+      "bytes": 3776,
+      "sha256": "817ac613229398b8abd24ea3611bdc1185c49bcf8b31eab8076dbc2bff86927d"
+    },
+    {
+      "path": "source/DERIVATION_ZH.md",
+      "git_blob_sha": "7b4eb20d1aa9500aa9cf484c7fbbe6d8af972807",
+      "bytes": 5352,
+      "sha256": "6d3d2c9e36c51df1d72fc60a3eb268dcb934387e200e5fd73c590f72f618e85f"
+    },
+    {
+      "path": "source/PROTOCOL_ZH.md",
+      "git_blob_sha": "ec2c056661bd0774d4d4e9d182ff018eee21d9cf",
+      "bytes": 7868,
+      "sha256": "bb6a4a80ee579542f95974cc83e0a887ec5c2fbda92a6c1842063cdceee7c0b2"
+    },
+    {
+      "path": "source/experiment.py",
+      "git_blob_sha": "2a94746c09e095a23c95dcc9501c85c7cbca3ad5",
+      "bytes": 35264,
+      "sha256": "e3537224cc3197326fa0edc4ac40d63b5c053f5578be83420405a24d2a4245ce"
+    },
+    {
+      "path": "source/prepare.py",
+      "git_blob_sha": "5014e28783748e9101ec4d20543019aa91ec8e18",
+      "bytes": 3263,
+      "sha256": "cdb2bb7c08e078480d18e3fd2dcd8b0e554200a1c6a0dd4a8ca023a6bfeaec23"
+    }
+  ],
+  "all_seven_git_blobs_read_in_full": true,
+  "source_findings": [
+    {
+      "id": "information",
+      "pass": true,
+      "statement": "Controller knows the chosen initial joint law and six moments, but does not observe realized Z0 or R0. It sees only future noisy observations after deterministic continuation cost. The complete-tree claim is restricted to this information structure.",
+      "qualification": "If correlated R0 were observed, it could disclose Z0 and the enumerated bank would not be the complete policy class of that different problem."
+    },
+    {
+      "id": "matrix_and_time",
+      "pass": true,
+      "statement": "For row-vector p,s,t and column-vector d,f, K0[o][z,zp]=T[z,zp]*B[o,zp], K1=(-1/100)K0, K2=(1/10000)K0. Continue pays cost, transitions hidden state, then observes. Stop payoff is zero for correct guess and minus one otherwise. The d/f backup expands (r+G') and (r+G')^2 correctly."
+    },
+    {
+      "id": "full_tree_inventory",
+      "pass": true,
+      "statement": "N0=2; Nk=2+N(k-1)^2 gives 2,6,38,1446. Stop indices 0 and 1 and lexicographic negative/positive observation child indices implement the declared branch-composable policy class. This is not an assertion about an old shared F32/L1 head family."
+    },
+    {
+      "id": "independent_full_law",
+      "pass": true,
+      "statement": "The reference recursively enumerates state/observation paths using integer 7/1 transition and 4/1 observation factors with denominator40. It does not call kernels or moment backups. Early stopping is completed to denominator40^3; initial probability denominator4 and cent offsets produce the declared Y law. Model constants and tree syntax are deliberately shared, not statistically independent experiments."
+    },
+    {
+      "id": "root_moments",
+      "pass": true,
+      "statement": "For every one of 1446 trees and four laws, mean=s1+pd and second=t1+2sd+pf are exactly compared as Fractions with the independent full law. Exact support and mass are checked. F is evaluated at the root complete law; no dynamic Bellman interpretation of mean-variance F is inserted."
+    },
+    {
+      "id": "operation_counts",
+      "pass": true,
+      "statement": "The structural recurrences imply1492 constructed policy nodes,1484 continuation backups,2892 conditional-law references,174956 recursive node visits,131940 terminal paths and5784 joint-law/moment comparisons. Code records actual increments and requires equality, rather than simply copying planned counters."
+    },
+    {
+      "id": "integer_root_order",
+      "pass": true,
+      "statement": "isqrt(floor(n*10^120/d)) is enclosed by exact cross products k^2*d<=n*10^120<(k+1)^2*d. Sign reversal through -beta*sqrt constructs correct F bounds. Equal exact (mean,variance) groups are ties. Sorted adjacent groups must satisfy strict upper<lower, which certifies the entire order by transitivity.",
+      "qualification": "Different moment pairs can still have the same F. The source fails qualification on overlapping or equal distinct-group intervals rather than assuming away such ties or raising precision after data."
+    },
+    {
+      "id": "f32_actual_consumer",
+      "pass": true,
+      "statement": "Fraction-to-F64-to-F32 conversion is explicit. The69408-byte file is exclusively written, durably flushed, actually read back and decoded. Each of5784 dual heads uses the read-back coefficients for two six-coordinate sequential F64 dot products. Input moment representability is checked exactly. The source does not replace the original 2x48 checkpoint consumer or claim native hia execution."
+    },
+    {
+      "id": "selection_and_regret",
+      "pass": true,
+      "statement": "All1446 actual F64 objectives per law are compared with strict > so equal values preserve the smallest index. True qualification is membership in the independently certified complete optimum set, not the value of libm.sqrt. Nonfinite values and negative floating variance fail without clipping. A nonoptimal selected tree records rigorous regret bounds when exact order is certified."
+    },
+    {
+      "id": "io_fix",
+      "pass": true,
+      "statement": "The original draft counted one F32 consumption read while later describe calls read the same file twice more. Revision2 separates consumption attempts/completions/bytes from instrumented integrity IO. The final worker terminal requires1 consumption read plus2 integrity reads,3 successful file reads and208224 bytes in total. Only the consumption read decodes coefficients.",
+      "qualification": "RESULT is explicitly a pre-manifest snapshot. WORKER_TERMINAL carries post-manifest IO. External later reviews are separate."
+    },
+    {
+      "id": "source_delta",
+      "pass": true,
+      "statement": "The six mathematical functions construct_moment_bank, enumerate_full_conditional_law, compose_initial_law, initial_features, exact_objective_interval and actual_f64_head are byte-identical between r1 and r2. prepare.py is byte-identical. Changes are information-set declaration and source checks, IO instrumentation/names, and their documentation/status hashes.",
+      "function_equality": [
+        {
+          "function": "construct_moment_bank",
+          "bytes_unchanged": true
+        },
+        {
+          "function": "enumerate_full_conditional_law",
+          "bytes_unchanged": true
+        },
+        {
+          "function": "compose_initial_law",
+          "bytes_unchanged": true
+        },
+        {
+          "function": "initial_features",
+          "bytes_unchanged": true
+        },
+        {
+          "function": "exact_objective_interval",
+          "bytes_unchanged": true
+        },
+        {
+          "function": "actual_f64_head",
+          "bytes_unchanged": true
+        }
+      ]
+    },
+    {
+      "id": "resources_and_once",
+      "pass": true,
+      "statement": "A single Linux process sets AS256MiB, CPU60s, one CPU affinity and no core dump. Main timer is absolute entry+58s; finalization is entry+63s. Root must enforce external TERM64s/KILL+1s. actual_once is exclusive, and durable intent precedes all tree/reference/weight/head work. Output and free-disk gates are explicit. There is no automatic retry."
+    },
+    {
+      "id": "real_exit_boundary",
+      "pass": true,
+      "statement": "RESULT and WORKER_TERMINAL are proposed receipts. Later final writes or limits can still fail. True external process exit0, final timing, final output membership and all qualification gates are necessary; a success-looking file alone is insufficient. A failure before scientific intent cannot authorize a retry by this review."
+    },
+    {
+      "id": "separation",
+      "pass": true,
+      "statement": "No old panel/checkpoint, random sampling, gradient training, production adoption or native call is part of this new finite experiment. The old360-second failure and v5 strict failure are unchanged. Standard-library audit hook blocks declared numeric/random imports, subprocesses and network; process-initialization entropy is explicitly not instrumented."
+    }
+  ],
+  "required_before_any_dispatch": [
+    "Restore exact seven source/status bytes, preserving r1 separately.",
+    "Run the metadata-only prepare.py once to compile without importing experiment functions, create source freeze, and retain true external exit.",
+    "Independently bind the actual source freeze and metadata terminal to these exact source bytes; issue the separate execution-admission review required by the runner.",
+    "Root alone may dispatch the unique science command with declared external timeout; this static review does not authorize or simulate its execution."
+  ],
+  "new_problem_results_known": false,
+  "scope_limits": [
+    "No measured original-checkpoint improvement.",
+    "No comparison with BP or traditional training.",
+    "No all-input-domain F32 optimality guarantee.",
+    "No claim of efficient full-tree scaling.",
+    "No proof of a real encoder collision.",
+    "No relabeling of F as U."
+  ],
+  "unresolved_static_source_blockers": []
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.two-row-head.diagnostic-rules.v1",
+  "status": "AUTHORED_NOT_COMPILED_NOT_EXECUTED",
+  "evidence_scope": "Source and bound historical qualification JSON only",
+  "current_operations": {
+    "new_weight_array_reads": 0,
+    "model_calls": 0,
+    "head_calls": 0,
+    "native_calls": 0,
+    "optimization_calls": 0,
+    "training_steps": 0,
+    "production_adoptions": 0
+  },
+  "actual_arithmetic": {
+    "storage": "finite little-endian F32 shape(2,48)",
+    "features": "fixed stored F64 h[48]",
+    "operation_order": "promote F32 exactly, two F64 row dots, then row1-row0",
+    "prediction": "score>0 -> +1; score<=0 -> -1",
+    "bitwise_substitution_allowed": false
+  },
+  "steps": [
+    {
+      "order": 1,
+      "stage": "SOURCE_IDENTITY",
+      "required": "Verify all seven source/old-report SHA256 bindings in SOURCE_BINDINGS.json; check original source freeze links contract and admission",
+      "can_run_in_metadata_auditor": true,
+      "failure": "REJECT_SOURCE"
+    },
+    {
+      "order": 2,
+      "stage": "FIELD_ROLE",
+      "required": "Resolve each role through admission, NPZ key and the384-byte uncompressed C-order array SHA; never use container offset as word offset",
+      "can_run_in_metadata_auditor": false,
+      "failure": "REJECT_IDENTITY"
+    },
+    {
+      "order": 3,
+      "stage": "STORED_SUBSPACE",
+      "required": "Read actual finite F32 values; all rows centered, parent posterior columns zero; primary-only q pairs antisymmetric with effective plus coefficient a>=0. Preserve signed-zero bytes by full-array SHA",
+      "can_run_in_metadata_auditor": false,
+      "failure": "REJECT_SUBSPACE"
+    },
+    {
+      "order": 4,
+      "stage": "ORIGINAL_RMS_COST",
+      "required": "Authenticate original positive saved F64 RMS scales; derive actual exact-dyadic edit delta_j=(W1-W0-P1+P0)_j; compute B=sum r_j|delta_j| and actual two-row absolute cost and require equality plus B<=4",
+      "can_run_in_metadata_auditor": false,
+      "failure": "REJECT_BUDGET",
+      "not_substitutes": [
+        "Unweighted L1",
+        "Frobenius norm",
+        "Ideal solver proposal",
+        "Newly rescaled or estimated RMS"
+      ]
+    },
+    {
+      "order": 5,
+      "stage": "STORED_ROW_GUARD",
+      "required": "For all354 original h/sign/mu identities, preserve original two-dot consumer; compute exact stored score and declared gamma99+196-minsubnormal enclosure, require observed value inside and sign*s_exact-error>=mu",
+      "can_run_in_metadata_auditor": false,
+      "failure": "REJECT_ORIGINAL_MARGIN",
+      "boundary": "This is future separately admitted work; the present source audit only reads old qualification results"
+    },
+    {
+      "order": 6,
+      "stage": "EQUIVALENCE_DIAGNOSTIC",
+      "required": "If a reparameterization is proposed, first derive eta=actual d_new-d_old. Bound total observed-score change by sum |h_j||eta_j|+E_old+E_new; require a certified sign interval. Identical real d does not imply identical F64 score bits",
+      "can_run_in_metadata_auditor": false,
+      "failure": "UNRESOLVED_MARGIN",
+      "positive_rule": "old_observed_score-D>0",
+      "negative_rule": "old_observed_score+D<=0",
+      "otherwise": "NO_SIGN_TRANSFER_CERTIFICATE"
+    },
+    {
+      "order": 7,
+      "stage": "TASK_AND_GLOBAL_VALUE",
+      "required": "Retain all independent task gates, actual input/source identities, NDU-law semantics, original acceptance logic and rollback; fixed classifier norm or original354-row pass does not certify future returns",
+      "can_run_in_metadata_auditor": false,
+      "failure": "REJECT_TASK_OR_UNESTABLISHED_VALUE_SEMANTICS"
+    }
+  ],
+  "real_geometry": {
+    "unconstrained_minimum_frobenius": "deltaW0=-delta/2, deltaW1=delta/2; squared norm=sum(delta^2)/2",
+    "unconstrained_minimum_weighted_entry_l1": "sum r_j|delta_j|; per-coordinate splits -t_j delta_j,(1-t_j)delta_j,0<=t_j<=1",
+    "current_centering_removes_common_mode_freedom": true,
+    "centering_is_not_an_identified_defect": true,
+    "primary_nonnegative_q_is_not_nonnegative_full_weights": true
+  },
+  "roundoff": {
+    "model": "binary64 round-to-nearest, no overflow, gradual underflow; fixed stored features only",
+    "unit_roundoff": "1/9007199254740992",
+    "gamma": "99/(2^53-99)",
+    "underflow_term": "196/2^1074",
+    "E": "gamma*sum_j abs(h_j)*(abs(W0j)+abs(W1j))+underflow_term",
+    "new_parameter_error_included_separately": true,
+    "feature_generation_error_enclosed": false
+  },
+  "call_put": {
+    "raw_financial_value_semantics_established": false,
+    "upstream_local_call_put_already_mixed_into_steady": true,
+    "classification_difference_identifies_both_values": false,
+    "conditional_raw_centered_output_linf_lower_bound": "abs(C+P)/2",
+    "conditional_raw_centered_output_l2_squared_lower_bound": "(C+P)^2/2",
+    "conditions": "Only if the ideal algebraic outputs(-z,z), or separately certified exactly antisymmetric actual outputs, must fit(C,P) in the same units without a meaning-changing post-transform",
+    "post_nonlinearity_requires_new_analysis": true,
+    "actual_float_sum_error_correction": "If only |y0+y1|<=epsilon_sum is proved, replace |C+P| by max(0,|C+P|-epsilon_sum) in both lower bounds"
+  },
+  "scope_permissions": {
+    "script_may_read_bound_source_and_old_json": true,
+    "script_may_import_audited_code": false,
+    "script_may_load_arrays": false,
+    "script_may_write_parameters": false,
+    "script_may_dispatch_science": false,
+    "new_execution_admission": false
+  }
+}

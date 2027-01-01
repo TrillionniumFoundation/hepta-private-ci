@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.first-passage-truncation-independent-review.v1",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "review_kind": "PURE_MATHEMATICS_AND_SOURCE_IDENTITY",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "669847be184ec36a6ff8b98da4a23861996dc5a3",
+    "blob": "11e25ac7cbeac633e73ccc5b13620c3bcf6cf220",
+    "bytes": 14549,
+    "sha256": "f5c7afb111be2ccd9098baa79bda7119cd6d40e1ef7597ccb6d43fdd4fae3d27"
+  },
+  "preserved_v1": {
+    "blob": "7394a7d373ff0b714833a347a6d3ff788310d3ae",
+    "bytes": 14425,
+    "sha256": "e91d4057b3b21cad29271dd10c0e3c4377b53a37640dba04b1ec87dc4ff82b72"
+  },
+  "revision_check": "Exactly one paragraph in section9 changes. Finite observation-feedback trees require finite horizon/action/observation alphabets; finite hidden state is separately used for finite-dimensional matrix compilation.",
+  "findings": [
+    {
+      "id": "coupling_tv",
+      "pass": true,
+      "proof": "Under the same initial law, information and action randomization, a legal stop wrapper agrees with the full policy on tau<=T. Hence TV<=P(tau>T), using TV=sup_A. The variance difference bound min(M^2 e,M^2/4) and concavity of sqrt give the stated Omega_TV."
+    },
+    {
+      "id": "single_vs_double_error",
+      "pass": true,
+      "proof": "C_T Pi subset Pi_T subset Pi gives V<=V_T+Omega by taking sup after a per-policy inequality; V_T<=V. Deploying pi_hat,T in Pi_T loses at most eta+Omega. Selecting by truncated score then deploying its full counterpart requires another endpoint Omega, giving eta+2Omega. Suprema need not be attained."
+    },
+    {
+      "id": "qualitative_vs_uniform",
+      "pass": true,
+      "proof": "For any epsilon choose a fixed epsilon/2-optimal policy. Its almost-sure termination makes q_pi(T)->0; legal C_T and a uniform support bound then imply V_T->V. This argument yields no computable uniform finite-T rate. Arbitrarily delayed deterministic stops or hazards p tending to0 invalidate a uniform tail certificate."
+    },
+    {
+      "id": "survival",
+      "pass": true,
+      "proof": "The history-uniform m-step conditional survival inequality iterates by the tower property to r^floor(T/m). A fully observed control relaxation is an upper bound only when its action set contains the original set and its augmented kernel is valid. A fixed-policy Q certificate does not cover all edited policies."
+    },
+    {
+      "id": "reset_and_cost",
+      "pass": true,
+      "proof": "Internal reset remains a transition in the survival kernel. Q=[1] with a reset every step has local reset time1 but real termination time infinity. Unbounded negative accumulated costs generally violate a common support bound; resetting the ledger or using M=cT does not repair that assumption."
+    },
+    {
+      "id": "sharp_discount_constant",
+      "pass": true,
+      "proof": "For discrete n=tau-T>=1, write x=gamma^n in[0,gamma]. The residual bound is gamma^T[(C+G)+(G-C)x], C=R/(1-gamma). An affine function reaches its supremum at x=0 or gamma, yielding max{C+G,R+(1+gamma)G}. Endpoint reward assignments in the proof attain or approach both extrema."
+    },
+    {
+      "id": "same_sign_discount",
+      "pass": true,
+      "proof": "When running and terminal payoffs are all on the same side of0, the remaining original payoff and forced terminal payoff lie within one interval of width max{C,G}. The residual bound becomes gamma^T max{C,G}. It is invalid if only running rewards share the sign but terminal rewards remain in[-G,G]."
+    },
+    {
+      "id": "w1_w2",
+      "pass": true,
+      "proof": "Coupling gives W1<=gamma^T B q and W2<=gamma^T B sqrt(q). The bounded-support W1 variance bound is min(2M W1,M^2/4). For arbitrary square-integrable laws, the L2 gradient of F is1-beta(Y-EY)/sqrt(1+Var/Delta), of squared norm1+beta^2 Var/(1+Var/Delta)<=1+beta^2 Delta; this proves the stated W2 Lipschitz constant."
+    },
+    {
+      "id": "discount_support",
+      "pass": true,
+      "proof": "Pathwise absolute payoff is at most C(1-gamma^tau)+G gamma^tau<=H=max(C,G), including tau=infinity with terminal term0. Thus same-sign uses M=H; mixed-sign can shift both laws by-H and use M=2H. F differences and transport distances are invariant under this common shift."
+    },
+    {
+      "id": "first_passage_resolvent",
+      "pass": true,
+      "proof": "For substochastic finite fixed-policy Q and k=1-Q1, P(tau=T+n)=mu Q^(T+n-1)k. Summing gamma^n for n>=1 gives ell_T=gamma mu Q^T(I-gamma Q)^(-1)k. Gamma<1 guarantees the Neumann inverse even if nonterminating paths exist. With coefficient G-C<0, an upper bound on error uses a lower bound on ell."
+    },
+    {
+      "id": "finite_bank",
+      "pass": true,
+      "proof": "Finite actions, observations and horizon give finitely many feedback trees. The amended paragraph correctly separates this from finite-dimensional moment-state closure. Hidden accumulated reward, action eligibility, absolute deadlines and real costs must remain represented; arbitrary shared-NN/F32/L1 feasibility is not inferred."
+    }
+  ],
+  "important_scope_conditions": [
+    "Sections7-8 use discrete integer time: finite n belongs to{1,2,...}. A continuous-time First-Passage problem must first justify this discretization or use a separate continuous-time residual theorem.",
+    "Counterexample to transferring the discrete sharp constant directly: R=0, forced terminal payoff-G, original terminal payoff+G at tau=T+epsilon. As epsilon->0+, the difference approaches2 gamma^T G, exceeding gamma^T(1+gamma)G. This is outside the paper's stated integer-time domain.",
+    "Uniform policy/domain/initial-law quantifiers are essential for finite-T global optimality certificates. Cached histories or a single estimated hazard do not establish them.",
+    "Legal stopping, same information, true fees and representability in the declared policy class must be proved. A fixed NN family is not automatically closed under the stop wrapper.",
+    "These theorems do not independently certify actual HeptaTrader termination, reset semantics, kernels, discounting, costs or weight budgets."
+  ],
+  "current_checkpoint_or_execution_admission": false,
+  "old_failures_or_12_task_gates_changed": false,
+  "reviewer_operations": {
+    "models": 0,
+    "heads": 0,
+    "native_calls": 0,
+    "reference_kernels": 0,
+    "policy_enumerations": 0,
+    "random_samples": 0,
+    "gradient_steps": 0,
+    "source_execution": 0,
+    "git_ref_updates": 0
+  }
+}

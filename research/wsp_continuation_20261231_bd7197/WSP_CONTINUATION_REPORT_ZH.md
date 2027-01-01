@@ -4,29 +4,53 @@
 
 ## 核心结论
 
-直接编辑已经能修复可定位的局部读出问题。当前证据尚不足以用它替代完整能力学习，或把解析算子正确直接转换成端到端收益。
+直接编辑能够修复可定位、可表达的局部读出问题。本轮已完成真实 checkpoint 对照、Pocket4 完整父子前向、原生字段编辑/恢复，以及有限 HMM 的无梯度全局规划复现；目前仍未得到足以采纳到真实交易模型的端到端收益。
 
-- 真实HCSN重建checkpoint完成10臂对照。10%预算direct的测试MSE相对parent下降66.888%，仍是静音基线的1.5313倍；bias-only解释99.9026%的改善。
-- 固定旧读出、仅加非负posterior的预算4家族已被精确不可行证明排除；联合编辑两份F32字段通过354条原训练约束，但新seed面板仍有两个high-hazard门失败。
-- 一个四非零系数、相对parent六个F32字改变的解析控制，把high-hazard从180/256提高到202/256，却使其他场景退化。它只获得局部表达与事后诊断结论。
-- 已实现HIA原生条件字节编辑/恢复核与Q16价值比较核。新联合字段shadow、installed owner及崩溃恢复仍未闭合。
-- 新证明分别处理表示信息损失、头表达约束、优化缺口、Continuation Q误差和全局NDU目标。两个全局辅助标量及完整(d,f)策略矩库提供无需梯度、保留终值目标的规划接口；后者可去掉辅助参数网格，实际checkpoint的状态/参数预算与编译资格仍未完成。
+- 真实 HCSN 重建 checkpoint 完成 10 臂对照。10% 预算 direct 的测试 MSE 相对 parent 下降 66.888%，仍为静音基线的 1.5313 倍；bias-only 解释 99.9026% 的改善。
+- Pocket4 固定 85 行上完成 170 次完整前向，父子都为 5/85 命中，PRICE 答案与 ACT 选择均未改变。raw-softmax Brier/NLL 略有改善；原训练固定校准与完整 consumer 解释单独核对，不能把字段名 consumer 当成完整生产路径。
+- 联合编辑两个 2×48 F32 字段通过 354 条原训练约束，固定面板通过 10/12 质量门。原生 shadow 已实际运行且独立复核通过，两个 high-hazard 门仍失败；全部候选均已恢复，没有采纳。
+- 完整 (d,f) 策略矩库已经在 V8 和正常 Colab CPU 上分别完成固定 H=3 的无梯度编译与评价。Python 实际消费 69,408 字节 F32 文件，完成 5,784 次双输出 head；这是有限已知 HMM 的方法验证，尚不等于真实 checkpoint 的能力提升。
+- 新推导给出全局 NDU 的 W2 迁移界、First-Passage 截断与 Reset 的有效条件，并区分固定法则下的随机策略、稳健 max-min 和组合收益。正在把已验证的矩读出及 NDU 比较进一步实现为 HIA 原生路径。
 
-执行环境反复断连，一次恢复后原临时研究目录缺失。完整1536条面板、原字段和源码已按哈希恢复，并保存为证据文件第3版；v4成功的真实外层终态保留，但完整原结果包尚未恢复。独立v5已实际执行：数值验证完成，严格封装因4次拒读而失败，关键原文和完整包现已恢复并保全。没有创建周期续研任务，也没有用长实验代替研究；本任务尚未达到“连续20小时且所有blocker闭合”的完成条件。
+已有历史失败及 UNKNOWN 任务保持原状态；新执行另行冻结、审查并记录。生产模型采纳为 0、真实交易为 0。本任务尚未达到用户要求的“连续 20 小时且全部 blocker 闭合”；没有创建周期续研任务或以长实验时长替代研究。
 
-## 模型身份与Pocket4
+## 模型身份与 Pocket4
 
-Pocket4 Laya、ROG HCSN重建checkpoint、HCSN/EWMA posterior参数场是不同模型。ACT/ESCALATE不是已确认的金融Call/Put；重建decoder的改善不能直接作为交易收益。
+Pocket4 Laya、ROG HCSN 重建 checkpoint、HCSN/EWMA posterior 参数场是三个不同对象。ACT/ESCALATE 不是已确认的金融 Call/Put；重建 decoder 的改善也不等于交易收益。
 
-Pocket4 base为643,835,514字节、170个tensor，含321,908,995个F16权重和3个F32 temperature buffer。全量扫描NaN/Inf=0、零值161、subnormal339,106、无全零tensor，temperature均为1；扫描没有加载模型或执行forward。[完整身份和数值扫描](pocket4/base_numeric_scan_v1/README_ZH.md)
+Pocket4 base 为 643,835,514 字节、170 个 tensor，含 321,908,995 个 F16 权重和 3 个 F32 temperature buffer。全量扫描 NaN/Inf=0、零值 161、subnormal 339,106、无全零 tensor，temperature 均为 1；该扫描本身没有执行 forward。[身份与数值扫描](pocket4/base_numeric_scan_v1/README_ZH.md)
 
-Parent/child共有部分2,214个值改变，child新增66个ACT参数。必须在加载child前冻结parent zero-B ACT，避免只恢复scorer却残留child ACT。
+Parent/child 共有部分 2,214 个值改变，child 新增 66 个 ACT 参数。正式评价在加载 child 前保存 parent 的 zero-B ACT，并在完成后恢复全部 factor 原字。base 冻结、RNG 不变和 factor 恢复检查均通过。
 
-最近成功的资源观察是纽约16:32:18：队列114完成、2失败、0运行；可用内存6,340,542,464字节，低于原8 GiB门槛，full PSI avg10=.11、avg60=.97。后续连接器不可达，当前资源未知。
+### 实际完整前向
 
-原独立WATCH已正常收集并撤销，85条成熟评价标签继续封存。计划170次父子完整forward，实际0，覆盖0/85；新的accuracy、NLL、PnL、NDU未知。重叠horizon不等于85个独立市场试验。
+纽约 2026-12-31 20:13 左右的资源观察显示约 14.696 GiB 可用内存、PSI full avg10/60=0，满足原 8 GiB 门槛。队列为 114 完成、2 失败、0 运行，控制器等待新的成熟标签；不能把这一状态描述为仍有训练 worker 正在运行。
 
-当前正式Colab私有CPU合同每文件≤4 MiB、总输入≤8 MiB，不能接纳此base。Kaggle已有私有dataset/model引用仍须核实owner、版本和运行资格。没有拆分伪装、改profile或公开私有材料。[最新资源、主干及云路线复核](https://github.com/TrillionniumFoundation/heptatrader/blob/e27ad0088d798ffaef987ffbcee39d195629b015/docs/research/wsp_checkpoint_20261231_bd719/read_only_followup_v2/REVIEW_ZH.md)
+冻结 continuation-v3 随后一次完成全部 170 次完整前向，worker 用时 103.583143189 秒，真实外层进程 exit 0。评价没有新拟合、梯度、候选或下单。原 v1 资源拒绝与 v2 源审阻塞均保留，未作为成功覆盖。
+
+| 固定 raw-softmax 指标 | parent | child |
+| --- | ---: | ---: |
+| 总体命中 | 5/85 | 5/85 |
+| 300 秒命中 | 3/65 | 3/65 |
+| 900 秒命中 | 2/20 | 2/20 |
+| Brier | 0.979736342835063 | 0.9788936757652523 |
+| NLL | 2.2309604417231155 | 2.22906777438977 |
+| PRICE 第 0 类预测数 | 66/85 | 66/85 |
+| ACT 选择第 0 类 | 85/85 | 85/85 |
+
+PRICE 答案变化、ACT 选择变化、正确增益与正确损失均为 0。保存输出的只读诊断显示 ACT 概率全部为 [1,0]，而其 logits 各有 85 种字节模式，说明是当前 raw 概率路径的饱和，不能直接归因于恒定 logits。PRICE confidence、margin 略降、entropy 略升，符合概率变平但决策未变。
+
+这 85 行只有 67 个 sample/anchor，18 次跨 horizon 复用；300 秒窗口有大量重叠，900 秒窗口两两均重叠，因此不能给出 85 个独立市场试验的置信区间。完整 state digest 均不同，也不能把共同 anchor 当作完全相同的 encoder 输入。
+
+### PRICE480 与完整 consumer 的边界
+
+源码独审确认 PRICE480 是 512 条历史 PRICE 诊断行扣去 32 条训练行，不是输出维度。实际为七个 bp 分箱，边界 −10/−3/−1/1/3/10；百分比标签乘 100 的转换正确。固定 child 仅训练 300 秒，900 秒须单列。默认 encode 与声明的 RAW 路径一致，目前没有 RAW/compact 混用的证据。
+
+本轮冻结协议记录的 raw-softmax 没有应用原 job 在训练阶段固定的 PRICE/ACT 校准。即使旧字段命名为 consumer，也不能据此宣称完整候选 consumer 已验证。固定消费者 v3 源码及真实元数据已独审通过，后处理仅作用于已保存 logits；不使用 85 行重新拟合温度、阈值或选择新候选。child 原 PRICE centered-Brier 权重为 0.0397510467570488，原 ACT 温度为 2688.9150390625；另列训练阶段已固定的 parent PRICE 比较器 0.03952107136251513。parent 本身没有已确认 ACT 校准，保持 UNKNOWN，不套用 child 温度。后处理实际结果尚待观察，旧 raw 结果保持不变。
+
+真实费用、成交滑点、容量和仓位尚未识别，PnL 与全局 NDU 收益仍未知；没有把费用假定为零。公开证据见 [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)，私有逐行输出保存在 Library。
+
+正常 Colab 公共 ML CPU 路线现已实际完成本轮合成 HMM；它没有上传 Pocket4 base 或私有市场材料。私有 checkpoint 的正式云合同仍须适配 643 MB 输入，Kaggle 私有 owner/版本绑定仍待闭合。
 
 ## 真实 HCSN 实验
 
@@ -302,6 +326,43 @@ F32减法、加法仍会舍入。若初始平面误差e0，每层比较块误差
 来源：[ReLU与仿射下界全文](global_ndu_planning_v1/relu_compilation/ANALYTIC_RELU_COMPILATION_AND_AFFINE_HEAD_GAP_ZH.md)。
 
 
+## 从实际 48 维电路到无梯度全局规划
+
+### 已定位的实际结构
+
+旧 24 维由四个快/慢边界或 ready 差及 20 个三次单项式组成；新增 24 维是 12 个 regime 假设的后验质量乘条件正/负通道。现有系统已经含 regime×sign Belief。内层 call/put/hit 先融合成稳态读出，随后进入外层 2×48 head；这些命名尚未建立真实金融价值语义。
+
+两行权重已中心化，公共模式本来为零；消去它不会免费提高能力。C.score 做两次 F64 行点积后取差，不能把先减权重再点积视为逐 bit 相同。主头对某些纯后验质量方向不可见；需要检查实际可达状态与动作价值。[实际电路](actual_48_feature_circuit_map_v1/)、[交叉审查](actual_48_feature_circuit_map_review_v1/)、[头几何](new_math_supplements/head_common_mode_geometry_v1/)。
+
+### 两次实际矩库验证
+
+固定 HMM：h=1/8、观测正确率4/5、继续费用1/100、期限3、四个初始联合收益/隐藏状态 law。控制器知道 law 与联合矩，不知道隐藏实现值。完整确定性树数依次2、6、38、1446。
+
+| 项目 | V8 实际实验 | 正常 Colab Python 复现 |
+| --- | --- | --- |
+| F32 bank | 69,408 字节内存消费 | 69,408 字节文件消费 |
+| 双矩 head / 行点积 | 5,784 / 11,568 | 5,784 / 11,568 |
+| 参考节点 / 终端路径 | 174,956 / 131,940 | 174,956 / 131,940 |
+| 精确一二阶矩相等检查 | 11,568 通过 | 11,568 通过 |
+| 四个实际所选树 | 213、193、213、213 | 213、193、213、213 |
+| 真实 law 目标 regret | 四项均0 | 四项均0 |
+| 时间边界 | V8协作式时钟记录 | 实际外层exit0，3.907269922秒 |
+| 原模型/梯度训练/native | 均0 | 均0 |
+
+两次 bank 的 SHA 均为 c65a91c5422ce5a301a1168fba1c6d5b5468cbf874a24b5dbf59a884302c01b8。Colab RSS 37,814,272 字节，单核、CPU60秒/AS256MiB、外层64秒+1秒终止预算保持。独审核完213成员ZIP、199项manifest、所有排序/舍入；实际文件消费1次、完整性读2次，共208,224字节。
+
+[Colab实际结果](moment_bank_hmm_colab_actual_v1/)、[V8实际结果](moment_bank_v8_actual_v1/)。H=3中相反收益相关结构恰好选择同树；p-only不充分的H=0反例单列，不能混成一次实验。该结果不等于实际 checkpoint 的 BP 胜负。
+
+### 全局目标、误差迁移和规模成本
+
+对仓内 F=m−βΔ(√(1+Var/Δ)−1)，平方可积收益的全局迁移界为 |F(P)−F(Q)|≤√(1+β²Δ) W₂(P,Q)。它允许无界但二阶可积的收益；TV 小并不足以控制稀有大损失。候选接受需同时扣除两端估值/模型 law 误差，不能只证明解析式本身正确。[W2证明与独审](new_math_supplements/w2_global_ndu_v1/)。
+
+First-Passage 截断必须区分真实任务终止和内部 Reset，保持相同信息、费用与合法停止策略。部署截断策略损失界为 η+Ω；按截断评分选择完整策略再部署，需要 η+2Ω。逐策略几乎必然终止不提供统一有限期限；Reset 每步发生也不保证任务结束。折扣界和 resolvent 均有明确离散时间前提。[修订证明与独审](new_math_supplements/first_passage_reset_v2/)。
+
+固定 law 下 F 对 law 混合为凸，完整确定性树已覆盖合法随机反馈最优值；未知环境 max-min 可以受益于随机化，同时投资组合又需要联合协方差，不能用这个结论删除组合控制。[随机策略与组合输出](new_math_supplements/randomization_portfolio_v2/)。
+
+完整枚举的规模代价必须计入：N₀=2、Nₜ₊₁=2+Nₜ²；H=4便有2,090,918棵树，对应六输入双矩F32库100,364,064字节（规模公式，尚未执行）。无梯度不等于低计算成本。实际扩展需经证明的状态压缩、支配剪枝或受控近似，并重新验证原权重预算与质量门。
+
 ## 最新文献与实际复现范围
 
 检索日期2026-12-31。以下12月成果按arXiv预印本和作者仓库记录；论文中的作者结果与本项目执行结果分别列出。[此前检索与源码审计](LITERATURE_REVIEW.md)、[12月更新](WSP_DECEMBER_UPDATE_ZH.md)。
@@ -321,32 +382,29 @@ F32减法、加法仍会舍入。若初始平面误差e0，每层比较块误差
 
 LoopedWSP原49-call执行的外层终态仍保存；原完整输入、调用日志和独审报告尚未从临时目录损失中恢复。已归档的历史报告生成脚本没有重跑，也没有用它生成替代旧报告。[历史脚本的保存范围](new_math_supplements/historical_scripts/LOOPED_REVIEW_WRITER_PRESERVATION.json)
 
-## HIA原生子系统：已有组件和缺口
+## HIA 原生子系统：实际事务与剩余缺口
 
-当前已经从设计推进到两个执行过的HIA原生组件，但完整REA类闭环尚未交付。
+两个原生组件已完成组件测试：原 Q16 比较核 52 次 VM、55 次 native；96 字 F32 条件编辑/恢复核 230 次 native、41 次 VM。固定 profile、独占有效 buffer 及旧收益范围等前提保持不变。
 
-- **Q16价值比较核**：52次VM、55次native调用，其中36次有限收益law比较、16个控制和3个长度拒绝。结果27改善、3下降、6不确定；27个改善中包含3个静音对照。固定profile与收益范围内，整数阈值有严格F/U误差桥，不能泛化为任意NDU参数。
-- **96字F32条件编辑/恢复核**：230次native、41次VM；8个成功、219个Core拒绝和3个ABI拒绝；两份旧字段完成stage/restore。证明范围要求有效、非重叠且稳定的独占buffer；当前不是并发原子CAS，也不是崩溃恢复。
-- **宿主receipt边界**：289个检查，175个错误输入；旧接受27、新接受0。该原型不能作为正式Rust或全链路运行时已安全的结论。
-- **新联合字段shadow**：仍为0。恢复的v2执行源、69角色映射和草稿输入绑定是准备材料，不是已完成stage→同target读取→价值评价→restore。
-- **installed owner**：旧安装任务仍UNKNOWN；现有future retirement工具不能在身份映射未证明时清除或重用原任务。没有创建替代key掩盖未知执行。
+**本轮联合 shadow v3r2 已实际完成。** 外层 exit 0，用时 11.0496968009993 秒；科学用时 10.767276145999858 秒、RSS 82,563,072 字节。19 源码、18 输入冻结；9,216 次缓存 head、18,432 次 NumPy F64 行点积；4 次 HIA 原生字段调用、14 次原生 NDU 比较。两份实际 384 字节 buffer 全部恢复，3,072 个恢复输出逐字一致，canary 完整。
 
-[子系统接口设计](WSP_SYSTEM_DESIGN_ZH.md)、[原生组件接线说明](WSP_NATIVE_COMPONENT_INTEGRATION_ZH.md)、[Runtime实现与恢复源](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)。
+效果仍未通过：10/12 原质量门，两项 high-hazard 失败；14 个人工收益律比较为 10 改善、3 下降、1 不定，HCSN forced 也下降。聚合改善没有覆盖这些失败，shadow_pass=false，采纳为 0。独立只读审查核对原 ZIP 的 87 成员、9,216 个 head 与 28 个整数平方根见证，没有重复模型、head 或 native。完整原包已入 Library 第 5 版，公开证据见 [Runtime 2ba9141](https://github.com/TrillionniumFoundation/hepta-runtime/commit/2ba9141b7daf2049bf6184f4f5391327d24d6cd3)。
 
-建议的实际闭环是：固定模型与目标身份→定位结构和可编辑参数→生成有预算约束的候选→独占暂存→同一真实target读取候选→固定质量门评价→采用或恢复→核验parent字节与输出。Agent可以自主提出和筛选候选，但接受标准由已声明的目标、预算、数据划分和事务规则决定。
+本轮浮点 head 仍是 NumPy；HIA 原生的是字段事务及整数价值核。当前 installed catalog 没有浮点 head 合同。新的固定 HMM Q29 路线已完成源审、HIA 编译与不可变冻结：从原 F32 字进行整数精确解码，完成双矩读出和独立扩域 NDU 比较。源码暂存到 Colab 调度主机时出现 launch_unknown，原身份正在观察；Colab plan/execute 和四次计划原生调用均为 0。Q29 的新域与旧 Q16 domain 分别保持，不把编译准备当作执行。
 
-当前两个原生核仍需接入正式Worker、内存所有权、任务身份和发布路径。科学上的候选收益与工程上的参数消费/恢复要同时通过；单个组件通过不会自动解除另一个方面的失败。
+宿主 receipt 原型有 289 个检查、175 个错误输入，旧接受 27、新接受 0，范围不等于正式 Worker 或全语言证明。installed x230 原请求终态仍 UNKNOWN；正式对象消费、内存所有权、并发原子采用及崩溃恢复仍需闭合。当前事务要求串行独占。
 
+### 导入与历史失败
 
-### 导入机制的新实际结果
+新 stdlib 夹具外部 exit 0，默认导入 4 次 pyc 拒读、source-only 为 0，双方读取 4 个绑定源并得同值 3。它不能解释旧 v5 未记录的拒读路径；旧 strict 失败保持不变。新 shadow 来源准入与真实成功不回填旧执行记录。
 
-纯stdlib新夹具外部exit 0：标准CPython导入记录4次pyc拒读；仅源加载器为0。双方读取4个绑定源码、返回相同值3，拒写为0。新夹具未导入NumPy/模型、未运行数值参考或RNG API。源加载器不开放未知路径，保持绑定源码和SHA校验。[完整实际材料](guard_fixture_validation_v1/)，[两份独立审查](guard_fixture_validation_v1_review/INDEPENDENT_METADATA_REVIEW.json)。
-
-四条路径只属于新夹具；旧v5拒读路径仍UNKNOWN，原strict失败不改写。新联合字段shadow的19份源、18份输入和完整来源合同已完成最终绑定审查；执行宿主在root派发前离线，科学命令尚未启动，新增9216头读出与18次native均为计划数、实际0。
+[子系统设计](WSP_SYSTEM_DESIGN_ZH.md)、[原生接线](WSP_NATIVE_COMPONENT_INTEGRATION_ZH.md)、[Runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)。
 
 ## 仓内相关主线的最新核对
 
-本次最后固定核对的actual main为4a5867e73cb34d5ce532768e6c295c4739046b57，观察最晚时间2027-01-01 00:13:28 UTC，即纽约12月31日19:13:28。相对ce800679前进59个commit；比较API恰返300文件，另核相关目录身份，未声称全仓增量完整。PR的base SHA不是最新main。[固定版本、范围及25份上游原文](read_only_main_increment_v1/MAIN_INCREMENT_REVIEW_ZH.md)
+再次观察到 main 为997da6981c92f05d3a1fbac476046ab7a1dda0d6，比下述版本前进104个commit。比较API只返回300文件，不能当作全仓完整差异；新增主线继续按原文核对。下述具体结论仍绑定各自已读版本。
+
+此前完成深入核对的 main 为4a5867e73cb34d5ce532768e6c295c4739046b57，观察最晚时间2027-01-01 00:13:28 UTC，即纽约12月31日19:13:28。相对ce800679前进59个commit；比较API恰返300文件，另核相关目录身份，未声称全仓增量完整。PR的base SHA不是最新main。[固定版本、范围及25份上游原文](read_only_main_increment_v1/MAIN_INCREMENT_REVIEW_ZH.md)
 
 新增有限观察头显式保存(k,h)，重基继承剩余额度h，不能因后验回到旧值而补回预算。指定b=1/2、p=3/4、c=1/64的小模型中，h=0的值为1/2、h=1为47/64；若实际encoder将两者压成相同输入，只读该输入的标量头至少一处误差15/128。该条件性下界没有证明现checkpoint存在alias。原资格限静态隐态、IID/hazard=0，不修复high-hazard。
 
@@ -358,35 +416,33 @@ PRED主线区分下一观察forecast与当前隐态读出，已有联合权重�
 
 ## 六个目标模块的实际状态
 
-| 模块 | 已得到的证据 | 剩余闭合条件 |
+| 模块 | 已有证据 | 仍需闭合 |
 | --- | --- | --- |
-| 状态表示 | 真实decoder的bias/错特征/均值特征对照；表示alias与价值差定理 | 在真实任务中定位有正概率的表示冲突，或验证充分状态；不能从近常量特征直接下唯一根因结论 |
-| First-Passage/Reset | 原解析及有限状态研究已核对；高hazard读出可在不改内部reset时改变终端动作 | 真实因果干预、停止/重置法则身份、无限循环误差或期限条件；终端特征擦除不算完整dynamics重跑 |
-| Call/Put双通道 | 2×48字段及固定二元对称支付可直接编辑 | 真实Call/Put支付、价差、费用、执行和Continue语义映射；ACT/ESCALATE不等同于Call/Put |
-| Belief | 精确预算不可行性、联合可行字段、1536行数值与质量结果 | high-hazard两门、真实环境law/未知regime推断、长期数值及实际矩状态消费 |
-| Continuation Q | 全域残差—值—策略误差定理，含边界、selector及数值转换 | 实际充分状态、统一收缩/有效有限期限、真实全域误差；缓存logit误差不能直接代替Q误差 |
-| NDU价值控制 | 原生Q16核；总体改善与分族失败的区分；两标量全局规划和目标反转反例 | 原目标的递归/终值定义、同一策略法则、实际规划及可行权重编译，全部原质量门 |
+| 状态表示 | decoder bias/错特征对照；实际48维电路；联合(p,s,t)有限HMM编译 | 真实可达冲突或充分性、原状态容量及编辑预算 |
+| First-Passage/Reset | 截断/折扣/尾部/resolvent推导及独审；终端局部修复 | 真实停止与内部reset身份、连续时间适配、统一尾部及因果干预 |
+| Call/Put双通道 | 2×48布局和双矩读出；实际ACT/ESCALATE语义已核清 | 真实支付、费用、仓位、执行与Continue；不能用名称代替语义 |
+| Belief | 354约束、1536固定面板、实际字段事务、regime×sign映射 | 两个high-hazard门、真实未知regime推断和长期联合收益状态 |
+| Continuation Q | 全域残差界；(d,f)完整策略库及两次实际验证 | 实际充分状态与期限/收缩、真实全域误差、受预算权重编译 |
+| NDU价值控制 | 原生Q16；W2迁移；有限HMM全局选择；随机化与组合区分 | 真实终值目标、成本/联合law、正式HIA消费及所有原质量门 |
 
-## 当前接受状态与可执行工作
+## 当前接受状态与剩余工作
 
-执行宿主再次offline，root只读pwd请求被拒：exec-server transport disconnected，恢复超时。原生v3r2科学命令尚未派发，没有生成新的科学会话；不能把最终源/输入审查通过当成实际运行。HeptaRuntime最近hosts/config仍返回tunnel_client_not_seen。GitHub读写仍可用，新增材料继续推送；没有创建自动续研任务。
+执行宿主和 HeptaRuntime 已恢复。Pocket4 的 170 次完整前向、原生联合 shadow、V8 矩库及正常 Colab CPU Python 矩库均已有真实执行结果。Colab 子进程 exit 0，provider succeeded，产物已正常 collect，拥有的 runtime 已 released。旧 UNKNOWN 作业没有重跑。
 
+继续闭合的工作：真实状态充分性及收益/动作/费用身份；Pocket4 原固定校准与完整 consumer 的解释；两个 high-hazard 门；真实 Call/Put/Continue；全局规划到受预算约束真实权重的映射；HIA 双矩头与选择器原生消费；installed owner、并发及崩溃恢复。公共合成任务的正常 Colab 路线已实际可用，私有大 checkpoint 的云输入合同、Kaggle owner/版本仍须独立验证。
 
-仍开放的硬阻塞有：Pocket4完整父子forward和成熟标签覆盖；合格云路由；全局目标与真实状态/动作/成本的身份；两个high-hazard质量门；旧v5拒读路径未知、真实包source-only集成；新联合字段的同target原生shadow；installed owner终态和崩溃恢复；编译后的可行全局策略质量。
+真实 decoder 的 direct/BP 对照已完成，但双方未胜过静音。固定 HMM 验证解析矩库规划和编译，没有声称击败未执行的 BP 基线。后续修复不能在已暴露测试标签上重新选候选。
 
-执行宿主在23:31 UTC恢复并完成v5，随后断连，又恢复了完整归档；HeptaRuntime最后复核仍不可用。没有假定资源已释放，没有用只读扫描替代170个forward，没有启动无人跟进的长实验。连接恢复以后，先检验已有任务身份和文件原字，再执行新的明确预算步骤；旧UNKNOWN任务仍保持UNKNOWN。
+旧 v5 数值核验包含 1,536 次 seed 回放、6 次 bootstrap；冻结控制流对应 1,542 个 Generator/PCG64 构造、4,614 个显式 RNG 方法、4,055,040 个浮点值及 1,536,000 个 bootstrap 整数。raw PCG words 未 instrument，原 counts_finalized=false；这些状态未改写，新执行的零 RNG 不抵销旧成本。
 
-v5审核只读取保存的1536条样本并做独立数值核验，不生成新的统计样本。它仍会消耗真实参考计算和随机数生成：完整执行记录1536次seed回放与6次bootstrap；依据已完成的冻结控制流，显式操作计数为1542个Generator/PCG64构造、4614个显式RNG方法调用、4,055,040个浮点值及1,536,000个bootstrap整数值；raw PCG words未instrument，保持未知。这些显式RNG次数可由完成的控制流推出；原typed报告的counts_finalized仍为false，底层raw words仍未知。不能用“没有新样本”写成“零RNG”。
-
-科学总预算、每次失败、outer/leaf终态和来源分别保留。任何新的准入需要完成代码/输入绑定、独立审查和实际环境检查；保存源或产生Git对象本身不构成执行资格。
+各次科学预算、失败、真实终态和计数分别保留。生产采纳及下单为 0，全体 blocker 和连续 20 小时目标尚未完成。
 
 ## 交付和证据
 
-- [hepta-private-ci PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：真实重建实验、posterior字段与完整保存面板、源码审计、数学推导和本报告。
-- [hepta-runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生组件、接线与恢复源；截至本文核对的head为d1e6f5664614818cbf44a5696df3ca7555ce96d9。
-- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：Pocket4身份、资源、封存标签和最新只读复核；head为e27ad0088d798ffaef987ffbcee39d195629b015。
-- [原文件恢复清单](RECOVERY_AND_MATH_APPEND.v1.json)与[本次完整目录清单](ARTIFACT_MANIFEST.json)：逐文件字节、SHA-256与Git blob身份。顶层清单排除自身哈希，冻结的旧实验源码不重写。
-- Library证据包WSP_Hepta_Checkpoint_Evidence_20261231.private.zip第4版，18,707,346字节，SHA-256 3b2970ac2c2903de59f8fca11a6f4e265be58fd72f91087f8c54633a621ea283，542成员CRC核验通过；新增嵌入的v5原包含1647成员。它是恢复检查点，不包含其后全部数学与草稿更新；新增内容以本研究分支为准。Library报告已更新到第2版（c364cbc快照）；其后增量以当前研究分支的本报告和原文为准。
+- [hepta-private-ci PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：真实重建对照、posterior、电路映射、全局规划、数学推导及本报告。
+- [hepta-runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生事务实际结果，已推提交2ba9141b7daf2049bf6184f4f5391327d24d6cd3。
+- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交2c549454ad1439e6fac7e4a8d0fd812c3551e648。
+- [完整目录清单](ARTIFACT_MANIFEST.json)保留每个文件的字节数、SHA-256及Git blob身份，排除自身哈希。
+- Library私有证据包第6版为23,623,344字节、558成员，SHA-256 13268fc27f638e36093482e95a5f2be16501893d143b5fa8744a40de5978eb56；保留旧失败、原生实际结果、Pocket4私有逐行输出、Colab完整原包和未执行的HIA Q29准备包。其后增量以研究分支及对应独立记录为准。
 
-这些仓库的当前GitHub可见性实际为public；仅研究源码、合成实验和允许发布的聚合结果进入研究分支。Pocket原始checkpoint、私有市场材料和凭据没有随本次追加上传。没有合并共享main、force push或删除其他分支。
-
+仓库当前均为public，只提交研究源码、合成实验及经筛选的聚合证据。Pocket4原checkpoint、私有行情逐行材料及凭据未上传公共Git。生产参数未采用任何候选，共享main未合并或强推。

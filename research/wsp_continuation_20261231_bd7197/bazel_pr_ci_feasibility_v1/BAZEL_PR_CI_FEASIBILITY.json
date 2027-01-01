@@ -1,0 +1,323 @@
+{
+  "schema": "hepta.moment-bank-hmm.existing-bazel-pr-ci-feasibility.v1",
+  "audit_kind": "read-only source and existing-run metadata",
+  "module_proposed_path": "research/wsp_continuation_20261231_bd7197/moment_bank_hmm_v1_draft/",
+  "module_seven_draft_bodies_reviewed": false,
+  "source_head": "a401a7a5588124a77e1a3b0a6297171a11ab79ac",
+  "research_reference": "6b10376f5497738146388dbca5a7d4df130cf185",
+  "declared_current_merge": "5e962d341060ae408a4b1348ef2d478be41df446",
+  "actual_merge_base_parent": "dd6f5aa5b0e713782b1e035d385cf5bcc5f2167a",
+  "pr_api_base_sha": "93bbb130433dc0a2579e82bfa99a7682cee342ec",
+  "pr_api_base_sha_is_not_current_main": true,
+  "no_actions": {
+    "workflow_created_or_modified": 0,
+    "scope_or_trigger_modified": 0,
+    "dependencies_added": 0,
+    "tests_written": 0,
+    "bazel_analysis": 0,
+    "science_dispatch": 0,
+    "job_rerun": 0,
+    "model_or_native_calls": 0,
+    "branch_ref_updates": 0
+  },
+  "source_bindings": [
+    {
+      "path": "BUILD.bazel",
+      "git_blob_sha": "1f9970fdbd25413e7a4e9a98519ba44a735158d4",
+      "sha256": "9f52120fc9ae4e2ac2a4df1c9e5e2dd698b50298b4ba31b774bd44467fe44e7c",
+      "bytes": 3007,
+      "store_key": "bazel_ci.BUILD.bazel"
+    },
+    {
+      "path": "MODULE.bazel",
+      "git_blob_sha": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+      "sha256": "35c6ff1f5d8cade380a289d44358104a6feeedda75ee4b5eb7c03d0cd55fb421",
+      "bytes": 25355,
+      "store_key": "bazel_ci.MODULE.bazel"
+    },
+    {
+      "path": ".bazelrc",
+      "git_blob_sha": "76b74a6c1ca269b69337182629d0820c46180407",
+      "sha256": "a374d4e3cc00134cf0546f40a2dc1d149ec4626b5ebf9ef1936f01cfd740a4bb",
+      "bytes": 14846,
+      "store_key": "bazel_ci..bazelrc"
+    },
+    {
+      "path": ".bazelignore",
+      "git_blob_sha": "42da641f9d7e45ea9ecaa0f2eba0f783ffca596d",
+      "sha256": "0889e87551e9b2f5263563c15741a814737bc3c197a04d34a57bde734d52740b",
+      "bytes": 309,
+      "store_key": "bazel_ci..bazelignore"
+    },
+    {
+      "path": ".bazelversion",
+      "git_blob_sha": "f7ee06693c17a06e2a0f51ef7eb2a61866e77b8e",
+      "sha256": "cdecb300baad839a6f62791229f551a4fa33f3cbdca08e378dc976466354e778",
+      "bytes": 6,
+      "store_key": "bazel_ci..bazelversion"
+    },
+    {
+      "path": "defs.bzl",
+      "git_blob_sha": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "bytes": 35262,
+      "store_key": "bazel_ci.defs.bzl"
+    },
+    {
+      "path": "scripts/pyproject.toml",
+      "git_blob_sha": "4340b6b78e83971e0032a7c90852f02791d3acbf",
+      "sha256": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+      "bytes": 177,
+      "store_key": "bazel_ci.scripts/pyproject.toml"
+    },
+    {
+      "path": "scripts/hepta_ci_scope.py",
+      "git_blob_sha": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e",
+      "sha256": "334e36de1c1d32d34d3a1876288a0b745e577bf6da8ab8fa5676f7d60db5a449",
+      "bytes": 12802,
+      "store_key": "moment_ci_rules.scripts/hepta_ci_scope.py"
+    },
+    {
+      "path": "scripts/check-module-bazel-lock.sh",
+      "git_blob_sha": "49ddaaef2bfc9a3c568bcd2ab3818cd968ccf6dd",
+      "sha256": "a6c3842bb9c884ebd31dd79b99949e7c66b0f82a594dda87797013db572dc180",
+      "bytes": 328,
+      "store_key": "bazel_ci.scripts/check-module-bazel-lock.sh"
+    },
+    {
+      "path": ".github/workflows/bazel.yml",
+      "git_blob_sha": "da1e9a49afde2bed77b226d65c0d24927e8df1cc",
+      "sha256": "4f62b1a90acf2953ba4f668f5709535a5f1d81b7529212d7039c55d79c6f18b0",
+      "bytes": 28305,
+      "store_key": "moment_ci_rules..github/workflows/bazel.yml"
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "git_blob_sha": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "sha256": "191292fc761c1e276446c1d09bf72733c8cfa7c6d00a909e45c8639051b420f0",
+      "bytes": 10737,
+      "store_key": "moment_ci_rules..github/workflows/blocking-ci.yml"
+    },
+    {
+      "path": ".github/workflows/README.md",
+      "git_blob_sha": "fc12b78ae36d6b14baecf4b188490f85f3c59bdc",
+      "sha256": "0f6147ff47ac74f286c077d5fee1ce2456bc6bb2ff1f262372d9de87cc3c98db",
+      "bytes": 2329,
+      "store_key": "moment_ci_rules..github/workflows/README.md"
+    },
+    {
+      "path": ".github/scripts/run_bazel_with_buildbuddy.py",
+      "git_blob_sha": "a2458a5a1fe39950c905be4c7b404941cfaea92d",
+      "sha256": "9b8d6661b4a3d6fe09e576f85554b15b8d673786a292f2b7b1b30326c4e65e88",
+      "bytes": 17716,
+      "store_key": "bazel_ci..github/scripts/run_bazel_with_buildbuddy.py"
+    },
+    {
+      "path": "bazel/modules/wine.MODULE.bazel",
+      "git_blob_sha": "9f60b2ac405249cdfc50c3fe66956efb69342eb7",
+      "sha256": "b775637e5f546229e8503a3096fa6cde5f5fea2b6b22eb1f148f09f9ff1cdde5",
+      "bytes": 1165,
+      "store_key": "bazel_ci.bazel/modules/wine.MODULE.bazel"
+    },
+    {
+      "path": "bazel/rules/BUILD.bazel",
+      "git_blob_sha": "a4a69b69467ae1293b360e2bd518a1cd9c0dba54",
+      "sha256": "f94f76003218d09a9db878366284f85076e3498618940c6a021e12f38c6106bb",
+      "bytes": 241,
+      "store_key": "bazel_ci.bazel/rules/BUILD.bazel"
+    },
+    {
+      "path": "bazel/rules/crate_aliases_test.bzl",
+      "git_blob_sha": "643dc80b8fd3a1b534fd83cb6d3433fa05dda4e5",
+      "sha256": "05a42a5b02f6a7e5e34281e9f7eff464ab97498e89ca5d5eb1a95f0948add739",
+      "bytes": 11959,
+      "store_key": "bazel_ci.bazel/rules/crate_aliases_test.bzl"
+    },
+    {
+      "path": "tools/argument-comment-lint/BUILD.bazel",
+      "git_blob_sha": "5d2695a80df4462ddf9b90f68865ffa1eb68a4ce",
+      "sha256": "c1bb162662d1fd9a95e516d8ccc35d55f6c55ca27af7c95f870e10a645002b6d",
+      "bytes": 824,
+      "store_key": "bazel_ci.tools/argument-comment-lint/BUILD.bazel"
+    }
+  ],
+  "ancestry": {
+    "root_pyproject_absent": true,
+    "research_and_study_AGENTS_pyproject_BUILD_absent": true,
+    "root_AGENTS_apply": true,
+    "scripts_requires_python": ">=3.10",
+    "scripts_pyproject_is_ancestor": false
+  },
+  "discovery": {
+    "static_scope": "research source/BUILD -> full_repo=true/native=true/derived=true; not executed",
+    "pattern": "//...",
+    "module_not_bazelignored": true,
+    "ordinary_test_not_manual": true,
+    "non_windows_legs": 4,
+    "windows_partition_count": 4,
+    "one_partition_selects_each_compatible_target": true,
+    "execution_depends_on_cache_and_platform_compatibility": true,
+    "existing_patterns": [
+      "Rust tests and workspace_root_test",
+      "bazel_skylib analysistest suite"
+    ],
+    "indexed_py_sh_search_found_no_relevant_BUILD_pattern": true,
+    "indexed_search_not_pinned_complete_absence_proof": true,
+    "hcsn_tree": {
+      "sha": "ba989f931b98d169528ccbb4a8f12084e228c5ed",
+      "entries": 2369,
+      "truncated": false,
+      "AGENTS_pyproject_BUILD_bzl_count": 0
+    }
+  },
+  "build_gap": {
+    "version": "9.0.0",
+    "direct_rules_python": false,
+    "direct_rules_shell": false,
+    "autoload_override": false,
+    "bare_py_or_sh_test_ready": false,
+    "normal_path": "Pinned rules_python, explicit interpreter/toolchain, public py_library/py_test in module path, genuinely generated consistent MODULE lockfile; no workflow/scope/trigger change",
+    "stdlib_needs_no_pip_package": true,
+    "actual_analysis_and_test_required": true,
+    "lock_gate": "mod deps --lockfile_mode=error; just bazel-lock-update"
+  },
+  "runs": [
+    {
+      "run_id": 53059377916,
+      "head_sha": "c364cbc301f71898cb1b0b7b79a8c479e4602708",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T00:03:35Z",
+      "updated_at": "2027-01-01T00:13:42Z",
+      "referenced_merge": "24107df91bae12fe597667a3840fa2da73fe0823",
+      "parents": [
+        "1f4b36e10492642234e8a1e828376612c6e3c65a",
+        "c364cbc301f71898cb1b0b7b79a8c479e4602708"
+      ],
+      "source_identity_not_actual_test_receipt": true
+    },
+    {
+      "run_id": 53060559873,
+      "head_sha": "6b10376f5497738146388dbca5a7d4df130cf185",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 1,
+      "created_at": "2027-01-01T00:13:41Z",
+      "updated_at": "2027-01-01T00:30:30Z",
+      "referenced_merge": "c12862f7275fd09fa061a27b49027f42edead610",
+      "parents": [
+        "4a5867e73cb34d5ce532768e6c295c4739046b57",
+        "6b10376f5497738146388dbca5a7d4df130cf185"
+      ],
+      "source_identity_not_actual_test_receipt": true
+    },
+    {
+      "run_id": 53062526367,
+      "head_sha": "a401a7a5588124a77e1a3b0a6297171a11ab79ac",
+      "event": "pull_request",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "created_at": "2027-01-01T00:30:28Z",
+      "updated_at": "2027-01-01T00:30:30Z",
+      "referenced_merge": "5e962d341060ae408a4b1348ef2d478be41df446",
+      "parents": [
+        "dd6f5aa5b0e713782b1e035d385cf5bcc5f2167a",
+        "a401a7a5588124a77e1a3b0a6297171a11ab79ac"
+      ],
+      "source_identity_not_actual_test_receipt": true
+    }
+  ],
+  "current_jobs": [
+    {
+      "id": 164310706418,
+      "name": "Select blocking CI scope",
+      "status": "queued",
+      "conclusion": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "steps": []
+    },
+    {
+      "id": 164310706618,
+      "name": "Codespell / Check for spelling errors",
+      "status": "queued",
+      "conclusion": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "steps": []
+    },
+    {
+      "id": 164310706867,
+      "name": "Blob size policy / Blob size policy",
+      "status": "queued",
+      "conclusion": null,
+      "runner_id": 0,
+      "runner_name": "",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": []
+    }
+  ],
+  "pending_deployments": [],
+  "runner_observation": "3 entry jobs queued, runner_id=0, steps empty. No runner execution observed; underlying billing/capacity/organization cause not identified.",
+  "approval_observation": "No pending deployment entry or observed action_required condition; inaccessible global approval policy is not proven disabled.",
+  "critical_head_merge_equal": [
+    "MODULE.bazel",
+    ".bazelrc",
+    ".bazelignore",
+    ".bazelversion",
+    ".github/workflows/bazel.yml",
+    ".github/workflows/blocking-ci.yml"
+  ],
+  "credentials_boundary": "Existing Bazel workflow references optional BUILDBUDDY_API_KEY for transport/cache. Existing wrapper supports keyless local Bazel. New module must consume no secret or private input; whole inherited CI is not described as secret-free.",
+  "budget": {
+    "requested_worker": {
+      "cpu": 1,
+      "memory_bytes": 268435456,
+      "science_wall_seconds": 65
+    },
+    "not_whole_ci_cost": true,
+    "possible_multiple_test_instances": true,
+    "hard_limits_unverified": true,
+    "existing_bazel_job_timeouts_minutes": {
+      "linux_xcode": 180,
+      "intel_mac": 150,
+      "windows_shards_1_2": 60,
+      "windows_shards_3_4": 90
+    },
+    "timeouts_not_runtime_measurements": true
+  },
+  "verdict": {
+    "normal_existing_PR_development_path": true,
+    "new_Workflows_write_permission_not_needed": true,
+    "workflow_dispatch_not_needed": true,
+    "normal_build_dependency_review_and_lock_required": true,
+    "immediate_qualified_execution_available": false,
+    "reasons": [
+      "Rule/interpreter integration not implemented or analyzed",
+      "Current CI has no allocated runner",
+      "Existing whole-repository cost separate from 65-second worker"
+    ]
+  },
+  "official_sources": [
+    {
+      "url": "https://blog.bazel.build/2026/01/20/bazel-9.html",
+      "ref": "turn253530550search0"
+    },
+    {
+      "url": "https://blog.bazel.build/2024/12/09/bazel-8-release.html",
+      "ref": "turn253530550search2"
+    }
+  ]
+}
