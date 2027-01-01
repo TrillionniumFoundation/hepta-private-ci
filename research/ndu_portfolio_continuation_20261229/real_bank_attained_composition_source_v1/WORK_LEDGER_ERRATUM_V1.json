@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.bank-attained.work-ledger-metadata-erratum.v1",
+  "status": "SOURCE_METADATA_ONLY",
+  "parent_source_packet": "956b482c479743d0f86153743b9eaef4cce1c6c5",
+  "parent_source_file_count": 425,
+  "canonical_path": "WORK_LEDGER_V1.json",
+  "preserved_original": {
+    "path": "history/WORK_LEDGER_V1.json",
+    "git_blob": "00da0679074bbf647abfeea92cccf36d7eb82ff2",
+    "bytes": 4427,
+    "sha256": "51c08f73dd0d30bfc6f91418433d2682679c39f29f015fe34cd323c6fafe7247",
+    "lines": 284
+  },
+  "corrected": {
+    "path": "WORK_LEDGER_V1.json",
+    "git_blob": "02f070f28df5df3e186f8f799251203c68be6169",
+    "bytes": 4427,
+    "sha256": "d4c3b56271f6f4e395f78f00977e7433896eb51566665f29f77d708c09891598",
+    "lines": 284
+  },
+  "exact_delta": {
+    "path": "WORK_LEDGER_V1.json.patch",
+    "git_blob": "fda767db36feb0ec000598a262a5670f1a445728",
+    "bytes": 271,
+    "sha256": "72cccb503189e422ec693ebfc746fcde7ee24d825e8819b874ffa3d4310cc6cf",
+    "lines": 11
+  },
+  "finding": "remainingBeforeCompose retained an obsolete value after commonConst was updated. The current value must be 100000000 - 96543078 = 3456922.",
+  "checks": {
+    "only_changed_field": "remainingBeforeCompose",
+    "from": 3473306,
+    "to": 3456922,
+    "line": 188,
+    "old_bytes": 4427,
+    "new_bytes": 4427,
+    "all_other_JSON_fields_exact": true,
+    "standard_patch_reconstructs_exact": true,
+    "common_plus_composition": 96904614,
+    "maximum_owner_sum": 619077,
+    "one_unit_headroom_at_zero": true
+  },
+  "retained_budget": {
+    "commonConst": 96543078,
+    "composition": 361536,
+    "wholeFixed": 96904614,
+    "maxOwnerSumAtZero": 619077,
+    "owner_term_coefficient": 5,
+    "original_work_limit": 100000000,
+    "production_code_changed": false,
+    "physical_cost_claim_changed": false,
+    "actual_owner_sizes": null
+  },
+  "publication_rule": "Preserve the complete 425-file original packet and original ledger. Publish the corrected canonical ledger together with this erratum and exact delta. Do not claim the old freeze authenticates the new ledger bytes.",
+  "ordinary_scope": {
+    "methods": 6,
+    "inputs_changed": false,
+    "assertions_changed": false,
+    "rerun_requested": false
+  },
+  "execution": {
+    "AST": 0,
+    "imports": 0,
+    "tests": 0,
+    "candidate": 0,
+    "scientific_calls": 0,
+    "provider": 0,
+    "refs": 0
+  },
+  "author_role": "Author metadata correction after ROOT independent finding; no new independent acceptance implied."
+}
