@@ -1518,15 +1518,14 @@ pub fn format_allow_prefixes(prefixes: Vec<Vec<String>>) -> Option<String> {
         .collect::<Vec<_>>()
         .join("\n");
 
-    // truncate to last UTF8 char
     let mut output = full_text;
-    let byte_idx = output
-        .char_indices()
-        .nth(MAX_ALLOW_PREFIX_TEXT_BYTES)
-        .map(|(i, _)| i);
-    if let Some(byte_idx) = byte_idx {
+    if output.len() > MAX_ALLOW_PREFIX_TEXT_BYTES {
+        let mut byte_idx = MAX_ALLOW_PREFIX_TEXT_BYTES;
+        while !output.is_char_boundary(byte_idx) {
+            byte_idx -= 1;
+        }
         truncated = true;
-        output = output[..byte_idx].to_string();
+        output.truncate(byte_idx);
     }
 
     if truncated {
@@ -1548,6 +1547,10 @@ fn render_command_prefix(prefix: &[String]) -> String {
         .join(", ");
     format!("[{tokens}]")
 }
+
+#[cfg(test)]
+#[path = "models/allow_prefixes_tests.rs"]
+mod allow_prefixes_tests;
 
 fn should_serialize_reasoning_content(content: &Option<Vec<ReasoningItemContent>>) -> bool {
     match content {
