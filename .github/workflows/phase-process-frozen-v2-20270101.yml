@@ -23,14 +23,15 @@ jobs:
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_INCREMENTAL: "0"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/phase-process-target
-      EVIDENCE: ${{ runner.temp }}/phase-process-evidence
       CAPSULE_REL: research/hcsn/20270101_phase_type_stem/phase_process_ci_v2
       PUBLISHER_SHA: ${{ github.sha }}
     steps:
       - name: Initialize bounded evidence directory
         shell: bash
         run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/phase-process-evidence"
+          printf 'EVIDENCE=%s\nCARGO_TARGET_DIR=%s\n' "$EVIDENCE" "$RUNNER_TEMP/phase-process-target" >> "$GITHUB_ENV"
           mkdir -p "$EVIDENCE"
           printf '{"publisher":"%s","baseline":"d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9","status":"started"}\n' "$PUBLISHER_SHA" > "$EVIDENCE/START.json"
       - name: Checkout exact published capsule
