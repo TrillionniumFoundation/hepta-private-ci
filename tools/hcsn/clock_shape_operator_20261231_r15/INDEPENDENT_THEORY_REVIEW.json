@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.hcsn.clock-shape-independent-theory-review.v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "936c275c7b67e9dc7c82545a7b80c44858ad0b97",
+    "path": "tools/hcsn/clock_shape_operator_20261231_r15/THEORY_ZH.md",
+    "bytes": 6992,
+    "sha256": "f52353d6ecc050238c31cb6c3bb7beb085d2380ffe688baff3dd0d162cd5d6fa",
+    "git_blob": "a20b3a40d7082f842f66eca72b585758df1ff596",
+    "scientific_calls": 0
+  },
+  "scope": "Full read and independent analytic derivation; no numerical or source execution beyond byte identity hashing",
+  "outcome": "No mathematical blocker under stated hypotheses",
+  "checked": [
+    "positive inverse-clock generator",
+    "finite stopped-time moments and renewal independence",
+    "two mean and three centered covariance Green equations",
+    "strict positive time-variance on clock domain",
+    "constant-tail boundary data",
+    "quadratic candidate equation and explicit scale",
+    "C derivative and ordered Jacobian determinant",
+    "constant-shape exact degeneracy",
+    "all five constant-drift exponential closed forms",
+    "Laplace equation and finite-time limitation"
+  ],
+  "implementation_conditions": [
+    "positive physical Fano target and 0<r<1/h",
+    "predeclared monotone branch",
+    "linear/constant/uncertain quadratic-leading-coefficient cases",
+    "interval arithmetic for complete endpoint derivatives",
+    "encoded-field end-point verification still pending",
+    "no constant-tail truncation for nonconstant exponential f",
+    "stable treatment of small alpha*a",
+    "no inference of independent renewal after persistent coupling"
+  ],
+  "additional_analytic_identity": "For exponential f, A=-2*D^2*a*(1-exp(-alpha*a))/(beta^3*(beta+D*alpha)^2)<0; bar_theta*abs(B)<-A suffices for a decreasing branch",
+  "counters": {
+    "new_ode_calls": 0,
+    "new_quadrature_calls": 0,
+    "new_five_moment_constructions": 0,
+    "new_fields": 0,
+    "new_training": 0,
+    "new_lp": 0,
+    "new_samples": 0,
+    "old_unknown_replays": 0
+  },
+  "explicitly_not_claimed": [
+    "mechanical theta-theory time change proved",
+    "true financial field five moments constructed",
+    "finite-time CDF solved",
+    "coupled network renewal or stability",
+    "general or multimodal training advantage"
+  ],
+  "reviewer_role": "independent agent /root/weight_editing"
+}

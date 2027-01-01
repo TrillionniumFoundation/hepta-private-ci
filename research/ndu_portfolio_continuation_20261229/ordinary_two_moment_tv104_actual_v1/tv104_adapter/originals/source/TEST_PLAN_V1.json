@@ -1,0 +1,79 @@
+{
+  "schema": "tv104-p256-adapter.ordinary-test-plan.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "style": "stdlib unittest, no new execution/transport framework",
+  "source": "tests/test_adapter.py",
+  "test_methods": 8,
+  "planned_public_enclose_calls": 21,
+  "planned_successful_returns": 5,
+  "planned_refusals_or_stops": 16,
+  "planned_public_p256_rational_attempts": 266,
+  "planned_public_p256_rational_returns": 266,
+  "planned_successful_output_coordinates": 264,
+  "final_checkpoint_failure_coordinates_retained": 2,
+  "cases": [
+    {
+      "method": "test_zero_axis_and_thirds",
+      "calls": 1,
+      "purpose": "Original non-sorted child axis and zero mass survive; hand-computed thirds, sums S-1/S+1; accepted law immutable."
+    },
+    {
+      "method": "test_maximum_common_denominator_and_256_axis",
+      "calls": 1,
+      "purpose": "N=2^40, B=2^64-1, radius=(B-1)/B, center counts=(N-1,1,0...), n=(1,NB-1,0...); genuine104-bit denominator/105-bit L1/360-bit product, all256 axes preserved.",
+      "paper_tv_l1": "2*(C-B-1) <= 2*N*(B-1), because N<=B+1",
+      "paper_steps": 1560,
+      "paper_reservations": 6174
+    },
+    {
+      "method": "test_singleton_one_has_257_bit_endpoint",
+      "calls": 1,
+      "purpose": "Exact one, 257-bit S endpoint and no uncertainty."
+    },
+    {
+      "method": "test_exact_tv_boundary_and_outside",
+      "calls": 2,
+      "purpose": "center(1,1), N2, radius1/4: (6,2)/8 exactly on boundary; (7,1)/8 refused with full TV trace and zero P256 conversions."
+    },
+    {
+      "method": "test_strict_input_rejections",
+      "calls": 10,
+      "purpose": "Strict bool rejection, inclusive N bound, B=0/65bit, radius bool, C bool/mismatch, observation-first failure, negative and under-normalized mass."
+    },
+    {
+      "method": "test_scope_and_complete_axis",
+      "calls": 3,
+      "purpose": "Stale epoch declaration, duplicate original child, and missing numerator rejected before conversion."
+    },
+    {
+      "method": "test_shared_budget_is_not_reset_between_rows",
+      "calls": 2,
+      "purpose": "One caller-owned limit80 Work: first2-coordinate row consumes78; second reaches80 and next reservation81 fails without erasing first result."
+    },
+    {
+      "method": "test_final_checkpoint_preserves_original_exception_and_result",
+      "calls": 1,
+      "purpose": "Declared synthetic final checkpoint interruption after all2 cells and provisional result, same exception object propagated; no successful return."
+    }
+  ],
+  "count_scope": "Public row calls only. Import/startup initializes original P256 constants and must be accounted separately by a future executor. This plan is not an actual call count.",
+  "timing_scope": "TestWork is a test-only take/check implementation, not a real monotonic deadline, provider quota or physical cost meter.",
+  "no_extra_science": [
+    "no TV solver invocation",
+    "no NDU value/inverse/gradient call",
+    "no legacy public admit bypass",
+    "no fixture oracle or FD",
+    "no training, model or provider"
+  ],
+  "actual": {
+    "ast": 0,
+    "imports": 0,
+    "tests": 0,
+    "public_calls": 0,
+    "p256_calls": 0,
+    "provider": 0,
+    "git_refs": 0
+  },
+  "physical_cost": null,
+  "calibration_coverage": null
+}

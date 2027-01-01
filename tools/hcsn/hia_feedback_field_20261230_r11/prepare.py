@@ -9,7 +9,7 @@ import time
 import compile_field
 import independent_check
 from reference import Table, bits, integer_reference
-from resource_utils import require, save
+from resource_utils import require, save, sha
 
 
 def run(field, output, execution_id, source_commit, deadline):
@@ -20,7 +20,7 @@ def run(field, output, execution_id, source_commit, deadline):
                   execution_id=execution_id, source_commit=source_commit,
                   accepted=False, new_financial_calls=0, new_ode_calls=0,
                   new_lp_calls=0, native_calls=0, construction_calls=0,
-                  independent_checks=0, workload_reference_evaluations=0,
+                  independent_checks=0, workload_reference_attempted=0, workload_reference_evaluations=0,
                   checks={}, failures=[])
     construction, independent = {}, {}
     try:
@@ -41,6 +41,8 @@ def run(field, output, execution_id, source_commit, deadline):
                                 lambda r: save(output/"INDEPENDENT_CHECK.json", r))
         table = Table(actual, construction["table_sha256"])
         word = bits(17/20)
+        result["workload_reference_attempted"] = 1
+        save(output/"RESULTS.json", result)
         expected = integer_reference(table, word)
         result["workload_reference_evaluations"] = 1
         output_bytes = struct.pack("<Q", expected["word"])
@@ -87,5 +89,7 @@ def run(field, output, execution_id, source_commit, deadline):
         result["elapsed_seconds"] = time.monotonic()-started
         save(output/"CONSTRUCTION.json", construction)
         save(output/"INDEPENDENT_CHECK.json", independent)
+        result["construction_sha256"] = sha(output/"CONSTRUCTION.json")
+        result["independent_check_sha256"] = sha(output/"INDEPENDENT_CHECK.json")
         save(output/"RESULTS.json", result)
     return result

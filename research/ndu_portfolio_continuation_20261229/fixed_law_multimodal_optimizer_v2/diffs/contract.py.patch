@@ -1,0 +1,238 @@
+--- science_repo/fixed_law_categorical256_optimizer_v1/contract.py
++++ science_repo/fixed_law_multimodal_optimizer_v2/contract.py
+@@ -1,8 +1,9 @@
+-"""Bounded exact inputs for one fixed task, label space, law, and paid catalog."""
++"""Complete paired scenario leaves with externally fixed modality utilities."""
+ from dataclasses import dataclass
+ from fractions import Fraction
+ 
+ MAX_MODELS = 4
++MAX_MODALITIES = 4
+ MAX_CONTEXTS = 4
+ MAX_LABELS = 256
+ MAX_NODES = 257
+@@ -12,12 +13,21 @@
+ 
+ 
+ @dataclass(frozen=True)
+-class LogLeaf:
+-    context: int
+-    outcome: int
++class Modality:
++    modality_id: str
++    label_ids: tuple
++    context_ids: tuple
++    predictions: tuple
+ 
+ 
+ @dataclass(frozen=True)
++class JointLogLeaf:
++    scenario_id: str
++    contexts: tuple
++    outcomes: tuple
++
++
++@dataclass(frozen=True)
+ class ChanceNode:
+     children: tuple
+     probabilities: tuple
+@@ -34,29 +44,36 @@
+     task_id: str
+     law_id: str
+     fee_catalog_id: str
+-    label_ids: tuple
++    utility_id: str
+     model_ids: tuple
+-    predictions: tuple
++    modalities: tuple
++    eta: tuple
+     nodes: tuple
+     supports: tuple
+     information_scope: str = "OFFLINE_FIXED_MATRIX"
+ 
+     def record(self):
++        """Serialize an admitted input; this method is not an invalid-input parser."""
+         ratio = lambda x: [str(x.numerator), str(x.denominator)]
+         nodes = []
+         for node in self.nodes:
+-            if type(node) is LogLeaf:
+-                nodes.append(dict(kind="log_leaf", context=node.context, outcome=node.outcome))
++            if type(node) is JointLogLeaf:
++                nodes.append(dict(kind="joint_log_leaf", scenario_id=node.scenario_id,
++                    contexts=list(node.contexts), outcomes=list(node.outcomes)))
+             else:
+                 nodes.append(dict(kind="chance", children=list(node.children),
+                     probabilities=[ratio(x) for x in node.probabilities]))
+         return dict(task_id=self.task_id, law_id=self.law_id,
+-            fee_catalog_id=self.fee_catalog_id, label_ids=list(self.label_ids),
+-            model_ids=list(self.model_ids), information_scope=self.information_scope,
+-            predictions=[[[ratio(x) for x in row] for row in table]
+-                         for table in self.predictions], nodes=nodes,
+-            supports=[dict(mask=s.mask, fees=[ratio(x) for x in s.fees])
+-                      for s in self.supports])
++            fee_catalog_id=self.fee_catalog_id, utility_id=self.utility_id,
++            model_ids=list(self.model_ids), eta=[ratio(x) for x in self.eta],
++            information_scope=self.information_scope,
++            law_semantics="FIXED_PAIRED_SCENARIOS_NOT_A_PRODUCT_OF_MARGINALS",
++            modalities=[dict(modality_id=m.modality_id,
++                label_ids=list(m.label_ids), context_ids=list(m.context_ids),
++                predictions=[[[ratio(x) for x in row] for row in table]
++                             for table in m.predictions]) for m in self.modalities],
++            nodes=nodes, supports=[dict(mask=s.mask,
++                fees=[ratio(x) for x in s.fees]) for s in self.supports])
+ 
+ 
+ def rational(value, work, label):
+@@ -72,46 +89,87 @@
+     return type(value) is str and 0 < len(value) <= maximum and value.isascii()
+ 
+ 
++def _names(values, low, high, label):
++    if type(values) is not tuple or not low <= len(values) <= high:
++        raise ValueError(label + ": bounded tuple required")
++    if any(not _name(x, 64) for x in values) or len(set(values)) != len(values):
++        raise ValueError(label + ": distinct bounded names required")
++
++
++def _probability_row(row, length, floor, work, label):
++    if type(row) is not tuple or len(row) != length:
++        raise ValueError(label + ": complete probability axis required")
++    total = Fraction(0)
++    for p in row:
++        rational(p, work, label)
++        if not floor <= p <= 1:
++            raise ValueError(label + ": probability outside the declared range")
++        work.take("normalization_add")
++        total += p
++    if total != 1:
++        raise ValueError(label + ": row must already sum to one")
++
++
+ def validate(problem, work):
+     if type(problem) is not Problem:
+-        raise TypeError("the exact Problem type is required")
++        raise TypeError("the exact multimodal Problem type is required")
+     work.take("admission")
+     if any(not _name(x, 96) for x in
+-           (problem.task_id, problem.law_id, problem.fee_catalog_id)):
+-        raise ValueError("bounded declared task, law, and fee identities required")
++           (problem.task_id, problem.law_id, problem.fee_catalog_id, problem.utility_id)):
++        raise ValueError("bounded task, paired law, fee, and utility identities required")
+     if type(problem.information_scope) is not str or problem.information_scope != "OFFLINE_FIXED_MATRIX":
+         raise ValueError("unobserved online predictions are outside this interface")
+-    for names, low, high in ((problem.label_ids, 2, MAX_LABELS),
+-                             (problem.model_ids, 1, MAX_MODELS)):
+-        if type(names) is not tuple or not low <= len(names) <= high:
+-            raise ValueError("bounded common label and model dimensions required")
+-        if any(not _name(x, 64) for x in names) or len(set(names)) != len(names):
+-            raise ValueError("distinct bounded label and model names required")
+-    k, labels = len(problem.model_ids), len(problem.label_ids)
+-    if type(problem.predictions) is not tuple or not 1 <= len(problem.predictions) <= MAX_CONTEXTS:
+-        raise ValueError("bounded tuple of fixed contexts required")
+-    for table in problem.predictions:
+-        if type(table) is not tuple or len(table) != k:
+-            raise ValueError("same complete model axis at every context required")
+-        for row in table:
+-            if type(row) is not tuple or len(row) != labels:
+-                raise ValueError("same complete label axis at every context required")
+-            for p in row:
+-                rational(p, work, "prediction")
+-                if not FLOOR <= p <= 1:
+-                    raise ValueError("prediction must lie in [1/4096,1]")
+-            if sum(row, Fraction(0)) != 1:
+-                raise ValueError("prediction row must already sum to one")
++    _names(problem.model_ids, 1, MAX_MODELS, "complete model bundles")
++    k = len(problem.model_ids)
++    if type(problem.modalities) is not tuple or not 1 <= len(problem.modalities) <= MAX_MODALITIES:
++        raise ValueError("one to four complete declared modalities required")
++    count = len(problem.modalities)
++    if type(problem.eta) is not tuple or len(problem.eta) != count:
++        raise TypeError("complete externally frozen utility tuple required")
++    total = Fraction(0)
++    for eta in problem.eta:
++        rational(eta, work, "modality utility")
++        if not 0 <= eta <= 1:
++            raise ValueError("modality utility must be nonnegative and at most one")
++        work.take("utility_sum")
++        total += eta
++    if total > 1:
++        raise ValueError("modality utility sum must not exceed one")
++    modality_names = set()
++    for modality in problem.modalities:
++        work.take("admission")
++        if type(modality) is not Modality:
++            raise TypeError("the exact Modality type is required")
++        if not _name(modality.modality_id, 64) or modality.modality_id in modality_names:
++            raise ValueError("distinct bounded modality identities required")
++        modality_names.add(modality.modality_id)
++        _names(modality.label_ids, 2, MAX_LABELS, "modality labels")
++        _names(modality.context_ids, 1, MAX_CONTEXTS, "modality contexts")
++        if type(modality.predictions) is not tuple or len(modality.predictions) != len(modality.context_ids):
++            raise ValueError("every declared context needs a complete prediction table")
++        for table in modality.predictions:
++            if type(table) is not tuple or len(table) != k:
++                raise ValueError("same complete model bundle axis at every modality/context required")
++            for row in table:
++                _probability_row(row, len(modality.label_ids), FLOOR, work, "prediction")
+     if type(problem.nodes) is not tuple or not 1 <= len(problem.nodes) <= MAX_NODES:
+-        raise ValueError("one to257 ordered DAG nodes required")
+-    edges = 0
++        raise ValueError("one to 257 ordered DAG nodes required")
++    edges, scenarios = 0, set()
+     for index, node in enumerate(problem.nodes):
+         work.take("admission")
+-        if type(node) is LogLeaf:
+-            if (type(node.context) is not int or type(node.outcome) is not int
+-                    or not 0 <= node.context < len(problem.predictions)
+-                    or not 0 <= node.outcome < labels):
+-                raise ValueError("log leaf indices outside the common axes")
++        if type(node) is JointLogLeaf:
++            if not _name(node.scenario_id, 96) or node.scenario_id in scenarios:
++                raise ValueError("distinct bounded joint scenario identities required")
++            scenarios.add(node.scenario_id)
++            if (type(node.contexts) is not tuple or type(node.outcomes) is not tuple
++                    or len(node.contexts) != count or len(node.outcomes) != count):
++                raise TypeError("each scenario needs every modality context and outcome")
++            for modality, context, outcome in zip(problem.modalities, node.contexts, node.outcomes):
++                work.take("leaf_term_admission")
++                if (type(context) is not int or type(outcome) is not int
++                        or not 0 <= context < len(modality.context_ids)
++                        or not 0 <= outcome < len(modality.label_ids)):
++                    raise ValueError("joint leaf indices outside the declared modality axes")
+         elif type(node) is ChanceNode:
+             if type(node.children) is not tuple or not 1 <= len(node.children) <= 256:
+                 raise ValueError("bounded nonempty child tuple required")
+@@ -119,19 +177,13 @@
+                 raise ValueError("children must be strictly earlier node indices")
+             if len(set(node.children)) != len(node.children):
+                 raise ValueError("duplicate child indices are not canonical")
+-            if type(node.probabilities) is not tuple or len(node.probabilities) != len(node.children):
+-                raise ValueError("complete probability axis required")
+-            for p in node.probabilities:
+-                rational(p, work, "conditional probability")
+-                if not 0 <= p <= 1:
+-                    raise ValueError("conditional probabilities must be nonnegative")
+-            if sum(node.probabilities, Fraction(0)) != 1:
+-                raise ValueError("conditional law must already sum to one")
+             edges += len(node.children)
++            if edges > MAX_EDGES:
++                raise ValueError("DAG exceeds 512 edges")
++            _probability_row(node.probabilities, len(node.children), Fraction(0),
++                             work, "conditional law")
+         else:
+-            raise TypeError("unknown node type")
+-    if edges > MAX_EDGES:
+-        raise ValueError("DAG exceeds512 edges")
++            raise TypeError("unknown multimodal node type")
+     seen, pending = set(), [len(problem.nodes) - 1]
+     while pending:
+         index = pending.pop()
+@@ -157,7 +209,7 @@
+             rational(fee, work, "declared paid fee")
+             if not 0 <= fee <= Fraction(1, 32):
+                 raise ValueError("fee outside the invariant-domain allowance")
+-            if type(node) is LogLeaf and fee != 0:
++            if type(node) is JointLogLeaf and fee != 0:
+                 raise ValueError("terminal fees need an explicit internal charging node")
+     work.check()
+     return k

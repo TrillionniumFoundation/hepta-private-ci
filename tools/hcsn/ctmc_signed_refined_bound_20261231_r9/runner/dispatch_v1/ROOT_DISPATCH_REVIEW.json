@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.hcsn.r9.root-dispatch-review.v1",
+  "transport_ref": "9a50d0869ca77a7561343352769bb5b9cc220acc",
+  "source_ref": "eb8256f6572f4146be4eb4d08a055a7d8a5c2fbe",
+  "runner_ref": "cab48b6ef1749ee593e1807c2b63ccbb4ba7ddc6",
+  "reviewed_in_full": [
+    "LAUNCH_WRAPPER.py",
+    "EXECUTION_PLAN.json",
+    "FORMAL_INPUT_CONTRACT_REVIEW.json"
+  ],
+  "launcher_sha256": "5927f89bc10b6c01b0c22b87942322389e373b5a6dae41b3067b7dc0ee8273f9",
+  "provider": "rog",
+  "request_id": "hcsn-ctmc-signed-refined-r9-20261231-v1",
+  "authorized_once": true,
+  "unchanged_gates": true,
+  "actual_start_reported_job": "1a2cd72dabe-13a23-55ce",
+  "scientific_outcome_at_review": "pending",
+  "checks": [
+    "SIGALRM explicitly unblocked and mask read back",
+    "CPU0 set and read back",
+    "actual unified cgroup memory.max=1GiB and cpu.max quota=period before exec",
+    "exact dual complete-input and runner-manifest identities",
+    "260 second outer H deadline and original 180/240 science/wrapper",
+    "current Colab full-input per-file and total contract incompatibility",
+    "fresh Kaggle evaluate HTTP401 is readiness evidence, not scientific or plan failure"
+  ],
+  "new_replay_of_historical_unknown": false
+}

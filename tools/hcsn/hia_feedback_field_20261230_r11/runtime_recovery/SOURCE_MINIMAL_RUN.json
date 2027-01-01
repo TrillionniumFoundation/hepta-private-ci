@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.hcsn.observer.source-minimal-run.v1",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "source_file": "prepare_minimal_runtime.py",
+  "source_sha256": "af7b6533a5104ba44861c0a6a688ee71ca0061dec790a894ffa104a504aa930c",
+  "previous_preparation": {
+    "commit": "0a0b0d13bc205e1c55505cf1d4911f73a7a8f53d",
+    "job_id": "1a2cc92877a-13a23-4e6b",
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "reaped": true,
+    "result_sha256": "0c01a2a7ffbf54adec0c15bf0fba07a24a5fbd9131bb5077f96b7899ef4cccd3",
+    "stderr_sha256": "9d48cc1fa1597f513a50f8613c7214b90615ab3daaf3ad0fcb1e2197bfaf1e5a"
+  },
+  "difference": "Only source materialization removes the hia evidence tree and includes deploy; verify literal Rust include_str/include_bytes inputs before formatting. Runtime source, observer patch, exact nextest version, all HIA scientific identities remain unchanged.",
+  "sparse_paths": [
+    ".agents",
+    ".github",
+    "config",
+    "deploy",
+    "examples",
+    "src",
+    "tests",
+    "vendor",
+    "workers"
+  ],
+  "excluded_hia_tree": {
+    "git_tree": "b2602800c4f6fec9423b2b495fdc85248977ca90",
+    "files": 4553,
+    "bytes": 251371310
+  },
+  "execution": {
+    "idempotency_key": "hcsn-r11-observer-ee6104-minimal-source-prepare-v1",
+    "host": "rog",
+    "wall_seconds": 360,
+    "external_timeout_seconds": 390,
+    "command_seconds": 240,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824
+  },
+  "current_scope": {
+    "new_science": 0,
+    "live_controller_reads": 0,
+    "service_deployments": 0,
+    "source_only": true,
+    "formatting_allowed": true,
+    "compilation_or_tests_this_script": false
+  },
+  "unknown_science": {
+    "hia_request_id": "hia_bb45482e36d9dfd8231086620652bed463307bcc4c6a1c43323064719034fb2b",
+    "state": "UNKNOWN",
+    "attempt_counts": null,
+    "new_key_or_replay": false
+  },
+  "status": "frozen_before_source_preparation"
+}

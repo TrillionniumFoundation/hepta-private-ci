@@ -1,0 +1,569 @@
+{
+  "acceptance": false,
+  "child_processes_started": 0,
+  "elapsed_before_archive_seconds": 0.6024388359801378,
+  "entry_attempted": true,
+  "entry_exit_code": 0,
+  "entry_finished_seconds": 0.5822329180082306,
+  "entry_started_seconds": 0.21701329198549502,
+  "failures": [],
+  "gates": {
+    "actual_loaded_source_paths": true,
+    "actual_resources": true,
+    "all_twelve_science_gates": true,
+    "complete_fixed_table_and_cell_panel": true,
+    "complete_runpy_within_thirty_seconds": true,
+    "entry_exit_matches": true,
+    "full_inputs_and_sources_before_entry": true,
+    "receipt_matches_result": true,
+    "result_and_request_identity": true,
+    "wrapper_postflight": true,
+    "zero_new_model_calls": true
+  },
+  "input": {
+    "bytes": 3738658,
+    "execution_id": "40b82263-4eaa-448c-95f6-bc57149694c1",
+    "original_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r16_rog_material_v1/inputs/R10_RESULTS.json",
+    "sha256": "961301cf881eb132a0588cf6a1481eac84b77ac68d96ffa0db95facf498e4221"
+  },
+  "numpy_imported_before_gate": false,
+  "persistence_scope": "Fsynced stages and complete tables/channels. Default-alarm/OS kill may lose the latest RAM suffix or final archive. No child process is spawned.",
+  "postflight": {
+    "inputs": [
+      {
+        "bytes": 3738658,
+        "kind": "original",
+        "sha256": "961301cf881eb132a0588cf6a1481eac84b77ac68d96ffa0db95facf498e4221",
+        "status": "completed"
+      },
+      {
+        "bytes": 3738658,
+        "kind": "copied",
+        "sha256": "961301cf881eb132a0588cf6a1481eac84b77ac68d96ffa0db95facf498e4221",
+        "status": "completed"
+      }
+    ],
+    "resources": {
+      "AS": [
+        201326592,
+        201326592
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        45,
+        50
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "affinity": [
+        0
+      ],
+      "alarm": [
+        59.397753,
+        0.0
+      ],
+      "alarm_handler_default": true,
+      "blocked_signals": [],
+      "cgroup": {
+        "aggregate_required": true,
+        "cpu_max": "100000 100000",
+        "memory_max": "268435456",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdf45d4a-13a23-5bd6.service"
+      },
+      "python_isolated": 1,
+      "python_no_bytecode": true,
+      "term_handler_default": true
+    },
+    "sources": [
+      {
+        "bytes": 1711,
+        "kind": "original_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/SOURCE_MANIFEST.json",
+        "sha256": "d393776a3b3eb8752e92d2d41a5227745992ba3cbc03893a772c85ae99179ee4",
+        "status": "completed"
+      },
+      {
+        "bytes": 9344,
+        "kind": "original_science",
+        "path": "tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+        "sha256": "18856699c5f4fc15ca1cc1c423a22f8fdc3b0fd276e4cddb467e025c36622d2f",
+        "status": "completed"
+      },
+      {
+        "bytes": 12830,
+        "kind": "original_science",
+        "path": "tools/hcsn/state_generator_20261230_r5/model.py",
+        "sha256": "8d4ad36875b1af0d83e6b732e1704c2347cb47ef4d19aa1fe3416fe1dff573b7",
+        "status": "completed"
+      },
+      {
+        "bytes": 4196,
+        "kind": "original_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+        "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36",
+        "status": "completed"
+      },
+      {
+        "bytes": 7325,
+        "kind": "original_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+        "sha256": "ed49416ba7c8dce6c372adb0ad8bf721dc923b4b745591a5ced929b950420087",
+        "status": "completed"
+      },
+      {
+        "bytes": 29002,
+        "kind": "original_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py",
+        "sha256": "185edba84d196cf11ea0470bd2a1b9151e269abe093492e0bfcd9caa524e8a3d",
+        "status": "completed"
+      },
+      {
+        "bytes": 7477,
+        "kind": "original_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/UNIFORM_NUMERICS_ZH.md",
+        "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38",
+        "status": "completed"
+      },
+      {
+        "bytes": 4963,
+        "kind": "original_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/PROTOCOL_ZH.md",
+        "sha256": "853608e227c91b7285b2ee79b181a01e55e951f3cf17fc53c5db42d7036f684f",
+        "status": "completed"
+      },
+      {
+        "bytes": 1711,
+        "kind": "copied_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/SOURCE_MANIFEST.json",
+        "sha256": "d393776a3b3eb8752e92d2d41a5227745992ba3cbc03893a772c85ae99179ee4",
+        "status": "completed"
+      },
+      {
+        "bytes": 9344,
+        "kind": "copied_science",
+        "path": "tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+        "sha256": "18856699c5f4fc15ca1cc1c423a22f8fdc3b0fd276e4cddb467e025c36622d2f",
+        "status": "completed"
+      },
+      {
+        "bytes": 12830,
+        "kind": "copied_science",
+        "path": "tools/hcsn/state_generator_20261230_r5/model.py",
+        "sha256": "8d4ad36875b1af0d83e6b732e1704c2347cb47ef4d19aa1fe3416fe1dff573b7",
+        "status": "completed"
+      },
+      {
+        "bytes": 4196,
+        "kind": "copied_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+        "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36",
+        "status": "completed"
+      },
+      {
+        "bytes": 7325,
+        "kind": "copied_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+        "sha256": "ed49416ba7c8dce6c372adb0ad8bf721dc923b4b745591a5ced929b950420087",
+        "status": "completed"
+      },
+      {
+        "bytes": 29002,
+        "kind": "copied_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py",
+        "sha256": "185edba84d196cf11ea0470bd2a1b9151e269abe093492e0bfcd9caa524e8a3d",
+        "status": "completed"
+      },
+      {
+        "bytes": 7477,
+        "kind": "copied_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/UNIFORM_NUMERICS_ZH.md",
+        "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38",
+        "status": "completed"
+      },
+      {
+        "bytes": 4963,
+        "kind": "copied_science",
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/PROTOCOL_ZH.md",
+        "sha256": "853608e227c91b7285b2ee79b181a01e55e951f3cf17fc53c5db42d7036f684f",
+        "status": "completed"
+      },
+      {
+        "bytes": 33818,
+        "kind": "original_runner",
+        "path": "run_isolated.py",
+        "sha256": "c8a5da6adeac30d0a3e0b86ffd5f78c76ca0172d79ebaf01a63db01ebd532809",
+        "status": "completed"
+      },
+      {
+        "bytes": 5468,
+        "kind": "original_runner",
+        "path": "RESOURCE_CONTRACT_ZH.md",
+        "sha256": "431543a84971faf04b9ca8e0a14e3bc58b1b36be8d1bc8e0b11b1c955e60887b",
+        "status": "completed"
+      },
+      {
+        "bytes": 1026,
+        "kind": "original_runner",
+        "path": "RUNNER_MANIFEST.json",
+        "sha256": "3f45f2f5bddce1cc98a35bd089cee2063849b97313ee0d68dee445b183a1f1d6",
+        "status": "completed"
+      },
+      {
+        "bytes": 33818,
+        "kind": "copied_runner",
+        "path": "run_isolated.py",
+        "sha256": "c8a5da6adeac30d0a3e0b86ffd5f78c76ca0172d79ebaf01a63db01ebd532809",
+        "status": "completed"
+      },
+      {
+        "bytes": 5468,
+        "kind": "copied_runner",
+        "path": "RESOURCE_CONTRACT_ZH.md",
+        "sha256": "431543a84971faf04b9ca8e0a14e3bc58b1b36be8d1bc8e0b11b1c955e60887b",
+        "status": "completed"
+      },
+      {
+        "bytes": 1026,
+        "kind": "copied_runner",
+        "path": "RUNNER_MANIFEST.json",
+        "sha256": "3f45f2f5bddce1cc98a35bd089cee2063849b97313ee0d68dee445b183a1f1d6",
+        "status": "completed"
+      }
+    ]
+  },
+  "postflight_failures": [],
+  "provider": "hepta-runtime-rog-cpu",
+  "provider_evidence": {
+    "cloud_attestation_claimed": false,
+    "provider": "hepta-runtime-rog-cpu"
+  },
+  "quiescence_requires_external_terminal": true,
+  "request_id": "hcsn-ctmc-uniform-arithmetic-r16-20261231-v1",
+  "resources": {
+    "AS": [
+      201326592,
+      201326592
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      50
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "affinity": [
+      0
+    ],
+    "alarm": [
+      59.84567,
+      0.0
+    ],
+    "alarm_handler_default": true,
+    "blocked_signals": [],
+    "cgroup": {
+      "aggregate_required": true,
+      "cpu_max": "100000 100000",
+      "memory_max": "268435456",
+      "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2cdf45d4a-13a23-5bd6.service"
+    },
+    "python_isolated": 1,
+    "python_no_bytecode": true,
+    "term_handler_default": true
+  },
+  "runtime": {
+    "pid": 2388057,
+    "ppid": 2388056,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "sys_platform": "linux",
+    "uname": {
+      "machine": "x86_64",
+      "nodename": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+      "release": "7.0.0-48-generic",
+      "sysname": "Linux",
+      "version": "#48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026"
+    }
+  },
+  "schema": "hepta.hcsn.r16.single-process-wrapper.v1",
+  "science_commit": "e793d03d54cda792fd7f1e3da968bb2ba7a1db3f",
+  "scientific_artifacts_verified": [
+    {
+      "bytes": 39198,
+      "name": "POISSON_coarse_00.json",
+      "sha256": "cebb5641d30801c2a7d75c547a7d44e555fd7878ca4f8905aa4d26aa912672c2"
+    },
+    {
+      "bytes": 104454,
+      "name": "POISSON_coarse_01.json",
+      "sha256": "464f3e6aadde91e880423e3a5e3eaf31d34d6ee1bb11d3e981423723338af31f"
+    },
+    {
+      "bytes": 166905,
+      "name": "POISSON_coarse_02.json",
+      "sha256": "cbf0de0ac0b75fd05a87e96bc3c2f037b4be37aa9ecee58512639db649af862a"
+    },
+    {
+      "bytes": 174492,
+      "name": "POISSON_coarse_03.json",
+      "sha256": "c5118d37c1aa0b840df48c48bee03d622531c45f0526c2f18df8ba01f92370b8"
+    },
+    {
+      "bytes": 202460,
+      "name": "POISSON_coarse_04.json",
+      "sha256": "f05ef88bfb9791d4a8f87c6eaef9de393df82dab44f3f4d0ddf52f23fe0069df"
+    },
+    {
+      "bytes": 211562,
+      "name": "POISSON_coarse_05.json",
+      "sha256": "a2bffba28e69d97bee10cad8175e392eed7b98415804f2a63f8cba56f24d21e9"
+    },
+    {
+      "bytes": 102556,
+      "name": "POISSON_fine_00.json",
+      "sha256": "aa5e27c1a779a0c94766722eaece6c6eba9b3fa8cdfad9c973ea82c423a34220"
+    },
+    {
+      "bytes": 272126,
+      "name": "POISSON_fine_01.json",
+      "sha256": "dda29e669da0199dbe7cfcd08d440f442d99c925841f26ebd1b6259b15640168"
+    },
+    {
+      "bytes": 377079,
+      "name": "POISSON_fine_02.json",
+      "sha256": "c36e2fea4a9605c113b5f71d64943b9468e9d0f6f4cd6c461b749133c06f63d5"
+    },
+    {
+      "bytes": 393616,
+      "name": "POISSON_fine_03.json",
+      "sha256": "1457908d27aa8a233d29e607fd4fdf56781541c61ce60a204c09306dcff924d5"
+    },
+    {
+      "bytes": 491675,
+      "name": "POISSON_fine_04.json",
+      "sha256": "f91ffdd1e679b181fa540bf0eda91b33b3da6fd7cc00f8f2ab7a9085514be486"
+    },
+    {
+      "bytes": 543711,
+      "name": "POISSON_fine_05.json",
+      "sha256": "448771769d40ef294d038910e88b2fa6ed3688655e787498f3bdafad8a06b973"
+    },
+    {
+      "bytes": 241135,
+      "name": "R10_COMPOSITION_0_fresh.json",
+      "sha256": "0bb906aa6216fe6805dded305af53d0a3f765e6b9ea91622ab3cbdd6064c52c0"
+    },
+    {
+      "bytes": 241192,
+      "name": "R10_COMPOSITION_0_mixed.json",
+      "sha256": "0a2af0cb835d79491720352a668f61803ed2236620792765878a120f2838dd81"
+    },
+    {
+      "bytes": 241142,
+      "name": "R10_COMPOSITION_1_fresh.json",
+      "sha256": "cf1b45d2518b54ed9eee572949e3621a854261d2719dc4a8ab9bfca29df91f20"
+    },
+    {
+      "bytes": 241120,
+      "name": "R10_COMPOSITION_1_mixed.json",
+      "sha256": "02280a10a38a37f4065fc0e037dafe3b7b70a28bbb6a517eb1a6a1422007c912"
+    },
+    {
+      "bytes": 241138,
+      "name": "R10_COMPOSITION_2_fresh.json",
+      "sha256": "4f4f89f2b945f4ad21905ffc81f368f144f45f990332c8735ca43296c09c6d82"
+    },
+    {
+      "bytes": 241121,
+      "name": "R10_COMPOSITION_2_mixed.json",
+      "sha256": "901a55ebf636aa4cb4a4649fbbc4ec90f2c70ae95c3ce7ebc2fa2f08d6805d7b"
+    }
+  ],
+  "scientific_io_scope": "Read saved identities/flags only; no coefficient or bound recomputation",
+  "scientific_module_imported_before_gate": false,
+  "scientific_modules_after": {
+    "tools.hcsn.ctmc_uniform_arithmetic_20261231_r16.poisson_any": {
+      "actual_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+      "expected_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+      "imported": true
+    },
+    "tools.hcsn.ctmc_uniform_arithmetic_20261231_r16.uniform_bounds": {
+      "actual_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+      "expected_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+      "imported": true
+    },
+    "tools.hcsn.state_generator_20261230_r5.arithmetic": {
+      "actual_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+      "expected_path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+      "imported": true
+    }
+  },
+  "scientific_receipt": {
+    "acceptance": true,
+    "elapsed_through_result_write_seconds": 0.3506108360015787,
+    "execution_id": "47900efb-d130-4634-a9c5-fe37eaa469b5",
+    "new_ODE_solves": 0,
+    "new_ctmc_powers": 0,
+    "new_poisson_table_attempts": 12,
+    "request_id": "hcsn-ctmc-uniform-arithmetic-r16-20261231-v1",
+    "result": {
+      "bytes": 83371,
+      "name": "RESULTS.json",
+      "sha256": "12d0ecfc946c0592cbd70f452f2f2c5df5dabdf80edfb88d083c63187f3ba1e1"
+    },
+    "schema": "hepta.hcsn.r16.execution-receipt.v1",
+    "status": "completed"
+  },
+  "scientific_result": {
+    "acceptance": true,
+    "bytes": 83371,
+    "execution_id": "47900efb-d130-4634-a9c5-fe37eaa469b5",
+    "scientific_seconds_before_final_result": 0.3481437769951299,
+    "sha256": "12d0ecfc946c0592cbd70f452f2f2c5df5dabdf80edfb88d083c63187f3ba1e1",
+    "status": "completed"
+  },
+  "single_process_runpy": true,
+  "source": {
+    "files": [
+      {
+        "bytes": 9344,
+        "path": "tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+        "sha256": "18856699c5f4fc15ca1cc1c423a22f8fdc3b0fd276e4cddb467e025c36622d2f"
+      },
+      {
+        "bytes": 12830,
+        "path": "tools/hcsn/state_generator_20261230_r5/model.py",
+        "sha256": "8d4ad36875b1af0d83e6b732e1704c2347cb47ef4d19aa1fe3416fe1dff573b7"
+      },
+      {
+        "bytes": 4196,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+        "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36"
+      },
+      {
+        "bytes": 7325,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+        "sha256": "ed49416ba7c8dce6c372adb0ad8bf721dc923b4b745591a5ced929b950420087"
+      },
+      {
+        "bytes": 29002,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py",
+        "sha256": "185edba84d196cf11ea0470bd2a1b9151e269abe093492e0bfcd9caa524e8a3d"
+      },
+      {
+        "bytes": 7477,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/UNIFORM_NUMERICS_ZH.md",
+        "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38"
+      },
+      {
+        "bytes": 4963,
+        "path": "tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/PROTOCOL_ZH.md",
+        "sha256": "853608e227c91b7285b2ee79b181a01e55e951f3cf17fc53c5db42d7036f684f"
+      }
+    ],
+    "runner": {
+      "bytes": 33818,
+      "sha256": "c8a5da6adeac30d0a3e0b86ffd5f78c76ca0172d79ebaf01a63db01ebd532809"
+    },
+    "runner_manifest": {
+      "bytes": 1026,
+      "sha256": "3f45f2f5bddce1cc98a35bd089cee2063849b97313ee0d68dee445b183a1f1d6"
+    },
+    "source_manifest": {
+      "bytes": 1711,
+      "sha256": "d393776a3b3eb8752e92d2d41a5227745992ba3cbc03893a772c85ae99179ee4"
+    },
+    "status": "completed"
+  },
+  "status": "computed",
+  "storage": {
+    "available_bytes": 8300851200,
+    "filesystem": "ext4",
+    "mountinfo_line": "33 2 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw",
+    "mountpoint": "/",
+    "persistence_claimed": true
+  },
+  "wrapper_execution_id": "99ea315e-3012-461b-b76a-9c04bce2d0dd",
+  "writes": [
+    {
+      "bytes": 1711,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/SOURCE_MANIFEST.json",
+      "sha256": "d393776a3b3eb8752e92d2d41a5227745992ba3cbc03893a772c85ae99179ee4",
+      "status": "completed"
+    },
+    {
+      "bytes": 9344,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/state_generator_20261230_r5/arithmetic.py",
+      "sha256": "18856699c5f4fc15ca1cc1c423a22f8fdc3b0fd276e4cddb467e025c36622d2f",
+      "status": "completed"
+    },
+    {
+      "bytes": 12830,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/state_generator_20261230_r5/model.py",
+      "sha256": "8d4ad36875b1af0d83e6b732e1704c2347cb47ef4d19aa1fe3416fe1dff573b7",
+      "status": "completed"
+    },
+    {
+      "bytes": 4196,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/uniform_bounds.py",
+      "sha256": "7ed0d283373a59a5a7de9d2ad6bff4759495c6344088bb4b9aad2071647b8e36",
+      "status": "completed"
+    },
+    {
+      "bytes": 7325,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/poisson_any.py",
+      "sha256": "ed49416ba7c8dce6c372adb0ad8bf721dc923b4b745591a5ced929b950420087",
+      "status": "completed"
+    },
+    {
+      "bytes": 29002,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/qualify.py",
+      "sha256": "185edba84d196cf11ea0470bd2a1b9151e269abe093492e0bfcd9caa524e8a3d",
+      "status": "completed"
+    },
+    {
+      "bytes": 7477,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/UNIFORM_NUMERICS_ZH.md",
+      "sha256": "37f8151818074ff56cd11abf15582224e33e5321cbdf9fe715c494c0fabd7d38",
+      "status": "completed"
+    },
+    {
+      "bytes": 4963,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/sources/tools/hcsn/ctmc_uniform_arithmetic_20261231_r16/PROTOCOL_ZH.md",
+      "sha256": "853608e227c91b7285b2ee79b181a01e55e951f3cf17fc53c5db42d7036f684f",
+      "status": "completed"
+    },
+    {
+      "bytes": 33818,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/runner/run_isolated.py",
+      "sha256": "c8a5da6adeac30d0a3e0b86ffd5f78c76ca0172d79ebaf01a63db01ebd532809",
+      "status": "completed"
+    },
+    {
+      "bytes": 5468,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/runner/RESOURCE_CONTRACT_ZH.md",
+      "sha256": "431543a84971faf04b9ca8e0a14e3bc58b1b36be8d1bc8e0b11b1c955e60887b",
+      "status": "completed"
+    },
+    {
+      "bytes": 1026,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/runner/RUNNER_MANIFEST.json",
+      "sha256": "3f45f2f5bddce1cc98a35bd089cee2063849b97313ee0d68dee445b183a1f1d6",
+      "status": "completed"
+    },
+    {
+      "bytes": 3738658,
+      "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-uniform-arithmetic-r16-20261231-v1/inputs/R10_RESULTS.json",
+      "sha256": "961301cf881eb132a0588cf6a1481eac84b77ac68d96ffa0db95facf498e4221",
+      "status": "completed"
+    }
+  ]
+}

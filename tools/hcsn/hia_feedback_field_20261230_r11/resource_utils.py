@@ -98,21 +98,34 @@ def pin(cpu):
     raise RuntimeError("Every owned thread must use the same one CPU")
 
 
-def limit_worker(address_bytes, cpu_limits, cpu, parent_pid):
+def limit_worker(address_bytes, cpu_limits, cpu, parent_pid, expected_parent=None):
     libc = environment()
+    parent_before = identity(parent_pid)
+    require(os.getppid() == parent_pid, "Owning parent before death-signal setup")
+    require(libc.prctl(1, signal.SIGKILL, 0, 0, 0) == 0, "Set parent-death signal")
+    actual_signal = ctypes.c_int()
+    require(libc.prctl(2, ctypes.addressof(actual_signal), 0, 0, 0) == 0,
+            "Read actual parent-death signal")
+    require(actual_signal.value == signal.SIGKILL, "Actual parent-death SIGKILL")
     resource.setrlimit(resource.RLIMIT_AS, (address_bytes, address_bytes))
     resource.setrlimit(resource.RLIMIT_CPU, cpu_limits)
     resource.setrlimit(resource.RLIMIT_FSIZE, (FILE_BYTES, FILE_BYTES))
     resource.setrlimit(resource.RLIMIT_CORE, (0,0))
     masks = pin(cpu)
-    require(libc.prctl(1, signal.SIGKILL, 0, 0, 0) == 0, "Parent-death SIGKILL")
-    require(os.getppid() == parent_pid, "Owning parent still alive")
+    parent_after = identity(parent_pid)
+    require(os.getppid() == parent_pid and parent_before == parent_after
+            and (expected_parent is None or parent_after == expected_parent),
+            "Parent PID/PGID/start_ticks race and expected-owner check")
+    current_memory = memory()
+    require(current_memory["VmSize_bytes"] <= address_bytes, "Actual process address budget")
     return dict(identity=identity(os.getpid()), parent_pid=parent_pid,
+                parent_identity_before=parent_before, parent_identity_after=parent_after,
+                parent_death_signal_number=actual_signal.value, parent_death_signal_get=True,
                 rlimit_as=list(resource.getrlimit(resource.RLIMIT_AS)),
                 rlimit_cpu=list(resource.getrlimit(resource.RLIMIT_CPU)),
                 rlimit_fsize=list(resource.getrlimit(resource.RLIMIT_FSIZE)),
                 rlimit_core=list(resource.getrlimit(resource.RLIMIT_CORE)),
-                thread_affinities=masks, memory=memory(), parent_death_signal="SIGKILL")
+                thread_affinities=masks, memory=current_memory, parent_death_signal="SIGKILL")
 
 
 def poll_owned(process, record):
@@ -182,3 +195,41 @@ def archive_all(work, destination):
                   all_available_files_retained=True)
     save(work/"ARCHIVE_RECEIPT.json", result)
     return result
+
+
+def become_subreaper():
+    libc = environment()
+    require(libc.prctl(36, 1, 0, 0, 0) == 0, "Owned wrapper subreaper")
+    actual = ctypes.c_int()
+    require(libc.prctl(37, ctypes.addressof(actual), 0, 0, 0) == 0
+            and actual.value == 1, "Actual subreaper identity")
+
+
+def reap_adopted_group(group, record):
+    """Only this wrapper's adopted children in its worker's recorded group."""
+    record.setdefault("adopted_children", [])
+    deadline = time.monotonic()+3.
+    while True:
+        child_file = Path("/proc/self/task/"+str(os.getpid())+"/children")
+        children = list(map(int, child_file.read_text().split()))
+        if not children:
+            record["owned_descendants_reaped"] = True
+            return
+        require(len(children) <= 12, "Unexpected owned descendant count")
+        require(time.monotonic() < deadline, "Adopted descendant cleanup deadline")
+        for pid in children:
+            observed = identity(pid)
+            require(observed["pgid"] == group, "Do not terminate another process group")
+            reaped, status, measured = os.wait4(pid, os.WNOHANG)
+            if not reaped:
+                require(identity(pid) == observed, "Adopted child identity changed")
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            else:
+                record["adopted_children"].append(dict(identity=observed,
+                    returncode=os.waitstatus_to_exitcode(status), reaped=True,
+                    user_cpu_seconds=measured.ru_utime, system_cpu_seconds=measured.ru_stime,
+                    maximum_rss_bytes=measured.ru_maxrss*1024))
+        time.sleep(.01)

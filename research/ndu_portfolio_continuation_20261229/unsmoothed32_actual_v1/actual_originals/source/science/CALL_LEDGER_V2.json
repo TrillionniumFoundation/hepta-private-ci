@@ -1,0 +1,409 @@
+{
+  "schema": "head-bridge32.fixed-call-ledger.v2",
+  "status": "PREEXECUTION_SOURCE_ONLY",
+  "candidate_calls": 32,
+  "complete_returns": 11,
+  "expected_refusals": 21,
+  "row_calls": 24,
+  "point_calls": 4,
+  "batch_calls": 4,
+  "reference_calls": 10,
+  "row_reference_calls": 8,
+  "point_reference_calls": 2,
+  "fixture_factory_calls": 3,
+  "cases": [
+    {
+      "ordinal": 0,
+      "id": "P01_256_ones",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 1,
+      "id": "P02_gate_equality",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 2,
+      "id": "P03_gate_strict",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 3,
+      "id": "P04_subnormal_scale",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 4,
+      "id": "P05_subnormal_nonuniform",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 5,
+      "id": "P06_two_labels",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 6,
+      "id": "P07_three_labels",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 7,
+      "id": "P08_255_ties",
+      "operation": "quantize_words",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 8,
+      "id": "R01_list_axis",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "ROW_AXIS"
+    },
+    {
+      "ordinal": 9,
+      "id": "R02_short_axis",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "ROW_AXIS"
+    },
+    {
+      "ordinal": 10,
+      "id": "R03_long_axis",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "ROW_AXIS"
+    },
+    {
+      "ordinal": 11,
+      "id": "R04_uppercase",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_FORMAT"
+    },
+    {
+      "ordinal": 12,
+      "id": "R05_nan",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_DOMAIN"
+    },
+    {
+      "ordinal": 13,
+      "id": "R06_infinity",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_DOMAIN"
+    },
+    {
+      "ordinal": 14,
+      "id": "R07_negative_zero",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_DOMAIN"
+    },
+    {
+      "ordinal": 15,
+      "id": "R08_above_one",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_DOMAIN"
+    },
+    {
+      "ordinal": 16,
+      "id": "R09_zero_sum",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "ZERO_SOURCE_MASS"
+    },
+    {
+      "ordinal": 17,
+      "id": "R10_zero_coordinate",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "NORMALIZED_INPUT_FLOOR"
+    },
+    {
+      "ordinal": 18,
+      "id": "R11_below_gate",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "NORMALIZED_INPUT_FLOOR"
+    },
+    {
+      "ordinal": 19,
+      "id": "R12_missing_checkpoint",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "CHECKPOINT_REQUIRED"
+    },
+    {
+      "ordinal": 20,
+      "id": "R13_nonempty_work",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "TypeError",
+      "exception_code": null
+    },
+    {
+      "ordinal": 21,
+      "id": "R14_first_checkpoint",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "PlannedCheckpointStop",
+      "exception_code": null
+    },
+    {
+      "ordinal": 22,
+      "id": "R15_final_checkpoint",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "PlannedCheckpointStop",
+      "exception_code": null
+    },
+    {
+      "ordinal": 23,
+      "id": "R16_nonword",
+      "operation": "quantize_words",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_FORMAT"
+    },
+    {
+      "ordinal": 24,
+      "id": "P25_joint_floor_gradient",
+      "operation": "evaluate_at",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 25,
+      "id": "P26_zero_edge_paid_backup",
+      "operation": "evaluate_at",
+      "expected": "RETURN",
+      "independent_reference": true,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 26,
+      "id": "R27_below_new_floor",
+      "operation": "evaluate_at",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "ValueError",
+      "message": "prediction: probability outside the declared range"
+    },
+    {
+      "ordinal": 27,
+      "id": "R28_unnormalized_complete_row",
+      "operation": "evaluate_at",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "ValueError",
+      "message": "prediction: row must already sum to one"
+    },
+    {
+      "ordinal": 28,
+      "id": "P29_full_batch64",
+      "operation": "quantize_rows",
+      "expected": "RETURN",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true
+    },
+    {
+      "ordinal": 29,
+      "id": "R30_second_row_domain",
+      "operation": "quantize_rows",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeError",
+      "exception_code": "WORD_DOMAIN"
+    },
+    {
+      "ordinal": 30,
+      "id": "R31_batch_budget",
+      "operation": "quantize_rows",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "BridgeBudget",
+      "exception_code": "WORK_LIMIT",
+      "operation_limit": 4398
+    },
+    {
+      "ordinal": 31,
+      "id": "R32_batch_final_callback",
+      "operation": "quantize_rows",
+      "expected": "DECLARED_REFUSAL",
+      "independent_reference": false,
+      "reference_loaded_after_all32": true,
+      "exception_type": "PlannedBatchStop",
+      "message": "PREDECLARED_BATCH_FINAL"
+    }
+  ],
+  "batch_expected": [
+    {
+      "id": "P29_full_batch64",
+      "attempted_rows": 64,
+      "completed_rows": 64,
+      "reserved": 281218,
+      "attempted": 281218
+    },
+    {
+      "id": "R30_second_row_domain",
+      "attempted_rows": 2,
+      "completed_rows": 1,
+      "reserved": 4398,
+      "attempted": 4398
+    },
+    {
+      "id": "R31_batch_budget",
+      "attempted_rows": 2,
+      "completed_rows": 1,
+      "reserved": 4398,
+      "attempted": 4399
+    },
+    {
+      "id": "R32_batch_final_callback",
+      "attempted_rows": 2,
+      "completed_rows": 2,
+      "reserved": 8790,
+      "attempted": 8790
+    }
+  ],
+  "completed_rows_total": 76,
+  "batch_rows_checked_without_additional_reference_calls": 68,
+  "bridge_known_reserved_upper": 428836,
+  "bridge_known_attempted_upper": 428837,
+  "unmetered_refusal_ids": [
+    "R13_nonempty_work"
+  ],
+  "reservations": {
+    "row_groups": 130032,
+    "batch_groups": 1387016,
+    "solver_units": 320000000
+  },
+  "reference_planned": {
+    "row_decodes": 1540,
+    "row_normalization_terms": 1540,
+    "row_divisions": 1540,
+    "row_sorts": 8,
+    "row_increment_upper": 1532,
+    "row_checkpoints": 4636,
+    "point_checkpoints": 304,
+    "root_attempts": 1,
+    "roots": 1,
+    "h_evaluations": 280,
+    "leaf_nodes": 3,
+    "leaf_terms": 6,
+    "leaf_log_attempts": 6,
+    "leaf_logs": 6,
+    "mixture_products": 12,
+    "mean_terms": 2,
+    "variance_pairs": 4,
+    "directional_mean_terms": 4,
+    "directional_variance_pairs": 8
+  },
+  "library_caps": {
+    "inverse_calls": 1,
+    "inverse_point_calls": 2,
+    "inverse_iterations": 256,
+    "h_evaluations": 257,
+    "cosh_series_terms": 20720,
+    "log_series_terms": 32896,
+    "integer_square_root_calls": 2066
+  },
+  "clock_seconds": {
+    "science": 240,
+    "total_with_cleanup": 270,
+    "outer_tree": 300,
+    "cleanup_maximum": 30
+  },
+  "resources": {
+    "cpu_affinity_count": 1,
+    "address_space_bytes": 536870912,
+    "file_bytes": 8388608,
+    "retained_bytes": 67108864,
+    "retained_files": 256
+  },
+  "actual_candidate_calls": 0,
+  "actual_reference_calls": 0,
+  "actual_module_imports": 0,
+  "python_ast_calls": 0,
+  "actual_host_cost": null,
+  "producer_error_bound": null,
+  "ideal_head_error_bound": null,
+  "calibration_error": null,
+  "execution_permission": "DENY_ALL"
+}

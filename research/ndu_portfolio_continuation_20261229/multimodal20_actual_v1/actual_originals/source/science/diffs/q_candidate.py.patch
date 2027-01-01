@@ -1,0 +1,109 @@
+--- a/basis/fixedlaw20_templates/q_candidate.py
++++ b/science_repo/fixed_law_multimodal_qualification_v1/q_candidate.py
+@@ -2,7 +2,7 @@
+ from time import monotonic_ns
+ from .actions_io import raw_json, error_record
+ from .q_capture import encode
+-from .q_contract import CASE_IDS, ERRORS
++from .q_contract import CASE_IDS, ERRORS, WORK_KINDS
+ from .q_failure import Failure
+ 
+ 
+@@ -36,7 +36,8 @@
+             or work["attempted_units"] < work["reserved_units"]):
+         raise ValueError("WORK_LIMIT_OR_DEADLINE")
+     kinds, library = work["by_kind"], work["library_observed"]
+-    if (type(kinds) is not dict or any(type(v) is not int or v < 0 for v in kinds.values())
++    if (type(kinds) is not dict or not set(kinds) <= WORK_KINDS
++            or any(type(v) is not int or v < 0 for v in kinds.values())
+             or sum(kinds.values()) != work["reserved_units"]
+             or type(library) is not dict or set(library) - set(observed)
+             or any(type(v) is not int or v < 0 for v in library.values())
+@@ -48,12 +49,13 @@
+ 
+ def collect(store, clock, state, bundle, source):
+     clock.check()
+-    from fixed_law_probability_optimizer_v1 import fixtures, contract, control
+-    from finite_census_interval_v2 import interval_fixed as fixed, elementary
++    from fixed_law_multimodal_optimizer_v2 import contract
++    from . import fixtures
++    from categorical256_ndu_interval_v1 import interval_fixed as fixed, elementary
+     from .q_admission import origins
+     registry = {fixtures.Case: "Case", contract.Problem: "Problem",
+-        contract.LogLeaf: "LogLeaf", contract.ChanceNode: "ChanceNode",
+-        contract.PaidSupport: "PaidSupport"}
++        contract.Modality: "Modality", contract.JointLogLeaf: "JointLogLeaf",
++        contract.ChanceNode: "ChanceNode", contract.PaidSupport: "PaidSupport"}
+     clock.check()
+     state["fixture_factory_attempts"] += 1
+     declared = fixtures.cases()
+@@ -64,16 +66,16 @@
+     rows.append(store.write("IMPORTS_CANDIDATE.json", origins(bundle, source, False)))
+     initial = counters(fixed, elementary)
+     state["library_initial"] = initial
+-    expected_types = {"ValueError": ValueError, "TypeError": TypeError,
+-                      "OptimizationDeadline": control.OptimizationDeadline}
++    expected_types = {"ValueError": ValueError, "TypeError": TypeError}
+     for ordinal, case in enumerate(declared):
+         clock.check()
+         state["current_candidate"] = case.name
+         prefix = "cases/" + case.name + "/"
+         typed = encode(case, registry)
+-        public_deadline = 0 if case.kind == "expired" else clock.deadline_ns
++        public_deadline = clock.deadline_ns
+         inp = store.write(prefix + "INPUT.json", dict(case=typed,
+-            deadline_ns=public_deadline, tolerance=["1", str(1 << 40)],
++            deadline_ns=public_deadline, operation=case.operation,
++            tolerance=["1", str(1 << 40)] if case.operation == "optimize" else None,
+             source_freeze_sha256=source["freeze_sha256"]))
+         before = counters(fixed, elementary)
+         entered = store.write(prefix + "ENTERED.json", dict(ordinal=ordinal,
+@@ -85,8 +87,14 @@
+         returned = False
+         clock.check()
+         state["candidate_attempts"] += 1
++        if case.operation == "optimize":
++            state["optimize_entries"] += 1
++        elif case.operation == "evaluate":
++            state["evaluate_at_entries"] += 1
++        else:
++            raise AssertionError("UNDECLARED_CASE_ENTRY")
+         try:
+-            value = fixtures.invoke(case, clock.deadline_ns)
++            value = fixtures.invoke(case, deadline_ns=clock.deadline_ns)
+             returned = True
+             state["candidate_returns"] += 1
+         except BaseException as caught:
+@@ -133,16 +141,13 @@
+                 if any(observed.values()) or work["by_kind"].get("range_reduction", 0):
+                     raise AssertionError("REFUSAL_PERFORMED_NUMERIC_WORK")
+                 state["expected_refusals"] += 1
+-            elif case.name == "P08_reservation_stop":
++            elif case.name == "P10_reservation_stop":
+                 if (value["status"] != "RESERVATION_LIMIT" or value["completed_evaluations"] != 0
+-                        or observed["elementary.inverse_calls"] != 0
+-                        or observed["fixed.integer_square_root_calls"] <= 0
+-                        or work["by_kind"].get("range_reduction", 0) <= 0):
+-                    raise AssertionError("RESERVATION_PARTIAL_WORK")
+-            if case.name == "R10_preexpired":
+-                if not work["expired"] or public_deadline != 0:
+-                    raise AssertionError("PREEXPIRED_SCOPE")
+-            elif work["expired"]:
++                        or any(observed.values()) or work["reserved_units"] != 27
++                        or work["attempted_units"] != 155 or work["metered_entries"] != 28
++                        or work["by_kind"].get("evaluation_attempt", 0) != 0):
++                    raise AssertionError("PRE_EVALUATION_RESERVATION_BOUNDARY")
++            if work["expired"]:
+                 raise AssertionError("UNEXPECTED_EXPIRED_WORK")
+             rows.append(store.write(prefix + "CHECK.json", dict(name=case.name,
+                 passed=True, expected_refusal=matched, library_delta=observed,
+@@ -162,7 +167,8 @@
+             failure.raise_first()
+     state["library_final_candidate"] = counters(fixed, elementary)
+     if (state["candidate_attempts"] != 20 or state["candidate_returns"] != 10
+-            or state["expected_refusals"] != 10):
++            or state["expected_refusals"] != 10 or state["optimize_entries"] != 3
++            or state["evaluate_at_entries"] != 17):
+         raise AssertionError("CANDIDATE_COUNTS")
+     return rows
+ 

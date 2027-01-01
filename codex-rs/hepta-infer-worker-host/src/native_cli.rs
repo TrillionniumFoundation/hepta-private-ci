@@ -10,6 +10,35 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 pub(super) enum Invocation {
     Help,
     Run(Box<NativeCliOptions>),
+    Lattice(LatticeCliOptions),
+    StoppingComparison(StoppingComparisonCliOptions),
+    Authored(AuthoredCliOptions),
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum AuthoredOperation {
+    Publish,
+    Historical,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct AuthoredCliOptions {
+    pub operation: AuthoredOperation,
+    pub config: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct StoppingComparisonCliOptions {
+    pub config: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct LatticeCliOptions {
+    pub config: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
+    pub state: u8,
 }
 
 #[derive(Debug, Eq, PartialEq)]
@@ -25,6 +54,13 @@ pub(super) struct NativeCliOptions {
     pub final_use_authority_config: PathBuf,
     pub intelligence: Option<IntelligenceCliOptions>,
     pub timeout_ms: u64,
+    pub shared_learning: Option<SharedLearningCliOptions>,
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct SharedLearningCliOptions {
+    pub path: PathBuf,
+    pub digest: codex_hepta_types::Digest32,
 }
 
 #[derive(Debug, Eq, PartialEq)]
@@ -36,6 +72,30 @@ pub(super) struct IntelligenceCliOptions {
 }
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
+    let arguments = arguments.into_iter().collect::<Vec<_>>();
+    if arguments.windows(2).any(|p| {
+        p[0] == "--profile"
+            && matches!(
+                p[1].as_str(),
+                "hcsn-authored-publication" | "hcsn-authored-publication-history"
+            )
+    }) {
+        return parse_authored(arguments);
+    }
+    if arguments
+        .windows(2)
+        .any(|p| p[0] == "--profile" && p[1] == "hcsn-stopping-comparison")
+    {
+        return parse_stopping_comparison(arguments);
+    }
+    if arguments
+        .windows(2)
+        .any(|p| p[0] == "--profile" && p[1] == "hcsn-lattice-query")
+    {
+        return parse_lattice(arguments);
+    }
+    let mut shared_learning_path = None;
+    let mut shared_learning_digest = None;
     let mut socket = None;
     let mut agent_id = None;
     let mut generation = None;
@@ -76,6 +136,18 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
             "--intelligence-envelope-digest" => intelligence_envelope_digest = Some(value),
             "--timeout-ms" => timeout_ms = value.parse()?,
+            "--shared-learning-config" => {
+                if shared_learning_path.is_some() {
+                    return Err("duplicate --shared-learning-config".into());
+                }
+                shared_learning_path = Some(PathBuf::from(value));
+            }
+            "--shared-learning-config-digest" => {
+                if shared_learning_digest.is_some() {
+                    return Err("duplicate --shared-learning-config-digest".into());
+                }
+                shared_learning_digest = Some(value.parse::<codex_hepta_types::Digest32>()?);
+            }
             _ => return Err(format!("unknown argument: {flag}").into()),
         }
     }
@@ -105,6 +177,12 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                 .into(),
         );
     }
+    let shared_learning = match (shared_learning_path, shared_learning_digest) {
+        (None, None) => None,
+        (Some(path), Some(digest)) if path.is_absolute() && !digest.is_zero() && intelligence.is_some() =>
+            Some(SharedLearningCliOptions { path, digest }),
+        _ => return Err("shared learning requires an absolute config, nonzero digest and all intelligence arguments".into()),
+    };
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
@@ -122,7 +200,103 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             .ok_or("--final-use-authority-config is required")?,
         intelligence,
         timeout_ms,
+        shared_learning,
     })))
+}
+
+fn parse_lattice(arguments: Vec<String>) -> Result<Invocation> {
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut path, mut digest, mut state) = (None, None, None);
+    let mut args = arguments.into_iter();
+    while let Some(flag) = args.next() {
+        if !seen.insert(flag.clone()) {
+            return Err("duplicate lattice query argument".into());
+        }
+        let value = args.next().ok_or("missing lattice query argument value")?;
+        match flag.as_str() {
+            "--profile" if value == "hcsn-lattice-query" => {}
+            "--query-config" => path = Some(PathBuf::from(value)),
+            "--query-config-digest" => digest = Some(value.parse::<codex_hepta_types::Digest32>()?),
+            "--state" => state = Some(value.parse::<u8>()?),
+            _ => return Err("unknown or mixed lattice query profile argument".into()),
+        }
+    }
+    let options = LatticeCliOptions {
+        config: path.ok_or("--query-config required")?,
+        digest: digest.ok_or("--query-config-digest required")?,
+        state: state.ok_or("--state required")?,
+    };
+    if !options.config.is_absolute() || options.digest.is_zero() || options.state >= 9 {
+        return Err(
+            "lattice query requires an absolute pinned config and a declared state 0 through 8"
+                .into(),
+        );
+    }
+    Ok(Invocation::Lattice(options))
+}
+
+fn parse_stopping_comparison(arguments: Vec<String>) -> Result<Invocation> {
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut path, mut digest) = (None, None);
+    let mut args = arguments.into_iter();
+    while let Some(flag) = args.next() {
+        if !seen.insert(flag.clone()) {
+            return Err("duplicate stopping comparison argument".into());
+        }
+        let value = args
+            .next()
+            .ok_or("missing stopping comparison argument value")?;
+        match flag.as_str() {
+            "--profile" if value == "hcsn-stopping-comparison" => {}
+            "--query-config" => path = Some(PathBuf::from(value)),
+            "--query-config-digest" => digest = Some(value.parse::<codex_hepta_types::Digest32>()?),
+            _ => return Err("unknown or mixed stopping comparison profile argument".into()),
+        }
+    }
+    let options = StoppingComparisonCliOptions {
+        config: path.ok_or("--query-config required")?,
+        digest: digest.ok_or("--query-config-digest required")?,
+    };
+    if !options.config.is_absolute() || options.digest.is_zero() {
+        return Err("stopping comparison requires an absolute pinned config".into());
+    }
+    Ok(Invocation::StoppingComparison(options))
+}
+
+fn parse_authored(arguments: Vec<String>) -> Result<Invocation> {
+    let mut seen = std::collections::BTreeSet::new();
+    let (mut operation, mut path, mut digest) = (None, None, None);
+    let mut args = arguments.into_iter();
+    while let Some(flag) = args.next() {
+        if !seen.insert(flag.clone()) {
+            return Err("duplicate authored publication argument".into());
+        }
+        let value = args
+            .next()
+            .ok_or("missing authored publication argument value")?;
+        match flag.as_str() {
+            "--profile" if value == "hcsn-authored-publication" => {
+                operation = Some(AuthoredOperation::Publish)
+            }
+            "--profile" if value == "hcsn-authored-publication-history" => {
+                operation = Some(AuthoredOperation::Historical)
+            }
+            "--publication-config" => path = Some(PathBuf::from(value)),
+            "--publication-config-digest" => {
+                digest = Some(value.parse::<codex_hepta_types::Digest32>()?)
+            }
+            _ => return Err("unknown or mixed authored publication argument".into()),
+        }
+    }
+    let options = AuthoredCliOptions {
+        operation: operation.ok_or("explicit authored publication profile required")?,
+        config: path.ok_or("--publication-config required")?,
+        digest: digest.ok_or("--publication-config-digest required")?,
+    };
+    if !options.config.is_absolute() || options.digest.is_zero() {
+        return Err("authored publication requires an absolute pinned config".into());
+    }
+    Ok(Invocation::Authored(options))
 }
 
 #[cfg(test)]

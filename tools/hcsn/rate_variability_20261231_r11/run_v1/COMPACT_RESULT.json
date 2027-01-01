@@ -1,0 +1,78 @@
+{
+  "schema": "hcsn-r11-saved-result-display.v1",
+  "scope": "Format accepted saved R11 data; no new model or ODE",
+  "original_result": {
+    "bytes": 179016,
+    "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+  },
+  "science_execution_id": "8a0b0201-0ab9-41a2-a4cb-fc9592e2377a",
+  "source_commit": "e3dbd647dd360f94e43e20546a8a891bdef00724",
+  "accepted": true,
+  "checks": {
+    "source_resource_and_saved_point_preflight": true,
+    "three_constant_four_state_and_physical_closed_controls": true,
+    "nineteen_input_rejections_without_science": true,
+    "degenerate_J_control_rejects": true,
+    "financial_numeric_and_ideal_moment_gates": true,
+    "same_input_R8_mean_sensitivity_reused_identity": true,
+    "point_J_isolated_no_finite_radius_claim": true,
+    "physical_rate_Fano_Jacobian_and_clock_elimination": true,
+    "fixed_all_counts": true,
+    "source_identity_before_after": true,
+    "inputs_identity_after": true,
+    "scientific_180_seconds": true
+  },
+  "input_c": "-1944656781398585/4503599627370496",
+  "input_clock": "1438649880965575/1125899906842624",
+  "moment_names": {
+    "r": "mean",
+    "z": "mean derivative in c",
+    "w": "variance",
+    "t": "variance derivative in c"
+  },
+  "original_moment_binary64": {
+    "r": 1.8,
+    "z": 3.9680565024300916,
+    "w": 5.602621507737087,
+    "t": 38.11192267573991
+  },
+  "original_observation_binary64": {
+    "rate": 0.4,
+    "fano": 1.4635984086878613,
+    "rate_c": -0.8112471071634855,
+    "rate_s": -0.28800000000000003,
+    "fano_c": 4.019451776596638,
+    "fano_s": 0.18326797465308875,
+    "determinant": 1.0089264973868026,
+    "cv2": 1.7292041690546567
+  },
+  "J_outward_decimal_6": [
+    "24.138423",
+    "24.138424"
+  ],
+  "cv2_outward_decimal_10": [
+    "1.7292041690",
+    "1.7292041691"
+  ],
+  "decimal_display_method": "Exact BigInt floor/ceiling of saved rational endpoints; wider display intervals.",
+  "counts": {
+    "solves": 4,
+    "steps": 349,
+    "field_transform_terms": 51051,
+    "coefficient_rounds": 44672,
+    "recurrence_products": 1013496,
+    "residual_products": 1727550,
+    "queries": 13,
+    "observations": 4
+  },
+  "science_seconds": 7.418750707001891,
+  "worker_seconds": 7.435851068003103,
+  "worker_rusage": {
+    "user_cpu_seconds": 6.524345,
+    "system_cpu_seconds": 0.080991,
+    "maximum_rss_bytes": 53391360
+  },
+  "fixed_point_only": true,
+  "new_joint_target_or_root_calls": 0,
+  "new_science_calls_for_this_display": 0
+}

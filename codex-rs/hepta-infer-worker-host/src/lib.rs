@@ -13,12 +13,15 @@ pub mod composition;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
+pub mod authored_stopping;
 pub mod final_use_authorizer;
+pub mod lattice_query;
 pub mod native_app_server;
 pub mod neuron_microbatch;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
+pub mod stopping_comparison;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;

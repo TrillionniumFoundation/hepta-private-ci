@@ -43,7 +43,7 @@ pub(crate) struct Signing {
     root: LearningTrustRootV1,
     distribution: SignedLearningTrustDistributionV1,
     pub principals: Vec<AuthenticatedPrincipalV1>,
-    keys: [SigningKey; 3],
+    keys: [SigningKey; 4],
 }
 
 impl Signing {
@@ -86,6 +86,7 @@ impl Signing {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
             LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::CreditAllocator => 3,
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
@@ -140,6 +141,21 @@ pub(crate) fn learning_with_binding(
     learning_with_objective(path, mode, now, binding, digest("native-objective"))
 }
 
+pub(crate) fn learning_for_objective(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    objective_digest: Digest32,
+) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_objective(
+        path,
+        mode,
+        now,
+        digest("native-ledger-binding"),
+        objective_digest,
+    )
+}
+
 /// Use the same original durable owner with the actually compiled objective.
 pub(crate) fn learning_with_objective(
     path: &Path,
@@ -185,12 +201,14 @@ pub(crate) fn signing_with_objective(now: u64, objective_digest: Digest32) -> Te
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
         SigningKey::from_bytes(&[33; 32]),
+        SigningKey::from_bytes(&[44; 32]),
     ];
-    let names = ["generator", "observer", "evaluator"];
+    let names = ["generator", "observer", "evaluator", "allocator"];
     let roles = [
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
         LearningEvidenceRoleV1::Evaluator,
+        LearningEvidenceRoleV1::CreditAllocator,
     ];
     let principals: Vec<_> = names
         .iter()

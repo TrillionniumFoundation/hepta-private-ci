@@ -5,6 +5,9 @@ use std::cell::Cell;
 const FILE: &str = "eligibility";
 const Q24: i64 = 1 << 24;
 
+#[path = "cell_journal_plasticity_tests.rs"]
+mod plasticity;
+
 struct FeatureEncoder(Cell<usize>);
 
 impl<K: CellKernelV1> CellInputEncoderV1<K> for FeatureEncoder {

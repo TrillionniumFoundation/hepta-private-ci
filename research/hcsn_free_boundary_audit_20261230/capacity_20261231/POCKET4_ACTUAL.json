@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.hcsn.capacity-observation.v1",
+  "host": "pocket4",
+  "request_key": "hcsn-capacity-pool-20261231-v1-pocket4",
+  "job_id": "1a2cd32b0cf-13a23-5320",
+  "status": {
+    "at_unix_ms": 1798738981801,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2cd32b0cf-13a23-5320",
+    "launch_nonce": "768471f6ac1c1acf904a1bf9bbb84f35",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 807,
+        "stored": 807
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "platform": "Linux",
+    "paths": [
+      {
+        "path": "/home/alex",
+        "available_bytes": 878273884160,
+        "free_bytes": 978254135296
+      },
+      {
+        "path": "/home/alex/work",
+        "available_bytes": 878273884160,
+        "free_bytes": 978254135296
+      }
+    ],
+    "mounts": [
+      {
+        "mount": "/",
+        "fstype": "ext4"
+      }
+    ],
+    "memory": {
+      "MemTotal": 32170614784,
+      "MemAvailable": 7334346752
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "loadavg": [
+      4.10498046875,
+      4.11328125,
+      5.1884765625
+    ],
+    "tools": {
+      "python3": "/usr/bin/python3",
+      "rustc": "/home/alex/.cargo/bin/rustc",
+      "cargo": "/home/alex/.cargo/bin/cargo",
+      "taskset": "/usr/bin/taskset",
+      "timeout": "/usr/bin/timeout"
+    },
+    "elapsed_seconds": 0.001492484996560961,
+    "scientific_executions": 0,
+    "file_writes": 0
+  },
+  "stdout_exact": "{\"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\", \"platform\": \"Linux\", \"paths\": [{\"path\": \"/home/alex\", \"available_bytes\": 878273884160, \"free_bytes\": 978254135296}, {\"path\": \"/home/alex/work\", \"available_bytes\": 878273884160, \"free_bytes\": 978254135296}], \"mounts\": [{\"mount\": \"/\", \"fstype\": \"ext4\"}], \"memory\": {\"MemTotal\": 32170614784, \"MemAvailable\": 7334346752}, \"affinity\": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], \"loadavg\": [4.10498046875, 4.11328125, 5.1884765625], \"tools\": {\"python3\": \"/usr/bin/python3\", \"rustc\": \"/home/alex/.cargo/bin/rustc\", \"cargo\": \"/home/alex/.cargo/bin/cargo\", \"taskset\": \"/usr/bin/taskset\", \"timeout\": \"/usr/bin/timeout\"}, \"elapsed_seconds\": 0.001492484996560961, \"scientific_executions\": 0, \"file_writes\": 0}\n",
+  "stderr_exact": "",
+  "scientific_executions": 0,
+  "scope": "read-only configured-host capacity; no model or compiler invocation"
+}

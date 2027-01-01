@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.m9-bridge20-independent-findings.v1",
+  "status": "M9_MATH_AND_NUMERICAL_SOURCE_ACCEPTED_BRIDGE20_V1_REQUIRES_NARROW_RETENTION_FIX",
+  "report_blob": "552cd5c9ab43fc8e04da3c0c953db254abc0f61f",
+  "accepted": {
+    "m9_packet": "41bf1189c64ec35becf4eb6409dd5c17612a4471",
+    "production_generation": "6e2aea74bd9626bbfc3e81141e424d96deaf630ad01f756bf40ce2ceba188cf4",
+    "proof": "226fd52ff946eef06b16365949a77adffcc605ad",
+    "exact_constant_metadata": "5997a9a7ebd74cb916dbabf7604641807d9421f2",
+    "bridge_functional_source": "727e4bca7d197a1a0bc148cc08e41ea8d9e689b1"
+  },
+  "open_v1_findings": [
+    {
+      "id": "R1",
+      "severity": "required_before_bridge20_actual",
+      "file": "qualification_bridge20_v1/qualify_bridge20.py",
+      "git_blob": "d725762b33fc362299208ad5de2067ac8d456e33",
+      "location": "main candidate exception -> save",
+      "defect": "Actual global deadline raises in the candidate; the next deadline-enforcing save refuses current original, while FAILED lacks its full input/result/error/work/callback state.",
+      "minimal_fix": "Retain explicit pending candidate/diagnostic; real global deadline stops future candidate calls and enters finite reserved finalization. Keep fixed injected checkpoint cases and candidate counts unchanged."
+    },
+    {
+      "id": "R2",
+      "severity": "required_before_bridge20_actual",
+      "file": "qualification_bridge20_v1/qualify_bridge20.py",
+      "git_blob": "d725762b33fc362299208ad5de2067ac8d456e33",
+      "location": "save with open/write/flush/fsync/close",
+      "defect": "A close failure can replace the earliest write/flush/fsync exception; partial file identity is absent from SAVED.",
+      "minimal_fix": "Preserve first error/traceback, bounded secondary errors and partial-write status. Retention failures remain nonzero. No new scientific calls."
+    }
+  ],
+  "required_scope": [
+    {
+      "id": "R3",
+      "bridge": "727e4bca7d197a1a0bc148cc08e41ea8d9e689b1",
+      "field": "work.maximum_integer_bits",
+      "scope": "Maximum over _bound arguments only; not every integer allocation/operation. Minimum-subnormal complete case can observe24 while Fraction creates a1075-bit common denominator.",
+      "complete_arithmetic_paper_bound_bits": 1099,
+      "root_selected_resolution": "Keep candidate byte-identical; explicit V2 protocol instrumentation scope and separate mathematical whole-arithmetic bound."
+    },
+    {
+      "id": "R4",
+      "field": "work.sort_comparisons",
+      "scope": "Merge pair ordering decisions, not the total number of Python comparisons/bit operations.",
+      "bound": 1793,
+      "unchanged_assignments": 2048,
+      "unchanged_checkpoints": 289
+    }
+  ],
+  "not_claimed": [
+    "M9 actual functional qualification",
+    "bridge20 actual completed",
+    "full256 native HIA implementation",
+    "natural calibration",
+    "new natural predictor performance",
+    "global autoregressive or neural-weight optimum"
+  ],
+  "author_response_received": "ROOT agrees to V2 driver-only retention fixes and explicit R3/R4 protocol scopes; frozen delta pending.",
+  "candidate_scientific_calls_added": 0
+}

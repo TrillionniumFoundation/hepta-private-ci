@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.hcsn.observer.isolated-preparation-resume.v1",
+  "accepted": false,
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "evidence_ref": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+  "steps": [
+    {
+      "name": "original_fetch_head",
+      "args": [
+        "/usr/bin/git",
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "started_monotonic": 220619.316886192,
+      "status": "completed",
+      "pid": 1375955,
+      "returncode": 0,
+      "elapsed_seconds": 0.004671952978242189,
+      "reaped": true
+    },
+    {
+      "name": "git_sparse_paths",
+      "args": [
+        "/usr/bin/git",
+        "sparse-checkout",
+        "set",
+        ".agents",
+        ".github",
+        "config",
+        "examples",
+        "hia",
+        "src",
+        "tests",
+        "vendor",
+        "workers"
+      ],
+      "started_monotonic": 220619.32182611,
+      "status": "completed",
+      "pid": 1375956,
+      "returncode": 0,
+      "elapsed_seconds": 0.0016679679974913597,
+      "reaped": true
+    },
+    {
+      "name": "git_checkout",
+      "args": [
+        "/usr/bin/git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "started_monotonic": 220619.323672161,
+      "status": "failed",
+      "pid": 1375957,
+      "returncode": 128,
+      "elapsed_seconds": 195.03586140400148,
+      "reaped": true
+    }
+  ],
+  "science_replays": 0,
+  "original_preparation_sha256": "d969c1d26b220f9c9356f485b80a8a21c49fc6d4447ac5dc0f0ff4c6b4d67a78",
+  "original_durable_job_id": "1a2cc884552-13a23-4e26",
+  "original_durable_state": "failed",
+  "real_controller_reads": 0,
+  "service_deployments": 0,
+  "failures": [
+    {
+      "type": "RuntimeError",
+      "message": "git_checkout failed"
+    }
+  ],
+  "elapsed_seconds": 195.04446322799777
+}

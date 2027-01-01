@@ -18,16 +18,29 @@ use crate::AgentdIntuitionPolicyHostV1;
 use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
+use crate::PublishedHcsnLatticeModelV1;
 use crate::PublishedHcsnPenPhaseModelV1;
+use crate::PublishedHcsnThreeStepModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_lattice_runtime.rs"]
+mod lattice;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+#[path = "shared_terminal_stopping_runtime.rs"]
+mod stopping;
+
+#[path = "hcsn_authored_stopping.rs"]
+mod authored;
+pub use authored::HcsnAuthoredStoppingIntentV1;
+pub use authored::HcsnAuthoredStoppingReceiptV1;
+pub use authored::HcsnAuthoredStoppingRequestV1;
+pub use authored::hcsn_authored_stopping_intent_digest_v1;
 use protocol::Command;
 pub use protocol::SharedTerminalRuntimeErrorV1;
 pub use protocol::SharedTerminalRuntimeHandleV1;
@@ -44,8 +57,11 @@ pub use native_capture::*;
 mod canonical_capture;
 pub use canonical_capture::*;
 
+#[path = "shared_terminal_parameter_plasticity.rs"]
+mod parameter_plasticity;
 #[path = "shared_terminal_retrieval_runtime.rs"]
 mod retrieval_runtime;
+pub use parameter_plasticity::SharedTerminalParameterPlasticityV1;
 
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
@@ -54,11 +70,16 @@ const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 #[path = "hcsn_pen_runtime_tests.rs"]
 mod pen_tests;
 
+#[cfg(test)]
+#[path = "hcsn_lattice_runtime_tests.rs"]
+mod lattice_tests;
+
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
 /// No request executes until the real daemon runs this exact owner composition.
 pub struct SharedTerminalRuntimeBootstrapV1 {
     owner: SharedTerminalRuntimeOwnerV1,
+    handle: SharedTerminalRuntimeHandleV1,
 }
 
 impl SharedTerminalRuntimeBootstrapV1 {
@@ -76,6 +97,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
             ));
         }
         let (sender, receiver) = mpsc::channel(capacity);
+        let handle = SharedTerminalRuntimeHandleV1 { sender };
         Ok((
             Self {
                 owner: SharedTerminalRuntimeOwnerV1 {
@@ -90,9 +112,12 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     models: Vec::new(),
                     #[cfg(test)]
                     retrieval_post_append_pause: std::sync::Mutex::new(None),
+                    parameter_plasticity: None,
+                    producer: None,
                 },
+                handle: handle.clone(),
             },
-            SharedTerminalRuntimeHandleV1 { sender },
+            handle,
         ))
     }
 
@@ -102,6 +127,25 @@ impl SharedTerminalRuntimeBootstrapV1 {
     pub fn with_retrieval_history(mut self) -> Self {
         self.owner.enable_retrieval_history();
         self
+    }
+
+    /// Opt in to parameter proposals through this exact live ledger/artifact
+    /// owner. Topology and ordinary task triggers are not supplied by this route.
+    pub fn with_parameter_plasticity(
+        mut self,
+        proposals: SharedTerminalParameterPlasticityV1,
+    ) -> Result<Self, SharedTerminalRuntimeErrorV1> {
+        if self.owner.parameter_plasticity.is_some() {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "parameter plasticity already configured",
+            ));
+        }
+        self.owner.parameter_plasticity = Some(proposals);
+        Ok(self)
+    }
+
+    pub(crate) fn has_parameter_plasticity(&self) -> bool {
+        self.owner.parameter_plasticity.is_some()
     }
 
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
@@ -116,7 +160,10 @@ impl SharedTerminalRuntimeBootstrapV1 {
             .map_err(|error| AgentdError::Invalid(error.to_string()))
     }
 
-    pub(crate) fn into_owner(self) -> SharedTerminalRuntimeOwnerV1 {
+    pub(crate) fn into_owner(mut self) -> SharedTerminalRuntimeOwnerV1 {
+        if self.owner.parameter_plasticity.is_some() {
+            self.owner.producer = Some(self.handle);
+        }
         self.owner
     }
 }
@@ -132,6 +179,8 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    parameter_plasticity: Option<SharedTerminalParameterPlasticityV1>,
+    producer: Option<SharedTerminalRuntimeHandleV1>,
     #[cfg(test)]
     retrieval_post_append_pause: std::sync::Mutex<Option<RetrievalPostAppendPause>>,
 }
@@ -152,6 +201,8 @@ struct ResidentModel {
 enum ResidentValue {
     Terminal(Box<PublishedSharedTerminalModelV1>),
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
+    Lattice(Box<PublishedHcsnLatticeModelV1>),
+    ThreeStep(Box<PublishedHcsnThreeStepModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -212,6 +263,9 @@ impl SharedTerminalRuntimeOwnerV1 {
         })?;
         host.require_learning_sink(&self.learning)
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if let Some(handle) = self.producer.take() {
+            state.attach_shared_parameter_plasticity(handle)?;
+        }
         loop {
             let command = tokio::select! {
                 biased;
@@ -259,11 +313,26 @@ impl SharedTerminalRuntimeOwnerV1 {
                             SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
                                 SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
                             ),
+                            SharedTerminalRuntimeReplyV1::ParameterProposal(receipt) => Some(
+                                SharedTerminalRuntimeRecoveryV1::ParameterAcknowledged(receipt),
+                            ),
                             SharedTerminalRuntimeReplyV1::Publication(publication) => {
                                 Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
                                     publication.receipt().clone(),
                                 ))
                             }
+                            SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => {
+                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    receipt.publication,
+                                ))
+                            }
+                            SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(
+                                receipt,
+                            ) => receipt.map(|receipt| {
+                                SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    receipt.publication,
+                                )
+                            }),
                             SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
                                 receipt.map(|receipt| {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
@@ -288,7 +357,10 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::LatticePrediction(_)
+                            | SharedTerminalRuntimeReplyV1::ThreeStepPrediction(_)
+                            | SharedTerminalRuntimeReplyV1::StoppingComparison(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -412,6 +484,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.commit_native_terminal(*prepared, *signed, state, cancellation)
                     .await?,
             )),
+            Request::ProposeParameter { request } => {
+                let proposals = self.parameter_plasticity.as_mut().ok_or(
+                    SharedTerminalRuntimeErrorV1::Binding("parameter plasticity not configured"),
+                )?;
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        proposals.propose(*request, &self.artifacts, writer, clock.now()?)
+                    },
+                )??;
+                Reply::ParameterProposal(Box::new(receipt))
+            }
             Request::Snapshot => {
                 let snapshot = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
@@ -456,6 +540,24 @@ impl SharedTerminalRuntimeOwnerV1 {
                             )?)
                         },
                     )??;
+                Reply::Append(Box::new(receipt))
+            }
+            Request::Credit {
+                predecessor,
+                batch,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.append_credit_batch(
+                            predecessor,
+                            *batch,
+                            &evidence,
+                            clock.now()?,
+                        )?)
+                    },
+                )??;
                 Reply::Append(Box::new(receipt))
             }
             Request::HistoricalDecision {
@@ -554,6 +656,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )
                 .await?,
             )),
+            Request::HistoricalCredit {
+                predecessor,
+                batch,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.historical_credit_receipt(predecessor, &batch, &evidence)?)
+                    },
+                )??;
+                Reply::HistoricalAppend(receipt.map(Box::new))
+            }
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
@@ -714,6 +829,34 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.predict_pen_phase(&model, &points, state, cancellation)
                     .await?
             }
+            Request::PublishAuthoredStopping { request } => {
+                self.publish_authored_stopping(*request, state, cancellation)?
+            }
+            Request::HistoricalAuthoredStopping { intent } => {
+                self.historical_authored_stopping(*intent, state, cancellation)?
+            }
+            Request::LoadThreeStep {
+                manifest,
+                snapshot,
+                payload,
+            } => self.load_three_step(*manifest, snapshot, payload, state, cancellation)?,
+            Request::PredictThreeStep {
+                model,
+                clocked_state,
+            } => self.predict_three_step(&model, clocked_state, state, cancellation)?,
+            Request::CompareStopping {
+                candidate,
+                baseline,
+            } => self.compare_stopping(&candidate, &baseline, state, cancellation)?,
+            Request::LoadLattice {
+                manifest,
+                snapshot,
+                payload,
+            } => self.load_lattice(*manifest, snapshot, payload, state, cancellation)?,
+            Request::PredictLattice {
+                model,
+                belief_state,
+            } => self.predict_lattice(&model, belief_state, state, cancellation)?,
         })
     }
 }

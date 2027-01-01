@@ -43,6 +43,7 @@ pub use risk_budget::FinalHoldoutRiskAnchorV1;
 pub use risk_budget::FinalHoldoutRiskPolicyV1;
 mod self_evolution_clock;
 mod self_evolution_selection;
+mod self_evolution_time;
 mod sequential;
 mod signed_evaluation;
 mod temporal_evaluation;
@@ -180,6 +181,8 @@ pub use self_evolution_selection::prepare_self_evolution_selection_for_native_le
 pub use self_evolution_selection::prepare_self_evolution_selection_v1;
 pub use self_evolution_selection::rollback_signing_payload_v1;
 pub use self_evolution_selection::selection_signing_payload_v1;
+pub use self_evolution_time::SelfEvolutionUnixTimeV1;
+pub use self_evolution_time::prepare_self_evolution_selection_from_millisecond_ledger_v1;
 pub use sequential::DepthSupport;
 pub use sequential::FiniteHorizonEstimand;
 pub use sequential::SequentialError;

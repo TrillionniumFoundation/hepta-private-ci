@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.residual15.rog-environment-failure.v1",
+  "job_id": "1a2cc7fc63b-13a23-4dad",
+  "key": "ndu-residual15-rog-numpy-environment-ca8ebade3ce1-v1",
+  "state": "failed",
+  "exit_code": 1,
+  "output_durable": true,
+  "output_complete": true,
+  "terminal_publication_confirmed": true,
+  "log_truncated": {
+    "stderr": false,
+    "stdout": false
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/__init__.py\", line 22, in <module>\n    from . import multiarray\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/multiarray.py\", line 11, in <module>\n    from . import _multiarray_umath, overrides\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/overrides.py\", line 5, in <module>\n    from numpy._core._multiarray_umath import (\nModuleNotFoundError: No module named 'numpy._core._multiarray_umath'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__init__.py\", line 112, in <module>\n    from numpy.__config__ import show_config\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__config__.py\", line 4, in <module>\n    from numpy._core._multiarray_umath import (\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/_core/__init__.py\", line 48, in <module>\n    raise ImportError(msg) from exc\nImportError: \n\nIMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!\n\nImporting the numpy C-extensions failed. This error can happen for\nmany reasons, often due to issues with your setup or how NumPy was\ninstalled.\n\nWe have compiled some common reasons and troubleshooting tips at:\n\n    https://numpy.org/devdocs/user/troubleshooting-importerror.html\n\nPlease note and check the following:\n\n  * The Python version is: Python3.12 from \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/bin/python\"\n  * The NumPy version is: \"2.3.5\"\n\nand make sure that they are the versions you expect.\nPlease carefully study the documentation linked above for further help.\n\nOriginal error was: No module named 'numpy._core._multiarray_umath'\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 33, in <module>\n  File \"/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/numpy/__init__.py\", line 117, in <module>\n    raise ImportError(msg) from e\nImportError: Error importing numpy: you should not try to import numpy from\n        its source directory; please exit the numpy source tree, and relaunch\n        your python interpreter from there.\n",
+  "stdout_bytes": 0,
+  "stderr_bytes": 2537,
+  "source_blob": "c076649475473fff86253ffdb9b61a6f75937a04",
+  "invocation_record_blob": "696f61825f5d497e617a90d9b65abe866004d544",
+  "scientific_candidate_calls": 0,
+  "fit_calls": 0,
+  "probability_calls": 0,
+  "no_repair_of_retained_environment": true
+}

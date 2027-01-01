@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.hcsn.sharper-domain.source-identity-correction.v1",
+  "original_ast_observation": {
+    "syntax_only": true,
+    "module_imports": 0,
+    "new_science": 0,
+    "files": [
+      {
+        "path": "sharpen_domain.py",
+        "bytes": 7235,
+        "sha256": "c6da4755d8a24d18913dc4dfd76fd3cb1374f0775b6af0a30f3472d8a5c71294"
+      },
+      {
+        "path": "PROTOCOL_ZH.md",
+        "bytes": 2408,
+        "sha256": "99e8a2ff0bfdb66e0839906695d81e7027fe1ffaf22b674e8c5b34e240e217b9"
+      }
+    ]
+  },
+  "exact_frozen_source_ast": {
+    "syntax_only": true,
+    "module_imports": 0,
+    "new_science": 0,
+    "bytes": 7234,
+    "sha256": "2ea370b628330bdd6753ad78014d00d7603d6c917c07258572c2ec806203d1ad",
+    "frozen_git_source": "f17766a17ef2c3a46fe53f0c36855036c17fef94",
+    "previous_local_AST_bytes": 7235,
+    "previous_local_AST_was_extra_final_newline": true
+  },
+  "mathematical_source_unchanged": true,
+  "reason": "The first local apply_patch staging copy had one extra final newline. Its SHA was accidentally used for the unchanged 7234-byte frozen Git source. The bootstrap rejected the first file before writing sources or evaluating the domain.",
+  "original_request_key": "hcsn-r11-sharper-fixed-box-saved-20261231-v1",
+  "transport_observations": {
+    "first_two": "MCP timeout",
+    "third": "INVALID_ARGUMENT: executable python3 must be an absolute path",
+    "corrected_absolute_same_key": "created original durable job with reused=false"
+  },
+  "job_id": "1a2cc94cc54-13a23-4e7b",
+  "durable_terminal": {
+    "at_unix_ms": 1798728633606,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2cc94cc54-13a23-4e7b",
+    "launch_nonce": "8512776111069a7547a6e8def2db023c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 281,
+        "stored": 281
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n    raw=text.encode(); assert hashlib.sha256(raw).hexdigest()==d[\"hashes\"][name]; (root/name).write_bytes(raw)\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "accepted": false,
+  "first_file_sha_check_failed": true,
+  "domain_evaluations": 0,
+  "new_ode_solves": 0,
+  "new_financial_calls": 0,
+  "process_elapsed_seconds": null,
+  "scientific_source_commit": "f17766a17ef2c3a46fe53f0c36855036c17fef94",
+  "next_preparation": "Separate v2 preparation with exact frozen-source SHA and complete preparation failure recording; rho/targets/gates/source unchanged."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hcsn.financial-field.monotonicity.source-model-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "3708e368736e5c1686b0db38cde99f2fa4c8529e",
+  "reviewed_path": "tools/hcsn/financial_feedback_field_20261230_r4/MONOTONICITY_ZH.md",
+  "scope": "Full text static mathematical review; no new model, oracle, ODE, grid, derivative or parameter evaluation",
+  "checks": [
+    "Fixed debt price rewriting and nonnegative coupon/principal recovery differences imply debt cashflow monotonicity",
+    "Absolute resolvent integrability follows from r-mu_f-D_f=delta>0 and bounded debt cashflows",
+    "Same-Brownian stopping at the nearer first passage gives cashflow difference plus discounted E(d), with identical fixed boundary and contract",
+    "Dividing the positive lower bound by d gives E_x>0 for x>0 without inferring it from E_x+gamma E>0 alone",
+    "Discounted finite-time first-passage payment is nonincreasing in hitting time, so G nonincreasing",
+    "Ideal g nondecreasing and constant continuation imply ideal drift<=c; stored polynomial needs the separate 2*epsilon*delta_g allowance"
+  ],
+  "blocking_findings": [],
+  "source_imports": 0,
+  "new_scientific_runs": 0,
+  "not_claimed": [
+    "Monotonicity of the stored polynomial or actual floating mapping",
+    "Automatic expansion of frozen R12 admission",
+    "A new numeric bound or actual deployment"
+  ]
+}

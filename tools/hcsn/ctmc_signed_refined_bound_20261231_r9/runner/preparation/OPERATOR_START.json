@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import os,resource,time,signal\nSTART=time.monotonic()\nsignal.signal(signal.SIGALRM,signal.SIG_DFL);signal.alarm(20)\ncpu=min(os.sched_getaffinity(0));os.sched_setaffinity(0,{cpu})\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\nresource.setrlimit(resource.RLIMIT_CPU,(15,20))\nresource.setrlimit(resource.RLIMIT_FSIZE,(8388608,8388608))\nimport ast,difflib,hashlib,json,sys,uuid,platform\nfrom pathlib import Path\nsource=Path(\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_refined_r9_source_v1\")\nroot=source/\"runner\"\nbody=sys.stdin.buffer.read(1048577)\nif len(body)>1048576:raise ValueError(\"Bounded source-only input\")\npayload=json.loads(body)\nif not source.is_dir() or source.resolve()!=source:raise ValueError(\"Existing owned source path\")\nif root.exists():raise ValueError(\"Runner preparation exists; recover original operation\")\nif os.statvfs(source).f_bavail*os.statvfs(source).f_frsize<67108864:raise ValueError(\"Preparation capacity\")\nroot.mkdir()\nprepdir=root/\"preparation\";prepdir.mkdir()\nreceipt={\"schema\":\"hepta.hcsn.r9.runner-preparation.v1\",\"execution_id\":str(uuid.uuid4()),\"status\":\"started\",\"accepted\":False,\"new_scientific_calls\":0,\"scientific_modules_imported\":False,\"files\":[],\"ast\":[],\"affinity\":sorted(os.sched_getaffinity(0)),\"python\":platform.python_version(),\"limits\":{\"as\":list(resource.getrlimit(resource.RLIMIT_AS)),\"cpu\":list(resource.getrlimit(resource.RLIMIT_CPU)),\"fsize\":list(resource.getrlimit(resource.RLIMIT_FSIZE))},\"input_bytes\":len(body),\"input_sha256\":hashlib.sha256(body).hexdigest(),\"output_directory\":str(root)}\ndef write(path,raw):\n with path.open(\"xb\") as f:\n  f.write(raw);f.flush();os.fsync(f.fileno())\n if path.read_bytes()!=raw:raise ValueError(\"Exact preparation readback\")\n return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\ndef save():\n p=prepdir/\"PREPARATION_RECEIPT.json\"\n raw=(json.dumps(receipt,indent=2)+\"\\n\").encode()\n tmp=p.with_suffix(\".tmp\")\n with tmp.open(\"wb\") as f:\n  f.write(raw);f.flush();os.fsync(f.fileno())\n os.replace(tmp,p)\nsave()\ntry:\n write(prepdir/\"PREPARATION_INPUTS.json\",body)\n write(prepdir/\"PREPARE_WRAPPER.py\",payload[\"preparer\"].encode())\n science_raw=(source/\"SOURCE_MANIFEST.json\").read_bytes()\n if hashlib.sha256(science_raw).hexdigest()!=payload[\"manifest\"][\"scientific_manifest_sha256\"]:raise ValueError(\"Science manifest identity\")\n sci=json.loads(science_raw)\n before=[]\n for pin in sci[\"files\"]:\n  raw=(source/pin[\"path\"]).read_bytes()\n  row={\"path\":pin[\"path\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n  if row!=pin:raise ValueError(\"Frozen source changed\")\n  before.append(row)\n receipt[\"scientific_sources_before\"]=before;save()\n old=payload[\"base_source\"];new=payload[\"runner_source\"]\n if hashlib.sha256(old.encode()).hexdigest()!=\"dce750628364c1f627bc677ec2e1e77a892fc284b578760e5b8a9129444bffe0\":raise ValueError(\"Audited original wrapper identity\")\n rebuilt=old\n for index,edit in enumerate(payload[\"edits\"]):\n  if rebuilt.count(edit[\"old\"])!=1:raise ValueError(\"Unique replacement \"+str(index))\n  rebuilt=rebuilt.replace(edit[\"old\"],edit[\"new\"])\n if rebuilt!=new:raise ValueError(\"Declared replacements do not reconstruct full runner\")\n receipt[\"declared_replacements\"]=len(payload[\"edits\"])\n receipt[\"original_wrapper_sha256\"]=hashlib.sha256(old.encode()).hexdigest()\n for name,text in ((\"run_isolated.py\",new),(\"PROTOCOL_ZH.md\",payload[\"protocol\"])):\n  row={\"path\":name,\"status\":\"started\"};receipt[\"files\"].append(row);save()\n  identity=write(root/name,text.encode());row.update(identity,status=\"written\")\n  if name.endswith(\".py\"):\n   ast.parse(text,filename=name);receipt[\"ast\"].append({\"path\":name,\"status\":\"parsed\"})\n  row[\"status\"]=\"completed\";save()\n write(prepdir/\"ORIGINAL_R8_RUNNER.py\",old.encode())\n edit_raw=(json.dumps(payload[\"edits\"],indent=2,ensure_ascii=False)+\"\\n\").encode()\n write(prepdir/\"DECLARED_REPLACEMENTS.json\",edit_raw)\n diff=\"\".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=\"R8-769660/run_isolated.py\",tofile=\"R9/run_isolated.py\"))\n diff_id=write(root/\"SOURCE_REVISION.diff\",diff.encode())\n receipt[\"diff\"]={\"path\":\"SOURCE_REVISION.diff\",**diff_id}\n manifest=payload[\"manifest\"]\n manifest[\"wrapper\"]={\"bytes\":len(new.encode()),\"sha256\":hashlib.sha256(new.encode()).hexdigest()}\n manifest_raw=(json.dumps(manifest,indent=2)+\"\\n\").encode()\n manifest_id=write(root/\"RUNNER_MANIFEST.json\",manifest_raw)\n receipt[\"manifest\"]={\"path\":\"RUNNER_MANIFEST.json\",**manifest_id}\n after=[]\n for pin in sci[\"files\"]:\n  raw=(source/pin[\"path\"]).read_bytes()\n  after.append({\"path\":pin[\"path\"],\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()})\n if before!=after or (source/\"SOURCE_MANIFEST.json\").read_bytes()!=science_raw:raise ValueError(\"Frozen source postflight\")\n receipt[\"scientific_sources_unchanged\"]=True\n receipt[\"scientific_modules_imported\"]=any(k in sys.modules for k in (\"arithmetic\",\"model\",\"legacy_signed\",\"refined_qualify\"))\n if receipt[\"scientific_modules_imported\"]:raise ValueError(\"Preparation imported science\")\n receipt.update(status=\"completed\",accepted=True)\nexcept BaseException as exc:\n receipt.update(status=\"failed\",accepted=False,error=repr(exc))\nfinally:\n receipt[\"seconds\"]=time.monotonic()-START\n receipt[\"maximum_rss_bytes\"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024\n save()\n print(json.dumps(receipt,sort_keys=True),flush=True)\nraise SystemExit(0 if receipt[\"accepted\"] else 2)\n"
+    ],
+    "created_unix_ms": 1798742538921,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cd68faa9-13a23-555c",
+    "idempotency_key": "hcsn-r9-runner-ast-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cd68faa9-13a23-555c",
+    "request_digest": "5f14fc83b0587bf34f821ece5e9fc8ddec36db9d5cfbf37e488cd6e961caaadd",
+    "request_fingerprint": 6851378575666871283,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cd68faa9-13a23-555c"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cd68faa9-13a23-555c"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

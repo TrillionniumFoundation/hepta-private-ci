@@ -1,0 +1,119 @@
+{
+  "accepted": false,
+  "activation_performed": false,
+  "candidate_imports": 0,
+  "checks": {},
+  "cost": {
+    "bytes_copied": 0,
+    "destination_readbacks": 0,
+    "destination_write_attempts": 0,
+    "destination_write_completed": 0,
+    "source_read_attempts": 6,
+    "source_read_completed": 5
+  },
+  "directory_listings": {},
+  "elapsed_seconds": 0.03599718399345875,
+  "execution_id": "61727088-5e79-4a7d-a233-caaaa45bf99e",
+  "failure": {
+    "message": "SOURCE_HASH_MISMATCH:/home/qian-qi/.local/bin/hepta-colab-account",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v2/prepare_runtime.py\", line 386, in <module>\n    code = main()\n  File \"/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v2/prepare_runtime.py\", line 232, in main\n    body, rec = read_file(row[\"path\"], row[\"sha256\"])\n                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v2/prepare_runtime.py\", line 114, in read_file\n    require(record[\"sha256\"] == expected, \"SOURCE_HASH_MISMATCH:\" + str(path))\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v2/prepare_runtime.py\", line 45, in require\n    raise ValueError(message)\nValueError: SOURCE_HASH_MISMATCH:/home/qian-qi/.local/bin/hepta-colab-account\n",
+    "type": "ValueError"
+  },
+  "guard_after": {},
+  "guard_before": {
+    "old_compute_entry": {
+      "ctime_ns": 1798650989981923537,
+      "device": 66306,
+      "inode": 27717210,
+      "mode": 448,
+      "mtime_ns": 1798650989979923529,
+      "nlink": 1,
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8",
+      "size": 470,
+      "uid": 1000
+    },
+    "old_control_manifest": {
+      "ctime_ns": 1798690180290779326,
+      "device": 66306,
+      "inode": 37027174,
+      "mode": 384,
+      "mtime_ns": 1798690180290779326,
+      "nlink": 1,
+      "path": "/home/qian-qi/.hepta-colab-releases/current-contract-control-stage-cpu600-9356-v1/CONTROL_MANIFEST.json",
+      "sha256": "d37db3cb302a3906293e6783bde9961e9b4d8c9ce99b74844ef0eac7250e7735",
+      "size": 3450,
+      "uid": 1000
+    },
+    "old_runtime_manifest": {
+      "ctime_ns": 1798650398679126313,
+      "device": 66306,
+      "inode": 42212807,
+      "mode": 384,
+      "mtime_ns": 1798650398679126313,
+      "nlink": 1,
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/runtime-files.json",
+      "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5",
+      "size": 2488,
+      "uid": 1000
+    }
+  },
+  "historical_scientific_counts": null,
+  "historical_scientific_result": "unknown",
+  "host": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "interpreters_after": [],
+  "interpreters_before": [],
+  "live_ledger_reads": 0,
+  "live_ledger_writes": 0,
+  "old_entry_modifications": 0,
+  "peak_rss_bytes": 21819392,
+  "plan": {
+    "ctime_ns": 1798753791800020296,
+    "device": 66306,
+    "inode": 30066573,
+    "mode": 256,
+    "mtime_ns": 1798753791789020327,
+    "nlink": 1,
+    "path": "/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v2/PREPARE_PLAN.json",
+    "sha256": "6c3ac221553fd201796624a14d561fbb8ad00c41d94b70fb3a454a377262bdf9",
+    "size": 34193,
+    "uid": 1000
+  },
+  "provider_calls": 0,
+  "resource_state_proved": false,
+  "resources": {
+    "affinity": [
+      2
+    ],
+    "alarm_seconds_initial": 30,
+    "external_timeout_seconds": 35,
+    "rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "rlimit_cpu": [
+      25,
+      26
+    ],
+    "single_process": true
+  },
+  "retained_entry_copies": [],
+  "roots_created": [],
+  "schema": "hepta.hcsn.r14.immutable-runtime-preparation-result.v1",
+  "source": {
+    "ctime_ns": 1798753791782208145,
+    "device": 66306,
+    "inode": 30066572,
+    "mode": 256,
+    "mtime_ns": 1798753791782208145,
+    "nlink": 1,
+    "path": "/home/qian-qi/.local/state/hcsn-r14-runtime-package-20261231-v2/prepare_runtime.py",
+    "sha256": "9a11adbe8e4e8248da74aa7c8ba717cb7db12424abd5f7e9e9d2383697d32548",
+    "size": 18850,
+    "uid": 1000
+  },
+  "source_after": {},
+  "source_before": {},
+  "stage": "read_all_original_and_candidate_sources",
+  "writes": []
+}

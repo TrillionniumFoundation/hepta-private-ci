@@ -1,0 +1,21 @@
+{
+  "args": [
+    "-B",
+    "-I",
+    "/tmp/ndu-bridge20-local-transport-ca8ebade3ce1-v1/transport/CAPTURE_ONCE.py",
+    "--run",
+    "/tmp/ndu-bridge20-local-transport-ca8ebade3ce1-v1/RUN_V1.json",
+    "--run-sha256",
+    "1b2e979d08be701fdef468800514c26302b5ba2125a4c67615e8af3fbe7c9206",
+    "--authorization",
+    "/tmp/ndu-bridge20-local-transport-ca8ebade3ce1-v1/EXECUTION_AUTHORIZATION_V1.json",
+    "--authorization-sha256",
+    "ROOT_AUTHORIZATION_SHA256_REQUIRED"
+  ],
+  "cwd": "/tmp/ndu-bridge20-local-transport-ca8ebade3ce1-v1",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "maximum_invocations": 1,
+  "outer_seconds": 30,
+  "post_terminal": "Save archive and receipt to Library within the same orchestration invocation.",
+  "schema": "hepta.bridge20.local-invocation.v1"
+}

@@ -21,14 +21,16 @@ _NATIVE_TERMINAL_TEST_DEPENDENCIES = _UNIT_TEST_DEPENDENCIES | {
     "//codex-rs/hepta-supervisor": "//codex-rs/hepta-supervisor:hepta-supervisor-agentd-test-lib",
 }
 
-_HCSN_PEN_FIXTURES = [
+_HCSN_MODEL_FIXTURES = [
+    "//codex-rs/hepta-neuron:fixtures/hcsn-lattice-stopping-v1.json",
+    "//codex-rs/hepta-neuron:fixtures/hcsn-three-step-stopping-v1.json",
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1.bin",
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES + [
+    compile_data = _HCSN_MODEL_FIXTURES + [
         "//hia:agent_run_deadline_original_fixture",
         "//hia:agent_run_transition_original_fixture",
         "//hia:agent_run_start_cancel_original_fixture",
@@ -46,6 +48,10 @@ codex_rust_crate(
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
+    test_data_extra = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["//codex-rs/hepta-infer-worker-host:hepta-infer-worker"],
+    }),
     unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
@@ -63,7 +69,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + [
+    compile_data = _HCSN_MODEL_FIXTURES + [
         "//hia:agent_run_deadline_original_fixture",
         "//hia:agent_run_transition_original_fixture",
         "//hia:agent_run_start_cancel_original_fixture",

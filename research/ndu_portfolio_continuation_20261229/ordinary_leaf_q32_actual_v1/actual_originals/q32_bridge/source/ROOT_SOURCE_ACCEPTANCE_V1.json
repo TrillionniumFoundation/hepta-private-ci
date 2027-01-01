@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.p256-mp1-q32.root-source-acceptance.v1",
+  "status": "ACCEPTED_FOR_ORIGINAL_ORDINARY_TESTS_SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_packet": {
+    "git_blob": "b217cac0325e767e37a04d0006ce2b8d1a44df7e",
+    "bytes": 165490,
+    "declared_sha256": "f1e6fd2c0442d4c78fccde99f0ab651abc2f8a9a140a55950434f7449587121f",
+    "members": 22
+  },
+  "source_map": "91c8f96c57b1b4cdc300473675c712eaa10190bf",
+  "source_freeze": "1b9338db7878e68d83f34068b56eb990f138de81",
+  "production": "cf7ce7a56bdd927760cba471085c13ce9d742499",
+  "tests": "cf03058e6e9874648e39a0cc515ddb30ef201fb3",
+  "method": "151af45544c83a94ea8adfa4ad56c59953821973",
+  "rust_target_before_format": "f697a4e3e2e20da2a0fdbcbeddfb7be85fb7c5af",
+  "prior_rust_source_acceptance": "296b51ce4d8958ad2ac9b00ad117bfcc0ac8c06b",
+  "source_generation_sha256": "df3d9327ca4d5c829f9e347e6dfa9ec2973db109ba522251501c1f900b7dbd9f",
+  "independent_identity_review": {
+    "full_git_readbacks": 22,
+    "packet_utf8_bytes": 165490,
+    "freeze_members": 21,
+    "all_freeze_members_exact": true,
+    "source_generation_members": 12,
+    "all_generation_members_exact": true,
+    "patch_files": [
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/p256_mp1_q32_bridge_v1/science_repo/p256_mp1_q32_bridge_v1/__init__.py",
+        "exact": true,
+        "lines": 4
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/p256_mp1_q32_bridge_v1/science_repo/p256_mp1_q32_bridge_v1/bridge.py",
+        "exact": true,
+        "lines": 67
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/p256_mp1_q32_bridge_v1/science_repo/p256_mp1_q32_bridge_v1/test_bridge.py",
+        "exact": true,
+        "lines": 173
+      }
+    ],
+    "new_physical_lines": 244,
+    "basis_dependency_blobs_unchanged": true,
+    "identity_method": "Full Git immutable text readbacks, original UTF-8 byte lengths, frozen declarations and exact patch reconstruction; declared SHA256 values cross-checked between packet/map/freeze/generation but not recomputed by ROOT.",
+    "source_imports": 0,
+    "ast": 0,
+    "tests": 0,
+    "candidate_evaluations": 0,
+    "reference_evaluations": 0,
+    "models": 0
+  },
+  "independent_source_checks": [
+    {
+      "id": "C01",
+      "result": "PASS",
+      "finding": "The complete 67-line converter, 173-line ordinary tests, method, original Work, and original P256 module were read. No replacement numerical implementation or runtime owner was introduced."
+    },
+    {
+      "id": "C02",
+      "result": "PASS",
+      "finding": "The original Work concrete type is checked before use. It is borrowed without resetting deadline, expired state, reservations, attempted reservations, calls or library counters."
+    },
+    {
+      "id": "C03",
+      "result": "PASS",
+      "finding": "Input is a nominal tuple of exactly five slots. All-None rejects. Each slot is the original nominal Interval or None; subclasses and proxies reject. The order is Emit, Text, Audio, Image, Video."
+    },
+    {
+      "id": "C04",
+      "result": "PASS",
+      "finding": "Strict original integer checks reject booleans, floats and integers above 4096 bits. Ordered [-9*2^256,0] validation precedes integer division, further limiting every admitted endpoint to 260 bits."
+    },
+    {
+      "id": "C05",
+      "result": "PASS",
+      "finding": "The P256 BITS and SCALE are rechecked as exact integers 256 and 2^256. The source does not infer a scale, round to nearest, pass through binary64, or clip invalid values."
+    },
+    {
+      "id": "C06",
+      "result": "PASS",
+      "finding": "Negative Python floor division and the original ceildiv produce l32=floor(lo/2^224) and u32=ceil(hi/2^224). Thus the full P256 enclosure is preserved on the Q32 grid."
+    },
+    {
+      "id": "C07",
+      "result": "PASS",
+      "finding": "Both range endpoints are aligned to the Q32 grid, so outward rounding stays inside [-9*2^32,0]. Integer magnitude is below 2^36 and the existing Rust i64 constructor can represent the endpoints exactly."
+    },
+    {
+      "id": "C08",
+      "result": "PASS",
+      "finding": "Every endpoint moves outward by less than 2^-32. The maximum single-interval enlargement on the P256 grid is 2*2^-32-2*2^-256, attained by endpoints one P256 unit on either side of a Q32 grid point."
+    },
+    {
+      "id": "C09",
+      "result": "PASS",
+      "finding": "For the same finite nonempty complete legal action catalog, floor and ceil commute with max. G32-G is the sum of the outward error at max upper and max lower, hence 0<=G32-G<2*2^-32 independently of action count."
+    },
+    {
+      "id": "C10",
+      "result": "PASS",
+      "finding": "A coarsening tie may change which action realizes the maximum lower bound; all tied converted lower bounds have the same value, so the G32 identity and loss upper bound remain valid. The existing Rust canonical action order governs tie selection."
+    },
+    {
+      "id": "C11",
+      "result": "PASS",
+      "finding": "The extra rounding width is already present in the returned converted action gap. It is not a second independent error to add to that same gap."
+    },
+    {
+      "id": "C12",
+      "result": "PASS_WITH_EXPLICIT_SCOPE",
+      "finding": "Scope accepts 1..4096 original immutable bytes and preserves their reference. It neither parses nor authenticates the Rust context, six semantic identities, model version, interval source, or action eligibility. The Rust owner still performs its own complete current-snapshot and legal Some/None checks."
+    },
+    {
+      "id": "C13",
+      "result": "PASS",
+      "finding": "None slots and the original input tuple are preserved. Unknown or illegal actions are never silently turned into zero-valued alternatives."
+    },
+    {
+      "id": "C14",
+      "result": "PASS",
+      "finding": "A successful call with k active intervals reserves 6+2k units, at most 16, across 6+k take calls, at most 11. These are declared structural/integer reservations, not a measurement of total host work or physical cost."
+    },
+    {
+      "id": "C15",
+      "result": "PASS",
+      "finding": "The same original Work checks the deadline on every reservation and once after constructing the provisional complete result. A final deadline refusal retains the completed prefix on the original exception and does not deliver a usable return value."
+    },
+    {
+      "id": "C16",
+      "result": "PASS",
+      "finding": "The bare re-raise preserves the primary exception and traceback. Best-effort attachment failure does not mask it. No unbounded repr, JSON encoding, source copying, I/O, loop, thread or network operation is added to the conversion path."
+    },
+    {
+      "id": "C17",
+      "result": "PASS",
+      "finding": "The original nine-source dependency closure is retained so canonical package imports use the same nominal Interval and Work classes. Runtime must not synthesize alternative init files or import the same content under different package identities."
+    },
+    {
+      "id": "C18",
+      "result": "PASS_SOURCE_PLAN_ONLY",
+      "finding": "Ten ordinary test groups statically contain 32 conversion calls: 7 successful returns and 25 refusals. The groups cover exact endpoints, negative rounding, maximum gap widening, new ties, types, capacity, partial failure, cumulative budget, zero budget, final deadline and original exception identity."
+    },
+    {
+      "id": "C19",
+      "result": "PASS_SOURCE_PLAN_ONLY",
+      "finding": "The shared one-active-slot fixture uses 8 units and 7 takes per successful call. Two calls use 16 units/14 takes; the third entry refusal produces 17 attempted units/15 takes. The late-invalid-row fixture uses 6 units/5 takes and preserves two completed slots."
+    },
+    {
+      "id": "C20",
+      "result": "PASS_SOURCE_PLAN_ONLY",
+      "finding": "The final-deadline fixture supplies 11 successful reservation-clock checks followed by an expired final check. This matches the actual original Work implementation; it is not a separate artificial deadline implementation."
+    },
+    {
+      "id": "C21",
+      "result": "PASS_WITH_EXPLICIT_SCOPE",
+      "finding": "Frozen dataclasses and input references are used under the declared single-thread, non-malicious-reflection contract. The returned public dataclass is not a source authenticator or a defense against arbitrary in-process mutation."
+    }
+  ],
+  "math_scope": {
+    "one_step_action_bound": "If every legal true Q_a lies within its original interval and the Rust selector adopts the maximum converted lower bound, max_a Q_a-Q_selected <= max converted upper-selected converted lower = G32.",
+    "not_closed": [
+      "Python-to-Rust transport and exact context decoding",
+      "Actual original Rust compile and owner execution",
+      "Natural conditional-law or decoder calibration",
+      "A complete future replanning policy regret",
+      "Physical controller or generator cost",
+      "Full HCSN foundation-model training"
+    ]
+  },
+  "ordinary_execution_handoff": {
+    "executor": "runtime_compute only",
+    "original_test_module": "p256_mp1_q32_bridge_v1.test_bridge",
+    "import_roots": [
+      "science_repo",
+      "basis/science_repo"
+    ],
+    "groups": 10,
+    "planned_calls": 32,
+    "planned_returns": 7,
+    "planned_rejections": 25,
+    "reuse": "Use the already reviewed ordinary-test carrier and supervisor with a new exact source binding. Keep every original source, stdout, stderr, failure and source-before/after identity.",
+    "no_new_science": "Do not add NDU evaluation, optimization, model calls, reference solvers, or a second qualification runner to these ordinary arithmetic tests.",
+    "source_only_publication": "The packet and this source acceptance may be published under their explicit source-only status; actual success requires actual retained test output."
+  },
+  "root_execution": {
+    "source_imports": 0,
+    "ast": 0,
+    "compile": 0,
+    "tests": 0,
+    "candidate": 0,
+    "reference": 0,
+    "model": 0,
+    "native": 0,
+    "provider": 0,
+    "git_ref_mutations": 0
+  }
+}

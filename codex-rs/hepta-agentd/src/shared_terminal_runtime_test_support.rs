@@ -34,7 +34,7 @@ pub(crate) use owners::reopen_artifact_owner;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(super) struct Signing(owners::Signing);
+pub(crate) struct Signing(owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -68,7 +68,7 @@ pub(crate) fn id(value: &str) -> codex_hepta_types::StableId {
     owners::id(value).expect("fixture stable ID")
 }
 
-pub(super) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
+pub(crate) fn decision(name: &str) -> codex_hepta_learning_ledger::ProductionDecisionV2 {
     owners::decision(name).expect("fixture Decision")
 }
 
@@ -91,6 +91,12 @@ pub(super) fn learning(
     )
 }
 
+#[derive(Clone, Copy)]
+enum Startup {
+    Starting,
+    Running,
+}
+
 pub(crate) struct Fixture {
     pub root: tempfile::TempDir,
     pub registry: FleetRegistry,
@@ -107,6 +113,50 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::with_bootstrap(mode, std::convert::identity).await
+    }
+
+    pub async fn with_bootstrap(
+        mode: WitnessMode,
+        configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
+    ) -> Self {
+        Self::with_startup(
+            mode,
+            configure,
+            Startup::Running,
+            digest("native-objective"),
+        )
+        .await
+    }
+
+    /// Cold-process fixtures leave Fleet promotion to the actual daemon probe.
+    pub async fn starting(mode: WitnessMode) -> Self {
+        Self::with_startup(
+            mode,
+            std::convert::identity,
+            Startup::Starting,
+            digest("native-objective"),
+        )
+        .await
+    }
+
+    pub async fn for_objective(mode: WitnessMode, objective: codex_hepta_types::Digest32) -> Self {
+        Self::with_startup(mode, std::convert::identity, Startup::Running, objective).await
+    }
+
+    pub async fn starting_for_objective(
+        mode: WitnessMode,
+        objective: codex_hepta_types::Digest32,
+    ) -> Self {
+        Self::with_startup(mode, std::convert::identity, Startup::Starting, objective).await
+    }
+
+    async fn with_startup(
+        mode: WitnessMode,
+        configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
+        startup: Startup,
+        objective: codex_hepta_types::Digest32,
+    ) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -140,7 +190,13 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (writer, signing) =
+            owners::learning_for_objective(&canonical.join("learning"), mode, now, objective)
+                .expect("fixture objective owner");
+        let (learning, signing) = (
+            Arc::new(IntuitionPolicyLearningSink::new(writer)),
+            Signing(signing),
+        );
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
@@ -208,6 +264,7 @@ impl Fixture {
             1,
         )
         .expect("native bootstrap");
+        let bootstrap = configure(bootstrap);
         let mut config = config
             .with_intuition_policy_host(Arc::clone(&host))
             .expect("attach product host")
@@ -231,9 +288,11 @@ impl Fixture {
         state
             .mark_runtime_prerequisites_ready()
             .expect("runtime stores and revocation baseline");
-        registry
-            .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
-            .expect("running");
+        if matches!(startup, Startup::Running) {
+            registry
+                .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
+                .expect("running");
+        }
         state.refresh_generation().expect("current generation");
         Self {
             root,

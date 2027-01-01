@@ -3796,8 +3796,10 @@ dependencies = [
 name = "codex-hepta-infer-worker-host"
 version = "0.0.0"
 dependencies = [
+ "anyhow",
  "codex-app-server-client",
  "codex-app-server-protocol",
+ "codex-arg0",
  "codex-hepta-agentd",
  "codex-hepta-codex-adapter",
  "codex-hepta-cognitive-types",
@@ -3811,6 +3813,7 @@ dependencies = [
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
  "codex-utils-hia-native",
+ "codex-utils-home-dir",
  "core_test_support",
  "ed25519-dalek",
  "libc",

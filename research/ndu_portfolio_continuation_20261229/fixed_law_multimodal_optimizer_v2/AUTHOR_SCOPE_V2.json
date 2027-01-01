@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.multimodal-m9.author-scope.v2",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "author": "general_ndu_solver",
+  "root": "research/ndu_portfolio_continuation_20261229/fixed_law_multimodal_optimizer_v2",
+  "parent_packet": "41bf1189c64ec35becf4eb6409dd5c17612a4471",
+  "implementation": "Complete paired-scenario leaves with fixed nonnegative modality utilities, shared model-bundle weights, unchanged M9 recursive backup and paid-face global gap.",
+  "changes": {
+    "runtime_files": 4,
+    "byte_identical_runtime_dependencies": 5,
+    "fixture_source_files": 1,
+    "original_m9_files_changed": 0
+  },
+  "public_scope": {
+    "models": 4,
+    "modalities": 4,
+    "contexts_per_modality": 4,
+    "labels_per_modality": 256,
+    "nodes": 257,
+    "edges": 512,
+    "prediction_floor": [
+      "1",
+      "4096"
+    ],
+    "eta_sum_max": [
+      "1",
+      "1"
+    ],
+    "maximum_evaluations": 8,
+    "default_operation_reservation": 80000000,
+    "maximum_operation_reservation": 100000000,
+    "maximum_future_deadline_seconds": 300,
+    "source_input_bits": 32,
+    "typed_no_missing_predictions": true
+  },
+  "mathematical_attribution": "The paired-law distinction and recursive concavity are inherited stated results. New work here implements their finite multimodal leaf and explicit input/work/storage contract; no claim of discovering the prior theorem.",
+  "preserved_unknowns": {
+    "natural_joint_law_calibration": null,
+    "model_source_error": null,
+    "actual_online_planning_fee": null,
+    "full_physical_cost": null,
+    "natural_encoder_validation": null,
+    "global_neural_training_optimum": null
+  },
+  "remaining": [
+    "Independent math/code review",
+    "A bounded complete qualification harness, independent checker and transport with actual limits before running the fixed20",
+    "Actual model-source/paired-data/cost identities and natural conditional-law calibration"
+  ],
+  "execution": {
+    "Python_AST": 0,
+    "imports": 0,
+    "fixtures_constructed": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "provider_calls": 0,
+    "Git_ref_writes": 0
+  },
+  "author_draft_note": "A prefreeze contract draft was refined to reject the 512-edge bound incrementally before reading another probability row. Draft hash57784af8 was never frozen or executed. Final contract hash is recorded in the source freeze.",
+  "local_persistence": "Full text in functions store and immutable Git blobs; no current local directory claim."
+}

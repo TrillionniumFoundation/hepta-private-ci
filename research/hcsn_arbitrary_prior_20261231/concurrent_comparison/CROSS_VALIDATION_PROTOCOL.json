@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.arbitrary-prior-portable-cross-validation.v1",
+  "canonical_main": "93652f5b63fef6b57266189c2afce215d990b456",
+  "reference_protocol": "research/hcsn_arbitrary_prior_20261231/PROTOCOL_V3.json",
+  "reference_heads": "research/hcsn_arbitrary_prior_20261231/run_v3/heads",
+  "shared_domain": "Compare all exact semantic fields and loader outputs for the 16 saved reference cases admitted by the canonical 64-interior-state profile.",
+  "expected_profile_rejection": {
+    "name": "weak_signal",
+    "reference_interior_states": 109,
+    "canonical_limit": "max_interior_states"
+  },
+  "semantic_fields": [
+    "state_indices",
+    "initial_state",
+    "beliefs",
+    "positive_observation",
+    "actions",
+    "children",
+    "linear_head",
+    "values",
+    "expected_steps",
+    "success_probability"
+  ],
+  "independent_reference": "Evaluate the canonical policy with two exact absorbing chains conditioned separately on hidden state, using the frozen reference qualifier's generic dense rational elimination. Do not rerun the full reference panel.",
+  "policy_bound": "Each admitted case must obey evaluations <= N+1, disjoint nonempty additions, and final continue set equal to their union.",
+  "boundary_probe": "prior 99/1000, accuracy 9/10, cost 1/10: initial stops, positive successor continues, exact observation Q equals 42713/50000.",
+  "serialization_probe": "Record identical schema identifier but unequal wire contracts; each unmodified loader must reject the other format safely.",
+  "scope": "Targeted 17-input comparison of newly observed main implementation with immutable local reference evidence. No re-execution of the historical 140-case/6581-check or portability panels, no cloud/native/training task.",
+  "reference_manifest": "research/hcsn_arbitrary_prior_20261231/CLOUD_INPUT_MANIFEST_V3.json",
+  "reference_manifest_sha256": "771303c84fe95184d31c310352376eac4b871dc48b93de2b7f3452744e4b07c5",
+  "reference_archive": {
+    "bytes": 125330,
+    "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd"
+  },
+  "canonical_sources": {
+    "tools/hcsn/binary_stopping_field_20261231/field.py": "89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8",
+    "tools/hcsn/binary_stopping_field_20261231/arbitrary_solver.py": "09a0e2f778a750f8af8421f17fbb0f83b389aba116b67a2360eb2e72791c680e",
+    "tools/hcsn/binary_stopping_field_20261231/arbitrary_prior.py": "c52a76b0251e5e1d18cf420551f11c5ccfdcd29a66de18801ad31eff8dfecd2d"
+  }
+}

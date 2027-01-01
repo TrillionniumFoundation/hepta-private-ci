@@ -15,9 +15,6 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
-use std::sync::Arc;
-use std::sync::Mutex;
-use std::sync::RwLock;
 
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
@@ -35,8 +32,6 @@ use codex_hepta_learning_ledger::TrustedLearningSignerV1;
 use codex_hepta_learning_ledger::verify_dataset_snapshot_receipt_v3;
 use codex_hepta_ndu::NduProjectionJournalV1;
 use codex_hepta_neuron::InhibitoryEdge;
-use codex_hepta_neuron::JournalAnchor;
-use codex_hepta_neuron::JournalScope;
 use codex_hepta_neuron::SparseConfig;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -64,8 +59,14 @@ use crate::resume_agentd_topology_writer_v1;
 #[path = "neuron_chain_recovery.rs"]
 mod neuron_chain_recovery;
 use neuron_chain_recovery::NeuronSegmentDescriptorV1;
-use neuron_chain_recovery::recover_neuron_chain_v1;
-use neuron_chain_recovery::select_neuron_segments_v1;
+
+#[path = "plasticity_cell_descriptor.rs"]
+mod cell_descriptor;
+use cell_descriptor::CellSparseHistoryDescriptorV1;
+#[path = "plasticity_cell_bootstrap.rs"]
+mod cell_bootstrap;
+#[path = "plasticity_owner_bootstrap.rs"]
+mod owner_bootstrap;
 
 // A descriptor/recovery failure is terminal for this optional organ; callers
 // must never reinterpret it as permission to create fresh unanchored history.
@@ -85,7 +86,10 @@ struct ProcessBootstrapDescriptorV1 {
     ledger: LedgerDescriptorV1,
     dataset: DatasetReceiptDescriptorV1,
     ndu: NduDescriptorV1,
-    neuron: NeuronDescriptorV1,
+    #[serde(default)]
+    neuron: Option<NeuronDescriptorV1>,
+    #[serde(default)]
+    cell_history: Option<CellSparseHistoryDescriptorV1>,
     signal_bindings: Vec<SignalBindingDescriptorV1>,
     trust: TrustDescriptorV1,
     owner_policy: OwnerPolicyDescriptorV1,
@@ -296,12 +300,8 @@ pub fn load_plasticity_process_bootstrap_v1(
             "plasticity bootstrap descriptor does not match Agentd identity/generation".to_string(),
         ));
     }
-    let neuron_segments = select_neuron_segments_v1(
-        descriptor.neuron.journal_path.as_deref(),
-        descriptor.neuron.max_records,
-        descriptor.neuron.segment_chain.as_deref(),
-    )?;
-    validate_process_path_separation(&descriptor, &neuron_segments)?;
+    let source_paths = owner_bootstrap::source_paths(&descriptor)?;
+    validate_process_path_separation(&descriptor, &source_paths)?;
 
     let objective_digest = digest(&descriptor.objective_digest, "objective digest")?;
     let artifacts = load_artifacts(&descriptor.artifacts)?;
@@ -329,59 +329,13 @@ pub fn load_plasticity_process_bootstrap_v1(
         AgentdError::Invalid(format!("invalid NDU projection journal: {error}"))
     })?;
 
-    let neuron_scope_digest = digest(&descriptor.neuron.scope_digest, "neuron scope")?;
-    let neuron_objective_digest = digest(&descriptor.neuron.objective_digest, "neuron objective")?;
-    if neuron_objective_digest != objective_digest {
-        return invalid("neuron objective does not match plasticity descriptor");
-    }
-    let neuron_config = sparse_config(&descriptor.neuron.config)?;
-    let neuron_anchor = JournalAnchor {
-        sequence: descriptor.neuron.anchor_sequence,
-        checkpoint_digest: digest(
-            &descriptor.neuron.anchor_checkpoint_digest,
-            "neuron checkpoint anchor",
-        )?,
-    };
-    let neuron_journal = recover_neuron_chain_v1(
-        &neuron_segments,
-        neuron_config,
-        JournalScope {
-            scope_digest: neuron_scope_digest,
-            objective_digest: neuron_objective_digest,
-        },
-        neuron_anchor,
-    )?;
-
-    let signal_bindings = descriptor
-        .signal_bindings
-        .iter()
-        .map(signal_binding)
-        .collect::<Result<Vec<_>, _>>()?;
-    let dynamic = PlasticityDynamicOwnerEvidenceResolverV1::new(
+    let dynamic = owner_bootstrap::open_dynamic(
+        &descriptor,
+        identity,
         objective_digest,
-        digest(&descriptor.ndu.subject_digest, "NDU subject")?,
-        stable_id(&descriptor.ndu.owner_id, "NDU owner")?,
-        stable_id(&descriptor.neuron.owner_id, "neuron owner")?,
-        Arc::new(RwLock::new(ndu_journal)),
-        descriptor
-            .ndu
-            .modulator_values_raw_q32
-            .iter()
-            .copied()
-            .map(FixedQ32::from_raw)
-            .collect(),
-        Arc::new(Mutex::new(neuron_journal)),
-        neuron_anchor,
-        artifacts.clone(),
-        stable_id(
-            &descriptor.artifacts.broadcast_artifact_id,
-            "broadcast artifact id",
-        )?,
-        signal_bindings,
-        descriptor.artifacts.observed_at,
-        descriptor.artifacts.expires_at,
-    )
-    .map_err(|error| AgentdError::Invalid(format!("invalid dynamic owner evidence: {error}")))?;
+        ndu_journal,
+        &artifacts,
+    )?;
 
     verify_owner_policy_bindings(&descriptor, &artifacts, &dataset)?;
 
@@ -604,10 +558,11 @@ fn verify_owner_policy_bindings(
     dataset: &DatasetSnapshotReceiptV3,
 ) -> Result<(), AgentdError> {
     let policy = &descriptor.owner_policy;
+    let source_owner_id = owner_bootstrap::owner_id(descriptor)?;
     if policy.dataset_owner_id != dataset.producer.principal_id.as_str()
         || policy.modulator_owner_id != descriptor.ndu.owner_id
-        || policy.eligibility_owner_id != descriptor.neuron.owner_id
-        || policy.parameter_signal_owner_id != descriptor.neuron.owner_id
+        || policy.eligibility_owner_id != source_owner_id.as_str()
+        || policy.parameter_signal_owner_id != source_owner_id.as_str()
     {
         return invalid("plasticity owner policy does not match authoritative owner identity");
     }
@@ -761,7 +716,7 @@ fn open_topology_writer(
 
 fn validate_process_path_separation(
     descriptor: &ProcessBootstrapDescriptorV1,
-    neuron_segments: &[NeuronSegmentDescriptorV1],
+    source_paths: &[PathBuf],
 ) -> Result<(), AgentdError> {
     let mut paths = vec![
         descriptor.ledger.path.as_path(),
@@ -770,11 +725,7 @@ fn validate_process_path_separation(
         descriptor.topology_registry.registry_path.as_path(),
         descriptor.topology_registry.anchor_path.as_path(),
     ];
-    paths.extend(
-        neuron_segments
-            .iter()
-            .map(|segment| segment.journal_path.as_path()),
-    );
+    paths.extend(source_paths.iter().map(PathBuf::as_path));
     for (index, left) in paths.iter().enumerate() {
         for right in paths.iter().skip(index + 1) {
             if left == right {

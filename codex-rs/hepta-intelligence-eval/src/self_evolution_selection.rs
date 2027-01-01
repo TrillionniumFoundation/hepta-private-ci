@@ -140,6 +140,8 @@ impl VerifiedSelfEvolutionSelectionV1 {
         Ok(())
     }
 
+    /// `now` is Unix microseconds, like every retained evaluation/selector
+    /// principal and signature; it is never the native dataset's millisecond time.
     /// Cached selection cannot outlive its evidence or a host trust rotation.
     /// This grants no model effect: consumers still need their final-use token.
     pub fn revalidate_current(
@@ -232,6 +234,9 @@ impl VerifiedSelfEvolutionRollbackV1 {
     }
 }
 
+/// Legacy same-domain admission: the dataset producer and all evaluation actors
+/// must already use the longitudinal Unix-microsecond clock. No signed field is
+/// converted. Native millisecond ledgers use the explicit dual-unit entrypoint.
 #[allow(clippy::too_many_arguments)]
 pub fn prepare_self_evolution_selection_v1(
     policy: &SelfEvolutionSelectionPolicyV1,
@@ -245,7 +250,7 @@ pub fn prepare_self_evolution_selection_v1(
     verifier: &LearningEvidenceVerifierV1,
     now: u64,
 ) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
-    prepare_selection_with_owner_clocks(
+    prepare_self_evolution_selection_with_times_v1(
         policy,
         request,
         evaluation_bundle,
@@ -276,7 +281,7 @@ pub fn prepare_self_evolution_selection_for_native_ledger_v1(
     verifier: &LearningEvidenceVerifierV1,
     clock: crate::SelfEvolutionSelectionClockV1,
 ) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
-    prepare_selection_with_owner_clocks(
+    prepare_self_evolution_selection_with_times_v1(
         policy,
         request,
         evaluation_bundle,
@@ -292,7 +297,7 @@ pub fn prepare_self_evolution_selection_for_native_ledger_v1(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn prepare_selection_with_owner_clocks(
+pub(crate) fn prepare_self_evolution_selection_with_times_v1(
     policy: &SelfEvolutionSelectionPolicyV1,
     request: SelfEvolutionSelectionRequestV1,
     evaluation_bundle: IndependentEvaluationBundleV1,
@@ -444,6 +449,8 @@ pub fn selection_signing_payload_v1(
     Ok(bytes)
 }
 
+/// `now` uses the evaluation trust's Unix-microsecond domain, including every
+/// selector/evaluator/observer signature and principal lifetime.
 pub fn admit_self_evolution_selection_v1(
     prepared: PreparedSelfEvolutionSelectionV1,
     selector_evidence: &SignedLearningEvidenceV1,
@@ -496,6 +503,7 @@ pub fn rollback_signing_payload_v1(
     Ok(bytes)
 }
 
+/// `now` uses the selection's Unix-microsecond evaluation domain.
 pub fn admit_self_evolution_rollback_v1(
     selection: &VerifiedSelfEvolutionSelectionV1,
     regression_evidence_digest: Digest32,

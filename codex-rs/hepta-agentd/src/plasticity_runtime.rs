@@ -42,6 +42,7 @@ pub enum PlasticityRuntimeCallErrorV1 {
     Closed,
     Parameter(AgentdPlasticityHostErrorV1),
     Topology(AgentdTopologyHostErrorV1),
+    SharedParameter(Box<crate::SharedTerminalRuntimeErrorV1>),
 }
 
 impl fmt::Display for PlasticityRuntimeCallErrorV1 {

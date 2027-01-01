@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import json,os,sys,time; from pathlib import Path; p=Path('/home/qian-qi/work/hcsn-audit-3c210f35677b'); s=os.statvfs(p); print(json.dumps({'kind':'readonly-offline-qualification-preflight','time':time.time(),'python':sys.version,'executable':sys.executable,'affinity':sorted(os.sched_getaffinity(0)),'cpu2_available':2 in os.sched_getaffinity(0),'parent':str(p),'free_bytes':s.f_bavail*s.f_frsize,'destination_exists':(p/'r14-absence-offline-629f-20261231-v1').exists(),'candidate_imports':0,'provider_calls':0,'science':0},sort_keys=True))\"\n    ],\n    \"created_unix_ms\": 1798752191990,\n    \"cwd\": \"/home/qian-qi/work/hcsn-audit-3c210f35677b\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2cdfc45f6-13a23-5c5b\",\n    \"idempotency_key\": \"hcsn-r14-absence-offline-capacity-629f-20261231-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cdfc45f6-13a23-5c5b\",\n    \"request_digest\": \"939db16cc8b38f4107d76a7941ea2d17974bd036c23245fc8a4fb63168849391\",\n    \"request_fingerprint\": 10636852975700774721,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2cdfc45f6-13a23-5c5b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2cdfc45f6-13a23-5c5b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

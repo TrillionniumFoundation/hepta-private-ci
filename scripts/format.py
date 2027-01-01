@@ -899,6 +899,178 @@ def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
     return retained
 
 
+def retained_recorded_replay_reference_paths(paths: set[str]) -> set[str]:
+    """Keep only declared historical replay inputs after validating every payload."""
+    q32 = Path(
+        "research/ndu_portfolio_continuation_20261229/"
+        "ordinary_leaf_q32_actual_v1/actual_originals/q32_bridge/source"
+    )
+    runtime = Path("tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery")
+    formatted_names = {
+        "src/mcp/runtime/jobs.rs",
+        "src/mcp/runtime/jobs_inventory_source.rs",
+        "src/mcp/runtime/jobs_record_observe.rs",
+        "src/mcp/runtime/jobs_record_observe_tests.rs",
+        "src/mcp/server.rs",
+        "src/mcp/server_tests.rs",
+        "src/mcp/server_process_record_observe_tests.rs",
+    }
+    hex_names = {
+        "src/mcp/runtime/jobs_record_observe.rs",
+        "src/mcp/runtime/jobs_record_observe_tests.rs",
+    }
+    catalogs = (
+        (
+            q32,
+            q32 / "SOURCE_FREEZE_V1.json",
+            7446,
+            "7185ea15f60a9a6b16729459a77efe8b7cdbae47d4ac73c10061a891599f82df",
+            "hepta.p256-mp1-q32.source-freeze.v1",
+            "members",
+            21,
+            {
+                "basis/rust/research_ndu_portfolio_before_runtime_fmt.rs",
+                "basis/rust/wsp_fixed.rs",
+            },
+        ),
+        (
+            runtime / "formatted_source",
+            runtime / "FORMATTED_SOURCE_MANIFEST.json",
+            4272,
+            "3b7f18950ee28eadd45d618f73a156e18c25eaabf82bc287e9bfe325d93184e1",
+            "hepta.hcsn.observer.formatted-source-manifest.v1",
+            "formatted",
+            7,
+            formatted_names,
+        ),
+        (
+            runtime,
+            runtime / "HEXFIX_REVISION.json",
+            2116,
+            "f57f998250057165149fcca454aebdb9313563244d48f498ec0f67958244ba7d",
+            "hepta.hcsn.observer.hex-compatibility-revision.v1",
+            "hex",
+            5,
+            {"hexfix_source/" + name for name in hex_names} | {"hex_format_check.rs"},
+        ),
+        (
+            runtime / "qualification_pocket4_a2ddeab4_failed",
+            runtime / "qualification_pocket4_a2ddeab4_failed/PUBLICATION_MANIFEST.json",
+            7083,
+            "1525ff057212fe5e29afbeaaa81782cfce7c04724361965e1938f5041407267d",
+            "hepta.hcsn.observer.hexfix-failure-publication.v1",
+            "public",
+            15,
+            {"hex_format_check.rs"},
+        ),
+    )
+
+    def signature(info):
+        return (
+            info.st_dev,
+            info.st_ino,
+            info.st_mode,
+            info.st_uid,
+            info.st_gid,
+            info.st_nlink,
+            info.st_size,
+            info.st_mtime_ns,
+            info.st_ctime_ns,
+        )
+
+    def read(relative: Path, size: int) -> bytes:
+        source = REPO_ROOT / relative
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or "\\" in relative.as_posix()
+            or source.is_symlink()
+            or any(
+                parent.is_symlink()
+                for parent in source.parents
+                if parent.is_relative_to(REPO_ROOT)
+            )
+            or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+        ):
+            raise ValueError(f"recorded replay symlink/path: {source}")
+        before = source.lstat()
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+            raise ValueError(f"recorded replay file kind: {source}")
+        if type(size) is not int or before.st_size != size:
+            raise ValueError(f"recorded replay drift: {source}")
+        flags = os.O_RDONLY
+        for name in ("O_CLOEXEC", "O_NOFOLLOW", "O_NONBLOCK"):
+            flags |= getattr(os, name, 0)
+        with os.fdopen(os.open(source, flags), "rb") as stream:
+            if signature(os.fstat(stream.fileno())) != signature(before):
+                raise ValueError(f"recorded replay changed before reading: {source}")
+            data = stream.read(size + 1)
+            after = os.fstat(stream.fileno())
+        if signature(after) != signature(before) or signature(
+            source.lstat()
+        ) != signature(before):
+            raise ValueError(f"recorded replay changed while reading: {source}")
+        if len(data) != size:
+            raise ValueError(f"recorded replay drift: {source}")
+        return data
+
+    retained = set()
+    for directory, manifest, size, pin, schema, layout, count, names in catalogs:
+        selected = paths & {(directory / name).as_posix() for name in names}
+        if not selected:
+            continue
+        try:
+            raw = read(manifest, size)
+            if hashlib.sha256(raw).hexdigest() != pin:
+                raise ValueError(f"recorded replay manifest changed: {manifest}")
+            document = json.loads(raw)
+            if document.get("schema") != schema:
+                raise ValueError(f"invalid recorded replay manifest: {manifest}")
+            if layout == "members":
+                members = document["members"]
+                rows = {row["path"]: row for row in members}
+                if document["members_count"] != count or len(members) != count:
+                    raise ValueError("incomplete recorded replay members")
+            elif layout == "formatted":
+                rows = document["files"]
+                if (
+                    set(rows) != formatted_names
+                    or document["source_identity_recheck"]["source_files"] != rows
+                ):
+                    raise ValueError("incomplete recorded formatted source")
+            elif layout == "hex":
+                changes = document["changes"]
+                if set(changes) != hex_names:
+                    raise ValueError("incomplete recorded hex revision")
+                rows = {
+                    "hexfix_source/" + name: row["after"]
+                    for name, row in changes.items()
+                }
+                rows.update(
+                    ("formatted_source/" + name, row["before"])
+                    for name, row in changes.items()
+                )
+                rows["hex_format_check.rs"] = document["standard_library_format_check"]
+            else:
+                rows = document["public_member_hashes"]
+            if len(rows) != count or not names <= rows.keys():
+                raise ValueError("incomplete recorded replay inventory")
+            for relative, row in rows.items():
+                data = read(directory / relative, row["bytes"])
+                blob = hashlib.sha1(
+                    b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+                ).hexdigest()
+                if (
+                    hashlib.sha256(data).hexdigest() != row["sha256"]
+                    or blob != row["git_blob"]
+                ):
+                    raise ValueError(f"recorded replay drift: {directory / relative}")
+            retained.update(selected)
+        except (OSError, KeyError, TypeError, json.JSONDecodeError) as error:
+            raise ValueError(f"cannot read recorded replay: {manifest}") from error
+    return retained
+
+
 def rust_configuration_scope(paths: list[str]) -> list[str]:
     """Expand changed Rust configuration to its subtree, never unrelated crates.
 
@@ -935,6 +1107,7 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
         - retained_intuition_rust_reference_paths(selected)
         - retained_temporal_reference_paths(selected)
         - retained_ndu_research_reference_paths(selected)
+        - retained_recorded_replay_reference_paths(selected)
     )
 
 

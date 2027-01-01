@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.adaptive-joint-tv.independent-review.v2",
+  "status": "PASS_SOURCE_AND_MATHEMATICS_WITH_SCOPE",
+  "reviewer": "/root/restart_ledger",
+  "author": "ROOT",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "sources": {
+    "method_v1": {
+      "git_blob": "2e2a66a7ec3b7eb67cd1695c50f23946f5951e5a",
+      "bytes": 9513,
+      "sha256": "f0244ce09cd303579029f009ae818d177953e7472985ce8fbc079f419f46d5de",
+      "lines": 143
+    },
+    "method_v2": {
+      "git_blob": "e23de63ea6e4e8a8f7eff682e102b7b30cb63489",
+      "bytes": 9990,
+      "sha256": "7517d0eddb9095d30385f80cda52fc29d62d9e41f3a40f6d568ab229ab87d787",
+      "lines": 145
+    },
+    "integer_source_unchanged": {
+      "git_blob": "4a8b6152d3d9ada3cd9a63da8edd56bfa171b380",
+      "bytes": 7363,
+      "sha256": "d8af3f2804b3b465df35988ba7ff8fcf1963419b97c4160fff42f964950783a5",
+      "lines": 159
+    }
+  },
+  "basis": {
+    "law_method": {
+      "git_blob": "4da5a7e69274026bc977ce28d7eb73a9ea58af93",
+      "bytes": 8711,
+      "sha256": "d376ef2e4b82100b35de53a335d859f3b4123e2d7314d8437bcece8740973b3e",
+      "lines": 137
+    },
+    "law_source": {
+      "git_blob": "0557ccf4826a62e2411b46ab902c27b2d44d1568",
+      "bytes": 6138,
+      "sha256": "e6e8c528967467f855790fe4714a0dd2842bf32151f30342ca52c2692435d98f",
+      "lines": 146
+    },
+    "existing_independent_law_review": {
+      "git_blob": "176b8ff9095dc8ddc3169d84e06bd396e90669a3",
+      "bytes": 15463,
+      "sha256": "327bec272f201a8ff0c347d345e31314d30c673c4fdba44974ea847801819de8",
+      "lines": 345
+    },
+    "scope": "Old law/fee theorem relies on the preserved General independent review; new conditional composability is checked here without relabeling that older review."
+  },
+  "coverage": {
+    "new_method_lines": 145,
+    "source_lines": 159,
+    "full_text_read": true,
+    "manual_checks": 30,
+    "static_integer_identities": 10,
+    "method_three_delta_rebuild_exact": true,
+    "candidate_executed": false
+  },
+  "findings": {
+    "required_open": [],
+    "closed": [
+      {
+        "id": "R1",
+        "detail": "V1 section6 omitted beta>=0 from its explicit inherited conditions. Counterexample M=1,rho=1,lambda=0,beta=-3 gives endpoint-root difference1/2 but displayed bound-1/4. V2 explicitly adds M>0 and beta>=0.",
+        "closure": "13030d54c3e448353a9be1e1239bc1fea4024bc1"
+      }
+    ],
+    "nonblocking_scope": [
+      "The statistical target is the average visited full-history conditional law, not automatically the next future or closed-loop law.",
+      "Drift/leaf/fee bounds must be valid pathwise or in a composed common event; V2 explicitly adds alpha_E when needed.",
+      "Correct arithmetic cannot verify predictable observation order, complete noncensored outcomes, fixed support, row identity, epoch partition or model provenance.",
+      "The function is stateless and does not maintain an irreversible global confidence or work ledger. A future owner must bind its inputs to actual admitted observations and frozen epoch.",
+      "N<=2^40 and finite axes are executable admission caps. Time-uniform probability is not a license for unlimited execution.",
+      "Pure Python integer widths do not establish an HIA fixed-width port or native performance; a port must preserve at least the derived widths and exact outward semantics."
+    ]
+  },
+  "checks": [
+    {
+      "id": "M01",
+      "topic": "观察时序",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "行选择须在完整结果前可预测，支持/映射/epoch事先冻结；按成功或奖励删样本不满足前提。"
+    },
+    {
+      "id": "M02",
+      "topic": "条件 Hoeffding",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "固定子集的条件倾斜分布仍支持[0,1]，K''<=1/4，积分给lambda²/8；不需跨时独立。"
+    },
+    {
+      "id": "M03",
+      "topic": "非负超鞅",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "I已由过去决定，I=0时指数不变；I=1时条件MGF补偿正确，Z初值1。"
+    },
+    {
+      "id": "M04",
+      "topic": "第N次访问停止",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "对tau∧T有界停止，再用非负Fatou保留tau<∞事件；不假定该行必然被访问N次。"
+    },
+    {
+      "id": "M05",
+      "topic": "单侧尾常数",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "固定N与epsilon取lambda=4epsilon，事件上Z_tau>=exp(2N epsilon²)，得到exp(-2N epsilon²)。"
+    },
+    {
+      "id": "M06",
+      "topic": "完整 TV",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "TV=max_B(hat p(B)-bar p(B))；对子集单侧并合2^L，无需多乘双尾2，也不把模态边缘当联合律。"
+    },
+    {
+      "id": "M07",
+      "topic": "时间及行并合",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "m=L+ceil_log2(RN(N+1)/alpha)，e>2给每行/访问数alpha/[RN(N+1)]；望远镜和为1。"
+    },
+    {
+      "id": "M08",
+      "topic": "停时与策略选择",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "同一事件同时覆盖所有固定目录行和N，后续依数据停止或选策略无需额外逐已选策略置信支出。"
+    },
+    {
+      "id": "M09",
+      "topic": "零观察与截断",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "b=1仅用TV范围；N=0没有经验中心或统计半径，范围1单列。"
+    },
+    {
+      "id": "M10",
+      "topic": "统计目标与未来律",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "martingale中心是随机的访问条件律平均；下一次目标需独立有效drift/state-alias界，频率稳定或相同文件哈希不推出0。"
+    },
+    {
+      "id": "M11",
+      "topic": "epoch",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "正整数v的alpha/[v(v+1)]可条件于epoch起始历史并合；新意义的行只能用冻结后未来结果，不能重解释已看数据。"
+    },
+    {
+      "id": "M12",
+      "topic": "NDU条件闭合",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "V2显式M>0、beta>=0，关闭V1负beta反例；其余单位步闭盒及两个实际费用分别受限的条件沿既有Profile。"
+    },
+    {
+      "id": "M13",
+      "topic": "共同外部事件",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "路径上drift/leaf/fee界可直接在T传播；若仅在E成立，覆盖改为至少1-alpha-alpha_E，无需事件独立。"
+    },
+    {
+      "id": "M14",
+      "topic": "DAG与目录 regret",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "子误差取max、共享节点不加倍；用实际selected的L-e而非max lower，完整目录才给全局界，连续未覆盖动作不在范围。"
+    },
+    {
+      "id": "C01",
+      "topic": "严格输入",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "确切Fraction、64-bit原输入分子分母、0<alpha<1；支持/计数要求tuple，bool行索引或计数不冒充int。"
+    },
+    {
+      "id": "C02",
+      "topic": "完整有限轴",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "R1..4096、L2..256、合法行索引和完整count轴逐项核对；不从已见非零类别缩小支持。"
+    },
+    {
+      "id": "C03",
+      "topic": "总数拒绝",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "各count<=2^40且累计总数<=2^40；越界前实际prefix和total已留给caller，未构造伪中心。"
+    },
+    {
+      "id": "C04",
+      "topic": "最小dyadic shift",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "位长差的初值与一次比较得到最小非负k；代码再核B2^k>=A及前一幂不足。"
+    },
+    {
+      "id": "C05",
+      "topic": "向外平方根",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "J=ceil(mD²/(2N))，isqrt后至多加1；整数平方等价性给最小q满足2Nq²>=mD²，最终min(1,q/D)正确。"
+    },
+    {
+      "id": "C06",
+      "topic": "精确算术",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "中心、半径和分配为Fraction，未调用float/log/exp/sqrt；每项counts/N精确相加归一。"
+    },
+    {
+      "id": "C07",
+      "topic": "最大宽度",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "A_max为157bit，k<=157，m<=413，mD²为57bit；159/58保护帽保守有效，未错误拒绝合法极值。"
+    },
+    {
+      "id": "C08",
+      "topic": "计算循环",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "仅目录R、counts L和center L循环，不按N或2^L枚举；实现只接受N<=2^40，不等于无限运行资源。"
+    },
+    {
+      "id": "C09",
+      "topic": "checkpoint与partial",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "观察行最多99次checkpoint，零行最多82次；调用前增加attempt，caller-owned work保留原prefix、阶段与原异常对象。"
+    },
+    {
+      "id": "C10",
+      "topic": "终端返回门",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "最后checkpoint先于completed=true；末次拒绝时可见完整center前缀但无正常返回，不能标成已交付半径。"
+    },
+    {
+      "id": "C11",
+      "topic": "结果原件",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "center转tuple、counts/support为输入不可变tuple、数值Fraction；work和返回dict不是安全认证或能力票据。"
+    },
+    {
+      "id": "C12",
+      "topic": "未知语义",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "UNOBSERVED_ROW的center/statistical_radius均None；未来drift默认None，external_sampling_assumptions_verified=false，DENY_ALL。"
+    },
+    {
+      "id": "C13",
+      "topic": "未来半径合并",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "任一未知维持target_radius=None，已知输入仍逐项验证[0,1]；全已知时精确min(1,b+d)，不鉴真caller drift。"
+    },
+    {
+      "id": "C14",
+      "topic": "组合宽度",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "dyadic统计半径与64-bit drift相加可超过64bit，输出未错误套回输入帽；既有law/fee传播输入允许32768bit，可容纳该一次合成。"
+    },
+    {
+      "id": "C15",
+      "topic": "运行及身份边界",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "函数不读模型、不采样、不写文件、不启动过程；actual_host_cost=None。未实现epoch fencing、真实观察ledger或全局alpha收费。"
+    },
+    {
+      "id": "C16",
+      "topic": "既有依赖范围",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "conclusion": "本次只独审新145行方法和159行整数源；旧law/fee沿General报告176b8ff，不把既有作者或别人的审阅重标本次独审。"
+    }
+  ],
+  "proof_summary": {
+    "martingale": "Predictable row indicator times a centered bounded Bernoulli outcome yields exp(lambda*S-lambda²*N/8), a nonnegative supermartingale. Optional stopping at visit N with truncation and Fatou proves the fixed-visit bound even if that visit never occurs.",
+    "simultaneous_event": "Union over all fixed subsets and all row/visit pairs with alpha/[R*N*(N+1)] gives one event. The finite-subset factor stays in the proof; implementation never enumerates subsets.",
+    "outward_radius": "Minimal shift is obtained from bit lengths and one comparison. If J=ceil(mD²/(2N)), ceil(sqrt(J)) is exactly the least integer q with2Nq²>=mD². Fraction(q,D), capped at1, is conservative without floating elementary functions.",
+    "actual_widths": "A_max=91343852333264509132515099129678151970539438080 is157bit; k<=157,m<=413,mD²=116249165381500928 is57bit. Declared159/58 guards are safe. Positive visits need<=99 checkpoints; zero visits<=82.",
+    "NDU": "On the same complete law/leaf/fee event and inherited positive-risk closed-box domain, topology propagation uses a(max child+C_M*r+fee), capped byM. Regret subtracts the actually selected lower endpoint and uses a complete finite catalog."
+  },
+  "numeric_scope": {
+    "statistical_radius_is_exact_rational": true,
+    "probability_guarantee_is_conditional_on_sampling": true,
+    "future_target_calibrated": false,
+    "natural_observations_supplied": false,
+    "floating_training_values_are_automatically_intervals": false,
+    "host_cost_measured": false,
+    "actual_HIA_equivalence": false
+  },
+  "execution": {
+    "candidate": 0,
+    "reference": 0,
+    "fixture": 0,
+    "ast": 0,
+    "imports": 0,
+    "model": 0,
+    "provider": 0,
+    "git_refs_modified": 0
+  },
+  "conclusion": "V2 and the unchanged159-line integer source close the adaptive-visit/stopping concentration gap for the stated average conditional-law target. No new mathematical/source blocker remains under the explicit assumptions. Actual joint observations, future-law drift, calibrated leaf/fee bounds, producer/epoch binding and execution qualification remain separate unmet obligations; this review does not declare natural-model calibration or deployment complete."
+}

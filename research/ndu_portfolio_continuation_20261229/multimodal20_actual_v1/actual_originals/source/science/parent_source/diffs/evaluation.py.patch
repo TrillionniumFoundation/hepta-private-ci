@@ -1,0 +1,94 @@
+--- science_repo/fixed_law_categorical256_optimizer_v1/evaluation.py
++++ science_repo/fixed_law_multimodal_optimizer_v2/evaluation.py
+@@ -2,7 +2,7 @@
+ from dataclasses import dataclass
+ from fractions import Fraction
+ from categorical256_ndu_interval_v1 import interval_fixed as f
+-from .contract import LogLeaf, weights_on_face
++from .contract import JointLogLeaf, weights_on_face
+ from .interval_math import BOX, GRADIENT_BOX
+ 
+ 
+@@ -11,6 +11,10 @@
+     task_id: str
+     law_id: str
+     fee_catalog_id: str
++    utility_id: str
++    model_ids: tuple
++    modality_ids: tuple
++    eta: tuple
+     mask: int
+     weights: tuple
+     value: f.Interval
+@@ -21,7 +25,9 @@
+     def record(self):
+         ratio = lambda x: [str(x.numerator), str(x.denominator)]
+         return dict(task_id=self.task_id, law_id=self.law_id,
+-            fee_catalog_id=self.fee_catalog_id, mask=self.mask,
++            fee_catalog_id=self.fee_catalog_id, utility_id=self.utility_id,
++            model_ids=list(self.model_ids), modality_ids=list(self.modality_ids),
++            eta=[ratio(x) for x in self.eta], mask=self.mask,
+             weights=[ratio(x) for x in self.weights], value=self.value.record(),
+             gradient=[x.record() for x in self.gradient],
+             node_values=[x.record() for x in self.node_values],
+@@ -51,6 +57,33 @@
+     return a.call("intersect", result, BOX)
+ 
+ 
++def _joint_log_leaf(problem, node, weights, k, arithmetic):
++    """Aggregate aligned modality scores before any conditional-law risk backup."""
++    a, work = arithmetic, arithmetic.work
++    value, gradient = f.ZERO, [f.ZERO for _ in range(k)]
++    for modality, eta, context, outcome in zip(
++            problem.modalities, problem.eta, node.contexts, node.outcomes):
++        work.take("joint_leaf_term")
++        if eta == 0:
++            continue
++        table = modality.predictions[context]
++        probability = Fraction(0)
++        for row, weight in zip(table, weights):
++            work.take("exact_leaf_product")
++            probability += weight * row[outcome]
++        utility = a.exact(eta)
++        value = a.call("add", value,
++                       a.call("mul", utility, a.log_probability(probability)))
++        denominator = a.exact(probability)
++        for model, row in enumerate(table):
++            derivative = a.call("div", a.exact(row[outcome]), denominator)
++            gradient[model] = a.call("add", gradient[model],
++                                    a.call("mul", utility, derivative))
++    value = a.call("intersect", value, BOX)
++    gradient = tuple(a.call("intersect", x, GRADIENT_BOX) for x in gradient)
++    return value, gradient
++
++
+ def enclose(problem, support, weights, k, arithmetic):
+     """Private prepared-input entry; the public optimizer validates the entire Problem."""
+     a, work = arithmetic, arithmetic.work
+@@ -59,17 +92,8 @@
+     values, derivatives = [], []
+     for index, node in enumerate(problem.nodes):
+         work.check()
+-        if type(node) is LogLeaf:
+-            table = problem.predictions[node.context]
+-            q = Fraction(0)
+-            for model, weight in zip(table, weights):
+-                work.take("exact_leaf_product")
+-                q += weight * model[node.outcome]
+-            value = a.log_probability(q)
+-            denominator = a.exact(q)
+-            gradient = tuple(a.call("intersect",
+-                a.call("div", a.exact(model[node.outcome]), denominator), GRADIENT_BOX)
+-                for model in table)
++        if type(node) is JointLogLeaf:
++            value, gradient = _joint_log_leaf(problem, node, weights, k, a)
+         else:
+             child = tuple(values[c] for c in node.children)
+             lower = _phi_point(tuple(v.lo for v in child), node.probabilities, a)
+@@ -97,4 +121,6 @@
+         derivatives.append(gradient)
+     work.check()
+     return Evaluation(problem.task_id, problem.law_id, problem.fee_catalog_id,
++        problem.utility_id, problem.model_ids,
++        tuple(m.modality_id for m in problem.modalities), problem.eta,
+         support.mask, weights, values[-1], derivatives[-1], tuple(values), tuple(derivatives))

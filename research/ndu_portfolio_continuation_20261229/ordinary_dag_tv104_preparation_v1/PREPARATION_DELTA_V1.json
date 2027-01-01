@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.ordinary-signed-dag-tv104.preparation-delta.v1",
+  "status": "SOURCE_ONLY_METADATA_AND_TESTS_NOT_RUN",
+  "parent_packet_blob": "f3132552c9ad55cf342c2cbcfbc30cfd2955c3de",
+  "parent_builder": {
+    "path": "BUILD_ORDINARY_RUNS_V1.py",
+    "git_blob": "4ad8db361a7080ef0304e9d7f7608f328cfecdd8",
+    "bytes": 5911,
+    "sha256": "6bc2a45dd1e0d8e09580cfbe11962afb9fba0c55bc814424d11cb7dfea3f13b8"
+  },
+  "new_builder": {
+    "path": "BUILD_ORDINARY_RUNS_V1.py",
+    "bytes": 5968,
+    "sha256": "d0f484e17350dddfa6743cf18157de12c4da79abea964944298f0a7ead4cb4a1",
+    "lines": 80
+  },
+  "exact_replacement_lines": [
+    {
+      "old": "base=Path(\"/tmp/ndu-ordinary-leaf-q32-preparation-ca8ebade3ce1-v1\")",
+      "new": "base=Path(\"/tmp/ndu-ordinary-dag-tv104-preparation-ca8ebade3ce1-v1\")"
+    },
+    {
+      "old": "    if roots not in ([\"science_repo\"],[\"science_repo\",\"basis/science_repo\"]): raise ValueError(\"IMPORT_ROOTS\")",
+      "new": "    if roots != [\"science_repo\",\"tests\"]: raise ValueError(\"IMPORT_ROOTS\")"
+    },
+    {
+      "old": "    elif task[\"entry_mode\"]==\"MODULE_UNITTEST\" and task[\"test_module\"]==\"p256_mp1_q32_bridge_v1.test_bridge\":",
+      "new": "    elif task[\"entry_mode\"]==\"MODULE_UNITTEST\" and (task[\"test_module\"],task[\"test\"]) in ((\"test_bounded_dag\",\"tests/test_bounded_dag.py\"),(\"test_tv104_bounded_dag\",\"tests/test_tv104_bounded_dag.py\")):"
+    }
+  ],
+  "tasks": [
+    {
+      "tag": "joint_bounded_dag",
+      "root": "/tmp/ndu-joint-bounded-dag-ordinary8-ca8ebade3ce1-v1",
+      "request_id": "ndu-joint-bounded-dag-ordinary8-ca8ebade3ce1-v1",
+      "original_packet_blob": "062ad502c3ec5eb5c6641abef35cc43286a74816",
+      "acceptance_blob": "1e27750e6165387c78e8054bb17fbf25d98eba67",
+      "original_files": 32,
+      "all_original_text_bytes_and_sha256_unchanged": true,
+      "source_files": 35,
+      "source_bytes": 236261,
+      "test_entry": "tests/test_bounded_dag.py",
+      "test_module": "test_bounded_dag",
+      "test_class": "DagTests",
+      "test_count": 8,
+      "expected_test_methods": [
+        "test_bad_law_fails_before_all_leaves",
+        "test_exact_signed_leaf_anchor",
+        "test_existing_budget_is_not_reset",
+        "test_fee_cap_and_bool_child_before_leaf_calls",
+        "test_final_checkpoint_keeps_provisional_and_original",
+        "test_same_context_conflict_is_not_a_new_report",
+        "test_shared_zero_mass_unequal_depth",
+        "test_zero_utility_and_paid_zero_weight"
+      ],
+      "import_roots": [
+        "science_repo",
+        "tests"
+      ],
+      "entry_mode": "MODULE_UNITTEST",
+      "launcher_git_blob": "e561145c6ca1888bc4148a1bed9635891360eb5b",
+      "launcher_byte_identical_to_existing": true,
+      "supervisor_git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "supervisor_byte_identical": true,
+      "source_planned_counts": {
+        "source_planned_public_calls": 10,
+        "returns": 4,
+        "refusals": 6,
+        "original_leaf_public_calls": 6,
+        "ndu_backups": 4,
+        "phi_calls": 8,
+        "moments": 12,
+        "inverse_calls": 4,
+        "reference_calls": 0,
+        "model_calls": 0,
+        "native_calls": 0
+      },
+      "maximum_all_route_test_invocations": 1,
+      "prior_invocations_in_this_preparation": 0,
+      "normal_archive_member_upper": 45
+    },
+    {
+      "tag": "tv104_joint_bounded_dag",
+      "root": "/tmp/ndu-tv104-joint-bounded-dag-ordinary10-ca8ebade3ce1-v1",
+      "request_id": "ndu-tv104-joint-bounded-dag-ordinary10-ca8ebade3ce1-v1",
+      "original_packet_blob": "eb038e6f3bf3492c4640ff6f1b0b9faa31d67030",
+      "acceptance_blob": "db2b2ff6db37617869c228a81354ba80e80707f1",
+      "original_files": 31,
+      "all_original_text_bytes_and_sha256_unchanged": true,
+      "source_files": 34,
+      "source_bytes": 226254,
+      "test_entry": "tests/test_tv104_bounded_dag.py",
+      "test_module": "test_tv104_bounded_dag",
+      "test_class": "IntegrationTests",
+      "test_count": 10,
+      "expected_test_methods": [
+        "test_complete_outer_scope_binding",
+        "test_existing_budget_is_not_reset",
+        "test_final_checkpoint_keeps_provisional",
+        "test_later_row_failure_preserves_first_row",
+        "test_original_public_entry_and_32bit_gate_unchanged",
+        "test_row_catalog_cannot_omit_or_add_nodes",
+        "test_row_scope_and_ordered_axis",
+        "test_same_work_midrow_deadline_keeps_prefix",
+        "test_wide104_and_mixed_legacy_backup",
+        "test_zero_history_and_wrong_common_denominator"
+      ],
+      "import_roots": [
+        "science_repo",
+        "tests"
+      ],
+      "entry_mode": "MODULE_UNITTEST",
+      "launcher_git_blob": "fbffb02244756ab66ed501d0416bbd6fefe8af06",
+      "launcher_byte_identical_to_existing": true,
+      "supervisor_git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "supervisor_byte_identical": true,
+      "source_planned_counts": {
+        "source_planned_public_calls": 26,
+        "new_entry": 23,
+        "legacy_entry": 3,
+        "returns": 2,
+        "refusals": 24,
+        "original_leaf_public_calls": 5,
+        "ndu_backups": 3,
+        "phi_calls": 6,
+        "moments": 9,
+        "inverse_calls": 3,
+        "tv_enclose_attempts": 11,
+        "tv_enclose_returns": 3,
+        "tv_rational_calls": 7,
+        "reference_calls": 0,
+        "model_calls": 0,
+        "native_calls": 0
+      },
+      "maximum_all_route_test_invocations": 1,
+      "prior_invocations_in_this_preparation": 0,
+      "normal_archive_member_upper": 44
+    }
+  ],
+  "metadata_checks_completed": {
+    "original_file_text_sha256_and_utf8_sizes": 63,
+    "task_source_file_sha256_and_utf8_sizes": 69,
+    "duplicate_task_relative_paths": 0,
+    "metadata_builder_changed_lines": 3,
+    "regex_only_method_counts": [
+      8,
+      10
+    ],
+    "old_8_to_10_launcher_literal_only": true,
+    "concrete_interpreter_bound": false
+  },
+  "unchanged_limits": {
+    "test_wall_seconds": 20,
+    "cleanup_seconds": 5,
+    "outer_seconds": 45,
+    "per_process_as_bytes": 536870912,
+    "one_affinity_cpu": true,
+    "child_stream_bytes_each": 524288,
+    "archive_originals": 63,
+    "expanded_original_bytes": 4194304,
+    "zip_bytes": 2097152
+  },
+  "execution": {
+    "metadata_build": 0,
+    "ast": 0,
+    "imports": 0,
+    "tests": 0,
+    "candidate": 0,
+    "reference": 0,
+    "model": 0,
+    "provider": 0,
+    "ref_writes": 0
+  },
+  "disposition": "ROOT reviews this narrow source preparation; Runtime alone performs metadata binding and each single actual invocation, retaining complete ZIP and Library identities. No new runner/oracle/tests."
+}
