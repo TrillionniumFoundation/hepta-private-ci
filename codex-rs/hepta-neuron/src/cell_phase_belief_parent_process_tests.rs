@@ -3,6 +3,7 @@
 //! Normal exits, one executable/platform, and fixture transport only.
 
 use super::*;
+use crate::cell_journal::tests::journal_bytes;
 use pretty_assertions::assert_eq;
 use serde::Deserialize;
 use serde::Serialize;
@@ -88,6 +89,13 @@ fn retained_digests(root: &Path) -> Vec<[u8; 32]> {
         .collect()
 }
 
+fn held_digests(owner: &mut Journal) -> [[u8; 32]; 2] {
+    [
+        *Digest32::of_bytes(&journal_bytes(owner)).as_array(),
+        *Digest32::of_bytes(&checked(owner.witness.snapshot_bytes())).as_array(),
+    ]
+}
+
 fn open_parent(root: &Path, source: &Spec) -> Journal {
     checked(Journal::open(
         retained_file(root, "parent", JOURNAL),
@@ -119,9 +127,8 @@ fn snapshot(owner: &Journal, spec: &Spec) -> SnapshotEvidence {
 }
 
 fn inspect(
-    root: &Path,
-    parent: &Journal,
-    children: &Journal,
+    parent: &mut Journal,
+    children: &mut Journal,
     source: &Spec,
     targets: &[Spec],
 ) -> OwnersEvidence {
@@ -132,7 +139,10 @@ fn inspect(
             snapshot(children, &targets[1]),
         ],
         genesis_receipt: format!("{:?}", checked(children.phase_clone_genesis_receipt())),
-        retained_digests: retained_digests(root),
+        retained_digests: held_digests(parent)
+            .into_iter()
+            .chain(held_digests(children))
+            .collect(),
     }
 }
 
@@ -184,7 +194,7 @@ fn producer(root: &Path) {
         genesis,
         /*max_records*/ 64,
     ));
-    let before = inspect(root, &parent, &children, &source, &targets);
+    let before = inspect(&mut parent, &mut children, &source, &targets);
     for child in &before.snapshots[1..] {
         assert_eq!(
             (
@@ -221,7 +231,7 @@ fn producer(root: &Path) {
         &mut model,
         request("parent-advanced", START + 1_100_000, [1, 1]),
     );
-    let after = inspect(root, &parent, &children, &source, &targets);
+    let after = inspect(&mut parent, &mut children, &source, &targets);
     assert_ne!(after.snapshots[0], before.snapshots[0]);
     assert_ne!(
         after.snapshots[1].probability_bits,
@@ -276,7 +286,11 @@ fn consumer(root: &Path) {
         ),
         Err(CellExecutionError::JournalCorrupt)
     ));
-    assert_eq!(retained_digests(root), saved_files);
+    let mut retained_after_rejection = held_digests(&mut parent).to_vec();
+    retained_after_rejection.extend([JOURNAL, "witness"].map(|name| {
+        *Digest32::of_bytes(&checked(fs::read(root.join("children").join(name)))).as_array()
+    }));
+    assert_eq!(retained_after_rejection, saved_files);
     let mut children = checked(Journal::reopen_with_phase_clone_genesis(
         retained_file(root, "children", JOURNAL),
         retained_witness(root, "children"),
@@ -285,7 +299,7 @@ fn consumer(root: &Path) {
         Digest32::from_array(binding.identity),
         /*max_records*/ 64,
     ));
-    let before = inspect(root, &parent, &children, &source, &targets);
+    let before = inspect(&mut parent, &mut children, &source, &targets);
     // Expected observations are read only after both production opens.
     let previous: ProcessEvidence = checked(serde_json::from_slice(&checked(fs::read(
         root.join("producer.json"),
@@ -348,7 +362,10 @@ fn consumer(root: &Path) {
     }
     assert_eq!(replayed, previous.receipts);
     assert_eq!((encoder.0.get(), model.calls), (0, 0));
-    assert_eq!(inspect(root, &parent, &children, &source, &targets), before);
+    assert_eq!(
+        inspect(&mut parent, &mut children, &source, &targets),
+        before
+    );
     let left = commit(
         &mut children,
         &targets[0].definition,
@@ -391,7 +408,7 @@ fn consumer(root: &Path) {
             .collect::<Vec<_>>(),
         children_after
     );
-    let after = inspect(root, &parent, &children, &source, &targets);
+    let after = inspect(&mut parent, &mut children, &source, &targets);
     assert_eq!(after.genesis_receipt, before.genesis_receipt);
     let evidence = ProcessEvidence {
         phase: "consumer".to_owned(),
