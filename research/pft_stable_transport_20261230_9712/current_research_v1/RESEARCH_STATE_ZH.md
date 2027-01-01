@@ -28,7 +28,7 @@ PFT 原稿的初态包含参数、优化器记忆、上下文；采样律、动�
 | 已曝光点保持 | 旧候选新增32点严格联合门0/32、argmax31/32；新联合候选在该集96项存储残差最大2.477142676941303e-7 | 新候选native复核；使用过的32点不能当新的留出 |
 | Cell stopped belief | 已知法则下4个逆编译目标原前向复核通过 | 一般观测律、共享参数、多 Cell 真实策略收益 |
 | HCSN reset | 单事件174检查通过；原Phase实际7轨迹/16积分/5exact API通过声明数值门，完整raw和误差已读；Brownian reset价值/梯度证明已独立终审 | 一般多事件/随机模型接线与真实策略收益 |
-| HIA效率 | 已有原生算术核与限定资格；raw-F64 bank4完整路径仍约为Python rowwise的1.51和1.45倍 | 保持同输入/输出和全成本口径下取得真实加速 |
+| HIA效率 | 本线程raw-F64 bank4完整路径约为Python的1.51/1.45倍；另一路R4已报告真实161×10 HIA求解及4993预测零分歧，Root已读其固定方法/结果 | 按工作负载区分，完整循环、验证成本及生产速度仍需实测 |
 | 去中心化 | 共同统计量和物理坐标分块公式明确；现有数值块计算是单进程 | 多运营商实际执行、共同父版本、异步冲突、通信/失败成本及跨源保持 |
 | 活跃模型闭环 | Runtime有inactive artifact持久化/恢复程序；Chain读取的边界仍有HOLD/DENY | 质量接受、活跃父版本切换、消费、回滚与长期收益的真实闭环 |
 
@@ -101,4 +101,12 @@ e_n\le c+q^{\lceil n/(D+1)\rceil}(e_0-c)_+,\qquad c=\varepsilon/(1-q).
 
 [无条件Laplace严格区间核](../brownian_laplace_interval_core_v1/THEORY_AND_PROTOCOL_V1_ZH.md)及[独立审阅](../brownian_laplace_interval_peer_v1/INDEPENDENT_STATIC_PEER_V1_ZH.md)已完成。五次固定96项atanh级数在每步2^256网格向外取整，另用严格解析尾界，参数盒再以准确有理运算和两次isqrt包围。3976是显式Work上界，解析dyadic例的人工预计为3972。not_established仅说明这一充分包围没有建立，不等于整个观测盒无可行law。有限独立oracle与有界执行入口正在编写，尚未数值运行。
 
-[直接QR入口R2](../direct_qr_candidate_v1/PROTOCOL_V1_ZH.md)已修复目标hex字串解析、owned child异常清理、终态费用保留、有界读取及部分科学步骤计数。[R2终审](../direct_qr_candidate_static_peer_v1/R2_FINAL_STATIC_ACCEPTANCE_ZH.md)接受四项修复；旧初审原件保留。当前本地执行器offline，因此SciPy QR尚未启动。另有独立V8 Householder实现正在审阅，用于同固定数据的一次候选构造；两条路径均不替代native/EOS验证。
+[直接QR入口R2](../direct_qr_candidate_v1/PROTOCOL_V1_ZH.md)已修复目标hex字串解析、owned child异常清理、终态费用保留、有界读取及部分科学步骤计数。[R2终审](../direct_qr_candidate_static_peer_v1/R2_FINAL_STATIC_ACCEPTANCE_ZH.md)接受四项修复；旧初审原件保留。当前本地执行器offline，因此SciPy QR尚未启动。独立V8 Householder已通过静态审阅并实际唯一执行，384词与精确RNE逐字相同；SciPy仍未执行。两条路径均不替代native/EOS验证。
+
+## 新的实际QR结果与原生入口
+
+[一次V8 Householder实际结果](../v8_householder_candidate_v1/ACTUAL_RESULTS_V1_ZH.md)已完成：独立76步列主元反射、三右端前代及逆序Q作用，构造的384词F32与原精确RNE全部逐字相同，SHA256为3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7。浮点未存储Delta的228个残差最大1.9539925233402755e-14，浮点半能量0.48892823256387985。完整raw21270 B、两份候选二进制及source/调用记录已经保存。显式算术1941320次与独立手计一致。Date.now入口观察590毫秒、工具wall约0.7秒，CPU/RSS不可得，不与完整Schur执行费用计算速度比。相同输入/字节允许继承192条原存储保护门，但原存储严格等式仍非零，native/EOS仍待实际验证。
+
+[原生88入口](../joint76_native_validation_v1/README_ZH.md)与[独立终审](../joint_native88_static_peer_v1/NATIVE88_FINAL_STATIC_PEER_V1_ZH.md)已完成，21件175203 B、20个freeze项全部匹配。入口检查9件固定资产，旧父new32 NPZ只解一次三数组；一个模型、一个既有候选、最多88 forward/680 positions。原始source-only状态保留，缺固定checkpoint、NPZ及锁定运行环境，0原生新调用。元数据上限不含stdout/stderr，两日志另有门并计入24MiB总产物。
+
+[Runtime和跨WSP增量审计](../runtime_wsp_cross_audit_v1/RUNTIME_AND_WSP_CROSS_AUDIT_ZH.md)补充了完整读过的Rust cohort、F64参数owner及16MiB F32研究发布器。相同head的四块须先merge为一个tensor的384个元素，不能用四个同名cohort成员分片。已有artifact原子发布明确不修改incumbent、不评估行为；活跃消费侧的质量、版本和回滚仍是独立接线。审计也纳入另一条WSP的R4原生求解正结果与目标优化结果，严格保留其历史曝光数据、回归、验证成本和P2尚未执行的范围。

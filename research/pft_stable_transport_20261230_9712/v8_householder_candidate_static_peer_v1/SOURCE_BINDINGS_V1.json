@@ -1,0 +1,104 @@
+{
+  "schema": "pft.joint76.v8-householder.static-peer.v1",
+  "reviewed_repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_tree": "9526c4c83434f8bdb4c41e22676afeb7996eccae",
+  "review_kind": "independent_full_source_static_review",
+  "files": [
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "blob": "1acd8d507aef359414d32e8ddbee6ce0340ca794",
+      "bytes": 2453,
+      "sha256": "baf494736ed64cc566894cafead3893c25cf22ccd6b69f05d116bf21dc464a4a"
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "blob": "1e8d6bbd5c3cab9f6de2924c43391e10daa0f7e0",
+      "bytes": 381,
+      "sha256": "877f46295d98634c454ca4876fe60b16e8f120c0f3c1c4fe41b0bae678a2bc7a"
+    },
+    {
+      "path": "householder_once.js",
+      "blob": "15279f087ac38019bfb75bb0c737d735a26eb1c5",
+      "bytes": 12376,
+      "sha256": "5a6e9e0ba84cebc06215c87c3f575b04810a51799b3eb39cc6bc974abb0541f1"
+    }
+  ],
+  "freeze_checks": [
+    {
+      "path": "householder_once.js",
+      "bytes": 12376,
+      "sha256": "5a6e9e0ba84cebc06215c87c3f575b04810a51799b3eb39cc6bc974abb0541f1",
+      "matches": true
+    },
+    {
+      "path": "PROTOCOL_V1_ZH.md",
+      "bytes": 2453,
+      "sha256": "baf494736ed64cc566894cafead3893c25cf22ccd6b69f05d116bf21dc464a4a",
+      "matches": true
+    }
+  ],
+  "input_text_metadata": {
+    "characters": 86463,
+    "utf8_bytes": 86463,
+    "all_ascii": true,
+    "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316",
+    "numeric_data_decode": false
+  },
+  "reference_expected": {
+    "bytes": 1536,
+    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7",
+    "scope": "expected source/protocol pin; reference numeric data not decoded in this peer"
+  },
+  "static_success_path_expected_counts": {
+    "arithmetic_total": 1941320,
+    "multiply": 966686,
+    "add": 643386,
+    "subtract": 324064,
+    "divide": 7108,
+    "sqrt": 76,
+    "arithmetic_cap": 4000000,
+    "householder_steps": 76,
+    "qr_batches": 1,
+    "triangular_batches": 1,
+    "q_action_batches": 1,
+    "residual_batches": 1,
+    "residual_entries": 228,
+    "input_f32_words": 10112,
+    "target_f64_words": 36,
+    "f32_cast_words": 384,
+    "reference_bytes_compared": 1536,
+    "method": "hand-derived loop sums; not measured execution"
+  },
+  "findings": {
+    "blocking": false,
+    "source_changes_requested": false,
+    "qualification_additions_requested": false,
+    "boundaries": [
+      "floating residual and energy refer to pre-storage Delta",
+      "byte identity reuses only fixed stored-artifact evidence",
+      "no new exact-rank or condition-number proof",
+      "no native or fresh-holdout result",
+      "CPU/RSS and whole-process timing unavailable"
+    ]
+  },
+  "performed": {
+    "source_full_reads": 3,
+    "source_freeze_hash_comparisons": 2,
+    "input_text_identity_check": true,
+    "core_executions": 0,
+    "numerical_array_decodes": 0,
+    "qr_solves": 0,
+    "old_solver_calls": 0,
+    "npz_decodes": 0,
+    "models": 0,
+    "qualifications": 0,
+    "cloud_jobs": 0,
+    "git_commits": 0,
+    "git_ref_updates": 0
+  },
+  "report": {
+    "path": "INDEPENDENT_STATIC_REVIEW_V1_ZH.md",
+    "bytes": 6126,
+    "sha256": "66b7fc8439404f0f1d64aa8587c081af6f963ee5077d972766d73da379c6a94d"
+  }
+}

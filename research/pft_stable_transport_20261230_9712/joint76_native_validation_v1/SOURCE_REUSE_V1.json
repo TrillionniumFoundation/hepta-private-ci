@@ -1,0 +1,122 @@
+{
+  "schema": "pft.joint76.native-source-reuse.v1",
+  "old_commit": "cd22ed74ebb6943f146a3e62225a9d8e825d9a96",
+  "files": [
+    {
+      "path": "science/source/science/kl_native.py",
+      "blob": "0b1ac3cb49b1fa106e254b599c0d38b514e63e97",
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86",
+      "new_path": "reuse/science/kl_native.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/science/kl_metrics.py",
+      "blob": "3b8544b6cc8614960a7fb613164dd4629f6ef46a",
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3",
+      "new_path": "reuse/science/kl_metrics.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/science/greedy_loader_compat.py",
+      "blob": "e4d2651c7996ce593fbaa03220e02e0db78bf488",
+      "bytes": 9194,
+      "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b",
+      "new_path": "reuse/science/greedy_loader_compat.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/science/run_kl_comparison.py",
+      "blob": "4c52e686101f4893bd581a0590c36cbe33337292",
+      "bytes": 24059,
+      "sha256": "4a2cf750e27d5e936a5546cb90099619afcdb437be4f5f5a549292641794e46d",
+      "new_path": "reuse/science/run_kl_comparison.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/SCIENTIFIC_PROTOCOL.json",
+      "blob": "657c3affc10c1de93fa1c9c96af459a48174f29e",
+      "bytes": 5391,
+      "sha256": "123faef385f1a7fbd88cd5c372b767aa7cbba84cd094296482136f4cabdeade4",
+      "new_path": "reuse/SCIENTIFIC_PROTOCOL.json",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/EXECUTION_PROTOCOL.json",
+      "blob": "7a5d2c365e5bb5b2665b96e2517bd2b30bdcd709",
+      "bytes": 5660,
+      "sha256": "a2892a24ae06177812ee56042c11b6e5c46cf1bfd01835a7b6535e248d1bae23",
+      "new_path": "reuse/EXECUTION_PROTOCOL.json",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/science/kl_io.py",
+      "blob": "a6b44b0c0716611f48b76a41c03c6736d2d1a208",
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2",
+      "new_path": "reuse/science/kl_io.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/science/kl_metadata.py",
+      "blob": "b38232ff65d901ca5d96105ba61bf623d5890a09",
+      "bytes": 13348,
+      "sha256": "deeb900e9a85cbcede3003ee471190906ae1f2feb939d331cceb2c9d3007a913",
+      "new_path": "reuse/science/kl_metadata.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/science/greedy_io.py",
+      "blob": "e3b6a786e8611536138537dbd2aea513ef263a4b",
+      "bytes": 3909,
+      "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e",
+      "new_path": "reuse/science/greedy_io.py",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/data/SOFTWARE_LOCK.json",
+      "blob": "8a398b5f83aaf0986ca23bb643cdf9398d6e1361",
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836",
+      "new_path": "reuse/data/SOFTWARE_LOCK.json",
+      "unchanged": true
+    },
+    {
+      "path": "science/source/config.json",
+      "blob": "d79c7e3f60eb0966575057b690330e3d6d4fcd5c",
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "new_path": "reuse/config.json",
+      "unchanged": true
+    }
+  ],
+  "executed_reused_modules": [
+    "science/greedy_io.py",
+    "science/greedy_loader_compat.py",
+    "science/kl_io.py",
+    "science/kl_metrics.py",
+    "science/kl_native.py"
+  ],
+  "reference_only": [
+    "science/run_kl_comparison.py",
+    "science/kl_metadata.py",
+    "SCIENTIFIC_PROTOCOL.json",
+    "EXECUTION_PROTOCOL.json"
+  ],
+  "loaded_metadata": [
+    "config.json",
+    "data/SOFTWARE_LOCK.json"
+  ],
+  "old_perform_called": false,
+  "old_forward_stages_called": [],
+  "qualified_cleanup": {
+    "path": "wire_process_cleanup_v2.py",
+    "blob": "4bdc74630ac81e1b61ef4571d1e4423392952eca",
+    "bytes": 5292,
+    "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+  },
+  "new_source_tests_executed": 0,
+  "new_science_executed": 0,
+  "prior_qualifications_not_transferred_to_new_driver": true
+}

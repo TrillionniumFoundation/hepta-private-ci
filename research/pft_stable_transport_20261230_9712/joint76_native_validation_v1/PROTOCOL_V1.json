@@ -1,0 +1,139 @@
+{
+  "schema": "pft.joint76.native-validation.protocol.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "inputs": {
+    "model": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "capsule_metadata": {
+      "bytes": 92818,
+      "sha256": "6b6521724f1cad28789ba4e4a43894345287fd4e627b006f8db697b69054d923"
+    },
+    "capsule_data": {
+      "bytes": 26296,
+      "sha256": "de23f8c17c26b7106183dba4110c37f463654532dacfbc55ded68e7cfb8ccdce"
+    },
+    "old_results": {
+      "bytes": 509760,
+      "sha256": "6738b18e664cedeba03f5e790290252b7b7285f0a0d25593ec251042203f3f2e"
+    },
+    "old_operator": {
+      "bytes": 37824,
+      "sha256": "d04f93e91cb406d2e3b3a8b13682062b22816d863129624a6346ef13b3c86def"
+    },
+    "parent_new32_npz": {
+      "bytes": 6456106,
+      "sha256": "1d771654b9207b8e17618354ee55a37243167324dc8c0dd7f64f20110da6e112"
+    },
+    "candidate_rows": {
+      "bytes": 1536,
+      "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+    },
+    "storage_receipt": {
+      "bytes": 4271,
+      "sha256": "7ca2dfebaa4e37a65b968540cedf535cdfac1a6b23ea8932d8e247bae9064bde"
+    },
+    "storage_outer": {
+      "bytes": 3505,
+      "sha256": "b1df00d747a8adb2ebe1bf89485bcb80cfb7878162608e318d35cb66f3b4a07b"
+    }
+  },
+  "policy": {
+    "model_instances": 1,
+    "safetensors_loads": 1,
+    "strict_loads": 1,
+    "candidate_head_installs": 1,
+    "maximum_forwards": 88,
+    "maximum_positions": 680,
+    "edited_rows": [
+      0,
+      2502,
+      4797
+    ],
+    "head_shape": [
+      50304,
+      128
+    ],
+    "eos_id": 0,
+    "device": "cpu",
+    "dtype": "float32",
+    "attention": "eager",
+    "threads": 1,
+    "use_cache": false,
+    "native_margin": "1",
+    "protection_threshold": "1/5000",
+    "both_32_groups_are_development": true,
+    "independent_new_holdout": false,
+    "tokenizer_calls": 0,
+    "construction_calls": 0,
+    "rounding_calls": 0,
+    "solver_calls": 0,
+    "optimizer_backprop_calls": 0,
+    "old_model_replays": 0,
+    "prior_parent_npz_decodes": 1,
+    "parent_npz_arrays_decoded": 3,
+    "cached_hidden_mismatch": "stop_no_baseline_forward",
+    "expected_successful_complete_forwards": 88,
+    "four_recursive_chains_may_stop_early_on_eos": true,
+    "native_processed_positions_scope": "reserved, invoked, returned and validated input lengths are separate; none is a FLOP/hardware operation counter",
+    "logit_gate_arithmetic": "Existing F32 logits promoted exactly to Fraction; no exp/log/softmax probability approximation is an acceptance gate"
+  },
+  "stage_caps": {
+    "kl_teacher": 12,
+    "kl_protect": 32,
+    "kl_new32": 32,
+    "kl_free": 12
+  },
+  "stage_meanings": {
+    "kl_teacher": "joint_teacher",
+    "kl_protect": "joint_old32_development",
+    "kl_new32": "joint_exposed32_development",
+    "kl_free": "joint_recursive_greedy"
+  },
+  "resources": {
+    "cpu_soft": 450,
+    "cpu_hard": 460,
+    "child_wall_seconds": 480,
+    "address_space_bytes": 8589934592,
+    "file_bytes": 33554432,
+    "core_bytes": 0,
+    "nofile": 128,
+    "cpu_affinity_count": 1,
+    "nice_minimum": 15,
+    "parent_alarm_seconds": 550,
+    "parent_cpu_soft": 500,
+    "parent_cpu_hard": 510,
+    "cleanup_seconds": 5,
+    "artifact_total_bytes": 25165824,
+    "stdout_bytes": 262144,
+    "stderr_bytes": 1048576,
+    "metadata_total_bytes": 1572864,
+    "child_result_bytes": 1048576,
+    "artifact_count": 24,
+    "artifact_enforcement": "Kernel 32MiB per file; smaller logs/metadata and 24MiB total are polled admission caps. Overshoots are retained as failed runs.",
+    "child_wall_scope": "480 seconds from immediately before Popen; terminal is checked again after wait4. A blocked Popen is additionally bounded by the parent 550-second alarm."
+  },
+  "provenance": {
+    "old_commit": "cd22ed74ebb6943f146a3e62225a9d8e825d9a96",
+    "storage_commit": "5bc7574808480b593d7b2584a34b828c21eee427",
+    "old_archive": {
+      "bytes": 31448929,
+      "sha256": "5ccc579ee8c3f1600025108fe8cd1739d1971b5d7203a48047c1420b42f6ed2b"
+    },
+    "parent_npz_member": "science/science/PARENT_NEW32.npz",
+    "parent_head_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "schur_witness": {
+      "bytes": 2778927,
+      "sha256": "7dabb75f9ca4d16675b3b6fda055dc914668eedbdc5d1797c8dcabed1d4b3031"
+    }
+  },
+  "normal_scope": {
+    "no_fetch_or_install_in_this_source": true,
+    "provider_preference": "normal HeptaRuntime Colab then Kaggle; no readiness claim",
+    "prior_profile": "public-ml-600s-work1g-art32m-v1",
+    "prior_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+    "old_unknown_fetch": "unchanged"
+  },
+  "automatic_retry": false
+}
