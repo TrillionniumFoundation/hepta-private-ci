@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ordinary-two-pass.exact-retention-binding.v1",
+  "authority": "17a8d872a134bb0ac89ca6fe8144afde4dcc6200",
+  "old_orchestration": "813b3aba9a031e39940b764364fc58e20211ab09",
+  "new_orchestration": "63a68bbbcfae365219e9869b224a25fd88fd5074",
+  "orchestration_replacement": {
+    "before": "pstar8:\"b874e70f5b11942a1637f2a93607f96d18c05aa7\"}[name]",
+    "after": "pstar8:\"b874e70f5b11942a1637f2a93607f96d18c05aa7\",twopass9:\"17a8d872a134bb0ac89ca6fe8144afde4dcc6200\"}[name]",
+    "count": 1,
+    "scope": "Only add the new task's reviewed preparation-acceptance mapping; runtime bounds and bytes consumer unchanged"
+  },
+  "old_post_reader": "ba81aea87fb14fccc5e1e2261f12aaca069a09af",
+  "new_post_reader": "ac7fb42ba9c81485babf842d299a6c993f192984",
+  "reader_replacement": {
+    "before": "not in (64, 96, 112)",
+    "after": "not in (64, 96, 112, 138)",
+    "count": 1,
+    "scope": "ROOT-explicit member allowlist extension to138; compressed2MiB/expanded4MiB and all other gates unchanged"
+  },
+  "old_four_suites_current_counts": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "new_suite_prior": 0,
+  "new_suite_max_all_routes": 1,
+  "new_suite_actual": 0,
+  "preparation_input_limit_bytes": 2097152,
+  "source_count": 126,
+  "maximum_pre_manifest": 137,
+  "maximum_total_members": 138,
+  "scientific_source_changes": 0,
+  "automatic_retries": 0
+}

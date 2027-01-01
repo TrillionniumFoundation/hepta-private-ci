@@ -27,6 +27,9 @@ pub mod native;
 #[path = "neuron_feature_journal.rs"]
 mod neuron;
 pub use neuron::NeuronFeatureJournalRecordV1;
+#[path = "native_terminal_read.rs"]
+mod terminal_read;
+pub use terminal_read::NativeTerminalReadV1;
 
 #[path = "native_retrieval_terminal.rs"]
 mod retrieval_terminal;

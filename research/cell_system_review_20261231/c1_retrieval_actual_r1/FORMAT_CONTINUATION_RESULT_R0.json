@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.scoped-lint.format-continuation-r0.public.v1",
+  "accepted": true,
+  "phases": {
+    "prior_scoped_fix_exit": 0,
+    "prior_wrapper_exit": 1,
+    "prior_scope_failure_preserved": true,
+    "new_format_exit": 0,
+    "new_outer_exit": 0
+  },
+  "timing": {
+    "format_seconds": 3.3056909581646323,
+    "outer_recorded_seconds": 12.40989433391951
+  },
+  "input": {
+    "protocol_sha256": "b35a136e874ff366bdba9b5aa5f4ad79dd27497fe1c75b1a4e8e5f4dffea47a3",
+    "runner_sha256": "9b193b938a94cca35ff3a98944766152b5314c271b06b9494a14d26325db3c14",
+    "original_base_entries": 10807,
+    "original_base_inventory_sha256": "fcd28949a6421f6f9e9828449bda91fdbb9b908ae586ee6b1003ebc3e282a5c4",
+    "source_entries": 10810,
+    "candidate_before_sha256": "208139d57250c3e6a674a0ede62476bf5ac9cc7bd21a8afd0e2e377421dfa9dc",
+    "candidate_final_sha256": "208139d57250c3e6a674a0ede62476bf5ac9cc7bd21a8afd0e2e377421dfa9dc"
+  },
+  "result": {
+    "allowed_source_paths": 13,
+    "format_changed_paths": [],
+    "old_failure_receipt_unchanged": true,
+    "original_sources_unchanged": true,
+    "all_13_final_source_bytes_read_back": true,
+    "original_12_tested_candidate_bytes_unchanged": true,
+    "new_tests": 0,
+    "new_fix_runs": 0,
+    "science_jobs": 0,
+    "provider_jobs": 0
+  },
+  "evidence": {
+    "outer_terminal": {
+      "bytes": 1857,
+      "sha256": "635c6bf567e48d5ad41a745b051f13127dbd8033570158bf6ad063476912da7a"
+    },
+    "format_receipt": {
+      "bytes": 572,
+      "sha256": "193011df7bd30c59f0046e82789d471166e429c348dbd201151bf6b1ab1177ca"
+    },
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "actual_runtime_state": "succeeded",
+    "actual_runtime_exit": 0,
+    "actual_runtime_logs_complete": true
+  },
+  "limitations": [
+    "Prior fix exit 0, prior outer scope failure exit 1, and this new fmt exit 0 are separate recorded facts.",
+    "The earlier 23-test pass remains bound to its tested composition with retained Stage1 overlays.",
+    "This final source capsule is not a clean-main integration qualification.",
+    "No tests or Clippy runs were repeated during this format-only continuation."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.finite-native.ai395-r2.public-result.v1",
+  "status": "failed_reference_steps_budget_no_native_execution",
+  "qualification_passed": false,
+  "actual_job_id": "1a2cef85a16-13a23-6215",
+  "manifest_sha256": "98add153738fff3ada50c4d6e5bf776328e7ad06040d05f10f4fd76d3e27c29c",
+  "source_ref": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "installation": {
+    "backend_sha256": "5446ab62b956d27670654321afffeedb9d973990ec44dc1453ab16be7b40728c",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "worker_sha256": "a3745b9c1d5814fe0b4511d46a3390560c9a42a7e7fb98d1fcdd8d510240a7cc"
+  },
+  "outer": {
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false,
+    "automatic_retry": false
+  },
+  "actual": {
+    "Core_VM_attempted_cases": 1,
+    "Core_VM_reference_processes": 1,
+    "Core_VM_report_completed_cases": 1,
+    "Core_VM_successful_normal_cases": 0,
+    "HIA_service_instances": 1,
+    "encoding_reemissions": 1,
+    "hia_emit_requests": 1,
+    "native_admission_calls": 0,
+    "owned_native_calls": 0,
+    "total_compiler_emissions": 2,
+    "total_native_calls": 0
+  },
+  "reference": {
+    "outcome": "budget_exceeded",
+    "normal_cases_completed": 0,
+    "reported_cases": 1,
+    "steps": 10000001,
+    "max_steps": 10000000,
+    "termination_confirmed": true,
+    "wall_ns": "9383853094"
+  },
+  "elapsed_seconds": 19.354855491999842,
+  "native_image": {
+    "bytes": 145824,
+    "sha256": "9738afa1be18a752b607bf0dada64535f29b7e2518d65ac01f7e4642ee6c61d6"
+  },
+  "owner": {
+    "acquired": false,
+    "owned_native_calls": 0,
+    "closure_receipt_applicable": false,
+    "service_journal_closure_explicitly_receipted": false
+  },
+  "cost_scope": {
+    "external_costs_complete": false,
+    "failed_attempts_retained": true,
+    "full_search_cost_complete": false,
+    "future_execution_count": "0"
+  },
+  "evidence": {
+    "zip_sha256": "40864029e71cdf76026041a623c8ab0465308d5cee7597cabeb80679fc648add",
+    "zip_bytes": 1260921,
+    "zip_members": 104,
+    "manifest_entries_verified": 103,
+    "measurements_sha256": "902091bcc9b154bbcc0087799a890083fee973a3e893bb9e42fc71397b24cfd7",
+    "cost_ledger_sha256": "d8127e0aedea2d1b78c0209022f3b936378b8a72da9551877806238f36bb4ccc",
+    "evaluation_receipt_sha256": "aac88425a766972acdc5b6699664759b8400b1bde28f460ad937e734109a5515"
+  },
+  "reexecution_during_reconciliation": 0,
+  "scope": "Original failed R2 retained; successful compilation and encoding checks do not qualify native execution or RSI."
+}

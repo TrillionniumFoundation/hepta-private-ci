@@ -24,7 +24,10 @@ fn restore(
     identity: &crate::AgentdIdentity,
     descriptor: &Value,
 ) -> LearningArtifactOwnerService {
-    let path = root.join("lattice-owner-recovery.json");
+    let path = root
+        .canonicalize()
+        .expect("canonical fixture root")
+        .join("lattice-owner-recovery.json");
     let bytes = serde_json::to_vec(descriptor).expect("descriptor");
     std::fs::write(&path, &bytes).expect("exact owner selection");
     crate::load_shared_terminal_artifact_owner_v1(&path, Digest32::of_bytes(&bytes), identity)

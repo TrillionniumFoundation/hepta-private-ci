@@ -648,3 +648,6 @@ fn native_budget_faults_cannot_append_publish_poison_or_rewrite_on_reopen() -> T
     assert_eq!(reopened.native_record("budget-fault"), Some(&native));
     Ok(())
 }
+
+#[path = "native_terminal_read_tests.rs"]
+mod terminal_read;
