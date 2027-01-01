@@ -2,7 +2,15 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
-## 新完成的两条实际链
+## 最新完成：HIA 索引、Runtime 与真实模型联合验证
+
+**Indexed152 R2 已完成并通过原八项科学门。** 唯一运行 [53173533283](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53173533283) 绑定源提交 `21ecb6eff887aa0091902bf52ab273bdabc69cf6`：152 次真实模型前向、2032 个返回位置、88 次原生 HIA 索引路由及 154 次完整 RPC。12 个 teacher 的完整词表 target margin 均≥1；64 个保护输入实际走 parent，并与同过程父模型的 128 维 hidden 和全部 50304 logits 逐字相等；四条递归序列各三步到达冻结 EOS；每次返回后的全部 76 参数恢复通过。[完整结果、成本与原件](../runtime_indexed152_actions_actual_v1r2/ACTUAL_RESULT_V1_ZH.md)。
+
+这次实际接通固定 generation 2 的 hidden→已封存 HIA ELF 索引→真实完整模型 head→持久 Session 输出。381 件源、12 件 Actions 绑定文件和 7 资产前后一致。四个原 artifact 共 41,304,975 B，全部保全；模型内层 1900 成员已核 CRC/SHA，保存记录审计 8,044,975 项和接口审计 2821 项通过，审计无新模型或 ELF 调用。公开原 ZIP 按≤512 KiB 连续原字节段提供，并附完整重组清单。
+
+固定 64 点仍是已经暴露的 development fixture。12 teacher 和 64 parent 的历史 hidden/logit hash 差异全部保留；当前同过程配对通过不改写历史逐位失败。当前结论限定于这个 Linux Actions worker 上的有限组合验证，多运营商、独立留出与效率比较继续分开验证。
+
+## 此前已完成的两条实际链
 
 **Native176 同进程配对验证通过。** 一次精确rank-one构造和176次真实模型前向、2272个输入位置完成。12个teacher与12个递归步骤的margin均≥1，最小1065111/1048576；64个已曝光保护输入的完整50304维logits与配对父模型逐位相同；4条序列到达冻结EOS。88对hidden、未编辑50303坐标以及最终76参数恢复全部通过。Root保存字节算术审阅7472项通过，另一独立身份/成本审阅11631项通过，均无新模型重跑。[完整报告与原件索引](../rank_one_actions_matched176_v1_actual/PFT_Native176_Matched_Result_20261230_ZH.md)。
 
@@ -14,13 +22,15 @@
 
 固定原 Native176 几何的唯一一次桥接小控制完成40/40（16返回、24预期拒绝），66对闭球严格分离；generation=2 的6272B body SHA256 为 `ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac`。完整请求、高位u64错误拒绝、原始日志、前后源身份及wait4费用均已保留。[报告与原件](../native176_variable_index_bridge_delivery_v1/ACTUAL_RESULTS_V1_ZH.md)。
 
-本次实际runner/Core/VM/ELF/模型调用均为0；运输回执为明确标记的合成控制。child CPU0.115376s，launcher观察的owner及已wait后代CPU0.294802s，后者包含前者。**152 forward的真实HIA索引—Runtime—模型联合验证仍为SOURCE_ONLY**，不能由这里的geometry与合成wire通过推定真实联合已完成。
+该桥接控制本身的 runner/Core/VM/ELF/模型调用仍为0；运输回执为明确标记的合成控制。child CPU0.115376s，launcher观察的owner及已wait后代CPU0.294802s，后者包含前者。后续真实联合证据来自上面的独立 Indexed152 R2 运行，不能把真实运行成本与这次小控制混为一项。
 
-## 已冻结的 indexed12 Runtime 联合验证源
+## indexed12 来源与失败修复谱系
 
-真实联合验证所需的 381 件源闭包已冻结，连同清单与说明共 388 件文件保全；其中包括固定 Hepta 提交的 339 个 Python 模块、25 个 Runtime 模块和明确的 owner/worker 入口。[源、协议与预算](../runtime_pythia_indexed12_provider_v1/README_V1_ZH.md)。计划为 152 次模型前向、2032 个输入位置及 88 次 HIA native 子调用。全部仍标记 SOURCE_ONLY；接口控制与实际模型验收分别设门，旧布尔路由协议不被静默替换。
+联合验证所需的 381 件源闭包已冻结，连同清单与说明共 388 件文件保全；其中包括固定 Hepta 提交的 339 个 Python 模块、25 个 Runtime 模块和明确的 owner/worker 入口。[源、协议与预算](../runtime_pythia_indexed12_provider_v1/README_V1_ZH.md)。原 152 前向、2032 位置、88 native 工作量在 R2 全部完成；接口与模型两阶段分别通过，旧布尔路由协议保持原样。
 
-本地首次接口资格尝试在进程所有权初始化时因 `/proc/self/task/5/children` 不存在而退出，owner 记录 `start_attempted=false`、`handle_returned=false`、`terminal_unknown=false`；没有启动接口 child、模型或 HIA。完整失败原件已保留，新 Actions 环境准备沿用此前 Native176 成功的真实 Linux runner，并在模型运行前先完成接口资格。本失败说明当前执行环境的进程视图不适配该 owner，不能当作接口或模型算法的负结果，也不通过放松所有权检查回避。
+本地首次接口资格尝试在进程所有权初始化时因 `/proc/self/task/5/children` 不存在而退出，owner 记录 `start_attempted=false`、`handle_returned=false`、`terminal_unknown=false`；没有启动接口 child、模型或 HIA。后续使用真实 Linux Actions runner，保持先接口、后模型的原顺序。
+
+Actions V1 在 HIA 安装 roster 对资源文件的检查处失败，0 模型/ELF；R1 已返回 86 次模型和 49 次 native，随后目录扫描发生缺少 filename 的 FileNotFoundError，下一业务请求有 pending 而无 response，状态未知且未重放。[失败历史与当前表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。R2 使用独立 namespace，仅对已枚举子项的 ENOENT 进行有界完整重扫；实际 111 次扫描尝试取得 108 次完整遍历，三条 `.pending-*` 竞态被完整记录，0 失败调用。R2 观察不重建 R1 没有保存的 filename，也不把旧 UNKNOWN 改成成功。
 
 ## 当前问题与证据对应
 
@@ -29,11 +39,11 @@
 | 从输入输出反推未知历史权重 | FBSDE解的唯一性不推出系数场可识别性；已有明确非唯一反例 | 额外观测、结构与选择原则须先固定，不能把缺失信息当待优化参数 |
 | 求满足指定行为的参数场 | 固定父body、结构约束和有限状态下，已有闭式rank-one、共享key约束及有限自回归实现推导 | 跨分布与大模型规模、真正新鲜整轨迹验证 |
 | 存储后的真实模型编辑 | Native176当前12Cell完整词表与递归效果通过 | 原生算术图的全域形式证明；历史逐位漂移保持失败 |
-| HIA可用性 | indexed13与Variable24的有限VM/native资格通过，object/ELF完整保留 | 真实模型输入运输、生产调用、全输入机器语义与多平台资格 |
+| HIA可用性 | indexed13、Variable24资格与Indexed152真实hidden索引—模型联合运行通过 | 生产调用、全输入机器语义、多平台资格及启动/通信成本比较 |
 | 完整F32输出持久保存 | F32 raw sidecar V2原锁offline构建、12父控制和4个受控SIGKILL恢复通过 | 真正checkpoint/lease/驻留tensor生产闭环、断电情形 |
-| Runtime接口 | Provider八组合成控制通过，1023项保存记录核验通过 | 实际模型后端与生产owner接入；合成控制不替代模型调用 |
+| Runtime接口 | 原接口控制及Indexed152实际模型后端、持久Session与76参数恢复通过 | 生产checkpoint/lease、崩溃恢复与多运营商闭环 |
 | 去中心化权重编辑 | 本地四分块精确合并与共同见证相同 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
-| 高效训练与净效用 | 已有具体构造/执行成本及私有NDU诊断、实际负结果 | 匹配任务的强基线比较、真实新候选效用与跨来源收益 |
+| 高效训练与净效用 | 已有具体构造/执行成本，私有NDU逐代完整Actor验收及正负结果 | 匹配任务强基线、净效用转正、独立轨迹与跨来源收益 |
 
 ## 已完成理论及其范围
 
@@ -49,6 +59,8 @@
 
 Native176完整科学child CPU26.285940s、wall31.377400565s、RSS735764KiB。Actions science阶段已包含它；七个互不嵌套阶段CPU合计42.909743s，不能再加一次内层CPU。Variable24服务CPU/RSS未返回，保持null；95.253s是coordinator工具跨度，64.684s是context客户端窗口，不能称为CPU。详细包含关系见各实际报告。
 
+Indexed152 R2 的 model 完整自有进程树 CPU66.959556s、wall84.29905934s、最大记录RSS668516KiB；它已包含内层科学child CPU52.190075s和扫描成本。七个互不嵌套阶段CPU合计78.440377s。单独native runner的wait4 CPU/RSS及原始stdout/stderr未产生，保持null；setup-python、checkout、上传和货币成本也未完整计量。现有数据不构成与Native176或其他编辑方法的匹配加速比较。
+
 本地Physical4原精确计算CPU11.259702s。common四次单播和双向payload合5757740B，相比1536B最终F32行补丁大得多；它不是四主机实验，也不支持去中心化通信加速结论。
 
 AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../baseline_execution_static_peer_v1/EXECUTION_PATH_REVIEW_V1_ZH.md)，尚未执行匹配基线，不报告SOTA或训练加速比。
@@ -57,6 +69,6 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 私有原始数据、动作/收益记录及相关Cell推导仅在[hepta-papers的研究分支](https://github.com/TrillionniumFoundation/hepta-papers/tree/journal/jmlr/research/ndu_net_utility_repair_971240_v1)保全，不复制到公开仓库。固定射线头的实际零增益、可观察单Cell诊断与后续完整Actor验收按独立版本记录，条件证明不代替实际新策略净效用。
 
-当前继续推进真实body→可观察key→完整head→原pooled目标的完整验证，并将已通过的HIA索引接口与Runtime生产接口作明确接线。正常HeptaRuntime链已用于HIA资格；此前Colab提交前所有权拒绝、Kaggle未就绪以及未完成请求的UNKNOWN分别保留，未通过改所有权门或重放旧未知请求绕过。GitHub Actions仅承担已冻结的独立后备实验。
+当前继续推进私有策略的当前continuation/精确风险阈值更新、第五种完整head及净效用验证；公开运行时推进88次native启动的真实接口与成本分析，并保留独立轨迹、多运营商和生产部署义务。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
