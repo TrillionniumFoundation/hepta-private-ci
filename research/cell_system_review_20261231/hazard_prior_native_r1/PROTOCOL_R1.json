@@ -1,0 +1,257 @@
+{
+  "archive_completion": "all payload identities and CRCs checked, closed archive fsynced, containing directory fsynced before terminal receipt",
+  "automatic_retry": false,
+  "counts": {
+    "causal_previous_native_edges": 384,
+    "causal_prior_score_checks": 384,
+    "component_responsibility_checks": 390,
+    "continuous_exact_scalar_checks": 4290,
+    "full_joint_slots": 849420,
+    "horizon_rejections": 6,
+    "model_change_without_migration_rejections": 6,
+    "native_calls": 402,
+    "new_HIA_compilation": 0,
+    "owner_adoptions": 0,
+    "q24_error_checks": 384,
+    "random_samples": 0,
+    "success_frames": 390,
+    "training_updates": 0
+  },
+  "evidence_semantics": "frame offset128 is the latest observed conditional probability, seed sentinel1. Cumulative evidence is explicitly derived by multiplying those actual factors along the same native history, never read directly from one frame.",
+  "families": [
+    {
+      "id": "constant_negative",
+      "observations": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "id": "alternating_negative_first",
+      "observations": [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ]
+    }
+  ],
+  "generation": 17,
+  "horizon": 64,
+  "inputs": {
+    "artifacts/gaussian_pairwise_frame.so": {
+      "bytes": 66832,
+      "sha256": "a1446d70fd47a09c8da5c4168ad84ead395b4f7669a4c21e2932dcfa221bb263"
+    },
+    "bounded_native.py": {
+      "bytes": 3935,
+      "sha256": "dd19a7b8d071af219d567a166f635818755f781c02a225ca03c5a340ec82f1e0"
+    },
+    "context/gaussian_pairwise_frame.hepta": {
+      "bytes": 68108,
+      "sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4"
+    },
+    "context/gaussian_pairwise_frame.rs": {
+      "bytes": 10299,
+      "sha256": "8d88d3072526f99a469dca647a6764265f81f7e6d86bc46616f3faf00718f0cb"
+    },
+    "dependencies/base_model.bin": {
+      "bytes": 1712,
+      "sha256": "49527fd80942777109b922a5168c85e4375a3e8a1cf5a543ea0aaece2c643525"
+    },
+    "dependencies/exact_count_history.py": {
+      "bytes": 5832,
+      "sha256": "1338d5ae3bcecb627e523b0a3ebf9748077f97141bf9a6f94467c4dcdc398cc4"
+    },
+    "execute_once.py": {
+      "bytes": 5769,
+      "sha256": "4c04a1d446a12f61678a0e1b8fd97e991952b68bdec4363edffd26831df6ebff"
+    },
+    "hazard_prior.py": {
+      "bytes": 8645,
+      "sha256": "53c6208593f01a92d598e91b24cfc047a7693666507d871477609a5a07903ab4"
+    },
+    "original_tools/hia_selfhost_child.py": {
+      "bytes": 6791,
+      "sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29"
+    },
+    "run_qualification.py": {
+      "bytes": 15512,
+      "sha256": "e77ecc81c6fa415ff1ad7035e78eaa090e5507e4c8856caa6e58332a6e745426"
+    }
+  },
+  "limits": {
+    "child_controller_address_bytes": 1073741824,
+    "child_controller_cpu_hard_seconds": 405,
+    "child_controller_cpu_soft_seconds": 400,
+    "child_controller_single_file_bytes": 16777216,
+    "child_controller_wall_seconds": 420,
+    "cpu_scope": "400/405 controller-process CPU and 10 seconds per native child; total provider wall 540s and original CPU usage reported, no hidden GPU/training allocation",
+    "each_native_child_address_bytes": 268435456,
+    "each_native_child_cpu_seconds": 10,
+    "each_native_child_wall_seconds": 20,
+    "max_archive_payload_bytes": 33554432,
+    "max_archive_payload_members": 3000,
+    "provider_profile": "public-ml-600s-work1g-art32m-v1",
+    "provider_wall_seconds": 540
+  },
+  "mixtures": [
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "oracle": "exact integer history and positive binomial half-integrals; both normalized h basis densities; independent floating forward uses math.fsum; native complete actual frame alone becomes next native input",
+  "prior_attempt": {
+    "change": "interpret frame offset128 as latest observation normalizer; compare it to Z_t/Z_previous and separately multiply actual original factors for full-history evidence",
+    "kernel_and_tolerances_unchanged": true,
+    "native_calls": 7,
+    "provider_exit_code": 1,
+    "raw_archive_sha256": "16b48299ce4021df72be1254fc1d5022940f994e985abf58c6b9a50f2a621874"
+  },
+  "prior_definition": "p ~ U(1/2,1), h relative density g_lambda=2(1-lambda)(1-2h)+4lambda*h on U(0,1/2), initially fair sign, first observation without preceding switch",
+  "production_rule_allowlist_changed": false,
+  "research_profile": "gaussian33-separable-hazard-prior.research.r0",
+  "rules": "unchanged 33-node axes; h weights one RNE of exact original binary64 weight times exact polynomial at original binary64 h, no packer renormalization; distinct research rule/model identity",
+  "schema": "hepta.hazard-prior.native-frozen-protocol.r1",
+  "score": "NLL derivative in the high-vs-low prior logit equals high-component posterior before minus after. Responsibility is host readout of full actual native joint, not a new HIA score instruction. Q24 error allowance: half LSB plus twice moment tolerance.",
+  "status": "prepared_before_first_execution",
+  "target": "Linux x86-64; unchanged packed-frame HIA native artifact",
+  "tolerances": {
+    "evidence_relative": 2e-11,
+    "mass_absolute": 2e-12,
+    "mass_l1": 2e-11,
+    "moment_absolute": 2e-12
+  },
+  "universal_F64_or_task_gain_claim": false
+}
