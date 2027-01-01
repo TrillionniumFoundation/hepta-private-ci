@@ -1,0 +1,69 @@
+{
+  "candidate_qualified": false,
+  "case_id": "22_closed_class",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "code": "RETURN_POTENTIAL",
+    "provisional": false,
+    "status": "refused"
+  },
+  "explicit_api_calls_attempted": {
+    "parse_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "25fcd80cd0ea32a90990ec18d12073ad9f2c97bbd3d13922bdbbb8b2ded62440",
+  "kind": "invalid",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "code": "RETURN_POTENTIAL",
+    "error": {
+      "message": "common one-step return drift is unproved",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 298, in primary_case\n    model = invoke('parse_model', deepcopy(case['model']), budget)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 295, in invoke\n    return getattr(core, name)(*arguments, **keywords)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/occupancy_solver.py\", line 66, in parse_model\n    raise Refusal('RETURN_POTENTIAL', 'common one-step return drift is unproved')\nrational_work.Refusal: common one-step return drift is unproved\n",
+      "traceback_truncated": false,
+      "type": "Refusal"
+    },
+    "status": "refused"
+  },
+  "partial": {},
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15488,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028131999999999997,
+      "user_seconds": 0.18811599999999998
+    },
+    "system_cpu_seconds": 0.0001339999999999987,
+    "user_cpu_seconds": 0.0008969999999999811,
+    "wall_nanoseconds": 1035113
+  },
+  "work": {
+    "attempted": 33,
+    "completed": 33,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 6,
+      "input_rational": 18,
+      "multiply": 6,
+      "subtract": 3
+    },
+    "provisional": null,
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

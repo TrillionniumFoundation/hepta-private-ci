@@ -1,0 +1,155 @@
+{
+  "checks": 403,
+  "contract_only_cases": 11,
+  "designed_cases": 31,
+  "explicit_primary_api_attempts": {
+    "encoding_readback": 3,
+    "fixed_decision_window": 2,
+    "model_error_readback": 2,
+    "parse_model": 32,
+    "solve_model": 22
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "final_acceptance_file": "EXECUTION_RECEIPT.json",
+  "independent_numerical_cases": 20,
+  "passed_checks": 403,
+  "primary_outcomes": {
+    "injected_runtime_error": 1,
+    "refused": 10,
+    "returned": 20
+  },
+  "primary_records": 31,
+  "primary_seal": {
+    "bytes": 6491,
+    "path": "PRIMARY_COMPLETE.json",
+    "sha256": "1a240f6147419c4947b3c5090fd9c0500b165a2cd73a91e52e391b9083f050e5"
+  },
+  "primary_work": {
+    "GCD_internal_work_counted": false,
+    "attempted": 16456,
+    "completed": 16451,
+    "hardware_instructions": null,
+    "operations": {
+      "add": 2851,
+      "basis_attempt": 74,
+      "divide": 2006,
+      "exhaustive_no_candidate": 1,
+      "final_candidate_check": 19,
+      "final_encoding_check": 3,
+      "finite_window_step": 9,
+      "fixed_window_final_check": 2,
+      "input_rational": 576,
+      "integer_floor": 12,
+      "linear_system": 175,
+      "model_error_final_check": 2,
+      "model_validation_finished": 23,
+      "multiply": 6153,
+      "pivot_comparison": 473,
+      "remainder_order_comparison": 6,
+      "subtract": 4066
+    }
+  },
+  "reference_records": 31,
+  "reference_work": {
+    "GCD_internal_work_counted": false,
+    "attempted": 2423,
+    "completed": 2423,
+    "hardware_instructions": null,
+    "operations": {
+      "add": 744,
+      "closed_budget_optimum": 10,
+      "closed_finite_window": 2,
+      "closed_one_state_control": 2,
+      "closed_return_cycle": 11,
+      "closed_two_resource_optimum": 1,
+      "closed_two_state_evaluation": 16,
+      "divide": 274,
+      "independent_two_action_rounding": 3,
+      "input_rational": 475,
+      "integer_floor": 3,
+      "integer_power": 2,
+      "multiply": 672,
+      "power_loop": 5,
+      "reference_case_finished": 31,
+      "subtract": 172
+    }
+  },
+  "schema": "finite-occupancy-study-results-v1",
+  "scope": "exact finite synthetic SMDP controls; no scientific result borrowed from prior experiments",
+  "source_after": {
+    "PROTOCOL.json": {
+      "bytes": 15340,
+      "sha256": "c090f49d07d89b7ab93ad1d92115f8a8150fb5865cd3c3501a52a0083b240ba6"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 18942,
+      "sha256": "7e48f67ea95033ee89835c80281793615ddacbe785c29a2f94ea38c17cbee05d"
+    },
+    "analytic_reference.py": {
+      "bytes": 18513,
+      "sha256": "34d8230e717f137b9b0fa3dba585aea17a0e654dc558bb51b79de489d5e66fd1"
+    },
+    "occupancy_solver.py": {
+      "bytes": 19058,
+      "sha256": "63f49e094316afc0af0e1f44ee9812e041b23f63ceae25a2e9b71201e9821934"
+    },
+    "rational_work.py": {
+      "bytes": 4632,
+      "sha256": "4011842e295f6a0a9c639f3772e2b2c3d77cc786253b0bd9e58d5047a9601aa1"
+    },
+    "run_study.py": {
+      "bytes": 33295,
+      "sha256": "1923cced058f6fc06dc6e86f50428644dda6f4c752d5ede677f37c32a9cdb53e"
+    }
+  },
+  "source_before": {
+    "PROTOCOL.json": {
+      "bytes": 15340,
+      "sha256": "c090f49d07d89b7ab93ad1d92115f8a8150fb5865cd3c3501a52a0083b240ba6"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 18942,
+      "sha256": "7e48f67ea95033ee89835c80281793615ddacbe785c29a2f94ea38c17cbee05d"
+    },
+    "analytic_reference.py": {
+      "bytes": 18513,
+      "sha256": "34d8230e717f137b9b0fa3dba585aea17a0e654dc558bb51b79de489d5e66fd1"
+    },
+    "occupancy_solver.py": {
+      "bytes": 19058,
+      "sha256": "63f49e094316afc0af0e1f44ee9812e041b23f63ceae25a2e9b71201e9821934"
+    },
+    "rational_work.py": {
+      "bytes": 4632,
+      "sha256": "4011842e295f6a0a9c639f3772e2b2c3d77cc786253b0bd9e58d5047a9601aa1"
+    },
+    "run_study.py": {
+      "bytes": 33295,
+      "sha256": "1923cced058f6fc06dc6e86f50428644dda6f4c752d5ede677f37c32a9cdb53e"
+    }
+  },
+  "status": "computed_pending_final_receipt",
+  "timing_through_results_assembly": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.039748,
+      "user_seconds": 0.281529
+    },
+    "system_cpu_seconds": 0.027750999999999998,
+    "user_cpu_seconds": 0.20089199999999996,
+    "wall_nanoseconds": 409216087
+  }
+}

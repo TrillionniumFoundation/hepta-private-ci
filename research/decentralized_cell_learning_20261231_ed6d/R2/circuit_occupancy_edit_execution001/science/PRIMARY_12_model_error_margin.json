@@ -1,0 +1,1051 @@
+{
+  "candidate_qualified": false,
+  "case_id": "12_model_error_margin",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "result_status": "synthetic_model_error_readback",
+    "status": "returned"
+  },
+  "explicit_api_calls_attempted": {
+    "model_error_readback": 2,
+    "parse_model": 2,
+    "solve_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "2cae571a72ad508a096fdcfc37805561b3a162e1fb4eb6b2d11313a9fd74e341",
+  "kind": "model_error",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "result": {
+      "actual_improvement": "596904/1869005",
+      "baseline": {
+        "actual": {
+          "bias": [
+            "0",
+            "-4/5"
+          ],
+          "bias_residuals": [
+            "0",
+            "0"
+          ],
+          "c": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "cost_rates": [
+            "0"
+          ],
+          "mean_time": "101/100",
+          "occupancy": [
+            "296/505",
+            "0",
+            "204/505",
+            "0"
+          ],
+          "p": [
+            [
+              "49/100",
+              "51/100"
+            ],
+            [
+              "37/50",
+              "13/50"
+            ]
+          ],
+          "r": [
+            "199/100",
+            "99/100"
+          ],
+          "rate": "791/505",
+          "stationary": [
+            "74/125",
+            "51/125"
+          ],
+          "t": [
+            "101/100",
+            "101/100"
+          ]
+        },
+        "nominal": {
+          "bias": [
+            "0",
+            "-4/5"
+          ],
+          "bias_residuals": [
+            "0",
+            "0"
+          ],
+          "c": [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "cost_rates": [
+            "0"
+          ],
+          "mean_time": "1",
+          "occupancy": [
+            "3/5",
+            "0",
+            "2/5",
+            "0"
+          ],
+          "p": [
+            [
+              "1/2",
+              "1/2"
+            ],
+            [
+              "3/4",
+              "1/4"
+            ]
+          ],
+          "r": [
+            "2",
+            "1"
+          ],
+          "rate": "8/5",
+          "stationary": [
+            "3/5",
+            "2/5"
+          ],
+          "t": [
+            "1",
+            "1"
+          ]
+        },
+        "parameter_errors_are_frozen_synthetic_truth": true,
+        "statistical_estimation_of_error_bounds": false,
+        "summaries": [
+          {
+            "actual_rate": "791/505",
+            "bias": [
+              "0",
+              "-4/5"
+            ],
+            "bound": "17/505",
+            "difference": "-17/505",
+            "identity": "-17/505",
+            "nominal_rate": "8/5",
+            "role": "reward",
+            "state_error_bounds": [
+              "17/500",
+              "17/500"
+            ],
+            "state_residuals": [
+              "-17/500",
+              "-17/500"
+            ]
+          },
+          {
+            "actual_rate": "0",
+            "bias": [
+              "0",
+              "0"
+            ],
+            "bound": "0",
+            "difference": "0",
+            "identity": "0",
+            "nominal_rate": "0",
+            "role": "resource_0",
+            "state_error_bounds": [
+              "0",
+              "0"
+            ],
+            "state_residuals": [
+              "0",
+              "0"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "actual": {
+          "bias": [
+            "0",
+            "-620/3701"
+          ],
+          "bias_residuals": [
+            "0",
+            "0"
+          ],
+          "c": [
+            [
+              "0"
+            ],
+            [
+              "95/143"
+            ]
+          ],
+          "cost_rates": [
+            "16150/85123"
+          ],
+          "mean_time": "85123/52300",
+          "occupancy": [
+            "27990/85123",
+            "0",
+            "8160/85123",
+            "16150/85123"
+          ],
+          "p": [
+            [
+              "49/100",
+              "51/100"
+            ],
+            [
+              "8397/14300",
+              "5903/14300"
+            ]
+          ],
+          "r": [
+            "199/100",
+            "61657/14300"
+          ],
+          "rate": "6979/3701",
+          "stationary": [
+            "2799/5230",
+            "2431/5230"
+          ],
+          "t": [
+            "101/100",
+            "33443/14300"
+          ]
+        },
+        "nominal": {
+          "bias": [
+            "0",
+            "-24/125"
+          ],
+          "bias_residuals": [
+            "0",
+            "0"
+          ],
+          "c": [
+            [
+              "0"
+            ],
+            [
+              "95/143"
+            ]
+          ],
+          "cost_rates": [
+            "19/100"
+          ],
+          "mean_time": "50/31",
+          "occupancy": [
+            "167/500",
+            "0",
+            "12/125",
+            "19/100"
+          ],
+          "p": [
+            [
+              "1/2",
+              "1/2"
+            ],
+            [
+              "167/286",
+              "119/286"
+            ]
+          ],
+          "r": [
+            "2",
+            "618/143"
+          ],
+          "rate": "238/125",
+          "stationary": [
+            "167/310",
+            "143/310"
+          ],
+          "t": [
+            "1",
+            "333/143"
+          ]
+        },
+        "parameter_errors_are_frozen_synthetic_truth": true,
+        "statistical_estimation_of_error_bounds": false,
+        "summaries": [
+          {
+            "actual_rate": "6979/3701",
+            "bias": [
+              "0",
+              "-24/125"
+            ],
+            "bound": "387/12625",
+            "difference": "-8463/462625",
+            "identity": "-8463/462625",
+            "nominal_rate": "238/125",
+            "role": "reward",
+            "state_error_bounds": [
+              "387/12500",
+              "53037/1787500"
+            ],
+            "state_residuals": [
+              "-387/12500",
+              "-50781/1787500"
+            ]
+          },
+          {
+            "actual_rate": "16150/85123",
+            "bias": [
+              "0",
+              "19/50"
+            ],
+            "bound": "57/10100",
+            "difference": "-2337/8512300",
+            "identity": "-2337/8512300",
+            "nominal_rate": "19/100",
+            "role": "resource_0",
+            "state_error_bounds": [
+              "57/10000",
+              "4503/1430000"
+            ],
+            "state_residuals": [
+              "19/10000",
+              "-4503/1430000"
+            ]
+          }
+        ]
+      },
+      "measured_or_estimated_from_real_data": false,
+      "nominal_solution": {
+        "bases_considered": 4,
+        "basis": [
+          0,
+          2,
+          3
+        ],
+        "dual_column_slack": [
+          "0",
+          "2/5",
+          "0",
+          "0"
+        ],
+        "dual_lambda": "8/5",
+        "dual_objective": "238/125",
+        "dual_potential": [
+          "0",
+          "-4/5"
+        ],
+        "dual_resource_prices": [
+          "8/5"
+        ],
+        "feasible_bases_seen": 2,
+        "gap": "0",
+        "objective": "238/125",
+        "policy": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "48/143",
+            "95/143"
+          ]
+        ],
+        "policy_readback": {
+          "bias": [
+            "0",
+            "-24/125"
+          ],
+          "bias_residuals": [
+            "0",
+            "0"
+          ],
+          "c": [
+            [
+              "0"
+            ],
+            [
+              "95/143"
+            ]
+          ],
+          "cost_rates": [
+            "19/100"
+          ],
+          "mean_time": "50/31",
+          "occupancy": [
+            "167/500",
+            "0",
+            "12/125",
+            "19/100"
+          ],
+          "p": [
+            [
+              "1/2",
+              "1/2"
+            ],
+            [
+              "167/286",
+              "119/286"
+            ]
+          ],
+          "r": [
+            "2",
+            "618/143"
+          ],
+          "rate": "238/125",
+          "stationary": [
+            "167/310",
+            "143/310"
+          ],
+          "t": [
+            "1",
+            "333/143"
+          ]
+        },
+        "positive_actions": 3,
+        "positive_states": 2,
+        "primal_residuals": [
+          "0",
+          "0",
+          "0"
+        ],
+        "production_adoption": false,
+        "resource_slack": [
+          "0"
+        ],
+        "singular_bases_seen": 0,
+        "status": "finite_model_optimum",
+        "x": [
+          "167/500",
+          "0",
+          "12/125",
+          "19/100"
+        ]
+      },
+      "positive_robust_improvement": true,
+      "robust_improvement_lower": "3026/12625",
+      "robust_resource_pass": true,
+      "robust_resource_upper": [
+        "494/2525"
+      ],
+      "status": "synthetic_model_error_readback"
+    },
+    "status": "returned"
+  },
+  "partial": {
+    "baseline_error_readback": {
+      "actual": {
+        "bias": [
+          "0",
+          "-4/5"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "cost_rates": [
+          "0"
+        ],
+        "mean_time": "101/100",
+        "occupancy": [
+          "296/505",
+          "0",
+          "204/505",
+          "0"
+        ],
+        "p": [
+          [
+            "49/100",
+            "51/100"
+          ],
+          [
+            "37/50",
+            "13/50"
+          ]
+        ],
+        "r": [
+          "199/100",
+          "99/100"
+        ],
+        "rate": "791/505",
+        "stationary": [
+          "74/125",
+          "51/125"
+        ],
+        "t": [
+          "101/100",
+          "101/100"
+        ]
+      },
+      "nominal": {
+        "bias": [
+          "0",
+          "-4/5"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "cost_rates": [
+          "0"
+        ],
+        "mean_time": "1",
+        "occupancy": [
+          "3/5",
+          "0",
+          "2/5",
+          "0"
+        ],
+        "p": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "3/4",
+            "1/4"
+          ]
+        ],
+        "r": [
+          "2",
+          "1"
+        ],
+        "rate": "8/5",
+        "stationary": [
+          "3/5",
+          "2/5"
+        ],
+        "t": [
+          "1",
+          "1"
+        ]
+      },
+      "parameter_errors_are_frozen_synthetic_truth": true,
+      "statistical_estimation_of_error_bounds": false,
+      "summaries": [
+        {
+          "actual_rate": "791/505",
+          "bias": [
+            "0",
+            "-4/5"
+          ],
+          "bound": "17/505",
+          "difference": "-17/505",
+          "identity": "-17/505",
+          "nominal_rate": "8/5",
+          "role": "reward",
+          "state_error_bounds": [
+            "17/500",
+            "17/500"
+          ],
+          "state_residuals": [
+            "-17/500",
+            "-17/500"
+          ]
+        },
+        {
+          "actual_rate": "0",
+          "bias": [
+            "0",
+            "0"
+          ],
+          "bound": "0",
+          "difference": "0",
+          "identity": "0",
+          "nominal_rate": "0",
+          "role": "resource_0",
+          "state_error_bounds": [
+            "0",
+            "0"
+          ],
+          "state_residuals": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "candidate_error_readback": {
+      "actual": {
+        "bias": [
+          "0",
+          "-620/3701"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "95/143"
+          ]
+        ],
+        "cost_rates": [
+          "16150/85123"
+        ],
+        "mean_time": "85123/52300",
+        "occupancy": [
+          "27990/85123",
+          "0",
+          "8160/85123",
+          "16150/85123"
+        ],
+        "p": [
+          [
+            "49/100",
+            "51/100"
+          ],
+          [
+            "8397/14300",
+            "5903/14300"
+          ]
+        ],
+        "r": [
+          "199/100",
+          "61657/14300"
+        ],
+        "rate": "6979/3701",
+        "stationary": [
+          "2799/5230",
+          "2431/5230"
+        ],
+        "t": [
+          "101/100",
+          "33443/14300"
+        ]
+      },
+      "nominal": {
+        "bias": [
+          "0",
+          "-24/125"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "95/143"
+          ]
+        ],
+        "cost_rates": [
+          "19/100"
+        ],
+        "mean_time": "50/31",
+        "occupancy": [
+          "167/500",
+          "0",
+          "12/125",
+          "19/100"
+        ],
+        "p": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "167/286",
+            "119/286"
+          ]
+        ],
+        "r": [
+          "2",
+          "618/143"
+        ],
+        "rate": "238/125",
+        "stationary": [
+          "167/310",
+          "143/310"
+        ],
+        "t": [
+          "1",
+          "333/143"
+        ]
+      },
+      "parameter_errors_are_frozen_synthetic_truth": true,
+      "statistical_estimation_of_error_bounds": false,
+      "summaries": [
+        {
+          "actual_rate": "6979/3701",
+          "bias": [
+            "0",
+            "-24/125"
+          ],
+          "bound": "387/12625",
+          "difference": "-8463/462625",
+          "identity": "-8463/462625",
+          "nominal_rate": "238/125",
+          "role": "reward",
+          "state_error_bounds": [
+            "387/12500",
+            "53037/1787500"
+          ],
+          "state_residuals": [
+            "-387/12500",
+            "-50781/1787500"
+          ]
+        },
+        {
+          "actual_rate": "16150/85123",
+          "bias": [
+            "0",
+            "19/50"
+          ],
+          "bound": "57/10100",
+          "difference": "-2337/8512300",
+          "identity": "-2337/8512300",
+          "nominal_rate": "19/100",
+          "role": "resource_0",
+          "state_error_bounds": [
+            "57/10000",
+            "4503/1430000"
+          ],
+          "state_residuals": [
+            "19/10000",
+            "-4503/1430000"
+          ]
+        }
+      ]
+    },
+    "nominal_solution": {
+      "bases_considered": 4,
+      "basis": [
+        0,
+        2,
+        3
+      ],
+      "dual_column_slack": [
+        "0",
+        "2/5",
+        "0",
+        "0"
+      ],
+      "dual_lambda": "8/5",
+      "dual_objective": "238/125",
+      "dual_potential": [
+        "0",
+        "-4/5"
+      ],
+      "dual_resource_prices": [
+        "8/5"
+      ],
+      "feasible_bases_seen": 2,
+      "gap": "0",
+      "objective": "238/125",
+      "policy": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "48/143",
+          "95/143"
+        ]
+      ],
+      "policy_readback": {
+        "bias": [
+          "0",
+          "-24/125"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "95/143"
+          ]
+        ],
+        "cost_rates": [
+          "19/100"
+        ],
+        "mean_time": "50/31",
+        "occupancy": [
+          "167/500",
+          "0",
+          "12/125",
+          "19/100"
+        ],
+        "p": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "167/286",
+            "119/286"
+          ]
+        ],
+        "r": [
+          "2",
+          "618/143"
+        ],
+        "rate": "238/125",
+        "stationary": [
+          "167/310",
+          "143/310"
+        ],
+        "t": [
+          "1",
+          "333/143"
+        ]
+      },
+      "positive_actions": 3,
+      "positive_states": 2,
+      "primal_residuals": [
+        "0",
+        "0",
+        "0"
+      ],
+      "production_adoption": false,
+      "resource_slack": [
+        "0"
+      ],
+      "singular_bases_seen": 0,
+      "status": "finite_model_optimum",
+      "x": [
+        "167/500",
+        "0",
+        "12/125",
+        "19/100"
+      ]
+    },
+    "validated_actual_model": {
+      "actions": [
+        {
+          "c": [
+            "0"
+          ],
+          "name": "0fast",
+          "p": [
+            "49/100",
+            "51/100"
+          ],
+          "r": "199/100",
+          "state": 0,
+          "t": "101/100"
+        },
+        {
+          "c": [
+            "1"
+          ],
+          "name": "0deep",
+          "p": [
+            "1/4",
+            "3/4"
+          ],
+          "r": "499/100",
+          "state": 0,
+          "t": "201/100"
+        },
+        {
+          "c": [
+            "0"
+          ],
+          "name": "1fast",
+          "p": [
+            "37/50",
+            "13/50"
+          ],
+          "r": "99/100",
+          "state": 1,
+          "t": "101/100"
+        },
+        {
+          "c": [
+            "1"
+          ],
+          "name": "1deep",
+          "p": [
+            "51/100",
+            "49/100"
+          ],
+          "r": "599/100",
+          "state": 1,
+          "t": "301/100"
+        }
+      ],
+      "bounds": [
+        "1/5"
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 2,
+      "name": "frozen_actual_perturbation",
+      "return_potential": [
+        "0",
+        "3"
+      ],
+      "rho": 0
+    },
+    "validated_model": {
+      "actions": [
+        {
+          "c": [
+            "0"
+          ],
+          "name": "0fast",
+          "p": [
+            "1/2",
+            "1/2"
+          ],
+          "r": "2",
+          "state": 0,
+          "t": "1"
+        },
+        {
+          "c": [
+            "1"
+          ],
+          "name": "0deep",
+          "p": [
+            "1/4",
+            "3/4"
+          ],
+          "r": "5",
+          "state": 0,
+          "t": "2"
+        },
+        {
+          "c": [
+            "0"
+          ],
+          "name": "1fast",
+          "p": [
+            "3/4",
+            "1/4"
+          ],
+          "r": "1",
+          "state": 1,
+          "t": "1"
+        },
+        {
+          "c": [
+            "1"
+          ],
+          "name": "1deep",
+          "p": [
+            "1/2",
+            "1/2"
+          ],
+          "r": "6",
+          "state": 1,
+          "t": "3"
+        }
+      ],
+      "bounds": [
+        "19/100"
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 2,
+      "name": "nominal_margin",
+      "return_potential": [
+        "0",
+        "2"
+      ],
+      "rho": 0
+    }
+  },
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15488,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.019995,
+      "user_seconds": 0.15623499999999998
+    },
+    "system_cpu_seconds": 0.0013899999999999989,
+    "user_cpu_seconds": 0.007290999999999992,
+    "wall_nanoseconds": 8692193
+  },
+  "work": {
+    "attempted": 2021,
+    "completed": 2021,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 445,
+      "basis_attempt": 4,
+      "divide": 254,
+      "final_candidate_check": 1,
+      "input_rational": 46,
+      "linear_system": 24,
+      "model_error_final_check": 2,
+      "model_validation_finished": 2,
+      "multiply": 758,
+      "pivot_comparison": 54,
+      "subtract": 431
+    },
+    "provisional": {
+      "basis": [
+        0,
+        2,
+        3
+      ],
+      "objective": "238/125",
+      "x": [
+        "167/500",
+        "0",
+        "12/125",
+        "19/100"
+      ]
+    },
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

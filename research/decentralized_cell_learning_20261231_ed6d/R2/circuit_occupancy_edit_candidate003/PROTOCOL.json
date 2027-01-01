@@ -1,0 +1,449 @@
+{
+  "schema": "finite-circuit-occupancy-study-protocol-v1",
+  "version": "candidate003-root-reviewed-single-execution",
+  "status": "FROZEN_FOR_SINGLE_REVIEWED_EXECUTION",
+  "maximum_execution_attempts": 1,
+  "authoring_execution_count": 0,
+  "scientific_execution_owner": "/root after full-source review",
+  "implementation_roles": {
+    "rational_work.py": "Root: bounded Fraction primitives and Gauss-Jordan. Unmodified by reference author.",
+    "occupancy_solver.py": "Root: small SMDP LP, full primal/dual/policy checks and error/readback. Unmodified by reference author.",
+    "analytic_reference.py": "Independent two-state closed formulas and elementary return-cycle ratios; imports neither primary module nor rational_work/GJ.",
+    "run_study.py": "Frozen inputs, primary preservation, delayed independent oracle, actual resource receipt.",
+    "THEORY_ZH.md": "Conditional finite SMDP theory.",
+    "EXECUTE.py": "Root must author/review outer identity, hard limits and unique launch before any execution. Not in current source-only delivery."
+  },
+  "source_identity": {
+    "files": [
+      "rational_work.py",
+      "occupancy_solver.py",
+      "analytic_reference.py",
+      "run_study.py",
+      "PROTOCOL.json",
+      "THEORY_ZH.md"
+    ],
+    "pins_format": {
+      "schema": "occupancy-source-pins-v1",
+      "files": "Exact six-key map filename -> {bytes,sha256}, created after final freeze; no self-hash."
+    },
+    "required_checks": [
+      "All six files before primary imports",
+      "All six files before reference import",
+      "All six files after reference",
+      "Frozen inputs and every primary record re-read before and after reference"
+    ],
+    "revisions": "Any numerical/resource change creates a new revision. Prior original attempts remain. Final review-status change also changes protocol hash."
+  },
+  "scope": {
+    "model_calls": 0,
+    "training_runs": 0,
+    "native_runs": 0,
+    "real_users": 0,
+    "network_calls": 0,
+    "real_operators": 0,
+    "production_adoption": false,
+    "settlement_authority": false,
+    "in_scope": "Exact known finite synthetic SMDP columns, physical-time-normalized occupancy and routing only.",
+    "out_of_scope": [
+      "Unknown-kernel learning",
+      "General neural NDU",
+      "Representation learning",
+      "BP speed comparison",
+      "HIA qualification",
+      "User improvement",
+      "Cross-operator independence",
+      "Real CPU/network cost estimation"
+    ]
+  },
+  "limits": {
+    "cooperative_study_wall_seconds": 20,
+    "per_case_wall_seconds": 5,
+    "work_per_primary_case": 250000,
+    "work_per_reference_case": 250000,
+    "intermediate_rational_bits": 4096,
+    "total_json_bytes": 16777216,
+    "single_json_bytes": 4194304,
+    "emergency_reserve_bytes": 131072
+  },
+  "required_outer_limits": {
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 25,
+    "supervisor_wall_seconds": 30,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 4194304,
+    "maximum_worker_processes": 1,
+    "isolated_python": true,
+    "network": false,
+    "enforcement": "Driver refuses absent/looser positive finite CPU/AS/FSIZE limits. Reviewed outer EXECUTE must install limits and enforce wall termination. No wrapper launched during authoring.",
+    "timing_boundary": "Cooperative primitive/deadline checks are not preemptive bounds on Fraction/GCD, allocation, JSON or receipt I/O; actual outer termination/limits remain separately authoritative."
+  },
+  "primary_algorithm": {
+    "profile": "1..3 states, <=8 ordered action columns, <=2 resources, canonical rational input <=256 bits; t>=1/16.",
+    "unichain_gate": "Common rho and bounded nonnegative V with V[rho]=0 and V_i-P_ia V>=1 for every i!=rho and every action imply finite return to rho; no unconditional multichain claim.",
+    "lp": "Remove only redundant rho flow row, retain time normalization, add resource slacks. Finite basis enumeration; exact primal and transpose dual; every slack nonnegative and gap zero.",
+    "materialization": "Normalize positive flow, first permitted fallback for zero-flow states, then re-evaluate full stationary flow/rates/resources/Poisson residual and original occupancy.",
+    "tie": "First valid exact primal/dual pair in fixed lexicographic basis order.",
+    "encoding": "Explicit largest remainder, first-index ties, denominator1..2^32. Actual encoded policy is re-evaluated and strict caps retained; not an existing ProbabilityQ32 implementation."
+  },
+  "reference_independence": {
+    "forbidden_imports": [
+      "occupancy_solver",
+      "rational_work",
+      "primary Gauss-Jordan",
+      "external optimizer"
+    ],
+    "input_access": "Frozen case input only enters oracle; primary candidate/basis is never used to construct oracle answer.",
+    "two_state": "p=P01>0,q=P10>0: nu=(q,p)/(p+q), lambda=(q*r0+p*r1)/(q*t0+p*t1), h0=0,h1=(lambda*t0-r0)/p.",
+    "finite_window": "Closed geometric sum theta=1-p-q and random initial distribution; no primary N-step propagation.",
+    "encoding": "For the frozen complementary two-action row, independently round first scaled probability to nearest integer with upward ties; do not reuse insertion-sort.",
+    "growth": "Ratios of elementary deterministic return-cycle reward/time; no LP/GJ.",
+    "model_error": "Separate nominal/actual closed stationary formulas for reward, resource and baseline; TV from one component of a two-state zero-sum row difference.",
+    "contract_cases": "Refusal/limit/injected exception observations are not independent numerical optima."
+  },
+  "frozen_family": {
+    "rho": 0,
+    "V": [
+      "0",
+      "2"
+    ],
+    "columns": [
+      {
+        "state": 0,
+        "action": "0fast",
+        "P": [
+          "1/2",
+          "1/2"
+        ],
+        "t": "1",
+        "r": "2",
+        "c": "0"
+      },
+      {
+        "state": 0,
+        "action": "0deep",
+        "P": [
+          "1/4",
+          "3/4"
+        ],
+        "t": "2",
+        "r": "5",
+        "c": "1"
+      },
+      {
+        "state": 1,
+        "action": "1fast",
+        "P": [
+          "3/4",
+          "1/4"
+        ],
+        "t": "1",
+        "r": "1",
+        "c": "0"
+      },
+      {
+        "state": 1,
+        "action": "1deep",
+        "P": [
+          "1/2",
+          "1/2"
+        ],
+        "t": "3",
+        "r": "6",
+        "c": "1"
+      }
+    ],
+    "coordinates": "u=x0deep,v=x1deep,x0fast=(3-9u-7v)/5,x1fast=(2-u-8v)/5,J=8/5+6u/5+8v/5.",
+    "polygon": "u,v>=0;9u+7v<=3;u+8v<=2;u+v<=b.",
+    "optimum": [
+      "0<=b<=1/4:u=0,v=b,J=(8+8b)/5.",
+      "1/4<=b<=5/13:u=(8b-2)/7,v=(2-b)/7,J=(12+8b)/7.",
+      "5/13<=b<=1/2:u=2/13,v=3/13,J=28/13."
+    ],
+    "second_resource": "Only1deep costs c2; b1=1/5,b2=1/10 ->u=v=1/10,x=(7/25,1/10,11/50,1/10),J=47/25,4 positive actions.",
+    "encoding_b_fifth": {
+      "exact_policy": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "2/7",
+          "5/7"
+        ]
+      ],
+      "Q8": {
+        "rate": "56/29",
+        "cost": "6/29",
+        "status": "reject"
+      },
+      "Q16": {
+        "rate": "216/113",
+        "cost": "22/113",
+        "status": "fits_this_synthetic_model"
+      },
+      "Q4294967296": {
+        "state1_counts": [
+          1227133513,
+          3067833783
+        ],
+        "cost": "6135667566/30678337829",
+        "status": "reject",
+        "reason": "5*numerator exceeds denominator by1; no tolerance admission."
+      }
+    }
+  },
+  "model_error_case": {
+    "nominal_budget": "19/100",
+    "actual_budget": "1/5",
+    "actual_V": [
+      "0",
+      "3"
+    ],
+    "perturbation": "Every t+1/100,r-1/100; costs unchanged.",
+    "actual_P": {
+      "0fast": [
+        "49/100",
+        "51/100"
+      ],
+      "0deep": [
+        "1/4",
+        "3/4"
+      ],
+      "1fast": [
+        "37/50",
+        "13/50"
+      ],
+      "1deep": [
+        "51/100",
+        "49/100"
+      ]
+    },
+    "baseline_policy": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "checks": [
+      "Exact reward/resource Poisson identity and bound",
+      "Candidate nominal cost plus bound <=1/5",
+      "Nominal improvement minus both candidate/baseline reward bounds >0",
+      "Truth is frozen synthetic input; no statistical real-data uncertainty claim"
+    ]
+  },
+  "growth_cases": {
+    "base": "0fast->1:t1r4;0slow->1:t9r9;1return->0:t1r0;best2.",
+    "useful": "Add0new->2:t1r0;2return->0:t1r5;best5/2.",
+    "neutral": "New return reward0;best remains2.",
+    "overhead": "On useful model add10 to EVERY t:fast2/11,slow3/10,new5/22;bestslow3/10. Old columns changed, so growth theorem cannot apply."
+  },
+  "planned_counting_boundary": {
+    "cases": 31,
+    "independent_numerical_cases": 20,
+    "contract_cases": 11,
+    "returns_if_complete": 20,
+    "refusals_if_complete": 10,
+    "injected_runtime_errors_if_complete": 1,
+    "explicit_primary_api_attempts_if_complete": {
+      "parse_model": 32,
+      "solve_model": 22,
+      "encoding_readback": 3,
+      "model_error_readback": 2,
+      "fixed_decision_window": 2
+    },
+    "actual_report": "Every actual primitive attempt/completion, linear-system/basis start, explicit API attempt, oracle count, comparison/failure and whole-process wall/CPU/RSS is retained. Planned counts never substitute actual results.",
+    "limits": "GCD internals/integer instructions/allocation and Python container/control costs are not individually counted. Nested evaluate_policy calls are not separately instrumented; solve_square starts are counted. These are not exact per-request CPU certificates."
+  },
+  "ordering_and_failure": {
+    "primary_first": "Freeze cases; preserve each primary record before classifying it. Seal all31, re-read originals and source identities, then import oracle.",
+    "no_feedback": "No primary proposal/tie/budget/error bound can read oracle outputs; references never repair candidates.",
+    "intentional_error": "Only the exact RuntimeError object injected for case28 is accepted as that control. Every other exception is retained and stops without reference/retry.",
+    "partial": "Retain Budget.provisional and all available intermediate readbacks. A partial feasible point lacking final dual/policy checks never gets optimum/adoption/resource qualification.",
+    "deadline_controls": "26/27 use explicit synthetic monotone clocks to stimulate original Budget deadline without sleeps or reset. Real study deadline/work cap remain; no measured timeout-event claim.",
+    "no_retry": "Exclusive output directory and create-only files; no automatic rerun/resume/replacement/larger cap. Not a global at-most-once guarantee across other directories; root owns unique launch.",
+    "failure": "Unexpected or wrong-refusal outcome is persisted first. Failure retains phase and originals. Actual filesystem preservation errors go to stderr; never fabricate success.",
+    "final_gate": "RESULTS is computed_pending_final_receipt. Only EXECUTION_RECEIPT can mark completion after checks and original deadline. Outer supervisor separately establishes termination/resource enforcement."
+  },
+  "preflight_failure_capture": "Source/status/rlimit gates may refuse before OutputStore exists. The independently reviewed outer EXECUTE must retain original stdout/stderr/exit for those zero-science failures.",
+  "timing_scope": "Case timing covers computation and in-memory outcome preparation, excluding its JSON write. Execution receipt observes whole-process usage through receipt preparation; outer supervisor must retain final I/O, exit and any termination. Peak RSS is a process high-water observation, not per-case incremental memory or request attribution.",
+  "case_roster": [
+    {
+      "id": "01_budget",
+      "type": "numeric",
+      "b": "0"
+    },
+    {
+      "id": "02_budget",
+      "type": "numeric",
+      "b": "1/10"
+    },
+    {
+      "id": "03_budget",
+      "type": "numeric",
+      "b": "1/5"
+    },
+    {
+      "id": "04_budget",
+      "type": "numeric",
+      "b": "1/4"
+    },
+    {
+      "id": "05_budget",
+      "type": "numeric",
+      "b": "1/3"
+    },
+    {
+      "id": "06_budget",
+      "type": "numeric",
+      "b": "5/13"
+    },
+    {
+      "id": "07_budget",
+      "type": "numeric",
+      "b": "1/2"
+    },
+    {
+      "id": "08_two_resources",
+      "type": "numeric",
+      "positive_support": 4
+    },
+    {
+      "id": "09_encoding",
+      "type": "numeric",
+      "Q": 8
+    },
+    {
+      "id": "10_encoding",
+      "type": "numeric",
+      "Q": 16
+    },
+    {
+      "id": "11_encoding",
+      "type": "numeric",
+      "Q": 4294967296
+    },
+    {
+      "id": "12_model_error_margin",
+      "type": "numeric"
+    },
+    {
+      "id": "13_finite_window",
+      "type": "numeric",
+      "N": 1,
+      "initial": [
+        "1/3",
+        "2/3"
+      ],
+      "ratio_anchor": "78/41"
+    },
+    {
+      "id": "14_finite_window",
+      "type": "numeric",
+      "N": 8,
+      "initial": [
+        "1/3",
+        "2/3"
+      ]
+    },
+    {
+      "id": "15_base",
+      "type": "numeric"
+    },
+    {
+      "id": "16_useful_growth",
+      "type": "numeric"
+    },
+    {
+      "id": "17_neutral_growth",
+      "type": "numeric"
+    },
+    {
+      "id": "18_forced_overhead",
+      "type": "numeric"
+    },
+    {
+      "id": "19_bad_transition",
+      "type": "contract",
+      "expected": "TRANSITION"
+    },
+    {
+      "id": "20_zero_time",
+      "type": "contract",
+      "expected": "MODEL_RANGE"
+    },
+    {
+      "id": "21_empty_actions",
+      "type": "contract",
+      "expected": "MODEL_SIZE"
+    },
+    {
+      "id": "22_closed_class",
+      "type": "contract",
+      "expected": "RETURN_POTENTIAL"
+    },
+    {
+      "id": "23_float_input",
+      "type": "contract",
+      "expected": "INPUT_ENCODING"
+    },
+    {
+      "id": "24_noncanonical",
+      "type": "contract",
+      "expected": "INPUT_ENCODING"
+    },
+    {
+      "id": "25_zero_work",
+      "type": "contract",
+      "expected": "WORK_LIMIT"
+    },
+    {
+      "id": "26_zero_deadline",
+      "type": "contract",
+      "expected": "DEADLINE"
+    },
+    {
+      "id": "27_provisional_deadline",
+      "type": "contract",
+      "expected": "DEADLINE",
+      "provisional_preserved": true
+    },
+    {
+      "id": "28_injected_runtime_error",
+      "type": "contract",
+      "expected": "exact injected exception object",
+      "provisional_preserved": true
+    },
+    {
+      "id": "29_single_state_infeasible",
+      "type": "numeric",
+      "expected": "infeasible"
+    },
+    {
+      "id": "30_single_state_constant",
+      "type": "numeric",
+      "rate": "3"
+    },
+    {
+      "id": "31_duplicate_action",
+      "type": "contract",
+      "expected": "COLUMN_SCHEMA"
+    }
+  ],
+  "source_review": {
+    "parent_bundle_git_blob": "46cb1a40e43589b658ecafcd44261076fe0dc7d9",
+    "parent_version": "candidate002-source-review01",
+    "numerical_source_changes": 0,
+    "case_input_changes": 0,
+    "reference_algorithm_changes": 0,
+    "root_full_source_read": true,
+    "outer_additions": [
+      "EXECUTE.py",
+      "CHILD.py"
+    ],
+    "acceptance_addition": "Outer requires successful process termination, complete original driver receipt, all source bytes unchanged, and child wall <=20 seconds; hard outer cancellation remains30 seconds. This is stricter than merely observing a written driver receipt."
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "group": 1,
+  "name": "control_01_direct_vs_independent_kkt",
+  "passed": true,
+  "assertions": 16,
+  "details": [
+    {
+      "name": "two_cell",
+      "A": [
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      ],
+      "b": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ],
+      "U": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      ],
+      "C": [
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ]
+      ],
+      "r": [
+        {
+          "numerator": "1",
+          "denominator": "1"
+        }
+      ],
+      "lambda": {
+        "numerator": "1",
+        "denominator": "4"
+      },
+      "q": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "candidate": {
+        "x0": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "sensitivity": [
+          [
+            {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          ],
+          [
+            {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ]
+        ],
+        "Z": [
+          [
+            {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ]
+        ],
+        "e": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        "H": [
+          [
+            {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ]
+        ],
+        "h": [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        "delta": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        "x": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        "objective": {
+          "numerator": "1",
+          "denominator": "4"
+        }
+      },
+      "independent_kkt": {
+        "x": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        "delta": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        "multiplier": [
+          {
+            "numerator": "1",
+            "denominator": "4"
+          },
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ]
+      },
+      "adjoint": [
+        {
+          "numerator": "-1",
+          "denominator": "4"
+        },
+        {
+          "numerator": "-1",
+          "denominator": "2"
+        }
+      ]
+    },
+    {
+      "name": "signed_three_cell",
+      "A": [
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "4"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "4"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "4"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ]
+      ],
+      "b": [
+        {
+          "numerator": "1",
+          "denominator": "8"
+        },
+        {
+          "numerator": "-1",
+          "denominator": "8"
+        },
+        {
+          "numerator": "1",
+          "denominator": "16"
+        }
+      ],
+      "U": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "2"
+          }
+        ]
+      ],
+      "C": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ]
+      ],
+      "r": [
+        {
+          "numerator": "3",
+          "denominator": "4"
+        },
+        {
+          "numerator": "-1",
+          "denominator": "2"
+        }
+      ],
+      "lambda": {
+        "numerator": "1",
+        "denominator": "3"
+      },
+      "q": {
+        "numerator": "1",
+        "denominator": "4"
+      },
+      "candidate": {
+        "x0": [
+          {
+            "numerator": "23",
+            "denominator": "260"
+          },
+          {
+            "numerator": "-19",
+            "denominator": "130"
+          },
+          {
+            "numerator": "11",
+            "denominator": "130"
+          }
+        ],
+        "sensitivity": [
+          [
+            {
+              "numerator": "62",
+              "denominator": "65"
+            },
+            {
+              "numerator": "18",
+              "denominator": "65"
+            }
+          ],
+          [
+            {
+              "numerator": "-12",
+              "denominator": "65"
+            },
+            {
+              "numerator": "72",
+              "denominator": "65"
+            }
+          ],
+          [
+            {
+              "numerator": "48",
+              "denominator": "65"
+            },
+            {
+              "numerator": "-28",
+              "denominator": "65"
+            }
+          ]
+        ],
+        "Z": [
+          [
+            {
+              "numerator": "86",
+              "denominator": "65"
+            },
+            {
+              "numerator": "4",
+              "denominator": "65"
+            }
+          ],
+          [
+            {
+              "numerator": "36",
+              "denominator": "65"
+            },
+            {
+              "numerator": "44",
+              "denominator": "65"
+            }
+          ]
+        ],
+        "e": [
+          {
+            "numerator": "161",
+            "denominator": "260"
+          },
+          {
+            "numerator": "-57",
+            "denominator": "130"
+          }
+        ],
+        "H": [
+          [
+            {
+              "numerator": "30301",
+              "denominator": "12675"
+            },
+            {
+              "numerator": "1928",
+              "denominator": "4225"
+            }
+          ],
+          [
+            {
+              "numerator": "1928",
+              "denominator": "4225"
+            },
+            {
+              "numerator": "10081",
+              "denominator": "12675"
+            }
+          ]
+        ],
+        "h": [
+          {
+            "numerator": "4871",
+            "denominator": "8450"
+          },
+          {
+            "numerator": "-1093",
+            "denominator": "4225"
+          }
+        ],
+        "delta": [
+          {
+            "numerator": "43845",
+            "denominator": "128762"
+          },
+          {
+            "numerator": "-33519",
+            "denominator": "64381"
+          }
+        ],
+        "x": [
+          {
+            "numerator": "69295",
+            "denominator": "257524"
+          },
+          {
+            "numerator": "-101171",
+            "denominator": "128762"
+          },
+          {
+            "numerator": "72151",
+            "denominator": "128762"
+          }
+        ],
+        "objective": {
+          "numerator": "252085",
+          "denominator": "2060192"
+        }
+      },
+      "independent_kkt": {
+        "x": [
+          {
+            "numerator": "69295",
+            "denominator": "257524"
+          },
+          {
+            "numerator": "-101171",
+            "denominator": "128762"
+          },
+          {
+            "numerator": "72151",
+            "denominator": "128762"
+          }
+        ],
+        "delta": [
+          {
+            "numerator": "43845",
+            "denominator": "128762"
+          },
+          {
+            "numerator": "-33519",
+            "denominator": "64381"
+          }
+        ],
+        "multiplier": [
+          {
+            "numerator": "11052",
+            "denominator": "64381"
+          },
+          {
+            "numerator": "-29835",
+            "denominator": "128762"
+          },
+          {
+            "numerator": "-7489",
+            "denominator": "64381"
+          }
+        ]
+      },
+      "adjoint": [
+        {
+          "numerator": "-11052",
+          "denominator": "64381"
+        },
+        {
+          "numerator": "29835",
+          "denominator": "128762"
+        },
+        {
+          "numerator": "7489",
+          "denominator": "64381"
+        }
+      ]
+    }
+  ],
+  "cpu_ns": 1302484,
+  "wall_ns": 1740604,
+  "actual_counts": {
+    "affine_operator_evaluations": 2,
+    "state_coordinates_updated": 5,
+    "neumann_rounds": 0,
+    "quantized_affine_rounds": 0,
+    "synthetic_nonzero_edge_scalar_contributions": 0,
+    "matrix_vector_products": 20,
+    "linear_system_calls_total": 11,
+    "state_equation_solves": 2,
+    "sensitivity_column_solves": 3,
+    "ridge_normal_solves": 2,
+    "adjoint_equation_solves": 2,
+    "reference_kkt_solves": 2,
+    "nonlinear_operator_evaluations": 0,
+    "bound_iterations": 0
+  }
+}

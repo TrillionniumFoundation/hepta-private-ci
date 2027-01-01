@@ -1,0 +1,422 @@
+{
+  "schema": "chain-c32-retained-observer24-evidence-v1",
+  "baseline": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "source_revision": "002-public-type-reexports",
+  "job_id": "1a2cf03820a-13a23-626d",
+  "request_digest": "7175192e204a1f48a078e42e28432571d6a2366f62a2f667cc040f914235b729",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "import os,json,pathlib,subprocess,hashlib,time,re,signal,sys\nroot=pathlib.Path(\"/home/qian-qi/work/chain-runtime-cost-c32-ed6d\");repo=root/\"repo\";out=root/\"evidence/shared-observer-regression-revision002-attempt001\";out.mkdir(exist_ok=False)\nplan=json.loads(sys.stdin.read());(out/\"FROZEN_PLAN.json\").write_text(json.dumps(plan,indent=2)+\"\\n\")\nenv={**os.environ,\"GIT_NO_LAZY_FETCH\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"PATH\":\"/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin\",\"RUSTUP_TOOLCHAIN\":\"1.95.0\",\"CARGO_TARGET_DIR\":str(root/\"target\"),\"CARGO_BUILD_JOBS\":\"2\",\"CARGO_NET_OFFLINE\":\"true\",\"CARGO_TERM_COLOR\":\"never\"}\nreceipt={\"schema\":\"chain-c32-retained-regression-execution-v1\",\"base\":plan[\"base\"],\"source_revision\":plan[\"source_revision\"],\"source\":plan[\"source\"],\"commands\":[],\"groups\":[],\"scientific_pressure_or_cryptanalysis_runs\":0,\"unfiltered_harness_runs\":0}\ndef save():(out/\"RECEIPT.json\").write_text(json.dumps(receipt,indent=2)+\"\\n\")\ndef check():\n for f in plan[\"source\"]:assert hashlib.sha256((repo/f[\"path\"]).read_bytes()).hexdigest()==f[\"sha256\"],f[\"path\"]\ndef run(name,args,timeout=120):\n t=time.monotonic_ns();timed=False\n with (out/(name+\".stdout\")).open(\"wb\") as so,(out/(name+\".stderr\")).open(\"wb\") as se:\n  p=subprocess.Popen(args,cwd=repo,env=env,stdout=so,stderr=se,start_new_session=True)\n  try:code=p.wait(timeout=timeout)\n  except subprocess.TimeoutExpired:\n   timed=True;os.killpg(p.pid,signal.SIGKILL);code=p.wait()\n a=(out/(name+\".stdout\")).read_bytes();b=(out/(name+\".stderr\")).read_bytes()\n row={\"name\":name,\"argv\":args,\"exit\":code,\"timed_out\":timed,\"wall_ns\":time.monotonic_ns()-t,\"stdout_bytes\":len(a),\"stderr_bytes\":len(b),\"stdout_sha256\":hashlib.sha256(a).hexdigest(),\"stderr_sha256\":hashlib.sha256(b).hexdigest()}\n receipt[\"commands\"].append(row);save();print(json.dumps(row),flush=True)\n if code or timed:raise RuntimeError(name+\" failed; original logs retained\")\n return a\ntry:\n check();save()\n assert run(\"head\",[\"git\",\"rev-parse\",\"HEAD\"]).decode().strip()==plan[\"base\"]\n run(\"preflight\",[\"bash\",\"scripts/project-preflight.sh\",\"--dev\"])\n lock=repo/\"trillionnium/Cargo.lock\";lockhash=hashlib.sha256(lock.read_bytes()).hexdigest()\n for g in plan[\"groups\"]:\n  cmd=[\"/home/qian-qi/.cargo/bin/rustup\",\"run\",\"1.95.0\",\"cargo\",\"test\",\"--manifest-path\",\"trillionnium/Cargo.toml\",\"--locked\",\"--offline\",\"-p\",\"trnm-pon-node\",\"--lib\",g[\"filter\"]]\n  lines=run(\"list-\"+g[\"name\"],cmd+[\"--\",\"--list\",\"--format\",\"terse\"]).decode().splitlines()\n  methods=[x[:-6] for x in lines if x.endswith(\": test\")]\n  assert len(methods)==len(g[\"methods\"]) and {x.rsplit(\"::\",1)[-1] for x in methods}==set(g[\"methods\"])\n  record={\"name\":g[\"name\"],\"selected_methods\":methods,\"execution_started\":True};receipt[\"groups\"].append(record);save()\n  raw=run(\"test-\"+g[\"name\"],cmd+[\"--\",\"--nocapture\"])\n  result=re.search(rb\"test result: ok\\. ([0-9]+) passed; ([0-9]+) failed; ([0-9]+) ignored;\",raw)\n  assert result and tuple(map(int,result.groups()))==(len(g[\"methods\"]),0,0)\n  record.update(passed=len(g[\"methods\"]),failed=0,ignored=0);save()\n check();assert hashlib.sha256(lock.read_bytes()).hexdigest()==lockhash\n receipt.update(result=\"RETAINED_24_METHODS_PASS\",source_unchanged=True,lock_unchanged=True,full_publication_qualification=False);save();print(json.dumps(receipt),flush=True)\nexcept Exception as e:\n receipt.update(result=\"FAILED_FIRST_OBSERVATION_RETAINED\",error=repr(e));save();print(json.dumps(receipt),flush=True);raise\n"
+    ],
+    "cwd": "/home/qian-qi",
+    "stdin": "{\"schema\":\"chain-c32-shared-observer-regression-plan-v1\",\"base\":\"720d318ed183b0fd8cc5da7d19731a9f8021a954\",\"source_revision\":\"002-public-type-reexports\",\"source\":[{\"path\":\"trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs\",\"bytes\":27912,\"sha256\":\"8a1bf8266ad6848376c5828d0a3dd8a238ddd5a4f76730a886b1c84521e4fac8\",\"git_blob\":\"2fb9d04fcdc55424241fb26d4653ca1ec8d9788e\"},{\"path\":\"trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs\",\"bytes\":38313,\"sha256\":\"c451e13fd0cc2835e06b0e3e00c729dba7ccbf41d8d41317089ca0218cf5570d\",\"git_blob\":\"988e0a62004560c8dc410c27dd898ab644ef89e1\"},{\"path\":\"trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs\",\"bytes\":38285,\"sha256\":\"02c1c6d424075bbb4b1e94757dc858892a653176a145959f4ddafb40c603f660\",\"git_blob\":\"9d634ebf93284c05f8bcd2c5a88261311736d4ca\"},{\"path\":\"trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs\",\"bytes\":13753,\"sha256\":\"eec048ee0b0502e618167292fdf1251ce3033d5bee86a8f01a273ce877e68830\",\"git_blob\":\"15e12a6e6694cf0469c1db1c2014074a2e0ab51d\"},{\"path\":\"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs\",\"bytes\":80725,\"sha256\":\"bd11e53bbd47b47cfe7c560570f215581c765188350bb0c8da7f90e59b936ac4\",\"git_blob\":\"af362c380409fbd5922a5bf823272d0c7f8ddc21\"},{\"path\":\"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs\",\"bytes\":18226,\"sha256\":\"5cd5c3c8c664b1f894ebe46b24815e7fb4987198f22c3819cf702407726ec457\",\"git_blob\":\"1f8101a37b284c1c2cc7e10d1645262ba51aabe2\"},{\"path\":\"trillionnium/crates/trnm-pon-node/src/ingress.rs\",\"bytes\":224162,\"sha256\":\"074e5f76b63e0df2922fdeed5b8a770833cb604026489938fb40b32c93a81ea0\",\"git_blob\":\"05007ffaa38d9d188039e94bb182250e0f4ff36c\"}],\"groups\":[{\"name\":\"original_observer_tests\",\"filter\":\"ingress::history_import::observation::tests::\",\"methods\":[\"host_checkpoints_follow_existing_native_spans_without_new_callbacks\",\"checkpoint_attribution_keeps_errors_unwind_and_missing_clocks\",\"unattributed_and_ambiguous_contexts_never_guess_or_change_original_action\",\"worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu\",\"host_aggregate_retains_returns_unwind_and_unentered_unknowns\",\"host_capture_contention_never_changes_original_error_or_calls_action_twice\",\"a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns\"]},{\"name\":\"original_kernel_sampler_tests\",\"filter\":\"ingress::history_import::kernel_cpu_observation::tests::\",\"methods\":[\"cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys\",\"cpu_stat_accepts_the_observed_linux_core_sched_field\",\"cpu_stat_rejects_unknown_or_malformed_dotted_field_names\",\"cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals\",\"every_missing_or_duplicate_required_counter_refuses_observation\",\"signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected\",\"complete_text_limit_is_exact_and_never_truncates_into_valid_input\",\"group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants\",\"any_required_counter_rewind_or_reset_refuses_the_delta\",\"changed_boot_inode_ownership_path_or_limits_never_qualify\",\"missing_reversed_or_overlapping_sample_clocks_never_zero_fill\",\"missing_failed_or_unfinished_captures_remain_unqualified\",\"failed_native_action_can_have_valid_group_counters_without_service_authority\",\"unbound_sampling_keeps_the_original_error_and_never_retries_an_action\",\"default_history_observer_has_no_kernel_sidecar_or_serialized_extension\",\"live_native_snapshot_is_explicitly_unqualified_without_changing_its_action\",\"diagnostic_contention_and_reuse_never_replace_prior_data_or_results\"]}],\"expected_methods\":24,\"purpose\":\"Retained ordinary shared observer/sampler functional regressions; no pressure or cryptographic analysis.\",\"maximum_group_executions\":2,\"automatic_retry\":false,\"unfiltered_harness_execution\":false}",
+    "idempotency_key": "chain-c32-revision002-retained-observer24-ed6d-20270101-v1",
+    "timeout_seconds": 300,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "nice": 5
+  },
+  "authoritative_status": {
+    "at_unix_ms": 1798769444172,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2cf03820a-13a23-626d",
+    "launch_nonce": "7837ae8daebab0899b3f948ab46f13e3",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 11139,
+        "stored": 11139
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "receipt": {
+    "schema": "chain-c32-retained-regression-execution-v1",
+    "base": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+    "source_revision": "002-public-type-reexports",
+    "source": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+        "bytes": 27912,
+        "sha256": "8a1bf8266ad6848376c5828d0a3dd8a238ddd5a4f76730a886b1c84521e4fac8",
+        "git_blob": "2fb9d04fcdc55424241fb26d4653ca1ec8d9788e"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs",
+        "bytes": 38313,
+        "sha256": "c451e13fd0cc2835e06b0e3e00c729dba7ccbf41d8d41317089ca0218cf5570d",
+        "git_blob": "988e0a62004560c8dc410c27dd898ab644ef89e1"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
+        "bytes": 38285,
+        "sha256": "02c1c6d424075bbb4b1e94757dc858892a653176a145959f4ddafb40c603f660",
+        "git_blob": "9d634ebf93284c05f8bcd2c5a88261311736d4ca"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs",
+        "bytes": 13753,
+        "sha256": "eec048ee0b0502e618167292fdf1251ce3033d5bee86a8f01a273ce877e68830",
+        "git_blob": "15e12a6e6694cf0469c1db1c2014074a2e0ab51d"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
+        "bytes": 80725,
+        "sha256": "bd11e53bbd47b47cfe7c560570f215581c765188350bb0c8da7f90e59b936ac4",
+        "git_blob": "af362c380409fbd5922a5bf823272d0c7f8ddc21"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs",
+        "bytes": 18226,
+        "sha256": "5cd5c3c8c664b1f894ebe46b24815e7fb4987198f22c3819cf702407726ec457",
+        "git_blob": "1f8101a37b284c1c2cc7e10d1645262ba51aabe2"
+      },
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "bytes": 224162,
+        "sha256": "074e5f76b63e0df2922fdeed5b8a770833cb604026489938fb40b32c93a81ea0",
+        "git_blob": "05007ffaa38d9d188039e94bb182250e0f4ff36c"
+      }
+    ],
+    "commands": [
+      {
+        "name": "head",
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "wall_ns": 1459888,
+        "stdout_bytes": 41,
+        "stderr_bytes": 0,
+        "stdout_sha256": "b718f36671e22562d997335e1d7467c276a27de6109f654c5b477ce86a5c29ad",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "preflight",
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--dev"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "wall_ns": 63675713,
+        "stdout_bytes": 162,
+        "stderr_bytes": 0,
+        "stdout_sha256": "800ae5e4191e3fca33411b377ffa50aba426449cc60b0b0e7931b96ed53c8a40",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "list-original_observer_tests",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "run",
+          "1.95.0",
+          "cargo",
+          "test",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "ingress::history_import::observation::tests::",
+          "--",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "wall_ns": 114107502,
+        "stdout_bytes": 836,
+        "stderr_bytes": 205,
+        "stdout_sha256": "9d9acba11f4f07b71c39584d0160aece4bd1324d67f3561f46b3cf58a1449237",
+        "stderr_sha256": "43d58f78799d1d4bc43e20baa2e9cb1a435854eec90e067d74d367e376ecdb06"
+      },
+      {
+        "name": "test-original_observer_tests",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "run",
+          "1.95.0",
+          "cargo",
+          "test",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "ingress::history_import::observation::tests::",
+          "--",
+          "--nocapture"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "wall_ns": 64084720,
+        "stdout_bytes": 994,
+        "stderr_bytes": 757,
+        "stdout_sha256": "ae89c52252a81caf30a5c6e1b9ca8a35fe1708deeff4d3ef096ad276af8d2b55",
+        "stderr_sha256": "f1c174b38284e33d4d2af009a222afcf26c16c8ae175dd1b06270e6451fba2e1"
+      },
+      {
+        "name": "list-original_kernel_sampler_tests",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "run",
+          "1.95.0",
+          "cargo",
+          "test",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "ingress::history_import::kernel_cpu_observation::tests::",
+          "--",
+          "--list",
+          "--format",
+          "terse"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "wall_ns": 63710384,
+        "stdout_bytes": 2161,
+        "stderr_bytes": 205,
+        "stdout_sha256": "30cae6359cd3983cd071f8fa0aeeb6273accd2518821985c0fef24b180cfbda6",
+        "stderr_sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582"
+      },
+      {
+        "name": "test-original_kernel_sampler_tests",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/rustup",
+          "run",
+          "1.95.0",
+          "cargo",
+          "test",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "ingress::history_import::kernel_cpu_observation::tests::",
+          "--",
+          "--nocapture"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "wall_ns": 63764629,
+        "stdout_bytes": 2381,
+        "stderr_bytes": 205,
+        "stdout_sha256": "9fa7dc4e022e8861b74d970574e2bdd5e31b3fe5077528966efb1ca828a8af88",
+        "stderr_sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582"
+      }
+    ],
+    "groups": [
+      {
+        "name": "original_observer_tests",
+        "selected_methods": [
+          "ingress::history_import::observation::tests::a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns",
+          "ingress::history_import::observation::tests::checkpoint_attribution_keeps_errors_unwind_and_missing_clocks",
+          "ingress::history_import::observation::tests::host_aggregate_retains_returns_unwind_and_unentered_unknowns",
+          "ingress::history_import::observation::tests::host_capture_contention_never_changes_original_error_or_calls_action_twice",
+          "ingress::history_import::observation::tests::host_checkpoints_follow_existing_native_spans_without_new_callbacks",
+          "ingress::history_import::observation::tests::unattributed_and_ambiguous_contexts_never_guess_or_change_original_action",
+          "ingress::history_import::observation::tests::worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu"
+        ],
+        "execution_started": true,
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "name": "original_kernel_sampler_tests",
+        "selected_methods": [
+          "ingress::history_import::kernel_cpu_observation::tests::any_required_counter_rewind_or_reset_refuses_the_delta",
+          "ingress::history_import::kernel_cpu_observation::tests::changed_boot_inode_ownership_path_or_limits_never_qualify",
+          "ingress::history_import::kernel_cpu_observation::tests::complete_text_limit_is_exact_and_never_truncates_into_valid_input",
+          "ingress::history_import::kernel_cpu_observation::tests::cpu_stat_accepts_the_observed_linux_core_sched_field",
+          "ingress::history_import::kernel_cpu_observation::tests::cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals",
+          "ingress::history_import::kernel_cpu_observation::tests::cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys",
+          "ingress::history_import::kernel_cpu_observation::tests::cpu_stat_rejects_unknown_or_malformed_dotted_field_names",
+          "ingress::history_import::kernel_cpu_observation::tests::default_history_observer_has_no_kernel_sidecar_or_serialized_extension",
+          "ingress::history_import::kernel_cpu_observation::tests::diagnostic_contention_and_reuse_never_replace_prior_data_or_results",
+          "ingress::history_import::kernel_cpu_observation::tests::every_missing_or_duplicate_required_counter_refuses_observation",
+          "ingress::history_import::kernel_cpu_observation::tests::failed_native_action_can_have_valid_group_counters_without_service_authority",
+          "ingress::history_import::kernel_cpu_observation::tests::group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants",
+          "ingress::history_import::kernel_cpu_observation::tests::live_native_snapshot_is_explicitly_unqualified_without_changing_its_action",
+          "ingress::history_import::kernel_cpu_observation::tests::missing_failed_or_unfinished_captures_remain_unqualified",
+          "ingress::history_import::kernel_cpu_observation::tests::missing_reversed_or_overlapping_sample_clocks_never_zero_fill",
+          "ingress::history_import::kernel_cpu_observation::tests::signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected",
+          "ingress::history_import::kernel_cpu_observation::tests::unbound_sampling_keeps_the_original_error_and_never_retries_an_action"
+        ],
+        "execution_started": true,
+        "passed": 17,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "scientific_pressure_or_cryptanalysis_runs": 0,
+    "unfiltered_harness_runs": 0,
+    "result": "RETAINED_24_METHODS_PASS",
+    "source_unchanged": true,
+    "lock_unchanged": true,
+    "full_publication_qualification": false
+  },
+  "raw_files": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/FROZEN_PLAN.json",
+      "sha256": "9b26c17ace4a3ac6982ab5db4512b5aee2a41adbebd13ed69d9f48d1628581fe",
+      "size": 4484,
+      "text": "{\n  \"schema\": \"chain-c32-shared-observer-regression-plan-v1\",\n  \"base\": \"720d318ed183b0fd8cc5da7d19731a9f8021a954\",\n  \"source_revision\": \"002-public-type-reexports\",\n  \"source\": [\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs\",\n      \"bytes\": 27912,\n      \"sha256\": \"8a1bf8266ad6848376c5828d0a3dd8a238ddd5a4f76730a886b1c84521e4fac8\",\n      \"git_blob\": \"2fb9d04fcdc55424241fb26d4653ca1ec8d9788e\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs\",\n      \"bytes\": 38313,\n      \"sha256\": \"c451e13fd0cc2835e06b0e3e00c729dba7ccbf41d8d41317089ca0218cf5570d\",\n      \"git_blob\": \"988e0a62004560c8dc410c27dd898ab644ef89e1\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs\",\n      \"bytes\": 38285,\n      \"sha256\": \"02c1c6d424075bbb4b1e94757dc858892a653176a145959f4ddafb40c603f660\",\n      \"git_blob\": \"9d634ebf93284c05f8bcd2c5a88261311736d4ca\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs\",\n      \"bytes\": 13753,\n      \"sha256\": \"eec048ee0b0502e618167292fdf1251ce3033d5bee86a8f01a273ce877e68830\",\n      \"git_blob\": \"15e12a6e6694cf0469c1db1c2014074a2e0ab51d\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs\",\n      \"bytes\": 80725,\n      \"sha256\": \"bd11e53bbd47b47cfe7c560570f215581c765188350bb0c8da7f90e59b936ac4\",\n      \"git_blob\": \"af362c380409fbd5922a5bf823272d0c7f8ddc21\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs\",\n      \"bytes\": 18226,\n      \"sha256\": \"5cd5c3c8c664b1f894ebe46b24815e7fb4987198f22c3819cf702407726ec457\",\n      \"git_blob\": \"1f8101a37b284c1c2cc7e10d1645262ba51aabe2\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress.rs\",\n      \"bytes\": 224162,\n      \"sha256\": \"074e5f76b63e0df2922fdeed5b8a770833cb604026489938fb40b32c93a81ea0\",\n      \"git_blob\": \"05007ffaa38d9d188039e94bb182250e0f4ff36c\"\n    }\n  ],\n  \"groups\": [\n    {\n      \"name\": \"original_observer_tests\",\n      \"filter\": \"ingress::history_import::observation::tests::\",\n      \"methods\": [\n        \"host_checkpoints_follow_existing_native_spans_without_new_callbacks\",\n        \"checkpoint_attribution_keeps_errors_unwind_and_missing_clocks\",\n        \"unattributed_and_ambiguous_contexts_never_guess_or_change_original_action\",\n        \"worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu\",\n        \"host_aggregate_retains_returns_unwind_and_unentered_unknowns\",\n        \"host_capture_contention_never_changes_original_error_or_calls_action_twice\",\n        \"a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns\"\n      ]\n    },\n    {\n      \"name\": \"original_kernel_sampler_tests\",\n      \"filter\": \"ingress::history_import::kernel_cpu_observation::tests::\",\n      \"methods\": [\n        \"cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys\",\n        \"cpu_stat_accepts_the_observed_linux_core_sched_field\",\n        \"cpu_stat_rejects_unknown_or_malformed_dotted_field_names\",\n        \"cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals\",\n        \"every_missing_or_duplicate_required_counter_refuses_observation\",\n        \"signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected\",\n        \"complete_text_limit_is_exact_and_never_truncates_into_valid_input\",\n        \"group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants\",\n        \"any_required_counter_rewind_or_reset_refuses_the_delta\",\n        \"changed_boot_inode_ownership_path_or_limits_never_qualify\",\n        \"missing_reversed_or_overlapping_sample_clocks_never_zero_fill\",\n        \"missing_failed_or_unfinished_captures_remain_unqualified\",\n        \"failed_native_action_can_have_valid_group_counters_without_service_authority\",\n        \"unbound_sampling_keeps_the_original_error_and_never_retries_an_action\",\n        \"default_history_observer_has_no_kernel_sidecar_or_serialized_extension\",\n        \"live_native_snapshot_is_explicitly_unqualified_without_changing_its_action\",\n        \"diagnostic_contention_and_reuse_never_replace_prior_data_or_results\"\n      ]\n    }\n  ],\n  \"expected_methods\": 24,\n  \"purpose\": \"Retained ordinary shared observer/sampler functional regressions; no pressure or cryptographic analysis.\",\n  \"maximum_group_executions\": 2,\n  \"automatic_retry\": false,\n  \"unfiltered_harness_execution\": false\n}\n",
+      "version": "66306:32656287:4484:1798769443787073529:1798769443787073529"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/RECEIPT.json",
+      "sha256": "0f2f387a0b5a45066a79240f82a275daa54d14d673bdbf01f6a1ad7395b51e5b",
+      "size": 9752,
+      "text": "{\n  \"schema\": \"chain-c32-retained-regression-execution-v1\",\n  \"base\": \"720d318ed183b0fd8cc5da7d19731a9f8021a954\",\n  \"source_revision\": \"002-public-type-reexports\",\n  \"source\": [\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs\",\n      \"bytes\": 27912,\n      \"sha256\": \"8a1bf8266ad6848376c5828d0a3dd8a238ddd5a4f76730a886b1c84521e4fac8\",\n      \"git_blob\": \"2fb9d04fcdc55424241fb26d4653ca1ec8d9788e\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs\",\n      \"bytes\": 38313,\n      \"sha256\": \"c451e13fd0cc2835e06b0e3e00c729dba7ccbf41d8d41317089ca0218cf5570d\",\n      \"git_blob\": \"988e0a62004560c8dc410c27dd898ab644ef89e1\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs\",\n      \"bytes\": 38285,\n      \"sha256\": \"02c1c6d424075bbb4b1e94757dc858892a653176a145959f4ddafb40c603f660\",\n      \"git_blob\": \"9d634ebf93284c05f8bcd2c5a88261311736d4ca\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs\",\n      \"bytes\": 13753,\n      \"sha256\": \"eec048ee0b0502e618167292fdf1251ce3033d5bee86a8f01a273ce877e68830\",\n      \"git_blob\": \"15e12a6e6694cf0469c1db1c2014074a2e0ab51d\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs\",\n      \"bytes\": 80725,\n      \"sha256\": \"bd11e53bbd47b47cfe7c560570f215581c765188350bb0c8da7f90e59b936ac4\",\n      \"git_blob\": \"af362c380409fbd5922a5bf823272d0c7f8ddc21\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs\",\n      \"bytes\": 18226,\n      \"sha256\": \"5cd5c3c8c664b1f894ebe46b24815e7fb4987198f22c3819cf702407726ec457\",\n      \"git_blob\": \"1f8101a37b284c1c2cc7e10d1645262ba51aabe2\"\n    },\n    {\n      \"path\": \"trillionnium/crates/trnm-pon-node/src/ingress.rs\",\n      \"bytes\": 224162,\n      \"sha256\": \"074e5f76b63e0df2922fdeed5b8a770833cb604026489938fb40b32c93a81ea0\",\n      \"git_blob\": \"05007ffaa38d9d188039e94bb182250e0f4ff36c\"\n    }\n  ],\n  \"commands\": [\n    {\n      \"name\": \"head\",\n      \"argv\": [\n        \"git\",\n        \"rev-parse\",\n        \"HEAD\"\n      ],\n      \"exit\": 0,\n      \"timed_out\": false,\n      \"wall_ns\": 1459888,\n      \"stdout_bytes\": 41,\n      \"stderr_bytes\": 0,\n      \"stdout_sha256\": \"b718f36671e22562d997335e1d7467c276a27de6109f654c5b477ce86a5c29ad\",\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    {\n      \"name\": \"preflight\",\n      \"argv\": [\n        \"bash\",\n        \"scripts/project-preflight.sh\",\n        \"--dev\"\n      ],\n      \"exit\": 0,\n      \"timed_out\": false,\n      \"wall_ns\": 63675713,\n      \"stdout_bytes\": 162,\n      \"stderr_bytes\": 0,\n      \"stdout_sha256\": \"800ae5e4191e3fca33411b377ffa50aba426449cc60b0b0e7931b96ed53c8a40\",\n      \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    {\n      \"name\": \"list-original_observer_tests\",\n      \"argv\": [\n        \"/home/qian-qi/.cargo/bin/rustup\",\n        \"run\",\n        \"1.95.0\",\n        \"cargo\",\n        \"test\",\n        \"--manifest-path\",\n        \"trillionnium/Cargo.toml\",\n        \"--locked\",\n        \"--offline\",\n        \"-p\",\n        \"trnm-pon-node\",\n        \"--lib\",\n        \"ingress::history_import::observation::tests::\",\n        \"--\",\n        \"--list\",\n        \"--format\",\n        \"terse\"\n      ],\n      \"exit\": 0,\n      \"timed_out\": false,\n      \"wall_ns\": 114107502,\n      \"stdout_bytes\": 836,\n      \"stderr_bytes\": 205,\n      \"stdout_sha256\": \"9d9acba11f4f07b71c39584d0160aece4bd1324d67f3561f46b3cf58a1449237\",\n      \"stderr_sha256\": \"43d58f78799d1d4bc43e20baa2e9cb1a435854eec90e067d74d367e376ecdb06\"\n    },\n    {\n      \"name\": \"test-original_observer_tests\",\n      \"argv\": [\n        \"/home/qian-qi/.cargo/bin/rustup\",\n        \"run\",\n        \"1.95.0\",\n        \"cargo\",\n        \"test\",\n        \"--manifest-path\",\n        \"trillionnium/Cargo.toml\",\n        \"--locked\",\n        \"--offline\",\n        \"-p\",\n        \"trnm-pon-node\",\n        \"--lib\",\n        \"ingress::history_import::observation::tests::\",\n        \"--\",\n        \"--nocapture\"\n      ],\n      \"exit\": 0,\n      \"timed_out\": false,\n      \"wall_ns\": 64084720,\n      \"stdout_bytes\": 994,\n      \"stderr_bytes\": 757,\n      \"stdout_sha256\": \"ae89c52252a81caf30a5c6e1b9ca8a35fe1708deeff4d3ef096ad276af8d2b55\",\n      \"stderr_sha256\": \"f1c174b38284e33d4d2af009a222afcf26c16c8ae175dd1b06270e6451fba2e1\"\n    },\n    {\n      \"name\": \"list-original_kernel_sampler_tests\",\n      \"argv\": [\n        \"/home/qian-qi/.cargo/bin/rustup\",\n        \"run\",\n        \"1.95.0\",\n        \"cargo\",\n        \"test\",\n        \"--manifest-path\",\n        \"trillionnium/Cargo.toml\",\n        \"--locked\",\n        \"--offline\",\n        \"-p\",\n        \"trnm-pon-node\",\n        \"--lib\",\n        \"ingress::history_import::kernel_cpu_observation::tests::\",\n        \"--\",\n        \"--list\",\n        \"--format\",\n        \"terse\"\n      ],\n      \"exit\": 0,\n      \"timed_out\": false,\n      \"wall_ns\": 63710384,\n      \"stdout_bytes\": 2161,\n      \"stderr_bytes\": 205,\n      \"stdout_sha256\": \"30cae6359cd3983cd071f8fa0aeeb6273accd2518821985c0fef24b180cfbda6\",\n      \"stderr_sha256\": \"3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582\"\n    },\n    {\n      \"name\": \"test-original_kernel_sampler_tests\",\n      \"argv\": [\n        \"/home/qian-qi/.cargo/bin/rustup\",\n        \"run\",\n        \"1.95.0\",\n        \"cargo\",\n        \"test\",\n        \"--manifest-path\",\n        \"trillionnium/Cargo.toml\",\n        \"--locked\",\n        \"--offline\",\n        \"-p\",\n        \"trnm-pon-node\",\n        \"--lib\",\n        \"ingress::history_import::kernel_cpu_observation::tests::\",\n        \"--\",\n        \"--nocapture\"\n      ],\n      \"exit\": 0,\n      \"timed_out\": false,\n      \"wall_ns\": 63764629,\n      \"stdout_bytes\": 2381,\n      \"stderr_bytes\": 205,\n      \"stdout_sha256\": \"9fa7dc4e022e8861b74d970574e2bdd5e31b3fe5077528966efb1ca828a8af88\",\n      \"stderr_sha256\": \"3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582\"\n    }\n  ],\n  \"groups\": [\n    {\n      \"name\": \"original_observer_tests\",\n      \"selected_methods\": [\n        \"ingress::history_import::observation::tests::a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns\",\n        \"ingress::history_import::observation::tests::checkpoint_attribution_keeps_errors_unwind_and_missing_clocks\",\n        \"ingress::history_import::observation::tests::host_aggregate_retains_returns_unwind_and_unentered_unknowns\",\n        \"ingress::history_import::observation::tests::host_capture_contention_never_changes_original_error_or_calls_action_twice\",\n        \"ingress::history_import::observation::tests::host_checkpoints_follow_existing_native_spans_without_new_callbacks\",\n        \"ingress::history_import::observation::tests::unattributed_and_ambiguous_contexts_never_guess_or_change_original_action\",\n        \"ingress::history_import::observation::tests::worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu\"\n      ],\n      \"execution_started\": true,\n      \"passed\": 7,\n      \"failed\": 0,\n      \"ignored\": 0\n    },\n    {\n      \"name\": \"original_kernel_sampler_tests\",\n      \"selected_methods\": [\n        \"ingress::history_import::kernel_cpu_observation::tests::any_required_counter_rewind_or_reset_refuses_the_delta\",\n        \"ingress::history_import::kernel_cpu_observation::tests::changed_boot_inode_ownership_path_or_limits_never_qualify\",\n        \"ingress::history_import::kernel_cpu_observation::tests::complete_text_limit_is_exact_and_never_truncates_into_valid_input\",\n        \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_accepts_the_observed_linux_core_sched_field\",\n        \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals\",\n        \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys\",\n        \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_rejects_unknown_or_malformed_dotted_field_names\",\n        \"ingress::history_import::kernel_cpu_observation::tests::default_history_observer_has_no_kernel_sidecar_or_serialized_extension\",\n        \"ingress::history_import::kernel_cpu_observation::tests::diagnostic_contention_and_reuse_never_replace_prior_data_or_results\",\n        \"ingress::history_import::kernel_cpu_observation::tests::every_missing_or_duplicate_required_counter_refuses_observation\",\n        \"ingress::history_import::kernel_cpu_observation::tests::failed_native_action_can_have_valid_group_counters_without_service_authority\",\n        \"ingress::history_import::kernel_cpu_observation::tests::group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants\",\n        \"ingress::history_import::kernel_cpu_observation::tests::live_native_snapshot_is_explicitly_unqualified_without_changing_its_action\",\n        \"ingress::history_import::kernel_cpu_observation::tests::missing_failed_or_unfinished_captures_remain_unqualified\",\n        \"ingress::history_import::kernel_cpu_observation::tests::missing_reversed_or_overlapping_sample_clocks_never_zero_fill\",\n        \"ingress::history_import::kernel_cpu_observation::tests::signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected\",\n        \"ingress::history_import::kernel_cpu_observation::tests::unbound_sampling_keeps_the_original_error_and_never_retries_an_action\"\n      ],\n      \"execution_started\": true,\n      \"passed\": 17,\n      \"failed\": 0,\n      \"ignored\": 0\n    }\n  ],\n  \"scientific_pressure_or_cryptanalysis_runs\": 0,\n  \"unfiltered_harness_runs\": 0,\n  \"result\": \"RETAINED_24_METHODS_PASS\",\n  \"source_unchanged\": true,\n  \"lock_unchanged\": true,\n  \"full_publication_qualification\": false\n}\n",
+      "version": "66306:32656288:9752:1798769444161732553:1798769444161732553"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/head.stdout",
+      "sha256": "b718f36671e22562d997335e1d7467c276a27de6109f654c5b477ce86a5c29ad",
+      "size": 41,
+      "text": "720d318ed183b0fd8cc5da7d19731a9f8021a954\n",
+      "version": "66306:32656292:41:1798769443788000874:1798769443788000874"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/head.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:32656295:0:1798769443787538914:1798769443787538914"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/preflight.stdout",
+      "sha256": "800ae5e4191e3fca33411b377ffa50aba426449cc60b0b0e7931b96ed53c8a40",
+      "size": 162,
+      "text": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-runtime-cost-c32-ed6d\", \"remote_policy_mutated\": false}\n",
+      "version": "66306:32656296:162:1798769443829995701:1798769443829995701"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/preflight.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "66306:32656297:0:1798769443789054119:1798769443789054119"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/list-original_observer_tests.stdout",
+      "sha256": "9d9acba11f4f07b71c39584d0160aece4bd1324d67f3561f46b3cf58a1449237",
+      "size": 836,
+      "text": "ingress::history_import::observation::tests::a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns: test\ningress::history_import::observation::tests::checkpoint_attribution_keeps_errors_unwind_and_missing_clocks: test\ningress::history_import::observation::tests::host_aggregate_retains_returns_unwind_and_unentered_unknowns: test\ningress::history_import::observation::tests::host_capture_contention_never_changes_original_error_or_calls_action_twice: test\ningress::history_import::observation::tests::host_checkpoints_follow_existing_native_spans_without_new_callbacks: test\ningress::history_import::observation::tests::unattributed_and_ambiguous_contexts_never_guess_or_change_original_action: test\ningress::history_import::observation::tests::worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu: test\n",
+      "version": "66306:32656298:836:1798769443935982646:1798769443935982646"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/list-original_observer_tests.stderr",
+      "sha256": "43d58f78799d1d4bc43e20baa2e9cb1a435854eec90e067d74d367e376ecdb06",
+      "size": 205,
+      "text": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src/lib.rs (/home/qian-qi/work/chain-runtime-cost-c32-ed6d/target/debug/deps/trnm_pon_node-535d5516ae48ce1c)\n",
+      "version": "66306:32656300:205:1798769443932983016:1798769443932983016"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/test-original_observer_tests.stdout",
+      "sha256": "ae89c52252a81caf30a5c6e1b9ca8a35fe1708deeff4d3ef096ad276af8d2b55",
+      "size": 994,
+      "text": "\nrunning 7 tests\ntest ingress::history_import::observation::tests::a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns ... ok\ntest ingress::history_import::observation::tests::host_aggregate_retains_returns_unwind_and_unentered_unknowns ... ok\ntest ingress::history_import::observation::tests::checkpoint_attribution_keeps_errors_unwind_and_missing_clocks ... ok\ntest ingress::history_import::observation::tests::host_capture_contention_never_changes_original_error_or_calls_action_twice ... ok\ntest ingress::history_import::observation::tests::host_checkpoints_follow_existing_native_spans_without_new_callbacks ... ok\ntest ingress::history_import::observation::tests::unattributed_and_ambiguous_contexts_never_guess_or_change_original_action ... ok\ntest ingress::history_import::observation::tests::worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1818 filtered out; finished in 0.00s\n\n",
+      "version": "66306:32656302:994:1798769444025971570:1798769444025971570"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/test-original_observer_tests.stderr",
+      "sha256": "f1c174b38284e33d4d2af009a222afcf26c16c8ae175dd1b06270e6451fba2e1",
+      "size": 757,
+      "text": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/lib.rs (/home/qian-qi/work/chain-runtime-cost-c32-ed6d/target/debug/deps/trnm_pon_node-535d5516ae48ce1c)\n\nthread 'ingress::history_import::observation::tests::checkpoint_attribution_keeps_errors_unwind_and_missing_clocks' (238452) panicked at crates/trnm-pon-node/src/ingress/history_import/observation.rs:749:21:\nretain the original unwind\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'ingress::history_import::observation::tests::host_aggregate_retains_returns_unwind_and_unentered_unknowns' (238453) panicked at crates/trnm-pon-node/src/ingress/history_import/observation.rs:860:21:\ndiagnostic native call unwind\n",
+      "version": "66306:32656303:757:1798769444024971693:1798769444024971693"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/list-original_kernel_sampler_tests.stdout",
+      "sha256": "30cae6359cd3983cd071f8fa0aeeb6273accd2518821985c0fef24b180cfbda6",
+      "size": 2161,
+      "text": "ingress::history_import::kernel_cpu_observation::tests::any_required_counter_rewind_or_reset_refuses_the_delta: test\ningress::history_import::kernel_cpu_observation::tests::changed_boot_inode_ownership_path_or_limits_never_qualify: test\ningress::history_import::kernel_cpu_observation::tests::complete_text_limit_is_exact_and_never_truncates_into_valid_input: test\ningress::history_import::kernel_cpu_observation::tests::cpu_stat_accepts_the_observed_linux_core_sched_field: test\ningress::history_import::kernel_cpu_observation::tests::cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals: test\ningress::history_import::kernel_cpu_observation::tests::cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys: test\ningress::history_import::kernel_cpu_observation::tests::cpu_stat_rejects_unknown_or_malformed_dotted_field_names: test\ningress::history_import::kernel_cpu_observation::tests::default_history_observer_has_no_kernel_sidecar_or_serialized_extension: test\ningress::history_import::kernel_cpu_observation::tests::diagnostic_contention_and_reuse_never_replace_prior_data_or_results: test\ningress::history_import::kernel_cpu_observation::tests::every_missing_or_duplicate_required_counter_refuses_observation: test\ningress::history_import::kernel_cpu_observation::tests::failed_native_action_can_have_valid_group_counters_without_service_authority: test\ningress::history_import::kernel_cpu_observation::tests::group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants: test\ningress::history_import::kernel_cpu_observation::tests::live_native_snapshot_is_explicitly_unqualified_without_changing_its_action: test\ningress::history_import::kernel_cpu_observation::tests::missing_failed_or_unfinished_captures_remain_unqualified: test\ningress::history_import::kernel_cpu_observation::tests::missing_reversed_or_overlapping_sample_clocks_never_zero_fill: test\ningress::history_import::kernel_cpu_observation::tests::signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected: test\ningress::history_import::kernel_cpu_observation::tests::unbound_sampling_keeps_the_original_error_and_never_retries_an_action: test\n",
+      "version": "66306:32656305:2161:1798769444088963830:1798769444088963830"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/list-original_kernel_sampler_tests.stderr",
+      "sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582",
+      "size": 205,
+      "text": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/lib.rs (/home/qian-qi/work/chain-runtime-cost-c32-ed6d/target/debug/deps/trnm_pon_node-535d5516ae48ce1c)\n",
+      "version": "66306:32656306:205:1798769444086964076:1798769444086964076"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/test-original_kernel_sampler_tests.stdout",
+      "sha256": "9fa7dc4e022e8861b74d970574e2bdd5e31b3fe5077528966efb1ca828a8af88",
+      "size": 2381,
+      "text": "\nrunning 17 tests\ntest ingress::history_import::kernel_cpu_observation::tests::changed_boot_inode_ownership_path_or_limits_never_qualify ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::any_required_counter_rewind_or_reset_refuses_the_delta ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::complete_text_limit_is_exact_and_never_truncates_into_valid_input ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::cpu_stat_accepts_the_observed_linux_core_sched_field ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::cpu_stat_rejects_unknown_or_malformed_dotted_field_names ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::diagnostic_contention_and_reuse_never_replace_prior_data_or_results ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::default_history_observer_has_no_kernel_sidecar_or_serialized_extension ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::every_missing_or_duplicate_required_counter_refuses_observation ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::failed_native_action_can_have_valid_group_counters_without_service_authority ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::missing_failed_or_unfinished_captures_remain_unqualified ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::live_native_snapshot_is_explicitly_unqualified_without_changing_its_action ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::missing_reversed_or_overlapping_sample_clocks_never_zero_fill ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::unbound_sampling_keeps_the_original_error_and_never_retries_an_action ... ok\ntest ingress::history_import::kernel_cpu_observation::tests::signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected ... ok\n\ntest result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 1808 filtered out; finished in 0.00s\n\n",
+      "version": "66306:32656308:2381:1798769444153955845:1798769444153955845"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/work/chain-runtime-cost-c32-ed6d/evidence/shared-observer-regression-revision002-attempt001/test-original_kernel_sampler_tests.stderr",
+      "sha256": "3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582",
+      "size": 205,
+      "text": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/lib.rs (/home/qian-qi/work/chain-runtime-cost-c32-ed6d/target/debug/deps/trnm_pon_node-535d5516ae48ce1c)\n",
+      "version": "66306:32656311:205:1798769444150956214:1798769444150956214"
+    }
+  ],
+  "supervisor_stream": {
+    "stdout": "{\"name\": \"head\", \"argv\": [\"git\", \"rev-parse\", \"HEAD\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 1459888, \"stdout_bytes\": 41, \"stderr_bytes\": 0, \"stdout_sha256\": \"b718f36671e22562d997335e1d7467c276a27de6109f654c5b477ce86a5c29ad\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}\n{\"name\": \"preflight\", \"argv\": [\"bash\", \"scripts/project-preflight.sh\", \"--dev\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 63675713, \"stdout_bytes\": 162, \"stderr_bytes\": 0, \"stdout_sha256\": \"800ae5e4191e3fca33411b377ffa50aba426449cc60b0b0e7931b96ed53c8a40\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}\n{\"name\": \"list-original_observer_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::observation::tests::\", \"--\", \"--list\", \"--format\", \"terse\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 114107502, \"stdout_bytes\": 836, \"stderr_bytes\": 205, \"stdout_sha256\": \"9d9acba11f4f07b71c39584d0160aece4bd1324d67f3561f46b3cf58a1449237\", \"stderr_sha256\": \"43d58f78799d1d4bc43e20baa2e9cb1a435854eec90e067d74d367e376ecdb06\"}\n{\"name\": \"test-original_observer_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::observation::tests::\", \"--\", \"--nocapture\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 64084720, \"stdout_bytes\": 994, \"stderr_bytes\": 757, \"stdout_sha256\": \"ae89c52252a81caf30a5c6e1b9ca8a35fe1708deeff4d3ef096ad276af8d2b55\", \"stderr_sha256\": \"f1c174b38284e33d4d2af009a222afcf26c16c8ae175dd1b06270e6451fba2e1\"}\n{\"name\": \"list-original_kernel_sampler_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::kernel_cpu_observation::tests::\", \"--\", \"--list\", \"--format\", \"terse\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 63710384, \"stdout_bytes\": 2161, \"stderr_bytes\": 205, \"stdout_sha256\": \"30cae6359cd3983cd071f8fa0aeeb6273accd2518821985c0fef24b180cfbda6\", \"stderr_sha256\": \"3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582\"}\n{\"name\": \"test-original_kernel_sampler_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::kernel_cpu_observation::tests::\", \"--\", \"--nocapture\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 63764629, \"stdout_bytes\": 2381, \"stderr_bytes\": 205, \"stdout_sha256\": \"9fa7dc4e022e8861b74d970574e2bdd5e31b3fe5077528966efb1ca828a8af88\", \"stderr_sha256\": \"3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582\"}\n{\"schema\": \"chain-c32-retained-regression-execution-v1\", \"base\": \"720d318ed183b0fd8cc5da7d19731a9f8021a954\", \"source_revision\": \"002-public-type-reexports\", \"source\": [{\"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs\", \"bytes\": 27912, \"sha256\": \"8a1bf8266ad6848376c5828d0a3dd8a238ddd5a4f76730a886b1c84521e4fac8\", \"git_blob\": \"2fb9d04fcdc55424241fb26d4653ca1ec8d9788e\"}, {\"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs\", \"bytes\": 38313, \"sha256\": \"c451e13fd0cc2835e06b0e3e00c729dba7ccbf41d8d41317089ca0218cf5570d\", \"git_blob\": \"988e0a62004560c8dc410c27dd898ab644ef89e1\"}, {\"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs\", \"bytes\": 38285, \"sha256\": \"02c1c6d424075bbb4b1e94757dc858892a653176a145959f4ddafb40c603f660\", \"git_blob\": \"9d634ebf93284c05f8bcd2c5a88261311736d4ca\"}, {\"path\": \"trillionnium/crates/trnm-pon-node/src/ingress/history_import/sample_coverage.rs\", \"bytes\": 13753, \"sha256\": \"eec048ee0b0502e618167292fdf1251ce3033d5bee86a8f01a273ce877e68830\", \"git_blob\": \"15e12a6e6694cf0469c1db1c2014074a2e0ab51d\"}, {\"path\": \"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs\", \"bytes\": 80725, \"sha256\": \"bd11e53bbd47b47cfe7c560570f215581c765188350bb0c8da7f90e59b936ac4\", \"git_blob\": \"af362c380409fbd5922a5bf823272d0c7f8ddc21\"}, {\"path\": \"trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero/request_cost.rs\", \"bytes\": 18226, \"sha256\": \"5cd5c3c8c664b1f894ebe46b24815e7fb4987198f22c3819cf702407726ec457\", \"git_blob\": \"1f8101a37b284c1c2cc7e10d1645262ba51aabe2\"}, {\"path\": \"trillionnium/crates/trnm-pon-node/src/ingress.rs\", \"bytes\": 224162, \"sha256\": \"074e5f76b63e0df2922fdeed5b8a770833cb604026489938fb40b32c93a81ea0\", \"git_blob\": \"05007ffaa38d9d188039e94bb182250e0f4ff36c\"}], \"commands\": [{\"name\": \"head\", \"argv\": [\"git\", \"rev-parse\", \"HEAD\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 1459888, \"stdout_bytes\": 41, \"stderr_bytes\": 0, \"stdout_sha256\": \"b718f36671e22562d997335e1d7467c276a27de6109f654c5b477ce86a5c29ad\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, {\"name\": \"preflight\", \"argv\": [\"bash\", \"scripts/project-preflight.sh\", \"--dev\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 63675713, \"stdout_bytes\": 162, \"stderr_bytes\": 0, \"stdout_sha256\": \"800ae5e4191e3fca33411b377ffa50aba426449cc60b0b0e7931b96ed53c8a40\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, {\"name\": \"list-original_observer_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::observation::tests::\", \"--\", \"--list\", \"--format\", \"terse\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 114107502, \"stdout_bytes\": 836, \"stderr_bytes\": 205, \"stdout_sha256\": \"9d9acba11f4f07b71c39584d0160aece4bd1324d67f3561f46b3cf58a1449237\", \"stderr_sha256\": \"43d58f78799d1d4bc43e20baa2e9cb1a435854eec90e067d74d367e376ecdb06\"}, {\"name\": \"test-original_observer_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::observation::tests::\", \"--\", \"--nocapture\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 64084720, \"stdout_bytes\": 994, \"stderr_bytes\": 757, \"stdout_sha256\": \"ae89c52252a81caf30a5c6e1b9ca8a35fe1708deeff4d3ef096ad276af8d2b55\", \"stderr_sha256\": \"f1c174b38284e33d4d2af009a222afcf26c16c8ae175dd1b06270e6451fba2e1\"}, {\"name\": \"list-original_kernel_sampler_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::kernel_cpu_observation::tests::\", \"--\", \"--list\", \"--format\", \"terse\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 63710384, \"stdout_bytes\": 2161, \"stderr_bytes\": 205, \"stdout_sha256\": \"30cae6359cd3983cd071f8fa0aeeb6273accd2518821985c0fef24b180cfbda6\", \"stderr_sha256\": \"3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582\"}, {\"name\": \"test-original_kernel_sampler_tests\", \"argv\": [\"/home/qian-qi/.cargo/bin/rustup\", \"run\", \"1.95.0\", \"cargo\", \"test\", \"--manifest-path\", \"trillionnium/Cargo.toml\", \"--locked\", \"--offline\", \"-p\", \"trnm-pon-node\", \"--lib\", \"ingress::history_import::kernel_cpu_observation::tests::\", \"--\", \"--nocapture\"], \"exit\": 0, \"timed_out\": false, \"wall_ns\": 63764629, \"stdout_bytes\": 2381, \"stderr_bytes\": 205, \"stdout_sha256\": \"9fa7dc4e022e8861b74d970574e2bdd5e31b3fe5077528966efb1ca828a8af88\", \"stderr_sha256\": \"3d417a8b9cb89e9829a078c455bece2e20405194c84959f0f9fa899dc77ac582\"}], \"groups\": [{\"name\": \"original_observer_tests\", \"selected_methods\": [\"ingress::history_import::observation::tests::a_missing_host_cpu_sample_keeps_the_aggregate_unknown_after_known_returns\", \"ingress::history_import::observation::tests::checkpoint_attribution_keeps_errors_unwind_and_missing_clocks\", \"ingress::history_import::observation::tests::host_aggregate_retains_returns_unwind_and_unentered_unknowns\", \"ingress::history_import::observation::tests::host_capture_contention_never_changes_original_error_or_calls_action_twice\", \"ingress::history_import::observation::tests::host_checkpoints_follow_existing_native_spans_without_new_callbacks\", \"ingress::history_import::observation::tests::unattributed_and_ambiguous_contexts_never_guess_or_change_original_action\", \"ingress::history_import::observation::tests::worker_checkpoint_uses_owner_phase_without_relabeling_worker_cpu\"], \"execution_started\": true, \"passed\": 7, \"failed\": 0, \"ignored\": 0}, {\"name\": \"original_kernel_sampler_tests\", \"selected_methods\": [\"ingress::history_import::kernel_cpu_observation::tests::any_required_counter_rewind_or_reset_refuses_the_delta\", \"ingress::history_import::kernel_cpu_observation::tests::changed_boot_inode_ownership_path_or_limits_never_qualify\", \"ingress::history_import::kernel_cpu_observation::tests::complete_text_limit_is_exact_and_never_truncates_into_valid_input\", \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_accepts_the_observed_linux_core_sched_field\", \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_core_sched_field_preserves_duplicate_and_u64_refusals\", \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_keeps_complete_kernel_text_and_accepts_future_numeric_keys\", \"ingress::history_import::kernel_cpu_observation::tests::cpu_stat_rejects_unknown_or_malformed_dotted_field_names\", \"ingress::history_import::kernel_cpu_observation::tests::default_history_observer_has_no_kernel_sidecar_or_serialized_extension\", \"ingress::history_import::kernel_cpu_observation::tests::diagnostic_contention_and_reuse_never_replace_prior_data_or_results\", \"ingress::history_import::kernel_cpu_observation::tests::every_missing_or_duplicate_required_counter_refuses_observation\", \"ingress::history_import::kernel_cpu_observation::tests::failed_native_action_can_have_valid_group_counters_without_service_authority\", \"ingress::history_import::kernel_cpu_observation::tests::group_delta_preserves_microseconds_and_brackets_the_unknown_read_instants\", \"ingress::history_import::kernel_cpu_observation::tests::live_native_snapshot_is_explicitly_unqualified_without_changing_its_action\", \"ingress::history_import::kernel_cpu_observation::tests::missing_failed_or_unfinished_captures_remain_unqualified\", \"ingress::history_import::kernel_cpu_observation::tests::missing_reversed_or_overlapping_sample_clocks_never_zero_fill\", \"ingress::history_import::kernel_cpu_observation::tests::signed_fractional_hex_unicode_overflow_and_extra_fields_are_rejected\", \"ingress::history_import::kernel_cpu_observation::tests::unbound_sampling_keeps_the_original_error_and_never_retries_an_action\"], \"execution_started\": true, \"passed\": 17, \"failed\": 0, \"ignored\": 0}], \"scientific_pressure_or_cryptanalysis_runs\": 0, \"unfiltered_harness_runs\": 0, \"result\": \"RETAINED_24_METHODS_PASS\", \"source_unchanged\": true, \"lock_unchanged\": true, \"full_publication_qualification\": false}\n",
+    "stderr": ""
+  },
+  "scope": "24 retained ordinary observer/kernel accounting methods only; complements 18 new functional methods on unchanged 7-path revision002, not full publication or process/request attribution qualification."
+}
+

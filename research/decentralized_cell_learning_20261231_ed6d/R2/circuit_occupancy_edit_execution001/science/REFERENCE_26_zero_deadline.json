@@ -1,0 +1,55 @@
+{
+  "candidate_qualified": false,
+  "case_id": "26_zero_deadline",
+  "checks": [
+    {
+      "field": "original_refusal_or_injected_failure_preserved",
+      "passed": true
+    }
+  ],
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "c07f2be11235fe899d545cf8e4e0ed2dc1455ba08f318c4908f4edfd16863350",
+  "oracle_kind": "contract_observation_only_no_independent_numerical_solution",
+  "primary_case_sha256": "3f674a11f0d0bc997d95ef0bb0e5904f24ceedfd38e4e91b4c5a5697090269b6",
+  "status": "passed",
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.03685,
+      "user_seconds": 0.27466799999999997
+    },
+    "system_cpu_seconds": 0.000565000000000003,
+    "user_cpu_seconds": 0.0,
+    "wall_nanoseconds": 570340
+  },
+  "work": {
+    "attempted": 1,
+    "completed": 1,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "reference_case_finished": 1
+    },
+    "unmeasured_control": [
+      "Python comparison and container overhead"
+    ],
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

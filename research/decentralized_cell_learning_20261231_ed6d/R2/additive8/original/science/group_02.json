@@ -1,0 +1,75 @@
+{
+  "group": 2,
+  "name": "control_02_local_zero_global_credit",
+  "passed": true,
+  "assertions": 7,
+  "details": {
+    "local_equation_residual": [
+      {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "numerator": "0",
+        "denominator": "1"
+      }
+    ],
+    "local_independent_gradient": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "global_gradient": [
+      {
+        "numerator": "-1",
+        "denominator": "2"
+      }
+    ],
+    "adjoint_zero": [
+      {
+        "numerator": "-1",
+        "denominator": "2"
+      },
+      {
+        "numerator": "-1",
+        "denominator": "1"
+      }
+    ],
+    "adjoint_star": [
+      {
+        "numerator": "-1",
+        "denominator": "4"
+      },
+      {
+        "numerator": "-1",
+        "denominator": "2"
+      }
+    ],
+    "baseline_objective": {
+      "numerator": "1",
+      "denominator": "2"
+    },
+    "edited_objective": {
+      "numerator": "1",
+      "denominator": "4"
+    },
+    "local_and_global_targets_are_distinct": true
+  },
+  "cpu_ns": 0,
+  "wall_ns": 182088,
+  "actual_counts": {
+    "affine_operator_evaluations": 2,
+    "state_coordinates_updated": 4,
+    "neumann_rounds": 0,
+    "quantized_affine_rounds": 0,
+    "synthetic_nonzero_edge_scalar_contributions": 0,
+    "matrix_vector_products": 11,
+    "linear_system_calls_total": 2,
+    "state_equation_solves": 0,
+    "sensitivity_column_solves": 0,
+    "ridge_normal_solves": 0,
+    "adjoint_equation_solves": 2,
+    "reference_kkt_solves": 0,
+    "nonlinear_operator_evaluations": 0,
+    "bound_iterations": 0
+  }
+}

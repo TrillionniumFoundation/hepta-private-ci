@@ -1,0 +1,113 @@
+{
+  "candidate_qualified": false,
+  "case_id": "29_single_state_infeasible",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "result_status": "infeasible",
+    "status": "returned"
+  },
+  "explicit_api_calls_attempted": {
+    "parse_model": 1,
+    "solve_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "ff55e1f5a8a86e8608e33bf03708ef6d6db911b6d6c8b8b2022a0160a2a780e4",
+  "kind": "one_state",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "result": {
+      "bases_considered": 1,
+      "feasible_bases_seen": 0,
+      "production_adoption": false,
+      "singular_bases_seen": 0,
+      "status": "infeasible"
+    },
+    "status": "returned"
+  },
+  "partial": {
+    "nominal_solution": {
+      "bases_considered": 1,
+      "feasible_bases_seen": 0,
+      "production_adoption": false,
+      "singular_bases_seen": 0,
+      "status": "infeasible"
+    },
+    "validated_model": {
+      "actions": [
+        {
+          "c": [
+            "1"
+          ],
+          "name": "only",
+          "p": [
+            "1"
+          ],
+          "r": "2",
+          "state": 0,
+          "t": "1"
+        }
+      ],
+      "bounds": [
+        "0"
+      ],
+      "groups": [
+        [
+          0
+        ]
+      ],
+      "n": 1,
+      "name": "infeasible",
+      "return_potential": [
+        "0"
+      ],
+      "rho": 0
+    }
+  },
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15616,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028346,
+      "user_seconds": 0.19886399999999999
+    },
+    "system_cpu_seconds": 0.0,
+    "user_cpu_seconds": 0.0009440000000000004,
+    "wall_nanoseconds": 949047
+  },
+  "work": {
+    "attempted": 33,
+    "completed": 33,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 1,
+      "basis_attempt": 1,
+      "divide": 6,
+      "exhaustive_no_candidate": 1,
+      "input_rational": 6,
+      "linear_system": 1,
+      "model_validation_finished": 1,
+      "multiply": 7,
+      "pivot_comparison": 2,
+      "subtract": 7
+    },
+    "provisional": null,
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

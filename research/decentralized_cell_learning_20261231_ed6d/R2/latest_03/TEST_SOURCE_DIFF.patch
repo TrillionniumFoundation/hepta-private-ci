@@ -1,0 +1,75 @@
+--- codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs@1ca
++++ codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs@03a
+@@ -44,6 +44,10 @@
+     }
+ 
+     async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
++        // Keep macOS socket paths below SUN_LEN without shortening agent identities.
++        #[cfg(target_os = "macos")]
++        let temp = tempfile::tempdir_in("/tmp").unwrap();
++        #[cfg(not(target_os = "macos"))]
+         let temp = tempfile::tempdir().unwrap();
+         let root = temp.path().canonicalize().unwrap();
+         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
+
+--- codex-rs/hepta-agentd/src/hcsn_lattice_lifecycle_tests.rs@1ca
++++ codex-rs/hepta-agentd/src/hcsn_lattice_lifecycle_tests.rs@03a
+@@ -24,7 +24,10 @@
+     identity: &crate::AgentdIdentity,
+     descriptor: &Value,
+ ) -> LearningArtifactOwnerService {
+-    let path = root.join("lattice-owner-recovery.json");
++    let path = root
++        .canonicalize()
++        .expect("canonical fixture root")
++        .join("lattice-owner-recovery.json");
+     let bytes = serde_json::to_vec(descriptor).expect("descriptor");
+     std::fs::write(&path, &bytes).expect("exact owner selection");
+     crate::load_shared_terminal_artifact_owner_v1(&path, Digest32::of_bytes(&bytes), identity)
+
+--- codex-rs/hepta-agentd/src/objective_input_replay_tests.rs@1ca
++++ codex-rs/hepta-agentd/src/objective_input_replay_tests.rs@03a
+@@ -226,7 +226,7 @@
+         store.close().await;
+         let store = CognitiveStore::open(&identity.layout).await.unwrap();
+         let clean_root = tempfile::tempdir().unwrap();
+-        let clean_layout = HeptaFleetRoot::parse(clean_root.path().to_path_buf())
++        let clean_layout = HeptaFleetRoot::parse(clean_root.path().canonicalize().unwrap())
+             .unwrap()
+             .layout();
+         let receiver_store = CognitiveStore::open(&clean_layout.agent(receiver.agent_id()))
+
+--- codex-rs/hepta-agentd/tests/authbus_text_product.rs@1ca
++++ codex-rs/hepta-agentd/tests/authbus_text_product.rs@03a
+@@ -84,6 +84,7 @@
+     )?;
+     let checkpoint_file = checkpoint_root
+         .path()
++        .canonicalize()?
+         .join("authbus-replay-checkpoint.json");
+     let home = AbsolutePathBuf::from_absolute_path(agent.layout.home_root())?;
+     let evidence = HeptaEvidenceStore::open(&SqliteConfig::from_sqlite_home(home)).await?;
+
+--- codex-rs/hepta-agentd/tests/decision_replay_binding.rs@1ca
++++ codex-rs/hepta-agentd/tests/decision_replay_binding.rs@03a
+@@ -38,7 +38,7 @@
+ 
+ async fn source(owner_id: &str) -> Source {
+     let root = tempfile::tempdir().unwrap();
+-    let fleet = HeptaFleetRoot::parse(root.path().to_path_buf())
++    let fleet = HeptaFleetRoot::parse(root.path().canonicalize().unwrap())
+         .unwrap()
+         .layout();
+     let owner_id = AgentId::parse(owner_id).unwrap();
+
+--- codex-rs/hepta-agentd/tests/terminal_cell_owner.rs@1ca
++++ codex-rs/hepta-agentd/tests/terminal_cell_owner.rs@03a
+@@ -362,7 +362,7 @@
+     use std::sync::Arc;
+ 
+     let temp = tempfile::tempdir().unwrap();
+-    let fleet = HeptaFleetRoot::parse(temp.path().to_path_buf())
++    let fleet = HeptaFleetRoot::parse(temp.path().canonicalize().unwrap())
+         .unwrap()
+         .layout();
+     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000011").unwrap();

@@ -1,0 +1,140 @@
+{
+  "accepted": true,
+  "automatic_retries": 0,
+  "child_usage_after": {
+    "peak_rss_raw": 17024,
+    "peak_rss_unit": "KiB",
+    "system_seconds": 0.045361,
+    "user_seconds": 0.297255
+  },
+  "child_usage_before": {
+    "peak_rss_raw": 896,
+    "peak_rss_unit": "KiB",
+    "system_seconds": 0.005475,
+    "user_seconds": 0.0
+  },
+  "child_wall_nanoseconds": 533669610,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/CHILD.py",
+    "--audit",
+    "/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_original001/API_GUARD.json",
+    "--output",
+    "/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_original001/science",
+    "--pins",
+    "/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/PINS.json"
+  ],
+  "disk_entry_free_bytes": 374276096,
+  "driver_receipt": {
+    "bytes": 13642,
+    "sha256": "39bc71cf423e5f652f7d7468ced430096f62c2d01851de93e657af3382a4b250"
+  },
+  "exit_code": 0,
+  "model_calls": 0,
+  "native_runs": 0,
+  "outer_usage_scope": "fresh wrapper and one owned child; child rusage covers its process, not request-level attribution",
+  "outer_wall_nanoseconds": 547057033,
+  "pid": 5,
+  "plan_sha256": "680411a3f2aea6da7aa2bfb540431c672df0fb6168e355948fd4e59a290e2923",
+  "production_adoption": false,
+  "receipt_wall_scope": "outer entry through receipt preparation; excludes this final receipt write",
+  "results": {
+    "bytes": 4656,
+    "checks": 403,
+    "primary_records": 31,
+    "reference_records": 31,
+    "sha256": "a31bb90b4f7e0b5702d09d8b1c4e1af0cbd307aaf0b1a7bb4b107b64a22bd0c4"
+  },
+  "run_owner": "/root",
+  "schema": "occupancy-original-process-receipt-v1",
+  "scientific_process_launches": 1,
+  "source_after": {
+    "CHILD.py": {
+      "bytes": 1725,
+      "sha256": "1fdae211d6ce79cebad50b52cb9b02754831ac5a85f2d485c39df2b0cc1cb505"
+    },
+    "EXECUTE.py": {
+      "bytes": 10469,
+      "sha256": "db5279898e1f5be24b2deacc38f377c5074ca7de88c2bba661bdc28a777e5278"
+    },
+    "PINS.json": {
+      "bytes": 884,
+      "sha256": "78fec1bea2f90edf360715518fdd4597b488c9283cd5a9093a5275c911939edd"
+    },
+    "PROTOCOL.json": {
+      "bytes": 15340,
+      "sha256": "c090f49d07d89b7ab93ad1d92115f8a8150fb5865cd3c3501a52a0083b240ba6"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 18942,
+      "sha256": "7e48f67ea95033ee89835c80281793615ddacbe785c29a2f94ea38c17cbee05d"
+    },
+    "analytic_reference.py": {
+      "bytes": 18513,
+      "sha256": "34d8230e717f137b9b0fa3dba585aea17a0e654dc558bb51b79de489d5e66fd1"
+    },
+    "occupancy_solver.py": {
+      "bytes": 19058,
+      "sha256": "63f49e094316afc0af0e1f44ee9812e041b23f63ceae25a2e9b71201e9821934"
+    },
+    "rational_work.py": {
+      "bytes": 4632,
+      "sha256": "4011842e295f6a0a9c639f3772e2b2c3d77cc786253b0bd9e58d5047a9601aa1"
+    },
+    "run_study.py": {
+      "bytes": 33295,
+      "sha256": "1923cced058f6fc06dc6e86f50428644dda6f4c752d5ede677f37c32a9cdb53e"
+    }
+  },
+  "source_before": {
+    "CHILD.py": {
+      "bytes": 1725,
+      "sha256": "1fdae211d6ce79cebad50b52cb9b02754831ac5a85f2d485c39df2b0cc1cb505"
+    },
+    "EXECUTE.py": {
+      "bytes": 10469,
+      "sha256": "db5279898e1f5be24b2deacc38f377c5074ca7de88c2bba661bdc28a777e5278"
+    },
+    "PINS.json": {
+      "bytes": 884,
+      "sha256": "78fec1bea2f90edf360715518fdd4597b488c9283cd5a9093a5275c911939edd"
+    },
+    "PROTOCOL.json": {
+      "bytes": 15340,
+      "sha256": "c090f49d07d89b7ab93ad1d92115f8a8150fb5865cd3c3501a52a0083b240ba6"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 18942,
+      "sha256": "7e48f67ea95033ee89835c80281793615ddacbe785c29a2f94ea38c17cbee05d"
+    },
+    "analytic_reference.py": {
+      "bytes": 18513,
+      "sha256": "34d8230e717f137b9b0fa3dba585aea17a0e654dc558bb51b79de489d5e66fd1"
+    },
+    "occupancy_solver.py": {
+      "bytes": 19058,
+      "sha256": "63f49e094316afc0af0e1f44ee9812e041b23f63ceae25a2e9b71201e9821934"
+    },
+    "rational_work.py": {
+      "bytes": 4632,
+      "sha256": "4011842e295f6a0a9c639f3772e2b2c3d77cc786253b0bd9e58d5047a9601aa1"
+    },
+    "run_study.py": {
+      "bytes": 33295,
+      "sha256": "1923cced058f6fc06dc6e86f50428644dda6f4c752d5ede677f37c32a9cdb53e"
+    }
+  },
+  "source_unchanged": true,
+  "started_utc_epoch_ns": 1798772154645950431,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stop_reason": null
+}

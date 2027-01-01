@@ -1,0 +1,110 @@
+{
+  "candidate_qualified": false,
+  "case_id": "15_base",
+  "checks": [
+    {
+      "field": "15_base.status",
+      "passed": true
+    },
+    {
+      "field": "15_base.objective",
+      "passed": true
+    },
+    {
+      "field": "15_base.x[0]",
+      "passed": true
+    },
+    {
+      "field": "15_base.x[1]",
+      "passed": true
+    },
+    {
+      "field": "15_base.x[2]",
+      "passed": true
+    }
+  ],
+  "closed_form_details": {
+    "cycles": [
+      {
+        "destination": 1,
+        "index": 0,
+        "rate": "2",
+        "reward": "4",
+        "time": "2"
+      },
+      {
+        "destination": 1,
+        "index": 1,
+        "rate": "9/10",
+        "reward": "9",
+        "time": "10"
+      }
+    ],
+    "objective": "2",
+    "selected_cycle": 0,
+    "status": "finite_model_optimum",
+    "x": [
+      "1/2",
+      "0",
+      "1/2"
+    ]
+  },
+  "expected": {
+    "objective": "2",
+    "status": "finite_model_optimum",
+    "x": [
+      "1/2",
+      "0",
+      "1/2"
+    ]
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "b4c28374c649ff9d6d61c9806fc351c80496467e07cb2e9384c43c3b2d8247d4",
+  "oracle_kind": "independent_closed_formula",
+  "primary_case_sha256": "48c960de5b6f0e1b553aaa55ba34979ce9ab236ad50a3043f17431978f970b88",
+  "status": "passed",
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.032055,
+      "user_seconds": 0.265976
+    },
+    "system_cpu_seconds": 0.000844000000000001,
+    "user_cpu_seconds": 0.0,
+    "wall_nanoseconds": 849571
+  },
+  "work": {
+    "attempted": 26,
+    "completed": 26,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 8,
+      "closed_return_cycle": 2,
+      "divide": 3,
+      "input_rational": 12,
+      "reference_case_finished": 1
+    },
+    "unmeasured_control": [
+      "Python comparison and container overhead"
+    ],
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

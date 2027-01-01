@@ -1,0 +1,453 @@
+{
+  "schema": "hepta.physical-reset-grid-study.v1",
+  "status": "FROZEN_NOT_EXECUTED",
+  "candidate": "002",
+  "source_model": "fixed D=beta=s=h=1 regenerative diffusion/refractory reset",
+  "parameter": "a=k/2^q, q in [2,12], k in [2^(q-2),2^q]",
+  "scientific_execution_limit": 1,
+  "automatic_retry": 0,
+  "model_calls": 0,
+  "training_steps": 0,
+  "owner_writes": 0,
+  "production_adoption": 0,
+  "primary_exp_orders": [
+    24,
+    1
+  ],
+  "reference_exp_order": 48,
+  "source_counter_semantics": "Named arithmetic, interval, series and control operations; internal Fraction/GCD and Python interpreter instructions are not counted, but complete phase CPU/wall are measured.",
+  "reference_separation": "All candidate outputs and traces must be serialized, fsynced and identity-sealed before any reference case runs. Reference enumerates every admitted integer point and computes Green interval integrals with a distinct alternating exponential enclosure.",
+  "originals": "Inputs, complete candidate numeric evaluation trace, compact outward dyadic reference intervals for every enumerated row, failures, source counters, process CPU/wall and host resource observations. Full internal Fraction temporaries are not claimed retained.",
+  "reference_export": {
+    "rounding": "outward exact integer floor/ceiling",
+    "bits": 96
+  },
+  "comparison": {
+    "same_grid_argmax": true,
+    "same_feasible_interval": true,
+    "objective_interval_overlap": true,
+    "protected_old_parameter_required": true,
+    "strict_positive_improvement_not_required_for_no_change": true
+  },
+  "resource_plan": {
+    "host": "x230",
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "timeout_seconds": 600,
+    "minimum_available_bytes": 1073741824,
+    "minimum_free_disk_bytes": 104857600,
+    "maximum_output_uncompressed_bytes": 16777216
+  },
+  "cases": [
+    {
+      "id": "A_interior_q8",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "B_age_protected",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 192,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "3/5",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "C_tail_protected",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1/5",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "D_single_feasible_age",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 256,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1/2",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "E_lower_endpoint",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "1",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "F_upper_endpoint",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "-1",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "G_signed_low_reward",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "-1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "H_flat_retains_old",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 157,
+        "low_reward": "0",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "I_interior_q12",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 12,
+        "old_index": 2048,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "OPTIMAL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "J_infeasible_age",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1/10",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "INFEASIBLE_AGE",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "K_infeasible_tail",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "0",
+        "exp_terms": 24
+      },
+      "expected": "INFEASIBLE_TAIL",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "L_insufficient_precision",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 64,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1/10",
+        "exp_terms": 1
+      },
+      "expected": "UNCERTAIN_PROTECTION",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "M_baseline_not_feasible",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "3/5",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "BASELINE_NOT_FEASIBLE",
+      "reference": true,
+      "control": "normal"
+    },
+    {
+      "id": "N_zero_work_budget",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "WORK_BUDGET",
+      "reference": false,
+      "control": "zero_budget"
+    },
+    {
+      "id": "O_expired_initial_deadline",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "DEADLINE",
+      "reference": false,
+      "control": "expired_initial"
+    },
+    {
+      "id": "P_expired_final_deadline",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "DEADLINE",
+      "reference": false,
+      "control": "expired_final"
+    },
+    {
+      "id": "Q_model_scope",
+      "input": {
+        "model": {
+          "D": "2",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "MODEL_SCOPE",
+      "reference": false,
+      "control": "normal"
+    },
+    {
+      "id": "R_grid_scope",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 13,
+        "old_index": 128,
+        "low_reward": "1",
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "GRID_SCOPE",
+      "reference": false,
+      "control": "normal"
+    },
+    {
+      "id": "S_float_encoding",
+      "input": {
+        "model": {
+          "D": "1",
+          "beta": "1",
+          "s": "1",
+          "h": "1"
+        },
+        "grid_bits": 8,
+        "old_index": 128,
+        "low_reward": 0.5,
+        "age_reward": "0",
+        "age_cap": "1",
+        "tail_cap": "1",
+        "exp_terms": 24
+      },
+      "expected": "RATIONAL_ENCODING",
+      "reference": false,
+      "control": "normal"
+    }
+  ],
+  "success_does_not_establish": [
+    "general BP replacement",
+    "foundation model training",
+    "native HIA or Rust qualification",
+    "real task usefulness",
+    "actual HMCELL3 reset wire profile",
+    "operator adoption"
+  ],
+  "revision_reason": "Independent static review found unexpected case exceptions could omit the in-progress trace/meter; preserve the whole caught case and stop before any reference. Enforce a cumulative scientific JSON output budget.",
+  "freeze_note": "Candidate002 reviewed source is frozen for exactly one execution. Numeric implementation is unchanged from reviewed002. External runtime request must install a 600 second process timeout. Memory/CPU cgroup observations before and after do not prove no administrator changes during execution. Output-cap or forced termination can leave only a durable prefix.",
+  "freeze_utc": "2027-01-01 01:53:20 UTC"
+}

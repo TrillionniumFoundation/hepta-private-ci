@@ -1,0 +1,370 @@
+{
+  "candidate_qualified": false,
+  "case_id": "02_budget",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "result_status": "finite_model_optimum",
+    "status": "returned"
+  },
+  "explicit_api_calls_attempted": {
+    "parse_model": 1,
+    "solve_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "c66892aa925530320c92bf870478edee544d58966a790eef6c406064058b6ef4",
+  "kind": "budget",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "result": {
+      "bases_considered": 4,
+      "basis": [
+        0,
+        2,
+        3
+      ],
+      "dual_column_slack": [
+        "0",
+        "2/5",
+        "0",
+        "0"
+      ],
+      "dual_lambda": "8/5",
+      "dual_objective": "44/25",
+      "dual_potential": [
+        "0",
+        "-4/5"
+      ],
+      "dual_resource_prices": [
+        "8/5"
+      ],
+      "feasible_bases_seen": 2,
+      "gap": "0",
+      "objective": "44/25",
+      "policy": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "12/17",
+          "5/17"
+        ]
+      ],
+      "policy_readback": {
+        "bias": [
+          "0",
+          "-12/25"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "5/17"
+          ]
+        ],
+        "cost_rates": [
+          "1/10"
+        ],
+        "mean_time": "5/4",
+        "occupancy": [
+          "23/50",
+          "0",
+          "6/25",
+          "1/10"
+        ],
+        "p": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "23/34",
+            "11/34"
+          ]
+        ],
+        "r": [
+          "2",
+          "42/17"
+        ],
+        "rate": "44/25",
+        "stationary": [
+          "23/40",
+          "17/40"
+        ],
+        "t": [
+          "1",
+          "27/17"
+        ]
+      },
+      "positive_actions": 3,
+      "positive_states": 2,
+      "primal_residuals": [
+        "0",
+        "0",
+        "0"
+      ],
+      "production_adoption": false,
+      "resource_slack": [
+        "0"
+      ],
+      "singular_bases_seen": 0,
+      "status": "finite_model_optimum",
+      "x": [
+        "23/50",
+        "0",
+        "6/25",
+        "1/10"
+      ]
+    },
+    "status": "returned"
+  },
+  "partial": {
+    "nominal_solution": {
+      "bases_considered": 4,
+      "basis": [
+        0,
+        2,
+        3
+      ],
+      "dual_column_slack": [
+        "0",
+        "2/5",
+        "0",
+        "0"
+      ],
+      "dual_lambda": "8/5",
+      "dual_objective": "44/25",
+      "dual_potential": [
+        "0",
+        "-4/5"
+      ],
+      "dual_resource_prices": [
+        "8/5"
+      ],
+      "feasible_bases_seen": 2,
+      "gap": "0",
+      "objective": "44/25",
+      "policy": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "12/17",
+          "5/17"
+        ]
+      ],
+      "policy_readback": {
+        "bias": [
+          "0",
+          "-12/25"
+        ],
+        "bias_residuals": [
+          "0",
+          "0"
+        ],
+        "c": [
+          [
+            "0"
+          ],
+          [
+            "5/17"
+          ]
+        ],
+        "cost_rates": [
+          "1/10"
+        ],
+        "mean_time": "5/4",
+        "occupancy": [
+          "23/50",
+          "0",
+          "6/25",
+          "1/10"
+        ],
+        "p": [
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            "23/34",
+            "11/34"
+          ]
+        ],
+        "r": [
+          "2",
+          "42/17"
+        ],
+        "rate": "44/25",
+        "stationary": [
+          "23/40",
+          "17/40"
+        ],
+        "t": [
+          "1",
+          "27/17"
+        ]
+      },
+      "positive_actions": 3,
+      "positive_states": 2,
+      "primal_residuals": [
+        "0",
+        "0",
+        "0"
+      ],
+      "production_adoption": false,
+      "resource_slack": [
+        "0"
+      ],
+      "singular_bases_seen": 0,
+      "status": "finite_model_optimum",
+      "x": [
+        "23/50",
+        "0",
+        "6/25",
+        "1/10"
+      ]
+    },
+    "validated_model": {
+      "actions": [
+        {
+          "c": [
+            "0"
+          ],
+          "name": "0fast",
+          "p": [
+            "1/2",
+            "1/2"
+          ],
+          "r": "2",
+          "state": 0,
+          "t": "1"
+        },
+        {
+          "c": [
+            "1"
+          ],
+          "name": "0deep",
+          "p": [
+            "1/4",
+            "3/4"
+          ],
+          "r": "5",
+          "state": 0,
+          "t": "2"
+        },
+        {
+          "c": [
+            "0"
+          ],
+          "name": "1fast",
+          "p": [
+            "3/4",
+            "1/4"
+          ],
+          "r": "1",
+          "state": 1,
+          "t": "1"
+        },
+        {
+          "c": [
+            "1"
+          ],
+          "name": "1deep",
+          "p": [
+            "1/2",
+            "1/2"
+          ],
+          "r": "6",
+          "state": 1,
+          "t": "3"
+        }
+      ],
+      "bounds": [
+        "1/10"
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 2,
+      "name": "budget_2",
+      "return_potential": [
+        "0",
+        "2"
+      ],
+      "rho": 0
+    }
+  },
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15360,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.015961,
+      "user_seconds": 0.104076
+    },
+    "system_cpu_seconds": 0.00032000000000000084,
+    "user_cpu_seconds": 0.004377000000000006,
+    "wall_nanoseconds": 4708559
+  },
+  "work": {
+    "attempted": 738,
+    "completed": 738,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 115,
+      "basis_attempt": 4,
+      "divide": 94,
+      "final_candidate_check": 1,
+      "input_rational": 23,
+      "linear_system": 8,
+      "model_validation_finished": 1,
+      "multiply": 278,
+      "pivot_comparison": 22,
+      "subtract": 192
+    },
+    "provisional": {
+      "basis": [
+        0,
+        2,
+        3
+      ],
+      "objective": "44/25",
+      "x": [
+        "23/50",
+        "0",
+        "6/25",
+        "1/10"
+      ]
+    },
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

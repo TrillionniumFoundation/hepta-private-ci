@@ -1,0 +1,222 @@
+{
+  "group": 3,
+  "name": "control_03_reachability_and_regularization",
+  "passed": true,
+  "assertions": 7,
+  "details": {
+    "orthogonal_target": {
+      "x0": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ],
+      "sensitivity": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "4"
+          }
+        ]
+      ],
+      "Z": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "4"
+          }
+        ]
+      ],
+      "e": [
+        {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        {
+          "numerator": "-2",
+          "denominator": "1"
+        }
+      ],
+      "H": [
+        [
+          {
+            "numerator": "9",
+            "denominator": "16"
+          }
+        ]
+      ],
+      "h": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ],
+      "delta": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ],
+      "x": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ],
+      "objective": {
+        "numerator": "5",
+        "denominator": "2"
+      }
+    },
+    "reachable_but_regularized": {
+      "x0": [
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        {
+          "numerator": "0",
+          "denominator": "1"
+        }
+      ],
+      "sensitivity": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "4"
+          }
+        ]
+      ],
+      "Z": [
+        [
+          {
+            "numerator": "1",
+            "denominator": "2"
+          }
+        ],
+        [
+          {
+            "numerator": "1",
+            "denominator": "4"
+          }
+        ]
+      ],
+      "e": [
+        {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        {
+          "numerator": "1",
+          "denominator": "2"
+        }
+      ],
+      "H": [
+        [
+          {
+            "numerator": "9",
+            "denominator": "16"
+          }
+        ]
+      ],
+      "h": [
+        {
+          "numerator": "5",
+          "denominator": "8"
+        }
+      ],
+      "delta": [
+        {
+          "numerator": "10",
+          "denominator": "9"
+        }
+      ],
+      "x": [
+        {
+          "numerator": "10",
+          "denominator": "9"
+        },
+        {
+          "numerator": "5",
+          "denominator": "9"
+        },
+        {
+          "numerator": "5",
+          "denominator": "18"
+        }
+      ],
+      "objective": {
+        "numerator": "5",
+        "denominator": "18"
+      }
+    }
+  },
+  "cpu_ns": 1003345,
+  "wall_ns": 379506,
+  "actual_counts": {
+    "affine_operator_evaluations": 0,
+    "state_coordinates_updated": 0,
+    "neumann_rounds": 0,
+    "quantized_affine_rounds": 0,
+    "synthetic_nonzero_edge_scalar_contributions": 0,
+    "matrix_vector_products": 9,
+    "linear_system_calls_total": 6,
+    "state_equation_solves": 2,
+    "sensitivity_column_solves": 2,
+    "ridge_normal_solves": 2,
+    "adjoint_equation_solves": 0,
+    "reference_kkt_solves": 0,
+    "nonlinear_operator_evaluations": 0,
+    "bound_iterations": 0
+  }
+}

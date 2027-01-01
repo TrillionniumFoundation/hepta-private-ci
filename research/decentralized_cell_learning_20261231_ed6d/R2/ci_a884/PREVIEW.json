@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.ci-refresh.latest-merge-preview.v1",
+  "source": "2641e0f05f1202d6a29df533df0787bc0e4fcc21",
+  "base": "a884f135ec66e39cb191aa7ca4790d348af0cab0",
+  "accepted": true,
+  "remote_writes": 0,
+  "scientific_executions": 0,
+  "commands": [
+    {
+      "name": "fetch",
+      "command": [
+        "git",
+        "--git-dir=/workspace/scratch/ed6d7ac40131/continuation_r2/ci_refresh_main03/metadata003/objects.git",
+        "fetch",
+        "--filter=blob:none",
+        "--depth=256",
+        "origin",
+        "a884f135ec66e39cb191aa7ca4790d348af0cab0"
+      ],
+      "exit_code": 0,
+      "stop": null,
+      "wall_seconds": 6.226660551998066
+    },
+    {
+      "name": "merge_base",
+      "command": [
+        "git",
+        "--git-dir=/workspace/scratch/ed6d7ac40131/continuation_r2/ci_refresh_main03/metadata003/objects.git",
+        "merge-base",
+        "2641e0f05f1202d6a29df533df0787bc0e4fcc21",
+        "a884f135ec66e39cb191aa7ca4790d348af0cab0"
+      ],
+      "exit_code": 0,
+      "stop": null,
+      "wall_seconds": 0.20142553199912072
+    },
+    {
+      "name": "merge_tree",
+      "command": [
+        "git",
+        "--git-dir=/workspace/scratch/ed6d7ac40131/continuation_r2/ci_refresh_main03/metadata003/objects.git",
+        "merge-tree",
+        "--write-tree",
+        "2641e0f05f1202d6a29df533df0787bc0e4fcc21",
+        "a884f135ec66e39cb191aa7ca4790d348af0cab0"
+      ],
+      "exit_code": 0,
+      "stop": null,
+      "wall_seconds": 0.2011227629991481
+    },
+    {
+      "name": "base_tree",
+      "command": [
+        "git",
+        "--git-dir=/workspace/scratch/ed6d7ac40131/continuation_r2/ci_refresh_main03/metadata003/objects.git",
+        "rev-parse",
+        "a884f135ec66e39cb191aa7ca4790d348af0cab0^{tree}"
+      ],
+      "exit_code": 0,
+      "stop": null,
+      "wall_seconds": 0.20184580600107438
+    }
+  ],
+  "disk_profile": {
+    "entry_bytes": 50331648,
+    "ongoing_floor_bytes": 33554432,
+    "scope": "incremental blob-filtered metadata; existing qualified metadata repository"
+  },
+  "merge_base": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
+  "tree": "937393f088573073a123b3923f9edac98859dc9a",
+  "base_tree": "d37076842e5c1b5d1f2634cc5b244554e26c2041"
+}

@@ -1,0 +1,64 @@
+{
+  "candidate_qualified": false,
+  "case_id": "25_zero_work",
+  "clock_profile": "real_monotonic",
+  "expected": {
+    "code": "WORK_LIMIT",
+    "provisional": false,
+    "status": "refused"
+  },
+  "explicit_api_calls_attempted": {
+    "parse_model": 1
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "9d3fec2be4e50cd23fbd9e44423c83e686cc8fbf69eeeb3f55932bb5d06219a7",
+  "kind": "zero_work",
+  "nested_policy_evaluations_separately_counted": false,
+  "outcome": {
+    "code": "WORK_LIMIT",
+    "error": {
+      "message": "declared arithmetic/control work exhausted",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 298, in primary_case\n    model = invoke('parse_model', deepcopy(case['model']), budget)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/run_study.py\", line 295, in invoke\n    return getattr(core, name)(*arguments, **keywords)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/occupancy_solver.py\", line 29, in parse_model\n    bounds = [budget.parse(value) for value in raw['budgets']]\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/rational_work.py\", line 71, in parse\n    op = self.begin('input_rational')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/ed6d7ac40131/continuation_r2/circuit_occupancy_edit_candidate003/rational_work.py\", line 27, in begin\n    raise Refusal('WORK_LIMIT', 'declared arithmetic/control work exhausted')\nrational_work.Refusal: declared arithmetic/control work exhausted\n",
+      "traceback_truncated": false,
+      "type": "Refusal"
+    },
+    "status": "refused"
+  },
+  "partial": {},
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 15488,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028346,
+      "user_seconds": 0.192708
+    },
+    "system_cpu_seconds": 0.0,
+    "user_cpu_seconds": 0.0010830000000000006,
+    "wall_nanoseconds": 1090635
+  },
+  "work": {
+    "attempted": 1,
+    "completed": 0,
+    "hardware_instructions": null,
+    "limit": 0,
+    "operations": {},
+    "provisional": null,
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

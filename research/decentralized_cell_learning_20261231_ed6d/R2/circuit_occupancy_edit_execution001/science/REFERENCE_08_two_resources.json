@@ -1,0 +1,136 @@
+{
+  "candidate_qualified": false,
+  "case_id": "08_two_resources",
+  "checks": [
+    {
+      "field": "08_two_resources.status",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.x[0]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.x[1]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.x[2]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.x[3]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.policy[0][0]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.policy[0][1]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.policy[1][0]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.policy[1][1]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.objective",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.resource_slack[0]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.resource_slack[1]",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.positive_actions",
+      "passed": true
+    },
+    {
+      "field": "08_two_resources.positive_states",
+      "passed": true
+    }
+  ],
+  "expected": {
+    "objective": "47/25",
+    "policy": [
+      [
+        "14/19",
+        "5/19"
+      ],
+      [
+        "11/16",
+        "5/16"
+      ]
+    ],
+    "positive_actions": 4,
+    "positive_states": 2,
+    "resource_slack": [
+      "0",
+      "0"
+    ],
+    "status": "finite_model_optimum",
+    "x": [
+      "7/25",
+      "1/10",
+      "11/50",
+      "1/10"
+    ]
+  },
+  "false_flags": {
+    "actual_user_benefit_demonstrated": false,
+    "general_neural_training": false,
+    "model_calls": 0,
+    "native_runs": 0,
+    "network_calls": 0,
+    "production_adoption": false,
+    "real_users": 0,
+    "settlement_authority": false,
+    "training_runs": 0
+  },
+  "input_sha256": "86754d6dcf79461aa0b28db609c6ca09f4002b517526d76be55aaf2faa6b6171",
+  "oracle_kind": "independent_closed_formula",
+  "primary_case_sha256": "a69c91a764c9ee4fc806f126e885d51b1b2985d500c6a0732a84ea16ba81affa",
+  "status": "passed",
+  "timing": {
+    "clock": "time.monotonic_ns",
+    "process_peak_rss": {
+      "peak_rss_raw": 16896,
+      "peak_rss_unit": "KiB",
+      "scope": "whole current Python process; not request CPU attribution",
+      "system_seconds": 0.028346,
+      "user_seconds": 0.242272
+    },
+    "system_cpu_seconds": 0.0,
+    "user_cpu_seconds": 0.0006019999999999914,
+    "wall_nanoseconds": 605922
+  },
+  "work": {
+    "attempted": 8,
+    "completed": 8,
+    "hardware_instructions": null,
+    "limit": 250000,
+    "operations": {
+      "add": 2,
+      "closed_two_resource_optimum": 1,
+      "divide": 4,
+      "reference_case_finished": 1
+    },
+    "unmeasured_control": [
+      "Python comparison and container overhead"
+    ],
+    "unmeasured_inside_primitive": [
+      "integer arithmetic",
+      "GCD",
+      "allocation"
+    ]
+  }
+}

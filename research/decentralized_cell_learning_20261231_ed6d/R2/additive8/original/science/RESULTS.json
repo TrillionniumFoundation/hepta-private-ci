@@ -1,0 +1,2815 @@
+{
+  "schema": "hepta.circuit-direct-edit.fraction-results.v1",
+  "passed": true,
+  "groups_planned": 8,
+  "groups_attempted": 8,
+  "groups_passed": 8,
+  "assertions": 203,
+  "actual_counts": {
+    "affine_operator_evaluations": 557,
+    "state_coordinates_updated": 593,
+    "neumann_rounds": 298,
+    "quantized_affine_rounds": 255,
+    "synthetic_nonzero_edge_scalar_contributions": 584,
+    "matrix_vector_products": 627,
+    "linear_system_calls_total": 32,
+    "state_equation_solves": 5,
+    "sensitivity_column_solves": 7,
+    "ridge_normal_solves": 13,
+    "adjoint_equation_solves": 5,
+    "reference_kkt_solves": 2,
+    "nonlinear_operator_evaluations": 14,
+    "bound_iterations": 162
+  },
+  "cpu_ns": 12515887,
+  "wall_ns": 13234729,
+  "maxrss": 23380,
+  "maxrss_unit": "KiB on the required Linux execution profile",
+  "sources_before": [
+    {
+      "path": "fraction_controls.py",
+      "bytes": 31783,
+      "sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 4135,
+      "sha256": "8b2d313fac80ada7eb5bfaec26b667279f47ec805e9edc981e669c42b73a47a4"
+    },
+    {
+      "path": "CIRCUIT_DIRECT_EDIT_ZH.md",
+      "bytes": 18653,
+      "sha256": "b0df36e0035db4e5b3cba00e20ca30c4fbc03e60cb9d6d9457c2f061f2519813"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "fraction_controls.py",
+      "bytes": 31783,
+      "sha256": "b0cd1c35e51bb5fb6d82e01f065a579e65fdea3165ccb62bb1ee9362136cdd7c"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 4135,
+      "sha256": "8b2d313fac80ada7eb5bfaec26b667279f47ec805e9edc981e669c42b73a47a4"
+    },
+    {
+      "path": "CIRCUIT_DIRECT_EDIT_ZH.md",
+      "bytes": 18653,
+      "sha256": "b0df36e0035db4e5b3cba00e20ca30c4fbc03e60cb9d6d9457c2f061f2519813"
+    }
+  ],
+  "sources_unchanged": true,
+  "execution_error": null,
+  "groups": [
+    {
+      "group": 1,
+      "name": "control_01_direct_vs_independent_kkt",
+      "passed": true,
+      "assertions": 16,
+      "details": [
+        {
+          "name": "two_cell",
+          "A": [
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "b": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "U": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "C": [
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "r": [
+            {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          ],
+          "lambda": {
+            "numerator": "1",
+            "denominator": "4"
+          },
+          "q": {
+            "numerator": "1",
+            "denominator": "2"
+          },
+          "candidate": {
+            "x0": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "sensitivity": [
+              [
+                {
+                  "numerator": "1",
+                  "denominator": "1"
+                }
+              ],
+              [
+                {
+                  "numerator": "1",
+                  "denominator": "2"
+                }
+              ]
+            ],
+            "Z": [
+              [
+                {
+                  "numerator": "1",
+                  "denominator": "2"
+                }
+              ]
+            ],
+            "e": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            "H": [
+              [
+                {
+                  "numerator": "1",
+                  "denominator": "2"
+                }
+              ]
+            ],
+            "h": [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            "delta": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            "x": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            "objective": {
+              "numerator": "1",
+              "denominator": "4"
+            }
+          },
+          "independent_kkt": {
+            "x": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            "delta": [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            "multiplier": [
+              {
+                "numerator": "1",
+                "denominator": "4"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ]
+          },
+          "adjoint": [
+            {
+              "numerator": "-1",
+              "denominator": "4"
+            },
+            {
+              "numerator": "-1",
+              "denominator": "2"
+            }
+          ]
+        },
+        {
+          "name": "signed_three_cell",
+          "A": [
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "4"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-1",
+                "denominator": "4"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "4"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "b": [
+            {
+              "numerator": "1",
+              "denominator": "8"
+            },
+            {
+              "numerator": "-1",
+              "denominator": "8"
+            },
+            {
+              "numerator": "1",
+              "denominator": "16"
+            }
+          ],
+          "U": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              }
+            ]
+          ],
+          "C": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "r": [
+            {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            {
+              "numerator": "-1",
+              "denominator": "2"
+            }
+          ],
+          "lambda": {
+            "numerator": "1",
+            "denominator": "3"
+          },
+          "q": {
+            "numerator": "1",
+            "denominator": "4"
+          },
+          "candidate": {
+            "x0": [
+              {
+                "numerator": "23",
+                "denominator": "260"
+              },
+              {
+                "numerator": "-19",
+                "denominator": "130"
+              },
+              {
+                "numerator": "11",
+                "denominator": "130"
+              }
+            ],
+            "sensitivity": [
+              [
+                {
+                  "numerator": "62",
+                  "denominator": "65"
+                },
+                {
+                  "numerator": "18",
+                  "denominator": "65"
+                }
+              ],
+              [
+                {
+                  "numerator": "-12",
+                  "denominator": "65"
+                },
+                {
+                  "numerator": "72",
+                  "denominator": "65"
+                }
+              ],
+              [
+                {
+                  "numerator": "48",
+                  "denominator": "65"
+                },
+                {
+                  "numerator": "-28",
+                  "denominator": "65"
+                }
+              ]
+            ],
+            "Z": [
+              [
+                {
+                  "numerator": "86",
+                  "denominator": "65"
+                },
+                {
+                  "numerator": "4",
+                  "denominator": "65"
+                }
+              ],
+              [
+                {
+                  "numerator": "36",
+                  "denominator": "65"
+                },
+                {
+                  "numerator": "44",
+                  "denominator": "65"
+                }
+              ]
+            ],
+            "e": [
+              {
+                "numerator": "161",
+                "denominator": "260"
+              },
+              {
+                "numerator": "-57",
+                "denominator": "130"
+              }
+            ],
+            "H": [
+              [
+                {
+                  "numerator": "30301",
+                  "denominator": "12675"
+                },
+                {
+                  "numerator": "1928",
+                  "denominator": "4225"
+                }
+              ],
+              [
+                {
+                  "numerator": "1928",
+                  "denominator": "4225"
+                },
+                {
+                  "numerator": "10081",
+                  "denominator": "12675"
+                }
+              ]
+            ],
+            "h": [
+              {
+                "numerator": "4871",
+                "denominator": "8450"
+              },
+              {
+                "numerator": "-1093",
+                "denominator": "4225"
+              }
+            ],
+            "delta": [
+              {
+                "numerator": "43845",
+                "denominator": "128762"
+              },
+              {
+                "numerator": "-33519",
+                "denominator": "64381"
+              }
+            ],
+            "x": [
+              {
+                "numerator": "69295",
+                "denominator": "257524"
+              },
+              {
+                "numerator": "-101171",
+                "denominator": "128762"
+              },
+              {
+                "numerator": "72151",
+                "denominator": "128762"
+              }
+            ],
+            "objective": {
+              "numerator": "252085",
+              "denominator": "2060192"
+            }
+          },
+          "independent_kkt": {
+            "x": [
+              {
+                "numerator": "69295",
+                "denominator": "257524"
+              },
+              {
+                "numerator": "-101171",
+                "denominator": "128762"
+              },
+              {
+                "numerator": "72151",
+                "denominator": "128762"
+              }
+            ],
+            "delta": [
+              {
+                "numerator": "43845",
+                "denominator": "128762"
+              },
+              {
+                "numerator": "-33519",
+                "denominator": "64381"
+              }
+            ],
+            "multiplier": [
+              {
+                "numerator": "11052",
+                "denominator": "64381"
+              },
+              {
+                "numerator": "-29835",
+                "denominator": "128762"
+              },
+              {
+                "numerator": "-7489",
+                "denominator": "64381"
+              }
+            ]
+          },
+          "adjoint": [
+            {
+              "numerator": "-11052",
+              "denominator": "64381"
+            },
+            {
+              "numerator": "29835",
+              "denominator": "128762"
+            },
+            {
+              "numerator": "7489",
+              "denominator": "64381"
+            }
+          ]
+        }
+      ],
+      "cpu_ns": 1302484,
+      "wall_ns": 1740604,
+      "actual_counts": {
+        "affine_operator_evaluations": 2,
+        "state_coordinates_updated": 5,
+        "neumann_rounds": 0,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 0,
+        "matrix_vector_products": 20,
+        "linear_system_calls_total": 11,
+        "state_equation_solves": 2,
+        "sensitivity_column_solves": 3,
+        "ridge_normal_solves": 2,
+        "adjoint_equation_solves": 2,
+        "reference_kkt_solves": 2,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 0
+      }
+    },
+    {
+      "group": 2,
+      "name": "control_02_local_zero_global_credit",
+      "passed": true,
+      "assertions": 7,
+      "details": {
+        "local_equation_residual": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "local_independent_gradient": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "global_gradient": [
+          {
+            "numerator": "-1",
+            "denominator": "2"
+          }
+        ],
+        "adjoint_zero": [
+          {
+            "numerator": "-1",
+            "denominator": "2"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "1"
+          }
+        ],
+        "adjoint_star": [
+          {
+            "numerator": "-1",
+            "denominator": "4"
+          },
+          {
+            "numerator": "-1",
+            "denominator": "2"
+          }
+        ],
+        "baseline_objective": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "edited_objective": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "local_and_global_targets_are_distinct": true
+      },
+      "cpu_ns": 0,
+      "wall_ns": 182088,
+      "actual_counts": {
+        "affine_operator_evaluations": 2,
+        "state_coordinates_updated": 4,
+        "neumann_rounds": 0,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 0,
+        "matrix_vector_products": 11,
+        "linear_system_calls_total": 2,
+        "state_equation_solves": 0,
+        "sensitivity_column_solves": 0,
+        "ridge_normal_solves": 0,
+        "adjoint_equation_solves": 2,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 0
+      }
+    },
+    {
+      "group": 3,
+      "name": "control_03_reachability_and_regularization",
+      "passed": true,
+      "assertions": 7,
+      "details": {
+        "orthogonal_target": {
+          "x0": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "sensitivity": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "4"
+              }
+            ]
+          ],
+          "Z": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "4"
+              }
+            ]
+          ],
+          "e": [
+            {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            {
+              "numerator": "-2",
+              "denominator": "1"
+            }
+          ],
+          "H": [
+            [
+              {
+                "numerator": "9",
+                "denominator": "16"
+              }
+            ]
+          ],
+          "h": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "delta": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "x": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "objective": {
+            "numerator": "5",
+            "denominator": "2"
+          }
+        },
+        "reachable_but_regularized": {
+          "x0": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "sensitivity": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "4"
+              }
+            ]
+          ],
+          "Z": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "4"
+              }
+            ]
+          ],
+          "e": [
+            {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ],
+          "H": [
+            [
+              {
+                "numerator": "9",
+                "denominator": "16"
+              }
+            ]
+          ],
+          "h": [
+            {
+              "numerator": "5",
+              "denominator": "8"
+            }
+          ],
+          "delta": [
+            {
+              "numerator": "10",
+              "denominator": "9"
+            }
+          ],
+          "x": [
+            {
+              "numerator": "10",
+              "denominator": "9"
+            },
+            {
+              "numerator": "5",
+              "denominator": "9"
+            },
+            {
+              "numerator": "5",
+              "denominator": "18"
+            }
+          ],
+          "objective": {
+            "numerator": "5",
+            "denominator": "18"
+          }
+        }
+      },
+      "cpu_ns": 1003345,
+      "wall_ns": 379506,
+      "actual_counts": {
+        "affine_operator_evaluations": 0,
+        "state_coordinates_updated": 0,
+        "neumann_rounds": 0,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 0,
+        "matrix_vector_products": 9,
+        "linear_system_calls_total": 6,
+        "state_equation_solves": 2,
+        "sensitivity_column_solves": 2,
+        "ridge_normal_solves": 2,
+        "adjoint_equation_solves": 0,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 0
+      }
+    },
+    {
+      "group": 4,
+      "name": "control_04_coupling_and_completion_of_square",
+      "passed": true,
+      "assertions": 24,
+      "details": {
+        "joint": {
+          "x0": [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ],
+          "sensitivity": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "Z": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "1",
+                "denominator": "1"
+              }
+            ]
+          ],
+          "e": [
+            {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          ],
+          "H": [
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "5",
+                "denominator": "4"
+              }
+            ]
+          ],
+          "h": [
+            {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          ],
+          "delta": [
+            {
+              "numerator": "1",
+              "denominator": "3"
+            },
+            {
+              "numerator": "2",
+              "denominator": "3"
+            }
+          ],
+          "x": [
+            {
+              "numerator": "1",
+              "denominator": "3"
+            },
+            {
+              "numerator": "5",
+              "denominator": "6"
+            }
+          ],
+          "objective": {
+            "numerator": "1",
+            "denominator": "12"
+          }
+        },
+        "independent_local_edit": [
+          {
+            "numerator": "1",
+            "denominator": "1"
+          },
+          {
+            "numerator": "4",
+            "denominator": "5"
+          }
+        ],
+        "independent_local_objective": {
+          "numerator": "1",
+          "denominator": "4"
+        },
+        "perturbations": [
+          {
+            "change": [
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "11",
+              "denominator": "32"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "1",
+              "denominator": "16"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "3",
+              "denominator": "32"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "5",
+              "denominator": "32"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "0",
+                "denominator": "1"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "5",
+              "denominator": "32"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "-1",
+                "denominator": "2"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "3",
+              "denominator": "32"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "0",
+                "denominator": "1"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "1",
+              "denominator": "16"
+            }
+          },
+          {
+            "change": [
+              {
+                "numerator": "1",
+                "denominator": "2"
+              },
+              {
+                "numerator": "1",
+                "denominator": "2"
+              }
+            ],
+            "objective_gap": {
+              "numerator": "11",
+              "denominator": "32"
+            }
+          }
+        ]
+      },
+      "cpu_ns": 998105,
+      "wall_ns": 655217,
+      "actual_counts": {
+        "affine_operator_evaluations": 0,
+        "state_coordinates_updated": 0,
+        "neumann_rounds": 0,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 0,
+        "matrix_vector_products": 34,
+        "linear_system_calls_total": 6,
+        "state_equation_solves": 1,
+        "sensitivity_column_solves": 2,
+        "ridge_normal_solves": 3,
+        "adjoint_equation_solves": 0,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 0
+      }
+    },
+    {
+      "group": 5,
+      "name": "control_05_neumann_and_adjoint_dual_norm",
+      "passed": true,
+      "assertions": 36,
+      "details": {
+        "scalar": [
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 0,
+            "partial": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "2",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 1,
+            "partial": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 2,
+            "partial": {
+              "numerator": "3",
+              "denominator": "2"
+            },
+            "tail": {
+              "numerator": "1",
+              "denominator": "2"
+            }
+          },
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 4,
+            "partial": {
+              "numerator": "15",
+              "denominator": "8"
+            },
+            "tail": {
+              "numerator": "1",
+              "denominator": "8"
+            }
+          },
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 8,
+            "partial": {
+              "numerator": "255",
+              "denominator": "128"
+            },
+            "tail": {
+              "numerator": "1",
+              "denominator": "128"
+            }
+          },
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 16,
+            "partial": {
+              "numerator": "65535",
+              "denominator": "32768"
+            },
+            "tail": {
+              "numerator": "1",
+              "denominator": "32768"
+            }
+          },
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 32,
+            "partial": {
+              "numerator": "4294967295",
+              "denominator": "2147483648"
+            },
+            "tail": {
+              "numerator": "1",
+              "denominator": "2147483648"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 0,
+            "partial": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "4",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 1,
+            "partial": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "3",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 2,
+            "partial": {
+              "numerator": "7",
+              "denominator": "4"
+            },
+            "tail": {
+              "numerator": "9",
+              "denominator": "4"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 4,
+            "partial": {
+              "numerator": "175",
+              "denominator": "64"
+            },
+            "tail": {
+              "numerator": "81",
+              "denominator": "64"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 8,
+            "partial": {
+              "numerator": "58975",
+              "denominator": "16384"
+            },
+            "tail": {
+              "numerator": "6561",
+              "denominator": "16384"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 16,
+            "partial": {
+              "numerator": "4251920575",
+              "denominator": "1073741824"
+            },
+            "tail": {
+              "numerator": "43046721",
+              "denominator": "1073741824"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "steps": 32,
+            "partial": {
+              "numerator": "18444891053520699775",
+              "denominator": "4611686018427387904"
+            },
+            "tail": {
+              "numerator": "1853020188851841",
+              "denominator": "4611686018427387904"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 0,
+            "partial": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "8",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 1,
+            "partial": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "7",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 2,
+            "partial": {
+              "numerator": "15",
+              "denominator": "8"
+            },
+            "tail": {
+              "numerator": "49",
+              "denominator": "8"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 4,
+            "partial": {
+              "numerator": "1695",
+              "denominator": "512"
+            },
+            "tail": {
+              "numerator": "2401",
+              "denominator": "512"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 8,
+            "partial": {
+              "numerator": "11012415",
+              "denominator": "2097152"
+            },
+            "tail": {
+              "numerator": "5764801",
+              "denominator": "2097152"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 16,
+            "partial": {
+              "numerator": "248242046141055",
+              "denominator": "35184372088832"
+            },
+            "tail": {
+              "numerator": "33232930569601",
+              "denominator": "35184372088832"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "steps": 32,
+            "partial": {
+              "numerator": "78123734840020416947238651135",
+              "denominator": "9903520314283042199192993792"
+            },
+            "tail": {
+              "numerator": "1104427674243920646305299201",
+              "denominator": "9903520314283042199192993792"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 0,
+            "partial": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "16",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 1,
+            "partial": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "tail": {
+              "numerator": "15",
+              "denominator": "1"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 2,
+            "partial": {
+              "numerator": "31",
+              "denominator": "16"
+            },
+            "tail": {
+              "numerator": "225",
+              "denominator": "16"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 4,
+            "partial": {
+              "numerator": "14911",
+              "denominator": "4096"
+            },
+            "tail": {
+              "numerator": "50625",
+              "denominator": "4096"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 8,
+            "partial": {
+              "numerator": "1732076671",
+              "denominator": "268435456"
+            },
+            "tail": {
+              "numerator": "2562890625",
+              "denominator": "268435456"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 16,
+            "partial": {
+              "numerator": "11878335717996660991",
+              "denominator": "1152921504606846976"
+            },
+            "tail": {
+              "numerator": "6568408355712890625",
+              "denominator": "1152921504606846976"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 32,
+            "partial": {
+              "numerator": "297138378593539543962964050638555320831",
+              "denominator": "21267647932558653966460912964485513216"
+            },
+            "tail": {
+              "numerator": "43143988327398919500410556793212890625",
+              "denominator": "21267647932558653966460912964485513216"
+            }
+          }
+        ],
+        "A": [
+          [
+            {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            {
+              "numerator": "1",
+              "denominator": "1"
+            }
+          ],
+          [
+            {
+              "numerator": "1",
+              "denominator": "8"
+            },
+            {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          ]
+        ],
+        "weights": [
+          {
+            "numerator": "2",
+            "denominator": "1"
+          },
+          {
+            "numerator": "1",
+            "denominator": "1"
+          }
+        ],
+        "wrong_transpose_weighted_infinity_norm": {
+          "numerator": "2",
+          "denominator": "1"
+        },
+        "exact_adjoint": [
+          {
+            "numerator": "9",
+            "denominator": "7"
+          },
+          {
+            "numerator": "16",
+            "denominator": "7"
+          }
+        ],
+        "adjoint_dual_norm_records": [
+          {
+            "steps": 0,
+            "error": {
+              "numerator": "34",
+              "denominator": "7"
+            },
+            "bound": {
+              "numerator": "6",
+              "denominator": "1"
+            }
+          },
+          {
+            "steps": 1,
+            "error": {
+              "numerator": "13",
+              "denominator": "7"
+            },
+            "bound": {
+              "numerator": "3",
+              "denominator": "1"
+            }
+          },
+          {
+            "steps": 2,
+            "error": {
+              "numerator": "17",
+              "denominator": "28"
+            },
+            "bound": {
+              "numerator": "3",
+              "denominator": "2"
+            }
+          },
+          {
+            "steps": 4,
+            "error": {
+              "numerator": "17",
+              "denominator": "224"
+            },
+            "bound": {
+              "numerator": "3",
+              "denominator": "8"
+            }
+          },
+          {
+            "steps": 8,
+            "error": {
+              "numerator": "17",
+              "denominator": "14336"
+            },
+            "bound": {
+              "numerator": "3",
+              "denominator": "128"
+            }
+          },
+          {
+            "steps": 16,
+            "error": {
+              "numerator": "17",
+              "denominator": "58720256"
+            },
+            "bound": {
+              "numerator": "3",
+              "denominator": "32768"
+            }
+          }
+        ]
+      },
+      "cpu_ns": 1998374,
+      "wall_ns": 1942880,
+      "actual_counts": {
+        "affine_operator_evaluations": 283,
+        "state_coordinates_updated": 314,
+        "neumann_rounds": 283,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 314,
+        "matrix_vector_products": 283,
+        "linear_system_calls_total": 1,
+        "state_equation_solves": 0,
+        "sensitivity_column_solves": 0,
+        "ridge_normal_solves": 0,
+        "adjoint_equation_solves": 1,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 0
+      }
+    },
+    {
+      "group": 6,
+      "name": "control_06_approximate_edit_certificate",
+      "passed": true,
+      "assertions": 43,
+      "details": {
+        "true_optimum_delta": {
+          "numerator": "4",
+          "denominator": "33"
+        },
+        "counterexample": {
+          "tau": {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "true_gradient": {
+            "numerator": "61",
+            "denominator": "8"
+          },
+          "gap": {
+            "numerator": "3721",
+            "denominator": "2112"
+          }
+        },
+        "records": [
+          {
+            "steps": 0,
+            "Zhat": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "ehat": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "eps_Z": {
+              "numerator": "4",
+              "denominator": "1"
+            },
+            "eps_e": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "delta": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tau": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "B": {
+              "numerator": "6",
+              "denominator": "1"
+            },
+            "true_gradient": {
+              "numerator": "-2",
+              "denominator": "1"
+            },
+            "parameter_error": {
+              "numerator": "4",
+              "denominator": "33"
+            },
+            "objective_gap": {
+              "numerator": "4",
+              "denominator": "33"
+            }
+          },
+          {
+            "steps": 0,
+            "Zhat": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "ehat": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "eps_Z": {
+              "numerator": "4",
+              "denominator": "1"
+            },
+            "eps_e": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "delta": {
+              "numerator": "1",
+              "denominator": "256"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "1",
+              "denominator": "256"
+            },
+            "tau": {
+              "numerator": "1",
+              "denominator": "512"
+            },
+            "B": {
+              "numerator": "3105",
+              "denominator": "512"
+            },
+            "true_gradient": {
+              "numerator": "-991",
+              "denominator": "512"
+            },
+            "parameter_error": {
+              "numerator": "991",
+              "denominator": "8448"
+            },
+            "objective_gap": {
+              "numerator": "982081",
+              "denominator": "8650752"
+            }
+          },
+          {
+            "steps": 1,
+            "Zhat": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "ehat": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "eps_Z": {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            "eps_e": {
+              "numerator": "3",
+              "denominator": "8"
+            },
+            "delta": {
+              "numerator": "7",
+              "denominator": "12"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tau": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "B": {
+              "numerator": "103",
+              "denominator": "8"
+            },
+            "true_gradient": {
+              "numerator": "61",
+              "denominator": "8"
+            },
+            "parameter_error": {
+              "numerator": "61",
+              "denominator": "132"
+            },
+            "objective_gap": {
+              "numerator": "3721",
+              "denominator": "2112"
+            }
+          },
+          {
+            "steps": 1,
+            "Zhat": {
+              "numerator": "1",
+              "denominator": "1"
+            },
+            "ehat": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "eps_Z": {
+              "numerator": "3",
+              "denominator": "1"
+            },
+            "eps_e": {
+              "numerator": "3",
+              "denominator": "8"
+            },
+            "delta": {
+              "numerator": "451",
+              "denominator": "768"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "1",
+              "denominator": "256"
+            },
+            "tau": {
+              "numerator": "3",
+              "denominator": "512"
+            },
+            "B": {
+              "numerator": "6625",
+              "denominator": "512"
+            },
+            "true_gradient": {
+              "numerator": "3937",
+              "denominator": "512"
+            },
+            "parameter_error": {
+              "numerator": "3937",
+              "denominator": "8448"
+            },
+            "objective_gap": {
+              "numerator": "15499969",
+              "denominator": "8650752"
+            }
+          },
+          {
+            "steps": 2,
+            "Zhat": {
+              "numerator": "7",
+              "denominator": "4"
+            },
+            "ehat": {
+              "numerator": "25",
+              "denominator": "32"
+            },
+            "eps_Z": {
+              "numerator": "9",
+              "denominator": "4"
+            },
+            "eps_e": {
+              "numerator": "9",
+              "denominator": "32"
+            },
+            "delta": {
+              "numerator": "175",
+              "denominator": "456"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tau": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "B": {
+              "numerator": "9543",
+              "denominator": "1216"
+            },
+            "true_gradient": {
+              "numerator": "1317",
+              "denominator": "304"
+            },
+            "parameter_error": {
+              "numerator": "439",
+              "denominator": "1672"
+            },
+            "objective_gap": {
+              "numerator": "578163",
+              "denominator": "1016576"
+            }
+          },
+          {
+            "steps": 2,
+            "Zhat": {
+              "numerator": "7",
+              "denominator": "4"
+            },
+            "ehat": {
+              "numerator": "25",
+              "denominator": "32"
+            },
+            "eps_Z": {
+              "numerator": "9",
+              "denominator": "4"
+            },
+            "eps_e": {
+              "numerator": "9",
+              "denominator": "32"
+            },
+            "delta": {
+              "numerator": "5657",
+              "denominator": "14592"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "1",
+              "denominator": "256"
+            },
+            "tau": {
+              "numerator": "57",
+              "denominator": "4096"
+            },
+            "B": {
+              "numerator": "76971",
+              "denominator": "9728"
+            },
+            "true_gradient": {
+              "numerator": "42771",
+              "denominator": "9728"
+            },
+            "parameter_error": {
+              "numerator": "14257",
+              "denominator": "53504"
+            },
+            "objective_gap": {
+              "numerator": "609786147",
+              "denominator": "1040973824"
+            }
+          },
+          {
+            "steps": 4,
+            "Zhat": {
+              "numerator": "175",
+              "denominator": "64"
+            },
+            "ehat": {
+              "numerator": "337",
+              "denominator": "512"
+            },
+            "eps_Z": {
+              "numerator": "81",
+              "denominator": "64"
+            },
+            "eps_e": {
+              "numerator": "81",
+              "denominator": "512"
+            },
+            "delta": {
+              "numerator": "58975",
+              "denominator": "261384"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tau": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "B": {
+              "numerator": "604709739",
+              "denominator": "178438144"
+            },
+            "true_gradient": {
+              "numerator": "300213",
+              "denominator": "174256"
+            },
+            "parameter_error": {
+              "numerator": "100071",
+              "denominator": "958408"
+            },
+            "objective_gap": {
+              "numerator": "30042615123",
+              "denominator": "334016688896"
+            }
+          },
+          {
+            "steps": 4,
+            "Zhat": {
+              "numerator": "175",
+              "denominator": "64"
+            },
+            "ehat": {
+              "numerator": "337",
+              "denominator": "512"
+            },
+            "eps_Z": {
+              "numerator": "81",
+              "denominator": "64"
+            },
+            "eps_e": {
+              "numerator": "81",
+              "denominator": "512"
+            },
+            "delta": {
+              "numerator": "1919873",
+              "denominator": "8364288"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "1",
+              "denominator": "256"
+            },
+            "tau": {
+              "numerator": "32673",
+              "denominator": "1048576"
+            },
+            "B": {
+              "numerator": "616210635",
+              "denominator": "178438144"
+            },
+            "true_gradient": {
+              "numerator": "9966219",
+              "denominator": "5576192"
+            },
+            "parameter_error": {
+              "numerator": "3322073",
+              "denominator": "30669056"
+            },
+            "objective_gap": {
+              "numerator": "33108507051987",
+              "denominator": "342033089429504"
+            }
+          },
+          {
+            "steps": 8,
+            "Zhat": {
+              "numerator": "58975",
+              "denominator": "16384"
+            },
+            "ehat": {
+              "numerator": "72097",
+              "denominator": "131072"
+            },
+            "eps_Z": {
+              "numerator": "6561",
+              "denominator": "16384"
+            },
+            "eps_e": {
+              "numerator": "6561",
+              "denominator": "131072"
+            },
+            "delta": {
+              "numerator": "4251920575",
+              "denominator": "28898146824"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "tau": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "B": {
+              "numerator": "1122563275852376619",
+              "denominator": "1292881203375898624"
+            },
+            "true_gradient": {
+              "numerator": "8240263893",
+              "denominator": "19265431216"
+            },
+            "parameter_error": {
+              "numerator": "2746754631",
+              "denominator": "105959871688"
+            },
+            "objective_gap": {
+              "numerator": "22633983008759838483",
+              "denominator": "4082725239322699625216"
+            }
+          },
+          {
+            "steps": 8,
+            "Zhat": {
+              "numerator": "58975",
+              "denominator": "16384"
+            },
+            "ehat": {
+              "numerator": "72097",
+              "denominator": "131072"
+            },
+            "eps_Z": {
+              "numerator": "6561",
+              "denominator": "16384"
+            },
+            "eps_e": {
+              "numerator": "6561",
+              "denominator": "131072"
+            },
+            "delta": {
+              "numerator": "139673726753",
+              "denominator": "924740698368"
+            },
+            "explicit_edit_perturbation": {
+              "numerator": "1",
+              "denominator": "256"
+            },
+            "tau": {
+              "numerator": "3612268353",
+              "denominator": "68719476736"
+            },
+            "B": {
+              "numerator": "1205893509663713835",
+              "denominator": "1292881203375898624"
+            },
+            "true_gradient": {
+              "numerator": "303423396459",
+              "denominator": "616493798912"
+            },
+            "parameter_error": {
+              "numerator": "101141132153",
+              "denominator": "3390715894016"
+            },
+            "objective_gap": {
+              "numerator": "30688585839571831246227",
+              "denominator": "4180710645066444416221184"
+            }
+          }
+        ]
+      },
+      "cpu_ns": 0,
+      "wall_ns": 680715,
+      "actual_counts": {
+        "affine_operator_evaluations": 15,
+        "state_coordinates_updated": 15,
+        "neumann_rounds": 15,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 15,
+        "matrix_vector_products": 15,
+        "linear_system_calls_total": 6,
+        "state_equation_solves": 0,
+        "sensitivity_column_solves": 0,
+        "ridge_normal_solves": 6,
+        "adjoint_equation_solves": 0,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 0
+      }
+    },
+    {
+      "group": 7,
+      "name": "control_07_precision_and_round_budget",
+      "passed": true,
+      "assertions": 31,
+      "details": {
+        "epsilon": {
+          "numerator": "1",
+          "denominator": "16"
+        },
+        "updates": [
+          {
+            "k": 1,
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 1,
+            "beta_half": 6,
+            "actual_state": {
+              "numerator": "63",
+              "denominator": "64"
+            },
+            "actual_error": {
+              "numerator": "65",
+              "denominator": "64"
+            },
+            "bound": {
+              "numerator": "65",
+              "denominator": "64"
+            }
+          },
+          {
+            "k": 1,
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 4,
+            "beta_half": 6,
+            "actual_state": {
+              "numerator": "945",
+              "denominator": "512"
+            },
+            "actual_error": {
+              "numerator": "79",
+              "denominator": "512"
+            },
+            "bound": {
+              "numerator": "79",
+              "denominator": "512"
+            }
+          },
+          {
+            "k": 1,
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 16,
+            "beta_half": 6,
+            "actual_state": {
+              "numerator": "4128705",
+              "denominator": "2097152"
+            },
+            "actual_error": {
+              "numerator": "65599",
+              "denominator": "2097152"
+            },
+            "bound": {
+              "numerator": "65599",
+              "denominator": "2097152"
+            }
+          },
+          {
+            "k": 1,
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "steps": 64,
+            "beta_half": 6,
+            "actual_state": {
+              "numerator": "1162144876643701751745",
+              "denominator": "590295810358705651712"
+            },
+            "actual_error": {
+              "numerator": "18446744073709551679",
+              "denominator": "590295810358705651712"
+            },
+            "bound": {
+              "numerator": "18446744073709551679",
+              "denominator": "590295810358705651712"
+            }
+          },
+          {
+            "k": 4,
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 1,
+            "beta_half": 9,
+            "actual_state": {
+              "numerator": "511",
+              "denominator": "512"
+            },
+            "actual_error": {
+              "numerator": "7681",
+              "denominator": "512"
+            },
+            "bound": {
+              "numerator": "7681",
+              "denominator": "512"
+            }
+          },
+          {
+            "k": 4,
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 4,
+            "beta_half": 9,
+            "actual_state": {
+              "numerator": "7619521",
+              "denominator": "2097152"
+            },
+            "actual_error": {
+              "numerator": "25934911",
+              "denominator": "2097152"
+            },
+            "bound": {
+              "numerator": "25934911",
+              "denominator": "2097152"
+            }
+          },
+          {
+            "k": 4,
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 16,
+            "beta_half": 9,
+            "actual_state": {
+              "numerator": "6069829551896293766401",
+              "denominator": "590295810358705651712"
+            },
+            "actual_error": {
+              "numerator": "3374903413842996660991",
+              "denominator": "590295810358705651712"
+            },
+            "bound": {
+              "numerator": "3374903413842996660991",
+              "denominator": "590295810358705651712"
+            }
+          },
+          {
+            "k": 4,
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "steps": 64,
+            "beta_half": 9,
+            "actual_state": {
+              "numerator": "58218580294854466677340926520409356771937923055349609971646473787819152458897921",
+              "denominator": "3705346855594118253554271520278013051304639509300498049262642688253220148477952"
+            },
+            "actual_error": {
+              "numerator": "1066969394651425379527417804038852048936309093458358816555809224232369916749311",
+              "denominator": "3705346855594118253554271520278013051304639509300498049262642688253220148477952"
+            },
+            "bound": {
+              "numerator": "1066969394651425379527417804038852048936309093458358816555809224232369916749311",
+              "denominator": "3705346855594118253554271520278013051304639509300498049262642688253220148477952"
+            }
+          },
+          {
+            "k": 8,
+            "q": {
+              "numerator": "255",
+              "denominator": "256"
+            },
+            "steps": 1,
+            "beta_half": 13,
+            "actual_state": {
+              "numerator": "8191",
+              "denominator": "8192"
+            },
+            "actual_error": {
+              "numerator": "2088961",
+              "denominator": "8192"
+            },
+            "bound": {
+              "numerator": "2088961",
+              "denominator": "8192"
+            }
+          },
+          {
+            "k": 8,
+            "q": {
+              "numerator": "255",
+              "denominator": "256"
+            },
+            "steps": 4,
+            "beta_half": 13,
+            "actual_state": {
+              "numerator": "546476252161",
+              "denominator": "137438953472"
+            },
+            "actual_error": {
+              "numerator": "34637895836671",
+              "denominator": "137438953472"
+            },
+            "bound": {
+              "numerator": "34637895836671",
+              "denominator": "137438953472"
+            }
+          },
+          {
+            "k": 8,
+            "q": {
+              "numerator": "255",
+              "denominator": "256"
+            },
+            "steps": 16,
+            "beta_half": 13,
+            "actual_state": {
+              "numerator": "169191556279599062159492183858531632926721",
+              "denominator": "10889035741470030830827987437816582766592"
+            },
+            "actual_error": {
+              "numerator": "2618401593536728830532472600222513555320831",
+              "denominator": "10889035741470030830827987437816582766592"
+            },
+            "bound": {
+              "numerator": "2618401593536728830532472600222513555320831",
+              "denominator": "10889035741470030830827987437816582766592"
+            }
+          },
+          {
+            "k": 8,
+            "q": {
+              "numerator": "255",
+              "denominator": "256"
+            },
+            "steps": 64,
+            "beta_half": 13,
+            "actual_state": {
+              "numerator": "24334701848322509248215882826240041488873011448051603180148114080056898201162727307775064029452825171354641060319329929003536458877881814733650528927047720961",
+              "denominator": "429049853758163107186368799942587076079339706258956588087153966199096448962353503257659977541340909686081019461967553627320124249982290238285876768194691072"
+            },
+            "actual_error": {
+              "numerator": "85502060713767246191494529959062249987437953354241283370163301266911792733199769526185890221130447708282099921944363799590415349117584486267533923730793193471",
+              "denominator": "429049853758163107186368799942587076079339706258956588087153966199096448962353503257659977541340909686081019461967553627320124249982290238285876768194691072"
+            },
+            "bound": {
+              "numerator": "85502060713767246191494529959062249987437953354241283370163301266911792733199769526185890221130447708282099921944363799590415349117584486267533923730793193471",
+              "denominator": "429049853758163107186368799942587076079339706258956588087153966199096448962353503257659977541340909686081019461967553627320124249982290238285876768194691072"
+            }
+          }
+        ],
+        "round_thresholds": [
+          {
+            "q": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "minimum_steps": 6,
+            "tail": {
+              "numerator": "1",
+              "denominator": "32"
+            },
+            "previous_tail": {
+              "numerator": "1",
+              "denominator": "16"
+            }
+          },
+          {
+            "q": {
+              "numerator": "3",
+              "denominator": "4"
+            },
+            "minimum_steps": 17,
+            "tail": {
+              "numerator": "129140163",
+              "denominator": "4294967296"
+            },
+            "previous_tail": {
+              "numerator": "43046721",
+              "denominator": "1073741824"
+            }
+          },
+          {
+            "q": {
+              "numerator": "7",
+              "denominator": "8"
+            },
+            "minimum_steps": 42,
+            "tail": {
+              "numerator": "311973482284542371301330321821976049",
+              "denominator": "10633823966279326983230456482242756608"
+            },
+            "previous_tail": {
+              "numerator": "44567640326363195900190045974568007",
+              "denominator": "1329227995784915872903807060280344576"
+            }
+          },
+          {
+            "q": {
+              "numerator": "15",
+              "denominator": "16"
+            },
+            "minimum_steps": 97,
+            "tail": {
+              "numerator": "1204625711215452555251199133531975321512260416688532632382375614455574468729393000643312916508875787258148193359375",
+              "denominator": "39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306816"
+            },
+            "previous_tail": {
+              "numerator": "80308380747696837016746608902131688100817361112568842158825040963704964581959533376220861100591719150543212890625",
+              "denominator": "2462625387274654950767440006258975862817483704404090416746768337765357610718575663213391640930307227550414249394176"
+            }
+          }
+        ],
+        "threshold_iterations_are_not_model_or_network_updates": true
+      },
+      "cpu_ns": 2996549,
+      "wall_ns": 3079382,
+      "actual_counts": {
+        "affine_operator_evaluations": 255,
+        "state_coordinates_updated": 255,
+        "neumann_rounds": 0,
+        "quantized_affine_rounds": 255,
+        "synthetic_nonzero_edge_scalar_contributions": 255,
+        "matrix_vector_products": 255,
+        "linear_system_calls_total": 0,
+        "state_equation_solves": 0,
+        "sensitivity_column_solves": 0,
+        "ridge_normal_solves": 0,
+        "adjoint_equation_solves": 0,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 0,
+        "bound_iterations": 162
+      }
+    },
+    {
+      "group": 8,
+      "name": "control_08_nonlinear_finite_edit_not_optimum",
+      "passed": true,
+      "assertions": 39,
+      "details": {
+        "parameter_nonlinearity": {
+          "delta": {
+            "numerator": "1",
+            "denominator": "9"
+          },
+          "actual_x": {
+            "numerator": "37",
+            "denominator": "162"
+          },
+          "affine_x": {
+            "numerator": "2",
+            "denominator": "9"
+          },
+          "eps_y": {
+            "numerator": "1",
+            "denominator": "162"
+          },
+          "baseline": {
+            "numerator": "1",
+            "denominator": "32"
+          },
+          "affine_objective": {
+            "numerator": "1",
+            "denominator": "288"
+          },
+          "actual_objective": {
+            "numerator": "697",
+            "denominator": "209952"
+          },
+          "objective_error_bound": {
+            "numerator": "5",
+            "denominator": "26244"
+          },
+          "actual_gradient_at_affine_optimum": {
+            "numerator": "29",
+            "denominator": "2916"
+          }
+        },
+        "state_nonlinearity": [
+          {
+            "state": {
+              "numerator": "-1",
+              "denominator": "8"
+            },
+            "delta": {
+              "numerator": "-49",
+              "denominator": "512"
+            },
+            "linear_prediction": {
+              "numerator": "-49",
+              "denominator": "384"
+            },
+            "actual_remainder": {
+              "numerator": "1",
+              "denominator": "384"
+            },
+            "certified_remainder": {
+              "numerator": "2401",
+              "denominator": "512000"
+            }
+          },
+          {
+            "state": {
+              "numerator": "-1",
+              "denominator": "16"
+            },
+            "delta": {
+              "numerator": "-97",
+              "denominator": "2048"
+            },
+            "linear_prediction": {
+              "numerator": "-97",
+              "denominator": "1536"
+            },
+            "actual_remainder": {
+              "numerator": "1",
+              "denominator": "1536"
+            },
+            "certified_remainder": {
+              "numerator": "9409",
+              "denominator": "8192000"
+            }
+          },
+          {
+            "state": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "delta": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "linear_prediction": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "actual_remainder": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "certified_remainder": {
+              "numerator": "0",
+              "denominator": "1"
+            }
+          },
+          {
+            "state": {
+              "numerator": "1",
+              "denominator": "16"
+            },
+            "delta": {
+              "numerator": "95",
+              "denominator": "2048"
+            },
+            "linear_prediction": {
+              "numerator": "95",
+              "denominator": "1536"
+            },
+            "actual_remainder": {
+              "numerator": "1",
+              "denominator": "1536"
+            },
+            "certified_remainder": {
+              "numerator": "361",
+              "denominator": "327680"
+            }
+          },
+          {
+            "state": {
+              "numerator": "1",
+              "denominator": "8"
+            },
+            "delta": {
+              "numerator": "47",
+              "denominator": "512"
+            },
+            "linear_prediction": {
+              "numerator": "47",
+              "denominator": "384"
+            },
+            "actual_remainder": {
+              "numerator": "1",
+              "denominator": "384"
+            },
+            "certified_remainder": {
+              "numerator": "2209",
+              "denominator": "512000"
+            }
+          }
+        ],
+        "only_known_synthetic_polynomials": true
+      },
+      "cpu_ns": 0,
+      "wall_ns": 233324,
+      "actual_counts": {
+        "affine_operator_evaluations": 0,
+        "state_coordinates_updated": 0,
+        "neumann_rounds": 0,
+        "quantized_affine_rounds": 0,
+        "synthetic_nonzero_edge_scalar_contributions": 0,
+        "matrix_vector_products": 0,
+        "linear_system_calls_total": 0,
+        "state_equation_solves": 0,
+        "sensitivity_column_solves": 0,
+        "ridge_normal_solves": 0,
+        "adjoint_equation_solves": 0,
+        "reference_kkt_solves": 0,
+        "nonlinear_operator_evaluations": 14,
+        "bound_iterations": 0
+      }
+    }
+  ],
+  "real_users": 0,
+  "model_runs": 0,
+  "training_runs": 0,
+  "native_compilations": 0,
+  "network_calls": 0,
+  "synthetic_edge_contributions_are_not_measured_network_messages": true,
+  "no_global_learning_or_foundation_model_claim": true,
+  "automatic_retries": 0
+}
