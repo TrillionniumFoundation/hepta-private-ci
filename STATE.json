@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 30,
+  "sequence": 31,
   "created_ms": 1798810276165,
-  "previous_commit": "56ff185962fb5583f05bc8609738f176accda4fc",
-  "phase": "VOLUME_DURABLE_BEFORE_CACHE_CULL",
+  "previous_commit": "62ad50a335c4db108a621523314b3d08ae6d062c",
+  "phase": "VOLUME_COMPLETE",
   "science": {
     "reserved": true,
     "job": {
@@ -308,572 +308,169 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810578930,
+    "last_clock_ms": 1798810583317,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
     "attempted_binary_reads": 27,
     "attempted_file_info": 2,
-    "next_offset": 0,
-    "volumes": [],
-    "active": {
-      "index": 0,
-      "phase": "DURABLE_BEFORE_CACHE_CULL",
-      "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
-      "local_prepare": {
-        "authority": {
-          "exit_code": 0,
-          "session_id": null,
-          "observations": [
-            {
-              "chunk_id": "0b69ca",
-              "wall_time_seconds": 0.899252038,
-              "exit_code": 0,
-              "original_token_count": 58,
-              "output": "{\"directory\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000\",\"free_bytes\":2239021056,\"input_path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json\",\"local_before\":{\"bytes\":13915,\"entries\":4}}\n"
-            }
-          ]
-        },
-        "result": {
-          "directory": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000",
-          "free_bytes": 2239021056,
-          "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
-          "local_before": {
-            "bytes": 13915,
-            "entries": 4
-          }
-        }
-      },
-      "reservations": [
-        {
-          "offset": 0,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 65536,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 131072,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 196608,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 262144,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 327680,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 393216,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 458752,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 524288,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 589824,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 655360,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 720896,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 786432,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 851968,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 917504,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 983040,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1048576,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1114112,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1179648,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1245184,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1310720,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1376256,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1441792,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1507328,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1572864,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1638400,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        },
-        {
-          "offset": 1703936,
-          "limit": 65536,
-          "version": "66306:28582802:1718746:1798810363847048698:1798810363847048698",
-          "charged_before_call": true
-        }
-      ],
-      "known_results": [
-        {
-          "offset": 0,
-          "bytes": 65536,
-          "sha256": "264391917679325e4863d0fe1a7befda997dc48b2ae9d105159a6f7ba8e9de3a"
-        },
-        {
-          "offset": 65536,
-          "bytes": 65536,
-          "sha256": "6ae0ef6cdba3adf62b20c11636b8cc43f136c0f932028c2adaafedec8c9ef58e"
-        },
-        {
-          "offset": 131072,
-          "bytes": 65536,
-          "sha256": "a616bd36bfd95db5e60ee666830b44b0d449204d1899828807c059a3b12198aa"
-        },
-        {
-          "offset": 196608,
-          "bytes": 65536,
-          "sha256": "bd3c5581dcc9973a29100bafd89d2d5c40aa4e38361aa3d272f1ec4448c22de6"
-        },
-        {
-          "offset": 262144,
-          "bytes": 65536,
-          "sha256": "f20a89ee5e7e9bf72e7a5734512e56204d283eacf21763dbee9b0d74209514db"
-        },
-        {
-          "offset": 327680,
-          "bytes": 65536,
-          "sha256": "78c9b212f1bf16bfaef6db8fab390554bf234be9e22fe8e8e8896eec66a111a0"
-        },
-        {
-          "offset": 393216,
-          "bytes": 65536,
-          "sha256": "90e37299c7f56e3780726e03e173d72e1c79cda216eccba1a2f6149ba0915a31"
-        },
-        {
-          "offset": 458752,
-          "bytes": 65536,
-          "sha256": "7e8cd103f9e43ce94fa5402d34978b3efe1583d4fbf79440860e49ab0b1775b8"
-        },
-        {
-          "offset": 524288,
-          "bytes": 65536,
-          "sha256": "de424ff711e71ab40fcf333593a8f5e73856c44232e2d8914e91c5396ad52197"
-        },
-        {
-          "offset": 589824,
-          "bytes": 65536,
-          "sha256": "d28f68ad9741b4c0614c8679c766d43ab74770c7c88c5bbcce3932a49a7afa7d"
-        },
-        {
-          "offset": 655360,
-          "bytes": 65536,
-          "sha256": "61d3ac8cb00b90dfbecc14f59f0cabee46033bcd914e0c3eaca96c229e436566"
-        },
-        {
-          "offset": 720896,
-          "bytes": 65536,
-          "sha256": "976f490d5199a7be8053b187b74c6cbae672da7c40283e8295988cb9adb6b2aa"
-        },
-        {
-          "offset": 786432,
-          "bytes": 65536,
-          "sha256": "d2bb1a2702100caedbbf54c3e98bfe216221debedb2fc3dd2a167d0d99938b8a"
-        },
-        {
-          "offset": 851968,
-          "bytes": 65536,
-          "sha256": "461bd433be07542f87c23ef5724835fa4dae39e6cf50aee9b92413c20deb496b"
-        },
-        {
-          "offset": 917504,
-          "bytes": 65536,
-          "sha256": "debf497709d8a1c4fccad97bb53f9219a7947345ffd70a48986367871f556667"
-        },
-        {
-          "offset": 983040,
-          "bytes": 65536,
-          "sha256": "d0f2775d6cc205b6bd03d3cbed22ba1079528601c911b8eece38a6a6a26075be"
-        },
-        {
-          "offset": 1048576,
-          "bytes": 65536,
-          "sha256": "7be2beede1bd22476362393e2e6a14d0681883881daeeff82280760f2b121843"
-        },
-        {
-          "offset": 1114112,
-          "bytes": 65536,
-          "sha256": "025cd58f6682fdc8ec0baec825403dd7b802b5b5c04f35c838aa27ba25fb55a5"
-        },
-        {
-          "offset": 1179648,
-          "bytes": 65536,
-          "sha256": "1a824b972942b2cec1e1e17aa269ba2703cdec13ff7f8ca974a7201de827df02"
-        },
-        {
-          "offset": 1245184,
-          "bytes": 65536,
-          "sha256": "3d66bcd9a6d2f6a1a09b9c04bd70ad2b9a4ab37e7b774f44e91e9e5a0253463c"
-        },
-        {
-          "offset": 1310720,
-          "bytes": 65536,
-          "sha256": "84d45102aadb9070387676491069f1c058345c0b1cb3e2f1503c47586c421368"
-        },
-        {
-          "offset": 1376256,
-          "bytes": 65536,
-          "sha256": "1d18d7cf4def2ec4b59aae7793236215a4973dc484cc325d8b649eb8d52d133e"
-        },
-        {
-          "offset": 1441792,
-          "bytes": 65536,
-          "sha256": "879e8fd0a3fc259cc290ce0a502bf1c9ad715a5d1dc752458c741a92adede74f"
-        },
-        {
-          "offset": 1507328,
-          "bytes": 65536,
-          "sha256": "e6ccbb86ee3f9269fc2f0cd6ea5db34150147d17a84518641c4adad6e9c2da46"
-        },
-        {
-          "offset": 1572864,
-          "bytes": 65536,
-          "sha256": "ee7306ac8bbe045f0525c4ee05b354cd102a3c8404fa54a2fcf39a8f48ff3732"
-        },
-        {
-          "offset": 1638400,
-          "bytes": 65536,
-          "sha256": "23c74c2eb67f5e7be8055c45504d5540ed49f2baafa0978360829df80f0661b5"
-        },
-        {
-          "offset": 1703936,
-          "bytes": 14810,
-          "sha256": "6c39ea838299ca673a71f3dae8ab6a9a815dcb4e90d6e3e8dfa460ac929125fe"
-        }
-      ],
-      "complete": true,
-      "carrier": {
-        "bytes": 2299215,
-        "sha256": "eb80efe08ac0f818dbd1c23f342abdb43999aac96d15c03139edc15a9090c0ea",
-        "git_blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
-        "lines": 207
-      },
-      "raw": {
+    "next_offset": 1718746,
+    "volumes": [
+      {
+        "index": 0,
+        "offset": 0,
         "bytes": 1718746,
-        "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
-      },
-      "private_identity": {
-        "bytes": 2317535,
-        "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9",
-        "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e"
-      },
-      "input_identity": {
-        "bytes": 2300228,
-        "sha256": "67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0",
-        "git_blob": "8455ace92814329b19cd5c38d368afd0de723cd9"
-      },
-      "materialized": {
-        "authority": {
-          "exit_code": 0,
-          "session_id": null,
-          "observations": [
-            {
-              "chunk_id": "a599ac",
-              "wall_time_seconds": 0.252265837,
-              "exit_code": 0,
-              "original_token_count": 309,
-              "output": "{\"binding\":{\"branch\":\"runtime-gamma95-collection-ca8ebade3ce1-v1\",\"contract_sha256\":\"fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040\",\"request_key\":\"ndu-gamma-history-ordinary-ca8ebade3ce1-v1\",\"run_sha256\":\"13c64a2804465804658966040646eadcd90cbe0610be6bbcfd2e0ffb4b4b4e05\",\"schema\":\"hepta.gamma95.durable-volume-binding.v1\"},\"complete_volume\":true,\"files\":[{\"bytes\":1718746,\"git_blob\":\"73b926314a13535ca34a20d08501c584186fc5e4\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin\",\"sha256\":\"4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844\"},{\"bytes\":2317535,\"git_blob\":\"4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json\",\"sha256\":\"d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9\"}],\"index\":0,\"input\":{\"bytes\":2300228,\"git_blob\":\"8455ace92814329b19cd5c38d368afd0de723cd9\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json\",\"sha256\":\"67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0\"},\"local_census\":{\"bytes\":6350424,\"entries\":8},\"schema\":\"hepta.gamma95.local-volume-materialization.v1\",\"secondary\":[]}\n"
-            }
-          ]
+        "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844",
+        "complete": true,
+        "carrier": {
+          "bytes": 2299215,
+          "sha256": "eb80efe08ac0f818dbd1c23f342abdb43999aac96d15c03139edc15a9090c0ea",
+          "git_blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+          "lines": 207
         },
-        "result": {
-          "binding": {
-            "branch": "runtime-gamma95-collection-ca8ebade3ce1-v1",
-            "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040",
-            "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
-            "run_sha256": "13c64a2804465804658966040646eadcd90cbe0610be6bbcfd2e0ffb4b4b4e05",
-            "schema": "hepta.gamma95.durable-volume-binding.v1"
-          },
-          "complete_volume": true,
-          "files": [
-            {
-              "bytes": 1718746,
-              "git_blob": "73b926314a13535ca34a20d08501c584186fc5e4",
-              "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
-              "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
-            },
-            {
-              "bytes": 2317535,
-              "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e",
-              "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json",
-              "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
-            }
-          ],
-          "index": 0,
-          "input": {
-            "bytes": 2300228,
-            "git_blob": "8455ace92814329b19cd5c38d368afd0de723cd9",
-            "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
-            "sha256": "67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0"
-          },
-          "local_census": {
-            "bytes": 6350424,
-            "entries": 8
-          },
-          "schema": "hepta.gamma95.local-volume-materialization.v1",
-          "secondary": []
-        }
-      },
-      "library_intent": {
-        "attempts": 1,
-        "paths": [
-          "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
-          "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json"
-        ],
-        "expected": [
+        "private_identity": {
+          "bytes": 2317535,
+          "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9",
+          "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e"
+        },
+        "Library": [
           {
-            "bytes": 1718746,
-            "git_blob": "73b926314a13535ca34a20d08501c584186fc5e4",
-            "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
+            "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
+            "status": "succeeded",
+            "library_file_id": "libfile_fde3_f-f8105584cefc8191aa2e81748cbe8a93_8da960a3c0b48191a74898256d846263",
+            "file_name": "GAMMA95_ZIP_VOLUME_000.bin",
+            "path": "/GAMMA95_ZIP_VOLUME_000.bin",
+            "current_version_number": 0,
+            "file_size_bytes": 1718746,
+            "xattrs": [
+              {
+                "name": "user.library-file-version",
+                "value": "0"
+              }
+            ],
+            "expected_sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
           },
           {
-            "bytes": 2317535,
-            "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e",
-            "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
+            "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json",
+            "status": "succeeded",
+            "library_file_id": "libfile_fde3_f-4bd70bf7e918819180230bebdbe1aa7b_8da960a3c0b48191a74898256d846263",
+            "file_name": "GAMMA95_PRIVATE_VOLUME_000.json",
+            "path": "/GAMMA95_PRIVATE_VOLUME_000.json",
+            "current_version_number": 0,
+            "file_size_bytes": 2317535,
+            "xattrs": [
+              {
+                "name": "user.library-file-version",
+                "value": "0"
+              }
+            ],
+            "expected_sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
           }
         ],
-        "reserved_ms": 1798810566682
-      },
-      "Library": [
-        {
-          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_ZIP_VOLUME_000.bin",
-          "status": "succeeded",
-          "library_file_id": "libfile_fde3_f-f8105584cefc8191aa2e81748cbe8a93_8da960a3c0b48191a74898256d846263",
-          "file_name": "GAMMA95_ZIP_VOLUME_000.bin",
-          "path": "/GAMMA95_ZIP_VOLUME_000.bin",
-          "current_version_number": 0,
-          "file_size_bytes": 1718746,
-          "xattrs": [
-            {
-              "name": "user.library-file-version",
-              "value": "0"
-            }
-          ],
-          "expected_sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
+        "local_identity": {
+          "authority": {
+            "exit_code": 0,
+            "session_id": null,
+            "observations": [
+              {
+                "chunk_id": "a1bf4c",
+                "wall_time_seconds": 0.054247752,
+                "exit_code": 0,
+                "original_token_count": 16,
+                "output": "{\"files\":2,\"index\":0,\"read_only\":false,\"xattrs_verified\":true}\n"
+              }
+            ]
+          },
+          "result": {
+            "files": 2,
+            "index": 0,
+            "read_only": false,
+            "xattrs_verified": true
+          }
         },
-        {
-          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/GAMMA95_PRIVATE_VOLUME_000.json",
-          "status": "succeeded",
-          "library_file_id": "libfile_fde3_f-4bd70bf7e918819180230bebdbe1aa7b_8da960a3c0b48191a74898256d846263",
-          "file_name": "GAMMA95_PRIVATE_VOLUME_000.json",
-          "path": "/GAMMA95_PRIVATE_VOLUME_000.json",
-          "current_version_number": 0,
-          "file_size_bytes": 2317535,
-          "xattrs": [
-            {
-              "name": "user.library-file-version",
-              "value": "0"
-            }
+        "hash_after": {
+          "h": [
+            3038446348,
+            3661125546,
+            3219269251,
+            3659698212,
+            903713050,
+            2825163772,
+            821172551,
+            3375971601
           ],
-          "expected_sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
+          "block": [
+            106,
+            115,
+            111,
+            110,
+            80,
+            75,
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            131,
+            0,
+            131,
+            0,
+            152,
+            48,
+            0,
+            0,
+            44,
+            9,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "used": 26,
+          "bytes": 1718746
         }
-      ],
-      "attributes": {
-        "authority": {
-          "exit_code": 0,
-          "session_id": null,
-          "observations": [
-            {
-              "chunk_id": "a1bf4c",
-              "wall_time_seconds": 0.054247752,
-              "exit_code": 0,
-              "original_token_count": 16,
-              "output": "{\"files\":2,\"index\":0,\"read_only\":false,\"xattrs_verified\":true}\n"
-            }
-          ]
-        },
-        "result": {
-          "files": 2,
-          "index": 0,
-          "read_only": false,
-          "xattrs_verified": true
-        }
-      },
-      "hash_after": {
-        "h": [
-          3038446348,
-          3661125546,
-          3219269251,
-          3659698212,
-          903713050,
-          2825163772,
-          821172551,
-          3375971601
-        ],
-        "block": [
-          106,
-          115,
-          111,
-          110,
-          80,
-          75,
-          5,
-          6,
-          0,
-          0,
-          0,
-          0,
-          131,
-          0,
-          131,
-          0,
-          152,
-          48,
-          0,
-          0,
-          44,
-          9,
-          26,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "used": 26,
-        "bytes": 1718746
       }
-    },
+    ],
+    "active": null,
     "info": {
       "path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
       "size": 1718746,
@@ -882,39 +479,39 @@
     },
     "hash_state": {
       "h": [
-        1779033703,
-        3144134277,
-        1013904242,
-        2773480762,
-        1359893119,
-        2600822924,
-        528734635,
-        1541459225
+        3038446348,
+        3661125546,
+        3219269251,
+        3659698212,
+        903713050,
+        2825163772,
+        821172551,
+        3375971601
       ],
       "block": [
+        106,
+        115,
+        111,
+        110,
+        80,
+        75,
+        5,
+        6,
         0,
         0,
         0,
         0,
+        131,
+        0,
+        131,
+        0,
+        152,
+        48,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        44,
+        9,
+        26,
         0,
         0,
         0,
@@ -957,8 +554,8 @@
         0,
         0
       ],
-      "used": 0,
-      "bytes": 0
+      "used": 26,
+      "bytes": 1718746
     },
     "complete": false,
     "final_info": {
@@ -970,5 +567,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810578930
+  "updated_ms": 1798810583317
 }
