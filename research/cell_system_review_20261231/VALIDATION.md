@@ -528,3 +528,29 @@ Root从56成员原始ZIP逐55 manifest核SHA、CRC，直接解析两个JUnit（1
 ## 57. bulk 数值请求与原完整帧接口
 
 新冻结协议保持原3case、10M参考步数、600s context及两个native角色共享5s。原唯一请求已有launch身份，但共享查询通道连续报错，实际case数和终态待核。compile-only的2次发射不能代替数值/原生通过。原OwnedSlotLeases.invoke可保留3块真实buffer，仍需独立合格adoption/acquisition和终止明确的调用；当前新增owner/adopt为0，未从未知请求继续派发。见[接口审查](finite_native_bridge/FULL_FRAME_INTERFACE_REVIEW_ZH.md)。
+
+## 58. bulk 数值资格原终态与完整原始保管
+
+原唯一数值请求权威outer0，输出完整、持久、终止已确认；service journal CLOSED，FAILURE不存在。固定源9ab814…、ELF e3848…及原安装身份未变。2次编译发射、6个CoreVM case、6次native调用，是3种输入乘以baseline/candidate两个角色；两个角色使用同一新ELF，不是旧新程序速度比较。正常路径6,663,754步，错误magic807步、越界p2445步，返回0/10/11，均在原10M门内。正常输出SHA8316b498…，两拒绝路径保持输出不变；三块完整buffer及post-exit摘要逐项匹配。原admission无owned lease、adoption或真实任务调用。
+
+原111成员归档、110个成员hash与CRC经root独立只读核验。磁盘workload含末尾LF为650493B/SHA079161…，Session规范化artifact为650492B/SHAd6d6e0…；身份差异有原始字节解释，不是改了执行输入。两次reference墙钟6.810166202/6.732752287秒，两个native角色0.084724422/0.084974354秒；六次ctypes内部调用合计0.003007372秒不是端到端延迟。完整帧、后继owner和真实任务成本尚未由这次资格证明。见[原结果](finite_native_bridge/bulk_numeric_v1/PUBLIC_NUMERIC_RESULT_V1.json)。
+
+## 59. PRED 两点矩、重叠结构与条件采样设计
+
+固定源码/协议只执行一次：29,581项Fraction/整数检查通过，28,672加权隐创新路径、14,336原创新镜像对；原外层exit0，stderr空，无FAILURE。源码、SPEC及协议身份匹配。publication前墙钟0.568614303秒、结果fsync后0.623501019秒，完整外层总成本未量测。新增模型、随机轨迹、权重编辑、HIA或原生调用均0。
+
+结论限于固定iid创新与固定参数：R_k=s²a^k，正非退化域a=R2/R1、s²=R1²/R2；重叠协方差与颜色类独立性有完整条件。S=296设计的正下端点还需真实R1≥9/50、R2≥9/100及同时覆盖事件；不是最小样本量或实际数据资格。共享轨迹参数和共享发射参数反例明确限制二点矩识别。原执行前PROTOCOL/SOURCE_MANIFEST不事后改写，实际见[RESULT](pred_moment_identifiability/RESULT.json)、[执行回执](pred_moment_identifiability/PUBLIC_EXECUTION.json)及[独审](pred_moment_identifiability/INDEPENDENT_STATIC_REVIEW_ZH.md)。
+
+## 60. PRED 原归档完整取回与事后条件风险
+
+第56节的新科学执行未重跑。RAW.zip完整10648243B/SHA35cc2560…经固定同一file version的163块直接读取，13成员CRC、12成员hash、六个NPY数组形状及1257728有限F64核对；root保存结果消费者实际exit0，3120项逐记录/镜像/差值/均值比较一致。两族全程准确率rho=0→1/128分别0.794189453125→0.795166015625及0.740966796875→0.74169921875；终点均增加3/64，来自3个正变化pair及61个不变pair。每族仍只有64独立原seed对。
+
+另一个保存结果消费者实际exit0，新增模型/轨迹/采用/HIA/native均0。事后条件KL、Brier与实际动作超额风险沿用旧理论，在观察前forecast和观察后posterior分别计算。rho=1/128全时点条件分类超额为0.018484955940284632及0.04875427820573684；特权oracle、F64和描述性范围明确保留。旧512行消费者仍0执行，旧UNKNOWN与原十族门未变；额外collector确认仍未取得，完整原保管来自直接读取原科学数据。详见[完整报告](pred_fresh_diagnostic_r1/RESULTS_ZH.md)、[实际原结果](pred_fresh_diagnostic_r1/ACTUAL_RESULT.json)、[root回读](pred_fresh_diagnostic_r1/ROOT_SAVED_READBACK.json)与[事后结果](pred_fresh_diagnostic_r1/POSTHOC_CONDITIONAL_REGRET.json)。
+
+## 61. Rust 39源 R2确定失败及独立R3
+
+对原R2完整请求、原operation key进行一次经代码审查的同身份递送对账；累计2次API递送、1个key、1个已识别job，返回request digest一致。对账不是无条件只读：不存在记录时可能启动原意图。原第一次响应不确定的历史仍保留，没有第三次R2启动。
+
+实际R2 outer1、未超时、输出完整持久；original_head子进程exit0，但group_observable的os.killpg(pid,0)报PermissionError。wrapper1.7670425秒；fmt、编译、测试均未开始，测试数null。后续group_gone没有抹掉监督失败。这是资格入口失败，不是Rust测试失败。[完整公开终态](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)和私密38成员原归档分别保管。
+
+独立R3修正监督：保留原leader直至最终reap，kqueue NOTE_EXIT配合有界完整ps成员观察，只有原leader的已退出Z状态可排除；未知、缺失EOF、身份异常或未终止成员均不能通过。所有group signal在最终reap之前，观察进程成本计入原外层预算。原39源、31新例、4全lib、2完整capture、离线locked与原测试预算不变。R3已经唯一启动，原head阶段实际完整退出并reap；本次记录尚无整套通过证据。N1/N2a/N2b不在39源门内，不继承结果。
