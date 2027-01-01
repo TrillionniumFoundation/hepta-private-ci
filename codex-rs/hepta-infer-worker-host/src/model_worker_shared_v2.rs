@@ -297,7 +297,9 @@ fn validate_batch_feature_content_v2(
 }
 
 #[cfg(test)]
-fn validate_batch_partition_v2(requests: &[SharedNeuronFeatureRequestV2]) -> Result<(), Error> {
+pub(super) fn validate_batch_partition_v2(
+    requests: &[SharedNeuronFeatureRequestV2],
+) -> Result<(), Error> {
     let first = requests.first().ok_or(Error::FeatureLimit)?;
     let mut cells = BTreeSet::new();
     if requests.iter().any(|item| {
@@ -617,11 +619,12 @@ fn observation_digest_v3(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tests::FixtureValue as _;
     use codex_hepta_infer_core::shared_feature_v2::SharedFeatureCacheV2;
     use codex_hepta_types::Generation;
 
     fn id(value: &str) -> StableId {
-        StableId::new(value.to_string()).expect("id")
+        StableId::new(value.to_string()).fixture_value("id")
     }
 
     fn frame(epoch: u64) -> Arc<ImmutableFeatureSnapshotV2> {
@@ -629,7 +632,7 @@ mod tests {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.prediction"),
             scope_id: id("scope.feature"),
-            generation: Generation::new(3).expect("generation"),
+            generation: Generation::new(3).fixture_value("generation"),
             authority_epoch: epoch,
             encoder_digest: Digest32::of_bytes(b"encoder"),
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -639,10 +642,10 @@ mod tests {
             source_frontier_digest: Digest32::of_bytes(b"frontier"),
             input_digest: Digest32::of_bytes(b"full question, options and state"),
         };
-        let mut cache = SharedFeatureCacheV2::new(8, 4096).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(8, 4096).fixture_value("cache");
         cache
             .insert(1, identity, 1000, Arc::from([1_i64 << 23, -(1_i64 << 22)]))
-            .expect("frame")
+            .fixture_value("frame")
     }
 
     fn req(
@@ -672,7 +675,7 @@ mod tests {
             weights_digest: "e".repeat(64),
             expected_output_width: 2,
         };
-        let digest = canonical_shared_neuron_payload_digest_v3(&value).expect("payload");
+        let digest = canonical_shared_neuron_payload_digest_v3(&value).fixture_value("payload");
         value.authorization.payload_digest = digest.clone();
         value.authorization.lease_payload_digest = digest;
         value
@@ -748,8 +751,8 @@ mod tests {
         let b = req("cell.b", "request.b", Arc::clone(&shared));
         assert!(Arc::ptr_eq(&a.snapshot, &b.snapshot));
         assert_ne!(
-            canonical_shared_neuron_payload_digest_v3(&a).expect("a"),
-            canonical_shared_neuron_payload_digest_v3(&b).expect("b")
+            canonical_shared_neuron_payload_digest_v3(&a).fixture_value("a"),
+            canonical_shared_neuron_payload_digest_v3(&b).fixture_value("b")
         );
         assert_eq!(
             a.snapshot.features_q24.as_ref(),
@@ -760,7 +763,7 @@ mod tests {
     #[test]
     fn v3_payload_binds_each_caller_and_cell_identity() {
         let base = req("cell.a", "request.identity", frame(2));
-        let base_digest = canonical_shared_neuron_payload_digest_v3(&base).expect("base");
+        let base_digest = canonical_shared_neuron_payload_digest_v3(&base).fixture_value("base");
         for field in 0..4 {
             let mut changed = base.clone();
             match field {
@@ -771,7 +774,8 @@ mod tests {
                 _ => unreachable!(),
             }
             assert_ne!(
-                canonical_shared_neuron_payload_digest_v3(&changed).expect("identity digest"),
+                canonical_shared_neuron_payload_digest_v3(&changed)
+                    .fixture_value("identity digest"),
                 base_digest
             );
         }
@@ -780,7 +784,7 @@ mod tests {
     #[test]
     fn v3_observation_digest_retains_caller_and_cell_identity() {
         let base = req("cell.a", "request.observation", frame(2));
-        let identity_digest = base.snapshot.identity.digest().expect("identity");
+        let identity_digest = base.snapshot.identity.digest().fixture_value("identity");
         let observation = DriverNeuronFeatureObservation {
             terminal_observed: true,
             succeeded: true,
@@ -871,7 +875,8 @@ mod tests {
                 other_snapshot.identity.purpose_id = mixed.purpose_id.clone();
             }
             mixed.snapshot = Arc::new(other_snapshot);
-            let payload = canonical_shared_neuron_payload_digest_v3(&mixed).expect("mixed payload");
+            let payload =
+                canonical_shared_neuron_payload_digest_v3(&mixed).fixture_value("mixed payload");
             mixed.authorization.payload_digest = payload.clone();
             mixed.authorization.lease_payload_digest = payload;
             assert!(validate_item(&mixed, 10, 3, 2, &manifest, normalizer_digest).is_ok());
@@ -887,7 +892,7 @@ mod tests {
         changed_scope.identity.scope_id = other_scope.scope_id.clone();
         other_scope.snapshot = Arc::new(changed_scope);
         let scope_digest =
-            canonical_shared_neuron_payload_digest_v3(&other_scope).expect("scope digest");
+            canonical_shared_neuron_payload_digest_v3(&other_scope).fixture_value("scope digest");
         other_scope.authorization.payload_digest = scope_digest.clone();
         other_scope.authorization.lease_payload_digest = scope_digest;
         assert!(validate_item(&other_scope, 10, 3, 2, &manifest, normalizer_digest).is_ok());
@@ -951,7 +956,7 @@ mod tests {
         changed = a.clone();
         changed.snapshot = Arc::new(extended);
         assert_ne!(
-            canonical_shared_neuron_payload_digest_v3(&changed).expect("extended expiry"),
+            canonical_shared_neuron_payload_digest_v3(&changed).fixture_value("extended expiry"),
             a.authorization.payload_digest
         );
         assert_eq!(
@@ -971,7 +976,8 @@ mod tests {
                 _ => unreachable!(),
             }
             assert_ne!(
-                canonical_shared_neuron_payload_digest_v3(&changed).expect("admission field"),
+                canonical_shared_neuron_payload_digest_v3(&changed)
+                    .fixture_value("admission field"),
                 a.authorization.payload_digest
             );
         }
@@ -1078,10 +1084,10 @@ mod tests {
                     calls: 0,
                 },
             )
-            .expect("worker");
+            .fixture_value("worker");
             worker
                 .load_model_for_batch(1, manifest.clone(), identity.normalizer_digest)
-                .expect("load");
+                .fixture_value("load");
             worker
         };
 
@@ -1105,7 +1111,7 @@ mod tests {
         assert_eq!(
             tight_worker
                 .run_shared_neuron_features_batch_v2(100, "model.shared", requests.clone())
-                .expect("one physical Arc fits the tight grant")
+                .fixture_value("one physical Arc fits the tight grant")
                 .len(),
             2
         );
@@ -1122,7 +1128,7 @@ mod tests {
             assert!(worker.active_requests.is_empty());
             assert_eq!(worker.models["model.shared"].active_requests, 0);
             if permitted {
-                let rows = result.expect("one physical Arc under grant");
+                let rows = result.fixture_value("one physical Arc under grant");
                 assert_eq!(
                     rows.iter()
                         .map(|row| row.observed_memory_bytes)
@@ -1184,10 +1190,10 @@ mod tests {
                     calls: 0,
                 },
             )
-            .expect("worker");
+            .fixture_value("worker");
             worker
                 .load_model_for_batch(1, manifest.clone(), identity.normalizer_digest)
-                .expect("load");
+                .fixture_value("load");
             assert_eq!(
                 worker.run_shared_neuron_features_batch_v2(
                     100,

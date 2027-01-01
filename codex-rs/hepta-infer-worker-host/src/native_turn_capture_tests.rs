@@ -3,7 +3,7 @@ use super::*;
 fn config() -> NativeWorkerConfig {
     NativeWorkerConfig {
         agentd_socket: std::env::temp_dir().join("native-capture-control.sock"),
-        agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
+        agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").required_value(),
         generation: 1,
         model: "provider-model".to_string(),
         timeout: Duration::from_secs(20),
@@ -21,7 +21,7 @@ fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
             maximum_payload_bytes,
         },
     )
-    .unwrap()
+    .required_value()
 }
 
 fn pending() -> (PendingNativeTurn, NativeRunOutput) {
@@ -34,7 +34,7 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
         }],
         ..Default::default()
     };
-    let payload = serde_json::to_vec(&params).unwrap();
+    let payload = serde_json::to_vec(&params).required_value();
     let mut binding = binding();
     binding.intent.payload_digest = Digest32::of_bytes(&payload);
     binding.intent.lease_payload_digest = binding.intent.payload_digest;
@@ -42,11 +42,13 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
         .intent
         .app_server_binding
         .as_mut()
-        .unwrap()
-        .user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&params.input).unwrap());
+        .required_value()
+        .user_input_digest =
+        Digest32::of_bytes(&serde_json::to_vec(&params.input).required_value());
     let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
     let mut output = output();
-    assert!(observe_event(&mut output, &event, &binding).unwrap());
+    let mut messages = AgentMessageOutput::default();
+    assert!(observe_event(&mut output, &mut messages, &event, &binding).required_value());
     output.owner_authority = NativeOwnerAuthority::ObservedReady;
     output.output = "fixture observed output".into();
     (
@@ -66,7 +68,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
         let (mut pending, output) = pending();
         match change {
             0 => pending.payload.push(b' '),
-            1 => pending.binding.intent.thread_id = StableId::new("wrong-thread").unwrap(),
+            1 => pending.binding.intent.thread_id = StableId::new("wrong-thread").required_value(),
             2 => {
                 pending.event = observed(terminal("thread-a", "wrong-turn", TurnStatus::Completed))
             }
@@ -89,13 +91,13 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
                 .publish(&config(), "message-a", pending, &output)
                 .is_err()
         );
-        assert!(owner.get("message-a").unwrap().is_none());
+        assert!(owner.get("message-a").required_value().is_none());
     }
     let mut wrong = config();
     wrong.generation = 2;
     assert!(
         AppServerModelDriver::new(wrong)
-            .unwrap()
+            .required_value()
             .with_observation_owner(Arc::new(owner(1024)))
             .is_err()
     );
@@ -118,36 +120,39 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
         }
         owner
             .publish(&config(), "message-a", pending, &output)
-            .unwrap();
-        assert!(owner.get("message-a").unwrap().is_none());
+            .required_value();
+        assert!(owner.get("message-a").required_value().is_none());
     }
     let bounded = owner(1);
     let (pending, output) = pending();
     bounded
         .publish(&config(), "message-a", pending, &output)
-        .unwrap();
-    assert!(bounded.get("message-a").unwrap().is_none());
-    assert_eq!(bounded.capacity_refusals().unwrap(), 1);
+        .required_value();
+    assert!(bounded.get("message-a").required_value().is_none());
+    assert_eq!(bounded.capacity_refusals().required_value(), 1);
     let available = owner(1024 * 1024);
     let (pending, output) = self::pending();
     available
         .publish(&config(), "message-a", pending, &output)
-        .unwrap();
-    let captured = available.take("message-a").unwrap().unwrap();
+        .required_value();
+    let captured = available
+        .take("message-a")
+        .required_value()
+        .required_value();
     assert_eq!(
         captured.authority(),
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
     assert_eq!(
-        serde_json::from_slice::<NativeRunOutput>(captured.output_payload()).unwrap(),
+        serde_json::from_slice::<NativeRunOutput>(captured.output_payload()).required_value(),
         output
     );
-    assert!(available.get("message-a").unwrap().is_none());
+    assert!(available.get("message-a").required_value().is_none());
     let (pending, output) = self::pending();
     available
         .publish(&config(), "message-a", pending, &output)
-        .unwrap();
-    assert!(available.get("message-a").unwrap().is_some());
+        .required_value();
+    assert!(available.get("message-a").required_value().is_some());
 }
 
 #[test]

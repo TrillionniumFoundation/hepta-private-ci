@@ -221,7 +221,11 @@ fn read_record_file(run_root: &Path) -> Result<Option<(File, Vec<u8>)>, Supervis
     Ok(Some((file, bytes)))
 }
 
-fn open_record_file(path: &Path, metadata: &std::fs::Metadata) -> Result<File, SupervisorError> {
+fn open_record_file(
+    path: &Path,
+    #[cfg(unix)] metadata: &std::fs::Metadata,
+    #[cfg(not(unix))] _: &std::fs::Metadata,
+) -> Result<File, SupervisorError> {
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
@@ -568,3 +572,7 @@ mod tests {
 #[cfg(all(test, unix))]
 #[path = "restart_journal_persistence_tests.rs"]
 mod persistence_tests;
+
+#[cfg(test)]
+#[path = "restart_journal_canonical_history_tests.rs"]
+mod canonical_restart_history_tests;

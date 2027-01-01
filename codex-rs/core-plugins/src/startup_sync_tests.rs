@@ -1367,6 +1367,14 @@ fn curated_zip_extraction_rejects_symlink_entries() {
         )
         .expect("write symlink entry");
     let bytes = writer.finish().expect("finish archive").into_inner();
+    let mut archive = ZipArchive::new(std::io::Cursor::new(&bytes)).expect("open symlink archive");
+    assert!(
+        archive
+            .by_name("synthetic-repository/link")
+            .expect("symlink archive entry")
+            .is_symlink(),
+        "test fixture must encode a real symlink"
+    );
     let destination = tempdir().expect("staging directory");
 
     let failure =
@@ -1561,4 +1569,142 @@ fn extract_zipball_masks_special_permission_bits() {
         .mode();
     assert_eq!(mode & 0o7000, 0, "SUID/SGID/sticky bits must be masked");
     assert_eq!(mode & 0o777, 0o755);
+}
+
+#[test]
+fn curated_zip_rejects_excess_entries_before_extracting() -> anyhow::Result<()> {
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for index in 0..=MAX_CURATED_ZIP_ENTRIES {
+        writer.add_directory(
+            format!("root/directory-{index}/"),
+            SimpleFileOptions::default(),
+        )?;
+    }
+    let bytes = writer.finish()?.into_inner();
+    let destination = tempdir()?;
+
+    let error = extract_zipball_to_dir(&bytes, destination.path())
+        .err()
+        .ok_or_else(|| anyhow::anyhow!("archive above the entry bound was accepted"))?;
+    assert!(error.contains("exceeds entry limit"), "{error}");
+    assert!(std::fs::read_dir(destination.path())?.next().is_none());
+    Ok(())
+}
+
+#[test]
+fn curated_zip_rejects_oversized_declared_file_before_extracting() -> anyhow::Result<()> {
+    let declared_size = u32::try_from(MAX_CURATED_ZIP_ENTRY_BYTES + 1)?;
+    let bytes = curated_zip_with_declared_sizes(&[declared_size])?;
+    let destination = tempdir()?;
+
+    let error = extract_zipball_to_dir(&bytes, destination.path())
+        .err()
+        .ok_or_else(|| anyhow::anyhow!("archive above the file bound was accepted"))?;
+    assert!(error.contains("exceeds expanded size limit"), "{error}");
+    assert!(std::fs::read_dir(destination.path())?.next().is_none());
+    Ok(())
+}
+
+#[test]
+fn curated_zip_rejects_total_expansion_before_extracting() -> anyhow::Result<()> {
+    let declared_size = u32::try_from(MAX_CURATED_ZIP_ENTRY_BYTES)?;
+    let count = usize::try_from(MAX_CURATED_ZIP_EXPANDED_BYTES / MAX_CURATED_ZIP_ENTRY_BYTES + 1)?;
+    let bytes = curated_zip_with_declared_sizes(&vec![declared_size; count])?;
+    let destination = tempdir()?;
+
+    let error = extract_zipball_to_dir(&bytes, destination.path())
+        .err()
+        .ok_or_else(|| anyhow::anyhow!("archive above the cumulative bound was accepted"))?;
+    assert!(error.contains("exceeds expanded size limit"), "{error}");
+    assert!(std::fs::read_dir(destination.path())?.next().is_none());
+    Ok(())
+}
+
+#[test]
+fn curated_zip_rejects_mismatched_expansion_and_bounds_partial_output() -> anyhow::Result<()> {
+    // The actual deflated payload has seven bytes. Exercise both underreported
+    // and overreported metadata without allocating an oversized archive.
+    for declared_size in [1_u32, 8] {
+        let bytes = curated_zip_with_declared_sizes(&[declared_size])?;
+        let destination = tempdir()?;
+
+        assert!(extract_zipball_to_dir(&bytes, destination.path()).is_err());
+        match std::fs::metadata(destination.path().join("file-0.dat")) {
+            Ok(metadata) => assert!(metadata.len() <= u64::from(declared_size) + 1),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn curated_zip_duplicate_names_preserve_existing_file() -> anyhow::Result<()> {
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for name in ["root/item-a", "root/item-b"] {
+        writer.start_file(name, SimpleFileOptions::default())?;
+        writer.write_all(b"replacement")?;
+    }
+    let mut bytes = writer.finish()?.into_inner();
+    // ZipWriter refuses duplicate names. Rename the equal-length fixture name
+    // in both headers so the reader sees an actual duplicate-name archive.
+    let positions: Vec<_> = bytes
+        .windows(b"root/item-b".len())
+        .enumerate()
+        .filter_map(|(offset, value)| (value == b"root/item-b").then_some(offset))
+        .collect();
+    assert_eq!(positions.len(), 2);
+    for offset in positions {
+        bytes[offset..offset + b"root/item-a".len()].copy_from_slice(b"root/item-a");
+    }
+    let archive = ZipArchive::new(std::io::Cursor::new(&bytes))?;
+    assert!(archive.has_duplicate_names());
+    let destination = tempdir()?;
+    std::fs::write(destination.path().join("item-a"), b"original")?;
+
+    let error = extract_zipball_to_dir(&bytes, destination.path())
+        .err()
+        .ok_or_else(|| anyhow::anyhow!("duplicate archive was accepted"))?;
+    assert!(error.contains("duplicate entry names"), "{error}");
+    assert_eq!(
+        std::fs::read(destination.path().join("item-a"))?,
+        b"original"
+    );
+    assert!(!destination.path().join("item-b").exists());
+    Ok(())
+}
+
+fn curated_zip_with_declared_sizes(sizes: &[u32]) -> anyhow::Result<Vec<u8>> {
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for index in 0..sizes.len() {
+        writer.start_file(
+            format!("root/file-{index}.dat"),
+            SimpleFileOptions::default().compression_method(CompressionMethod::Deflated),
+        )?;
+        writer.write_all(b"payload")?;
+    }
+    let mut bytes = writer.finish()?.into_inner();
+    // These small fixtures have no ZIP64 records. Patch the uncompressed-size
+    // field in both the local and central headers, retaining real compressed
+    // data and consistent header metadata for decoder and extraction checks.
+    for (signature, size_offset) in [(b"PK\x03\x04", 22), (b"PK\x01\x02", 24)] {
+        let positions: Vec<_> = bytes
+            .windows(signature.len())
+            .enumerate()
+            .filter_map(|(offset, value)| (value == signature).then_some(offset))
+            .collect();
+        assert_eq!(positions.len(), sizes.len());
+        for (offset, declared_size) in positions.into_iter().zip(sizes) {
+            bytes[offset + size_offset..offset + size_offset + 4]
+                .copy_from_slice(&declared_size.to_le_bytes());
+        }
+    }
+    let archive = ZipArchive::new(std::io::Cursor::new(&bytes))?;
+    for (index, declared_size) in sizes.iter().enumerate() {
+        assert_eq!(
+            archive.by_index_data(index)?.size(),
+            u64::from(*declared_size)
+        );
+    }
+    Ok(bytes)
 }

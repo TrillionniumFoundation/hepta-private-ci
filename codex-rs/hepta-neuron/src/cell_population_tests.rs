@@ -415,7 +415,7 @@ fn expired_admission_cannot_dispatch_or_invent_missing_queue_measurement() {
     let mut times = [10, 11, 100].into_iter();
     assert_eq!(
         run.step(&Encoder, &mut control, request("run", "mem"), || {
-            times.next().expect("exact admission samples")
+            times.next().fixture_value("exact admission samples")
         }),
         Err(CellExecutionError::DeadlineExceeded),
     );

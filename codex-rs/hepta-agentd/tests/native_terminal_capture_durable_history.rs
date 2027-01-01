@@ -24,7 +24,7 @@ mod effect;
 #[path = "support/native_capture_observer_endpoint.rs"]
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
-mod host;
+pub mod host;
 #[path = "support/native_objective_product_evaluation.rs"]
 mod objective_evaluation;
 #[path = "support/native_objective_product_inputs.rs"]
@@ -38,9 +38,9 @@ mod objective_policy;
 #[path = "support/native_objective_product_source.rs"]
 mod objective_source;
 #[path = "support/native_capture_observer.rs"]
-mod observer;
+pub mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
-mod owners;
+pub mod owners;
 
 #[path = "support/native_capture_durable_response.rs"]
 mod response;
@@ -159,12 +159,10 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let recovery = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         client,
-        Duration::from_secs(5),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     // The deliberately narrow variant preserves the true historical Outcome
@@ -172,7 +170,7 @@ async fn run_fixture() -> TestResult<()> {
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {
         attempt_id,
         recovery,
-    } = learning
+    } = recovery
         .reconcile_capture(&mut control, &request_id, &CancellationToken::new())
         .await
     else {

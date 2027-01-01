@@ -18,7 +18,7 @@ use crate::test_support::FixtureError;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
-fn publish_next(
+pub(super) fn publish_next(
     owner: &LearningArtifactOwnerHost,
     withdrawals: &DatasetWithdrawalRegistry,
     registry: &mut ArtifactRegistry,
@@ -26,9 +26,21 @@ fn publish_next(
     generation: u64,
     now: u64,
 ) -> SignedCurrentArtifactHeadV1 {
-    let predecessor = registry.snapshot().head_digest;
     let mut candidate = manifest();
     candidate.artifact_id = id(name);
+    publish_manifest(owner, withdrawals, registry, candidate, generation, now)
+}
+
+pub(super) fn publish_manifest(
+    owner: &LearningArtifactOwnerHost,
+    withdrawals: &DatasetWithdrawalRegistry,
+    registry: &mut ArtifactRegistry,
+    candidate: crate::LearningArtifactManifestV2,
+    generation: u64,
+    now: u64,
+) -> SignedCurrentArtifactHeadV1 {
+    let predecessor = registry.snapshot().head_digest;
+    let name = candidate.artifact_id.clone();
     let admission = admit_manifest_at_withdrawal_head_v3(
         withdrawals,
         withdrawals.head_digest(),
@@ -301,4 +313,246 @@ fn current_reader_does_not_initialize_a_missing_owner() {
         .is_err()
     );
     assert!(!missing.exists());
+}
+
+// Construct a complete V1 record family entirely inside this synthetic store.
+// The local preparation helper uses an exact support digest. No dataset-source
+// selection, writer service upgrade, or production publication is exercised.
+fn install_revoked_successor(
+    owner: &LearningArtifactOwnerHost,
+    registry: &ArtifactRegistry,
+    first: &SignedCurrentArtifactHeadV1,
+    now: u64,
+) -> (SignedCurrentArtifactHeadV1, RegistrySnapshotReceipt) {
+    use super::revocation_records::Checkpoint;
+    use super::revocation_records::Phase;
+
+    let key = signer();
+    let request = crate::DatasetRevocationRequest {
+        operation_id: id("reader-revocation"),
+        dataset_digest: registry
+            .manifest(&id("candidate"))
+            .fixture("registered")
+            .support_digest,
+        source_revocation_digest: digest("withdrawal-notice"),
+        evaluator_id: id("evaluator"),
+    };
+    let prepared = crate::prepare_dataset_revocation(registry, first.witness.head_digest, &request)
+        .fixture("revoke the registered fixture");
+    let mut after = signed_head(
+        &key,
+        first.withdrawal_scope_digest,
+        prepared.summary().after_head,
+    );
+    after.witness.generation = first
+        .witness
+        .generation
+        .next()
+        .fixture("successor generation");
+    after.witness.predecessor_head_digest = first.witness.head_digest;
+    after.signature = key.sign(&after.signing_bytes()).to_bytes();
+    let requirement = RegistryHeadRequirementV1 {
+        registry_id: first.witness.registry_id.clone(),
+        minimum_generation: after.witness.generation,
+        expected_predecessor_head_digest: first.witness.head_digest,
+        minimum_authority_epoch: first.witness.authority_epoch,
+        now,
+    };
+    let verified = owner
+        .verifier
+        .verify_signed_head(&after, &requirement, /*require_current_signer*/ true)
+        .fixture("signed successor");
+    let root = &owner.root;
+    ensure_real_directory(root, revocation_records::DIRECTORY).fixture("fixture directory");
+    let persist_fixture =
+        |record: &Checkpoint| write_create_only_or_exact(&record.path(root), &record.encode());
+    let mut record = Checkpoint {
+        phase: Phase::Prepared,
+        request,
+        head: after.clone(),
+        original_writer_lease_digest: owner.writer_lease_digest(),
+        registry_receipt: None,
+        witness_receipt: None,
+        acknowledged_at: None,
+    };
+    persist_fixture(&record).fixture("prepared");
+    let encoded = encode_snapshot(prepared.registry(), after.binding).fixture("snapshot bytes");
+    let path = PathBuf::from("registries").join(format!(
+        "{}-{}.snapshot",
+        after.witness.head_digest,
+        Digest32::of_bytes(&encoded)
+    ));
+    let receipt = write_registry_snapshot_beneath(root, &path, prepared.registry(), after.binding)
+        .fixture("registry");
+    record.registry_receipt = Some(receipt);
+    record.phase = Phase::RegistryDurable;
+    persist_fixture(&record).fixture("registry durable");
+    let witness_path =
+        LearningArtifactOwnerHost::witness_path(after.witness.generation, verified.witness_digest);
+    record.witness_receipt = Some(
+        write_registry_head_witness_beneath(
+            root,
+            &witness_path,
+            &after.witness,
+            &requirement,
+            after.binding,
+        )
+        .fixture("witness"),
+    );
+    owner
+        .persist_signed_head_record(&after)
+        .fixture("successor head");
+    record.phase = Phase::WitnessDurable;
+    persist_fixture(&record).fixture("witness durable");
+    record.acknowledged_at = Some(now);
+    record.phase = Phase::Acknowledged;
+    persist_fixture(&record).fixture("acknowledged");
+    (after, receipt)
+}
+
+#[test]
+fn current_reader_tracks_revocation_across_reopen_without_writing() {
+    let directory = artifact_test_dir();
+    let root = directory.path();
+    let key = signer();
+    let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
+    let scope = withdrawals.scope_digest().fixture("scope");
+    let now = 20;
+    let owner = LearningArtifactOwnerHost::open(root, trust(&key, scope), lease(&key, scope), now)
+        .fixture("owner");
+    let mut registry = ArtifactRegistry::new();
+    let candidate = id("candidate");
+    let first = publish_next(
+        &owner,
+        &withdrawals,
+        &mut registry,
+        "candidate",
+        /*generation*/ 1,
+        now,
+    );
+    let open_reader = || {
+        ArtifactOwnerCurrentReaderV1::open_existing(root, trust(&key, scope), first.clone(), now)
+            .fixture("reader anchored at registration")
+    };
+    let reader = open_reader();
+    let initial = reader.current_registry_view(now).fixture("first view");
+    assert_eq!(initial.signed_head(), &first);
+    let (second, receipt) = install_revoked_successor(&owner, &registry, &first, now);
+    drop(owner);
+    let stored = || {
+        let mut files = store_files(root);
+        for entry in fs::read_dir(root.join(revocation_records::DIRECTORY)).fixture("record family")
+        {
+            let path = entry.fixture("checkpoint").path();
+            let bytes = fs::read(&path).fixture("record bytes");
+            files.insert(path, bytes);
+        }
+        files
+    };
+    let before = stored();
+    for client in [reader, open_reader()] {
+        let view = client
+            .current_registry_view(now)
+            .fixture("revoked successor");
+        assert_eq!(view.signed_head(), &second);
+        assert_eq!(view.receipt(), receipt);
+        assert_eq!(
+            view.registry().state(&candidate),
+            Some(crate::ArtifactState::Revoked)
+        );
+    }
+    assert_eq!(
+        initial.registry().state(&candidate),
+        Some(crate::ArtifactState::Candidate)
+    );
+    assert_eq!(stored(), before);
+}
+
+#[test]
+fn independent_reader_rejects_damaged_revocation_records_without_writing() {
+    enum Damage {
+        MissingPhase,
+        NoncanonicalRecord,
+        MismatchedWitness,
+    }
+    for damage in [
+        Damage::MissingPhase,
+        Damage::NoncanonicalRecord,
+        Damage::MismatchedWitness,
+    ] {
+        let directory = artifact_test_dir();
+        let root = directory.path();
+        let key = signer();
+        let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
+        let scope = withdrawals.scope_digest().fixture("scope");
+        let now = 20;
+        let owner =
+            LearningArtifactOwnerHost::open(root, trust(&key, scope), lease(&key, scope), now)
+                .fixture("owner");
+        let mut registry = ArtifactRegistry::new();
+        let first = publish_next(
+            &owner,
+            &withdrawals,
+            &mut registry,
+            "candidate",
+            /*generation*/ 1,
+            now,
+        );
+        let reader = ArtifactOwnerCurrentReaderV1::open_existing(
+            root,
+            trust(&key, scope),
+            first.clone(),
+            now,
+        )
+        .fixture("independent reader");
+        let (second, _) = install_revoked_successor(&owner, &registry, &first, now);
+        drop(owner);
+        assert_eq!(
+            reader
+                .current_registry_view(now)
+                .fixture("valid successor")
+                .signed_head(),
+            &second
+        );
+        let mut records: Vec<_> = fs::read_dir(root.join(revocation_records::DIRECTORY))
+            .fixture("revocation records")
+            .map(|entry| entry.fixture("checkpoint path").path())
+            .collect();
+        records.sort();
+        assert_eq!(records.len(), 4);
+        match damage {
+            Damage::MissingPhase => {
+                fs::remove_file(&records[1]).fixture("remove required intermediate phase");
+            }
+            Damage::NoncanonicalRecord => {
+                let mut bytes = fs::read(&records[3]).fixture("acknowledged record");
+                bytes.push(b'!');
+                fs::write(&records[3], bytes).fixture("append invalid record byte");
+            }
+            Damage::MismatchedWitness => {
+                let bytes = fs::read_to_string(&records[3]).fixture("acknowledged record");
+                let mut fields: Vec<String> = bytes.lines().map(str::to_owned).collect();
+                let mut receipt: Vec<String> = fields[9].split(',').map(str::to_owned).collect();
+                assert_eq!(receipt.len(), 4);
+                receipt[1] = digest("different-witness").to_string();
+                fields[9] = receipt.join(",");
+                fs::write(&records[3], format!("{}\n", fields.join("\n")))
+                    .fixture("persist canonical record with conflicting witness");
+            }
+        }
+        let stored = || {
+            let mut files = store_files(root);
+            for entry in
+                fs::read_dir(root.join(revocation_records::DIRECTORY)).fixture("record family")
+            {
+                let path = entry.fixture("checkpoint").path();
+                let bytes = fs::read(&path).fixture("record bytes");
+                files.insert(path, bytes);
+            }
+            files
+        };
+        let before = stored();
+        assert!(reader.current_registry_view(now).is_err());
+        assert_eq!(stored(), before);
+    }
 }

@@ -24,6 +24,8 @@ mod output;
 #[path = "runtime_prepared.rs"]
 mod prepared;
 
+pub use prepared::PreparedNeuronTickV1;
+
 #[derive(Clone)]
 struct PendingWitness {
     input_digest: Digest32,

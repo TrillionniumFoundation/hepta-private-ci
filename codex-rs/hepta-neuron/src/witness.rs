@@ -143,6 +143,16 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
         }
     }
 
+    fn check_append_capacity(&self) -> Result<(), WitnessStoreError> {
+        if self.poisoned {
+            Err(WitnessStoreError::Poisoned)
+        } else if self.records >= self.max_records {
+            Err(WitnessStoreError::Capacity)
+        } else {
+            Ok(())
+        }
+    }
+
     fn compare_and_swap(
         &mut self,
         expected: Option<JournalAnchor>,

@@ -22,6 +22,7 @@ hia-native = [
 ]
 
 [dependencies]
+codex-execution-core = { workspace = true }
 anyhow = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-hepta-control-plane = { path = "../hepta-control-plane" }
@@ -39,6 +40,7 @@ tempfile = { workspace = true }
 zeroize = { workspace = true }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-hepta-intelligence = { path = "../hepta-intelligence" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 ed25519-dalek = { workspace = true }

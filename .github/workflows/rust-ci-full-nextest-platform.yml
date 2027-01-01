@@ -182,6 +182,14 @@ jobs:
         with:
           target: ${{ inputs.target }}
 
+      - name: Limit macOS archive intermediate debug data
+        if: ${{ runner.os == 'macOS' && inputs.profile == 'ci-test' }}
+        shell: bash
+        run: |
+          # The ci-test profile already strips debug info from the final test binaries.
+          # Avoid accumulating that data in intermediate objects on the archive runner.
+          echo "CARGO_PROFILE_CI_TEST_DEBUG=none" >> "$GITHUB_ENV"
+
       - name: Build nextest archive
         shell: bash
         run: |
@@ -193,7 +201,7 @@ jobs:
             archive_zstd_level=9
             df -Pk "${CARGO_TARGET_DIR}" "${RUNNER_TEMP}" || true
           fi
-          cargo nextest archive \
+          cargo nextest archive --locked \
             --target "${CODEX_CI_TARGET}" \
             --cargo-profile "${CODEX_CI_PROFILE}" \
             --timings \
@@ -218,14 +226,14 @@ jobs:
           mkdir -p "${helper_dir}"
 
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-linux-sandbox \
               --bin codex-linux-sandbox
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-linux-sandbox" "${helper_dir}/"
           else
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-windows-sandbox \

@@ -84,7 +84,6 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
     );
 
     let approval_policy = AskForApproval::OnRequest;
-    let command = format!("cat {denied_path:?}");
     let Some((server, test)) = build_unified_exec_zsh_fork_test_or_skip(
         "unified-exec zsh-fork denied-read approval test",
         approval_policy,
@@ -96,6 +95,8 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
         return Ok(());
     };
 
+    let cat_path = which::which("cat")?.canonicalize()?;
+    let command = format!("{cat_path:?} {denied_path:?}");
     let call_id = "uexec-zsh-fork-parent-approval-denied-read";
     let results = mount_unified_exec_command(
         &server,
@@ -112,7 +113,36 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
         ApprovalsReviewer::User,
     )
     .await?;
-    approve_expected_exec(&test, &command).await?;
+    let parent_approval = expect_exec_approval(&test, &command).await;
+    assert_eq!(parent_approval.call_id, call_id);
+    let parent_approval_id = parent_approval.effective_approval_id();
+    approve_exec(&test, parent_approval_id.clone()).await?;
+
+    let event = wait_for_event(&test.codex, |event| {
+        matches!(
+            event,
+            EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
+        )
+    })
+    .await;
+    let EventMsg::ExecApprovalRequest(intercepted_approval) = event else {
+        panic!("expected approval for the intercepted denied-read cat command");
+    };
+    assert_eq!(intercepted_approval.call_id, call_id);
+    assert_eq!(
+        intercepted_approval.command,
+        vec![
+            cat_path.to_string_lossy().into_owned(),
+            denied_path.to_string_lossy().into_owned(),
+        ]
+    );
+    let intercepted_approval_id = intercepted_approval
+        .approval_id
+        .as_ref()
+        .context("intercepted cat must have its own approval id")?;
+    assert_ne!(intercepted_approval_id, &parent_approval_id);
+    assert_ne!(intercepted_approval_id, call_id);
+    approve_exec(&test, intercepted_approval.effective_approval_id()).await?;
     wait_for_completion_without_approval(&test).await;
 
     let result = command_result(&results, call_id);

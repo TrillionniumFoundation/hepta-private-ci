@@ -99,7 +99,7 @@ impl AppServerModelDriver {
                 }
             }
         };
-        match (profile, learning.runtime.call(request).await?) {
+        match (profile, learning.recovery.runtime.call(request).await?) {
             (CaptureProfile::Ordinary, Reply::NativeTerminalPrepared(prepared)) => {
                 Ok(PreparedCapture::Ordinary(prepared))
             }
@@ -126,7 +126,7 @@ impl PreparedCapture {
         let native = control
             .native_record(request_id)
             .ok_or("missing physical record")?;
-        let endpoint = learning.observer.endpoint_digest();
+        let endpoint = learning.recovery.observer.endpoint_digest();
         let physical = native_capture_record_digest_v1(native)?.to_string();
         let (ledger, predecessor, json) = match self {
             Self::Ordinary(prepared) => {
@@ -269,13 +269,13 @@ impl NativeDurableTerminalLearningV1 {
             return Err("retained retrieval source policy or original Decision differs".into());
         }
         require_current_retrieval_binding(control, request_id, &binding)?;
-        let signed = signed_response(&record, &self.observer)?;
+        let signed = signed_response(&record, &self.recovery.observer)?;
         let predecessor = record.request.expected_predecessor.parse::<Digest32>()?;
-        let deadline = Instant::now() + self.timeout;
+        let deadline = Instant::now() + self.recovery.timeout;
         // The complete configured Decision (including its original evidence and
         // predecessor) is compared by its sole owner. Matching only an episode
         // or the three local binding fields cannot establish that identity.
-        let decision = self.runtime.call(Request::HistoricalDecision {
+        let decision = self.recovery.runtime.call(Request::HistoricalDecision {
             predecessor: self.decision.predecessor,
             decision: Box::new(self.decision.decision.clone()),
             evidence: Box::new(self.decision.evidence.clone()),
@@ -295,7 +295,7 @@ impl NativeDurableTerminalLearningV1 {
         {
             return Err("retained retrieval original Decision identity differs".into());
         }
-        let history = self.runtime.call(Request::HistoricalOutcome {
+        let history = self.recovery.runtime.call(Request::HistoricalOutcome {
             predecessor,
             outcome: Box::new(signed.outcome.clone()),
             evidence: Box::new(signed.outcome_evidence.clone()),

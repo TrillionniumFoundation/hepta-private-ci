@@ -67,7 +67,7 @@ impl CanonicalIntuitionAdmissionV2 {
     pub(crate) fn retain_post_policy_failure(&self, source: AgentdError) -> AgentdError {
         match &self.policy_receipt {
             Some(receipt) => AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-                receipt: receipt.clone(),
+                receipt: Box::new(receipt.clone()),
                 source: Box::new(source),
             }
             .into(),
@@ -102,7 +102,7 @@ pub(crate) fn finish_canonical_admission(
             memory_turn: None,
         }),
         Err(source) => Err(AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-            receipt,
+            receipt: Box::new(receipt),
             source: Box::new(source),
         }
         .into()),

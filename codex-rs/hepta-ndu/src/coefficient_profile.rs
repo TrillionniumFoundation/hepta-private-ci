@@ -6,6 +6,7 @@ use codex_hepta_types::Digest32;
 
 use crate::AdmittedCovarianceProfileV1;
 use crate::AdmittedZConversionProfileV1;
+use crate::ZCoordinateConventionV1;
 use crate::ZEstimateV1;
 use crate::convert_z_to_original_q24;
 
@@ -116,6 +117,8 @@ impl StdError for NduCoefficientProfileError {}
 /// Admits the semantic/numeric coefficient profile only. The artifact manifest
 /// digest is verified against learning.artifacts by the product consumer; this
 /// crate cannot self-authenticate artifact provenance or select an artifact.
+/// Backward regression already returns original-increment coordinates, so its
+/// coefficients require an original-increment conversion profile.
 pub fn admit_ndu_coefficient_profile(
     specification: NduCoefficientProfileV1,
     covariance: &AdmittedCovarianceProfileV1,
@@ -152,6 +155,8 @@ fn admit_ndu_coefficient_profile_rust(
         || specification.z_conversion_profile_digest != z_conversion.digest
         || specification.units_digest != covariance.specification.units_digest
         || specification.units_digest != z_conversion.specification.units_digest
+        || z_conversion.specification.source_coordinates
+            != ZCoordinateConventionV1::OriginalIncrement
     {
         return Err(NduCoefficientProfileError::ProfileMismatch);
     }
@@ -200,6 +205,8 @@ pub fn project_z_estimate_to_coefficient_q24(
     if estimate.covariance_profile_digest != profile.specification.covariance_profile_digest
         || z_conversion.digest != profile.specification.z_conversion_profile_digest
         || z_conversion.specification.units_digest != profile.specification.units_digest
+        || z_conversion.specification.source_coordinates
+            != ZCoordinateConventionV1::OriginalIncrement
     {
         return Err(NduCoefficientProfileError::ProfileMismatch);
     }

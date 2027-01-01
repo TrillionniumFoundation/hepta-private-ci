@@ -1,11 +1,12 @@
 use super::*;
+use crate::fixture::FixtureValue;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("valid stable fixture ID")
+    StableId::new(value).fixture_value("valid stable fixture ID")
 }
 
 fn generation(n: u64) -> Generation {
-    Generation::new(n).expect("valid generation")
+    Generation::new(n).fixture_value("valid generation")
 }
 
 fn digest(value: &[u8]) -> Digest32 {
@@ -32,7 +33,7 @@ fn fixture() -> (
         projection_digest: digest(b"matryoshka256-q24"),
         input_digest: digest(b"scoped-input"),
         feature_digest: stem_feature_vector_digest_v1(&features)
-            .expect("valid fixture feature digest"),
+            .fixture_value("valid fixture feature digest"),
         feature_width: features.len(),
     };
     let access = StemAccessContextV1 {
@@ -51,7 +52,7 @@ fn fixture() -> (
         required_stem_model_id: id("jina-v5-text-nano"),
         required_stem_generation: generation(7),
         required_encoder_digest: stem_encoder_pipeline_digest_v1(&source)
-            .expect("valid Stem width"),
+            .fixture_value("valid Stem width"),
         required_tokenizer_digest: digest(b"tokenizer"),
         required_preprocessor_digest: digest(b"preprocessor"),
         required_projection_digest: digest(b"matryoshka256-q24"),
@@ -65,11 +66,11 @@ fn fixture() -> (
 fn builds_only_denied_authority_and_exact_existing_neuron_request() {
     let (source, access, selected, values) = fixture();
     let result = bind_stem_feature_request_v1(&source, &access, selected, &values)
-        .expect("valid scoped feature");
+        .fixture_value("valid scoped feature");
     assert_eq!(result.request.feature_vector_q24, values);
     assert_eq!(
         stem_feature_vector_digest_v1(&values)
-            .expect("valid Q24 golden vector")
+            .fixture_value("valid Q24 golden vector")
             .to_string(),
         "148ae0b91ab97729f72d745e989ac7b03614438cc6030edb2f79748049c70b59"
     );
@@ -137,7 +138,7 @@ fn head_cannot_rebind_to_another_stem_or_feature_projection() {
         Err(StemFeatureBindingError::IncompatibleHead)
     );
     selected.required_encoder_digest =
-        stem_encoder_pipeline_digest_v1(&source).expect("valid Stem width");
+        stem_encoder_pipeline_digest_v1(&source).fixture_value("valid Stem width");
     selected.required_projection_digest = digest(b"other-projection");
     assert_eq!(
         bind_stem_feature_request_v1(&source, &access, selected.clone(), &values),
@@ -203,25 +204,29 @@ fn rejects_invalid_width_before_serializing_the_pipeline_digest() {
 fn borrowed_views_reuse_exact_q24_allocation_and_preserve_owned_v1_digest() {
     let (source, access, first_head, vector) = fixture();
     let first = borrow_stem_feature_request_v1(&source, &access, &first_head, &vector)
-        .expect("borrowed, non-authorizing view");
+        .fixture_value("borrowed, non-authorizing view");
     let mut second_head = first_head.clone();
     second_head.request_id = id("req-2");
     second_head.head_model_id = id("cell-head-2");
     let second = borrow_stem_feature_request_v1(&source, &access, &second_head, &vector)
-        .expect("second Cell reuses exact feature vector");
+        .fixture_value("second Cell reuses exact feature vector");
     assert_eq!(first.feature_vector_q24().as_ptr(), vector.as_ptr());
     assert_eq!(second.feature_vector_q24().as_ptr(), vector.as_ptr());
     assert_eq!(first.feature_ref_digest(), second.feature_ref_digest());
     assert!(!first.authority().grants_any());
     assert!(!second.authority().grants_any());
 
-    let owned = first.materialize_owned_v1().expect("owned replay boundary");
+    let owned = first
+        .materialize_owned_v1()
+        .fixture_value("owned replay boundary");
     let old_contract = bind_stem_feature_request_v1(&source, &access, first_head, &vector)
-        .expect("same existing V1 output");
+        .fixture_value("same existing V1 output");
     assert_eq!(owned, old_contract);
     assert_eq!(
-        neuron_feature_request_digest_v1(&owned.request).expect("existing V1 semantic digest"),
-        neuron_feature_request_digest_v1(&old_contract.request).expect("legacy semantic digest")
+        neuron_feature_request_digest_v1(&owned.request)
+            .fixture_value("existing V1 semantic digest"),
+        neuron_feature_request_digest_v1(&old_contract.request)
+            .fixture_value("legacy semantic digest")
     );
     assert!(!owned.authority.grants_any());
 }
@@ -258,7 +263,7 @@ fn borrowed_view_still_rejects_principal_epoch_lease_and_revoke_mismatch() {
 fn final_owned_conversion_refreshes_lease_epoch_and_head_identity() {
     let (source, access, selected_head, values) = fixture();
     let view = borrow_stem_feature_request_v1(&source, &access, &selected_head, &values)
-        .expect("initial view");
+        .fixture_value("initial view");
     assert_eq!(view.feature_vector_q24().as_ptr(), values.as_ptr());
     assert!(!view.feature_ref_digest().is_zero());
     assert!(!view.authority().grants_any());
@@ -266,7 +271,7 @@ fn final_owned_conversion_refreshes_lease_epoch_and_head_identity() {
     refreshed.now_ms = 950;
     let ready = view
         .materialize_owned_after_refresh(&source, &refreshed, &selected_head)
-        .expect("within lease");
+        .fixture_value("within lease");
     assert_eq!(ready.request.feature_vector_q24, values);
     assert!(!ready.authority.grants_any());
 
@@ -317,7 +322,7 @@ fn shared_stem_buffer_reuses_one_allocation_and_original_access_checks() {
     let (source, access, first_head, values) = fixture();
     let source_for_refresh = source.clone();
     let shared = SharedStemQ24BufferV1::from_unverified_source(source, values.clone())
-        .expect("same-source immutable feature buffer");
+        .fixture_value("same-source immutable feature buffer");
     let shared_copy = shared.clone();
     let mut second_head = first_head.clone();
     second_head.request_id = id("other-request");
@@ -325,10 +330,10 @@ fn shared_stem_buffer_reuses_one_allocation_and_original_access_checks() {
 
     let first = shared
         .borrow_for_head(&access, &first_head)
-        .expect("validated first Cell view");
+        .fixture_value("validated first Cell view");
     let second = shared_copy
         .borrow_for_head(&access, &second_head)
-        .expect("validated second Cell view");
+        .fixture_value("validated second Cell view");
     assert_eq!(
         first.feature_vector_q24().as_ptr(),
         second.feature_vector_q24().as_ptr(),
@@ -338,10 +343,10 @@ fn shared_stem_buffer_reuses_one_allocation_and_original_access_checks() {
     assert!(!second.authority().grants_any());
     let old =
         bind_stem_feature_request_v1(&source_for_refresh, &access, first_head.clone(), &values)
-            .expect("historical V1 representation");
+            .fixture_value("historical V1 representation");
     let new = first
         .materialize_owned_after_refresh(&source_for_refresh, &access, &first_head)
-        .expect("same V1 after fresh owner claim");
+        .fixture_value("same V1 after fresh owner claim");
     assert_eq!(new, old);
 }
 
@@ -353,7 +358,8 @@ fn shared_buffer_fails_closed_on_digest_and_stale_owner_context() {
         SharedStemQ24BufferV1::from_unverified_source(source.clone(), values.clone()),
         Err(StemFeatureBindingError::FeatureDigestMismatch)
     ));
-    source.feature_digest = stem_feature_vector_digest_v1(&values).expect("known good content");
+    source.feature_digest =
+        stem_feature_vector_digest_v1(&values).fixture_value("known good content");
     source.feature_width += 1;
     assert!(matches!(
         SharedStemQ24BufferV1::from_unverified_source(source.clone(), values.clone()),
@@ -361,7 +367,7 @@ fn shared_buffer_fails_closed_on_digest_and_stale_owner_context() {
     ));
     source.feature_width = values.len();
     let shared = SharedStemQ24BufferV1::from_unverified_source(source, values)
-        .expect("same-source immutable feature");
+        .fixture_value("same-source immutable feature");
     access.revocation_observed = true;
     assert!(matches!(
         shared.borrow_for_head(&access, &head),
@@ -380,28 +386,29 @@ fn immutable_512d_buffer_and_mutable_slice_borrow_agree_on_v1_identity() {
     let (mut source, access, mut head, _) = fixture();
     let original = vec![Q24 / 8; 512];
     source.feature_width = original.len();
-    source.feature_digest = stem_feature_vector_digest_v1(&original).expect("bounded 512D vector");
+    source.feature_digest =
+        stem_feature_vector_digest_v1(&original).fixture_value("bounded 512D vector");
     head.required_feature_width = original.len();
     head.required_encoder_digest =
-        stem_encoder_pipeline_digest_v1(&source).expect("valid Stem width");
+        stem_encoder_pipeline_digest_v1(&source).fixture_value("valid Stem width");
 
     let shared = SharedStemQ24BufferV1::from_unverified_source(source.clone(), original.clone())
-        .expect("one content validation during immutable construction");
+        .fixture_value("one content validation during immutable construction");
     let direct = borrow_stem_feature_request_v1(&source, &access, &head, &original)
-        .expect("direct caller-provided slice validates its digest");
+        .fixture_value("direct caller-provided slice validates its digest");
     let fast = shared
         .borrow_for_head(&access, &head)
-        .expect("immutable Arc reuses validated digest");
+        .fixture_value("immutable Arc reuses validated digest");
     assert_eq!(fast.feature_vector_q24(), direct.feature_vector_q24());
     assert_eq!(fast.feature_ref_digest(), direct.feature_ref_digest());
     assert!(!fast.authority().grants_any());
 
     let direct_owned = direct
         .materialize_owned_after_refresh(&source, &access, &head)
-        .expect("legacy owned V1 conversion");
+        .fixture_value("legacy owned V1 conversion");
     let fast_owned = fast
         .materialize_owned_after_refresh(&source, &access, &head)
-        .expect("immutable borrowed V1 conversion");
+        .fixture_value("immutable borrowed V1 conversion");
     assert_eq!(direct_owned, fast_owned);
 
     let mut changed_original = original;
@@ -414,7 +421,7 @@ fn immutable_512d_buffer_and_mutable_slice_borrow_agree_on_v1_identity() {
     assert_eq!(
         shared
             .borrow_for_head(&access, &head)
-            .expect("unchanged shared content")
+            .fixture_value("unchanged shared content")
             .feature_vector_q24(),
         direct_owned.request.feature_vector_q24.as_slice()
     );
@@ -424,7 +431,7 @@ fn immutable_512d_buffer_and_mutable_slice_borrow_agree_on_v1_identity() {
 fn immutable_buffer_does_not_bypass_fresh_principal_or_lease() {
     let (source, access, head, original) = fixture();
     let shared = SharedStemQ24BufferV1::from_unverified_source(source.clone(), original)
-        .expect("immutable source");
+        .fixture_value("immutable source");
     let mut future = access.clone();
     future.principal_id = id("another-principal");
     assert!(matches!(
@@ -449,12 +456,12 @@ fn immutable_buffer_does_not_bypass_fresh_principal_or_lease() {
 fn immutable_owned_boundary_keeps_same_v1_digest_after_fresh_claim() {
     let (source, access, head, values) = fixture();
     let shared = SharedStemQ24BufferV1::from_unverified_source(source.clone(), values.clone())
-        .expect("buffer initialized from exact Q24 bytes");
+        .fixture_value("buffer initialized from exact Q24 bytes");
     let old = bind_stem_feature_request_v1(&source, &access, head.clone(), &values)
-        .expect("existing owned V1 request");
+        .fixture_value("existing owned V1 request");
     let actual = shared
         .materialize_owned_for_head(&access, &head)
-        .expect("current owner claim passes");
+        .fixture_value("current owner claim passes");
     assert_eq!(old, actual);
     assert!(!actual.authority.grants_any());
 
@@ -476,14 +483,14 @@ fn immutable_owned_boundary_keeps_same_v1_digest_after_fresh_claim() {
 fn cached_source_and_pipeline_digests_match_direct_for_4096_logical_heads() {
     let (source, access, mut head, features) = fixture();
     let immutable = SharedStemQ24BufferV1::from_unverified_source(source.clone(), features.clone())
-        .expect("bounded immutable feature allocated once");
+        .fixture_value("bounded immutable feature allocated once");
     let shared_pointer = immutable
         .borrow_for_head(&access, &head)
-        .expect("borrow same immutable allocation")
+        .fixture_value("borrow same immutable allocation")
         .feature_vector_q24()
         .as_ptr();
     let direct_ref = borrow_stem_feature_request_v1(&source, &access, &head, &features)
-        .expect("direct-source reference")
+        .fixture_value("direct-source reference")
         .feature_ref_digest();
     for index in 0..4096 {
         // Logical Heads only; NOT 4096 model executions or a host SLO.
@@ -491,7 +498,7 @@ fn cached_source_and_pipeline_digests_match_direct_for_4096_logical_heads() {
         head.head_model_id = id(&format!("cell-head:{index}"));
         let borrow = immutable
             .borrow_for_head(&access, &head)
-            .expect("each Cell checks owner and Head claims");
+            .fixture_value("each Cell checks owner and Head claims");
         assert_eq!(borrow.feature_vector_q24().as_ptr(), shared_pointer);
         assert_eq!(borrow.feature_ref_digest(), direct_ref);
         assert!(!borrow.authority().grants_any());
@@ -502,7 +509,7 @@ fn cached_source_and_pipeline_digests_match_direct_for_4096_logical_heads() {
 fn cached_source_identity_cannot_make_changed_head_or_epoch_valid() {
     let (source, mut access, mut head, features) = fixture();
     let cached = SharedStemQ24BufferV1::from_unverified_source(source, features)
-        .expect("immutability source");
+        .fixture_value("immutability source");
     head.required_encoder_digest = digest(b"changed-encoder");
     assert!(matches!(
         cached.borrow_for_head(&access, &head),

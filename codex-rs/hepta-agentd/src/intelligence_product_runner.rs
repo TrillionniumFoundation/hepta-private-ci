@@ -410,7 +410,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 if tokio::time::Instant::now() >= deadline {
                     return Err(AgentdIntelligenceProductError::TimedOut);
                 }
-                Ok(AgentdIntelligenceProductOutcomeV1::Ready(
+                Ok(AgentdIntelligenceProductOutcomeV1::Ready(Box::new(
                     PreparedAgentdIntelligenceRunV1 {
                         original_envelope: envelope.clone(),
                         envelope,
@@ -421,7 +421,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         context_attachment,
                         prompt_observation,
                     },
-                ))
+                )))
             }
             CanonicalRunOutcomeV1::Abstained(_) => {
                 Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
@@ -579,13 +579,15 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         match journal.append_qualification(expected_predecessor, event.clone()) {
             Ok(receipt) => Ok(receipt),
-            Err(DurableLedgerError::Indeterminate | DurableLedgerError::Io(_)) => Err(
-                AgentdIntelligenceLedgerError::Indeterminate(PendingIntelligenceLedgerAppendV1 {
-                    expected_predecessor,
-                    snapshot,
-                    event,
-                }),
-            ),
+            Err(DurableLedgerError::Indeterminate | DurableLedgerError::Io(_)) => {
+                Err(AgentdIntelligenceLedgerError::Indeterminate(Box::new(
+                    PendingIntelligenceLedgerAppendV1 {
+                        expected_predecessor,
+                        snapshot,
+                        event,
+                    },
+                )))
+            }
             Err(error) => Err(AgentdIntelligenceLedgerError::Ledger(error)),
         }
     }

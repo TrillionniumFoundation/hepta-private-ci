@@ -346,3 +346,66 @@ fn clean_and_committed_menus_follow_the_original_owner_policy() {
         [true, false, false, false, false],
     );
 }
+
+#[test]
+fn public_research_menu_tracks_joint_owner_acknowledgments() {
+    let mut owner: crate::Mp1SessionV1 = session(crate::Mp1PolicyV1::Committed(vec![
+        crate::Mp1ModalityV1::Video,
+    ]));
+    let before = owner.snapshot();
+    let profile_digest = owner.profile_digest();
+    let refine = crate::Mp1ActionV1::Refine(crate::Mp1ModalityV1::Video);
+    let emit = crate::Mp1ActionV1::Emit;
+    assert_eq!(owner.eligible_actions(), Ok(vec![(refine, 8_704)]));
+    assert_eq!(owner.action_cost(refine), 8_704);
+    assert_eq!(owner.action_cost(emit), 330_240);
+    assert_unchanged(&owner, before);
+
+    let selection: Result<_, PortfolioError> =
+        owner.choose_joint_v1(before, |_, _, menu| Ok(value_table(menu, [0.0; 5])));
+    let (selected, pending) = selection.unwrap();
+    assert_eq!(selected.action, refine);
+    assert_eq!(
+        owner.eligible_actions(),
+        Err(crate::Mp1PortfolioError::PendingExecution)
+    );
+    assert_eq!(owner.snapshot(), pending);
+    owner
+        .confirm_refinement(
+            pending.session_id,
+            pending.version,
+            crate::Mp1ModalityV1::Video,
+            pending.latent_digests,
+        )
+        .unwrap();
+
+    let ready = owner.snapshot();
+    assert_eq!(owner.eligible_actions(), Ok(vec![(emit, 330_240)]));
+    assert_eq!(owner.snapshot(), ready);
+    assert_eq!(owner.profile_digest(), profile_digest);
+    let emission: Result<_, PortfolioError> =
+        owner.choose_joint_v1(ready, |_, _, menu| Ok(value_table(menu, [0.0; 5])));
+    let (selected, pending) = emission.unwrap();
+    assert_eq!(selected.action, emit);
+    assert_eq!(
+        owner.eligible_actions(),
+        Err(crate::Mp1PortfolioError::PendingExecution)
+    );
+    assert_eq!(owner.snapshot(), pending);
+    owner
+        .confirm_emission(
+            pending.session_id,
+            pending.version,
+            pending.joint_digest(),
+            pending.latent_digests,
+        )
+        .unwrap();
+
+    let sealed = owner.snapshot();
+    assert_eq!(
+        owner.eligible_actions(),
+        Err(crate::Mp1PortfolioError::Sealed)
+    );
+    assert_eq!(owner.snapshot(), sealed);
+    assert_eq!(owner.profile_digest(), profile_digest);
+}

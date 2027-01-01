@@ -25,12 +25,14 @@ use tokio_util::sync::CancellationToken;
 use crate::AgentdError;
 use crate::AgentdPlasticityAnchorStoreV1;
 use crate::AgentdPlasticityHostErrorV1;
+use crate::AgentdPlasticitySubmissionClientV1;
 use crate::AgentdState;
 use crate::AgentdTopologyAnchorStoreV1;
 use crate::AgentdTopologyHostErrorV1;
 use crate::AgentdTopologyWriterV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
+use crate::plasticity_submission_client::PlasticitySubmissionOwnerV1;
 use crate::propose_agentd_plasticity_v1;
 use crate::propose_agentd_topology_plasticity_v1;
 
@@ -131,6 +133,7 @@ pub struct PlasticityRuntimeBootstrapV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    submission: Option<PlasticitySubmissionOwnerV1>,
 }
 
 impl PlasticityRuntimeBootstrapV1 {
@@ -159,13 +162,33 @@ impl PlasticityRuntimeBootstrapV1 {
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            submission: None,
         })
+    }
+
+    /// Return an optional in-process submission client for this bootstrap.
+    ///
+    /// Pass the returned bootstrap to `AgentdConfig::with_plasticity_runtime_bootstrap`.
+    /// The client fails closed until that daemon composes its unique owner, and
+    /// remains closed after the owner ends. A client can be requested only once;
+    /// cloning it never creates a second owner or another generation binding.
+    pub fn with_submission_client(
+        mut self,
+    ) -> Result<(Self, AgentdPlasticitySubmissionClientV1), AgentdError> {
+        if self.submission.is_some() {
+            return Err(AgentdError::Invalid(
+                "plasticity submission client already requested".to_string(),
+            ));
+        }
+        let (submission, client) = PlasticitySubmissionOwnerV1::new();
+        self.submission = Some(submission);
+        Ok((self, client))
     }
 
     pub(crate) fn into_channel(
         self,
     ) -> Result<(PlasticityRuntimeHandleV1, PlasticityRuntimeOwnerV1), AgentdError> {
-        plasticity_runtime_channel_v1(
+        let (handle, mut owner) = plasticity_runtime_channel_v1(
             self.capacity,
             self.artifacts,
             self.ledger,
@@ -176,7 +199,9 @@ impl PlasticityRuntimeBootstrapV1 {
             self.parameter_anchor_store,
             self.topology_writer,
             self.topology_anchor_store,
-        )
+        )?;
+        owner.submission = self.submission;
+        Ok((handle, owner))
     }
 }
 
@@ -192,6 +217,7 @@ pub struct PlasticityRuntimeOwnerV1 {
     parameter_anchor_store: AgentdPlasticityAnchorStoreV1,
     topology_writer: AgentdTopologyWriterV1,
     topology_anchor_store: AgentdTopologyAnchorStoreV1,
+    submission: Option<PlasticitySubmissionOwnerV1>,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -222,6 +248,7 @@ pub fn plasticity_runtime_channel_v1(
             parameter_anchor_store,
             topology_writer,
             topology_anchor_store,
+            submission: None,
         },
     ))
 }
@@ -243,6 +270,9 @@ pub(crate) fn compose_plasticity_runtime_v1(
         Some(bootstrap) => {
             let (handle, owner) = bootstrap.into_channel()?;
             state.attach_plasticity_runtime(handle)?;
+            if let Some(submission) = &owner.submission {
+                submission.bind(state)?;
+            }
             Ok(Some(owner))
         }
         None => Ok(None),
@@ -299,13 +329,15 @@ impl PlasticityRuntimeOwnerV1 {
                     }
                     let result = propose_agentd_plasticity_v1(
                         *request,
-                        &self.artifacts,
-                        &self.ledger,
-                        self.owner_evidence_resolver.as_ref(),
-                        &self.owner_evidence_policy,
-                        &self.verifier,
-                        &mut self.parameter_writer,
-                        &mut self.parameter_anchor_store,
+                        crate::AgentdPlasticityProposalContextV1 {
+                            artifacts: &self.artifacts,
+                            ledger: &self.ledger,
+                            owner_evidence_resolver: self.owner_evidence_resolver.as_ref(),
+                            owner_evidence_policy: &self.owner_evidence_policy,
+                            verifier: &self.verifier,
+                            writer: &mut self.parameter_writer,
+                            anchor_store: &mut self.parameter_anchor_store,
+                        },
                         now,
                     )
                     .map_err(PlasticityRuntimeCallErrorV1::Parameter);

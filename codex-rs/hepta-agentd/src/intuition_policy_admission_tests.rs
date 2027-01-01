@@ -113,7 +113,7 @@ fn intuition_policy_admission_mismatch_keeps_policy_receipt_and_typed_cause() {
     else {
         panic!("lost post-policy error classification");
     };
-    assert_eq!(receipt, expected);
+    assert_eq!(*receipt, expected);
     assert!(matches!(*source, AgentdError::Protocol(_)));
 }
 
@@ -218,7 +218,7 @@ fn intuition_policy_admission_failure_after_final_binding_retains_original_recei
     else {
         panic!("lost post-policy error classification");
     };
-    assert_eq!(receipt, expected);
+    assert_eq!(*receipt, expected);
     assert!(matches!(*source, AgentdError::Protocol(ref detail)
         if detail == "actual downstream submission outcome unavailable"));
     assert_eq!(admitted.policy_receipt(), Some(&expected));

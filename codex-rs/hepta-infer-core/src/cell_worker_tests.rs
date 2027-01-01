@@ -1,11 +1,12 @@
 use super::*;
+use crate::fixture::FixtureValue;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("valid id")
+    StableId::new(value).fixture_value("valid id")
 }
 
 fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("valid generation")
+    Generation::new(value).fixture_value("valid generation")
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -23,7 +24,8 @@ fn request(index: u64, scope: &str) -> QueuedCellRequestV1 {
 
 #[test]
 fn router_is_deterministic_and_sorted() {
-    let router = DeterministicRouterV1::new(vec![id("cell:b"), id("cell:a")]).expect("router");
+    let router =
+        DeterministicRouterV1::new(vec![id("cell:b"), id("cell:a")]).fixture_value("router");
     let first = router.route(digest("seed"));
     assert_eq!(first, router.route(digest("seed")));
     assert_eq!(router.cells(), &[id("cell:a"), id("cell:b")]);
@@ -41,11 +43,11 @@ fn router_bounds_raw_input_before_sort_and_deduplication() {
     let cells = (0..MAX_INDEX_ENTRIES)
         .map(|index| id(&format!("cell:bounded:{index:05}")))
         .collect::<Vec<_>>();
-    let router = DeterministicRouterV1::new(cells).expect("bounded router");
+    let router = DeterministicRouterV1::new(cells).fixture_value("bounded router");
     assert_eq!(router.cells().len(), MAX_INDEX_ENTRIES);
     assert_eq!(
         DeterministicRouterV1::new(vec![id("cell:one"), id("cell:one")])
-            .expect("small duplicate set")
+            .fixture_value("small duplicate set")
             .cells(),
         &[id("cell:one")]
     );
@@ -58,14 +60,16 @@ fn router_bounds_raw_input_before_sort_and_deduplication() {
 #[test]
 fn stale_feature_generation_is_not_readable() {
     let snapshot = ImmutableFeatureSnapshotV1::encode(generation(2), digest("encoder"), b"input")
-        .expect("snapshot");
+        .fixture_value("snapshot");
     let key = FeatureCacheKeyV1 {
         scope_id: id("scope:a"),
         encoder_digest: snapshot.encoder_digest(),
         input_digest: snapshot.input_digest(),
     };
     let mut cache = FeatureCacheV1::default();
-    cache.insert(key.clone().scope_id, snapshot).expect("cache");
+    cache
+        .insert(key.clone().scope_id, snapshot)
+        .fixture_value("cache");
     assert!(cache.get(&key, generation(1)).is_none());
     assert!(cache.get(&key, generation(2)).is_some());
     cache.invalidate_generation(generation(2));
@@ -82,8 +86,12 @@ fn compatible_model_index_is_stable() {
         output_width: 8,
     };
     let mut index = CompatibleModelIndexV1::default();
-    index.register(key.clone(), id("cell:b")).expect("register");
-    index.register(key.clone(), id("cell:a")).expect("register");
+    index
+        .register(key.clone(), id("cell:b"))
+        .fixture_value("register");
+    index
+        .register(key.clone(), id("cell:a"))
+        .fixture_value("register");
     assert_eq!(index.lookup(&key), vec![id("cell:a"), id("cell:b")]);
 }
 
@@ -100,13 +108,13 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
     );
 
     let mut pool = SharedWorkerPoolV1::new(MAX_BATCH_ITEMS + 1, MAX_BATCH_ITEMS)
-        .expect("maximum admissible microbatch");
+        .fixture_value("maximum admissible microbatch");
     for number in 0..=MAX_BATCH_ITEMS {
         pool.submit(request(
-            u64::try_from(number).expect("bounded request index"),
+            u64::try_from(number).fixture_value("bounded request index"),
             "scope:bounded",
         ))
-        .expect("bounded queue admission");
+        .fixture_value("bounded queue admission");
     }
     assert_eq!(pool.drain().requests.len(), MAX_BATCH_ITEMS);
     assert_eq!(pool.drain().requests.len(), 1);
@@ -118,8 +126,8 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
 
 #[test]
 fn shared_pool_reports_group_and_drop_metrics() {
-    let mut pool = SharedWorkerPoolV1::new(1, 1).expect("pool");
-    pool.submit(request(1, "scope:a")).expect("submit");
+    let mut pool = SharedWorkerPoolV1::new(1, 1).fixture_value("pool");
+    pool.submit(request(1, "scope:a")).fixture_value("submit");
     assert_eq!(
         pool.submit(request(2, "scope:b")),
         Err(CellWorkerError::Queue(CellBatchError::QueueFull))
@@ -132,10 +140,10 @@ fn shared_pool_reports_group_and_drop_metrics() {
 }
 
 fn committed_batch(requests: Vec<QueuedCellRequestV1>) -> SharedWorkerBatchV1 {
-    let mut pool =
-        SharedWorkerPoolV1::new(/*maximum_queue*/ 16, /*maximum_batch*/ 16).expect("worker pool");
+    let mut pool = SharedWorkerPoolV1::new(/*maximum_queue*/ 16, /*maximum_batch*/ 16)
+        .fixture_value("worker pool");
     for request in requests {
-        pool.submit(request).expect("submit");
+        pool.submit(request).fixture_value("submit");
     }
     pool.drain()
 }
@@ -213,7 +221,7 @@ fn cache_rejects_same_generation_equivocation_and_older_rewrites() {
     let input = digest("same-input");
     let snapshot = |number, values| {
         ImmutableFeatureSnapshotV1::new_for_input(generation(number), encoder, input, values)
-            .expect("valid immutable feature snapshot")
+            .fixture_value("valid immutable feature snapshot")
     };
     let scope = id("scope:a");
     let key = FeatureCacheKeyV1 {
@@ -225,10 +233,10 @@ fn cache_rejects_same_generation_equivocation_and_older_rewrites() {
     let original = snapshot(2, vec![1, 2, 3]);
     cache
         .insert(scope.clone(), original.clone())
-        .expect("first insert");
+        .fixture_value("first insert");
     cache
         .insert(scope.clone(), original)
-        .expect("idempotent retry");
+        .fixture_value("idempotent retry");
 
     assert_eq!(
         cache.insert(scope.clone(), snapshot(2, vec![3, 2, 1])),
@@ -238,14 +246,14 @@ fn cache_rejects_same_generation_equivocation_and_older_rewrites() {
     assert_eq!(
         cache
             .get(&key, generation(2))
-            .expect("original remains")
+            .fixture_value("original remains")
             .features(),
         &[1, 2, 3],
     );
 
     cache
         .insert(scope.clone(), snapshot(3, vec![4, 5, 6]))
-        .expect("forward generation replacement");
+        .fixture_value("forward generation replacement");
     assert_eq!(
         cache.insert(scope, snapshot(2, vec![1, 2, 3])),
         Err(CellWorkerError::StaleFeatureGeneration),
@@ -255,7 +263,7 @@ fn cache_rejects_same_generation_equivocation_and_older_rewrites() {
     assert_eq!(
         cache
             .get(&key, generation(3))
-            .expect("new generation remains")
+            .fixture_value("new generation remains")
             .features(),
         &[4, 5, 6],
     );
@@ -267,12 +275,12 @@ fn cache_cutover_keeps_monotone_floor_across_scopes_and_eviction() {
     let input = digest("frozen-input");
     let snapshot = |epoch| {
         ImmutableFeatureSnapshotV1::new_for_input(generation(epoch), encoder, input, vec![1, 2, 3])
-            .expect("valid feature")
+            .fixture_value("valid feature")
     };
     let mut cache = FeatureCacheV1::default();
     cache
         .insert(id("scope:a"), snapshot(2))
-        .expect("seed generation");
+        .fixture_value("seed generation");
     cache.invalidate_generation(generation(3));
     assert!(cache.is_empty());
 
@@ -288,7 +296,7 @@ fn cache_cutover_keeps_monotone_floor_across_scopes_and_eviction() {
     );
     cache
         .insert(id("scope:a"), snapshot(3))
-        .expect("current generation");
+        .fixture_value("current generation");
     cache.invalidate_generation(generation(2));
     assert!(cache.is_empty());
 
@@ -299,7 +307,7 @@ fn cache_cutover_keeps_monotone_floor_across_scopes_and_eviction() {
     );
     cache
         .insert(id("scope:new"), snapshot(4))
-        .expect("forward generation");
+        .fixture_value("forward generation");
 }
 
 #[test]
@@ -310,23 +318,25 @@ fn cache_watermark_spans_different_encoder_and_input_keys_within_scope() {
         digest("input:a"),
         vec![4, 5],
     )
-    .expect("first snapshot");
+    .fixture_value("first snapshot");
     let previous = ImmutableFeatureSnapshotV1::new_for_input(
         generation(7),
         digest("encoder:b"),
         digest("input:b"),
         vec![6, 7],
     )
-    .expect("previous snapshot");
+    .fixture_value("previous snapshot");
     let successor = ImmutableFeatureSnapshotV1::new_for_input(
         generation(9),
         digest("encoder:b"),
         digest("input:b"),
         vec![8, 9],
     )
-    .expect("successor snapshot");
+    .fixture_value("successor snapshot");
     let mut cache = FeatureCacheV1::default();
-    cache.insert(id("scope:a"), first).expect("seed scope");
+    cache
+        .insert(id("scope:a"), first)
+        .fixture_value("seed scope");
     assert_eq!(
         cache.insert(id("scope:a"), previous.clone()),
         Err(CellWorkerError::StaleFeatureGeneration),
@@ -336,10 +346,10 @@ fn cache_watermark_spans_different_encoder_and_input_keys_within_scope() {
     // global cutover is announced.
     cache
         .insert(id("scope:b"), previous.clone())
-        .expect("other scope");
+        .fixture_value("other scope");
     cache
         .insert(id("scope:a"), successor)
-        .expect("scope successor");
+        .fixture_value("scope successor");
     assert_eq!(
         cache.insert(id("scope:a"), previous),
         Err(CellWorkerError::StaleFeatureGeneration),
@@ -357,7 +367,7 @@ fn scoped_feature_cache_cutover_preserves_unrelated_scopes() {
             digest(input),
             vec![10, 20, 30],
         )
-        .expect("valid immutable feature")
+        .fixture_value("valid immutable feature")
     };
     let scope_a = id("scope:a");
     let scope_b = id("scope:b");
@@ -374,14 +384,14 @@ fn scoped_feature_cache_cutover_preserves_unrelated_scopes() {
     let mut cache = FeatureCacheV1::default();
     cache
         .insert(scope_a.clone(), make_snapshot(2, "input:a"))
-        .expect("scope A generation 2");
+        .fixture_value("scope A generation 2");
     cache
         .insert(scope_b.clone(), make_snapshot(1, "input:b"))
-        .expect("scope B independent generation 1");
+        .fixture_value("scope B independent generation 1");
 
     cache
         .invalidate_scope_generation(scope_a.clone(), generation(3))
-        .expect("only A crosses its generation fence");
+        .fixture_value("only A crosses its generation fence");
     assert!(cache.get(&key_a, generation(2)).is_none());
     assert!(cache.get(&key_b, generation(1)).is_some());
     assert_eq!(cache.len(), 1, "unrelated scope is not evicted");
@@ -398,10 +408,10 @@ fn scoped_feature_cache_cutover_preserves_unrelated_scopes() {
     );
     cache
         .insert(scope_a, make_snapshot(3, "input:a"))
-        .expect("A successor remains admissible");
+        .fixture_value("A successor remains admissible");
     cache
         .insert(scope_b, make_snapshot(1, "input:b"))
-        .expect("B is unaffected by A's cutover");
+        .fixture_value("B is unaffected by A's cutover");
     assert!(cache.get(&key_a, generation(3)).is_some());
     assert!(cache.get(&key_b, generation(1)).is_some());
 }
@@ -417,11 +427,11 @@ fn scoped_cutover_of_empty_scope_fences_old_reinsertion() {
             digest("original"),
             vec![1, 2],
         )
-        .expect("snapshot")
+        .fixture_value("snapshot")
     };
     cache
         .invalidate_scope_generation(scope.clone(), generation(7))
-        .expect("publish fence without cached key");
+        .fixture_value("publish fence without cached key");
     assert!(cache.is_empty());
     assert_eq!(
         cache.insert(scope.clone(), snapshot(6)),
@@ -429,10 +439,10 @@ fn scoped_cutover_of_empty_scope_fences_old_reinsertion() {
     );
     cache
         .insert(scope.clone(), snapshot(7))
-        .expect("at-fence snapshot");
+        .fixture_value("at-fence snapshot");
     cache
         .invalidate_scope_generation(scope, generation(7))
-        .expect("idempotent exact cutover");
+        .fixture_value("idempotent exact cutover");
     assert_eq!(cache.len(), 1);
 }
 
@@ -446,14 +456,14 @@ fn new_scope_generation_fences_reads_of_stale_encoder_keys() {
         digest("input:original"),
         vec![3, 4],
     )
-    .expect("old snapshot");
+    .fixture_value("old snapshot");
     let new = ImmutableFeatureSnapshotV1::new_for_input(
         generation(5),
         digest("encoder:replacement"),
         digest("input:replacement"),
         vec![7, 8],
     )
-    .expect("new snapshot");
+    .fixture_value("new snapshot");
     let old_key = FeatureCacheKeyV1 {
         scope_id: scope.clone(),
         encoder_digest: old.encoder_digest(),
@@ -464,9 +474,11 @@ fn new_scope_generation_fences_reads_of_stale_encoder_keys() {
         encoder_digest: new.encoder_digest(),
         input_digest: new.input_digest(),
     };
-    cache.insert(scope.clone(), old).expect("seed");
+    cache.insert(scope.clone(), old).fixture_value("seed");
     assert!(cache.get(&old_key, generation(4)).is_some());
-    cache.insert(scope, new).expect("advance scope watermark");
+    cache
+        .insert(scope, new)
+        .fixture_value("advance scope watermark");
     assert!(
         cache.get(&old_key, generation(4)).is_none(),
         "stale snapshot must not remain readable after later scoped generation",
@@ -476,7 +488,7 @@ fn new_scope_generation_fences_reads_of_stale_encoder_keys() {
 
 #[test]
 fn shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads() {
-    let mut pool = SharedWorkerPoolV1::new(5, 4).expect("pool");
+    let mut pool = SharedWorkerPoolV1::new(5, 4).fixture_value("pool");
     let mut b1 = request(2, "scope:b");
     b1.feature_generation = generation(2);
     let mut a2 = request(4, "scope:a");
@@ -485,12 +497,13 @@ fn shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads() {
     b2.feature_generation = generation(2);
 
     pool.submit(request(1, "scope:a"))
-        .expect("first generation");
-    pool.submit(b1).expect("other generation");
+        .fixture_value("first generation");
+    pool.submit(b1).fixture_value("other generation");
     pool.submit(request(3, "scope:c"))
-        .expect("compatible scope");
-    pool.submit(a2).expect("successor within same scope");
-    pool.submit(b2).expect("successor within deferred scope");
+        .fixture_value("compatible scope");
+    pool.submit(a2).fixture_value("successor within same scope");
+    pool.submit(b2)
+        .fixture_value("successor within deferred scope");
 
     let first = pool.drain();
     assert_eq!(
@@ -526,12 +539,14 @@ fn shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads() {
 
 #[test]
 fn shared_worker_prioritizes_deferred_generation_after_a_full_batch() {
-    let mut pool = SharedWorkerPoolV1::new(16, 2).expect("pool");
+    let mut pool = SharedWorkerPoolV1::new(16, 2).fixture_value("pool");
     let mut minority = request(2, "scope:b");
     minority.feature_generation = generation(2);
-    pool.submit(request(1, "scope:a")).expect("first scope");
-    pool.submit(minority).expect("deferred scope");
-    pool.submit(request(3, "scope:c")).expect("third scope");
+    pool.submit(request(1, "scope:a"))
+        .fixture_value("first scope");
+    pool.submit(minority).fixture_value("deferred scope");
+    pool.submit(request(3, "scope:c"))
+        .fixture_value("third scope");
     for (index, scope) in [
         (4, "scope:a"),
         (5, "scope:c"),
@@ -539,7 +554,7 @@ fn shared_worker_prioritizes_deferred_generation_after_a_full_batch() {
         (7, "scope:c"),
     ] {
         pool.submit(request(index, scope))
-            .expect("compatible backlog");
+            .fixture_value("compatible backlog");
     }
     let first = pool.drain();
     assert_eq!(first.requests.len(), 2);
@@ -582,16 +597,16 @@ fn retired_model_and_cell_eviction_are_idempotent() {
     let mut index = CompatibleModelIndexV1::default();
     index
         .register(old_key.clone(), id("cell:a"))
-        .expect("old cell");
+        .fixture_value("old cell");
     index
         .register(old_key.clone(), id("cell:b"))
-        .expect("other cell");
+        .fixture_value("other cell");
     index
         .register(other_shape.clone(), id("cell:c"))
-        .expect("other shape");
+        .fixture_value("other shape");
     index
         .register(new_key.clone(), id("cell:d"))
-        .expect("new model");
+        .fixture_value("new model");
     assert_eq!(index.entry_count, 4);
 
     assert!(index.unregister(&old_key, &id("cell:a")));
@@ -610,11 +625,11 @@ fn retired_model_and_cell_eviction_are_idempotent() {
     for row in 1..MAX_INDEX_ENTRIES {
         index
             .register(new_key.clone(), id(&format!("capacity:{row}")))
-            .expect("fill the model index");
+            .fixture_value("fill the model index");
     }
     index
         .register(new_key.clone(), id("cell:d"))
-        .expect("a duplicate never consumes another slot");
+        .fixture_value("a duplicate never consumes another slot");
     assert_eq!(
         index.register(old_key.clone(), id("new:cell")),
         Err(CellWorkerError::IndexCapacity),
@@ -622,7 +637,7 @@ fn retired_model_and_cell_eviction_are_idempotent() {
     assert!(index.unregister(&new_key, &id("cell:d")));
     index
         .register(old_key, id("new:cell"))
-        .expect("reuse freed slot");
+        .fixture_value("reuse freed slot");
     assert_eq!(index.invalidate_model(new_model), MAX_INDEX_ENTRIES - 1);
     assert_eq!(index.entry_count, 1);
 }

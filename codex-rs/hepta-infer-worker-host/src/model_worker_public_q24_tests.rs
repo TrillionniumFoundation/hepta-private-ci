@@ -5,6 +5,7 @@
 //! It does not load pretrained weights, issue Final-use, or authenticate producer
 //! identity. The model digest and heads here are fixtures, not deployed models.
 
+use crate::tests::FixtureValue as _;
 use std::str::FromStr;
 use std::sync::Arc;
 
@@ -31,7 +32,7 @@ const SEALED_PUBLIC_SOURCE_SHA256: &str =
     "180955ec4e74cb985851f7c1ba5ae295b91fc3b5ea2188379e8a958e557e7cc2";
 
 fn id(raw: &str) -> StableId {
-    StableId::new(raw.to_string()).expect("registered research fixture ID")
+    StableId::new(raw.to_string()).fixture_value("registered research fixture ID")
 }
 
 fn public_head(cell: &str, encoder_digest: String, invert: bool) -> GatedHeadCandidateV2 {
@@ -52,7 +53,7 @@ fn public_head(cell: &str, encoder_digest: String, invert: bool) -> GatedHeadCan
 #[test]
 fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
     let source_digest =
-        Digest32::from_str(SEALED_PUBLIC_SOURCE_SHA256).expect("historical source SHA256");
+        Digest32::from_str(SEALED_PUBLIC_SOURCE_SHA256).fixture_value("historical source SHA256");
     assert_eq!(
         feature_content_digest_v2(&ACTUAL_PUBLIC_FIT_Q24).to_string(),
         ACTUAL_PUBLIC_CONTENT_DIGEST_V2
@@ -64,8 +65,8 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
     let normalizer = Digest32::of_bytes(b"frozen train-fitted scaling");
     let one = public_head("cell.public.one", encoder.to_string(), false);
     let two = public_head("cell.public.two", encoder.to_string(), true);
-    let catalog =
-        GatedHeadCpuDriverV2::catalog_digest_for(&[one.clone(), two.clone()]).expect("catalog");
+    let catalog = GatedHeadCpuDriverV2::catalog_digest_for(&[one.clone(), two.clone()])
+        .fixture_value("catalog");
     let selected = ModelManifest {
         model_id: "model.public-q24.fixture".to_string(),
         model_digest: "2".repeat(64),
@@ -77,15 +78,16 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
         device_digest: "8".repeat(64),
         maximum_tokens: 64,
     };
-    let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("CPU research driver");
-    let h1 = driver.register_head(one).expect("Cell one");
-    let h2 = driver.register_head(two).expect("Cell two");
-    let mut cache = SharedFeatureCacheV2::new(1, 4096).expect("bounded shared cache");
+    let mut driver =
+        GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("CPU research driver");
+    let h1 = driver.register_head(one).fixture_value("Cell one");
+    let h2 = driver.register_head(two).fixture_value("Cell two");
+    let mut cache = SharedFeatureCacheV2::new(1, 4096).fixture_value("bounded shared cache");
     let identity = SharedFeatureIdentityV2 {
         principal_id: id("principal.public.research"),
         purpose_id: id("purpose.public.head-shadow"),
         scope_id: id("scope.public.single-source"),
-        generation: Generation::new(3).expect("generation"),
+        generation: Generation::new(3).fixture_value("generation"),
         authority_epoch: 2,
         encoder_digest: encoder,
         tokenizer_digest: tokenizer,
@@ -97,7 +99,7 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
     };
     let source = cache
         .insert(1, identity, 1000, Arc::from(ACTUAL_PUBLIC_FIT_Q24.to_vec()))
-        .expect("one Q24 feature allocation");
+        .fixture_value("one Q24 feature allocation");
     assert_eq!(cache.resident_bytes(), 32 * 8);
 
     let request = |cell: &str, request_id: &str, head_digest: String| {
@@ -123,7 +125,7 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
             weights_digest: selected.weights_digest.clone(),
             expected_output_width: 1,
         };
-        let digest = canonical_shared_neuron_payload_digest_v3(&item).expect("V3 payload");
+        let digest = canonical_shared_neuron_payload_digest_v3(&item).fixture_value("V3 payload");
         item.authorization.payload_digest = digest.clone();
         item.authorization.lease_payload_digest = digest;
         item
@@ -148,13 +150,13 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
     };
     let mut worker =
         InferenceWorker::new(1, "worker.public.research".to_string(), 3, grant, driver)
-            .expect("research worker");
+            .fixture_value("research worker");
     worker
         .load_model_for_batch(1, selected, normalizer)
-        .expect("frozen research bundle");
+        .fixture_value("frozen research bundle");
     let observed = worker
         .run_shared_neuron_features_batch_v2(100, "model.public-q24.fixture", vec![r1, r2])
-        .expect("two distinct Cell outputs");
+        .fixture_value("two distinct Cell outputs");
     assert_eq!(observed.len(), 2);
     assert_eq!(observed[0].status, ExecutionStatus::Succeeded);
     assert_eq!(observed[1].status, ExecutionStatus::Succeeded);
@@ -246,7 +248,7 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
     let preprocessor = Digest32::of_bytes(b"train-fitted PCA32 preprocessor");
     let quantization = Digest32::of_bytes(b"public Q24 quantization");
     let normalizer = Digest32::of_bytes(b"frozen train-fitted scaling");
-    let source = Digest32::from_str(SEALED_PUBLIC_SOURCE_SHA256).expect("seal");
+    let source = Digest32::from_str(SEALED_PUBLIC_SOURCE_SHA256).fixture_value("seal");
     let mut candidates = Vec::new();
     for index in 0..4 {
         candidates.push(GatedHeadCandidateV2 {
@@ -262,7 +264,7 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
         });
     }
     let catalog = GatedHeadCpuDriverV2::catalog_digest_for(&candidates)
-        .expect("independent Python-bounded catalog");
+        .fixture_value("independent Python-bounded catalog");
     assert_eq!(catalog, LEARNED_PUBLIC_CATALOG_DIGEST);
     let selected = ModelManifest {
         model_id: "model.public.linear-research".to_string(),
@@ -275,11 +277,11 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
         device_digest: "8".repeat(64),
         maximum_tokens: 64,
     };
-    let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("research driver");
+    let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("research driver");
     for (index, candidate) in candidates.into_iter().enumerate() {
         let digest = driver
             .register_head(candidate)
-            .expect("immutable linear Cell");
+            .fixture_value("immutable linear Cell");
         assert_eq!(digest, LEARNED_PUBLIC_HEAD_DIGESTS[index]);
     }
     // Four Cells have only 4*(32 weights + 1 bias) trainable parameters;
@@ -303,11 +305,11 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
         grant,
         driver,
     )
-    .expect("bounded research worker");
+    .fixture_value("bounded research worker");
     worker
         .load_model_for_batch(1, selected.clone(), normalizer)
-        .expect("load reference tensors");
-    let mut cache = SharedFeatureCacheV2::new(2, 1024).expect("bounded cache");
+        .fixture_value("load reference tensors");
+    let mut cache = SharedFeatureCacheV2::new(2, 1024).fixture_value("bounded cache");
     let samples: [(&str, &[i64; 32], &[i64; 4]); 2] = [
         (
             "fit:a761e5bf506a91e172492a3c023bdd9aa03e38d3e55fedcd684eaef6a6f154cf",
@@ -325,7 +327,7 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
             principal_id: id("principal.public.research"),
             purpose_id: id("purpose.public.linear-numeric-parity"),
             scope_id: id("scope.public.pca32"),
-            generation: Generation::new(3).expect("generation"),
+            generation: Generation::new(3).fixture_value("generation"),
             authority_epoch: 2,
             encoder_digest: encoder,
             tokenizer_digest: tokenizer,
@@ -337,7 +339,7 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
         };
         let snapshot = cache
             .insert(1, identity, 900, Arc::from(feature.as_slice()))
-            .expect("pinned public feature snapshot");
+            .fixture_value("pinned public feature snapshot");
         let mut requests = Vec::new();
         for (index, head) in LEARNED_PUBLIC_HEAD_DIGESTS.iter().enumerate() {
             let request_id = format!("request.public.{case_number}.{index}");
@@ -363,8 +365,8 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
                 weights_digest: selected.weights_digest.clone(),
                 expected_output_width: 1,
             };
-            let payload =
-                canonical_shared_neuron_payload_digest_v3(&item).expect("bounded Cell payload");
+            let payload = canonical_shared_neuron_payload_digest_v3(&item)
+                .fixture_value("bounded Cell payload");
             item.authorization.payload_digest = payload.clone();
             item.authorization.lease_payload_digest = payload;
             requests.push(item);
@@ -376,7 +378,7 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
         );
         let observed = worker
             .run_shared_neuron_features_batch_v2(100, &selected.model_id, requests)
-            .expect("native Q24 multi-Cell batch");
+            .fixture_value("native Q24 multi-Cell batch");
         assert_eq!(observed.len(), 4);
         let logits: Vec<i64> = observed.iter().map(|row| row.drive_q24[0]).collect();
         assert_eq!(logits.as_slice(), expected);

@@ -8,6 +8,8 @@
 pub mod cell_batch;
 pub mod cell_worker;
 pub mod durable_control;
+#[cfg(test)]
+mod fixture;
 mod neuron_feature;
 pub mod pinned_projection_v1;
 pub mod sequence_feature_v3;

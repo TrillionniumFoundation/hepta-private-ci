@@ -1,6 +1,7 @@
 use super::*;
 use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
+use pretty_assertions::assert_eq;
 
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
@@ -375,7 +376,7 @@ fn exact_depth_ess_floor_cannot_be_weakened_by_q32_rounding()
 #[test]
 fn maximum_depth_ess_requires_equal_original_ratios_at_every_depth() {
     let mut plan = plan();
-    plan.minimum_depth_ess = q(2, 1);
+    plan.minimum_depth_ess = q(/*numerator*/ 2, /*denominator*/ 1);
     let mut trajectories = [trajectory("first"), trajectory("second")];
     let unit = ProbabilityQ32::ONE.raw();
     for row in &mut trajectories {
@@ -384,9 +385,10 @@ fn maximum_depth_ess_requires_equal_original_ratios_at_every_depth() {
             must(ProbabilityQ32::from_raw(unit - 1), "chosen behavior");
         step.actions[0].evaluation_probability =
             must(ProbabilityQ32::from_raw(unit - 2), "chosen evaluation");
-        step.actions[1].behavior_probability = must(ProbabilityQ32::from_raw(1), "other behavior");
+        step.actions[1].behavior_probability =
+            must(ProbabilityQ32::from_raw(/*raw*/ 1), "other behavior");
         step.actions[1].evaluation_probability =
-            must(ProbabilityQ32::from_raw(2), "other evaluation");
+            must(ProbabilityQ32::from_raw(/*raw*/ 2), "other evaluation");
     }
     let supported = must(estimate_sequential(&plan, &trajectories), "uniform ratios");
     assert!(
@@ -407,10 +409,14 @@ fn maximum_depth_ess_requires_equal_original_ratios_at_every_depth() {
         ProbabilityQ32::from_raw(unit - 3),
         "changed chosen evaluation",
     );
-    step.actions[1].behavior_probability =
-        must(ProbabilityQ32::from_raw(2), "changed other behavior");
-    step.actions[1].evaluation_probability =
-        must(ProbabilityQ32::from_raw(3), "changed other evaluation");
+    step.actions[1].behavior_probability = must(
+        ProbabilityQ32::from_raw(/*raw*/ 2),
+        "changed other behavior",
+    );
+    step.actions[1].evaluation_probability = must(
+        ProbabilityQ32::from_raw(/*raw*/ 3),
+        "changed other evaluation",
+    );
     assert_eq!(
         estimate_sequential(&plan, &trajectories),
         Err(SequentialError::InsufficientEvidence(

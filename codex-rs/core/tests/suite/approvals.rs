@@ -3526,11 +3526,12 @@ async fn approving_fallback_rule_for_compound_command_works() -> Result<()> {
     let test = builder.build(&server).await?;
 
     let call_id = "invalid-prefix-rule";
-    let command =
-        "touch /tmp/codex-fallback-rule-test.txt && echo hello > /tmp/codex-fallback-rule-test.txt";
+    let target = test.cwd.path().join("codex-fallback-rule-test.txt");
+    let target_arg = shlex::try_join([target.to_string_lossy().as_ref()])?;
+    let command = format!("touch {target_arg} && echo hello > {target_arg}");
     let event = shell_event_with_prefix_rule(
         call_id,
-        command,
+        &command,
         /*timeout_ms*/ 10_000,
         SandboxPermissions::RequireEscalated,
         Some(vec!["touch".to_string()]),
@@ -3554,12 +3555,12 @@ async fn approving_fallback_rule_for_compound_command_works() -> Result<()> {
     )
     .await?;
 
-    let approval = expect_exec_approval(&test, command).await;
+    let approval = expect_exec_approval(&test, &command).await;
     let approval_id = approval.effective_approval_id();
     let amendment = approval
         .proposed_execpolicy_amendment
         .expect("should have a proposed execpolicy amendment");
-    assert!(amendment.command.contains(&command.to_string()));
+    assert!(amendment.command.contains(&command));
 
     test.codex
         .submit(Op::ExecApproval {
@@ -3573,11 +3574,9 @@ async fn approving_fallback_rule_for_compound_command_works() -> Result<()> {
     wait_for_completion(&test).await;
 
     let call_id = "invalid-prefix-rule-again";
-    let command =
-        "touch /tmp/codex-fallback-rule-test.txt && echo hello > /tmp/codex-fallback-rule-test.txt";
     let event = shell_event_with_prefix_rule(
         call_id,
-        command,
+        &command,
         /*timeout_ms*/ 10_000,
         SandboxPermissions::RequireEscalated,
         Some(vec!["touch".to_string()]),

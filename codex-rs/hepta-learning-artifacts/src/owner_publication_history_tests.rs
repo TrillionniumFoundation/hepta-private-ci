@@ -104,6 +104,8 @@ fn interrupted_history_recovers_without_promoting_partial_or_replacing_final() {
 #[cfg(unix)]
 #[test]
 fn complete_staging_alias_is_reclaimed_only_after_exact_final_readback() {
+    use std::os::unix::fs::MetadataExt;
+
     let root = artifact_test_dir();
     let owner = open(root.path());
     let binding = binding("alias");
@@ -113,24 +115,143 @@ fn complete_staging_alias_is_reclaimed_only_after_exact_final_readback() {
         .fixture("original material");
     let reservations = owner.history_reservations().fixture("reservation");
     let directory = &reservations.values().next().fixture("one").2;
-    fs::hard_link(directory.join(HISTORY_FILE), directory.join(PENDING_FILE))
-        .fixture("link/unlink crash window");
+    let path = directory.join(HISTORY_FILE);
+    let pending = directory.join(PENDING_FILE);
+    let metadata = fs::symlink_metadata(&path).fixture("private final");
+    let identity = (metadata.dev(), metadata.ino());
+    assert_eq!((metadata.nlink(), metadata.mode() & 0o777), (1, 0o600));
+    fs::hard_link(&path, &pending).fixture("link/unlink crash window");
+    drop(owner);
+
+    let names = || {
+        let mut names = fs::read_dir(directory)
+            .fixture("operation directory")
+            .map(|entry| entry.fixture("operation entry").file_name())
+            .collect::<Vec<_>>();
+        names.sort();
+        names
+    };
+    let before_names = names();
+    let owner = open(root.path());
+    let saved = owner
+        .publication_history(&binding.operation_id)
+        .fixture("read crash-left final without recovery")
+        .fixture("complete historical material");
+    assert_eq!(
+        (saved.binding(), saved.bytes()),
+        (&binding, bytes.as_slice())
+    );
+    assert_eq!(names(), before_names);
+    for name in [&path, &pending] {
+        let metadata = fs::symlink_metadata(name).fixture("lookup preserves both names");
+        assert_eq!(
+            (
+                (metadata.dev(), metadata.ino()),
+                metadata.nlink(),
+                metadata.mode() & 0o777,
+                fs::read(name).fixture("lookup preserves bytes"),
+            ),
+            (identity, 2, 0o600, bytes.to_vec())
+        );
+    }
     assert!(matches!(
         owner.retain_publication_history(&binding, b"different"),
         Err(Error::IdentityConflict)
     ));
     assert!(
-        directory.join(PENDING_FILE).is_file(),
+        pending.is_file(),
         "a conflicting retry mutates neither name"
     );
     owner
         .retain_publication_history(&binding, bytes)
         .fixture("exact retry");
-    assert!(!directory.join(PENDING_FILE).exists());
+    assert!(!pending.exists());
+    drop(owner);
+
+    let owner = open(root.path());
+    let saved = owner
+        .publication_history(&binding.operation_id)
+        .fixture("cold read after exact recovery")
+        .fixture("original immutable history");
     assert_eq!(
-        fs::read(directory.join(HISTORY_FILE)).fixture("same complete final"),
-        bytes
+        (saved.binding(), saved.bytes()),
+        (&binding, bytes.as_slice())
     );
+    assert!(!pending.exists());
+    let metadata = fs::symlink_metadata(&path).fixture("single private final");
+    assert_eq!(
+        (
+            (metadata.dev(), metadata.ino()),
+            metadata.nlink(),
+            metadata.mode() & 0o777,
+            fs::read(&path).fixture("same complete final"),
+        ),
+        (identity, 1, 0o600, bytes.to_vec())
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn history_rejects_unrecognized_aliases_and_permissions_without_reclaiming_names() {
+    use std::os::unix::fs::MetadataExt;
+    use std::os::unix::fs::PermissionsExt;
+
+    for scenario in [
+        "missing-pending",
+        "different-pending",
+        "extra-alias",
+        "overpermissive-pair",
+    ] {
+        let root = artifact_test_dir();
+        let owner = open(root.path());
+        let binding = binding(scenario);
+        let bytes = b"original complete bytes";
+        owner
+            .retain_publication_history(&binding, bytes)
+            .fixture("private single-link final");
+        let reservations = owner.history_reservations().fixture("reservation");
+        let directory = &reservations.values().next().fixture("one").2;
+        let path = directory.join(HISTORY_FILE);
+        let pending = directory.join(PENDING_FILE);
+        let outside = root.path().join("foreign-history-alias");
+        if scenario == "overpermissive-pair" {
+            fs::hard_link(&path, &pending).fixture("exact pair");
+            fs::set_permissions(&path, fs::Permissions::from_mode(/*mode*/ 0o640))
+                .fixture("untrusted permission change");
+        } else {
+            fs::hard_link(&path, &outside).fixture("unrecognized alias");
+            if scenario == "different-pending" {
+                fs::write(&pending, bytes).fixture("different inode with the same bytes");
+                fs::set_permissions(&pending, fs::Permissions::from_mode(/*mode*/ 0o600))
+                    .fixture("private unrelated staging");
+            } else if scenario == "extra-alias" {
+                fs::hard_link(&path, &pending).fixture("third link");
+            }
+        }
+        let snapshot = || {
+            [&path, &pending, &outside].map(|name| match fs::symlink_metadata(name) {
+                Ok(metadata) => Some((
+                    metadata.dev(),
+                    metadata.ino(),
+                    metadata.nlink(),
+                    metadata.mode() & 0o777,
+                    fs::read(name).fixture("existing bytes"),
+                )),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
+                Err(error) => panic!("fixture metadata: {error}"),
+            })
+        };
+        let before = snapshot();
+        assert!(matches!(
+            owner.publication_history(&binding.operation_id),
+            Err(Error::PathBoundary)
+        ));
+        assert!(matches!(
+            owner.retain_publication_history(&binding, bytes),
+            Err(Error::PathBoundary)
+        ));
+        assert_eq!(snapshot(), before, "{scenario}");
+    }
 }
 
 #[test]

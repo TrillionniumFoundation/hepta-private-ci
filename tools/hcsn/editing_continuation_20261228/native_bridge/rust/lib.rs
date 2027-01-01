@@ -2,6 +2,7 @@
 //! native Encoder/Cell APIs. This is a split-body/head consumer, not a Rust body.
 #![forbid(unsafe_code)]
 pub mod consumer;
+pub mod prepared;
 pub mod wire;
 
 use codex_hepta_infer_core::pinned_projection_v1::PinnedQ24ProjectionConfigV1;

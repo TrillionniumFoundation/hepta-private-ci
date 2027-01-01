@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 
 use std::fs::OpenOptions;
 use std::path::PathBuf;
@@ -28,7 +29,7 @@ impl Fixture {
             .create(true)
             .truncate(false)
             .open(&self.0)
-            .expect("open")
+            .fixture_value("open")
     }
 }
 
@@ -43,7 +44,7 @@ fn scope() -> Digest32 {
 }
 
 fn generation() -> Generation {
-    Generation::new(/*value*/ 1).expect("generation")
+    Generation::new(/*value*/ 1).fixture_value("generation")
 }
 
 fn event(value: u8) -> NeuronBatchMetricV1 {
@@ -65,19 +66,21 @@ fn event(value: u8) -> NeuronBatchMetricV1 {
 fn group_commit_and_reopen_preserve_sequence_chain() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-        .expect("open");
-    let receipt = writer.append_group(&[event(1), event(2)]).expect("commit");
+        .fixture_value("open");
+    let receipt = writer
+        .append_group(&[event(1), event(2)])
+        .fixture_value("commit");
     assert_eq!(receipt.committed_events, 2);
     assert_eq!(receipt.first_sequence, 1);
     assert_eq!(receipt.final_sequence, 2);
     assert_eq!(receipt.data_syncs, 1);
     drop(writer);
     let mut replay = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-        .expect("reopen");
+        .fixture_value("reopen");
     assert_eq!(
         replay
             .append_group(&[event(3)])
-            .expect("append")
+            .fixture_value("append")
             .final_sequence,
         3
     );
@@ -88,17 +91,17 @@ fn positioned_empty_file_initializes_a_recoverable_metrics_ledger() {
     let fixture = Fixture::new();
     let mut file = fixture.file();
     file.seek(SeekFrom::Start(4_096))
-        .expect("position empty file");
+        .fixture_value("position empty file");
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation())
-        .expect("initialize positioned empty file");
+        .fixture_value("initialize positioned empty file");
     let metric = event(/*value*/ 1);
     let receipt = writer
         .append_group(std::slice::from_ref(&metric))
-        .expect("commit");
+        .fixture_value("commit");
     drop(writer);
 
     let reopened = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-        .expect("reopen");
+        .fixture_value("reopen");
     assert_eq!(reopened.recorded_sequence(), receipt.final_sequence);
     assert_eq!(
         reopened.completed_execution_count(),
@@ -111,33 +114,34 @@ fn positioned_empty_file_initializes_a_recoverable_metrics_ledger() {
 fn partial_tail_is_recovered_but_complete_corruption_is_not() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-        .expect("open");
-    writer.append_group(&[event(1)]).expect("commit");
+        .fixture_value("open");
+    writer.append_group(&[event(1)]).fixture_value("commit");
     drop(writer);
 
     let mut file = fixture.file();
-    file.seek(SeekFrom::End(0)).expect("seek");
-    file.write_all(&[0, 0]).expect("partial prefix");
-    file.sync_data().expect("sync");
+    file.seek(SeekFrom::End(0)).fixture_value("seek");
+    file.write_all(&[0, 0]).fixture_value("partial prefix");
+    file.sync_data().fixture_value("sync");
     drop(file);
     let mut reopened =
         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-            .expect("recover");
+            .fixture_value("recover");
     assert!(
         reopened
             .append_group(&[event(2)])
-            .expect("commit")
+            .fixture_value("commit")
             .recovered_partial_tail
     );
     drop(reopened);
 
     let mut file = fixture.file();
-    file.seek(SeekFrom::End(-1)).expect("seek");
+    file.seek(SeekFrom::End(-1)).fixture_value("seek");
     let mut old_byte = [0_u8; 1];
-    file.read_exact(&mut old_byte).expect("read");
-    file.seek(SeekFrom::End(-1)).expect("seek");
-    file.write_all(&[old_byte[0] ^ 0xFF]).expect("tamper");
-    file.sync_data().expect("sync");
+    file.read_exact(&mut old_byte).fixture_value("read");
+    file.seek(SeekFrom::End(-1)).fixture_value("seek");
+    file.write_all(&[old_byte[0] ^ 0xFF])
+        .fixture_value("tamper");
+    file.sync_data().fixture_value("sync");
     drop(file);
     assert!(matches!(
         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation()),
@@ -149,7 +153,7 @@ fn partial_tail_is_recovered_but_complete_corruption_is_not() {
 fn scope_mismatch_and_competing_writer_fail_closed() {
     let fixture = Fixture::new();
     let writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-        .expect("first owner");
+        .fixture_value("first owner");
     assert!(matches!(
         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation()),
         Err(NeuronMetricsErrorV1::Busy)
@@ -169,12 +173,12 @@ fn scope_mismatch_and_competing_writer_fail_closed() {
 fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-        .expect("open");
+        .fixture_value("open");
     let candidate = event(9);
     let plan = candidate.plan_digest;
     let intent = writer
         .record_dispatch_intent(plan, candidate.request_count)
-        .expect("persist intent");
+        .fixture_value("persist intent");
     assert_eq!(intent.final_sequence, 1);
     assert!(writer.contains_recorded_plan(plan));
     assert!(!writer.contains_committed_plan(plan));
@@ -182,7 +186,7 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
 
     let mut reopened =
         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-            .expect("reopen intent");
+            .fixture_value("reopen intent");
     assert!(reopened.contains_recorded_plan(plan));
     assert_eq!(reopened.completed_execution_count(), 0);
     assert_eq!(
@@ -199,7 +203,7 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
     assert_eq!(
         reopened
             .append_group(std::slice::from_ref(&candidate))
-            .expect("terminal")
+            .fixture_value("terminal")
             .final_sequence,
         2,
     );
@@ -207,7 +211,7 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
 
     let mut terminal =
         NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
-            .expect("reopen terminal");
+            .fixture_value("reopen terminal");
     assert!(terminal.contains_committed_plan(plan));
     assert_eq!(terminal.completed_execution_count(), 1);
     assert_eq!(

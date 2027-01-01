@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
@@ -418,12 +419,12 @@ fn cell_split_projects_all_state_vectors_and_binds_child_context() {
     let parent_scope = parent.scope;
     let parent_objective = parent.objective;
     let parent_body = parent.body;
-    let candidate_generation = Generation::new(/*value*/ 2).expect("candidate generation");
+    let candidate_generation = Generation::new(/*value*/ 2).fixture_value("candidate generation");
     let plan = CellStateSplitPlanV1::shared_partition(
-        StableId::new("cell:parent").expect("parent id"),
+        StableId::new("cell:parent").fixture_value("parent id"),
         vec![
-            StableId::new("cell:child:a").expect("child a id"),
-            StableId::new("cell:child:b").expect("child b id"),
+            StableId::new("cell:child:a").fixture_value("child a id"),
+            StableId::new("cell:child:b").fixture_value("child b id"),
         ],
         vec![
             Digest32::of_bytes(b"scope:a"),
@@ -433,9 +434,11 @@ fn cell_split_projects_all_state_vectors_and_binds_child_context() {
         candidate_generation,
         vec![vec![0, 1], vec![2, 3, 4]],
     )
-    .expect("split plan");
+    .fixture_value("split plan");
 
-    let children = parent.split_state_v1(&plan).expect("child projections");
+    let children = parent
+        .split_state_v1(&plan)
+        .fixture_value("child projections");
     assert_eq!(children.len(), 2);
     for (index, child) in children.iter().enumerate() {
         assert_eq!(child.parent_cell_id, plan.parent_cell_id);
@@ -474,40 +477,40 @@ fn cell_split_rejects_overlapping_or_incomplete_state_partitions() {
         /*previous*/ None,
     ));
     let overlapping = CellStateSplitPlanV1::shared_partition(
-        StableId::new("cell:parent").expect("parent id"),
+        StableId::new("cell:parent").fixture_value("parent id"),
         vec![
-            StableId::new("cell:child:a").expect("child a id"),
-            StableId::new("cell:child:b").expect("child b id"),
+            StableId::new("cell:child:a").fixture_value("child a id"),
+            StableId::new("cell:child:b").fixture_value("child b id"),
         ],
         vec![
             Digest32::of_bytes(b"scope:a"),
             Digest32::of_bytes(b"scope:b"),
         ],
         cfg.generation,
-        Generation::new(/*value*/ 2).expect("candidate generation"),
+        Generation::new(/*value*/ 2).fixture_value("candidate generation"),
         vec![vec![0, 1, 2], vec![2, 3, 4]],
     )
-    .expect("shape-only plan");
+    .fixture_value("shape-only plan");
     assert!(matches!(
         parent.split_state_v1(&overlapping),
         Err(CellStateSplitError::InvalidPlan("overlapping partition"))
     ));
 
     let incomplete = CellStateSplitPlanV1::shared_partition(
-        StableId::new("cell:parent").expect("parent id"),
+        StableId::new("cell:parent").fixture_value("parent id"),
         vec![
-            StableId::new("cell:child:a").expect("child a id"),
-            StableId::new("cell:child:b").expect("child b id"),
+            StableId::new("cell:child:a").fixture_value("child a id"),
+            StableId::new("cell:child:b").fixture_value("child b id"),
         ],
         vec![
             Digest32::of_bytes(b"scope:a"),
             Digest32::of_bytes(b"scope:b"),
         ],
         cfg.generation,
-        Generation::new(/*value*/ 2).expect("candidate generation"),
+        Generation::new(/*value*/ 2).fixture_value("candidate generation"),
         vec![vec![0, 1], vec![2, 3]],
     )
-    .expect("shape-only plan");
+    .fixture_value("shape-only plan");
     assert!(matches!(
         parent.split_state_v1(&incomplete),
         Err(CellStateSplitError::InvalidPlan("incomplete partition"))
@@ -518,17 +521,17 @@ fn cell_split_rejects_overlapping_or_incomplete_state_partitions() {
 fn cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint() {
     let cfg = config();
     let duplicate_id = CellStateSplitPlanV1::shared_partition(
-        StableId::new("cell:parent").expect("parent id"),
+        StableId::new("cell:parent").fixture_value("parent id"),
         vec![
-            StableId::new("cell:child").expect("child id"),
-            StableId::new("cell:child").expect("duplicate child id"),
+            StableId::new("cell:child").fixture_value("child id"),
+            StableId::new("cell:child").fixture_value("duplicate child id"),
         ],
         vec![
             Digest32::of_bytes(b"scope:a"),
             Digest32::of_bytes(b"scope:b"),
         ],
         cfg.generation,
-        Generation::new(/*value*/ 2).expect("candidate generation"),
+        Generation::new(/*value*/ 2).fixture_value("candidate generation"),
         vec![vec![0, 1], vec![2, 3, 4]],
     );
     assert!(matches!(
@@ -539,14 +542,14 @@ fn cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint() {
     ));
 
     let duplicate_scope = CellStateSplitPlanV1::shared_partition(
-        StableId::new("cell:parent").expect("parent id"),
+        StableId::new("cell:parent").fixture_value("parent id"),
         vec![
-            StableId::new("cell:child:a").expect("child a id"),
-            StableId::new("cell:child:b").expect("child b id"),
+            StableId::new("cell:child:a").fixture_value("child a id"),
+            StableId::new("cell:child:b").fixture_value("child b id"),
         ],
         vec![Digest32::of_bytes(b"scope"), Digest32::of_bytes(b"scope")],
         cfg.generation,
-        Generation::new(/*value*/ 2).expect("candidate generation"),
+        Generation::new(/*value*/ 2).fixture_value("candidate generation"),
         vec![vec![0, 1], vec![2, 3, 4]],
     );
     assert!(matches!(
@@ -563,20 +566,20 @@ fn cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint() {
     ));
     parent.digest = Digest32::ZERO;
     let valid_plan = CellStateSplitPlanV1::shared_partition(
-        StableId::new("cell:parent").expect("parent id"),
+        StableId::new("cell:parent").fixture_value("parent id"),
         vec![
-            StableId::new("cell:child:a").expect("child a id"),
-            StableId::new("cell:child:b").expect("child b id"),
+            StableId::new("cell:child:a").fixture_value("child a id"),
+            StableId::new("cell:child:b").fixture_value("child b id"),
         ],
         vec![
             Digest32::of_bytes(b"scope:a"),
             Digest32::of_bytes(b"scope:b"),
         ],
         cfg.generation,
-        Generation::new(/*value*/ 2).expect("candidate generation"),
+        Generation::new(/*value*/ 2).fixture_value("candidate generation"),
         vec![vec![0, 1], vec![2, 3, 4]],
     )
-    .expect("valid split plan");
+    .fixture_value("valid split plan");
     assert_eq!(
         parent.split_state_v1(&valid_plan),
         Err(CellStateSplitError::InvalidCheckpoint)

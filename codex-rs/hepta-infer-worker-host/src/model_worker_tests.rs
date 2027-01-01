@@ -1,4 +1,5 @@
 use super::*;
+use crate::tests::FixtureValue as _;
 
 #[derive(Debug, Default)]
 struct Driver {
@@ -193,7 +194,7 @@ fn invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner() {
             ..Driver::default()
         },
     )
-    .expect("worker");
+    .fixture_value("worker");
     assert_eq!(
         worker.load_model(100, manifest()),
         Err(Error::InvalidIdentity("model handle"))
@@ -215,8 +216,8 @@ fn failed_unload_poison_worker_until_owner_reconciliation() {
             ..Driver::default()
         },
     )
-    .expect("worker");
-    worker.load_model(100, manifest()).expect("load");
+    .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
     assert_eq!(
         worker.unload_model(100, "model.1"),
         Err(Error::IndeterminateLifecycle)
@@ -245,7 +246,7 @@ fn failed_post_load_cleanup_poison_worker_instead_of_leaking_authority() {
             ..Driver::default()
         },
     )
-    .expect("worker");
+    .fixture_value("worker");
     assert_eq!(
         worker.load_model(100, manifest()),
         Err(Error::IndeterminateLifecycle)
@@ -261,16 +262,16 @@ fn failed_post_load_cleanup_poison_worker_instead_of_leaking_authority() {
 fn loads_runs_and_unloads_exact_model_tuple() {
     let mut worker =
         InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), Driver::default())
-            .expect("worker");
-    let loaded = worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+    let loaded = worker.load_model(100, manifest()).fixture_value("load");
     assert!(loaded.terminal_observed);
-    let observed = worker.run(100, "model.1", request()).expect("run");
+    let observed = worker.run(100, "model.1", request()).fixture_value("run");
     assert_eq!(observed.status, ExecutionStatus::Succeeded);
     assert!(observed.terminal_observed);
     assert!(
         worker
             .unload_model(100, "model.1")
-            .expect("unload")
+            .fixture_value("unload")
             .terminal_observed
     );
 }
@@ -279,8 +280,8 @@ fn loads_runs_and_unloads_exact_model_tuple() {
 fn rejects_changed_tokenizer_model_or_payload_tuple() {
     let mut worker =
         InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), Driver::default())
-            .expect("worker");
-    worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
     let mut changed = request();
     changed.lease_payload_digest = "4".repeat(64);
     assert_eq!(
@@ -301,10 +302,10 @@ fn lost_driver_terminality_is_indeterminate() {
         indeterminate: true,
         ..Driver::default()
     };
-    let mut worker =
-        InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), driver).expect("worker");
-    worker.load_model(100, manifest()).expect("load");
-    let observed = worker.run(100, "model.1", request()).expect("run");
+    let mut worker = InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), driver)
+        .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
+    let observed = worker.run(100, "model.1", request()).fixture_value("run");
     assert_eq!(observed.status, ExecutionStatus::Indeterminate);
     assert!(!observed.terminal_observed);
     assert_eq!(observed.output_digest, None);
@@ -330,14 +331,14 @@ fn neuron_feature_request() -> NeuronFeatureRequest {
 fn executes_authenticated_neuron_feature_tuple_from_loaded_manifest() {
     let mut worker =
         InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), Driver::default())
-            .expect("worker");
+            .fixture_value("worker");
     let expected_manifest = manifest();
     worker
         .load_model(100, expected_manifest.clone())
-        .expect("load");
+        .fixture_value("load");
     let observed = worker
         .run_neuron_features(100, "model.1", neuron_feature_request())
-        .expect("neuron features");
+        .fixture_value("neuron features");
     assert_eq!(observed.status, ExecutionStatus::Succeeded);
     assert_eq!(observed.manifest, expected_manifest);
     assert_eq!(observed.encoder_digest, "a".repeat(64));
@@ -352,8 +353,8 @@ fn executes_authenticated_neuron_feature_tuple_from_loaded_manifest() {
 fn neuron_feature_path_rejects_payload_drift_and_driver_identity_drift() {
     let mut worker =
         InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), Driver::default())
-            .expect("worker");
-    worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
     let mut changed = neuron_feature_request();
     changed.feature_vector_q24[0] += 1;
     assert_eq!(
@@ -363,7 +364,7 @@ fn neuron_feature_path_rejects_payload_drift_and_driver_identity_drift() {
     assert_eq!(worker.driver.neuron_calls, 0);
     let valid = worker
         .run_neuron_features(100, "model.1", neuron_feature_request())
-        .expect("pre-dispatch rejection must leave the model available");
+        .fixture_value("pre-dispatch rejection must leave the model available");
     assert_eq!(valid.status, ExecutionStatus::Succeeded);
     assert_eq!(worker.driver.neuron_calls, 1);
 
@@ -374,8 +375,8 @@ fn neuron_feature_path_rejects_payload_drift_and_driver_identity_drift() {
             ..Driver::default()
         };
         let mut worker = InferenceWorker::new(100, "worker.identity".into(), 3, grant(), driver)
-            .expect("worker");
-        worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+        worker.load_model(100, manifest()).fixture_value("load");
         assert_eq!(
             worker.run_neuron_features(100, "model.1", neuron_feature_request()),
             Err(Error::FeatureOutputMismatch)
@@ -397,8 +398,8 @@ fn neuron_feature_rejects_token_budget_without_backend_dispatch() {
         grant(),
         Driver::default(),
     )
-    .expect("worker");
-    worker.load_model(100, manifest()).expect("load");
+    .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
     let mut oversized = neuron_feature_request();
     oversized.authorization.maximum_tokens = 129;
     oversized.authorization.reservation_maximum_tokens = 129;
@@ -427,8 +428,8 @@ fn neuron_feature_never_exposes_failed_driver_logits() {
             ..Driver::default()
         },
     )
-    .expect("worker");
-    worker.load_model(100, manifest()).expect("load");
+    .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
     assert_eq!(
         worker.run_neuron_features(100, "model.1", neuron_feature_request()),
         Err(Error::FeatureOutputMismatch)
@@ -451,8 +452,10 @@ fn multi_model_resident_memory_cannot_exceed_total_worker_grant() {
         bounded,
         Driver::default(),
     )
-    .expect("worker");
-    worker.load_model(100, manifest()).expect("first load");
+    .fixture_value("worker");
+    worker
+        .load_model(100, manifest())
+        .fixture_value("first load");
     let mut second = manifest();
     second.model_id = "model.2".to_string();
     second.model_digest = "9".repeat(64);
@@ -475,8 +478,10 @@ fn load_passes_aggregate_remaining_budget_and_cleans_up_overreport() {
         bounded,
         Driver::default(),
     )
-    .expect("worker");
-    worker.load_model(100, manifest()).expect("first load");
+    .fixture_value("worker");
+    worker
+        .load_model(100, manifest())
+        .fixture_value("first load");
     let mut second = manifest();
     second.model_id = "model.2".to_string();
     second.model_digest = "9".repeat(64);
@@ -502,13 +507,13 @@ fn single_observations_keep_the_loaded_model_residency() {
             feature_resident_bytes: Some(reported),
             ..Driver::default()
         };
-        let mut worker =
-            InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver).expect("worker");
-        worker.load_model(100, manifest()).expect("load");
-        let text = worker.run(100, "model.1", request()).expect("run");
+        let mut worker = InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver)
+            .fixture_value("worker");
+        worker.load_model(100, manifest()).fixture_value("load");
+        let text = worker.run(100, "model.1", request()).fixture_value("run");
         let feature = worker
             .run_neuron_features(100, "model.1", neuron_feature_request())
-            .expect("features");
+            .fixture_value("features");
         assert_eq!(
             [text.observed_memory_bytes, feature.observed_memory_bytes],
             [expected; 2]
@@ -520,12 +525,14 @@ fn single_observations_keep_the_loaded_model_residency() {
 fn neuron_feature_worker_projects_exact_inference_control_receipt() {
     let mut worker =
         InferenceWorker::new(100, "worker.3".to_string(), 3, grant(), Driver::default())
-            .expect("worker");
+            .fixture_value("worker");
     let selected = manifest();
-    worker.load_model(100, selected.clone()).expect("load");
+    worker
+        .load_model(100, selected.clone())
+        .fixture_value("load");
     let receipt = worker
         .run_neuron_features_receipt(100, "model.1", neuron_feature_request())
-        .expect("typed feature receipt");
+        .fixture_value("typed feature receipt");
     assert_eq!(
         receipt.runtime_tuple.weights_digest.to_string(),
         selected.weights_digest
@@ -549,8 +556,8 @@ fn bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move() {
     granted.maximum_memory_bytes = 8_192;
     let mut worker =
         InferenceWorker::new(100, "worker.512".to_string(), 3, granted, Driver::default())
-            .expect("worker");
-    worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+    worker.load_model(100, manifest()).fixture_value("load");
     let mut request = neuron_feature_request();
     request.feature_vector_q24 = vec![1 << 22; 512];
     let expected_payload_digest = canonical_neuron_feature_payload_digest(&request);
@@ -559,7 +566,7 @@ fn bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move() {
 
     let receipt = worker
         .run_neuron_features_receipt(100, "model.1", request)
-        .expect("512D typed feature receipt");
+        .fixture_value("512D typed feature receipt");
     assert_eq!(
         receipt.status,
         codex_hepta_infer_core::NeuronFeatureTerminalStatusV1::Succeeded
@@ -616,8 +623,8 @@ fn unknown_single_request_fences_later_physical_calls() {
                     ..Driver::default()
                 },
             )
-            .expect("worker");
-            worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+            worker.load_model(100, manifest()).fixture_value("load");
             let first = dispatch_single_request(&mut worker, neuron);
             match failure {
                 None => assert_eq!(first, Ok(ExecutionStatus::Indeterminate)),
@@ -659,15 +666,15 @@ fn reported_single_feature_memory_fences_after_exceeding_the_grant() {
             feature_transient_bytes: Some(transient),
             ..Driver::default()
         };
-        let mut worker =
-            InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver).expect("worker");
-        worker.load_model(100, manifest()).expect("load");
+        let mut worker = InferenceWorker::new(100, "worker.memory".into(), 3, grant(), driver)
+            .fixture_value("worker");
+        worker.load_model(100, manifest()).fixture_value("load");
         let result = worker.run_neuron_features(100, "model.1", neuron_feature_request());
         assert!(worker.active_requests.is_empty());
         assert_eq!(worker.models["model.1"].active_requests, 0);
         if permitted {
             assert_eq!(
-                result.expect("exact grant").status,
+                result.fixture_value("exact grant").status,
                 ExecutionStatus::Succeeded
             );
             assert!(!worker.poisoned);
@@ -693,18 +700,22 @@ fn single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispa
             feature_transient_bytes: Some(transient),
             ..Driver::default()
         };
-        let mut worker =
-            InferenceWorker::new(100, "worker.memory".into(), 3, granted, driver).expect("worker");
-        worker.load_model(100, manifest()).expect("selected model");
+        let mut worker = InferenceWorker::new(100, "worker.memory".into(), 3, granted, driver)
+            .fixture_value("worker");
+        worker
+            .load_model(100, manifest())
+            .fixture_value("selected model");
         let mut second = manifest();
         second.model_id = "model.2".to_string();
         second.model_digest = "9".repeat(64);
-        worker.load_model(100, second).expect("other resident");
+        worker
+            .load_model(100, second)
+            .fixture_value("other resident");
 
         let result = worker.run_neuron_features(100, "model.1", neuron_feature_request());
         if budget == 2144 && transient == 80 {
             assert_eq!(
-                result.expect("exact budget").status,
+                result.fixture_value("exact budget").status,
                 ExecutionStatus::Succeeded
             );
         } else {
@@ -730,8 +741,8 @@ fn unknown_single_request_fence_preserves_known_safe_rejections_and_terminals() 
                 ..Driver::default()
             },
         )
-        .expect("worker");
-        worker.load_model(100, manifest()).expect("load");
+        .fixture_value("worker");
+        worker.load_model(100, manifest()).fixture_value("load");
 
         // A concrete driver admission rejection does not imply an in-flight
         // effect. Preserve its error and leave the worker available.
@@ -755,7 +766,7 @@ fn unknown_single_request_fence_preserves_known_safe_rejections_and_terminals() 
         );
         worker
             .unload_model(100, "model.1")
-            .expect("known terminal permits unload");
+            .fixture_value("known terminal permits unload");
         assert_eq!(worker.driver.run_calls + worker.driver.neuron_calls, 3);
         assert_eq!(worker.driver.unload_calls, 1);
     }
@@ -772,8 +783,8 @@ fn unknown_load_fences_but_known_capacity_rejection_allows_retry() {
             load_error: Some(first_error.clone()),
             ..Driver::default()
         };
-        let mut worker =
-            InferenceWorker::new(100, "worker.load".into(), 3, grant(), driver).expect("worker");
+        let mut worker = InferenceWorker::new(100, "worker.load".into(), 3, grant(), driver)
+            .fixture_value("worker");
         assert_eq!(worker.load_model(100, manifest()), Err(first_error));
         assert!(worker.models.is_empty());
         assert!(worker.active_requests.is_empty());
@@ -783,7 +794,7 @@ fn unknown_load_fences_but_known_capacity_rejection_allows_retry() {
             assert_eq!(retry, Err(Error::IndeterminateLifecycle));
             assert_eq!(worker.driver.load_calls, 1);
         } else {
-            retry.expect("known admission rejection changed no backend state");
+            retry.fixture_value("known admission rejection changed no backend state");
             assert_eq!(worker.driver.load_calls, 2);
         }
     }
@@ -835,8 +846,8 @@ fn invalid_provider_observations_fence_without_reusing_the_backend() {
             ..Driver::default()
         };
         let mut worker = InferenceWorker::new(100, "worker.observation".into(), 3, grant(), driver)
-            .expect("worker");
-        worker.load_model(100, manifest()).expect("load");
+            .fixture_value("worker");
+        worker.load_model(100, manifest()).fixture_value("load");
         assert_eq!(worker.run(100, "model.1", request()), Err(expected));
         assert!(worker.active_requests.is_empty());
         assert_eq!(worker.models["model.1"].active_requests, 0);

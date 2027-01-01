@@ -6,6 +6,7 @@
 
 use codex_hepta_intelligence::propose_authenticated_parameter_plasticity_v1;
 use codex_hepta_learning_artifacts::ArtifactKind;
+use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::LedgerSnapshot;
 use codex_hepta_plasticity::verify_generator_coverage_receipt_v1;
 
@@ -15,7 +16,6 @@ use super::AgentdPlasticityHostErrorV1;
 use super::AnchoredPlasticityWriterV1;
 use super::ArtifactRegistry;
 use super::GeneratorCoverageReceiptV1;
-use super::LearningEvidenceVerifierV1;
 use super::ParameterPlasticityProductErrorV1;
 use super::ParameterPlasticityProductReceiptV1;
 use super::ParameterPlasticityProductRequestV1;

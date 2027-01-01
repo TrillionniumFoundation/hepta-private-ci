@@ -103,6 +103,9 @@ async fn rewrite_argument_value_for_openai_files(
             Ok(Some(rewritten))
         }
         JsonValue::Array(values) => {
+            if !values.iter().all(JsonValue::is_string) {
+                return Ok(None);
+            }
             let mut rewritten_values = Vec::with_capacity(values.len());
             for (index, item) in values.iter().enumerate() {
                 let Some(file_path) = item.as_str() else {
@@ -674,5 +677,45 @@ mod tests {
 
         assert!(error.contains("failed to upload"));
         assert!(error.contains("file"));
+    }
+
+    #[tokio::test]
+    async fn rewrite_argument_value_for_openai_files_checks_complete_array_before_upload() {
+        let (session, turn_context) = make_session_and_context().await;
+        let step_context = StepContext::for_test(Arc::new(turn_context));
+        for value in [
+            serde_json::json!(["not-uploaded.csv", null]),
+            serde_json::json!([null, "not-uploaded.csv"]),
+            serde_json::json!(["one.csv", "two.csv", {}]),
+        ] {
+            let rewritten = rewrite_argument_value_for_openai_files(
+                &session,
+                &step_context,
+                /*auth*/ None,
+                "files",
+                &[],
+                &value,
+                /*hosted_upload*/ None,
+            )
+            .await
+            .expect("a non-path array must be left unchanged before any upload attempt");
+            assert_eq!(rewritten, None);
+        }
+
+        let error = rewrite_argument_value_for_openai_files(
+            &session,
+            &step_context,
+            /*auth*/ None,
+            "files",
+            &[],
+            &serde_json::json!(["auth-required.csv"]),
+            /*hosted_upload*/ None,
+        )
+        .await
+        .expect_err("a valid path array still reaches the real upload admission");
+        assert_eq!(
+            error,
+            "ChatGPT auth is required to upload files for Codex Apps tools"
+        );
     }
 }

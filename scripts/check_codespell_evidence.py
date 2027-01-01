@@ -37,7 +37,42 @@ HISTORICAL_REPLAY = {
             "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
         ),
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
-    }
+    },
+    "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md": {
+        "source": (
+            HISTORICAL_REPLAY_PREFIX + "/3651a7dd9047bd3950625a9b4429f240cb6c96c2/"
+            "THEORY_ZH.md.bin"
+        ),
+        "current_blob": "6afff13f2ccdc25597108cc6ab17eaea5821e279",
+    },
+    "research/cell_system_review_20261229/ARCHITECTURE_AND_RSI.md": {
+        "source": (
+            HISTORICAL_REPLAY_PREFIX + "/ea1cae0616e6ad1c08a1731010a3a08d675452fd/"
+            "ARCHITECTURE_AND_RSI.md.bin"
+        ),
+        "current_blob": "7696726d8d099a0e2a71c8096c5fe495b1713471",
+    },
+    "research/hcsn_rollover_theta_20261229/OBSERVABLE_READOUT_REVIEW_ZH.md": {
+        "source": (
+            HISTORICAL_REPLAY_PREFIX + "/d829770213974e5cebf63740e1fc3f6767dc1277/"
+            "OBSERVABLE_READOUT_REVIEW_ZH.md.bin"
+        ),
+        "current_blob": "1aad5f6ec9b6a34df7d8d356306567c2a640079f",
+    },
+    "research/ndu_portfolio_audit_20261228/METHOD_ZH.md": {
+        "source": (
+            HISTORICAL_REPLAY_PREFIX + "/a9d18aeeb61877e1281c1902acd949c8524b3630/"
+            "METHOD_ZH.md.bin"
+        ),
+        "current_blob": "084d447c1fe44829c6b40dc5228290587996b75b",
+    },
+    "tools/hcsn/feasible_target_control_20261227/RESULT.md": {
+        "source": (
+            HISTORICAL_REPLAY_PREFIX + "/e2dcb0bcefbb162ecfcbc78fb682ea9adf1a7a3e/"
+            "RESULT.md.bin"
+        ),
+        "current_blob": "baded297d01098ee1a20430c31430a1f6f55bd8f",
+    },
 }
 # This sealed main-ledger review moved one historical diagnostic to the
 # reviewed current source. Its prior source remains independently immutable.
@@ -59,6 +94,11 @@ CURRENT_SUPPLEMENT_DIGEST = (
     "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565"
 )
 CURRENT_SUPPLEMENT_COMMIT = "a82701758da423ee3dd2e9e0ffbdcbce46de0c01"
+CURRENT_INTEGRATION_PATH = "scripts/codespell_integration_scan_review.json"
+CURRENT_INTEGRATION_DIGEST = (
+    "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed"
+)
+CURRENT_INTEGRATION_COMMIT = "1dc198708b91b158b3ce7546e1534159f01bb82b"
 CURRENT_MAIN_SYNC_PATH = "scripts/codespell_main_sync_scan_review.json"
 CURRENT_MAIN_SYNC_DIGEST = (
     "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81"
@@ -314,6 +354,31 @@ def load_current_supplement(data, expected_digest):
         (126, 538, 13),
         CURRENT_REVIEW_BASES
         | {"program identifier", "intentional benchmark terminology"},
+    )
+
+
+def load_integration_review(data, expected_digest):
+    """Keep integration findings separate from both earlier current reviews."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("integration scan review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != CURRENT_INTEGRATION_COMMIT
+        or review.get("base_review_sha256") != CURRENT_REVIEW_DIGEST
+        or review.get("base_supplement_sha256") != CURRENT_SUPPLEMENT_DIGEST
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("integration scan source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-integration-scan-review",
+        (18, 65, 0),
+        {"published dataset identifier", "encoded source payload"},
     )
 
 
@@ -701,8 +766,13 @@ def main():
             supplement_path.read_bytes(), CURRENT_SUPPLEMENT_DIGEST
         )
         supplement_blob = actual_blob(root, CURRENT_SUPPLEMENT_PATH)
+        integration_path = root / CURRENT_INTEGRATION_PATH
+        integration = load_integration_review(
+            integration_path.read_bytes(), CURRENT_INTEGRATION_DIGEST
+        )
+        integration_blob = actual_blob(root, CURRENT_INTEGRATION_PATH)
         current_files, current_expected, current_warnings = combine_current_reviews(
-            base_current_review, supplement
+            combine_current_reviews(base_current_review, supplement), integration
         )
         main_sync_path = root / CURRENT_MAIN_SYNC_PATH
         main_sync = load_main_sync_review(
@@ -799,6 +869,8 @@ def main():
             raise ValueError("current scan review changed during scan")
         if actual_blob(root, CURRENT_SUPPLEMENT_PATH) != supplement_blob:
             raise ValueError("current scan supplement changed during scan")
+        if actual_blob(root, CURRENT_INTEGRATION_PATH) != integration_blob:
+            raise ValueError("integration scan review changed during scan")
         if actual_blob(root, CURRENT_MAIN_SYNC_PATH) != main_sync_blob:
             raise ValueError("main scan review changed during scan")
         if actual_blob(root, CURRENT_MAIN_CONTINUATION_PATH) != continuation_blob:
@@ -809,6 +881,9 @@ def main():
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
         load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
         load_current_supplement(supplement_path.read_bytes(), CURRENT_SUPPLEMENT_DIGEST)
+        load_integration_review(
+            integration_path.read_bytes(), CURRENT_INTEGRATION_DIGEST
+        )
         load_main_sync_review(main_sync_path.read_bytes(), CURRENT_MAIN_SYNC_DIGEST)
         load_main_continuation_review(
             continuation_path.read_bytes(), CURRENT_MAIN_CONTINUATION_DIGEST
@@ -822,8 +897,11 @@ def main():
             "source, freeze and manifest bindings. "
             "The current full-repository scan matches exactly the original "
             "132 diagnostics and 3 encoding warnings plus the separately reviewed "
-            "538 diagnostics and 13 encoding warnings, plus the separate main "
-            "review of 22 diagnostics and no encoding warnings, plus the separate main continuation review of 120 diagnostics and no encoding warnings. All configuration, exact-line "
+            "538 diagnostics and 13 encoding warnings, plus the separate integration "
+            "review of 65 diagnostics and no encoding warnings, plus the separate main "
+            "review of 22 diagnostics and no encoding warnings, plus the separate main continuation review of 120 diagnostics and no encoding warnings. The 3 identical "
+            "diagnostics in the explicitly bound shared source are counted once. "
+            "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )

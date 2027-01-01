@@ -25,8 +25,7 @@ use crate::SharedTerminalRuntimeBootstrapV1;
 use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
-#[path = "native_terminal_owners_test_support.rs"]
-pub(crate) mod owners;
+pub(crate) use crate::native_terminal_owners_test_support as owners;
 pub(crate) use owners::WitnessMode;
 pub(crate) use owners::artifact_owner_config;
 pub(crate) use owners::digest;
@@ -34,7 +33,7 @@ pub(crate) use owners::reopen_artifact_owner;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
-pub(crate) struct Signing(owners::Signing);
+pub(crate) struct Signing(pub(crate) owners::Signing);
 
 impl std::ops::Deref for Signing {
     type Target = owners::Signing;
@@ -76,7 +75,11 @@ pub(super) fn artifact_owner(
     path: &Path,
     now: u64,
 ) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService {
-    owners::artifact_owner(path, now).expect("fixture artifact owner")
+    owner_or_fail(owners::artifact_owner(path, now))
+}
+
+fn owner_or_fail<T>(result: Result<T, impl std::fmt::Debug>) -> T {
+    result.expect("fixture artifact owner")
 }
 
 pub(super) fn learning(
@@ -157,6 +160,79 @@ impl Fixture {
         startup: Startup,
         objective: codex_hepta_types::Digest32,
     ) -> Self {
+        Self::with_configured_owners(
+            |path, now| {
+                let (writer, signing) = owners::learning_for_objective(path, mode, now, objective)
+                    .expect("fixture objective owner");
+                (
+                    Arc::new(IntuitionPolicyLearningSink::new(writer)),
+                    Signing(signing),
+                )
+            },
+            |path, now| (artifact_owner(path, now), ()),
+            configure,
+            startup,
+        )
+        .await
+        .0
+    }
+
+    pub(crate) async fn with_learning(
+        make: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
+    ) -> Self {
+        Self::with_owners(make, |path, now| (artifact_owner(path, now), ()))
+            .await
+            .0
+    }
+
+    /// Preserve the exact initial lease and trust for a same-principal cold reopen.
+    pub(crate) async fn with_artifact_pins(
+        mode: WitnessMode,
+    ) -> (
+        Self,
+        codex_hepta_learning_artifacts::LearningArtifactOwnerServiceConfigV1,
+    ) {
+        Self::with_owners(
+            |path, now| learning(path, mode, now),
+            |path, now| {
+                std::fs::create_dir(path).expect("fixture artifact directory");
+                let config = owner_or_fail(owners::artifact_owner_config(path, now));
+                let owner = owner_or_fail(
+                    codex_hepta_learning_artifacts::LearningArtifactOwnerService::open(
+                        config.clone(),
+                    ),
+                );
+                (owner, config)
+            },
+        )
+        .await
+    }
+
+    async fn with_owners<T>(
+        make: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
+        open: impl FnOnce(
+            &Path,
+            u64,
+        ) -> (
+            codex_hepta_learning_artifacts::LearningArtifactOwnerService,
+            T,
+        ),
+    ) -> (Self, T) {
+        Self::with_configured_owners(make, open, std::convert::identity, Startup::Running).await
+    }
+
+    async fn with_configured_owners<T>(
+        make: impl FnOnce(&Path, u64) -> (Arc<IntuitionPolicyLearningSink>, Signing),
+        open: impl FnOnce(
+            &Path,
+            u64,
+        ) -> (
+            codex_hepta_learning_artifacts::LearningArtifactOwnerService,
+            T,
+        ),
+        configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
+        startup: Startup,
+    ) -> (Self, T) {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -189,14 +265,8 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
-        let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (writer, signing) =
-            owners::learning_for_objective(&canonical.join("learning"), mode, now, objective)
-                .expect("fixture objective owner");
-        let (learning, signing) = (
-            Arc::new(IntuitionPolicyLearningSink::new(writer)),
-            Signing(signing),
-        );
+        let now = owners::now_ms().expect("native millisecond clock");
+        let (learning, signing) = make(&canonical.join("learning"), now);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
@@ -255,12 +325,13 @@ impl Fixture {
             agent_id,
         )
         .expect("Replay host");
+        let (artifacts, pins) = open(&canonical.join("artifacts"), now);
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             identity.agent_id.clone(),
             1,
             replay,
             Arc::clone(&learning),
-            artifact_owner(&canonical.join("artifacts"), now),
+            artifacts,
             1,
         )
         .expect("native bootstrap");
@@ -294,7 +365,7 @@ impl Fixture {
                 .expect("running");
         }
         state.refresh_generation().expect("current generation");
-        Self {
+        let fixture = Self {
             root,
             registry,
             identity,
@@ -306,7 +377,8 @@ impl Fixture {
             handle,
             cancellation: CancellationToken::new(),
             owner: Some(owner),
-        }
+        };
+        (fixture, pins)
     }
 
     pub fn start(&mut self) -> JoinHandle<Result<(), crate::AgentdError>> {

@@ -1,5 +1,6 @@
 use super::super::NeuronSnapshotIdentityV1;
 use super::*;
+use crate::tests::FixtureValue as _;
 use codex_hepta_infer_core::NeuronFeatureObservationV1;
 use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
 use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
@@ -9,7 +10,7 @@ use std::str::FromStr;
 const Q: i64 = 1 << 24;
 
 fn id(name: &str) -> StableId {
-    StableId::new(name).expect("id")
+    StableId::new(name).fixture_value("id")
 }
 
 fn d(name: &str) -> Digest32 {
@@ -23,7 +24,7 @@ fn snapshot() -> Arc<NeuronFrozenFeatureV1> {
                 subject_id: id("subject"),
                 scope_digest: d("scope"),
                 ndu_snapshot_digest: d("ndu"),
-                generation: Generation::new(/*value*/ 3).expect("generation"),
+                generation: Generation::new(/*value*/ 3).fixture_value("generation"),
                 authority_epoch: 7,
                 encoder_digest: d("encoder"),
                 tokenizer_digest: d("tokenizer"),
@@ -32,14 +33,14 @@ fn snapshot() -> Arc<NeuronFrozenFeatureV1> {
             },
             vec![Q, -Q / 2],
         )
-        .expect("frozen source"),
+        .fixture_value("frozen source"),
     )
 }
 
 fn request() -> NeuronFeatureRequestV1 {
     NeuronFeatureRequestV1 {
         request_id: id("request"),
-        generation: Generation::new(/*value*/ 3).expect("generation"),
+        generation: Generation::new(/*value*/ 3).fixture_value("generation"),
         model_id: id("model"),
         encoder_digest: d("encoder"),
         head_digest: d("head"),
@@ -75,7 +76,7 @@ fn plan(
         request,
         runtime,
     )
-    .expect("complete feature plan")
+    .fixture_value("complete feature plan")
 }
 
 #[test]
@@ -91,10 +92,10 @@ fn legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes() {
             expected_width: 2,
         }],
     )
-    .expect("legacy plan");
+    .fixture_value("legacy plan");
     let hex = |value: &str| {
         Digest32::from_str(value)
-            .expect("canonical fixture")
+            .fixture_value("canonical fixture")
             .into_array()
     };
     assert_eq!(
@@ -175,7 +176,7 @@ fn inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan()
         )
     };
     let mut req = request();
-    req.generation = Generation::new(/*value*/ 4).expect("generation");
+    req.generation = Generation::new(/*value*/ 4).fixture_value("generation");
     assert!(matches!(
         freeze(req, runtime()),
         Err(NeuronMicrobatchErrorV1::GenerationMismatch)
@@ -211,7 +212,7 @@ fn pre_execution_runtime_identity_matches_a_real_numerical_receipt() {
     let request = request();
     let runtime = runtime();
     let expected = neuron_feature_runtime_tuple_digest_v1(&(&request).into(), &runtime)
-        .expect("pre-execution identity");
+        .fixture_value("pre-execution identity");
     let observation = NeuronFeatureObservationV1 {
         encoder_digest: request.encoder_digest,
         head_digest: request.head_digest,
@@ -227,7 +228,8 @@ fn pre_execution_runtime_identity_matches_a_real_numerical_receipt() {
         latency_micros: 9,
         status: NeuronFeatureTerminalStatusV1::Succeeded,
     };
-    let receipt = build_neuron_feature_receipt_v1(&request, runtime, observation).expect("receipt");
+    let receipt =
+        build_neuron_feature_receipt_v1(&request, runtime, observation).fixture_value("receipt");
     assert_eq!(receipt.runtime_tuple_digest, expected);
     assert_eq!(receipt.drive_q24, vec![Q / 2, -Q / 4]);
     assert!(!receipt.authority.grants_any());

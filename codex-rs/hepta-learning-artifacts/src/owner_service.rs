@@ -38,6 +38,27 @@ use crate::verify_artifact_admission_v3;
 #[path = "owner_service_history.rs"]
 mod history;
 
+#[path = "owner_request_journal.rs"]
+mod request_journal;
+#[path = "owner_request_journal_codec.rs"]
+mod request_journal_codec;
+pub use request_journal::OwnerRequestDispositionV1;
+pub use request_journal::OwnerRequestIdentityV1;
+pub use request_journal::OwnerRequestJournalV1;
+pub use request_journal::OwnerRequestOutcomeV1;
+
+#[path = "owner_request_store.rs"]
+mod request_store;
+pub use request_store::FsOwnerDurableStoreV1;
+pub use request_store::OwnerDurableStoreV1;
+pub use request_store::OwnerJournalBindingV1;
+pub use request_store::OwnerJournalError;
+#[path = "owner_service_revocation.rs"]
+mod revocation;
+
+#[path = "owner_service_provenance_restore.rs"]
+mod provenance_restore;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -129,13 +150,16 @@ impl LearningArtifactOwnerService {
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
         host.require_publication_capacity(&registry, None)?;
-        let recovery = host.recovery_required_operations()?;
+        let mut recovery: Vec<_> = host
+            .recovery_required_operations()?
+            .into_iter()
+            .map(|checkpoint| checkpoint.operation_id)
+            .collect();
+        recovery.extend(host.pending_dataset_revocations()?);
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
-        let recovery_required = recovery
-            .first()
-            .map(|checkpoint| checkpoint.operation_id.clone());
+        let recovery_required = recovery.first().cloned();
         Ok(Self {
             host,
             withdrawal_registry: config.withdrawal_registry,
@@ -390,6 +414,7 @@ impl LearningArtifactOwnerService {
         request: &LearningArtifactPublishRequestV1,
         payload: &PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.host.require_no_pending_dataset_revocation()?;
         self.validate_request(request)?;
         payload.validate_bytes(request)?;
         self.host
@@ -427,9 +452,10 @@ impl LearningArtifactOwnerService {
                 return Err(LearningArtifactOwnerServiceError::RequestMismatch);
             }
         }
-        let predecessor = self
-            .host
-            .recover_registry_by_head(request.expected_registry_predecessor_head)?;
+        let predecessor = self.host.recover_registry_from_current_chain(
+            request.expected_registry_predecessor_head,
+            request.now,
+        )?;
         let mut staged = predecessor.clone();
         // Pure preview: invalid content, signature, lineage or head must not
         // leave a Prepared checkpoint that blocks subsequent valid operations.
@@ -832,3 +858,15 @@ impl From<ArtifactPublicationError> for LearningArtifactOwnerServiceError {
 #[cfg(test)]
 #[path = "owner_service_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_store_tests.rs"]
+mod request_store_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_prepared_tests.rs"]
+mod request_prepared_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_request_terminal_tests.rs"]
+mod request_terminal_tests;

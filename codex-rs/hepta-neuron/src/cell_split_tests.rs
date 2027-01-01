@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
@@ -112,7 +113,7 @@ fn overlap_and_gap_are_rejected_before_projection() {
     );
     assert!(overlap.is_ok());
     assert_eq!(
-        checkpoint().split_state_v1(&overlap.expect("shape is checked at dimensions")),
+        checkpoint().split_state_v1(&overlap.fixture_value("shape is checked at dimensions")),
         Err(CellStateSplitError::InvalidPlan("overlapping partition"))
     );
 
@@ -132,7 +133,7 @@ fn overlap_and_gap_are_rejected_before_projection() {
     );
     assert!(gap.is_ok());
     assert_eq!(
-        checkpoint().split_state_v1(&gap.expect("shape is checked at dimensions")),
+        checkpoint().split_state_v1(&gap.fixture_value("shape is checked at dimensions")),
         Err(CellStateSplitError::InvalidPlan("incomplete partition"))
     );
 }

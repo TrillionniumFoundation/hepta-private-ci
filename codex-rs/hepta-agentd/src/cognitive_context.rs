@@ -194,13 +194,16 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         learning,
     } = core::prepare_read(
         store,
-        owner,
-        body_generation,
-        query,
-        limit,
-        ranker,
-        current_retrieval,
-        learning_sink.is_some(),
+        core::ReadRequest {
+            owner,
+            body_generation,
+            query,
+            limit,
+            ranker,
+            current_retrieval,
+            learning_sink,
+            request_id,
+        },
     )
     .await?;
 
@@ -441,17 +444,19 @@ pub(crate) async fn prepare_revalidation_with_retrieval_context<'host>(
         registration.owner_engram_binding,
         current_retrieval_binding.owner_engram,
     )?;
-    let response = core::revalidate_with_retrieval_context(
+    let response = core::revalidate_with_retrieval_context_and_owner_binding(
         store,
-        owner,
-        snapshot_digest,
-        read_digest,
-        omitted_records,
-        items,
-        Some(plan),
-        ranker,
-        body_generation,
-        current_retrieval,
+        core::RevalidationRequest {
+            owner,
+            snapshot_digest,
+            read_digest,
+            omitted_records,
+            items,
+            plan: Some(plan),
+            ranker,
+            body_generation,
+            current_retrieval,
+        },
         registration.owner_engram_binding,
     )
     .await?;

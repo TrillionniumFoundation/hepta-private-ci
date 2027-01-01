@@ -1,4 +1,6 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
+use pretty_assertions::assert_eq;
 use std::fs::OpenOptions;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
@@ -24,13 +26,13 @@ impl Fixture {
             .create(true)
             .truncate(false)
             .open(&self.0)
-            .expect("fixture file");
+            .fixture_value("fixture file");
         NeuronMetricsGroupCommitWriterV1::open(
             file,
             d("scope"),
-            Generation::new(/*value*/ 1).expect("generation"),
+            Generation::new(/*value*/ 1).fixture_value("generation"),
         )
-        .expect("writer")
+        .fixture_value("writer")
     }
 }
 
@@ -38,19 +40,6 @@ impl Drop for Fixture {
     fn drop(&mut self) {
         let _ = std::fs::remove_file(&self.0);
     }
-}
-
-// Retain the exclusive writer lock while checking the complete physical journal.
-fn metric_bytes(writer: &NeuronMetricsGroupCommitWriterV1) -> Vec<u8> {
-    let mut file = &writer.file;
-    let position = file.stream_position().expect("owner cursor");
-    file.seek(SeekFrom::Start(0)).expect("owner start");
-    let mut bytes = Vec::new();
-    let result = file.read_to_end(&mut bytes);
-    file.seek(SeekFrom::Start(position))
-        .expect("restore owner cursor");
-    result.expect("owner bytes");
-    bytes
 }
 
 fn d(name: &str) -> Digest32 {
@@ -80,13 +69,13 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     let dispatched = metric("dispatched");
     writer
         .append_group(std::slice::from_ref(&legacy))
-        .expect("legacy complete");
+        .fixture_value("legacy complete");
     writer
         .record_dispatch_intent(dispatched.plan_digest, /*request_count*/ 1)
-        .expect("intent");
+        .fixture_value("intent");
     writer
         .append_group(std::slice::from_ref(&dispatched))
-        .expect("complete");
+        .fixture_value("complete");
     let expected_legacy = Some(NeuronRecordedExecutionV1 {
         execution_digest: legacy.execution_digest,
         after_dispatch_intent: false,
@@ -98,35 +87,35 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     assert_eq!(
         writer
             .recorded_execution(legacy.plan_digest)
-            .expect("legacy"),
+            .fixture_value("legacy"),
         expected_legacy
     );
     assert_eq!(
         writer
             .recorded_execution(dispatched.plan_digest)
-            .expect("dispatched"),
+            .fixture_value("dispatched"),
         expected_dispatched
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
     drop(writer);
-    let bytes = std::fs::read(&fixture.0).expect("bytes");
+    let bytes = std::fs::read(&fixture.0).fixture_value("bytes");
     let writer = fixture.open();
     assert_eq!(
         writer
             .recorded_execution(legacy.plan_digest)
-            .expect("legacy"),
+            .fixture_value("legacy"),
         expected_legacy
     );
     assert_eq!(
         writer
             .recorded_execution(dispatched.plan_digest)
-            .expect("dispatched"),
+            .fixture_value("dispatched"),
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
     drop(writer);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    assert_eq!(std::fs::read(&fixture.0).fixture_value("bytes"), bytes);
 }
 
 #[test]
@@ -136,7 +125,7 @@ fn unresolved_or_mismatched_terminal_stays_uncompleted_on_cold_replay() {
     let mut terminal = metric("pending");
     writer
         .record_dispatch_intent(terminal.plan_digest, /*request_count*/ 2)
-        .expect("intent");
+        .fixture_value("intent");
     assert_eq!(
         writer.append_group(std::slice::from_ref(&terminal)),
         Err(NeuronMetricsErrorV1::DuplicatePlan)
@@ -146,18 +135,18 @@ fn unresolved_or_mismatched_terminal_stays_uncompleted_on_cold_replay() {
     assert_eq!(
         writer
             .recorded_execution(terminal.plan_digest)
-            .expect("pending"),
+            .fixture_value("pending"),
         None
     );
     assert_eq!(writer.completed_execution_count(), 0);
     terminal.request_count = 2;
     writer
         .append_group(std::slice::from_ref(&terminal))
-        .expect("matching terminal");
+        .fixture_value("matching terminal");
     assert_eq!(
         writer
             .recorded_execution(terminal.plan_digest)
-            .expect("terminal"),
+            .fixture_value("terminal"),
         Some(NeuronRecordedExecutionV1 {
             execution_digest: terminal.execution_digest,
             after_dispatch_intent: true
@@ -173,9 +162,9 @@ fn uncertain_real_file_write_fences_execution_readback_until_reopen() {
     let terminal = metric("write-failure");
     writer
         .record_dispatch_intent(terminal.plan_digest, /*request_count*/ 1)
-        .expect("intent");
-    writer.file = std::fs::File::open(&fixture.0).expect("read-only handle");
-    writer.file.try_lock().expect("exclusive owner");
+        .fixture_value("intent");
+    writer.file = std::fs::File::open(&fixture.0).fixture_value("read-only handle");
+    writer.file.try_lock().fixture_value("exclusive owner");
     assert_eq!(
         writer.append_group(std::slice::from_ref(&terminal)),
         Err(NeuronMetricsErrorV1::Poisoned)
@@ -189,7 +178,7 @@ fn uncertain_real_file_write_fences_execution_readback_until_reopen() {
     assert_eq!(
         writer
             .recorded_execution(terminal.plan_digest)
-            .expect("cold pending"),
+            .fixture_value("cold pending"),
         None
     );
 }
