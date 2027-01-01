@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.fixed85.root-audit-acceptance.v1",
+  "fixed_snapshot": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "canonical_total": 3898,
+  "accepted_before": 1812,
+  "accepted_after": 1819,
+  "new_full_reads": 7,
+  "new_source_bytes": 107808,
+  "remaining_before": {
+    "count": 2086,
+    "bytes": 354684,
+    "sha256": "812935fa40786df60c28265322634a5e002d7dee57a9e7f5e110ec8775663978"
+  },
+  "remaining_after": {
+    "count": 2079,
+    "bytes": 353620,
+    "sha256": "d53cfbf2d54b942b5e097197bcb60e20ed25b9c9beea812253bb8f72c0c27027"
+  },
+  "source_packet": {
+    "blob": "ad2054aae3a4809e233f6a9b34c2434db340e68c",
+    "bytes": 342773,
+    "sha256": "63761523836803f2059c1fb2fb7ae443fb0eee1c84e3865d74ef279dc68e68bb"
+  },
+  "root_review": "all per-file semantic notes, complete member pins and full current-source readbacks",
+  "current_comparison_commit": "7713f2e9dd9900845136197f3fd33f501b53e520",
+  "known_current_delta": "command_runner.rs has the separately reviewed 126-line Git diff in 7713f2e9; fixed-snapshot source remains preserved",
+  "normal_hook_tests": {
+    "job": "1a2cf8ae159-17916-1ad",
+    "passed": 159,
+    "skipped": 0,
+    "scope": "codex-hooks at 7713; does not execute every audited core caller"
+  },
+  "support_new_credit": 0,
+  "all_repository_complete": false
+}
