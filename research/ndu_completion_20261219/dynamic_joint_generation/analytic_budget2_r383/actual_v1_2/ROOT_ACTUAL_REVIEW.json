@@ -1,0 +1,149 @@
+{
+  "schema": "root-analytic-budget2-actual-review-v1-2",
+  "status": "ACTUAL_QUALIFIED",
+  "owner_id": "ndu-analytic-budget2-282018-local-v1_2-once",
+  "run_freeze": {
+    "bytes": 2244,
+    "sha256": "3425cc66d66b97ea77bfa011d48bdacf883db17ee9966d5f019354342d2161bb"
+  },
+  "source_packet_v1_1": {
+    "blob": "addfd63c255df717e0e0e2385e051c844417512e",
+    "bytes": 168837,
+    "sha256": "e748b2f9299f04ad56f27b1b2081c52a90bd98d366fb3363d19d927c063b4b81"
+  },
+  "retained_originals": {
+    "START.json": {
+      "path": "/tmp/ndu_r383_282018_analytic_budget2_v1_2/runtime/START.json",
+      "bytes": 6348,
+      "sha256": "28287e25407312834fb1d240036d64b8a2d632698122b7199ec8bc9cdab2e729"
+    },
+    "STDOUT.original.jsonl": {
+      "path": "/tmp/ndu_r383_282018_analytic_budget2_v1_2/runtime/STDOUT.original.jsonl",
+      "bytes": 610919,
+      "sha256": "97ac38cdf65514dfc46695922fafadb3770b3a97b42e97b8c161d42684daf671"
+    },
+    "STDERR.original.txt": {
+      "path": "/tmp/ndu_r383_282018_analytic_budget2_v1_2/runtime/STDERR.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "EXECUTION.json": {
+      "path": "/tmp/ndu_r383_282018_analytic_budget2_v1_2/runtime/EXECUTION.json",
+      "bytes": 21036,
+      "sha256": "a8d6c3ca4306d45bdb42d151ca467fad86b8331be5665bbd525ec70e9fd6358e"
+    },
+    "OWNER_STDOUT.original.json": {
+      "path": "/tmp/ndu_r383_282018_analytic_budget2_v1_2/OWNER_STDOUT.original.json",
+      "bytes": 21036,
+      "sha256": "a8d6c3ca4306d45bdb42d151ca467fad86b8331be5665bbd525ec70e9fd6358e"
+    },
+    "OWNER_STDERR.original.txt": {
+      "path": "/tmp/ndu_r383_282018_analytic_budget2_v1_2/OWNER_STDERR.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "owner": {
+    "status": "PASS",
+    "child_launch_attempts": 1,
+    "terminal_observed": true,
+    "source_identity_equal": true,
+    "streams_closed_after_terminal": true,
+    "worker_summary_accepted": true,
+    "exit_code": 0,
+    "wall_elapsed_seconds": 4.725826893998601
+  },
+  "worker": {
+    "status": "QUALIFIED_CONSTRUCTED_ANALYTIC_BUDGET2",
+    "work": {
+      "inverse_returned": 4,
+      "inverse_started": 4,
+      "inverse_verified": 4,
+      "inverse_work_records": 4,
+      "isqrt_completed": 2,
+      "isqrt_started": 2,
+      "maximum_observed_H_dyadic_integer_bits": 239,
+      "observed_H_evaluations": 340,
+      "observed_dyadic_operations": 1572932,
+      "partial_work_unknown": false
+    },
+    "worker_predicates": 61,
+    "wall_elapsed_seconds": 3.879596060998665,
+    "scientific_result_summary": {
+      "FixedMask11_comparison": "ANALYTIC_DOMINANCE_ONLY_NO_EXTRA_INVERSE",
+      "STOP_value": null,
+      "actual_H_evaluations": 340,
+      "actual_dyadic_operations": 1572932,
+      "combined": {
+        "EDGE": {
+          "band": [
+            {
+              "denominator": "2417851639229258349412352",
+              "numerator": "-1893068314712422332002461"
+            },
+            {
+              "denominator": "4835703278458516698824704",
+              "numerator": "-3786136629424844664004921"
+            }
+          ],
+          "width": {
+            "denominator": "4835703278458516698824704",
+            "numerator": "1"
+          }
+        },
+        "STAR": {
+          "band": [
+            {
+              "denominator": "2417851639229258349412352",
+              "numerator": "-1786347037144754392418847"
+            },
+            {
+              "denominator": "4835703278458516698824704",
+              "numerator": "-3572694074289508784837693"
+            }
+          ],
+          "width": {
+            "denominator": "4835703278458516698824704",
+            "numerator": "1"
+          }
+        }
+      },
+      "full_original_action_optimum_established": false,
+      "isqrt_calls": 2,
+      "maximum_H_dyadic_integer_bits": 239,
+      "maximum_risk_radicand_bits": 277,
+      "maximum_risk_sqrt_output_bits": 139,
+      "model_Torch_training_provider_calls": 0,
+      "model_gain_established": false,
+      "natural_multimodal_joint_data_established": false,
+      "point_inverse_calls": 4,
+      "status": "QUALIFIED_CONSTRUCTED_ANALYTIC_BUDGET2",
+      "strict_separation_lower": {
+        "denominator": "4835703278458516698824704",
+        "numerator": "213442555135335879167227"
+      }
+    }
+  },
+  "independent_root": {
+    "status": "PASS",
+    "checks": 3845,
+    "retained_inverse_steps": 336,
+    "actual_H_evaluations": 340,
+    "actual_dyadic_operations": 1572932,
+    "reference_new_sqrt": 0,
+    "reference_new_H": 0,
+    "reference_model_calls": 0,
+    "H_interval_scope": "Branch/width replay over complete supplied intervals from unchanged previously qualified strict-H source; no independent H reevaluation."
+  },
+  "whole_original_file_pin_checks": 6,
+  "scope": "Constructed STAR/EDGE same-profile real-lift risk and strict H interval qualification; not a model or natural multimodal task.",
+  "prelaunch_failure": {
+    "blob": "e8122b27f03e0da26cef277090aa26c5494b3a2d",
+    "owner_id": "ndu-analytic-budget2-282018-local-v1_1-once",
+    "child_launches": 0,
+    "original_tool_stdout_truncated": true,
+    "preserved_without_reconstruction": true
+  },
+  "resource_adjustment": "New /tmp volume passed the unchanged6MiB capacity gate. Mathematical source, owner implementation, CPU/memory/time/output limits unchanged; only RUN_FREEZE request identity and placement changed.",
+  "library": "PENDING_COMPLETE_NEW_BUNDLE"
+}
