@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.root-peer-audit-coverage-join.v1",
+  "baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "scope": "Fixed baseline Rust source set; not whole-repository or current-main completion",
+  "peer": "repository_audit_v3",
+  "root_review": "Complete semantic notes, caller counterevidence, byte-identical source blob readbacks, contiguous read ledgers, exact set subtraction",
+  "peer_whole_source_semantic_reads": 14,
+  "root_did_not_claim_independent_whole_source_semantic_reread": true,
+  "previous_accepted": 1882,
+  "new_unique": 14,
+  "accepted": 1896,
+  "denominator": 3898,
+  "remaining": 2002,
+  "batches": [
+    {
+      "key": "r386_execution7_packet",
+      "parent": 2016,
+      "child": 2009,
+      "new_unique": 7,
+      "whole_members": 39
+    },
+    {
+      "key": "r386_protocol7_packet",
+      "parent": 2009,
+      "child": 2002,
+      "new_unique": 7,
+      "whole_members": 30
+    }
+  ],
+  "readbacks": [
+    {
+      "path": "codex-rs/rollout-trace/src/code_cell.rs",
+      "blob": "5f2603b70adf85a19d69459137f08de4cd7bfeb1",
+      "bytes": 6366,
+      "sha256": "deb1f7b6e126be0a09ee63d09cd078224e89b1aa3fa1dfbb7edd5dc1ddfc5010",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/mcp.rs",
+      "blob": "b8564e1579bf415f998609a8f8eb4feb83ad7082",
+      "bytes": 3242,
+      "sha256": "262e622cced94bc729c127cf440c44a00f2202fafa79ed66ae60a17b9aa75beb",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/protocol_event.rs",
+      "blob": "2ceabc1b9b6111f0faee6d314c778a9b3c36f1e4",
+      "bytes": 22482,
+      "sha256": "7b2c921c66cf73a47a97471d1af81a2fc017917145e9c52f84c0f27e11417b38",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/code_cell.rs",
+      "blob": "11ad55f48ebd7775f893ba25ead3c5c9b7ee52bb",
+      "bytes": 27991,
+      "sha256": "ea3ea78bf681cfd54e24596eba26bc93abc7198e4d6c2165ec0765a49495d3f1",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/tool.rs",
+      "blob": "43845ea93918627f8919322b3823038bc10819fb",
+      "bytes": 20147,
+      "sha256": "1e451355e965d99785dbe54fa8346285b8d37fc9f4323480af3a5f7bc5951e9c",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/tool/agents.rs",
+      "blob": "7c71ddef7d350c377877ec9cd91c3adf346617eb",
+      "bytes": 32594,
+      "sha256": "0684641d3a510535b2539c469d80c01a12d6665677201f6f7929340d6054d023",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/tool/terminal.rs",
+      "blob": "cdd28ec5da1e1ff38d2564092f5b3ff87b7c3fc1",
+      "bytes": 21902,
+      "sha256": "a1809aca8351d5ad5a22332811b500ff1f0bc82ad45ab697f7937444e0b26926",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/legacy_events.rs",
+      "blob": "498a8e7a732185892b98b416690050be9a64c4bf",
+      "bytes": 25777,
+      "sha256": "872937f50000cd6b067e18ea36a367e9e614c5a2ae96c20f9ed738875bfa4f6b",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/items.rs",
+      "blob": "feaf06387eb075152fb8e348bc4470ff717fd294",
+      "bytes": 25937,
+      "sha256": "8ccab0dcfc6cab58daab7c078c463aab3aa4579ff04b0a4b7c58e7822f13ce9b",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/exec_output.rs",
+      "blob": "63675fe1d1046e74b6fa60b2c9de1196dabf49c3",
+      "bytes": 6616,
+      "sha256": "cb5a946e968546c36b68c01feaf558a32cb4e954974bdc42fd8b897095b6b44c",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/models/executed_tool_calls.rs",
+      "blob": "668b06e11df41a3b7bfb55d62e61a91952ab3f33",
+      "bytes": 15388,
+      "sha256": "0d3e691c95a49ca12f4bfff01d70146bc556f90771665d0196665ed467f7fc42",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/models/item_metadata.rs",
+      "blob": "eddd29ee58e54ebc893600bfd8dc816948e4cf9d",
+      "bytes": 310,
+      "sha256": "18069d6dfbfb3f3d66d08cb3c457c3f837e6226677897a1970e9934a51971583",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/tool_name.rs",
+      "blob": "1eee82e211ff132d88fe480ac87059e1e0ab6237",
+      "bytes": 2523,
+      "sha256": "2d102304a638001c46ffd5bd31fba05960b88a870e3db5b163b87eb9652c65ac",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/protocol/src/response_item_id.rs",
+      "blob": "9aa66b78da899b7589bd2ecf914c063622f2da60",
+      "bytes": 1588,
+      "sha256": "97d8fb849f61bc69fae48e1eb09dec64c880cf772da03590f7acbf8d78fc79f3",
+      "equal": true
+    }
+  ],
+  "no_rust_test_or_model_execution": true
+}
