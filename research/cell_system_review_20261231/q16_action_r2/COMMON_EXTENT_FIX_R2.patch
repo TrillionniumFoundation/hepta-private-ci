@@ -1,0 +1,129 @@
+--- R1/RUN_ACTION_OUTER_R0.py
++++ R2/RUN_ACTION_OUTER_R0.py
+@@ -204,7 +204,7 @@
+     intent={"argv":argv,"cwd":str(ROOT),"env":binding["child_environment"],"start_new_session":True,
+             "original_leader_held_until_group_observation":True,"child_seconds":250,
+             "automatic_retries":0,"descendant_escape_isolation_qualified":False,
+-            "native_calls_planned_not_actual":1846}
++            "native_calls_planned_not_actual":1847}
+     save(ROOT/"custody"/"CHILD_INTENT.private.json",intent)
+     opened=time.monotonic()
+     with (ROOT/"custody"/"CHILD.stdout").open("xb") as out,(ROOT/"custody"/"CHILD.stderr").open("xb") as err:
+@@ -259,8 +259,8 @@
+     protocol=strict(read(INPUTS/"PROTOCOL_R0.json",MIB))
+     require(result["status"]==terminal["status"]=="passed_pending_outer","original driver terminal state")
+     require(result["reference_counts"]==protocol["expected_reference_counts"],"all reference counts")
+-    require(result["native_counts"]==terminal["native_counts"]=={"native_entered":1846,"native_returned":1846}
+-            and result["native_positive"]==1812 and result["native_refusals"]==34,"all native counts")
++    require(result["native_counts"]==terminal["native_counts"]=={"native_entered":1847,"native_returned":1847}
++            and result["native_positive"]==1812 and result["native_refusals"]==35,"all native counts")
+     require(result["inputs_before"]==result["inputs_after"]==protocol["inputs"],"original source identity")
+     methods=result["compiler_method_observations"]
+     for name,count in (("assemble_program",1),("emit_program_machine",2),("compile_program_machine",1)):
+@@ -273,7 +273,7 @@
+     require(before["payloads"]==after["payloads"] and before["compiler"]==after["compiler"],
+             "full original source unchanged")
+     return {"original_primary":wanted,"reference_counts":result["reference_counts"],
+-            "native_counts":result["native_counts"],"native_positive":1812,"native_refusals":34,
++            "native_counts":result["native_counts"],"native_positive":1812,"native_refusals":35,
+             "compiler_method_observations":methods,"candidate_driver_executions":1,
+             "input_before_after_equal":True,"complete_primary_crc_hash_byte_readback":True}
+ 
+@@ -358,7 +358,7 @@
+     require(actual==binding["files"],"complete outer payload set")
+     protocol=strict(read(INPUTS/"PROTOCOL_R0.json",MIB))
+     require(sha(read(INPUTS/"PROTOCOL_R0.json",MIB))==
+-            "9c7ef6bdeee10cf0aafd4e41619bceb1a3a864291829448f258ab7662f2e3ed6","frozen source protocol")
++            "5b6f6067e84b8f2e98c150b0c07e2f3d901c9e7070f8ac5d9d41691f86b0e3e8","frozen source protocol")
+     require(protocol["limits"]["main_wall_seconds"]==240 and protocol["limits"]["outer_seconds"]==300,
+             "unchanged source budget")
+     for directory in ("custody","attempt","empty_bytecode"):
+--- R1/source/SPEC_AND_PROOF_R0_ZH.md
++++ R2/source/SPEC_AND_PROOF_R0_ZH.md
+@@ -26,7 +26,7 @@
+ 
+ `|z_hat−z| ≤ 1/(2K) = 2^−17`。
+ 
+-严格正的输入概率并不保证量化后仍严格位于 (−1,1)：接近边界的合法目录可以舍入到 ±1。实现必须以专用状态 `0xfffffffe` 拒绝这种结果，输出及工作区保持原值，不能隐式裁剪。输入域错误返回 `0xffffffff` 并同样保持缓冲区不变。成功返回 128。缓冲区重叠由正式 borrowed-buffer ABI 的独立入口检查处理。
++严格正的输入概率并不保证量化后仍严格位于 (−1,1)：接近边界的合法目录可以舍入到 ±1。实现必须以专用状态 `0xfffffffe` 拒绝这种结果，输出及工作区保持原值，不能隐式裁剪。输入域错误返回 `0xffffffff` 并同样保持缓冲区不变。成功返回 128。缓冲区重叠由正式 borrowed-buffer ABI 的独立入口检查处理。该 ABI 的 manifest extent 是所有 loan 的共同上限，必须取 max(576,128,64)=576，不能误用 64 字节工作区大小。每个逻辑长度仍由 Core 分别验证；任一实际范围超过 576 时由 ABI 先拒绝。
+ 
+ ## 输出与有限范围
+ 
+--- R1/source/qualification_cases.py
++++ R2/source/qualification_cases.py
+@@ -66,11 +66,12 @@
+     rows=[(name,data,R.OUTPUT_BYTES,R.WORK_BYTES,0,R.DOMAIN_REFUSAL) for name,data in mutations]
+     rows.extend([
+         ('input_short',packet[:-1],R.OUTPUT_BYTES,R.WORK_BYTES,0,R.DOMAIN_REFUSAL),
+-        ('input_long',packet+b'\0',R.OUTPUT_BYTES,R.WORK_BYTES,0,R.DOMAIN_REFUSAL),
++        ('input_above_foreign_extent',packet+b'\0',R.OUTPUT_BYTES,R.WORK_BYTES,1,0),
+         ('output_short',packet,R.OUTPUT_BYTES-1,R.WORK_BYTES,0,R.DOMAIN_REFUSAL),
+         ('output_long',packet,R.OUTPUT_BYTES+1,R.WORK_BYTES,0,R.DOMAIN_REFUSAL),
+         ('work_short',packet,R.OUTPUT_BYTES,R.WORK_BYTES-1,0,R.DOMAIN_REFUSAL),
+-        ('work_above_foreign_extent',packet,R.OUTPUT_BYTES,R.WORK_BYTES+1,1,0)])
++        ('work_long',packet,R.OUTPUT_BYTES,R.WORK_BYTES+1,0,R.DOMAIN_REFUSAL),
++        ('work_above_foreign_extent',packet,R.OUTPUT_BYTES,R.INPUT_BYTES+1,1,0)])
+     for c in rounding_cases():
+         if c['unit_refusal']:
+             rows.append((c['id'],R.encode_input(c['catalog'],c['word'],c['depth'],c['prefix']),
+@@ -80,5 +81,5 @@
+         u=[1]*32;u[index]=R.D5-31;v=list(u);v[index]-=1;v[other]+=1
+         rows.append((f'maximum_mass_unit_{int(positive)}',R.encode_input(list(zip(u,v)),R.Q//2,0,0),
+                      R.OUTPUT_BYTES,R.WORK_BYTES,0,R.UNIT_ACTION_REFUSAL))
+-    R.need(len(rows)==33 and len({r[0] for r in rows})==33,'27 domain/extent + 6 unit-action refusals')
++    R.need(len(rows)==34 and len({r[0] for r in rows})==34,'28 domain/extent + 6 unit-action refusals')
+     return rows
+--- R1/source/qualify_once.py
++++ R2/source/qualify_once.py
+@@ -186,10 +186,10 @@
+             refused.append({'id':label,'input_sha256':sha(packet),
+                             'reference':{k:v for k,v in reference.items() if k not in ('output','work')}})
+     counts={'saved_candidate_and_baseline_prefixes':1705,'parameter_domain_endpoint_prefixes':62,
+-            'RNE_success_boundaries':45,'positive_cases':1812,'nonalias_refusal_packets':33,
+-            'domain_or_extent_refusals':27,'unit_action_refusals':6,'alias_refusal_packets':1,
++            'RNE_success_boundaries':45,'positive_cases':1812,'nonalias_refusal_packets':34,
++            'domain_or_extent_refusals':28,'unit_action_refusals':6,'alias_refusal_packets':1,
+             'new_observations':0,'training_fits':0,'owner_adoptions':0}
+-    require(len(prepared)==1812 and len(Q.invalid_packets())==33 and len(refused)==6,
++    require(len(prepared)==1812 and len(Q.invalid_packets())==34 and len(refused)==6,
+             'whole fixed action case set')
+     return prepared, {'counts':counts,'cases':reports,'unit_action_refusals':refused,
+                      'reference':'exact integer division and RNE sign/magnitude; no candidate imports',
+@@ -223,7 +223,10 @@
+                 "official canonical graph inventory")
+         write_file(OUT / "CANONICAL_CORE.json", program.canonical_bytes)
+         write_json(OUT / "CORE_RECEIPT.json", program.report())
+-        image = emit_program_machine(program, foreign_buffer_exports=(("f0", C.WORK_BYTES),))
++        foreign_extent = max(C.INPUT_BYTES, C.OUTPUT_BYTES, C.WORK_BYTES)
++        require(protocol["toolchain"]["foreign_buffer_exports"] == [["f0", foreign_extent]],
++                "common ABI extent covers every borrowed range")
++        image = emit_program_machine(program, foreign_buffer_exports=(("f0", foreign_extent),))
+         write_json(OUT / "MACHINE_ABI_BEFORE_CHECK.json", {
+             "type": type(image).__name__, "exports": image.exports,
+             "profile": image.profile, "foreign_buffer_exports": image.foreign_buffer_exports,
+@@ -233,7 +236,7 @@
+                 "frozen exact scalar and borrowed export inventory")
+         require(type(image) is HIAProgramMachine and image.exports == expected_exports
+                 and image.profile == "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+-                and image.foreign_buffer_exports == (("f0", C.WORK_BYTES),), "official borrowed-buffer ABI")
++                and image.foreign_buffer_exports == (("f0", foreign_extent),), "official borrowed-buffer ABI")
+         write_file(OUT / "MACHINE_OBJECT.o", image.object_bytes)
+         build = compile_program_machine(image, program=program, output=OUT / "selector.so", kind="shared",
+                  linker="/usr/bin/ld", command_log=commands, parent_death_guard=True, timeout_seconds=60)
+@@ -355,13 +358,13 @@
+     guard_budget(protocol)
+     native=native_phase(C,Q,prepared,official,protocol)
+     write_json(OUT/'NATIVE_RESULT.json',native)
+-    require(len(native['positive'])==1812 and len(native['negative'])==34
+-            and CALLS=={'native_entered':1846,'native_returned':1846},'fixed native counts')
++    require(len(native['positive'])==1812 and len(native['negative'])==35
++            and CALLS=={'native_entered':1847,'native_returned':1847},'fixed native counts')
+     after=guarded_source(source_root,protocol['inputs'])
+     require(before==after,'complete source unchanged')
+     result={'schema':'hepta.q16-action.qualification-result.r0','status':'passed_pending_outer',
+             'reference_counts':reference['counts'],'native_counts':dict(CALLS),
+-            'native_positive':1812,'native_refusals':34,'compiler_method_observations':METHODS,
++            'native_positive':1812,'native_refusals':35,'compiler_method_observations':METHODS,
+             'inputs_before':before,'inputs_after':after,
+             'elapsed_before_result_write_seconds':time.monotonic()-START,
+             'process_cpu_before_result_write_seconds':time.process_time()-CPU_START,

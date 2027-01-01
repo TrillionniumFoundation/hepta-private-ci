@@ -1,0 +1,44 @@
+--- before/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker.rs
++++ after/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker.rs
+@@ -333,10 +333,9 @@
+             Ok(child) => {
+                 #[cfg(test)]
+                 if let Some(events) = &prepared.dispatch_test_events {
+-                    events.child_pid.store(
+-                        child.id().unwrap_or(0),
+-                        std::sync::atomic::Ordering::SeqCst,
+-                    );
++                    events
++                        .child_pid
++                        .store(child.id().unwrap_or(0), std::sync::atomic::Ordering::SeqCst);
+                     events
+                         .spawn_count
+                         .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+--- before/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_tests.rs
++++ after/codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_tests.rs
+@@ -272,12 +272,8 @@
+     let cancellation = CancellationToken::new();
+     let purpose = GaussianPairwiseLocalPurposeV1::FreshTransition;
+     let release = ResumeOnDrop(Arc::clone(&events));
+-    let mut future = Box::pin(worker.execute(
+-        &request,
+-        purpose,
+-        Instant::now() + MAX_WALL,
+-        &cancellation,
+-    ));
++    let mut future =
++        Box::pin(worker.execute(&request, purpose, Instant::now() + MAX_WALL, &cancellation));
+     tokio::time::timeout(MAX_WALL, async {
+         tokio::select! {
+             _ = events.spawned.notified() => {}
+@@ -321,5 +317,8 @@
+     assert!(!cancellation.is_cancelled());
+     assert_eq!(events.spawn_count.load(Ordering::SeqCst), 1);
+     assert!(worker.take_completed().await.is_none());
+-    println!("gaussian_worker_public_future_drop {:?}", attempt.observation());
+-}
++    println!(
++        "gaussian_worker_public_future_drop {:?}",
++        attempt.observation()
++    );
++}

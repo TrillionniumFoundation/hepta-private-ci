@@ -1,0 +1,164 @@
+--- scaled_gate_r2/qualify_once.py
++++ action_q16_r0/qualify_once.py
+@@ -1,4 +1,4 @@
+-"""Frozen scaled-product HIA qualification; no sampling or training."""
++"""Frozen causal Q16 action HIA qualification; no sampling or training."""
+ from __future__ import annotations
+ import argparse
+ import ctypes
+@@ -97,7 +97,7 @@
+                 continue
+             require(stat.S_ISREG(s.st_mode) and s.st_nlink == 1, "ordinary output tree")
+             count += 1; total += s.st_size
+-        require(count <= 1024 and total <= 16 * MIB, "raw output count/byte bound")
++        require(count <= 11400 and total <= 16 * MIB, "raw output count/byte bound")
+ 
+ 
+ def guarded_source(root, inventory):
+@@ -166,24 +166,35 @@
+ def reference_phase(C, Q, source_root):
+     prepared, reports = [], []
+     for case in Q.positive_cases(source_root):
+-        result = C.evaluate(case['rows'], case['alternate'], case['center'])
+-        packet = C.encode_input(case['rows'], case['alternate'], case['center'])
+-        decoded = C.decode_input(packet)
+-        require(decoded == (case['rows'], case['alternate'], case['center']), 'full input roundtrip')
++        result = C.evaluate(case['catalog'], case['word'], case['depth'], case['prefix'])
++        packet = C.encode_input(case['catalog'], case['word'], case['depth'], case['prefix'])
++        require(C.decode_input(packet) == ([tuple(r) for r in case['catalog']], case['word'],
++                                          case['depth'], case['prefix']), 'full input roundtrip')
++        require(result['status'] == C.OUTPUT_BYTES, 'positive reference status')
+         prepared.append((case['id'], packet, result['output'], result))
+-        reports.append({**case, 'input_sha256':sha(packet),
+-                        'output_sha256':sha(result['output']), 'work_sha256':sha(result['work']),
+-                        'reference_accepted':result['accepted'], 'reference_no_update':result['no_update'],
+-                        'divisions':result['divisions'], 'multiplications':result['multiplications'],
+-                        'final_node':result['final_node'], 'mantissa_bits':result['mantissa_bits'],
+-                        'biased_exponent':result['biased_exponent']})
+-    counts = {'original_frozen_validation_cases':96, 'deterministic_boundary_cases':34,
+-              'positive_cases':130, 'nonalias_refusal_packets':29, 'alias_refusal_packets':1,
+-              'new_observations':0, 'training_fits':0, 'owner_adoptions':0}
+-    require(len(prepared)==130 and len(Q.invalid_packets())==29, 'whole frozen case set')
+-    return prepared, {'counts':counts,'cases':reports,
+-                     'reference':'integer nearest-even arithmetic; no candidate arithmetic import',
+-                     'exact_original_product_implication':'separate saved-original reader required'}
++        reports.append({'id':case['id'],'origin':case['origin'],'parameter_word':case['word'],
++                        'depth':case['depth'],'prefix':case['prefix'],
++                        'input_sha256':sha(packet),'output_sha256':sha(result['output']),
++                        'work_sha256':sha(result['work']),
++                        'reference':{k:v for k,v in result.items() if k not in ('output','work')}})
++    refused=[]
++    for label,packet,output_size,work_size,abi_status,core_result in Q.invalid_packets():
++        if core_result == C.UNIT_ACTION_REFUSAL:
++            catalog,word,depth,prefix = C.decode_input(packet)
++            reference=C.evaluate(catalog,word,depth,prefix)
++            require(reference['status']==C.UNIT_ACTION_REFUSAL, 'unit action reference refusal')
++            refused.append({'id':label,'input_sha256':sha(packet),
++                            'reference':{k:v for k,v in reference.items() if k not in ('output','work')}})
++    counts={'saved_candidate_and_baseline_prefixes':1705,'parameter_domain_endpoint_prefixes':62,
++            'RNE_success_boundaries':45,'positive_cases':1812,'nonalias_refusal_packets':33,
++            'domain_or_extent_refusals':27,'unit_action_refusals':6,'alias_refusal_packets':1,
++            'new_observations':0,'training_fits':0,'owner_adoptions':0}
++    require(len(prepared)==1812 and len(Q.invalid_packets())==33 and len(refused)==6,
++            'whole fixed action case set')
++    return prepared, {'counts':counts,'cases':reports,'unit_action_refusals':refused,
++                     'reference':'exact integer division and RNE sign/magnitude; no candidate imports',
++                     'value_bridge':'separate exact finite-support fee diagnostic; no owner adoption'}
++
+ 
+ def native_phase(C, Q, prepared, hepta, protocol):
+     # The outer envelope must independently materialize the entire immutable
+@@ -197,7 +208,7 @@
+     functions = {"assemble_program": assemble_program, "verify_program": verify_program,
+                  "emit_program_machine": emit_program_machine, "compile_program_machine": compile_program_machine}
+     require(sys.getprofile() is None and sys.gettrace() is None, "prior tracing state")
+-    source = read_file(Path(__file__).resolve().parent / "hazard_scaled_validation.hepta")
++    source = read_file(Path(__file__).resolve().parent / "hazard_q16_action.hepta")
+     commands = []
+     sys.setprofile(record_methods(functions))
+     try:
+@@ -205,10 +216,10 @@
+         require(type(program) is VerifiedProgram, "original VerifiedProgram")
+         document = program.as_dict()
+         require(document["schema"] == "hepta.hia.program.v9"
+-                and document["module"] == "hazard_scaled_validation_r0"
++                and document["module"] == "hazard_q16_action_r0"
+                 and [f["name"] for f in document["functions"]] == protocol["hia_functions"], "official canonical shape")
+-        require(sum(len(f["blocks"]) for f in document["functions"]) == 121
+-                and sum(len(b["ops"]) + 1 for f in document["functions"] for b in f["blocks"]) == 1020,
++        require(sum(len(f["blocks"]) for f in document["functions"]) == 20
++                and sum(len(b["ops"]) + 1 for f in document["functions"] for b in f["blocks"]) == 258,
+                 "official canonical graph inventory")
+         write_file(OUT / "CANONICAL_CORE.json", program.canonical_bytes)
+         write_json(OUT / "CORE_RECEIPT.json", program.report())
+@@ -217,8 +228,7 @@
+             "type": type(image).__name__, "exports": image.exports,
+             "profile": image.profile, "foreign_buffer_exports": image.foreign_buffer_exports,
+             "object_bytes": len(image.object_bytes), "object_sha256": sha(image.object_bytes)})
+-        expected_exports = ("f0", "gp_div_normal", "mish_log32_shrjam_r46_v1", "mul64",
+-                            "multiply_high", "pack64", "sg_exact_u64", "shrjam")
++        expected_exports = ("f0",)
+         require(tuple(protocol["toolchain"]["machine_exports"]) == expected_exports,
+                 "frozen exact scalar and borrowed export inventory")
+         require(type(image) is HIAProgramMachine and image.exports == expected_exports
+@@ -250,14 +260,15 @@
+     (OUT / "calls").mkdir(mode=0o700)
+ 
+     positive, negative = [], []
+-    for label, packet, expected, result in prepared:
++    for call_index, (label, packet, expected, result) in enumerate(prepared, 1):
+         actual, output, work = invoke(function, label, packet, C.OUTPUT_BYTES, C.WORK_BYTES)
+         require(actual['abi_status']==0 and actual['core_result']==C.OUTPUT_BYTES
+                 and output==expected and work==result['work'], 'complete native buffers: '+label)
+         positive.append({'id':label,**actual,'output_sha256':sha(output),'work_sha256':sha(work),
+-                         'accepted':result['accepted'],'no_update':result['no_update'],
+-                         'divisions':result['divisions'],'multiplications':result['multiplications']})
+-        guard_budget(protocol)
++                         'quantized_action':result['quantized_action'],'magnitude':result['magnitude'],
++                         'quotient':result['quotient'],'remainder':result['remainder']})
++        require(time.monotonic()-START < protocol['limits']['main_wall_seconds'], 'per-call wall bound')
++        if call_index % 64 == 0: guard_budget(protocol)
+     for label, packet, output_size, work_size, abi_status, core_result in Q.invalid_packets():
+         actual, _, _ = invoke(function,'reject_'+label,packet,output_size,work_size)
+         require(actual['abi_status']==abi_status and actual['core_result']==core_result
+@@ -284,7 +295,7 @@
+         with path.open("rb") as stream:
+             os.fsync(stream.fileno())
+         rows.append((path.relative_to(OUT).as_posix(), b))
+-    index = canonical({"schema": "scaled-gate.closed-members.r0", "files": [
++    index = canonical({"schema": "q16-action.closed-members.r0", "files": [
+         {"path": name, "bytes": len(b), "sha256": sha(b)} for name, b in rows]})
+     destination = OUT.parent / "CLOSED_RAW.zip"
+     with destination.open("xb") as raw:
+@@ -317,7 +328,7 @@
+     source_root=Path(__file__).resolve().parent
+     protocol_raw=read_file(args.protocol)
+     protocol=json.loads(protocol_raw)
+-    require(protocol['schema']=='hepta.scaled-gate.qualification.r0','protocol schema')
++    require(protocol['schema']=='hepta.q16-action.qualification.r0','protocol schema')
+     require(resource.getrlimit(resource.RLIMIT_CPU)==(180,190)
+             and resource.getrlimit(resource.RLIMIT_AS)==(1024*MIB,1024*MIB)
+             and resource.getrlimit(resource.RLIMIT_FSIZE)==(32*MIB,32*MIB)
+@@ -344,17 +355,17 @@
+     guard_budget(protocol)
+     native=native_phase(C,Q,prepared,official,protocol)
+     write_json(OUT/'NATIVE_RESULT.json',native)
+-    require(len(native['positive'])==130 and len(native['negative'])==30
+-            and CALLS=={'native_entered':160,'native_returned':160},'fixed native counts')
++    require(len(native['positive'])==1812 and len(native['negative'])==34
++            and CALLS=={'native_entered':1846,'native_returned':1846},'fixed native counts')
+     after=guarded_source(source_root,protocol['inputs'])
+     require(before==after,'complete source unchanged')
+-    result={'schema':'hepta.scaled-gate.qualification-result.r0','status':'passed_pending_outer',
++    result={'schema':'hepta.q16-action.qualification-result.r0','status':'passed_pending_outer',
+             'reference_counts':reference['counts'],'native_counts':dict(CALLS),
+-            'native_positive':130,'native_refusals':30,'compiler_method_observations':METHODS,
++            'native_positive':1812,'native_refusals':34,'compiler_method_observations':METHODS,
+             'inputs_before':before,'inputs_after':after,
+             'elapsed_before_result_write_seconds':time.monotonic()-START,
+             'process_cpu_before_result_write_seconds':time.process_time()-CPU_START,
+-            'scope':'finite native arithmetic and unchanged frozen inputs; no new sample, fit, adoption or task gain'}
++            'scope':'bounded causal Q16 action arithmetic, full buffers and refusals; no new sample, fit, owner adoption or task gain'}
+     write_json(OUT/'RESULT.json',result);guard_budget(protocol)
+     archive=closed_archive();guard_budget(protocol)
+     terminal={'status':'passed_pending_outer','archive':archive,

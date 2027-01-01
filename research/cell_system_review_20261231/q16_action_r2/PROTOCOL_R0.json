@@ -1,0 +1,151 @@
+{
+  "acceptance": {
+    "actual_original_outer_and_provider_exit0": true,
+    "all_128_output_bytes_and_64_work_bytes": true,
+    "all_refusals_unchanged": true,
+    "complete_original_CRC_SHA_and_readback": true,
+    "source_environment_before_after_equal": true,
+    "whole_integer_RNE_reference": true
+  },
+  "canonical_blocks": 20,
+  "canonical_operations_with_terminators": 258,
+  "documentation_revision": "R1 clarifies missing observation-law mapping without asserting laws cannot match",
+  "execution_revision": "R2 uses the documented common foreign extent and checks both Core and ABI length refusals",
+  "expected_native_counts": {
+    "entered": 1847,
+    "positive": 1812,
+    "refusals": 35,
+    "returned": 1847
+  },
+  "expected_reference_counts": {
+    "RNE_success_boundaries": 45,
+    "alias_refusal_packets": 1,
+    "domain_or_extent_refusals": 28,
+    "new_observations": 0,
+    "nonalias_refusal_packets": 34,
+    "owner_adoptions": 0,
+    "parameter_domain_endpoint_prefixes": 62,
+    "positive_cases": 1812,
+    "saved_candidate_and_baseline_prefixes": 1705,
+    "training_fits": 0,
+    "unit_action_refusals": 6
+  },
+  "hia_functions": [
+    "f0",
+    "act_validate"
+  ],
+  "inputs": {
+    "DRIVER_DERIVATION_R0.patch": {
+      "bytes": 11277,
+      "sha256": "4703591d8c788b263a9042d969585d6dce7251541accbf882d56fdc84072688b"
+    },
+    "FROZEN_LEARNING_INPUTS_R0.json": {
+      "bytes": 104470,
+      "sha256": "38444e4c3091987117b7acd183ad3cdda165d92ecbffcc291f2d834d58105a55"
+    },
+    "SOURCE_CONSTRUCTION_R0.json": {
+      "bytes": 67554,
+      "sha256": "05e78cfc7542087b738ca342bbce2188214298a72313bfd83244a6c544517bf5"
+    },
+    "SPEC_AND_PROOF_R0_ZH.md": {
+      "bytes": 6439,
+      "sha256": "3250ae5fd9c32058e160dd7195232704cd78fa21a775eeb44877fd26fdcc6d73"
+    },
+    "generate_hia.py": {
+      "bytes": 6590,
+      "sha256": "47b32a8e044d6ccdc4ae8ca8aa8774c1a76639fd6bbcc37b41260d29ad8159d4"
+    },
+    "hazard_q16_action.hepta": {
+      "bytes": 12943,
+      "sha256": "69111389f8aaf09a53dab9ef35872a7aea3d1700ddf0e7ab6b39edb232f4ec27"
+    },
+    "qualification_cases.py": {
+      "bytes": 4663,
+      "sha256": "a35dbaf1f575c4b20df34191ea4705bf8d92797974329f35d0820a218c3c887d"
+    },
+    "qualify_once.py": {
+      "bytes": 20888,
+      "sha256": "ec0a6e4ebb43aee19eb26375754b661c9fe377ef3364afd570fdcad13615fd95"
+    },
+    "reference.py": {
+      "bytes": 3925,
+      "sha256": "06c78f238be4d46a31612c9908a00b3c1c12d03912b92d88d97bdcad180d610d"
+    },
+    "source_builder.py": {
+      "bytes": 5579,
+      "sha256": "8515ac9a9fc005288499aa02856c053844db219c950900931210674d63690c3f"
+    }
+  },
+  "limits": {
+    "CPU_soft_hard_per_process": [
+      180,
+      190
+    ],
+    "address_space_bytes": 1073741824,
+    "automatic_retries": 0,
+    "closed_zip_bytes": 33554432,
+    "main_wall_seconds": 240,
+    "outer_seconds": 300,
+    "raw_output_bytes": 16777216,
+    "raw_output_files": 11400
+  },
+  "official_interface_inputs": {
+    "hia_agent_assembly.py": {
+      "bytes": 15306,
+      "sha256": "629e7699588becbb290f50e300d89bc480a900d3ae22889ec66fec8458736790"
+    },
+    "hia_native_byte_abi.py": {
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+    },
+    "hia_opcodes.py": {
+      "bytes": 21931,
+      "sha256": "529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f"
+    },
+    "hia_program.py": {
+      "bytes": 45270,
+      "sha256": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"
+    },
+    "hia_program_native.py": {
+      "bytes": 53423,
+      "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"
+    }
+  },
+  "schema": "hepta.q16-action.qualification.r0",
+  "scope": "Bounded causal Q16 action arithmetic on saved candidates and fixed boundaries; no new samples, fits, evidence gates, adoption or real-task benefit.",
+  "status": "frozen_not_executed",
+  "theory": {
+    "absolute_rounding_error_bound": "2^-17",
+    "action_scale": 65536,
+    "causal_prefix_lengths": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "common_foreign_extent_for_all_loans": 576,
+    "complete_law_normalization_required": true,
+    "max_scaled_numerator_strictly_less_than": 8106479329266892800,
+    "unit_actions_are_refused_without_mutation": true,
+    "universal_Core_to_machine_refinement_proved": false
+  },
+  "toolchain": {
+    "actual_environment": "Original observed compiler/stdlib/bytecode inventories reused as exact before/after guards; current match is required at execution.",
+    "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "core_schema": "hepta.hia.program.v9",
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        576
+      ]
+    ],
+    "machine_exports": [
+      "f0"
+    ],
+    "native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "repository": "TrillionniumFoundation/Hepta",
+    "required_full_checkout_guard": "The separately frozen outer must materialize and hash the entire immutable source/dependency closure before candidate imports. The five interface pins below alone are not a complete toolchain guard.",
+    "target": "Linux x86_64 LP64 little-endian"
+  }
+}

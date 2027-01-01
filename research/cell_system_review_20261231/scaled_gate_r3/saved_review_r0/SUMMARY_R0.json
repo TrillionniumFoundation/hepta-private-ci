@@ -1,0 +1,181 @@
+{
+  "all_complete_call_buffers_verified": 160,
+  "archive_members": {
+    "learning": 499,
+    "outer": 33,
+    "primary": 972
+  },
+  "checks": {
+    "categories": {
+      "archive": 1520,
+      "buffer": 1090,
+      "byte_identity": 1720,
+      "call_receipt": 450,
+      "compiled_identity": 5,
+      "complete_output": 130,
+      "completion": 1,
+      "dag": 179269,
+      "exact_gate": 96,
+      "exact_original_product": 384,
+      "exact_rne_node": 46173,
+      "input_domain": 910,
+      "input_file": 35,
+      "learning_binding": 584,
+      "native_implies_exact": 96,
+      "original_controls": 9,
+      "record_identity": 8,
+      "reference_binding": 1690,
+      "refusal": 61,
+      "rne": 138519,
+      "source_identity": 3,
+      "terminal": 12
+    },
+    "failed": 0,
+    "total": 372765
+  },
+  "dag_totals": {
+    "NoUpdate": 3,
+    "divisions": 3227,
+    "multiplications": 42946,
+    "nodes": 46173
+  },
+  "exact_original_integer_files_verified": 192,
+  "families": {
+    "half": {
+      "cases": 32,
+      "exact_accept": 0,
+      "false_reject": 0,
+      "native_accept": 0
+    },
+    "quarter": {
+      "cases": 32,
+      "exact_accept": 16,
+      "false_reject": 0,
+      "native_accept": 16
+    },
+    "three_quarters": {
+      "cases": 32,
+      "exact_accept": 16,
+      "false_reject": 0,
+      "native_accept": 16
+    }
+  },
+  "independent_result": {
+    "bytes": 152720,
+    "sha256": "3c9d6b9668d68a8058670c13df8f8d1839b7acd42f637d6f2a6c502c4d690ad1"
+  },
+  "limitations": [
+    "Saved executions and their exact arithmetic are checked; no whole-language or backend proof.",
+    "The scoped integer DAG review is not a new candidate execution or new statistical trial.",
+    "Original learning negative results and unchanged classification policy are not changed.",
+    "Provider success is corroborated by its separate original control receipt; no marker is treated as a process exit.",
+    "The actual 96 statistical decisions are checked; universal e-value validity depends on the stated sampling/model assumptions."
+  ],
+  "native_accept_implies_original_exact_gate_all": true,
+  "original_call_counts": {
+    "positive": 130,
+    "refusal": 30,
+    "total": 160
+  },
+  "original_compiler_counters": {
+    "assemble_program_entered": 1,
+    "assemble_program_returned": 1,
+    "compile_program_machine_entered": 1,
+    "compile_program_machine_returned": 1,
+    "emit_program_machine_entered": 2,
+    "emit_program_machine_returned": 2,
+    "verify_program_entered": 5,
+    "verify_program_returned": 5
+  },
+  "original_controls_verified": {
+    "actual_execution_entry_sha256": "e128372e7d7d06809f4b831aa6f85f4ddd432e324dcbcf7fe2fe22de8ea18cbd",
+    "controller_exit_code": 0,
+    "original_streams_complete": true,
+    "original_submit_attempts": 1,
+    "provider_exit_code": 0,
+    "provider_process_group_alive": false,
+    "provider_stopped": true
+  },
+  "original_r3_archive": {
+    "bytes": 2608064,
+    "members": 33,
+    "sha256": "f29ed82df88a343ff6d6bcd08725818f3c1eec4aa1faec8f76944ae7a116280d"
+  },
+  "original_saved_outer": {
+    "child_elapsed_seconds": 21.11569583499977,
+    "child_returncode": 0,
+    "children_CPU_seconds_cumulative": 12.292242,
+    "group_observed_empty": true,
+    "leader_reaped": true,
+    "parent_CPU_seconds_cumulative": 2.161307654,
+    "provider_terminal_check": "separate original control receipt verified",
+    "wall_through_archive_readback_seconds": 21.979135679000137
+  },
+  "positive_complete_payload_bytes_verified": 6015360,
+  "reader_actual_terminal": {
+    "accepted": true,
+    "actual_child_exit": 0,
+    "closed_hash_readback": true,
+    "failure_present": false,
+    "source_and_protocol_unchanged": true,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1018,
+      "sha256": "5e3844be6659fc9eb0044b2e5e62430f0db4c7eb14f082f7a030a08dd173e188"
+    },
+    "timeout": false,
+    "wall_through_output_readback_seconds": 5.232537411000521
+  },
+  "reader_resources_before_result": {
+    "max_rss_kib": 63628,
+    "process_CPU_seconds": 4.949715064,
+    "wall_seconds": 4.98149418799585
+  },
+  "retained_original_failures": [
+    {
+      "compiler_calls": {
+        "assemble": 1,
+        "emit": 1,
+        "verify": 4
+      },
+      "native_calls": 0,
+      "original_child_exit": 1,
+      "original_outer_exit_candidate": 1,
+      "raw_archive": {
+        "bytes": 2251309,
+        "members": 37,
+        "sha256": "c1bdce4936621d43912c3c6daa8d7e5eba5523853a2aad471006ea4c1c47dcfe"
+      },
+      "reason": "Driver required only f0; the official emitter also exported seven fixed scalar entrypoints.",
+      "revision": "R1"
+    },
+    {
+      "compiler_calls": 0,
+      "native_calls": 0,
+      "original_child_exit": null,
+      "original_outer_exit_candidate": 1,
+      "raw_archive": {
+        "bytes": 1577803,
+        "members": 23,
+        "sha256": "055b9576957d6e02570d6455e4553c94b8d35527b6d63e73a6b084748b38b478"
+      },
+      "reason": "Outer retained an old exact protocol SHA and rejected before the child started.",
+      "revision": "R2"
+    }
+  ],
+  "saved_learning_cases": 96,
+  "schema": "scaled-gate.saved-independent-review.r0",
+  "scope": {
+    "candidate_or_reference_imports": 0,
+    "compiler_calls": 0,
+    "native_calls": 0,
+    "new_fits": 0,
+    "new_samples": 0,
+    "owner_adoptions": 0,
+    "purpose": "independent saved-byte and integer arithmetic inspection"
+  },
+  "status": "passed_saved_byte_review"
+}

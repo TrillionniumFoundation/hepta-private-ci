@@ -1,0 +1,48 @@
+--- evaluate_q16_value_bridge.py
++++ evaluate_q16_value_bridge_r1.py
+@@ -8,7 +8,7 @@
+ def sha(b): return hashlib.sha256(b).hexdigest()
+ def enc(x): return (json.dumps(x,sort_keys=True,indent=2)+'\n').encode()
+ def frac(x): return [str(x.numerator),str(x.denominator)]
+-protocol=json.loads((P/'Q16_VALUE_PROTOCOL_R0.json').read_bytes())
++protocol=json.loads((P/'Q16_VALUE_PROTOCOL_R1.json').read_bytes())
+ for name,pin in protocol['sources'].items():
+     b=(P/name).read_bytes(); assert len(b)==pin['bytes'] and sha(b)==pin['sha256']
+ sys.path.insert(0,str(P))
+@@ -19,7 +19,7 @@
+ fees=[F(*x) for x in protocol['fees']]
+ assert fees==[F(0),F(1,10000),F(1,2000),F(1,1000),F(1,200)]
+ words=sorted({BASE}|{r['shrink_word'] for r in frozen['records']})
+-assert len(frozen['records'])==96 and len(words)==54
++assert len(frozen['records'])==96 and len(words)==55
+ actions={};maximum_error=F(0);minimum_margin=None
+ for word in words:
+     for depth in range(5):
+@@ -34,7 +34,7 @@
+             actions[key]={'word':word,'depth':depth,'prefix':prefix,
+                 'exact':frac(result['exact_action']),'quantized':frac(result['quantized_action']),
+                 'error':frac(error),'output_hex':result['output'].hex(),'work_hex':result['work'].hex()}
+-assert len(actions)==1674
++assert len(actions)==1705
+ def action(word,depth,prefix,kind):
+     return F(*map(int,actions[f'{word}:{depth}:{prefix}'][kind]))
+ def masses(word): return [(Q-word)*u+word*v for u,v in catalog]
+@@ -118,15 +118,15 @@
+             'all_lower_signs_preserved':all(r['exact_lower_sign_preserved'] for r in rs),
+             'minimum_lower_q128':str(min(int(r['minimum_lower_q128']) for r in rs)),
+             'maximum_lower_q128':str(max(int(r['minimum_lower_q128']) for r in rs))})
+-result={'schema':'hepta.value-bridge.q16-diagnostic.r0','records':records,'summary':summary,
++result={'schema':'hepta.value-bridge.q16-diagnostic.r1','records':records,'summary':summary,
+     'all_causal_actions':len(actions),'unique_policy_fee_paths':len(paths),
+     'maximum_exact_action_error':frac(maximum_error),'minimum_quantized_unit_margin':frac(minimum_margin),
+     'exact_zero_fee_path_identities':exact_identities,'new_samples':0,'new_fits':0,
+     'new_statistical_gates':0,'HIA_calls':0,'owner_adoptions':0,
+     'scope':'exact Q16 diagnostic conditional on hypothetical risk domains; no new evidence gates or owner use',
+-    'protocol_sha256':sha((P/'Q16_VALUE_PROTOCOL_R0.json').read_bytes()),
++    'protocol_sha256':sha((P/'Q16_VALUE_PROTOCOL_R1.json').read_bytes()),
+     'elapsed_seconds':time.monotonic()-START}
+-out=P/'Q16_VALUE_DIAGNOSTIC_R0';out.mkdir(mode=0o700);total=0
++out=P/'Q16_VALUE_DIAGNOSTIC_R1';out.mkdir(mode=0o700);total=0
+ for name,obj in [('RESULT.json',result),('ACTIONS.json',actions),('ALL_PATHS.json',paths)]:
+     b=enc(obj);total+=len(b);assert total<=16*1024**2
+     with (out/name).open('xb') as f:f.write(b)
