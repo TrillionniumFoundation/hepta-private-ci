@@ -70,6 +70,9 @@ CURRENT_INPUTS = [
   "hia/tests/fixtures/memory_projection_digest_memo_report_v1.json",
   "hia/ordered_stable_sort.py",
   "hia/knowledge_support_normalize.hepta",
+  "hia/memory_projection_digest_fast_row.py",
+  "hia/memory_projection_digest_fast_row_reference.py",
+  "hia/tests/test_memory_projection_digest_fast_row_source.py",
 ]
 
 
@@ -251,6 +254,17 @@ def main():
             "canonical_190_independent_qualification_required": True,
             "stdout": identity(directory / "composition-admission.stdout.log"),
             "stderr": identity(directory / "composition-admission.stderr.log"),
+        }
+        fast_row_check = run_logged(
+            [sys.executable, "-I", "-B", str(HERE / "test_memory_projection_digest_fast_row_source.py")],
+            directory, "complete-row-source-admission", 60)
+        assert fast_row_check.returncode == 0, fast_row_check.stderr[-4096:]
+        fast_row_counts = re.findall(rb"Ran ([0-9]+) tests? in ", fast_row_check.stderr)
+        assert fast_row_counts == [b"8"] and b"OK" in fast_row_check.stderr
+        report["complete_row_source_admission"] = {
+            "tests": 8, "native_calls": 0, "original_qualification_transferred": False,
+            "stdout": identity(directory / "complete-row-source-admission.stdout.log"),
+            "stderr": identity(directory / "complete-row-source-admission.stderr.log"),
         }
         raw_module = corpus_module()
         plan = raw_module.census()

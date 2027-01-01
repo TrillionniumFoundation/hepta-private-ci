@@ -405,6 +405,130 @@ def changed(p, **updates):
     return p | updates
 
 
+# Complete-row fast path. Failure to prove a whole row returns to the original
+# streaming parser without changing its error order or any mutable byte.
+FAST_ROW_FIELDS = {
+    1: ("text", "number", "text", "text", "text", "text"),
+    2: ("text", "text", "text", "text", "number", "optional",
+        "text", "number", "text", "number"),
+    3: ("text", "text", "text", "text", "text", "number",
+        "optional", "text", "number", "text", "number"),
+}
+FAST_PROBE_FIELDS = [
+    ("source", "readbuf"), ("position", "usize"), ("start", "usize"),
+    ("total", "u64"), ("none", "u64"),
+]
+FAST_COMMIT_FIELDS = [
+    ("source", "readbuf"), ("work", "mutbuf"), ("position", "usize"),
+]
+
+
+def fast_probe_values(p):
+    return [p[name] for name, _ in FAST_PROBE_FIELDS]
+
+
+def fast_commit_values(p):
+    return [p[name] for name, _ in FAST_COMMIT_FIELDS]
+
+
+def fast_row_probe(phase):
+    f = Function(f"projection_fast_row_probe_{phase}", [
+        ("source", "readbuf"), ("start", "usize"), ("total", "u64"),
+    ], "u64", ["read", "trap"])
+    p = f.params | {"position": f.params["start"], "none": c(f, 0)}
+    f.jump("field_0", fast_probe_values(p))
+    schema = FAST_ROW_FIELDS[phase]
+    for index, kind in enumerate(schema):
+        name, following = f"field_{index}", f"field_{index + 1}"
+        p = f.block(name, FAST_PROBE_FIELDS)
+        left = sub(f, f.op("usize", "buffer.len", [p["source"]]), p["position"])
+        need = 1 if kind == "optional" else 8
+        f.branch(compare(f, "ge", left, c(f, need, "usize")),
+                 name + "_read", fast_probe_values(p), "slow", [])
+        p = f.block(name + "_read", FAST_PROBE_FIELDS)
+        if kind == "text":
+            length = f.op("u64", "buffer.load.u64.le", [p["source"], p["position"]])
+            p = changed(p, position=add(f, p["position"], c(f, 8, "usize")))
+            left = cast(f, sub(f, f.op("usize", "buffer.len", [p["source"]]), p["position"]), "u64")
+            f.branch(compare(f, "le", length, left), name + "_text",
+                     fast_probe_values(p) + [length], "slow", [])
+            p = f.block(name + "_text", FAST_PROBE_FIELDS + [("length", "u64")])
+            p = changed(p, position=add(f, p["position"], cast(f, p["length"], "usize")))
+            f.jump(following, fast_probe_values(p))
+        elif kind == "number":
+            f.jump(following, fast_probe_values(changed(
+                p, position=add(f, p["position"], c(f, 8, "usize")))))
+        else:
+            tag = f.op("u8", "buffer.load", [p["source"], p["position"]])
+            p = changed(p, position=add(f, p["position"], c(f, 1, "usize")))
+            f.branch(eq(f, tag, 0), following,
+                     fast_probe_values(changed(p, none=c(f, 1))),
+                     name + "_some", fast_probe_values(p) + [tag])
+            p = f.block(name + "_some", FAST_PROBE_FIELDS + [("tag", "u8")])
+            left = sub(f, f.op("usize", "buffer.len", [p["source"]]), p["position"])
+            valid = both(f, eq(f, p["tag"], 1),
+                         compare(f, "ge", left, c(f, 8, "usize")))
+            f.branch(valid, following,
+                     fast_probe_values(changed(p, position=add(f, p["position"], c(f, 8, "usize")))),
+                     "slow", [])
+    p = f.block(f"field_{len(schema)}", FAST_PROBE_FIELDS)
+    extra = c(f, 8) if phase == 1 else select(f, eq(f, p["none"], 1), c(f, 39), c(f, 31))
+    canonical = add(f, cast(f, sub(f, p["position"], p["start"]), "u64"), extra)
+    room = compare(f, "le", p["total"], sub(f, c(f, MAX_SHA_BYTES), canonical))
+    encoded = f.op("u64", "bit.or", [
+        f.op("u64", "int.shl.checked", [cast(f, p["position"], "u64"), c(f, 1)]), p["none"],
+    ])
+    f.branch(room, "yes", [encoded], "slow", [])
+    p = f.block("yes", [("encoded", "u64")])
+    f.ret(p["encoded"])
+    f.block("slow", [])
+    f.ret(c(f, 0))
+    return f
+
+
+def fast_row_commit(phase, memo=False):
+    suffix = "_cached" if memo else ""
+    f = Function(f"projection_fast_row_commit_{phase}{suffix}",
+                 FAST_COMMIT_FIELDS, None, ["read", "write", "trap"])
+    p = f.params
+    f.jump("field_0", fast_commit_values(p))
+    append = "memo_append_u64_be" if memo else "projection_append_u64_be"
+    absorb = "memo_absorb_bytes" if memo else "projection_absorb_bytes"
+    frame = "frame_number_cached" if memo else "frame_number"
+    schema = FAST_ROW_FIELDS[phase]
+    for index, kind in enumerate(schema):
+        name, following = f"field_{index}", f"field_{index + 1}"
+        p = f.block(name, FAST_COMMIT_FIELDS)
+        if kind == "text":
+            length = f.op("u64", "buffer.load.u64.le", [p["source"], p["position"]])
+            position = add(f, p["position"], c(f, 8, "usize"))
+            f.call(None, append, [p["work"], length])
+            count = cast(f, length, "usize")
+            f.call(None, absorb, [p["source"], p["work"], position, count])
+            f.jump(following, fast_commit_values(changed(p, position=add(f, position, count))))
+        elif kind == "number":
+            number = f.op("u64", "buffer.load.u64.le", [p["source"], p["position"]])
+            f.call(None, frame, [p["work"], number])
+            f.jump(following, fast_commit_values(changed(
+                p, position=add(f, p["position"], c(f, 8, "usize")))))
+        else:
+            tag = f.op("u8", "buffer.load", [p["source"], p["position"]])
+            p = changed(p, position=add(f, p["position"], c(f, 1, "usize")))
+            f.branch(eq(f, tag, 0), name + "_none", fast_commit_values(p),
+                     name + "_some", fast_commit_values(p))
+            p = f.block(name + "_none", FAST_COMMIT_FIELDS)
+            f.call(None, frame, [p["work"], c(f, 1 << 63)])
+            f.jump(following, fast_commit_values(p))
+            p = f.block(name + "_some", FAST_COMMIT_FIELDS)
+            number = f.op("u64", "buffer.load.u64.le", [p["source"], p["position"]])
+            f.call(None, frame, [p["work"], number])
+            f.jump(following, fast_commit_values(changed(
+                p, position=add(f, p["position"], c(f, 8, "usize")))))
+    f.block(f"field_{len(schema)}", FAST_COMMIT_FIELDS)
+    f.ret()
+    return f
+
+
 def parser(memo=False):
     f = Function("projection_chunk_cached" if memo else "projection_chunk", [
         ("source", "readbuf"), ("work", "mutbuf"), ("commit", "bool"),
@@ -419,7 +543,45 @@ def parser(memo=False):
     f.jump("scan", values(p))
 
     p = f.block("scan", PARSER_FIELDS)
-    f.branch(compare(f, "lt", p["position"], p["end"]), "body", values(p), "finish", values(p))
+    f.branch(compare(f, "lt", p["position"], p["end"]), "maybe_fast_row", values(p), "finish", values(p))
+    p = f.block("maybe_fast_row", PARSER_FIELDS)
+    ready = both(f, compare(f, "ge", p["phase"], c(f, 1)),
+                 compare(f, "le", p["phase"], c(f, 3)), eq(f, p["field"], 0),
+                 eq(f, p["stage"], 0), eq(f, p["have"], 0),
+                 eq(f, p["remaining"], 0), eq(f, p["accum"], 0))
+    f.branch(ready, "fast_dispatch", values(p), "body", values(p))
+    p = f.block("fast_dispatch", PARSER_FIELDS)
+    f.branch(eq(f, p["phase"], 1), "fast_probe_1", values(p), "fast_output", values(p))
+    p = f.block("fast_output", PARSER_FIELDS)
+    f.branch(eq(f, p["phase"], 2), "fast_probe_2", values(p), "fast_probe_3", values(p))
+    for phase in (1, 2, 3):
+        p = f.block(f"fast_probe_{phase}", PARSER_FIELDS)
+        encoded = f.call("u64", f"projection_fast_row_probe_{phase}",
+                         [p["source"], p["position"], p["total"]])
+        f.branch(compare(f, "gt", encoded, c(f, 0)), "fast_valid",
+                 values(p) + [encoded], "body", values(p))
+    fields = PARSER_FIELDS + [("encoded", "u64")]
+    p = f.block("fast_valid", fields)
+    f.branch(p["commit"], "fast_commit_dispatch", values(p) + [p["encoded"]],
+             "fast_after", values(p) + [p["encoded"]])
+    p = f.block("fast_commit_dispatch", fields)
+    f.branch(eq(f, p["phase"], 1), "fast_commit_1", values(p) + [p["encoded"]],
+             "fast_commit_output", values(p) + [p["encoded"]])
+    p = f.block("fast_commit_output", fields)
+    f.branch(eq(f, p["phase"], 2), "fast_commit_2", values(p) + [p["encoded"]],
+             "fast_commit_3", values(p) + [p["encoded"]])
+    for phase in (1, 2, 3):
+        p = f.block(f"fast_commit_{phase}", fields)
+        f.call(None, f"projection_fast_row_commit_{phase}" + ("_cached" if memo else ""),
+               [p["source"], p["work"], p["position"]])
+        f.jump("fast_after", values(p) + [p["encoded"]])
+    p = f.block("fast_after", fields)
+    position = cast(f, f.op("u64", "int.shr.checked", [p["encoded"], c(f, 1)]), "usize")
+    none = f.op("u64", "bit.and", [p["encoded"], c(f, 1)])
+    extra = select(f, eq(f, p["phase"], 1), c(f, 8),
+                   select(f, eq(f, none, 1), c(f, 39), c(f, 31)))
+    total = add(f, p["total"], add(f, cast(f, sub(f, position, p["position"]), "u64"), extra))
+    f.jump("next_row", values(changed(p, position=position, total=total)))
     p = f.block("body", PARSER_FIELDS)
     f.branch(eq(f, p["phase"], 4), "invalid", [], "choose_stage", values(p))
     p = f.block("choose_stage", PARSER_FIELDS)
@@ -702,7 +864,9 @@ def generate(source):
     spec.loader.exec_module(memo)
     functions = [*memo.emit(SimpleNamespace(**globals())), entry(), field_kind(), state_valid(),
                  begin_projection(), frame_number(), reply(), parser(), *stream_helpers(),
-                 entry(memo), begin_projection(True), frame_number(True), parser(True)]
+                 entry(memo), begin_projection(True), frame_number(True), parser(True),
+                 *(fast_row_probe(phase) for phase in (1, 2, 3)),
+                 *(fast_row_commit(phase, cached) for cached in (False, True) for phase in (1, 2, 3))]
     signatures = {f.name: (tuple(v.kind for v in f.params.values()), f.result) for f in functions}
     for name, body in helpers.items():
         declaration = re.match(r"fn \w+\((.*?)\) -> \((.*?)\) effects", body)

@@ -26,6 +26,9 @@ def module_at(name, path):
 
 
 def parts(raw):
+    if hashlib.sha256(raw).hexdigest() != "518a9fba052c4da847f62044b5419bd849ad42211b2bdee5a48bbb7b175b267a":
+        inverse = module_at("memo_complete_row_source_inverse", ROOT / "hia/memory_projection_digest_fast_row.py")
+        raw = inverse.recover(ROOT, raw)
     matches = list(re.finditer(rb"(?m)^fn ([a-zA-Z0-9_]+)\(", raw))
     return {m.group(1).decode(): raw[m.start():matches[i + 1].start() if i + 1 < len(matches) else len(raw)]
             for i, m in enumerate(matches)}
