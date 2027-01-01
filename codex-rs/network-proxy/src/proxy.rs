@@ -1,5 +1,9 @@
 mod execution_scope;
 
+#[cfg(test)]
+#[path = "proxy_handle_lifecycle_tests.rs"]
+mod handle_lifecycle_tests;
+
 use crate::attribution::PROXY_ATTRIBUTION_TOKEN_ENV_KEY;
 use crate::config;
 use crate::credential_broker::BROKERED_CREDENTIALS_ENV_KEY;
@@ -1511,17 +1515,22 @@ impl NetworkProxyHandle {
     }
 
     pub async fn wait(mut self) -> Result<()> {
-        let http_task = self.http_task.take().context("missing http proxy task")?;
-        let socks_task = self.socks_task.take();
-        let http_result = http_task.await;
-        let socks_result = match socks_task {
+        // Keep ownership in self so cancellation still reaches this handle's Drop cleanup.
+        let http_result = self
+            .http_task
+            .as_mut()
+            .context("missing http proxy task")?
+            .await;
+        drop(self.http_task.take());
+        let socks_result = match self.socks_task.as_mut() {
             Some(task) => Some(task.await),
             None => None,
         };
+        drop(self.socks_task.take());
         #[cfg(target_os = "windows")]
         self.deactivate_windows_route();
-        self.completed = true;
         abort_environment_proxies(self.environment_proxies.clone()).await;
+        self.completed = true;
         http_result??;
         if let Some(socks_result) = socks_result {
             socks_result??;
@@ -1550,6 +1559,10 @@ async fn abort_tasks(
     http_task: Option<JoinHandle<Result<()>>>,
     socks_task: Option<JoinHandle<Result<()>>>,
 ) {
+    // Request cancellation of both listeners before the first join can suspend.
+    for task in http_task.iter().chain(socks_task.iter()) {
+        task.abort();
+    }
     abort_task(http_task).await;
     abort_task(socks_task).await;
 }
@@ -1563,6 +1576,23 @@ async fn abort_environment_proxies(
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         guard.drain().map(|(_, proxy)| proxy).collect::<Vec<_>>()
     };
+    // Once drained, the map cannot recover these tasks if this future is dropped.
+    // Abort the complete drained set before awaiting any one listener.
+    for proxy in &proxies {
+        match &proxy.runtime {
+            EnvironmentProxyRuntime::ListenerTasks {
+                http_task,
+                socks_task,
+            } => {
+                http_task.abort();
+                if let Some(task) = socks_task {
+                    task.abort();
+                }
+            }
+            #[cfg(target_os = "windows")]
+            EnvironmentProxyRuntime::SharedIngress { .. } => {}
+        }
+    }
     for proxy in proxies {
         match proxy.runtime {
             EnvironmentProxyRuntime::ListenerTasks {
