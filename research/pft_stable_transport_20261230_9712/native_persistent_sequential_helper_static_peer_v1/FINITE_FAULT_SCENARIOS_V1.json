@@ -1,0 +1,175 @@
+{
+  "schema": "pft.native-sequential-finite-static-fault-review.v1",
+  "status": "STATIC_ONLY_NOT_EXECUTED",
+  "source_tree": "3ed4baa90602e03ef5047a4744c5e6acaf1e46d1",
+  "cases": [
+    {
+      "id": "F01",
+      "scenario": "ready前或第88条之前helper退出",
+      "source_path": "owner.receive; helper.read_exact_pipe",
+      "indicative_guards": [
+        "OUTPUT_EOF_BEFORE_FRAME",
+        "INPUT_EOF_MID_FRAME"
+      ],
+      "static_consequence": "未完成protocol；此前ACK保持provisional；终态按真实wait4分类",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F02",
+      "scenario": "frame头或payload部分到达、零长度或超cap",
+      "source_path": "owner.receive; helper.receive",
+      "indicative_guards": [
+        "REPLY_FRAME_CAP",
+        "INPUT_FRAME_CAP",
+        "PIPE_DEADLINE"
+      ],
+      "static_consequence": "拒绝或等到当前deadline；无frame补发",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F03",
+      "scenario": "session/generation/ordinal/type/canonical不匹配",
+      "source_path": "wire.decode_payload; validate_query; validate_reply",
+      "indicative_guards": [
+        "WIRE_ENVELOPE",
+        "WIRE_FIELDS",
+        "QUERY_BINDING"
+      ],
+      "static_consequence": "拒绝整批；不将错误索引转作下一条结果",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F04",
+      "scenario": "ready/reply后或final后出现额外stdout",
+      "source_path": "owner main; PipeOwner.await_exit",
+      "indicative_guards": [
+        "UNSOLICITED_READY_OUTPUT",
+        "UNSOLICITED_REPLY_OUTPUT",
+        "TRAILING_HELPER_OUTPUT"
+      ],
+      "static_consequence": "完整transcript必须恰好规定frame；残余或错位不可接受",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F05",
+      "scenario": "u64高32位、Core错误或非法输入sentinel",
+      "source_path": "wire.check_u64; validate_reply",
+      "indicative_guards": [
+        "NATIVE_ABI_HIGH_WORD",
+        "NATIVE_CORE_ERROR",
+        "SAVED_FULL_U32_MISMATCH"
+      ],
+      "static_consequence": "完整u64先验；不能截断成0..12",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F06",
+      "scenario": "readbuf映射关闭声明、原字节或stat改变",
+      "source_path": "helper.mapped_call; owner current/postexit snapshots",
+      "indicative_guards": [
+        "REPLY_READBUF",
+        "SNAPSHOT_CHANGED_WHILE_ALIVE",
+        "SNAPSHOT_POSTEXIT_CHANGED"
+      ],
+      "static_consequence": "拒绝；保存实际异常文件和已有记录",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F07",
+      "scenario": "88个ACK后final缺失或final字段不完整",
+      "source_path": "wire.validate_final; owner.finish_and_terminal",
+      "indicative_guards": [
+        "OUTPUT_EOF_BEFORE_FRAME",
+        "PIPE_DEADLINE"
+      ],
+      "static_consequence": "所有ACK仍不接受",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F08",
+      "scenario": "normal final后非零exit、stderr非空或无双EOF",
+      "source_path": "PipeOwner.await_exit; owner terminal gates",
+      "indicative_guards": [
+        "HELPER_EXIT_NONZERO",
+        "HELPER_STDERR_NONEMPTY",
+        "LATE_TERMINAL"
+      ],
+      "static_consequence": "已知失败与UNKNOWN分开；均不接受",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F09",
+      "scenario": "Popen尝试无句柄或PipeOwner部分构造失败",
+      "source_path": "owned.cleanup; owner finally",
+      "indicative_guards": [
+        "terminal_unknown"
+      ],
+      "static_consequence": "不启动替代helper；no-handle即使无可见子进程仍UNKNOWN",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F10",
+      "scenario": "query/finish/main/outer硬截止",
+      "source_path": "phase deadlines; owner.deadline_handler",
+      "indicative_guards": [
+        "QUERY_VALIDATION_DEADLINE",
+        "FINAL_VALIDATION_MAIN_DEADLINE",
+        "OWNER_MAIN_WALL_LIMIT"
+      ],
+      "static_consequence": "第一次alarm异常进入收尾；第二次exit124允许无完整回执",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F11",
+      "scenario": "流cap/文件错误/源漂移/inventory失败",
+      "source_path": "Sink; source after; inventory; final complete",
+      "indicative_guards": [
+        "RAW_CAPTURE_ALREADY_INCOMPLETE",
+        "SOURCE_AFTER_CHANGED",
+        "INVENTORY_CHANGED"
+      ],
+      "static_consequence": "仅实际保留前缀或部分清单，complete门不得成立",
+      "executed": false,
+      "accepted_batch_allowed": false
+    },
+    {
+      "id": "F12",
+      "scenario": "OWNER_RESULT或stdout最终写入失败",
+      "source_path": "owner final_receipt_or_stdout; external admission",
+      "indicative_guards": [
+        "final_receipt_or_stdout"
+      ],
+      "static_consequence": "内部先编码accepted字段不能替代外部exit0及完整原字节；拒绝整批",
+      "executed": false,
+      "accepted_batch_allowed": false
+    }
+  ],
+  "case_count": 12,
+  "producer_imports": 0,
+  "helper_processes": 0,
+  "native_calls": 0,
+  "controls_calls": 0,
+  "not_a_new_execution_authorization": true,
+  "external_requirements": [
+    "Root authorization for any later workload",
+    "owner authoritative terminal exit0",
+    "full final receipt and stdout bytes retained and consistent",
+    "no acceptance from provisional ACK or stale partial file"
+  ],
+  "preservation_limits": [
+    "stream cap retains only bounded prefixes and overflow observations",
+    "hard process exit may leave no final receipt",
+    "inventory partial remains explicitly incomplete"
+  ],
+  "no_automatic_replay": true
+}

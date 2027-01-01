@@ -14,7 +14,7 @@
 
 ## 进行中：逐条到达请求的持久原生helper
 
-[已冻结并全文审阅的实现](../native_persistent_sequential_helper_prepared_v1/README.md)保持一个helper和一个未完成请求，逐条保留原始帧及两份readbuf。各次回复一直处于临时状态，父进程仅在真实wait4成功、176个完整退出后快照一致、源/输入/运行时身份一致及完整留存后接受整批结果。该版本正在执行源码部署及16组纯协议控制；此处尚未宣告88次持久原生调用成功。
+[已冻结并全文审阅的实现](../native_persistent_sequential_helper_prepared_v1/README.md)保持一个helper和一个未完成请求，逐条保留原始帧及两份readbuf。各次回复一直处于临时状态，父进程仅在真实wait4成功、176个完整退出后快照一致、源/输入/运行时身份一致及完整留存后接受整批结果。源码部署、AST和16组纯协议控制已通过；随后唯一首轮真实执行在第1条query发送前触发SEND_DEADLINE，整批接受0条。READY已完成，0条query完整写入、0个reply，子进程已清理并取得终态。原始日志完整持久化。源码把两份snapshot、pending及stdin的持久化开销纳入1秒query截止；当前继续分离准备、通信与验证的计时范围，并保持115秒全局上限。[首次实际失败与修复方向](../native_persistent_sequential_actual_v1/FIRST_LIVE_RESULT_ZH.md)。
 
 新准备修正了原设计的CPU硬限额继承冲突，并给owner增加115秒主截止和5秒后硬退出边界。此前设计、逐条/批量实际运行、原339件Hepta源和ELF/body均保留。当前仍未实现生产Runtime generation lease与adoption，后续须接入真实body和逐步产生的hidden。
 
@@ -93,6 +93,6 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 私有原始数据、动作/收益记录及相关Cell推导仅在[hepta-papers的研究分支](https://github.com/TrillionniumFoundation/hepta-papers/tree/journal/jmlr/research/ndu_net_utility_repair_971240_v1)保全，不复制到公开仓库。固定射线头的实际零增益、可观察单Cell诊断与后续完整Actor验收按独立版本记录，条件证明不代替实际新策略净效用。
 
-私有207路由候选及其独立原件审阅已经完成，当前继续物化并验证296/300路由联合编辑；每个新候选都须完成原生前向、完整策略分布与净效用验收。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper已进入已审源码的远程部署及协议控制；真实body接线、独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
+私有207路由候选及其独立原件审阅已经完成，当前继续物化并验证296/300路由联合编辑；每个新候选都须完成原生前向、完整策略分布与净效用验收。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper的部署与协议控制已通过，首轮真实执行的发送前截止失败已完整保留，当前修复计时范围并准备重新冻结的版本；真实body接线、独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
