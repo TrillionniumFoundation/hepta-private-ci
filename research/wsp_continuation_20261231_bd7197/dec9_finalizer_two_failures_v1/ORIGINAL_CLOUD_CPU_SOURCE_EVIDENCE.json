@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.dec9.original-cpu-evidence.v1",
+  "owner_terminal_readback": {
+    "bytes": 3615,
+    "content": {
+      "automatic_retry": false,
+      "children_usage": [
+        101.328423,
+        11.419149,
+        410976,
+        0,
+        0,
+        0,
+        96081,
+        0,
+        0,
+        56392,
+        49736,
+        0,
+        0,
+        0,
+        1560009,
+        152073
+      ],
+      "cleanup": {
+        "WNOWAIT_before_reap": true,
+        "attempted": true,
+        "kill_sent": true,
+        "leader_pid": 694,
+        "reaped": true,
+        "returncode": 0,
+        "term_sent": false
+      },
+      "elapsed_before_terminal_fsync_s": 127.04958066900002,
+      "elapsed_kind": "overlapping_prefix_before_final_fsync",
+      "error": null,
+      "execution_id": "wsp-bd719729-dec9-current-source-colab-once-v1",
+      "existing_artifacts_preserved": true,
+      "exit_code": 0,
+      "one_child_started": true,
+      "partial_science_unknown_if_no_worker_return": true,
+      "process_cpu_s": 17.98799579,
+      "production_adoption_count": 0,
+      "result": {
+        "actual_cgroup": {
+          "actual_affinity": [
+            0,
+            1
+          ],
+          "cgroup_limit_enforcement_claimed": false,
+          "observed": [
+            {
+              "path": "/sys/fs/cgroup/../../jupyter-children/cpu.max",
+              "value": null
+            },
+            {
+              "path": "/sys/fs/cgroup/../../jupyter-children/memory.max",
+              "value": null
+            }
+          ],
+          "resource_controls": "per-process wall/CPU/AS/affinity plus provider 600-second contract"
+        },
+        "archive": {
+          "manifest": {
+            "bytes": 672880,
+            "path": "/content/hepta_jobs/46280518-87fc-4ff2-b305-d056e49a5aec/work/wsp_dec9_current_source_colab_bd719729_v1/execution_once/ARTIFACT_MANIFEST.json",
+            "sha256": "1ba120277c7eaaff984e245b22d6801f33032c409dc3346381a3744d45565f65"
+          },
+          "members": 1700,
+          "uncompressed_bytes": 78774027,
+          "zip": {
+            "bytes": 16763032,
+            "path": "/content/hepta_jobs/46280518-87fc-4ff2-b305-d056e49a5aec/work/wsp_dec9_current_source_colab_bd719729_v1/execution_once/DIAGNOSIS_CURRENT_SOURCE_EVIDENCE.private.zip",
+            "sha256": "c206d17a6d09291d60a88abb80419d069731976f18a13d872cecaac0f1d22155"
+          }
+        },
+        "child_dispatch": {
+          "bytes": 1341,
+          "path": "/content/hepta_jobs/46280518-87fc-4ff2-b305-d056e49a5aec/work/wsp_dec9_current_source_colab_bd719729_v1/execution_once/CHILD_DISPATCH.json",
+          "sha256": "de876330d5bfb44f9f2c91c648c58e675e1b3e5b58efe949440ffbd64dd79b99"
+        },
+        "cleanup": {
+          "WNOWAIT_before_reap": true,
+          "attempted": true,
+          "kill_sent": true,
+          "leader_pid": 694,
+          "reaped": true,
+          "returncode": 0,
+          "term_sent": false
+        },
+        "input_postcheck": {
+          "bytes": 647564713,
+          "files": 2983
+        },
+        "input_precheck": {
+          "bytes": 647564713,
+          "files": 2983
+        },
+        "owner_intent": {
+          "bytes": 1135,
+          "path": "/content/hepta_jobs/46280518-87fc-4ff2-b305-d056e49a5aec/work/wsp_dec9_current_source_colab_bd719729_v1/execution_once/OWNER_INTENT.json",
+          "sha256": "c4e35bb3b4b07ac2b796889c75a48fd5fc3a6e3e786e7fe3ab5c11d9e1a6c8c3"
+        },
+        "result": {
+          "bytes": 4427098,
+          "path": "/content/hepta_jobs/46280518-87fc-4ff2-b305-d056e49a5aec/work/wsp_dec9_current_source_colab_bd719729_v1/execution_once/outputs/RESULT.json",
+          "sha256": "affa76179f1291ef47403cc055976dfbbd7ba68729412d616d3be375a56ad952"
+        },
+        "worker_terminal": {
+          "bytes": 3059,
+          "path": "/content/hepta_jobs/46280518-87fc-4ff2-b305-d056e49a5aec/work/wsp_dec9_current_source_colab_bd719729_v1/execution_once/WORKER_TERMINAL.json",
+          "sha256": "0fec281f7dd358ea84e2d22ba1b573c89af4885233285319326781303579a872"
+        }
+      },
+      "schema": "hepta.diagnosis-repair.owner-terminal.v1",
+      "status": "completed"
+    },
+    "member": "execution_once/OWNER_TERMINAL.json",
+    "sha256": "b7711f4b6ef692a012153279260fe1fb53be6fc671288920e10c280d7c527326"
+  },
+  "source_observation": [
+    {
+      "member": "source_bundle/source/once_common.py",
+      "bytes": 9123,
+      "sha256": "48116fd29f72c71ac501ad4f58245967a0eda45d56bf03849cdbd27d93f75b34",
+      "matching_lines": [
+        {
+          "line": 9,
+          "text": "RESOURCE=json.loads(\"{\\\"success_wall_s\\\":480,\\\"hard_wall_s\\\":484,\\\"provider_wall_s\\\":600,\\\"bootstrap_success_wall_s\\\":90,\\\"complete_success_wall_s\\\":590,\\\"complete_hard_wall_s\\\":594,\\\"available_affinity_required\\\":2,\\\"physical_memory_hard_cap_claimed\\\":false,\\\"worker_rss_success_cap_bytes\\\":2147483648,\\\"worker_address_space_bytes\\\":8589934592,\\\"owner_address_space_bytes\\\":536870912,\\\"worker_cpu_soft_hard_s\\\":[960,961],\\\"owner_cpu_soft_hard_s\\\":[20,21],\\\"threads\\\":4,\\\"output_bytes_max\\\":134217728,\\\"log_bytes_max\\\":1048576,\\\"artifact_bytes_max\\\":33554432,\\\"work_bytes_max\\\":1073741824}\")"
+        }
+      ]
+    },
+    {
+      "member": "source_bundle/source/run_supervisor.py",
+      "bytes": 12260,
+      "sha256": "544b7cab4937fc2b46271c14b70c9eb6fc3577ec14b0055f38bc11d82edb7d3f",
+      "matching_lines": [
+        {
+          "line": 9,
+          "text": "resource.setrlimit(resource.RLIMIT_CPU,(20,961))"
+        },
+        {
+          "line": 18,
+          "text": " resource.setrlimit(resource.RLIMIT_CPU,(960,961))"
+        },
+        {
+          "line": 127,
+          "text": "  resource.setrlimit(resource.RLIMIT_CPU,(20,21))"
+        },
+        {
+          "line": 202,
+          "text": "      \"process_cpu_s\":time.process_time(),\"children_usage\":list(resource.getrusage(resource.RUSAGE_CHILDREN)),"
+        }
+      ]
+    }
+  ],
+  "observation_scope": "saved archive source and terminal reads only; original owner content is parsed for explanation, original member stays in retained original ZIP",
+  "new_target_calls": 0
+}

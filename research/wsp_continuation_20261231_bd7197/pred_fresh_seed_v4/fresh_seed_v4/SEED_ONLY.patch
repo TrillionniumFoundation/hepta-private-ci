@@ -1,0 +1,11 @@
+--- original/diagnostic_contract.py
++++ v3/diagnostic_contract.py
+@@ -9,7 +9,7 @@
+ SCHEMA = "hepta.pred-new-seed.gaussian-direct.r1"
+ FAMILIES = (("markov_iid", 8), ("markov_high_hazard", 4))
+ METHODS = ("gaussian", "direct", "rho_1_128", "rho_0", "known_law_oracle")
+-PAIRS, LENGTH, SEED_BASE, FAMILY_OFFSET = 16, 64, 202701010900000, 10000
++PAIRS, LENGTH, SEED_BASE, FAMILY_OFFSET = 16, 64, 202701030900000, 10000
+ BOOTSTRAPS, BOOTSTRAP_BASE = 2000, 202701019990000
+ SHAPES = (1, 1, 1, 1)
+ RUNTIME_ID = "f1b54ab0345706c54a24475c4f2d20455d913887754a55edbe886bb1fe174768"

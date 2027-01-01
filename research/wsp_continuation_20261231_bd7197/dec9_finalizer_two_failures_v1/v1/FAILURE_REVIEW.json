@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.dec9.finalization-packing-component.failure-review.v1",
+  "scope": "saved artifact readback; no rerun",
+  "review_pass": true,
+  "component_regression_pass": false,
+  "source_patch_function_called": false,
+  "source_tree": "5c7a983d25da3e9180756817e70619a557c5e76c",
+  "source_freeze_sha256": "100b2d8d17f22eeeee267edb0bf3d47e07bf5f22b77d26a853a63e5ca7571a35",
+  "actual_external_exit": 1,
+  "actual_tool": {
+    "chunk_id": "556aab",
+    "wall_time_seconds": 0.326160972,
+    "exit_code": 1,
+    "original_token_count": 15,
+    "output": "DEC9_PACKING_COMPONENT_TIME real=0.354 user=0.207 sys=0.134\n"
+  },
+  "first_failure": {
+    "cpu_limit": [
+      9,
+      10
+    ],
+    "elapsed_s": 0.1662253700014844,
+    "message": "[Errno 2] No such file or directory: '/dev/shm/bd719729_wsp/dec9_finalization_component_v1/run_once/private_fixture/TASK'",
+    "phase": "fixture_saved_bytes",
+    "process_cpu_s": 0.298772677,
+    "type": "FileNotFoundError"
+  },
+  "actual_completed_input_bytes": 17147815,
+  "target_descriptor_calls": 0,
+  "target_export_calls": 0,
+  "target_inventory_calls": 0,
+  "cases_completed": 0,
+  "new_scientific_calls": 0,
+  "new_H_calls": 0,
+  "new_SDK_calls": 0,
+  "original_cloud_failure_unchanged": true,
+  "automatic_retry": false,
+  "next_action": "Retain v1. Root subsequently authorized exactly one independent v2 with only fixture parent creation and new execution identity; original finalizer patch unchanged."
+}

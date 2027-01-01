@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.pred-resource-observation.public.v1",
+  "observations": [
+    {
+      "provider": "colab",
+      "job_id": "1a2d1b20986-5600-1029",
+      "state": "succeeded",
+      "exit_code": 0,
+      "observed_at": "2027-01-01T14:41:00.143645+00:00",
+      "account": "qiqian",
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "resource_accelerator": "cpu",
+      "eligible": true,
+      "profile_binding_ready": true,
+      "blockers": [],
+      "capacity_atomic": false,
+      "allocation_guarantee": false
+    },
+    {
+      "provider": "kaggle",
+      "job_id": "1a2d1b1eb3c-5600-1028",
+      "state": "succeeded",
+      "exit_code": 0,
+      "observed_at": "2027-01-01T14:40:29.890604+00:00",
+      "account": "qiqian",
+      "authenticated": false,
+      "ready": false,
+      "http_status": 401,
+      "api_error_status": "UNAUTHENTICATED",
+      "remote_effect_unknown": true,
+      "rpc_action": "refresh"
+    }
+  ],
+  "normal_plan_help_job": "1a2d1ae3959-5600-1004",
+  "normal_profile_choices": [
+    "public-ml-600s-work1g-art32m-v1",
+    "private-ml-cpu600-as16g-art96m-v1",
+    "private-owned-encoder-cpu1560-as16g-art96m-v1"
+  ],
+  "requested_research_3600s_128m_profile_present": false,
+  "profile_or_account_changes": 0,
+  "scientific_runs_in_evaluation": 0,
+  "decision": "ROG fallback under unchanged original finite resource contract; no profile edit, account rotation, trace reduction or private route substitution.",
+  "private_fields_omitted": [
+    "account identity hash",
+    "authenticated session material"
+  ],
+  "observation_is_not_allocation_or_future_readiness_guarantee": true
+}

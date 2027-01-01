@@ -1,0 +1,1565 @@
+--- v3/CONFIG_TEMPLATE.json
++++ v4/CONFIG_TEMPLATE.json
+@@ -1,29 +1,29 @@
+-{
+-  "environment": {
+-    "bytes": 0,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v3/metadata_once/ENVIRONMENT.json",
+-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+-  },
+-  "independent_execution_review": {
+-    "bytes": 0,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v3/INDEPENDENT_EXECUTION_REVIEW.json",
+-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+-  },
+-  "package_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v3/package",
+-  "provider_request": {
+-    "cpu_quota_percent": 100,
+-    "host": "rog",
+-    "memory_max_bytes": 1073741824,
+-    "nice": 15,
+-    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
+-    "timeout_seconds": 390
+-  },
+-  "root_admission": {
+-    "bytes": 0,
+-    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v3/ROOT_ADMISSION.json",
+-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+-  },
+-  "run_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v3/science_once",
+-  "schema": "hepta.pred-fresh-owned-run-config.v3",
+-  "source_freeze_sha256": "BIND_ACTUAL_V3_FREEZE"
+-}
++{
++  "environment": {
++    "bytes": 0,
++    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v4/metadata_once/ENVIRONMENT.json",
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
++  },
++  "independent_execution_review": {
++    "bytes": 0,
++    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v4/INDEPENDENT_EXECUTION_REVIEW.json",
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
++  },
++  "package_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v4/package",
++  "provider_request": {
++    "cpu_quota_percent": 100,
++    "host": "rog",
++    "memory_max_bytes": 1073741824,
++    "nice": 15,
++    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
++    "timeout_seconds": 390
++  },
++  "root_admission": {
++    "bytes": 0,
++    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v4/ROOT_ADMISSION.json",
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
++  },
++  "run_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v4/science_once",
++  "schema": "hepta.pred-fresh-owned-run-config.v4",
++  "source_freeze_sha256": "BIND_ACTUAL_V4_FREEZE"
++}
+--- v3/ENVIRONMENT_REQUIREMENTS.json
++++ v4/ENVIRONMENT_REQUIREMENTS.json
+@@ -1,27 +1,42 @@
+-{
+-  "actual_new_metadata_required": true,
+-  "expected_cpython": [
+-    3,
+-    12,
+-    3
+-  ],
+-  "expected_numpy_version_metadata": "2.3.5",
+-  "loader_env_must_be_empty": [
+-    "LD_PRELOAD",
+-    "LD_LIBRARY_PATH",
+-    "PYTHONPATH",
+-    "PYTHONHOME"
+-  ],
+-  "old_hint_is_not_new_runtime_admission": true,
+-  "old_python_sha256_hint": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+-  "python_executable_hint_from_prior_actual_freeze": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+-  "required_thread_env": {
+-    "BLIS_NUM_THREADS": "1",
+-    "MKL_NUM_THREADS": "1",
+-    "NUMEXPR_NUM_THREADS": "1",
+-    "OMP_NUM_THREADS": "1",
+-    "OPENBLAS_NUM_THREADS": "1",
+-    "VECLIB_MAXIMUM_THREADS": "1"
+-  },
+-  "runtime_closure_scope": "Isolated cooperative research instance and exact artifact identities, not OS-level adversarial process isolation or a universal file-access tracer."
+-}
++{
++  "actual_new_metadata_required": true,
++  "expected_cpython": [
++    3,
++    12,
++    3
++  ],
++  "expected_numpy_version_metadata": "2.3.5",
++  "invocation_path_and_resolved_target_are_distinct_identities": true,
++  "loader_env_must_be_empty": [
++    "LD_PRELOAD",
++    "LD_LIBRARY_PATH",
++    "PYTHONPATH",
++    "PYTHONHOME"
++  ],
++  "nominal_invocation_executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
++  "old_hint_is_not_new_runtime_admission": true,
++  "old_python_sha256_hint": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
++  "python_executable_hint_from_prior_actual_freeze": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
++  "required_thread_env": {
++    "BLIS_NUM_THREADS": "1",
++    "MKL_NUM_THREADS": "1",
++    "NUMEXPR_NUM_THREADS": "1",
++    "OMP_NUM_THREADS": "1",
++    "OPENBLAS_NUM_THREADS": "1",
++    "VECLIB_MAXIMUM_THREADS": "1"
++  },
++  "required_venv_identity": [
++    "nominal invocation spelling",
++    "resolved executable and symlink chain",
++    "base executable",
++    "sys.prefix/exec_prefix/base_prefix/base_exec_prefix",
++    "pyvenv.cfg bytes with include-system-site-packages=false",
++    "isolated -I -B flags",
++    "startup sys.path and entry kinds",
++    "startup .pth/customize identities",
++    "NumPy PathFinder origin equals distribution origin without importing NumPy"
++  ],
++  "runtime_closure_scope": "Isolated cooperative research instance and exact artifact identities, not OS-level adversarial process isolation or a universal file-access tracer.",
++  "same_process_child_startup_receipt_required": true,
++  "source_controls_v3_preserved_never_dispatched": true
++}
+--- v3/EXECUTION_CONTRACT.json
++++ v4/EXECUTION_CONTRACT.json
+@@ -1,121 +1,141 @@
+-{
+-  "aggregate_CPU_success_gate_is_stricter_than_original_child_only_limit": true,
+-  "failure_semantics": "Any exception preserves actual evidence; pre-existing completed files never override outer exit1/unknown. Missing child result is not zero science. No retry, no revised subset, no dropping family.",
+-  "fallback": {
+-    "cpu_quota_percent": 100,
+-    "host": "rog",
+-    "memory_max_bytes": 1073741824,
+-    "nice": 15,
+-    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
+-    "timeout_seconds": 390
+-  },
+-  "full_Pocket_checkpoint_quality_claim": false,
+-  "global_NDU_improvement_claim": false,
+-  "historical_unknowns_untouched": true,
+-  "metadata": {
+-    "actors_imported": 0,
+-    "actual_environment_required": true,
+-    "address_space_bytes": 1073741824,
+-    "cpu_hard_seconds": 31,
+-    "cpu_soft_seconds": 30,
+-    "expected_cpython": [
+-      3,
+-      12,
+-      3
+-    ],
+-    "expected_numpy_metadata_version": "2.3.5",
+-    "explicit_numpy_imports": 0,
+-    "per_file_bytes": 8388608,
+-    "runtime_bound_max_bytes": 536870912,
+-    "runtime_bound_max_files": 8192,
+-    "samples_generated": 0,
+-    "separate_from_scientific_budget": true,
+-    "syntax_scope": "AST parse only, no compile execution",
+-    "wall_seconds": 45
+-  },
+-  "normal_route_summary": {
+-    "account_rotations": 0,
+-    "calendar_date_not_supplied_in_this_root_message": true,
+-    "colab_observation_utc_time_from_root": "14:41:00Z",
+-    "colab_observed_runtime_count": 0,
+-    "colab_qiqian_authenticated_ready": true,
+-    "kaggle_http_status": 401,
+-    "kaggle_observation_utc_time_from_root": "14:40:29Z",
+-    "kaggle_qiqian_ready": false,
+-    "kaggle_remote_effect_unknown_preserved": true,
+-    "normal_profile_choices": [
+-      "public-ml-600s-work1g-art32m-v1",
+-      "private-ml-cpu600-as16g-art96m-v1",
+-      "private-owned-encoder-cpu1560-as16g-art96m-v1"
+-    ],
+-    "normal_scientific_dispatches": 0,
+-    "profile_changes": 0,
+-    "research_3600s_128m_actual_normal_profile_exists": false
+-  },
+-  "normal_route_summary_source": "Root actual readonly observations, raw provider receipts must be independently bound at execution review; this file does not impersonate those receipts.",
+-  "old_posterior_gates_replaced": false,
+-  "prior24_candidate_added": false,
+-  "saved_full_trace_contract_unchanged": true,
+-  "schema": "hepta.pred-fresh-owned-execution-contract.v3",
+-  "science": {
+-    "automatic_retries": 0,
+-    "fresh_seed_base": 202701030900000,
+-    "no_checkpoint_edit": true,
+-    "no_production": true,
+-    "no_training": true,
+-    "one_attempt": true,
+-    "same_numeric_schema": "hepta.pred-new-seed.gaussian-direct.r1",
+-    "scientific_source_changes": 1,
+-    "source_file_count": 18,
+-    "unchanged_files": 17
+-  },
+-  "science_budgets": {
+-    "child_CPU_hard_seconds": 330,
+-    "child_CPU_soft_seconds": 300,
+-    "child_wall_seconds_including_spawn_python_imports": 360,
+-    "cleanup_in_original_outer_budget": true,
+-    "combined_stdout_stderr_bytes": 8388608,
+-    "maximum_success_aggregate_owner_plus_child_CPU_seconds": 300,
+-    "minimum_cleanup_reserve_seconds": 2,
+-    "nice": 15,
+-    "original_artifact_byte_cap": 268435456,
+-    "original_family_archive_byte_cap": 125829120,
+-    "owner_RLIMIT_CPU": [
+-      300,
+-      330
+-    ],
+-    "owner_absolute_seconds": 390,
+-    "per_file_bytes": 134217728,
+-    "per_process_AS_bytes": 1073741824,
+-    "provider_CPU_quota_percent": 100,
+-    "provider_memory_bytes": 1073741824,
+-    "whole_output_tree_bytes": 536870912
+-  },
+-  "scientific_budgets_not_expanded": true,
+-  "security_boundary": "Isolated cooperative research instance and exact artifact identities, not OS-level adversarial process isolation or a universal file-access tracer.",
+-  "status": "SOURCE_ONLY_PENDING_REAL_METADATA_REVIEW_AND_ROOT_DISPATCH",
+-  "success_conjunction": [
+-    "actual source/environment/execution review/root authority bound",
+-    "fresh create-only intent durable before only child",
+-    "actual provider terminal exit0 and no timeout",
+-    "owner process exit0",
+-    "child exit0 and reaped",
+-    "all original call/numeric/storage gates",
+-    "actual fixed fresh seed identities",
+-    "source/runtime bytes unchanged",
+-    "complete archives and custody",
+-    "final after-fsync wall/CPU/log/tree bounds"
+-  ],
+-  "unique_owner": {
+-    "WNOWAIT_before_group_cleanup_and_reap": true,
+-    "cleanup_signal": "SIGKILL",
+-    "entry": "control/owner.py",
+-    "new_session_PGID": true,
+-    "no_child_poll_reap_race": true,
+-    "one_Popen": true,
+-    "one_killpg_attempt_per_created_group": true,
+-    "root_exclusive_dispatch": true,
+-    "spawn_signal_registration": "Block four owned signals only across Popen assignment; child preexec unblocks before exec; owner restores previous mask after PID registration.",
+-    "wait4_reap_cpu_receipt": true
+-  }
+-}
++{
++  "aggregate_CPU_success_gate_is_stricter_than_original_child_only_limit": true,
++  "control_revision": {
++    "original_duplicate_seed_protocol_still_not_admitted": true,
++    "previous_freeze_sha256": "5ec635827ecb6718ee9ca4b75fb246ae18341efbb6e9d0cc7bb0da84e4397c5e",
++    "previous_stage_metadata_science_dispatches": 0,
++    "scientific_18_files_protocol_seed_registration_bytes_unchanged": true
++  },
++  "execution_environment": {
++    "child_control_entry": "control/scientific_entry.py verifies and records the actual child, then same-process runpy; one Popen remains one.",
++    "child_wrapper_cost": "All startup work lies inside original 360 wall and 300/330 CPU; no new process or budget.",
++    "invocation": "Use exact nominal venv/bin/python, never substitute its resolved target as the command.",
++    "snapshot": "Verify invocation/binary/base/prefix/cfg/import-path identity in metadata, owner and actual child before science."
++  },
++  "failure_semantics": "Any exception preserves actual evidence; pre-existing completed files never override outer exit1/unknown. Missing child result is not zero science. No retry, no revised subset, no dropping family.",
++  "fallback": {
++    "cpu_quota_percent": 100,
++    "host": "rog",
++    "memory_max_bytes": 1073741824,
++    "nice": 15,
++    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
++    "timeout_seconds": 390
++  },
++  "full_Pocket_checkpoint_quality_claim": false,
++  "global_NDU_improvement_claim": false,
++  "historical_unknowns_untouched": true,
++  "metadata": {
++    "actors_imported": 0,
++    "actual_environment_required": true,
++    "address_space_bytes": 1073741824,
++    "bounds_explanation": "8 MiB is each newly written metadata file and RLIMIT_FSIZE; 128 MiB is one existing runtime member read/hash cap; total runtime identity closure remains 512 MiB. No resource limit increased.",
++    "cpu_hard_seconds": 31,
++    "cpu_soft_seconds": 30,
++    "expected_cpython": [
++      3,
++      12,
++      3
++    ],
++    "expected_numpy_metadata_version": "2.3.5",
++    "explicit_numpy_imports": 0,
++    "metadata_output_file_byte_cap": 8388608,
++    "runtime_bound_max_bytes": 536870912,
++    "runtime_bound_max_files": 8192,
++    "runtime_member_read_byte_cap": 134217728,
++    "samples_generated": 0,
++    "separate_from_scientific_budget": true,
++    "syntax_scope": "AST parse only, no compile execution",
++    "wall_seconds": 45
++  },
++  "normal_route_observation_artifact": {
++    "bytes": 1660,
++    "path": "NORMAL_RESOURCE_OBSERVATIONS.public.json",
++    "sha256": "571773b6101636d95f1f33b5944a7c6d89a38c37599f8e002b5d8b4a0ca657ea"
++  },
++  "normal_route_summary": {
++    "account_rotations": 0,
++    "calendar_date_not_supplied_in_this_root_message": false,
++    "colab_observation_utc_time_from_root": "14:41:00Z",
++    "colab_observed_runtime_count": 0,
++    "colab_qiqian_authenticated_ready": true,
++    "kaggle_http_status": 401,
++    "kaggle_observation_utc_time_from_root": "14:40:29Z",
++    "kaggle_qiqian_ready": false,
++    "kaggle_remote_effect_unknown_preserved": true,
++    "normal_profile_choices": [
++      "public-ml-600s-work1g-art32m-v1",
++      "private-ml-cpu600-as16g-art96m-v1",
++      "private-owned-encoder-cpu1560-as16g-art96m-v1"
++    ],
++    "normal_scientific_dispatches": 0,
++    "observation_calendar_date": "2027-01-01",
++    "profile_changes": 0,
++    "research_3600s_128m_actual_normal_profile_exists": false
++  },
++  "normal_route_summary_source": "Root actual readonly observations; exact public projection is frozen as NORMAL_RESOURCE_OBSERVATIONS.public.json. This artifact is not a credential or provider execution authority.",
++  "old_posterior_gates_replaced": false,
++  "prior24_candidate_added": false,
++  "saved_full_trace_contract_unchanged": true,
++  "schema": "hepta.pred-fresh-owned-execution-contract.v4",
++  "science": {
++    "automatic_retries": 0,
++    "fresh_seed_base": 202701030900000,
++    "no_checkpoint_edit": true,
++    "no_production": true,
++    "no_training": true,
++    "one_attempt": true,
++    "same_numeric_schema": "hepta.pred-new-seed.gaussian-direct.r1",
++    "scientific_source_changes": 1,
++    "source_file_count": 18,
++    "unchanged_files": 17
++  },
++  "science_budgets": {
++    "child_CPU_hard_seconds": 330,
++    "child_CPU_soft_seconds": 300,
++    "child_wall_seconds_including_spawn_python_imports": 360,
++    "cleanup_in_original_outer_budget": true,
++    "combined_stdout_stderr_bytes": 8388608,
++    "maximum_success_aggregate_owner_plus_child_CPU_seconds": 300,
++    "minimum_cleanup_reserve_seconds": 2,
++    "nice": 15,
++    "original_artifact_byte_cap": 268435456,
++    "original_family_archive_byte_cap": 125829120,
++    "owner_RLIMIT_CPU": [
++      300,
++      330
++    ],
++    "owner_absolute_seconds": 390,
++    "per_file_bytes": 134217728,
++    "per_process_AS_bytes": 1073741824,
++    "provider_CPU_quota_percent": 100,
++    "provider_memory_bytes": 1073741824,
++    "whole_output_tree_bytes": 536870912
++  },
++  "scientific_budgets_not_expanded": true,
++  "security_boundary": "Isolated cooperative research instance and exact artifact identities, not OS-level adversarial process isolation or a universal file-access tracer.",
++  "status": "SOURCE_ONLY_PENDING_REAL_METADATA_REVIEW_AND_ROOT_DISPATCH",
++  "success_conjunction": [
++    "actual source/environment/execution review/root authority bound",
++    "fresh create-only intent durable before only child",
++    "actual provider terminal exit0 and no timeout",
++    "owner process exit0",
++    "child exit0 and reaped",
++    "all original call/numeric/storage gates",
++    "actual fixed fresh seed identities",
++    "source/runtime bytes unchanged",
++    "complete archives and custody",
++    "final after-fsync wall/CPU/log/tree bounds"
++  ],
++  "unique_owner": {
++    "WNOWAIT_before_group_cleanup_and_reap": true,
++    "cleanup_signal": "SIGKILL",
++    "entry": "control/owner.py",
++    "new_session_PGID": true,
++    "no_child_poll_reap_race": true,
++    "one_Popen": true,
++    "one_killpg_attempt_per_created_group": true,
++    "root_exclusive_dispatch": true,
++    "spawn_signal_registration": "Block four owned signals only across Popen assignment; child preexec unblocks before exec; owner restores previous mask after PID registration.",
++    "wait4_reap_cpu_receipt": true
++  }
++}
+--- v3/EXECUTION_REVIEW_TEMPLATE.json
++++ v4/EXECUTION_REVIEW_TEMPLATE.json
+@@ -1,20 +1,20 @@
+-{
+-  "environment_sha256": "BIND_ACTUAL_SUCCESSFUL_ENVIRONMENT",
+-  "exact_original_scientific_budgets_preserved": false,
+-  "fresh_seed_registration_verified": false,
+-  "metadata_actual_external_terminal": null,
+-  "normal_route_original_receipts": [],
+-  "owner_source_review": null,
+-  "production_adoption_admitted": false,
+-  "provider_request": {
+-    "cpu_quota_percent": 100,
+-    "host": "rog",
+-    "memory_max_bytes": 1073741824,
+-    "nice": 15,
+-    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
+-    "timeout_seconds": 390
+-  },
+-  "review_pass": false,
+-  "schema": "hepta.pred-fresh-execution-review.v3",
+-  "source_freeze_sha256": "BIND_ACTUAL_V3_FREEZE"
+-}
++{
++  "environment_sha256": "BIND_ACTUAL_SUCCESSFUL_ENVIRONMENT",
++  "exact_original_scientific_budgets_preserved": false,
++  "fresh_seed_registration_verified": false,
++  "metadata_actual_external_terminal": null,
++  "normal_route_original_receipts": [],
++  "owner_source_review": null,
++  "production_adoption_admitted": false,
++  "provider_request": {
++    "cpu_quota_percent": 100,
++    "host": "rog",
++    "memory_max_bytes": 1073741824,
++    "nice": 15,
++    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
++    "timeout_seconds": 390
++  },
++  "review_pass": false,
++  "schema": "hepta.pred-fresh-execution-review.v4",
++  "source_freeze_sha256": "BIND_ACTUAL_V4_FREEZE"
++}
+--- /dev/null
++++ v4/NORMAL_RESOURCE_OBSERVATIONS.public.json
+@@ -0,0 +1,51 @@
++{
++  "schema": "hepta.pred-resource-observation.public.v1",
++  "observations": [
++    {
++      "provider": "colab",
++      "job_id": "1a2d1b20986-5600-1029",
++      "state": "succeeded",
++      "exit_code": 0,
++      "observed_at": "2027-01-01T14:41:00.143645+00:00",
++      "account": "qiqian",
++      "authenticated": true,
++      "ready": true,
++      "active_runtime_count": 0,
++      "resource_accelerator": "cpu",
++      "eligible": true,
++      "profile_binding_ready": true,
++      "blockers": [],
++      "capacity_atomic": false,
++      "allocation_guarantee": false
++    },
++    {
++      "provider": "kaggle",
++      "job_id": "1a2d1b1eb3c-5600-1028",
++      "state": "succeeded",
++      "exit_code": 0,
++      "observed_at": "2027-01-01T14:40:29.890604+00:00",
++      "account": "qiqian",
++      "authenticated": false,
++      "ready": false,
++      "http_status": 401,
++      "api_error_status": "UNAUTHENTICATED",
++      "remote_effect_unknown": true,
++      "rpc_action": "refresh"
++    }
++  ],
++  "normal_plan_help_job": "1a2d1ae3959-5600-1004",
++  "normal_profile_choices": [
++    "public-ml-600s-work1g-art32m-v1",
++    "private-ml-cpu600-as16g-art96m-v1",
++    "private-owned-encoder-cpu1560-as16g-art96m-v1"
++  ],
++  "requested_research_3600s_128m_profile_present": false,
++  "profile_or_account_changes": 0,
++  "scientific_runs_in_evaluation": 0,
++  "decision": "ROG fallback under unchanged original finite resource contract; no profile edit, account rotation, trace reduction or private route substitution.",
++  "private_fields_omitted": [
++    "account identity hash",
++    "authenticated session material"
++  ],
++  "observation_is_not_allocation_or_future_readiness_guarantee": true
++}
+--- v3/PROTOCOL_AND_SCOPE_ZH.md
++++ v4/PROTOCOL_AND_SCOPE_ZH.md
+@@ -1,53 +1,66 @@
+-# PRED 连续参数诊断：独立 fresh-seed v3
+-
+-本包仅准备一次新科学执行。原 pin `5965ebe7f99e8214a2352b40e2cf7920cd7c9d06` 的 r1/r2 原件保留；其 fresh-seed 门失败，不能据原名称直接执行并声称未曝光。当前没有新科学运行、模型调用、样本生成或结果。
+-
+-## 为什么必须另立 v3
+-
+-已完成六 actor 实验的 64 个原 `record_000.json` 至 `record_063.json`，逐字节长度与 SHA256 均匹配其原科学 manifest。它们的 32 个 seed 为：iid 的 `[202701010900000,202701010900015]`，high-hazard 的 `[202701010910000,202701010910015]`。这两个区间与 pin5965 完全相同。六 actor 实际 RESULT、原 source freeze 和已发布独审共同证明，旧生成器与全部 64 条镜像轨迹已经执行并计分。
+-
+-本次没有重生成旧 INPUTS。旧 INPUTS 的 37,624 B / SHA256 `f3af255f8e3666d2f28b69f2bbe05345b4089e5a6db36d1720c55598cebfd77f` 来自原 manifest 与实际独审；64 条记录的 seed/家族/pair/mirror 则由本次直接读取原字核验。因而不能把本次源审说成再次读到完整旧 INPUTS 字节，也不能把已消费过的种子重新叫作 fresh。
+-
+-Root 授权仅换固定种子区间。新 `SEED_BASE=202701030900000`，两族仍相隔 10000、各 16 独立 seed，每 seed 固定正负镜像，长度仍为 64。该整数只是 PRNG seed，不暗示未来市场日期或未来行情。对已知 11 组历史/预留协议的 70 个区间做 140 次精确整数不交检查，全部通过；两个原 bootstrap seed 保留并另外排除与科学 seed 的重叠。此检查有明确范围，不是对所有仓库或所有 PRNG 流的全称证明。
+-
+-18 个科学文件中只有 `diagnostic_contract.py` 的一个整数常量改变；其余 17 个文件原字保留。用 AST 将该唯一新常量替换回旧值后，整个模块 AST 相等。5 个 method、32 pair、64 dependent mirror flows、所有 numerical gates、全量状态保存、费用上限、bootstrap、score 和 independent verifier 均不改变。原数值 schema 保留 r1，是实现接口版本；新的实验身份由 v3 protocol、registration、freeze、环境和唯一 owner 共同给出，不冒充旧 run。
+-
+-## 这次实验具体回答什么
+-
+-两个已知家族都用 p=4/5，h 分别为 1/8 和 1/4。五条轨迹是：33×33 Gaussian-node joint reference、direct-complement count reference、原 rho=1/128 的 F32 bank、原 rho=0 的 F32 bank、知道真实 p/h 的 oracle。前四者只按当前观测和自己的状态更新；oracle 单独标明有特权。参数在每条真实 flow 内固定，第一步没有 hazard；神经元的参数 reset 与真实隐状态 flip 不混为一谈。
+-
+-主要比较固定为 Gaussian 减 rho=1/128 的平均 latent NLL。其余预声明指标包括 latent Brier/分类正确、观测预测 NLL/Brier，以及利用同一 history 下真参数 oracle 得到的 conditional latent KL/Brier、conditional classification regret 和 conditional observation 风险。它们将检验“观测预测改善是否伴随任务状态价值改善”，并检查两种连续参数表示的一致性。条件风险不是额外抽到的新隐标签；oracle 得到真实参数不能当作可部署策略收益。
+-
+-Gaussian 与 direct 两个算法面向同一固定 continuous prior，主要是表示与数值实现的交叉核验。不能把它们算作两种独立训练得到的能力提升。6 个摘要不构成更新所需的全部状态；程序保留完整 joint。原两个 bank 则共 181 个 F32 word，仅第 180 个 reset word 不同，原 prior 的 24 个 word 没变。这与已做的 prior-only 24-word mass edit 不同；本次五方法没有加入该编辑作为第六方法。
+-
+-六 actor 旧结果已曝光，不能用于本次换 seed 后选择参数或成功阈值。旧结果在 high-hazard 上显示 prior edit 的 NLL/Brier 改善，在 iid 上也改善这两个 score，但 iid accuracy/terminal accuracy 有下降。因此 proper score 的方向不能自动代替任务分类门，更不能代替 NDU。这里不改任何旧候选、12 质量门、两项 high-hazard 门、Pocket checkpoint 或生产模型。
+-
+-## 精确数学与 F64 实现的边界
+-
+-固定 p,h 条件下，T 次观测的未归一化 likelihood 对 p 的次数不超过 T、对 h 的次数不超过 T−1；初始隐状态均匀且第一步无 hazard。所需 p/h 一阶矩及 p×h 矩至多把相应次数增加 1。33 点 Gaussian quadrature 在每轴精确实数积分到 65 次，因此在 T≤64 的声明 prior 和观测模型中，可表达这些有限期限 predictive/summary 积分。这个结论只在理想 Gaussian 节点/权重和实数运算层成立。
+-
+-程序消费原冻结 F64 节点/权重，先做一次 joint F64 normalization；direct 表的 truncated-Beta moments/ratios 用 Fraction 构造后转 F64，补概率由 `float(1−exact_ratio)` 得到，而 Gaussian 使用 `1.0−node`。两个完整 joint 的独立保存验证，以及 forecast/summary 的 2e−12、累积 evidence relative 的 2e−11 门，验证本次实际数值轨迹的一致性。它们本身不是相对于理想连续 posterior 的全域统一误差定理，也不是对未观察序列的全称浮点资格。
+-
+-原 known-law oracle 的整数/Fraction 通路独立于这些 F64 actors。原始 raw 输出与 strict plus>minus（tie→minus）动作保存不变；只对计分副本做二项质量归一化，不 clipping，不把负的微小 F64 KL roundoff 抹为零。新 owner 不重新计分，也不重做任何 oracle；它只核固定源、实际输入身份、完整调用账及原结果封口。
+-
+-## 样本与完整费用
+-
+-32 个科学 `Random` 构造、4096 次科学 `randrange` 调用，生成 2048 个 base observations，再送出 4096 个含镜像观测。两条 bootstrap stream 共 64000 次 resampling draws；全部比较共享各家族固定重采样矩阵。合计有 34 个显式 Random 构造、68096 次显式 randrange 调用。拒绝采样底层 getrandbits 数/位数未插桩，不能填 0；stdlib/NumPy 的未使用初始化 RNG 也不声称全局不存在。
+-
+-独立统计单位是完整镜像 pair，而不是 64 条独立样本。bootstrap 共 4000 个索引重采样向量，6 比较×14 fields×2 家族×2000 次为 336000 个 bootstrap estimate，按每次 16 个 pair 累加为 5376000 个标量项。区间仅描述性、未作多重性校正，没有通过区间正负自动 adoption 的规则。
+-
+-两个 continuous trace 共 20,775,168 个完整 F64 slots；光 raw F64 槽为 166,201,344 B。每家族保守 trace 上界为 92,452,972 B，已包括全部 slots、bitmap、最坏 frame/header；它不依赖随机序列恰有稀疏支持，也不依赖压缩。两家族各一个 ZIP_STORED archive，均必须完整，不能删 trace、换压缩率假设或截断样本去适配云端限制。原 `maximum_calls` 29 个接口计数全部保留。main 20480 个 per-step score rows 及 saved verifier 再核 20480 个计分行必须分别计账。
+-
+-## 正常资源优先与本次隔离 fallback
+-
+-Root 的实际只读 route 观察显示 Colab qiqian authenticated/ready，但正常 plan 的 profile 仅有 public32MiB 与两个另授权 private96MiB；旧 `research-3600s-128m-v1` 不在正常 CLI 范围。Kaggle qiqian 则返回 401/UNAUTHENTICATED，refresh 的 remote effect 状态未知，没有科学派发。这些是 Root 的实际观察摘要，最终执行 review 须绑定其原始公开投影回执；本包不把摘要冒充本 agent 直接读取的 provider 原字。
+-
+-按 Root 授权采用新的 ROG isolated CPU root，维持原 main wall360 s、CPU soft300/hard330 s、outer390 s、AS/cgroup1GiB、1 CPU、nice15、单文件128MiB、family archive120MiB、total artifacts256MiB、工作区512MiB。既不创建/修改 provider profile，也不借其他账号或旧 UNKNOWN task。metadata 是另一次独立45 s wall/30 s CPU（hard31）准备，读取固定源/版本/字节并 AST parse，不调用 actor 或生成数据；必须另记实际消耗。
+-
+-`control/owner.py` 只有一次 Popen，create-only intent 在派发前 fsync。child wall360 s 从 spawn 前计时，包含 Python 启动，比原 child 内时钟更保守；整个 owner 为绝对390 s。父进程保留 WNOWAIT 身份，单次 killpg 清理后 wait4 reap。最终总日志上限、输出全树尺寸、源/环境 SHA、完整结果和实际 fresh-seed 身份均为成功硬门。额外 owner+child aggregate CPU≤300 s 是收紧的成功资格，不扩张原 child300/330上限。provider 的真实 exit/terminal/deadline 必须再独立匹配；任何文件里的 completed 均不能覆盖真实 exit1 或 UNKNOWN。
+-
+-## 尚待实际绑定的最小事项
+-
+-源码封存不能替代目标主机实际环境。metadata 必须在指定新 root 下以真实 CPython3.12.3、NumPy2.3.5 的安装元数据/字节闭包完成，并留真实外部终态；没有 NumPy/actor 数值 import。随后独立 review 要同时绑定本 freeze、ENVIRONMENT 原字、Root 普通云不匹配观察及精确 ROG390 s 请求。最后 Root 签一次性 admission 并唯一派发。本包所有模板均拒绝直接科学执行，缺一项就停止。
+-
+-不运行旧重叠 seed、不重做 prior24、不改 source methods/预算、不用本诊断替代旧 12 门。结果无论正负，都只能按预声明范围报告。
++# PRED 连续参数诊断：独立 fresh-seed v3
++
++本包仅准备一次新科学执行。原 pin `5965ebe7f99e8214a2352b40e2cf7920cd7c9d06` 的 r1/r2 原件保留；其 fresh-seed 门失败，不能据原名称直接执行并声称未曝光。当前没有新科学运行、模型调用、样本生成或结果。
++
++## 为什么必须另立 v3
++
++已完成六 actor 实验的 64 个原 `record_000.json` 至 `record_063.json`，逐字节长度与 SHA256 均匹配其原科学 manifest。它们的 32 个 seed 为：iid 的 `[202701010900000,202701010900015]`，high-hazard 的 `[202701010910000,202701010910015]`。这两个区间与 pin5965 完全相同。六 actor 实际 RESULT、原 source freeze 和已发布独审共同证明，旧生成器与全部 64 条镜像轨迹已经执行并计分。
++
++本次没有重生成旧 INPUTS。旧 INPUTS 的 37,624 B / SHA256 `f3af255f8e3666d2f28b69f2bbe05345b4089e5a6db36d1720c55598cebfd77f` 来自原 manifest 与实际独审；64 条记录的 seed/家族/pair/mirror 则由本次直接读取原字核验。因而不能把本次源审说成再次读到完整旧 INPUTS 字节，也不能把已消费过的种子重新叫作 fresh。
++
++Root 授权仅换固定种子区间。新 `SEED_BASE=202701030900000`，两族仍相隔 10000、各 16 独立 seed，每 seed 固定正负镜像，长度仍为 64。该整数只是 PRNG seed，不暗示未来市场日期或未来行情。对已知 11 组历史/预留协议的 70 个区间做 140 次精确整数不交检查，全部通过；两个原 bootstrap seed 保留并另外排除与科学 seed 的重叠。此检查有明确范围，不是对所有仓库或所有 PRNG 流的全称证明。
++
++18 个科学文件中只有 `diagnostic_contract.py` 的一个整数常量改变；其余 17 个文件原字保留。用 AST 将该唯一新常量替换回旧值后，整个模块 AST 相等。5 个 method、32 pair、64 dependent mirror flows、所有 numerical gates、全量状态保存、费用上限、bootstrap、score 和 independent verifier 均不改变。原数值 schema 保留 r1，是实现接口版本；新的实验身份由 v3 protocol、registration、freeze、环境和唯一 owner 共同给出，不冒充旧 run。
++
++## 这次实验具体回答什么
++
++两个已知家族都用 p=4/5，h 分别为 1/8 和 1/4。五条轨迹是：33×33 Gaussian-node joint reference、direct-complement count reference、原 rho=1/128 的 F32 bank、原 rho=0 的 F32 bank、知道真实 p/h 的 oracle。前四者只按当前观测和自己的状态更新；oracle 单独标明有特权。参数在每条真实 flow 内固定，第一步没有 hazard；神经元的参数 reset 与真实隐状态 flip 不混为一谈。
++
++主要比较固定为 Gaussian 减 rho=1/128 的平均 latent NLL。其余预声明指标包括 latent Brier/分类正确、观测预测 NLL/Brier，以及利用同一 history 下真参数 oracle 得到的 conditional latent KL/Brier、conditional classification regret 和 conditional observation 风险。它们将检验“观测预测改善是否伴随任务状态价值改善”，并检查两种连续参数表示的一致性。条件风险不是额外抽到的新隐标签；oracle 得到真实参数不能当作可部署策略收益。
++
++Gaussian 与 direct 两个算法面向同一固定 continuous prior，主要是表示与数值实现的交叉核验。不能把它们算作两种独立训练得到的能力提升。6 个摘要不构成更新所需的全部状态；程序保留完整 joint。原两个 bank 则共 181 个 F32 word，仅第 180 个 reset word 不同，原 prior 的 24 个 word 没变。这与已做的 prior-only 24-word mass edit 不同；本次五方法没有加入该编辑作为第六方法。
++
++六 actor 旧结果已曝光，不能用于本次换 seed 后选择参数或成功阈值。旧结果在 high-hazard 上显示 prior edit 的 NLL/Brier 改善，在 iid 上也改善这两个 score，但 iid accuracy/terminal accuracy 有下降。因此 proper score 的方向不能自动代替任务分类门，更不能代替 NDU。这里不改任何旧候选、12 质量门、两项 high-hazard 门、Pocket checkpoint 或生产模型。
++
++## 精确数学与 F64 实现的边界
++
++固定 p,h 条件下，T 次观测的未归一化 likelihood 对 p 的次数不超过 T、对 h 的次数不超过 T−1；初始隐状态均匀且第一步无 hazard。所需 p/h 一阶矩及 p×h 矩至多把相应次数增加 1。33 点 Gaussian quadrature 在每轴精确实数积分到 65 次，因此在 T≤64 的声明 prior 和观测模型中，可表达这些有限期限 predictive/summary 积分。这个结论只在理想 Gaussian 节点/权重和实数运算层成立。
++
++程序消费原冻结 F64 节点/权重，先做一次 joint F64 normalization；direct 表的 truncated-Beta moments/ratios 用 Fraction 构造后转 F64，补概率由 `float(1−exact_ratio)` 得到，而 Gaussian 使用 `1.0−node`。两个完整 joint 的独立保存验证，以及 forecast/summary 的 2e−12、累积 evidence relative 的 2e−11 门，验证本次实际数值轨迹的一致性。它们本身不是相对于理想连续 posterior 的全域统一误差定理，也不是对未观察序列的全称浮点资格。
++
++原 known-law oracle 的整数/Fraction 通路独立于这些 F64 actors。原始 raw 输出与 strict plus>minus（tie→minus）动作保存不变；只对计分副本做二项质量归一化，不 clipping，不把负的微小 F64 KL roundoff 抹为零。新 owner 不重新计分，也不重做任何 oracle；它只核固定源、实际输入身份、完整调用账及原结果封口。
++
++## 样本与完整费用
++
++32 个科学 `Random` 构造、4096 次科学 `randrange` 调用，生成 2048 个 base observations，再送出 4096 个含镜像观测。两条 bootstrap stream 共 64000 次 resampling draws；全部比较共享各家族固定重采样矩阵。合计有 34 个显式 Random 构造、68096 次显式 randrange 调用。拒绝采样底层 getrandbits 数/位数未插桩，不能填 0；stdlib/NumPy 的未使用初始化 RNG 也不声称全局不存在。
++
++独立统计单位是完整镜像 pair，而不是 64 条独立样本。bootstrap 共 4000 个索引重采样向量，6 比较×14 fields×2 家族×2000 次为 336000 个 bootstrap estimate，按每次 16 个 pair 累加为 5376000 个标量项。区间仅描述性、未作多重性校正，没有通过区间正负自动 adoption 的规则。
++
++两个 continuous trace 共 20,775,168 个完整 F64 slots；光 raw F64 槽为 166,201,344 B。每家族保守 trace 上界为 92,452,972 B，已包括全部 slots、bitmap、最坏 frame/header；它不依赖随机序列恰有稀疏支持，也不依赖压缩。两家族各一个 ZIP_STORED archive，均必须完整，不能删 trace、换压缩率假设或截断样本去适配云端限制。原 `maximum_calls` 29 个接口计数全部保留。main 20480 个 per-step score rows 及 saved verifier 再核 20480 个计分行必须分别计账。
++
++## 正常资源优先与本次隔离 fallback
++
++Root 的实际只读 route 观察显示 Colab qiqian authenticated/ready，但正常 plan 的 profile 仅有 public32MiB 与两个另授权 private96MiB；旧 `research-3600s-128m-v1` 不在正常 CLI 范围。Kaggle qiqian 则返回 401/UNAUTHENTICATED，refresh 的 remote effect 状态未知，没有科学派发。这些是 Root 的实际观察摘要，最终执行 review 须绑定其原始公开投影回执；本包不把摘要冒充本 agent 直接读取的 provider 原字。
++
++按 Root 授权采用新的 ROG isolated CPU root，维持原 main wall360 s、CPU soft300/hard330 s、outer390 s、AS/cgroup1GiB、1 CPU、nice15、单文件128MiB、family archive120MiB、total artifacts256MiB、工作区512MiB。既不创建/修改 provider profile，也不借其他账号或旧 UNKNOWN task。metadata 是另一次独立45 s wall/30 s CPU（hard31）准备，读取固定源/版本/字节并 AST parse，不调用 actor 或生成数据；必须另记实际消耗。
++
++`control/owner.py` 只有一次 Popen，create-only intent 在派发前 fsync。child wall360 s 从 spawn 前计时，包含 Python 启动，比原 child 内时钟更保守；整个 owner 为绝对390 s。父进程保留 WNOWAIT 身份，单次 killpg 清理后 wait4 reap。最终总日志上限、输出全树尺寸、源/环境 SHA、完整结果和实际 fresh-seed 身份均为成功硬门。额外 owner+child aggregate CPU≤300 s 是收紧的成功资格，不扩张原 child300/330上限。provider 的真实 exit/terminal/deadline 必须再独立匹配；任何文件里的 completed 均不能覆盖真实 exit1 或 UNKNOWN。
++
++## 尚待实际绑定的最小事项
++
++源码封存不能替代目标主机实际环境。metadata 必须在指定新 root 下以真实 CPython3.12.3、NumPy2.3.5 的安装元数据/字节闭包完成，并留真实外部终态；没有 NumPy/actor 数值 import。随后独立 review 要同时绑定本 freeze、ENVIRONMENT 原字、Root 普通云不匹配观察及精确 ROG390 s 请求。最后 Root 签一次性 admission 并唯一派发。本包所有模板均拒绝直接科学执行，缺一项就停止。
++
++不运行旧重叠 seed、不重做 prior24、不改 source methods/预算、不用本诊断替代旧 12 门。结果无论正负，都只能按预声明范围报告。
++
++ 
++## v4 控制层修订：虚拟环境入口与读取上限
++
++v3 源和请求原字保留，stage、metadata 和科学均未派发。Root 独审指出，resolved executable 只标识解释器二进制；把它用于 Popen 可能绕过 venv。v4 始终用实际记录的 nominal invocation path 启动唯一 child，解析目标和符号链接链单独绑定。
++
++metadata、owner、child 均核完整 Python 版本、nominal/base/resolved executable、四个 prefix、原 pyvenv.cfg、include-system-site-packages=false、-I -B flags、初始 sys.path、启动 .pth/customize 文件及 NumPy spec。只定位 NumPy，不执行 NumPy；元数据另核 spec 与 distribution 的 initializer 相同。运行时原有前后全哈希门保持。
++
++新增 control/scientific_entry.py 在原唯一 child 中先写 CHILD_INTERPRETER.json，再以同进程 runpy.run_path 执行原字科学入口。所有新控制工作都在原 360 秒和 300/330 CPU 内。该启动收据不能当科学完成。科学 18 文件、协议、种子注册及所有数学/统计/输出门逐字不变；owner 390 秒、内存及全 trace 预算不变。
++
++metadata_output_file_byte_cap=8 MiB 是新增 metadata 文件与 RLIMIT_FSIZE 写上限；runtime_member_read_byte_cap=128 MiB 是已有运行时文件的读取/哈希上限，累计仍 512 MiB / 8192 文件。读取上限不提高写上限。
++
++Root 的实际正常路线公开记录已逐字加入冻结，包含 2027-01-01 的真实观察与原 job 身份。Colab 正常 research-3600s-128m 合同不存在，Kaggle 401 与 remote_effect_unknown 保留；不切换账号、不改变 profile、不截断 trace。独立环境实测和 Root 新一次权限仍是科学前置。
+--- v3/ROOT_ADMISSION_TEMPLATE.json
++++ v4/ROOT_ADMISSION_TEMPLATE.json
+@@ -1,20 +1,20 @@
+-{
+-  "admitted": false,
+-  "automatic_retries": 0,
+-  "environment_sha256": "BIND_ACTUAL_SUCCESSFUL_ENVIRONMENT",
+-  "execution_review_sha256": "BIND_ACTUAL_EXECUTION_REVIEW",
+-  "normal_route_mismatch_evidence_bound": false,
+-  "production_adoption_admitted": false,
+-  "provider_request": {
+-    "cpu_quota_percent": 100,
+-    "host": "rog",
+-    "memory_max_bytes": 1073741824,
+-    "nice": 15,
+-    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
+-    "timeout_seconds": 390
+-  },
+-  "run_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v3/science_once",
+-  "schema": "hepta.pred-fresh-root-admission.v3",
+-  "scientific_attempts_admitted": 1,
+-  "source_freeze_sha256": "BIND_ACTUAL_V3_FREEZE"
+-}
++{
++  "admitted": false,
++  "automatic_retries": 0,
++  "environment_sha256": "BIND_ACTUAL_SUCCESSFUL_ENVIRONMENT",
++  "execution_review_sha256": "BIND_ACTUAL_EXECUTION_REVIEW",
++  "normal_route_mismatch_evidence_bound": false,
++  "production_adoption_admitted": false,
++  "provider_request": {
++    "cpu_quota_percent": 100,
++    "host": "rog",
++    "memory_max_bytes": 1073741824,
++    "nice": 15,
++    "route": "ROG_ISOLATED_CPU_ORIGINAL_BUDGET",
++    "timeout_seconds": 390
++  },
++  "run_root": "/home/qian-qi/HeptaRuntimeTasks/wsp-pred-fresh-seed-bd719729-v4/science_once",
++  "schema": "hepta.pred-fresh-root-admission.v4",
++  "scientific_attempts_admitted": 1,
++  "source_freeze_sha256": "BIND_ACTUAL_V4_FREEZE"
++}
+--- v3/control/common.py
++++ v4/control/common.py
+@@ -1,101 +1,167 @@
+-"""Bounded metadata helpers; no candidate, sampling or scoring imports."""
+-import hashlib,json,os,stat,time
+-from pathlib import Path
+-
+-MIB=1024**2
+-PACKAGE=Path(__file__).resolve().parents[1]
+-
+-def need(ok,message):
+-    if not ok:raise ValueError(message)
+-
+-def unique(pairs):
+-    out={}
+-    for k,v in pairs:
+-        need(k not in out,'DUPLICATE_JSON_KEY');out[k]=v
+-    return out
+-
+-def loads(raw):
+-    def bad(s):raise ValueError('NONFINITE_JSON_CONSTANT:'+s)
+-    return json.loads(raw,object_pairs_hook=unique,parse_constant=bad)
+-
+-def wire(v):return (json.dumps(v,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+-def sha(raw):return hashlib.sha256(raw).hexdigest()
+-
+-def exact_path(raw):
+-    need(type(raw) is str and '\x00' not in raw,'PATH_STRING')
+-    p=Path(raw);need(p.is_absolute() and p.resolve()==p,'ABSOLUTE_NO_SYMLINK_PATH')
+-    return p
+-
+-def identity(p,limit=128*MIB):
+-    p=Path(p);st=p.lstat();need(stat.S_ISREG(st.st_mode) and st.st_size<=limit,'BOUNDED_REGULAR_FILE')
+-    h=hashlib.sha256();n=0
+-    with p.open('rb') as f:
+-        need((os.fstat(f.fileno()).st_dev,os.fstat(f.fileno()).st_ino)==(st.st_dev,st.st_ino),'OPENED_SAME_INODE')
+-        for block in iter(lambda:f.read(MIB),b''):
+-            n+=len(block);need(n<=limit,'READ_BYTE_BOUND');h.update(block)
+-        after=os.fstat(f.fileno())
+-    need((after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns) and n==st.st_size,'FILE_CHANGED_DURING_READ')
+-    return {'bytes':n,'sha256':h.hexdigest()}
+-
+-def read_desc(d,limit=8*MIB):
+-    need(type(d) is dict and set(d)=={'path','bytes','sha256'},'EXACT_DESCRIPTOR')
+-    p=exact_path(d['path']);need(identity(p,limit)=={k:d[k] for k in ('bytes','sha256')},'DESCRIPTOR_MISMATCH')
+-    raw=p.read_bytes();need(len(raw)==d['bytes'] and sha(raw)==d['sha256'],'READBACK_IDENTITY')
+-    return raw
+-
+-def create(p,raw):
+-    p=Path(p);need(len(raw)<=8*MIB,'METADATA_FILE_CAP')
+-    with p.open('xb') as f:
+-        os.fchmod(f.fileno(),0o600);f.write(raw);f.flush();os.fsync(f.fileno())
+-    fsync_dir(p.parent)
+-    return {'path':str(p),**identity(p,8*MIB)}
+-
+-def fsync_dir(p):
+-    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY)
+-    try:os.fsync(fd)
+-    finally:os.close(fd)
+-
+-def package_check(expected_sha):
+-    p=PACKAGE/'SOURCE_FREEZE.v3.json';raw=p.read_bytes()
+-    need(len(raw)<=65536 and sha(raw)==expected_sha,'SOURCE_FREEZE_IDENTITY')
+-    f=loads(raw);need(f['schema']=='hepta.pred-fresh-seed-source-freeze.v3','FREEZE_SCHEMA')
+-    seen=set()
+-    for x in f['files']:
+-        rel=x['path'];parts=Path(rel).parts
+-        need(not Path(rel).is_absolute() and '..' not in parts and rel not in seen,'UNIQUE_SAFE_RELATIVE_FILE')
+-        seen.add(rel);p=PACKAGE/rel
+-        need(p.resolve()==p and identity(p)=={k:x[k] for k in ('bytes','sha256')},'FROZEN_SOURCE_OR_INPUT_CHANGED')
+-    actual=set()
+-    for p in PACKAGE.rglob('*'):
+-        need(not p.is_symlink(),'PACKAGE_SYMLINK')
+-        if p.is_file():actual.add(str(p.relative_to(PACKAGE)))
+-    need(actual==seen|{'SOURCE_FREEZE.v3.json'},'EXACT_PACKAGE_CLOSURE')
+-    return f
+-
+-def runtime_check(entries):
+-    need(type(entries) is list and 1<=len(entries)<=8192,'BOUNDED_RUNTIME_CLOSURE')
+-    total=0;seen=set()
+-    for d in entries:
+-        p=exact_path(d['path']);need(str(p) not in seen,'UNIQUE_RUNTIME_PATH');seen.add(str(p))
+-        got=identity(p,128*MIB);need(got=={k:d[k] for k in ('bytes','sha256')},'RUNTIME_FILE_CHANGED')
+-        total+=got['bytes'];need(total<=512*MIB,'RUNTIME_CLOSURE_BYTE_CAP')
+-    return {'files':len(entries),'bytes':total,'all_hashes_equal':True}
+-
+-def tree_sizes(root):
+-    total=count=0
+-    for p in Path(root).rglob('*'):
+-        need(not p.is_symlink(),'OUTPUT_SYMLINK')
+-        if p.is_file():
+-            st=p.stat();need(st.st_size<=128*MIB,'OUTPUT_PER_FILE_CAP')
+-            total+=st.st_size;count+=1
+-            need(total<=512*MIB and count<=512,'OUTPUT_COMPLETE_WORK_CAP')
+-    return {'files':count,'bytes':total}
+-
+-def require_interpreter(snapshot):
+-    import sys,platform
+-    need(sys.implementation.name=='cpython' and sys.version==snapshot['python_version'],'PINNED_PYTHON_VERSION')
+-    need(sys.platform=='linux' and sys.byteorder=='little' and platform.machine()=='x86_64','LINUX_X86_64_LITTLE_ENDIAN')
+-    p=Path(sys.executable).resolve();need(str(p)==snapshot['resolved_executable'],'PINNED_EXECUTABLE_PATH')
+-    need(identity(p)==snapshot['executable_identity'],'PINNED_EXECUTABLE_BYTES')
+-    for key in ('LD_PRELOAD','LD_LIBRARY_PATH','PYTHONPATH','PYTHONHOME'):
+-        need(not os.environ.get(key),'UNBOUND_LOADER_ENVIRONMENT:'+key)
++"""Bounded metadata helpers; no candidate, sampling or scoring imports."""
++import hashlib,json,os,stat,time
++from pathlib import Path
++
++MIB=1024**2
++PACKAGE=Path(__file__).resolve().parents[1]
++
++def need(ok,message):
++    if not ok:raise ValueError(message)
++
++def unique(pairs):
++    out={}
++    for k,v in pairs:
++        need(k not in out,'DUPLICATE_JSON_KEY');out[k]=v
++    return out
++
++def loads(raw):
++    def bad(s):raise ValueError('NONFINITE_JSON_CONSTANT:'+s)
++    return json.loads(raw,object_pairs_hook=unique,parse_constant=bad)
++
++def wire(v):return (json.dumps(v,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
++def sha(raw):return hashlib.sha256(raw).hexdigest()
++
++def exact_path(raw):
++    need(type(raw) is str and '\x00' not in raw,'PATH_STRING')
++    p=Path(raw);need(p.is_absolute() and p.resolve()==p,'ABSOLUTE_NO_SYMLINK_PATH')
++    return p
++
++def identity(p,limit=128*MIB):
++    p=Path(p);st=p.lstat();need(stat.S_ISREG(st.st_mode) and st.st_size<=limit,'BOUNDED_REGULAR_FILE')
++    h=hashlib.sha256();n=0
++    with p.open('rb') as f:
++        need((os.fstat(f.fileno()).st_dev,os.fstat(f.fileno()).st_ino)==(st.st_dev,st.st_ino),'OPENED_SAME_INODE')
++        for block in iter(lambda:f.read(MIB),b''):
++            n+=len(block);need(n<=limit,'READ_BYTE_BOUND');h.update(block)
++        after=os.fstat(f.fileno())
++    need((after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)==(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns) and n==st.st_size,'FILE_CHANGED_DURING_READ')
++    return {'bytes':n,'sha256':h.hexdigest()}
++
++def read_desc(d,limit=8*MIB):
++    need(type(d) is dict and set(d)=={'path','bytes','sha256'},'EXACT_DESCRIPTOR')
++    p=exact_path(d['path']);need(identity(p,limit)=={k:d[k] for k in ('bytes','sha256')},'DESCRIPTOR_MISMATCH')
++    raw=p.read_bytes();need(len(raw)==d['bytes'] and sha(raw)==d['sha256'],'READBACK_IDENTITY')
++    return raw
++
++def create(p,raw):
++    p=Path(p);need(len(raw)<=8*MIB,'METADATA_FILE_CAP')
++    with p.open('xb') as f:
++        os.fchmod(f.fileno(),0o600);f.write(raw);f.flush();os.fsync(f.fileno())
++    fsync_dir(p.parent)
++    return {'path':str(p),**identity(p,8*MIB)}
++
++def fsync_dir(p):
++    fd=os.open(p,os.O_RDONLY|os.O_DIRECTORY)
++    try:os.fsync(fd)
++    finally:os.close(fd)
++
++def package_check(expected_sha):
++    p=PACKAGE/'SOURCE_FREEZE.v4.json';raw=p.read_bytes()
++    need(len(raw)<=65536 and sha(raw)==expected_sha,'SOURCE_FREEZE_IDENTITY')
++    f=loads(raw);need(f['schema']=='hepta.pred-fresh-seed-source-freeze.v4','FREEZE_SCHEMA')
++    seen=set()
++    for x in f['files']:
++        rel=x['path'];parts=Path(rel).parts
++        need(not Path(rel).is_absolute() and '..' not in parts and rel not in seen,'UNIQUE_SAFE_RELATIVE_FILE')
++        seen.add(rel);p=PACKAGE/rel
++        need(p.resolve()==p and identity(p)=={k:x[k] for k in ('bytes','sha256')},'FROZEN_SOURCE_OR_INPUT_CHANGED')
++    actual=set()
++    for p in PACKAGE.rglob('*'):
++        need(not p.is_symlink(),'PACKAGE_SYMLINK')
++        if p.is_file():actual.add(str(p.relative_to(PACKAGE)))
++    need(actual==seen|{'SOURCE_FREEZE.v4.json'},'EXACT_PACKAGE_CLOSURE')
++    return f
++
++def runtime_check(entries):
++    need(type(entries) is list and 1<=len(entries)<=8192,'BOUNDED_RUNTIME_CLOSURE')
++    total=0;seen=set()
++    for d in entries:
++        p=exact_path(d['path']);need(str(p) not in seen,'UNIQUE_RUNTIME_PATH');seen.add(str(p))
++        got=identity(p,128*MIB);need(got=={k:d[k] for k in ('bytes','sha256')},'RUNTIME_FILE_CHANGED')
++        total+=got['bytes'];need(total<=512*MIB,'RUNTIME_CLOSURE_BYTE_CAP')
++    return {'files':len(entries),'bytes':total,'all_hashes_equal':True}
++
++def tree_sizes(root):
++    total=count=0
++    for p in Path(root).rglob('*'):
++        need(not p.is_symlink(),'OUTPUT_SYMLINK')
++        if p.is_file():
++            st=p.stat();need(st.st_size<=128*MIB,'OUTPUT_PER_FILE_CAP')
++            total+=st.st_size;count+=1
++            need(total<=512*MIB and count<=512,'OUTPUT_COMPLETE_WORK_CAP')
++    return {'files':count,'bytes':total}
++
++def executable_route(raw):
++    # Invocation spelling and resolved binary are separate identities.
++    need(type(raw) is str and raw and os.path.isabs(raw) and os.path.normpath(raw)==raw,'NOMINAL_ABSOLUTE_EXECUTABLE')
++    current=Path(raw);links=[];seen=set()
++    for _ in range(40):
++        requested=str(current);current=current.parent.resolve(strict=True)/current.name
++        need(str(current) not in seen,'EXECUTABLE_LINK_CYCLE');seen.add(str(current))
++        st=current.lstat()
++        if stat.S_ISLNK(st.st_mode):
++            target=os.readlink(current)
++            links.append({'requested_path':requested,'symlink_path':str(current),'target':target})
++            current=Path(target) if os.path.isabs(target) else current.parent/target
++            current=Path(os.path.normpath(str(current)))
++        else:
++            need(stat.S_ISREG(st.st_mode),'EXECUTABLE_FINAL_REGULAR')
++            final=current.resolve(strict=True)
++            return {'invocation_path':raw,'resolved_path':str(final),'symlink_chain':links,'identity':identity(final)}
++    raise ValueError('EXECUTABLE_LINK_DEPTH')
++
++def interpreter_identity(startup_sys_path):
++    import sys,platform,importlib.machinery
++    need(sys.implementation.name=='cpython' and sys.version_info[:3]==(3,12,3),'EXACT_CPYTHON_3_12_3')
++    need(sys.platform=='linux' and sys.byteorder=='little' and platform.machine()=='x86_64','LINUX_X86_64_LE')
++    for key in ('LD_PRELOAD','LD_LIBRARY_PATH','PYTHONPATH','PYTHONHOME'):
++        need(not os.environ.get(key),'UNBOUND_LOADER_ENVIRONMENT:'+key)
++    flags={k:getattr(sys.flags,k) for k in ('isolated','ignore_environment','no_user_site','no_site','safe_path','dont_write_bytecode','optimize')}
++    need(flags=={'isolated':1,'ignore_environment':1,'no_user_site':1,'no_site':0,'safe_path':True,'dont_write_bytecode':1,'optimize':0},'EXACT_I_B_STARTUP_FLAGS')
++    invocation=executable_route(sys.executable)
++    prefixes={k:getattr(sys,k) for k in ('prefix','exec_prefix','base_prefix','base_exec_prefix')}
++    need(prefixes['prefix']!=prefixes['base_prefix'] and prefixes['exec_prefix']==prefixes['prefix'],'ACTUAL_VENV_REQUIRED')
++    nominal_root=Path(invocation['invocation_path']).parent.parent
++    need(nominal_root.resolve()==Path(sys.prefix).resolve(),'NOMINAL_EXECUTABLE_IN_BOUND_VENV')
++    cfg=(nominal_root/'pyvenv.cfg').resolve(strict=True)
++    need(cfg.parent==Path(sys.prefix).resolve(),'PYVENV_CFG_AT_BOUND_PREFIX')
++    cfg_id=identity(cfg,1024*1024);cfg_pairs={}
++    for line in cfg.read_text(encoding='utf-8').splitlines():
++        if '=' in line:
++            key,value=line.split('=',1);key=key.strip().lower()
++            need(key not in cfg_pairs,'DUPLICATE_PYVENV_KEY');cfg_pairs[key]=value.strip()
++    need(cfg_pairs.get('include-system-site-packages','').lower()=='false','NO_SYSTEM_SITE_PACKAGES')
++    base=executable_route(getattr(sys,'_base_executable',None))
++    paths=list(startup_sys_path)
++    need(paths and len(paths)<=64 and all(type(x) is str and x and Path(x).is_absolute() for x in paths),'BOUNDED_ABSOLUTE_STARTUP_IMPORT_PATH')
++    path_entries=[];activation=set()
++    for raw in paths:
++        p=Path(raw)
++        path_entries.append({'path':raw,'resolved_path':str(p.resolve()),'kind':'file' if p.is_file() else 'directory' if p.is_dir() else 'missing'})
++        if p.is_dir() and p.name in ('site-packages','dist-packages'):
++            for q in p.glob('*.pth'):
++                need(q.is_file(),'PTH_REGULAR');activation.add(q.resolve())
++    # PathFinder locates a package without executing its initializer.
++    spec=importlib.machinery.PathFinder.find_spec('numpy',paths)
++    need(spec is not None and spec.origin and spec.submodule_search_locations,'NUMPY_IMPORT_LOCATION')
++    origin=Path(spec.origin).resolve(strict=True)
++    numpy_spec={'origin':str(origin),'origin_identity':identity(origin),
++                'search_locations':[str(Path(x).resolve()) for x in spec.submodule_search_locations],
++                'loader_type':type(spec.loader).__module__+'.'+type(spec.loader).__qualname__}
++    for name in ('sitecustomize','usercustomize'):
++        custom=importlib.machinery.PathFinder.find_spec(name,paths)
++        if custom is not None and custom.origin and Path(custom.origin).is_file():
++            activation.add(Path(custom.origin).resolve())
++    return {'python_version':sys.version,'implementation':sys.implementation.name,
++            'invocation_executable':invocation['invocation_path'],'resolved_executable':invocation['resolved_path'],
++            'executable_identity':invocation['identity'],'executable_symlink_chain':invocation['symlink_chain'],
++            'base_executable':base,'prefixes':prefixes,'resolved_prefixes':{k:str(Path(v).resolve()) for k,v in prefixes.items()},
++            'pyvenv_cfg':{'path':str(cfg),**cfg_id},'pyvenv_cfg_values':cfg_pairs,'startup_flags':flags,
++            'startup_sys_path':paths,'startup_import_path_entries':path_entries,
++            'startup_activation_files':[{'path':str(p),**identity(p,8*MIB)} for p in sorted(activation)],
++            'numpy_import_spec_without_import':numpy_spec,'byteorder':sys.byteorder,'machine':platform.machine()}
++
++def require_interpreter(snapshot,startup_sys_path):
++    observed=interpreter_identity(startup_sys_path)
++    need(observed==snapshot['interpreter'],'PINNED_INVOCATION_PREFIX_IMPORT_AND_BINARY_IDENTITY')
++    return observed
+--- v3/control/owner.py
++++ v4/control/owner.py
+@@ -1,195 +1,202 @@
+-"""One fresh run, one owned child PGID. No automatic scientific retry."""
+-import sys
+-sys.dont_write_bytecode=True
+-import time
+-STARTED=time.monotonic()
+-import argparse,os,resource,signal,subprocess,traceback
+-from pathlib import Path
+-sys.path.insert(0,str(Path(__file__).resolve().parent))
+-from common import PACKAGE,MIB,need,wire,sha,loads,identity,read_desc,create,package_check,runtime_check,tree_sizes,fsync_dir,exact_path,require_interpreter
+-
+-HARD=STARTED+390
+-CHILD_WALL=360
+-CONSOLE_CAP=8*MIB
+-OWNED_SIGNALS={signal.SIGALRM,signal.SIGTERM,signal.SIGINT,signal.SIGXCPU}
+-
+-def alarm(*_):raise TimeoutError('OWNER_ABSOLUTE_390_SECONDS')
+-
+-def child_limits():
+-    # POSIX signal masks survive exec. Never leave the worker alarm/CPU/stop
+-    # signals blocked by the parent's short process-registration critical section.
+-    signal.pthread_sigmask(signal.SIG_UNBLOCK,OWNED_SIGNALS)
+-    resource.setrlimit(resource.RLIMIT_CPU,(300,330))
+-    resource.setrlimit(resource.RLIMIT_AS,(1024*MIB,)*2)
+-    resource.setrlimit(resource.RLIMIT_FSIZE,(128*MIB,)*2)
+-
+-def cpu_self():
+-    r=resource.getrusage(resource.RUSAGE_SELF);return r.ru_utime+r.ru_stime
+-
+-def cpu_live(pid):
+-    raw=Path('/proc',str(pid),'stat').read_text()
+-    tail=raw.rsplit(')',1)[1].strip().split()
+-    need(len(tail)>12,'PROC_STAT_LAYOUT')
+-    return (int(tail[11])+int(tail[12]))/os.sysconf('SC_CLK_TCK')
+-
+-def exited_without_reap(p):
+-    return os.waitid(os.P_PID,p.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+-
+-def cleanup(p,state):
+-    """Retain our direct child's PID until the single group cleanup then wait4."""
+-    if state['reaped']:return
+-    need(time.monotonic()<HARD,'CLEANUP_WITHIN_ORIGINAL_OUTER_DEADLINE')
+-    if not state['group_cleanup_attempted']:
+-        # Popen has not been polled/reaped. Its direct-child PID cannot be reused.
+-        state['group_cleanup_attempted']=True
+-        try:os.killpg(p.pid,signal.SIGKILL);state['group_cleanup_signal_sent']=True
+-        except ProcessLookupError:state['group_absent_at_cleanup']=True
+-    while exited_without_reap(p) is None:
+-        need(time.monotonic()<HARD,'CLEANUP_HARD_DEADLINE')
+-        time.sleep(min(.01,max(0,HARD-time.monotonic())))
+-    pid,status,usage=os.wait4(p.pid,0)
+-    need(pid==p.pid,'SOLE_DIRECT_CHILD_REAP')
+-    p.returncode=os.waitstatus_to_exitcode(status)
+-    state.update(reaped=True,child_exit_code=p.returncode,child_cpu_seconds=usage.ru_utime+usage.ru_stime,
+-                 child_maxrss_bytes=usage.ru_maxrss*1024)
+-
+-def main():
+-    need(not (signal.pthread_sigmask(signal.SIG_BLOCK,set()) & OWNED_SIGNALS),'ENTRY_OWNED_SIGNALS_UNBLOCKED')
+-    for sig in OWNED_SIGNALS:signal.signal(sig,alarm)
+-    signal.setitimer(signal.ITIMER_REAL,max(.001,HARD-time.monotonic()))
+-    resource.setrlimit(resource.RLIMIT_CPU,(300,330))
+-    resource.setrlimit(resource.RLIMIT_AS,(1024*MIB,)*2)
+-    resource.setrlimit(resource.RLIMIT_FSIZE,(128*MIB,)*2)
+-    parser=argparse.ArgumentParser();parser.add_argument('--config',required=True);parser.add_argument('--config-sha256',required=True)
+-    args=parser.parse_args();p=None;out=None;stdout=stderr=None
+-    state={'popen_attempts':0,'direct_children_created':0,'group_cleanup_attempted':False,
+-           'group_cleanup_signal_sent':False,'group_absent_at_cleanup':False,'reaped':False,
+-           'child_exit_code':None,'child_cpu_seconds':None,'child_maxrss_bytes':None}
+-    try:
+-        raw=Path(args.config).read_bytes();need(len(raw)<=65536 and sha(raw)==args.config_sha256,'CONFIG_IDENTITY')
+-        c=loads(raw);need(c['schema']=='hepta.pred-fresh-owned-run-config.v3','CONFIG_SCHEMA')
+-        need(c['package_root']==str(PACKAGE),'EXACT_PACKAGE_ROOT')
+-        freeze=package_check(c['source_freeze_sha256'])
+-        protocol=loads((PACKAGE/'PROTOCOL.v3.json').read_bytes())
+-        registration=loads((PACKAGE/'SEED_REGISTRATION.v3.json').read_bytes())
+-        need(protocol['sampling']['seed_base']==202701030900000 and registration['new_seed_base']==202701030900000,
+-             'FIXED_FRESH_SEED_ONLY_NAMESPACE')
+-        need(registration['original_freshness_gate_pass'] is False and registration['all_known_listed_ranges_disjoint'] is True,
+-             'OLD_EXPOSURE_PRESERVED_AND_LISTED_DISJOINTNESS')
+-        e=loads(read_desc(c['environment']))
+-        need(e['schema']=='hepta.pred-fresh-environment.v3' and e['status']=='METADATA_PREPARED'
+-             and e['source_freeze_sha256']==c['source_freeze_sha256'] and e['source_postcheck'] is True,'ACTUAL_PREPARED_ENVIRONMENT')
+-        need(e['source_protocol']==identity(PACKAGE/'PROTOCOL.v3.json') and e['package_root']==str(PACKAGE),'ACTUAL_ENVIRONMENT_SOURCE_BINDING')
+-        require_interpreter(e['snapshot'])
+-        review=loads(read_desc(c['independent_execution_review']))
+-        need(review['schema']=='hepta.pred-fresh-execution-review.v3' and review['review_pass'] is True
+-             and review['source_freeze_sha256']==c['source_freeze_sha256'] and review['environment_sha256']==c['environment']['sha256']
+-             and review['exact_original_scientific_budgets_preserved'] is True and review['fresh_seed_registration_verified'] is True
+-             and review['production_adoption_admitted'] is False,'INDEPENDENT_SOURCE_ENVIRONMENT_OWNER_REVIEW')
+-        a=loads(read_desc(c['root_admission']))
+-        need(a['schema']=='hepta.pred-fresh-root-admission.v3' and a['admitted'] is True
+-             and a['source_freeze_sha256']==c['source_freeze_sha256'] and a['environment_sha256']==c['environment']['sha256']
+-             and a['execution_review_sha256']==c['independent_execution_review']['sha256']
+-             and a['scientific_attempts_admitted']==1 and a['automatic_retries']==0 and a['production_adoption_admitted'] is False,
+-             'ROOT_UNIQUE_SCIENTIFIC_DISPATCH_AUTHORITY')
+-        need(c['provider_request']=={'route':'ROG_ISOLATED_CPU_ORIGINAL_BUDGET','host':'rog','timeout_seconds':390,
+-             'cpu_quota_percent':100,'memory_max_bytes':1073741824,'nice':15},'UNCHANGED_EXPLICIT_PROVIDER_RESOURCE_REQUEST')
+-        need(a['provider_request']==c['provider_request'] and a['normal_route_mismatch_evidence_bound'] is True,'ROOT_ACTUAL_RESOURCE_ROUTE_BINDING')
+-        before_runtime=runtime_check(e['snapshot']['runtime_files'])
+-        out=exact_path(c['run_root']);need(not out.exists() and not out.is_relative_to(PACKAGE),'FRESH_CREATE_ONLY_RUN_ROOT')
+-        need(a['run_root']==str(out),'ROOT_EXACT_NEW_RUN_ROOT')
+-        need(HARD-time.monotonic()>CHILD_WALL+2,'FULL_UNCHANGED_MAIN_BUDGET_AVAILABLE')
+-        out.mkdir(mode=0o700,parents=False);fsync_dir(out.parent)
+-        intent={'schema':'hepta.pred-fresh-owned-intent.v3','configuration_sha256':args.config_sha256,
+-          'source_freeze_sha256':c['source_freeze_sha256'],'protocol':identity(PACKAGE/'PROTOCOL.v3.json'),
+-          'environment':c['environment'],'independent_execution_review':c['independent_execution_review'],
+-          'root_admission':c['root_admission'],'provider_request':c['provider_request'],
+-          'planned_scientific_children':1,'automatic_retry':False,'full_main_wall_seconds':360,
+-          'outer_total_seconds':390,'old_duplicate_protocol_not_executed':True}
+-        create(out/'DISPATCH_INTENT.json',wire(intent))
+-        env=dict(os.environ);env.update(protocol['thread_environment'])
+-        for k in ('LD_PRELOAD','LD_LIBRARY_PATH','PYTHONPATH','PYTHONHOME'):need(not env.get(k),'UNCHANGED_EMPTY_LOADER_ENVIRONMENT')
+-        stdout=(out/'stdout.log').open('xb');stderr=(out/'stderr.log').open('xb')
+-        os.fchmod(stdout.fileno(),0o600);os.fchmod(stderr.fileno(),0o600)
+-        command=[e['snapshot']['resolved_executable'],'-I','-B',str(PACKAGE/'source/run_diagnostic.py'),
+-                 '--protocol',str(PACKAGE/'PROTOCOL.v3.json'),'--protocol-sha256',identity(PACKAGE/'PROTOCOL.v3.json')['sha256'],
+-                 '--output',str(out/'science')]
+-        child_started=time.monotonic();child_deadline=min(child_started+CHILD_WALL,HARD-2)
+-        state['popen_attempts']=1
+-        previous_mask=signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)
+-        try:
+-            p=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,cwd=out,
+-                               env=env,start_new_session=True,preexec_fn=child_limits,close_fds=True)
+-            state['direct_children_created']=1;state['pid']=p.pid;state['pgid']=p.pid
+-        finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
+-        need(os.getpgid(p.pid)==p.pid,'ONE_OWNED_NEW_PGID')
+-        create(out/'PROCESS_STARTED.json',wire({'command':command,'pid':p.pid,'pgid':p.pid,
+-            'child_budget_includes_spawn_and_python_startup':True,'monotonic_child_deadline':child_deadline,
+-            'monotonic_outer_deadline':HARD,'owner_wall_before_spawn_seconds':child_started-STARTED}))
+-        while True:
+-            need(time.monotonic()<child_deadline,'MAIN_360_SECONDS_INCLUDING_STARTUP')
+-            need(os.fstat(stdout.fileno()).st_size+os.fstat(stderr.fileno()).st_size<=CONSOLE_CAP,'COMBINED_CONSOLE_CAP')
+-            # The original child RLIMIT remains 300/330. This extra aggregate
+-            # acceptance guard is stricter, never an enlargement of that budget.
+-            need(cpu_self()+cpu_live(p.pid)<=300,'AGGREGATE_OWNER_CHILD_CPU_SOFT_CAP')
+-            tree_sizes(out)
+-            if exited_without_reap(p) is not None:break
+-            time.sleep(.05)
+-        state['exit_observed_WNOWAIT']=True
+-        cleanup(p,state)
+-        need(p.returncode==0,'AUTHORITATIVE_CHILD_EXIT_ZERO')
+-        stdout.flush();stderr.flush();os.fsync(stdout.fileno());os.fsync(stderr.fileno())
+-        need(os.fstat(stdout.fileno()).st_size+os.fstat(stderr.fileno()).st_size<=CONSOLE_CAP,'FINAL_COMBINED_CONSOLE_CAP')
+-        stdout.close();stderr.close();stdout=stderr=None
+-        result=loads((out/'science/RESULT.json').read_bytes());closed=loads((out/'science/CLOSED.json').read_bytes())
+-        need(result['completed_diagnostic'] is True and result['production_adoption'] is False and closed['complete'] is True,'COMPLETE_UNPROMOTED_DIAGNOSTIC')
+-        need(closed['result']==identity(out/'science/RESULT.json') and closed['source_unchanged'] is True
+-             and closed['protocol_sha256']==identity(PACKAGE/'PROTOCOL.v3.json')['sha256'],'CLOSED_ARTIFACT_BINDING')
+-        need(result['generation_counts']=={'rng_instances':32,'categorical_draws':4096,'base_observations':2048,'delivered_mirrored_observations':4096},'EXACT_GENERATOR_COUNTS')
+-        for k,v in protocol['maximum_calls'].items():
+-            need(result['actual_calls']['entered'][k]==result['actual_calls']['completed'][k]==v
+-                 and result['actual_calls']['failed'].get(k,0)==0,'ALL_FROZEN_CALLS_COMPLETE:'+k)
+-        for g,f in enumerate(('markov_iid','markov_high_hazard')):
+-            rows=loads((out/'science'/f/'INPUTS.json').read_bytes())
+-            need([(r['family'],r['pair'],r['mirror'],r['seed']) for r in rows]==
+-                 [(f,i,m,202701030900000+10000*g+i) for i in range(16) for m in (1,-1)],'ACTUAL_FROZEN_FRESH_SEED_IDENTITIES')
+-            arc=out/'science'/(f+'.RAW.zip')
+-            need(identity(arc)==result['archives'][arc.name] and arc.stat().st_size<=120*MIB,'BOTH_COMPLETE_ORIGINAL_FAMILY_ARCHIVES')
+-        package_check(c['source_freeze_sha256']);after_runtime=runtime_check(e['snapshot']['runtime_files'])
+-        need(before_runtime==after_runtime,'UNCHANGED_BOUND_RUNTIME')
+-        manifest={str(f.relative_to(out)):identity(f) for f in sorted(out.rglob('*')) if f.is_file()}
+-        create(out/'ARTIFACT_MANIFEST.json',wire(manifest));tree_sizes(out)
+-        need(time.monotonic()<HARD-1 and cpu_self()+state['child_cpu_seconds']<=300,'FINAL_WALL_AND_AGGREGATE_CPU_ELIGIBILITY')
+-        terminal={'schema':'hepta.pred-fresh-owned-terminal.v3','status':'completed','state':state,
+-          'source_postcheck':True,'runtime_postcheck':True,'actual_seed_identity_check':True,
+-          'old_run_statuses_unchanged':True,'automatic_retry':False,'production_adoption':False,
+-          'child_wall_before_owner_checks_seconds':time.monotonic()-child_started,
+-          'owner_cpu_seconds':cpu_self(),'aggregate_cpu_seconds':cpu_self()+state['child_cpu_seconds'],
+-          'elapsed_before_terminal_fsync_seconds':time.monotonic()-STARTED,
+-          'success_also_requires_external_exit0_and_deadline_receipt':True}
+-        create(out/'OWNER_TERMINAL.json',wire(terminal));fsync_dir(out)
+-        tree_sizes(out)
+-        need(time.monotonic()<HARD and cpu_self()+state['child_cpu_seconds']<=300,'AFTER_FSYNC_HARD_SUCCESS_GATE')
+-        signal.setitimer(signal.ITIMER_REAL,0)
+-        print(wire({'completed':True,'owner_terminal':identity(out/'OWNER_TERMINAL.json'),'production_adoption':False}).decode(),end='',flush=True)
+-        return 0
+-    except BaseException as exc:
+-        cleanup_error=None
+-        if p is not None and not state['reaped']:
+-            try:cleanup(p,state)
+-            except BaseException as cexc:cleanup_error=repr(cexc)
+-        for f in (stdout,stderr):
+-            if f is not None:
+-                try:f.flush();os.fsync(f.fileno());f.close()
+-                except BaseException:pass
+-        if out is not None and out.exists() and time.monotonic()<HARD:
+-            failure={'schema':'hepta.pred-fresh-owned-failure.v3','status':'failed_or_unknown','error':repr(exc),
+-                'traceback':traceback.format_exc(),'state':state,'cleanup_error':cleanup_error,
+-                'scientific_counts_require_original_child_files_and_provider_terminal':True,
+-                'missing_result_does_not_imply_zero_science':True,'partial_files_preserved':True,
+-                'no_retry':True,'production_adoption':False,'elapsed_before_failure_fsync_seconds':time.monotonic()-STARTED}
+-            if not (out/'OWNER_FAILURE.json').exists():create(out/'OWNER_FAILURE.json',wire(failure))
+-        signal.setitimer(signal.ITIMER_REAL,0)
+-        raise
+-
+-if __name__=='__main__':raise SystemExit(main())
++"""One fresh run, one owned child PGID. No automatic scientific retry."""
++import sys
++STARTUP_SYS_PATH=tuple(sys.path)
++sys.dont_write_bytecode=True
++import time
++STARTED=time.monotonic()
++import argparse,os,resource,signal,subprocess,traceback
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from common import PACKAGE,MIB,need,wire,sha,loads,identity,read_desc,create,package_check,runtime_check,tree_sizes,fsync_dir,exact_path,require_interpreter
++
++HARD=STARTED+390
++CHILD_WALL=360
++CONSOLE_CAP=8*MIB
++OWNED_SIGNALS={signal.SIGALRM,signal.SIGTERM,signal.SIGINT,signal.SIGXCPU}
++
++def alarm(*_):raise TimeoutError('OWNER_ABSOLUTE_390_SECONDS')
++
++def child_limits():
++    # POSIX signal masks survive exec. Never leave the worker alarm/CPU/stop
++    # signals blocked by the parent's short process-registration critical section.
++    signal.pthread_sigmask(signal.SIG_UNBLOCK,OWNED_SIGNALS)
++    resource.setrlimit(resource.RLIMIT_CPU,(300,330))
++    resource.setrlimit(resource.RLIMIT_AS,(1024*MIB,)*2)
++    resource.setrlimit(resource.RLIMIT_FSIZE,(128*MIB,)*2)
++
++def cpu_self():
++    r=resource.getrusage(resource.RUSAGE_SELF);return r.ru_utime+r.ru_stime
++
++def cpu_live(pid):
++    raw=Path('/proc',str(pid),'stat').read_text()
++    tail=raw.rsplit(')',1)[1].strip().split()
++    need(len(tail)>12,'PROC_STAT_LAYOUT')
++    return (int(tail[11])+int(tail[12]))/os.sysconf('SC_CLK_TCK')
++
++def exited_without_reap(p):
++    return os.waitid(os.P_PID,p.pid,os.WEXITED|os.WNOHANG|os.WNOWAIT)
++
++def cleanup(p,state):
++    """Retain our direct child's PID until the single group cleanup then wait4."""
++    if state['reaped']:return
++    need(time.monotonic()<HARD,'CLEANUP_WITHIN_ORIGINAL_OUTER_DEADLINE')
++    if not state['group_cleanup_attempted']:
++        # Popen has not been polled/reaped. Its direct-child PID cannot be reused.
++        state['group_cleanup_attempted']=True
++        try:os.killpg(p.pid,signal.SIGKILL);state['group_cleanup_signal_sent']=True
++        except ProcessLookupError:state['group_absent_at_cleanup']=True
++    while exited_without_reap(p) is None:
++        need(time.monotonic()<HARD,'CLEANUP_HARD_DEADLINE')
++        time.sleep(min(.01,max(0,HARD-time.monotonic())))
++    pid,status,usage=os.wait4(p.pid,0)
++    need(pid==p.pid,'SOLE_DIRECT_CHILD_REAP')
++    p.returncode=os.waitstatus_to_exitcode(status)
++    state.update(reaped=True,child_exit_code=p.returncode,child_cpu_seconds=usage.ru_utime+usage.ru_stime,
++                 child_maxrss_bytes=usage.ru_maxrss*1024)
++
++def main():
++    need(not (signal.pthread_sigmask(signal.SIG_BLOCK,set()) & OWNED_SIGNALS),'ENTRY_OWNED_SIGNALS_UNBLOCKED')
++    for sig in OWNED_SIGNALS:signal.signal(sig,alarm)
++    signal.setitimer(signal.ITIMER_REAL,max(.001,HARD-time.monotonic()))
++    resource.setrlimit(resource.RLIMIT_CPU,(300,330))
++    resource.setrlimit(resource.RLIMIT_AS,(1024*MIB,)*2)
++    resource.setrlimit(resource.RLIMIT_FSIZE,(128*MIB,)*2)
++    parser=argparse.ArgumentParser();parser.add_argument('--config',required=True);parser.add_argument('--config-sha256',required=True)
++    args=parser.parse_args();p=None;out=None;stdout=stderr=None
++    state={'popen_attempts':0,'direct_children_created':0,'group_cleanup_attempted':False,
++           'group_cleanup_signal_sent':False,'group_absent_at_cleanup':False,'reaped':False,
++           'child_exit_code':None,'child_cpu_seconds':None,'child_maxrss_bytes':None}
++    try:
++        raw=Path(args.config).read_bytes();need(len(raw)<=65536 and sha(raw)==args.config_sha256,'CONFIG_IDENTITY')
++        c=loads(raw);need(c['schema']=='hepta.pred-fresh-owned-run-config.v4','CONFIG_SCHEMA')
++        need(c['package_root']==str(PACKAGE),'EXACT_PACKAGE_ROOT')
++        freeze=package_check(c['source_freeze_sha256'])
++        protocol=loads((PACKAGE/'PROTOCOL.v3.json').read_bytes())
++        registration=loads((PACKAGE/'SEED_REGISTRATION.v3.json').read_bytes())
++        need(protocol['sampling']['seed_base']==202701030900000 and registration['new_seed_base']==202701030900000,
++             'FIXED_FRESH_SEED_ONLY_NAMESPACE')
++        need(registration['original_freshness_gate_pass'] is False and registration['all_known_listed_ranges_disjoint'] is True,
++             'OLD_EXPOSURE_PRESERVED_AND_LISTED_DISJOINTNESS')
++        e=loads(read_desc(c['environment']))
++        need(e['schema']=='hepta.pred-fresh-environment.v4' and e['status']=='METADATA_PREPARED'
++             and e['source_freeze_sha256']==c['source_freeze_sha256'] and e['source_postcheck'] is True,'ACTUAL_PREPARED_ENVIRONMENT')
++        need(e['source_protocol']==identity(PACKAGE/'PROTOCOL.v3.json') and e['package_root']==str(PACKAGE),'ACTUAL_ENVIRONMENT_SOURCE_BINDING')
++        require_interpreter(e['snapshot'],STARTUP_SYS_PATH)
++        review=loads(read_desc(c['independent_execution_review']))
++        need(review['schema']=='hepta.pred-fresh-execution-review.v4' and review['review_pass'] is True
++             and review['source_freeze_sha256']==c['source_freeze_sha256'] and review['environment_sha256']==c['environment']['sha256']
++             and review['exact_original_scientific_budgets_preserved'] is True and review['fresh_seed_registration_verified'] is True
++             and review['production_adoption_admitted'] is False,'INDEPENDENT_SOURCE_ENVIRONMENT_OWNER_REVIEW')
++        a=loads(read_desc(c['root_admission']))
++        need(a['schema']=='hepta.pred-fresh-root-admission.v4' and a['admitted'] is True
++             and a['source_freeze_sha256']==c['source_freeze_sha256'] and a['environment_sha256']==c['environment']['sha256']
++             and a['execution_review_sha256']==c['independent_execution_review']['sha256']
++             and a['scientific_attempts_admitted']==1 and a['automatic_retries']==0 and a['production_adoption_admitted'] is False,
++             'ROOT_UNIQUE_SCIENTIFIC_DISPATCH_AUTHORITY')
++        need(c['provider_request']=={'route':'ROG_ISOLATED_CPU_ORIGINAL_BUDGET','host':'rog','timeout_seconds':390,
++             'cpu_quota_percent':100,'memory_max_bytes':1073741824,'nice':15},'UNCHANGED_EXPLICIT_PROVIDER_RESOURCE_REQUEST')
++        need(a['provider_request']==c['provider_request'] and a['normal_route_mismatch_evidence_bound'] is True,'ROOT_ACTUAL_RESOURCE_ROUTE_BINDING')
++        before_runtime=runtime_check(e['snapshot']['runtime_files'])
++        out=exact_path(c['run_root']);need(not out.exists() and not out.is_relative_to(PACKAGE),'FRESH_CREATE_ONLY_RUN_ROOT')
++        need(a['run_root']==str(out),'ROOT_EXACT_NEW_RUN_ROOT')
++        need(HARD-time.monotonic()>CHILD_WALL+2,'FULL_UNCHANGED_MAIN_BUDGET_AVAILABLE')
++        out.mkdir(mode=0o700,parents=False);fsync_dir(out.parent)
++        intent={'schema':'hepta.pred-fresh-owned-intent.v4','configuration_sha256':args.config_sha256,
++          'source_freeze_sha256':c['source_freeze_sha256'],'protocol':identity(PACKAGE/'PROTOCOL.v3.json'),
++          'environment':c['environment'],'independent_execution_review':c['independent_execution_review'],
++          'root_admission':c['root_admission'],'provider_request':c['provider_request'],
++          'planned_scientific_children':1,'automatic_retry':False,'full_main_wall_seconds':360,
++          'outer_total_seconds':390,'old_duplicate_protocol_not_executed':True}
++        create(out/'DISPATCH_INTENT.json',wire(intent))
++        env=dict(os.environ);env.update(protocol['thread_environment'])
++        for k in ('LD_PRELOAD','LD_LIBRARY_PATH','PYTHONPATH','PYTHONHOME'):need(not env.get(k),'UNCHANGED_EMPTY_LOADER_ENVIRONMENT')
++        stdout=(out/'stdout.log').open('xb');stderr=(out/'stderr.log').open('xb')
++        os.fchmod(stdout.fileno(),0o600);os.fchmod(stderr.fileno(),0o600)
++        command=[e['snapshot']['interpreter']['invocation_executable'],'-I','-B',str(PACKAGE/'control/scientific_entry.py'),
++                 '--environment',c['environment']['path'],'--environment-bytes',str(c['environment']['bytes']),
++                 '--environment-sha256',c['environment']['sha256'],'--freeze-sha256',c['source_freeze_sha256'],
++                 '--output',str(out/'science'),'--startup-receipt',str(out/'CHILD_INTERPRETER.json')]
++        child_started=time.monotonic();child_deadline=min(child_started+CHILD_WALL,HARD-2)
++        state['popen_attempts']=1
++        previous_mask=signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)
++        try:
++            p=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,cwd=out,
++                               env=env,start_new_session=True,preexec_fn=child_limits,close_fds=True)
++            state['direct_children_created']=1;state['pid']=p.pid;state['pgid']=p.pid
++        finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)
++        need(os.getpgid(p.pid)==p.pid,'ONE_OWNED_NEW_PGID')
++        create(out/'PROCESS_STARTED.json',wire({'command':command,'pid':p.pid,'pgid':p.pid,
++            'child_budget_includes_spawn_and_python_startup':True,'monotonic_child_deadline':child_deadline,
++            'monotonic_outer_deadline':HARD,'owner_wall_before_spawn_seconds':child_started-STARTED}))
++        while True:
++            need(time.monotonic()<child_deadline,'MAIN_360_SECONDS_INCLUDING_STARTUP')
++            need(os.fstat(stdout.fileno()).st_size+os.fstat(stderr.fileno()).st_size<=CONSOLE_CAP,'COMBINED_CONSOLE_CAP')
++            # The original child RLIMIT remains 300/330. This extra aggregate
++            # acceptance guard is stricter, never an enlargement of that budget.
++            need(cpu_self()+cpu_live(p.pid)<=300,'AGGREGATE_OWNER_CHILD_CPU_SOFT_CAP')
++            tree_sizes(out)
++            if exited_without_reap(p) is not None:break
++            time.sleep(.05)
++        state['exit_observed_WNOWAIT']=True
++        cleanup(p,state)
++        need(p.returncode==0,'AUTHORITATIVE_CHILD_EXIT_ZERO')
++        stdout.flush();stderr.flush();os.fsync(stdout.fileno());os.fsync(stderr.fileno())
++        need(os.fstat(stdout.fileno()).st_size+os.fstat(stderr.fileno()).st_size<=CONSOLE_CAP,'FINAL_COMBINED_CONSOLE_CAP')
++        stdout.close();stderr.close();stdout=stderr=None
++        child_identity=loads((out/'CHILD_INTERPRETER.json').read_bytes())
++        need(child_identity['schema']=='hepta.pred-fresh-child-interpreter.v4' and child_identity['pre_science_startup_verified'] is True
++             and child_identity['source_freeze_sha256']==c['source_freeze_sha256'] and child_identity['environment']==c['environment']
++             and child_identity['interpreter']==e['snapshot']['interpreter'],'ACTUAL_CHILD_USED_PINNED_NOMINAL_VENV')
++        result=loads((out/'science/RESULT.json').read_bytes());closed=loads((out/'science/CLOSED.json').read_bytes())
++        need(result['completed_diagnostic'] is True and result['production_adoption'] is False and closed['complete'] is True,'COMPLETE_UNPROMOTED_DIAGNOSTIC')
++        need(closed['result']==identity(out/'science/RESULT.json') and closed['source_unchanged'] is True
++             and closed['protocol_sha256']==identity(PACKAGE/'PROTOCOL.v3.json')['sha256'],'CLOSED_ARTIFACT_BINDING')
++        need(result['generation_counts']=={'rng_instances':32,'categorical_draws':4096,'base_observations':2048,'delivered_mirrored_observations':4096},'EXACT_GENERATOR_COUNTS')
++        for k,v in protocol['maximum_calls'].items():
++            need(result['actual_calls']['entered'][k]==result['actual_calls']['completed'][k]==v
++                 and result['actual_calls']['failed'].get(k,0)==0,'ALL_FROZEN_CALLS_COMPLETE:'+k)
++        for g,f in enumerate(('markov_iid','markov_high_hazard')):
++            rows=loads((out/'science'/f/'INPUTS.json').read_bytes())
++            need([(r['family'],r['pair'],r['mirror'],r['seed']) for r in rows]==
++                 [(f,i,m,202701030900000+10000*g+i) for i in range(16) for m in (1,-1)],'ACTUAL_FROZEN_FRESH_SEED_IDENTITIES')
++            arc=out/'science'/(f+'.RAW.zip')
++            need(identity(arc)==result['archives'][arc.name] and arc.stat().st_size<=120*MIB,'BOTH_COMPLETE_ORIGINAL_FAMILY_ARCHIVES')
++        package_check(c['source_freeze_sha256']);require_interpreter(e['snapshot'],STARTUP_SYS_PATH)
++        after_runtime=runtime_check(e['snapshot']['runtime_files'])
++        need(before_runtime==after_runtime,'UNCHANGED_BOUND_RUNTIME')
++        manifest={str(f.relative_to(out)):identity(f) for f in sorted(out.rglob('*')) if f.is_file()}
++        create(out/'ARTIFACT_MANIFEST.json',wire(manifest));tree_sizes(out)
++        need(time.monotonic()<HARD-1 and cpu_self()+state['child_cpu_seconds']<=300,'FINAL_WALL_AND_AGGREGATE_CPU_ELIGIBILITY')
++        terminal={'schema':'hepta.pred-fresh-owned-terminal.v4','status':'completed','state':state,
++          'source_postcheck':True,'runtime_postcheck':True,'actual_seed_identity_check':True,
++          'old_run_statuses_unchanged':True,'automatic_retry':False,'production_adoption':False,
++          'child_wall_before_owner_checks_seconds':time.monotonic()-child_started,
++          'owner_cpu_seconds':cpu_self(),'aggregate_cpu_seconds':cpu_self()+state['child_cpu_seconds'],
++          'elapsed_before_terminal_fsync_seconds':time.monotonic()-STARTED,
++          'success_also_requires_external_exit0_and_deadline_receipt':True}
++        create(out/'OWNER_TERMINAL.json',wire(terminal));fsync_dir(out)
++        tree_sizes(out)
++        need(time.monotonic()<HARD and cpu_self()+state['child_cpu_seconds']<=300,'AFTER_FSYNC_HARD_SUCCESS_GATE')
++        signal.setitimer(signal.ITIMER_REAL,0)
++        print(wire({'completed':True,'owner_terminal':identity(out/'OWNER_TERMINAL.json'),'production_adoption':False}).decode(),end='',flush=True)
++        return 0
++    except BaseException as exc:
++        cleanup_error=None
++        if p is not None and not state['reaped']:
++            try:cleanup(p,state)
++            except BaseException as cexc:cleanup_error=repr(cexc)
++        for f in (stdout,stderr):
++            if f is not None:
++                try:f.flush();os.fsync(f.fileno());f.close()
++                except BaseException:pass
++        if out is not None and out.exists() and time.monotonic()<HARD:
++            failure={'schema':'hepta.pred-fresh-owned-failure.v4','status':'failed_or_unknown','error':repr(exc),
++                'traceback':traceback.format_exc(),'state':state,'cleanup_error':cleanup_error,
++                'scientific_counts_require_original_child_files_and_provider_terminal':True,
++                'missing_result_does_not_imply_zero_science':True,'partial_files_preserved':True,
++                'no_retry':True,'production_adoption':False,'elapsed_before_failure_fsync_seconds':time.monotonic()-STARTED}
++            if not (out/'OWNER_FAILURE.json').exists():create(out/'OWNER_FAILURE.json',wire(failure))
++        signal.setitimer(signal.ITIMER_REAL,0)
++        raise
++
++if __name__=='__main__':raise SystemExit(main())
+--- v3/control/prepare_environment.py
++++ v4/control/prepare_environment.py
+@@ -1,94 +1,102 @@
+-"""One metadata-only preparation; no NumPy/actor import or data generation."""
+-import sys
+-sys.dont_write_bytecode=True
+-import time
+-STARTED=time.monotonic()
+-import argparse,ast,importlib.metadata,os,platform,resource,signal,sysconfig,traceback
+-from pathlib import Path
+-sys.path.insert(0,str(Path(__file__).resolve().parent))
+-from common import PACKAGE,MIB,need,wire,sha,loads,identity,create,package_check,fsync_dir
+-
+-def main():
+-    resource.setrlimit(resource.RLIMIT_CPU,(30,31));resource.setrlimit(resource.RLIMIT_AS,(MIB*1024,)*2)
+-    resource.setrlimit(resource.RLIMIT_FSIZE,(8*MIB,)*2)
+-    deadline=STARTED+45
+-    def alarm(*_):raise TimeoutError('METADATA_ABSOLUTE_45_SECONDS')
+-    signal.signal(signal.SIGALRM,alarm);signal.setitimer(signal.ITIMER_REAL,max(.001,deadline-time.monotonic()))
+-    parser=argparse.ArgumentParser();parser.add_argument('--freeze-sha256',required=True);parser.add_argument('--output',required=True)
+-    args=parser.parse_args();out=Path(args.output)
+-    need(out.is_absolute() and out.resolve()==out and not out.exists() and not out.is_relative_to(PACKAGE),'CREATE_ONLY_METADATA_OUTSIDE_PACKAGE')
+-    out.mkdir(mode=0o700,parents=False)
+-    try:
+-        freeze=package_check(args.freeze_sha256)
+-        protocol=loads((PACKAGE/'PROTOCOL.v3.json').read_bytes())
+-        need(sys.implementation.name=='cpython' and sys.version_info[:3]==(3,12,3),'FIXED_RESEARCH_PYTHON_3_12_3')
+-        need(sys.platform=='linux' and platform.machine()=='x86_64' and sys.byteorder=='little','LINUX_X64_LE')
+-        for key in ('LD_PRELOAD','LD_LIBRARY_PATH','PYTHONPATH','PYTHONHOME'):
+-            need(not os.environ.get(key),'UNBOUND_LOADER_ENVIRONMENT:'+key)
+-        for k,v in protocol['thread_environment'].items():need(os.environ.get(k)==v,'EXACT_THREAD_ENVIRONMENT:'+k)
+-        parsed=[]
+-        for d in freeze['files']:
+-            if d['path'].endswith('.py'):
+-                ast.parse((PACKAGE/d['path']).read_bytes(),filename=d['path']);parsed.append(d['path'])
+-        dist=importlib.metadata.distribution('numpy');need(dist.version=='2.3.5','FIXED_NUMPY_2_3_5_METADATA')
+-        need('numpy' not in sys.modules and 'torch' not in sys.modules,'NO_NUMERIC_TARGET_IMPORT')
+-        paths=set();roles={}
+-        def add(p,role):
+-            p=Path(p).resolve()
+-            need(p.is_file(),'RUNTIME_MEMBER_EXISTS:'+str(p))
+-            paths.add(p);roles.setdefault(str(p),set()).add(role)
+-            need(len(paths)<=8192,'RUNTIME_FILE_COUNT_BOUND')
+-        add(sys.executable,'interpreter')
+-        stdlib=Path(sysconfig.get_paths()['stdlib']).resolve()
+-        omitted={'site-packages','dist-packages','test','tests','tkinter','idlelib','turtledemo','ensurepip','venv'}
+-        for root,dirs,files in os.walk(stdlib,followlinks=False):
+-            dirs[:]=sorted(d for d in dirs if d not in omitted and not (Path(root)/d).is_symlink())
+-            for name in sorted(files):
+-                p=Path(root)/name
+-                if p.suffix in ('.py','.pyc','.so'):add(p,'bounded-stdlib-code')
+-        prefix=Path(sys.prefix).resolve()
+-        need(dist.files is not None,'NUMPY_RECORD_EXISTS')
+-        for entry in dist.files:
+-            p=Path(dist.locate_file(entry)).resolve()
+-            need(p.is_relative_to(prefix),'NUMPY_RECORD_WITHIN_FIXED_ENVIRONMENT')
+-            add(p,'installed-numpy-record-member')
+-        numpy_root=Path(dist.locate_file('numpy')).resolve()
+-        for p in sorted(numpy_root.rglob('*.pyc')):add(p,'numpy-existing-bytecode')
+-        for name,m in list(sys.modules.items()):
+-            p=getattr(m,'__file__',None)
+-            if p and Path(p).is_file() and not Path(p).resolve().is_relative_to(PACKAGE):add(p,'metadata-loaded-module')
+-        for p in sys.path:
+-            if p and Path(p).is_file():add(p,'import-path-file')
+-        for line in Path('/proc/self/maps').read_text().splitlines():
+-            parts=line.split(maxsplit=5)
+-            if len(parts)==6 and parts[5].startswith('/') and not parts[5].endswith(' (deleted)'):
+-                p=Path(parts[5]);
+-                if p.is_file():add(p,'metadata-mapped-runtime')
+-        entries=[];total=0
+-        for p in sorted(paths):
+-            need(time.monotonic()<deadline,'METADATA_DEADLINE')
+-            d={'path':str(p),**identity(p,128*MIB)};total+=d['bytes'];need(total<=512*MIB,'RUNTIME_BYTE_BOUND');entries.append(d)
+-        executable=Path(sys.executable).resolve()
+-        snapshot={'python_version':sys.version,'resolved_executable':str(executable),'executable_identity':identity(executable),
+-          'implementation':sys.implementation.name,'numpy_version_metadata_only':dist.version,'numpy_imported':False,
+-          'byteorder':sys.byteorder,'machine':platform.machine(),'platform':platform.platform(),'sys_path':sys.path,
+-          'runtime_files':entries,'runtime_roles':{p:sorted(v) for p,v in roles.items()},
+-          'scope':'Exact fixed interpreter, bounded stdlib code including existing pyc, installed NumPy RECORD and existing package pyc, metadata-loaded modules and mapped libraries. No whole-OS, future dynamically mapped library, or universal syscall closure claim.'}
+-        package_check(args.freeze_sha256)
+-        need(time.monotonic()<deadline,'METADATA_FINAL_DEADLINE')
+-        result={'schema':'hepta.pred-fresh-environment.v3','status':'METADATA_PREPARED','source_freeze_sha256':args.freeze_sha256,
+-          'package_root':str(PACKAGE),'source_protocol':identity(PACKAGE/'PROTOCOL.v3.json'),'snapshot':snapshot,
+-          'runtime_files':len(entries),'runtime_bytes':total,'python_sources_AST_parsed':parsed,'target_imports':0,
+-          'samples_generated':0,'scientific_Random_constructors':0,'model_calls':0,'score_calls':0,'native_calls':0,
+-          'scientific_execution_admitted':False,'unused_setup_RNG_absence_not_claimed':True,'source_postcheck':True,
+-          'wall_before_result_fsync_seconds':time.monotonic()-STARTED,'cpu_seconds':time.process_time()}
+-        d=create(out/'ENVIRONMENT.json',wire(result));fsync_dir(out)
+-        need(time.monotonic()<deadline,'METADATA_AFTER_FSYNC_DEADLINE')
+-        signal.setitimer(signal.ITIMER_REAL,0);print(wire({'completed':True,'environment':d,'scientific_execution_admitted':False}).decode(),end='',flush=True)
+-        return 0
+-    except BaseException as exc:
+-        signal.setitimer(signal.ITIMER_REAL,0)
+-        if not (out/'FAILURE.json').exists():create(out/'FAILURE.json',wire({'error':repr(exc),'traceback':traceback.format_exc(),'metadata_success':False,'target_imports':0,'samples_generated':0,'wall_seconds':time.monotonic()-STARTED}))
+-        raise
+-
+-if __name__=='__main__':raise SystemExit(main())
++"""One metadata-only preparation; no NumPy/actor import or data generation."""
++import sys
++STARTUP_SYS_PATH=tuple(sys.path)
++sys.dont_write_bytecode=True
++import time
++STARTED=time.monotonic()
++import argparse,ast,importlib.metadata,os,platform,resource,signal,sysconfig,traceback
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from common import PACKAGE,MIB,need,wire,sha,loads,identity,create,package_check,fsync_dir,interpreter_identity
++
++def main():
++    resource.setrlimit(resource.RLIMIT_CPU,(30,31));resource.setrlimit(resource.RLIMIT_AS,(MIB*1024,)*2)
++    resource.setrlimit(resource.RLIMIT_FSIZE,(8*MIB,)*2)
++    deadline=STARTED+45
++    def alarm(*_):raise TimeoutError('METADATA_ABSOLUTE_45_SECONDS')
++    signal.signal(signal.SIGALRM,alarm);signal.setitimer(signal.ITIMER_REAL,max(.001,deadline-time.monotonic()))
++    parser=argparse.ArgumentParser();parser.add_argument('--freeze-sha256',required=True);parser.add_argument('--output',required=True)
++    args=parser.parse_args();out=Path(args.output)
++    need(out.is_absolute() and out.resolve()==out and not out.exists() and not out.is_relative_to(PACKAGE),'CREATE_ONLY_METADATA_OUTSIDE_PACKAGE')
++    out.mkdir(mode=0o700,parents=False)
++    try:
++        freeze=package_check(args.freeze_sha256)
++        protocol=loads((PACKAGE/'PROTOCOL.v3.json').read_bytes())
++        need(sys.implementation.name=='cpython' and sys.version_info[:3]==(3,12,3),'FIXED_RESEARCH_PYTHON_3_12_3')
++        need(sys.platform=='linux' and platform.machine()=='x86_64' and sys.byteorder=='little','LINUX_X64_LE')
++        for key in ('LD_PRELOAD','LD_LIBRARY_PATH','PYTHONPATH','PYTHONHOME'):
++            need(not os.environ.get(key),'UNBOUND_LOADER_ENVIRONMENT:'+key)
++        for k,v in protocol['thread_environment'].items():need(os.environ.get(k)==v,'EXACT_THREAD_ENVIRONMENT:'+k)
++        parsed=[]
++        for d in freeze['files']:
++            if d['path'].endswith('.py'):
++                ast.parse((PACKAGE/d['path']).read_bytes(),filename=d['path']);parsed.append(d['path'])
++        interpreter=interpreter_identity(STARTUP_SYS_PATH)
++        requirements=loads((PACKAGE/'ENVIRONMENT_REQUIREMENTS.json').read_bytes())
++        need(interpreter['invocation_executable']==requirements['nominal_invocation_executable'],'FIXED_NOMINAL_VENV_INVOCATION')
++        dist=importlib.metadata.distribution('numpy');need(dist.version=='2.3.5','FIXED_NUMPY_2_3_5_METADATA')
++        need(interpreter['numpy_import_spec_without_import']['origin']==str(Path(dist.locate_file('numpy/__init__.py')).resolve()),'NUMPY_DISTRIBUTION_EQUALS_STARTUP_IMPORT_TARGET')
++        need('numpy' not in sys.modules and 'torch' not in sys.modules,'NO_NUMERIC_TARGET_IMPORT')
++        paths=set();roles={}
++        def add(p,role):
++            p=Path(p).resolve()
++            need(p.is_file(),'RUNTIME_MEMBER_EXISTS:'+str(p))
++            paths.add(p);roles.setdefault(str(p),set()).add(role)
++            need(len(paths)<=8192,'RUNTIME_FILE_COUNT_BOUND')
++        add(sys.executable,'interpreter-resolved-target')
++        add(interpreter['pyvenv_cfg']['path'],'bound-venv-configuration')
++        add(interpreter['base_executable']['resolved_path'],'base-interpreter-target')
++        for activation in interpreter['startup_activation_files']:add(activation['path'],'startup-site-activation-file')
++        stdlib=Path(sysconfig.get_paths()['stdlib']).resolve()
++        omitted={'site-packages','dist-packages','test','tests','tkinter','idlelib','turtledemo','ensurepip','venv'}
++        for root,dirs,files in os.walk(stdlib,followlinks=False):
++            dirs[:]=sorted(d for d in dirs if d not in omitted and not (Path(root)/d).is_symlink())
++            for name in sorted(files):
++                p=Path(root)/name
++                if p.suffix in ('.py','.pyc','.so'):add(p,'bounded-stdlib-code')
++        prefix=Path(sys.prefix).resolve()
++        need(dist.files is not None,'NUMPY_RECORD_EXISTS')
++        for entry in dist.files:
++            p=Path(dist.locate_file(entry)).resolve()
++            need(p.is_relative_to(prefix),'NUMPY_RECORD_WITHIN_FIXED_ENVIRONMENT')
++            add(p,'installed-numpy-record-member')
++        numpy_root=Path(dist.locate_file('numpy')).resolve()
++        for p in sorted(numpy_root.rglob('*.pyc')):add(p,'numpy-existing-bytecode')
++        for name,m in list(sys.modules.items()):
++            p=getattr(m,'__file__',None)
++            if p and Path(p).is_file() and not Path(p).resolve().is_relative_to(PACKAGE):add(p,'metadata-loaded-module')
++        for p in sys.path:
++            if p and Path(p).is_file():add(p,'import-path-file')
++        for line in Path('/proc/self/maps').read_text().splitlines():
++            parts=line.split(maxsplit=5)
++            if len(parts)==6 and parts[5].startswith('/') and not parts[5].endswith(' (deleted)'):
++                p=Path(parts[5]);
++                if p.is_file():add(p,'metadata-mapped-runtime')
++        entries=[];total=0
++        for p in sorted(paths):
++            need(time.monotonic()<deadline,'METADATA_DEADLINE')
++            d={'path':str(p),**identity(p,128*MIB)};total+=d['bytes'];need(total<=512*MIB,'RUNTIME_BYTE_BOUND');entries.append(d)
++        need(interpreter_identity(STARTUP_SYS_PATH)==interpreter,'METADATA_INTERPRETER_ROUTE_POSTCHECK')
++        snapshot={'interpreter':interpreter,
++          'implementation':sys.implementation.name,'numpy_version_metadata_only':dist.version,'numpy_imported':False,
++          'byteorder':sys.byteorder,'machine':platform.machine(),'platform':platform.platform(),'sys_path':sys.path,
++          'runtime_files':entries,'runtime_roles':{p:sorted(v) for p,v in roles.items()},
++          'scope':'Exact nominal venv invocation and resolved/base interpreter, prefix/base-prefix, pyvenv.cfg, isolated startup path, startup .pth/customize identities, NumPy import location without import, bounded stdlib including existing pyc, NumPy RECORD and existing package pyc, loaded metadata modules and libraries. No whole-OS, future dynamic-library or universal syscall closure claim.'}
++        package_check(args.freeze_sha256)
++        need(time.monotonic()<deadline,'METADATA_FINAL_DEADLINE')
++        result={'schema':'hepta.pred-fresh-environment.v4','status':'METADATA_PREPARED','source_freeze_sha256':args.freeze_sha256,
++          'package_root':str(PACKAGE),'source_protocol':identity(PACKAGE/'PROTOCOL.v3.json'),'snapshot':snapshot,
++          'runtime_files':len(entries),'runtime_bytes':total,'python_sources_AST_parsed':parsed,'target_imports':0,
++          'samples_generated':0,'scientific_Random_constructors':0,'model_calls':0,'score_calls':0,'native_calls':0,
++          'scientific_execution_admitted':False,'unused_setup_RNG_absence_not_claimed':True,'source_postcheck':True,
++          'wall_before_result_fsync_seconds':time.monotonic()-STARTED,'cpu_seconds':time.process_time()}
++        d=create(out/'ENVIRONMENT.json',wire(result));fsync_dir(out)
++        need(time.monotonic()<deadline,'METADATA_AFTER_FSYNC_DEADLINE')
++        signal.setitimer(signal.ITIMER_REAL,0);print(wire({'completed':True,'environment':d,'scientific_execution_admitted':False}).decode(),end='',flush=True)
++        return 0
++    except BaseException as exc:
++        signal.setitimer(signal.ITIMER_REAL,0)
++        if not (out/'FAILURE.json').exists():create(out/'FAILURE.json',wire({'error':repr(exc),'traceback':traceback.format_exc(),'metadata_success':False,'target_imports':0,'samples_generated':0,'wall_seconds':time.monotonic()-STARTED}))
++        raise
++
++if __name__=='__main__':raise SystemExit(main())
+--- /dev/null
++++ v4/control/scientific_entry.py
+@@ -0,0 +1,32 @@
++"""Verify the actual child venv before unchanged scientific entry; no extra process."""
++import sys
++STARTUP_SYS_PATH=tuple(sys.path)
++sys.dont_write_bytecode=True
++import argparse,runpy
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from common import PACKAGE,need,wire,loads,identity,read_desc,create,exact_path,package_check,require_interpreter
++
++def main():
++    p=argparse.ArgumentParser()
++    for name in ('environment','environment-sha256','freeze-sha256','output','startup-receipt'):p.add_argument('--'+name,required=True)
++    p.add_argument('--environment-bytes',type=int,required=True)
++    a=p.parse_args()
++    d={'path':a.environment,'bytes':a.environment_bytes,'sha256':a.environment_sha256}
++    e=loads(read_desc(d))
++    need(e['schema']=='hepta.pred-fresh-environment.v4' and e['status']=='METADATA_PREPARED' and
++         e['source_freeze_sha256']==a.freeze_sha256 and e['package_root']==str(PACKAGE),'CHILD_BOUND_ENVIRONMENT')
++    package_check(a.freeze_sha256)
++    observed=require_interpreter(e['snapshot'],STARTUP_SYS_PATH)
++    output=exact_path(a.output);receipt=exact_path(a.startup_receipt)
++    need(not output.exists() and receipt.parent==output.parent and receipt.name=='CHILD_INTERPRETER.json','FIXED_CHILD_STARTUP_RECEIPT')
++    protocol=PACKAGE/'PROTOCOL.v3.json'
++    need(e['source_protocol']==identity(protocol),'CHILD_PROTOCOL_IDENTITY')
++    create(receipt,wire({'schema':'hepta.pred-fresh-child-interpreter.v4','pre_science_startup_verified':True,
++         'source_freeze_sha256':a.freeze_sha256,'environment':d,'interpreter':observed,
++         'scientific_execution_completion_not_claimed':True,'same_process_next_entry':'source/run_diagnostic.py'}))
++    sys.argv=[str(PACKAGE/'source/run_diagnostic.py'),'--protocol',str(protocol),
++              '--protocol-sha256',identity(protocol)['sha256'],'--output',str(output)]
++    runpy.run_path(str(PACKAGE/'source/run_diagnostic.py'),run_name='__main__')
++
++if __name__=='__main__':main()

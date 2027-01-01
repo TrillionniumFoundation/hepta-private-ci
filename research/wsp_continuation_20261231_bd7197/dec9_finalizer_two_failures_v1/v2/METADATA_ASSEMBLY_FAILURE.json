@@ -1,0 +1,14 @@
+{
+  "actual_tool_return": {
+    "chunk_id": "91d865",
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\nAssertionError\n",
+    "wall_time_seconds": 0.007065481
+  },
+  "cause": "The source inverse-diff assertion removed every pre-existing parents=True fragment instead of only the changed mkdir fragment. The assertion failed during metadata creation, before any regression or target function.",
+  "component_entry_calls": 0,
+  "fix": "The inverse assertion now replaces only the exact changed line and exact identity literal once; existing identical source bytes are confirmed, never overwritten.",
+  "schema": "hepta.dec9.finalization-packing-component.metadata-assembly-failure.v1",
+  "target_calls": 0
+}

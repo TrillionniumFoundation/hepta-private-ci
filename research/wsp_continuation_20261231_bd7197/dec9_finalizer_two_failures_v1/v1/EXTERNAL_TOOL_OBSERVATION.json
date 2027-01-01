@@ -1,0 +1,12 @@
+{
+  "schema": "hepta.component.tool-observation-json.v1",
+  "wire_bytes_claimed": false,
+  "actual_tool_result": {
+    "chunk_id": "556aab",
+    "wall_time_seconds": 0.326160972,
+    "exit_code": 1,
+    "original_token_count": 15,
+    "output": "DEC9_PACKING_COMPONENT_TIME real=0.354 user=0.207 sys=0.134\n"
+  },
+  "exact_command": "set -o noclobber\nTIMEFORMAT='DEC9_PACKING_COMPONENT_TIME real=%R user=%U sys=%S'\ntime /usr/bin/timeout --signal=KILL 30s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B /dev/shm/bd719729_wsp/dec9_finalization_component_v1/source/packing_regression_once.py > /dev/shm/bd719729_wsp/dec9_finalization_component_v1/EXTERNAL_STDOUT.txt 2> /dev/shm/bd719729_wsp/dec9_finalization_component_v1/EXTERNAL_STDERR.txt"
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hepta.pocket.scorer3.target-word-ir.v1",
+  "description": "DRAFT data-only IR. Canonical compact JSON without newline. JSON Schema alone does not enforce typed integer distinctions or cross-field identities; proposed Python lowerer and original owner retain those gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "selection",
+    "stage_key",
+    "expected_head",
+    "factor",
+    "edits",
+    "candidate_a_sha256",
+    "selected_adapter_sha256",
+    "starting_child_adapter_sha256",
+    "fixed_plan_write_set_sha256",
+    "owner_write_set_sha256",
+    "numeric_contract_sha256",
+    "supplemental_numeric_evidence_sha256",
+    "mode",
+    "always_restore",
+    "production_adoption_admitted"
+  ],
+  "properties": {
+    "schema": {
+      "const": "hepta.pocket.scorer3.target-word-ir.v1"
+    },
+    "selection": {
+      "enum": [
+        "DIRECT_RIDGE",
+        "BP_FIXED_BRIER"
+      ]
+    },
+    "stage_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "expected_head": {
+      "type": "object",
+      "description": "Exact original typed ready head. Original owner's CAS repeats verification."
+    },
+    "factor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "dtype",
+        "shape",
+        "bytes",
+        "adapter_byte_span"
+      ],
+      "properties": {
+        "name": {
+          "const": "model.scorer.3.A"
+        },
+        "dtype": {
+          "const": "f32le"
+        },
+        "shape": {
+          "const": [
+            1,
+            768
+          ]
+        },
+        "bytes": {
+          "const": 3072
+        },
+        "adapter_byte_span": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9988
+          }
+        }
+      }
+    },
+    "edits": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 768,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 767
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        ],
+        "items": false
+      }
+    },
+    "candidate_a_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "selected_adapter_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "starting_child_adapter_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fixed_plan_write_set_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "owner_write_set_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "numeric_contract_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "supplemental_numeric_evidence_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mode": {
+      "const": "buffer"
+    },
+    "always_restore": {
+      "const": true
+    },
+    "production_adoption_admitted": {
+      "const": false
+    }
+  }
+}

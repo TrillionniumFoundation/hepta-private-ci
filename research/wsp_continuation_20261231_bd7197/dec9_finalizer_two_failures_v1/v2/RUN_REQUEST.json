@@ -1,0 +1,37 @@
+{
+  "authorization": "Root explicitly authorized one new v2 packing-only identity after preserved v1 fixture setup failure; only fixture parent mkdir and new identity differ.",
+  "automatic_retry": false,
+  "cmd": [
+    "/usr/bin/timeout",
+    "--signal=KILL",
+    "30s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/dev/shm/bd719729_wsp/dec9_finalization_component_v2/source/packing_regression_once.py"
+  ],
+  "component_execution_authorized_count": 1,
+  "cwd": "/dev/shm/bd719729_wsp/dec9_finalization_component_v2",
+  "execution_id": "wsp-bd719729-dec9-finalization-packing-component-v2",
+  "expected_cases": [
+    "complete_inner_archive",
+    "saved_prefix_without_inner",
+    "declared_symlink_rejection"
+  ],
+  "resource_limits": {
+    "address_space_bytes": 536870912,
+    "affinity": [
+      0
+    ],
+    "cpu_soft_hard_s": [
+      9,
+      10
+    ],
+    "external_wall_s": 30,
+    "internal_wall_s": 28
+  },
+  "schema": "hepta.dec9.finalization-packing-component.request.v1",
+  "stderr_path": "/dev/shm/bd719729_wsp/dec9_finalization_component_v2/EXTERNAL_STDERR.txt",
+  "stdout_path": "/dev/shm/bd719729_wsp/dec9_finalization_component_v2/EXTERNAL_STDOUT.txt",
+  "target_science_and_cloud_admission": false
+}

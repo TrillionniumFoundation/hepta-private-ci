@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.dec9.packing-component.external-observation.v2",
+  "execution_id": "wsp-bd719729-dec9-finalization-packing-component-v2",
+  "observation_kind": "JSON serialization of original tool-return objects, not network wire bytes",
+  "dispatch_command": "set -o noclobber\nTIMEFORMAT='DEC9_PACKING_COMPONENT_V2_TIME real=%R user=%U sys=%S'\ntime /usr/bin/timeout --signal=KILL 30s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B /dev/shm/bd719729_wsp/dec9_finalization_component_v2/source/packing_regression_once.py > /dev/shm/bd719729_wsp/dec9_finalization_component_v2/EXTERNAL_STDOUT.txt 2> /dev/shm/bd719729_wsp/dec9_finalization_component_v2/EXTERNAL_STDERR.txt",
+  "initial_return": {
+    "chunk_id": "ea868a",
+    "wall_time_seconds": 10.001484964,
+    "session_id": 8142,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal_return": {
+    "chunk_id": "706790",
+    "wall_time_seconds": 0.00001998,
+    "exit_code": 1,
+    "original_token_count": 16,
+    "output": "DEC9_PACKING_COMPONENT_V2_TIME real=10.806 user=8.332 sys=2.271\n"
+  },
+  "authoritative_external_exit_code": 1,
+  "automatic_retry": false,
+  "third_execution_performed": false
+}
