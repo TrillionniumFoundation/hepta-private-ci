@@ -32,7 +32,9 @@
 
 ## 当前交付状态
 
-**最新 C1 执行结果：** 原 Stage2 已取回 942 run（928 pass、14 fail，另 7 skipped）；共享 retrieval writer 与 Ledger 历史只读组合实际 23/23 PASS；两项 CLI 测试实际 PASS，原采集器 outer 1 与只读补收结果分别保留。canonical fixture 资格仍为 11/12；短 socket 和 scoped lint 后续仅到 cache preflight。详情与限定源码清单见 [C1_CONTINUATION_ACTUAL_R1_ZH.md](C1_CONTINUATION_ACTUAL_R1_ZH.md)。Library V5 已保存全部旧 102 成员和新增原件，共 336 成员。
+最新测试修复见 [C1_SOCKET_FIX_ACTUAL_R3_ZH.md](C1_SOCKET_FIX_ACTUAL_R3_ZH.md)。报告发布过程中的一次目录树遗漏已由 `997da698` 恢复，完整对象核对见 [PUBLICATION_TREE_RECOVERY_ZH.md](PUBLICATION_TREE_RECOVERY_ZH.md)。
+
+**最新 C1 执行结果：** 原 Stage2 已取回 942 run（928 pass、14 fail，另 7 skipped）；共享 retrieval writer 与 Ledger 历史只读组合实际 23/23 PASS；两项 CLI 测试实际 PASS，原采集器 outer 1 与只读补收结果分别保留。原 canonical fixture 资格为 11/12；short socket R3 新单例已 PASS；scoped lint 已另从新 target 执行，终态按独立记录。详情与限定源码清单见 [C1_CONTINUATION_ACTUAL_R1_ZH.md](C1_CONTINUATION_ACTUAL_R1_ZH.md)。Library V5 已保存全部旧 102 成员和新增原件，共 336 成员。
 
 最终hepta-neuron在三crate精确源码投影内实测410/410、0 skipped；最终13文件已发布且逐字节等于测试源码。394与397是前两阶段递进回归，不与410累加。形态比较系统V2在heptaruntime Colab真实执行15项，全部通过，完整收集并释放资源。
 

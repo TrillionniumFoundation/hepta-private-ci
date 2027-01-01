@@ -38,7 +38,7 @@ struct Source {
 
 async fn source(owner_id: &str) -> Source {
     let root = tempfile::tempdir().unwrap();
-    let fleet = HeptaFleetRoot::parse(root.path().to_path_buf())
+    let fleet = HeptaFleetRoot::parse(root.path().canonicalize().unwrap())
         .unwrap()
         .layout();
     let owner_id = AgentId::parse(owner_id).unwrap();

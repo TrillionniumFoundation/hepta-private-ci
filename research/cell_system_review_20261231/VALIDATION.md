@@ -478,3 +478,12 @@ RESULT前0.801341363秒、出版后0.815738139秒、runtime创建至终态1.342�
 五处 canonical parent 修复后的 12 项实际资格仍是 11 pass、1 fail，失败为 control socket 的 SUN_LEN。第六个短 socket fixture 候选的另一次尝试仅完成原源 guard/copy，因 cache 不存在在测试前停止，fmt/test 0。先前 shared-writer target 也在 scoped lint 准备时不存在；原因未确定。后续采用新身份和实际可用环境，原失败/未执行记录不改写。
 
 Library V5 已实际保存 336 成员、3,177,426 B，SHA256 `f81cad6488e9fec6712e664ec3d4dfea830cc1f7807844271918aad86c0153f0`，原 V4 全部 102 成员逐字保留。封包/根读取 JUnit 是证据核对，新增科学或测试执行数为 0。原始环境路径仅保存在私密证据；公开 Git 当前视图保留必要执行摘要，旧历史没有改写。
+
+
+## 48. macOS 短 socket 单例的实际修复资格
+
+独立 R3 使用六份已冻结 fixture 和空构建目录，`just fmt` exit 0 且无源码更改，指定 objective_input_replay 用例实际 1 PASS，选中失败/跳过 0，315 项未选中。nextest 0.815 秒，含新构建的 test 482.739376 秒，wrapper 493.537325 秒；test/原 runtime outer 均 exit 0。根直接读取原 JUnit、test receipt 与外层状态，六源 SHA 全部匹配，原源库存未变。原 12 项的 11/1 和 preflight 0 测试不改写；见 [详细报告](C1_SOCKET_FIX_ACTUAL_R3_ZH.md)。
+
+## 49. 发布目录树纠正
+
+`f7700ef7` 报告发布时漏传基础树，目录仅含 8 份报告。`997da698` 已恢复发布前完整树并保留该 8 份更新，未 force/未改写历史。逐层 Git 对象比对覆盖 384 个未改目录项或子树，差异恰为预期 8 文件。其余源码与原完整父版本完全同对象。详见 [恢复记录](PUBLICATION_TREE_RECOVERY_ZH.md)。恢复没有重新运行科学或测试任务。
