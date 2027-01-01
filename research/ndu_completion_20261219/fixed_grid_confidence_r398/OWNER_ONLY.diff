@@ -1,0 +1,76 @@
+--- R397_FROZEN_OWNER
++++ R398_GRID_OWNER
+@@ -1,4 +1,4 @@
+-"""Create-only bounded owner for one new sequential joint-moment qualification."""
++"""Create-only bounded owner for one new fixed-grid confidence qualification."""
+ import hashlib
+ from fractions import Fraction
+ import json
+@@ -13,8 +13,8 @@
+ 
+ ROOT = Path(__file__).resolve().parent
+ CAP = 64 << 20
+-RESULT_CAP = 2 << 20
+-MODULES = ("joint_moment_state", "sequential_calibration", "qualify_sequential_calibration")
++RESULT_CAP = 8 << 20
++MODULES = ("joint_moment_state", "grid_confidence", "qualify_grid_confidence")
+ 
+ 
+ 
+@@ -167,7 +167,7 @@
+     freeze = json.loads(freeze_raw)
+     if str(ROOT) != freeze["execution_root"]:
+         raise ValueError("frozen execution root changed")
+-    if freeze["operation_key"] != "ndu-sequential-moments-282018-r397-local-v1":
++    if freeze["operation_key"] != "ndu-grid-confidence-282018-r398-local-v1":
+         raise ValueError("operation identity")
+     entries = freeze["files"]
+     if type(entries) is not dict or not 1 <= len(entries) <= 24:
+@@ -198,7 +198,7 @@
+     write_new(actual / "START.json", {
+         "operation_key": freeze["operation_key"], "freeze": freeze_pin,
+         "sources_before": before, "interpreter_before": executable_before,
+-        "environment": environment, "scope": "SEQUENTIAL_MOMENTS_DECLARED_FINITE_LAWS_ONLY"})
++        "environment": environment, "scope": "GRID_CONFIDENCE_DECLARED_FINITE_LAWS_ONLY"})
+     report, primary, secondary, after = {}, None, [], {}
+     source_used, module_objects = {}, {}
+     imports_entered = imports_returned = calls_entered = calls_returned = 0
+@@ -223,17 +223,17 @@
+             exec(compile(buffers["source/" + name + ".py"], path, "exec"), module.__dict__)
+             imports_returned += 1
+         calls_entered += 1
+-        returned = module_objects["qualify_sequential_calibration"].qualify(report)
++        returned = module_objects["qualify_grid_confidence"].qualify(report, buffers["reference/R397_RESULT.original.json"])
+         calls_returned += 1
+         if returned is not report or report.get("status") != "PASS":
+             raise ValueError("qualification did not complete")
+         if (len(report["calls"]), report["calls_entered"], report["calls_returned"],
+                 report["expected_refusals"], len(report["finite_paths"]["rows"]),
+-                len(report["delay"]["comparisons"])) != (154, 154, 142, 12, 128, 6):
++                len(report["direct_bound_comparisons"])) != (149, 149, 137, 12, 128, 2):
+             raise ValueError("fixed qualification counts changed")
+         if report["first_error"] is not None or report["current_case"] is not None:
+             raise ValueError("unfinished qualification prefix")
+-        if any(report[k] != 0 for k in ("h_calls", "model_calls", "provider_calls", "hia_calls", "old_fixed8_panel_calls")):
++        if any(report[k] != 0 for k in ("h_calls", "model_calls", "provider_calls", "hia_calls", "old_qualification_replays")):
+             raise ValueError("unexpected external call")
+     except BaseException as error:
+         primary = describe(error, "qualification")
+@@ -259,7 +259,7 @@
+                 secondary.append(observed)
+     elapsed = time.monotonic_ns() - began
+     result = {
+-        "schema": "hepta.sequential-moments.fixed.local-actual.v1",
++        "schema": "hepta.grid-confidence.fixed.local-actual.v1",
+         "status": ("PASS" if primary is None and not secondary and not IO_ERRORS and
+                    imports_entered == imports_returned == 3 and calls_entered == calls_returned == 1 and
+                    report.get("status") == "PASS" else "FAILED"),
+@@ -275,7 +275,7 @@
+         "physical_fee_calibration_established": False, "global_optimum_claimed": False,
+         "actual_generator_admitted": False, "HIA_execution": False,
+         "new_model_calls": 0, "provider_calls": 0,
+-        "scope": "SEQUENTIAL_CALIBRATION_EXACT_ARITHMETIC_AND_DECLARED_LAWS_ONLY",
++        "scope": "GRID_CONFIDENCE_EXACT_ARITHMETIC_AND_SAVED_BASELINE_ONLY",
+         "standard_library_closure_pinned": False}
+     result_pin, retention_error = None, None
+     try:
