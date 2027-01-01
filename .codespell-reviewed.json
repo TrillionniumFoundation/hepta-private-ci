@@ -1,9 +1,9 @@
 {
   "schema": "hepta.codespell.reviewed-locations.v1",
   "checker_version": "2.4.3",
-  "reviewed_source_commit": "a65a4efb155a68c9187d55fd825eafd967f4e9ef",
+  "reviewed_source_commit": "a884f135ec66e39cb191aa7ca4790d348af0cab0",
   "source_run_job": 164171198365,
-  "review_scope": "All 552 reported locations and 145 complete Git object identities; no automatic source identity update.",
+  "review_scope": "原始552个报告位置与145份全文身份审阅保留；最新主分支144份身份未变，1份扩展文档全文重新审阅，同版单文件扫描仅报告作者域名bu，位置由147移至397。源身份更新均经显式审阅。",
   "files": [
     {
       "path": "tools/hcsn/exact_integer_projection_20261231/qualify.py",
@@ -4197,12 +4197,12 @@
     },
     {
       "path": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
-      "bytes": 12620,
-      "git_blob_sha1": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
-      "reason": "文献姓名、原始来源网址或同段数学记号；不得改写引用或数值定义。",
+      "bytes": 50933,
+      "git_blob_sha1": "7fba48e45e8341c97dc18aeed37fc3064ba45215",
+      "reason": "完整新稿逐段审阅；第397行 bu 是 Duffie–Epstein 原作者稿 people.bu.edu 的域名，保持原始来源网址。其余文本已由同版 codespell 2.4.3 扫描。",
       "findings": [
         {
-          "line": 147,
+          "line": 397,
           "word_codepoints": [
             98,
             117
@@ -10957,6 +10957,20 @@
         }
       ]
     }
-  ]
+  ],
+  "incremental_review": {
+    "source_commit": "a884f135ec66e39cb191aa7ca4790d348af0cab0",
+    "prior_full_scan_job": 164171198365,
+    "unchanged_reviewed_paths": 144,
+    "changed_reviewed_paths": 1,
+    "file": "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md",
+    "prior_git_blob_sha1": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
+    "raw_scan_exit": 65,
+    "raw_findings": 1,
+    "new_word_exemptions": 0,
+    "whole_repository_scan_on_merged_tree": "pending GitHub CI",
+    "source_and_required_gate_changes": 0,
+    "document_read_at_commit": "03a87690ba42eeaea82d5db907806a641bb57f43",
+    "all_145_file_identities_rechecked_at_merge_tree": "937393f088573073a123b3923f9edac98859dc9a"
+  }
 }
-
