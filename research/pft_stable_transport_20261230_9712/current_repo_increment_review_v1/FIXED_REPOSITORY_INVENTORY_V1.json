@@ -1,0 +1,148 @@
+{
+  "schema": "pft.fixed-repository-increment-inventory.v1",
+  "observation_mode": "GitHub read-only API and fixed blob reads; no local or remote execution",
+  "current_branch_heads": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "visibility": "public",
+      "default_branch": "main",
+      "commit": "997da6981c92f05d3a1fbac476046ab7a1dda0d6",
+      "repo_pushed_at_metadata": "2027-01-01T02:06:36Z",
+      "first_branch_page_count": 100,
+      "first_branch_page_complete": false,
+      "branch_inventory_scope": "first 100 only; not full branch inventory"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "visibility": "public",
+      "default_branch": "main",
+      "commit": "e8ae5b5fd2dbf8ced7c7a443581cf4556198efed",
+      "repo_pushed_at_metadata": "2027-01-01T02:08:59Z",
+      "first_branch_page_count": 100,
+      "first_branch_page_complete": false,
+      "branch_inventory_scope": "first 100 only; not full branch inventory"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "visibility": "public",
+      "default_branch": "main",
+      "commit": "d0b1f62c2bbe27bc5c316b8c376a56261832abcf",
+      "repo_pushed_at_metadata": "2027-01-01T01:56:12Z",
+      "first_branch_page_count": 100,
+      "first_branch_page_complete": false,
+      "branch_inventory_scope": "first 100 only; not full branch inventory"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "visibility": "private",
+      "default_branch": "main",
+      "commit": "d627651b9670ccaa291eab4f1e040e99c467f9c4",
+      "repo_pushed_at_metadata": "2026-12-31T23:00:07Z",
+      "first_branch_page_count": 100,
+      "first_branch_page_complete": false,
+      "branch_inventory_scope": "first 100 only; not full branch inventory"
+    },
+    {
+      "repository": "TrillionniumFoundation/HeptaTorch",
+      "visibility": "public",
+      "default_branch": "main",
+      "commit": "1c63944150f894c768def91eb5624986517863c5",
+      "repo_pushed_at_metadata": "2027-01-01T01:46:03Z",
+      "first_branch_page_count": 94,
+      "first_branch_page_complete": true,
+      "branch_inventory_scope": "one complete response below requested page limit"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "visibility": "public",
+      "default_branch": "main",
+      "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "repo_pushed_at_metadata": "2026-12-31T21:56:24Z",
+      "first_branch_page_count": 100,
+      "first_branch_page_complete": false,
+      "branch_inventory_scope": "first 100 only; not full branch inventory"
+    }
+  ],
+  "independent_research_branch": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "branch": "research/pft-joint-transport-20261229-9712",
+    "commit": "662f99191c5589f05f67a6958355150452bdb1d1",
+    "tree": "9a9d3d0fb8ad84ff9aad218278cf463a86b4d1d3"
+  },
+  "unchanged_previously_read_branches": [
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "branch": "main",
+      "commit": "e8ae5b5fd2dbf8ced7c7a443581cf4556198efed",
+      "meaning": "source unchanged relative to prior cohort/owner/F32-publisher/CAS review; current CI metadata separately refreshed"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "branch": "journal/jmlr",
+      "commit": "2492b603c3731dd0de75b9986ae7cf504d490770",
+      "meaning": "previous theorem source branch unchanged; private main registry is different branch"
+    }
+  ],
+  "comparisons": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "base": "7f1074ed48cc3b7b574b9eddf1eb2d3daa2c53ee",
+      "head": "d0b1f62c2bbe27bc5c316b8c376a56261832abcf",
+      "status": "ahead",
+      "ahead": 18,
+      "behind": 0,
+      "returned_commits": 18,
+      "returned_files": 147,
+      "comparison_file_inventory_complete": true,
+      "all_changed_files_semantically_read": false
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "base": "662f99191c5589f05f67a6958355150452bdb1d1",
+      "head": "997da6981c92f05d3a1fbac476046ab7a1dda0d6",
+      "status": "diverged",
+      "ahead": 1439,
+      "behind": 226,
+      "merge_base": "c472d736030e74df2e29a779d1ae96b0287d25e3",
+      "returned_commits": 100,
+      "returned_files": 300,
+      "comparison_file_inventory_complete": false,
+      "meaning": "not a usable complete incremental audit; relevant fixed subtrees read separately"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-papers",
+      "base": "2492b603c3731dd0de75b9986ae7cf504d490770",
+      "head": "d627651b9670ccaa291eab4f1e040e99c467f9c4",
+      "status": "diverged",
+      "ahead": 98,
+      "behind": 573,
+      "returned_commits": 98,
+      "returned_files": 300,
+      "comparison_file_inventory_complete": false,
+      "meaning": "different journal and catalog branches; must not call 98 commits an update to the previously read theorem"
+    }
+  ],
+  "inventory_only": {
+    "private_ci_root_entries": 57,
+    "private_ci_research_entries": 229,
+    "private_ci_pft_refs": 22,
+    "papers_journal_refs": 30,
+    "papers_current_family_entries": 87,
+    "full_repository_audit": false
+  },
+  "exclusions": [
+    "native88 running job is parent-owned and was not inspected or controlled",
+    "no checkpoint/NPZ/payload decoding",
+    "no scientific/test/native/CI execution",
+    "no credential or unrelated task access",
+    "no cryptanalysis source or research",
+    "no private hepta-papers content copied into this public delivery"
+  ],
+  "mutations": {
+    "unreferenced_git_delivery_objects_only": true,
+    "commits": 0,
+    "refs": 0,
+    "issues": 0,
+    "external_messages": 0
+  }
+}

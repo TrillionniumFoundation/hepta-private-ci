@@ -1,0 +1,151 @@
+{
+  "schema": "pft.joint76.native88.recorded-metric-summary.v1",
+  "source_raw_bytes": 268425,
+  "source_raw_sha256": "9668fdf1a07032ece2fe8d4d52d5f1cd00b34eee46ea93cd9a2a059a5a11a0f0",
+  "source": "saved native results only; select already recorded rational extrema, no logit/model recomputation",
+  "status": "completed_passed",
+  "completed": true,
+  "scientific_gates": {
+    "exposed32_development_protection": true,
+    "four_recursive_sequences_including_eos": true,
+    "old32_protection": true,
+    "teacher12_margin_at_least_one": true
+  },
+  "teacher_count": 12,
+  "teacher_at_least_one_count": 12,
+  "minimum_teacher_margin": {
+    "id": "target_03_step_2",
+    "exact": {
+      "denominator": "1048576",
+      "numerator": "1048783"
+    },
+    "decimal": 1.000197410583496
+  },
+  "old_protection": {
+    "total": 32,
+    "passed": 32,
+    "argmax_retained": 32,
+    "max_recorded_error": {
+      "id": "protect_25",
+      "exact": {
+        "denominator": "2097152",
+        "numerator": "9"
+      },
+      "decimal": 0.000004291534423828125
+    }
+  },
+  "exposed_protection": {
+    "total": 32,
+    "passed": 32,
+    "argmax_retained": 32,
+    "max_recorded_error": {
+      "id": "new27",
+      "exact": {
+        "denominator": "2097152",
+        "numerator": "9"
+      },
+      "decimal": 0.000004291534423828125
+    }
+  },
+  "free": [
+    {
+      "id": "target_01",
+      "target_ids": [
+        2502,
+        4797,
+        0
+      ],
+      "generated_ids": [
+        2502,
+        4797,
+        0
+      ],
+      "exact_sequence_including_eos": true,
+      "stopped_on_eos": true,
+      "forward_calls": 3
+    },
+    {
+      "id": "target_02",
+      "target_ids": [
+        4797,
+        2502,
+        0
+      ],
+      "generated_ids": [
+        4797,
+        2502,
+        0
+      ],
+      "exact_sequence_including_eos": true,
+      "stopped_on_eos": true,
+      "forward_calls": 3
+    },
+    {
+      "id": "target_03",
+      "target_ids": [
+        2502,
+        2502,
+        0
+      ],
+      "generated_ids": [
+        2502,
+        2502,
+        0
+      ],
+      "exact_sequence_including_eos": true,
+      "stopped_on_eos": true,
+      "forward_calls": 3
+    },
+    {
+      "id": "target_04",
+      "target_ids": [
+        4797,
+        4797,
+        0
+      ],
+      "generated_ids": [
+        4797,
+        4797,
+        0
+      ],
+      "exact_sequence_including_eos": true,
+      "stopped_on_eos": true,
+      "forward_calls": 3
+    }
+  ],
+  "forward_counts": {
+    "attempted": 88,
+    "invoked": 88,
+    "invoked_input_positions": 680,
+    "native_schema_validated": 88,
+    "reserved_input_positions": 680,
+    "returned": 88,
+    "returned_input_positions": 680,
+    "scope": "invoked positions are submitted input lengths, not a hardware operation counter",
+    "validated_input_positions": 680
+  },
+  "hidden_bitwise_equal_count": 88,
+  "only_parameter_entries_changed": [
+    "lm_head.weight"
+  ],
+  "parent_parameter_entries": 76,
+  "restoration_full_metadata_equal": true,
+  "input_before_after_equal": true,
+  "source_before_after_equal": true,
+  "fresh_holdout": false,
+  "model_loads": {
+    "config_attempted": 1,
+    "config_completed": 1,
+    "model_init_attempted": 1,
+    "model_init_completed": 1,
+    "model_to_f32_cpu_attempted": 1,
+    "model_to_f32_cpu_completed": 1,
+    "safetensors_load_attempted": 1,
+    "safetensors_load_completed": 1,
+    "strict_state_load_attempted": 1,
+    "strict_state_load_completed": 1
+  },
+  "optimizer_or_backprop_calls": 0,
+  "candidate_constructions": 0,
+  "old_model_forward_replays": 0
+}

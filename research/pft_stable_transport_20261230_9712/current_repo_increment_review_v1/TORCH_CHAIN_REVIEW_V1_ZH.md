@@ -1,0 +1,42 @@
+# HeptaTorch / Trillionnium-Chain：固定 main 有限只读核查
+
+## 范围
+
+本次没有可迁移的前次两仓完整审阅基线，是固定提交的当前 spot-check。HeptaTorch 固定 1c63944150f894c768def91eb5624986517863c5，根tree94a46e56489fb2b321ad71ea660da8552e5d7095；Trillionnium-Chain固定660e56ddb933c9a30740599d86ea932d07dc6f5e，根tree2cf04cbc100c84c59eb8c834532816dcbf116673。仅读Git，未执行任何源码、测试、模型、H/云、科学任务或ref更新。
+
+读取了两个固定commit的父/文件清单及有限子目录metadata；HeptaTorch最近commit119个文件，Chain最近commit仅1个文档文件。第一次提交响应包含过大的patch，工具输出发生截断；完整响应在store，不能将该传输当成全文读过所有补丁。随后只对明确相关原件逐份读取并核bytes/SHA。11件HeptaTorch与13件Chain全文，另Chain main.rs仅指定模块/入口片段；所有身份见伴随清单。没有全仓、全部历史或旧archive branches审计。提供的branch页数来自协作方，不计本代理独立观察。
+
+## HeptaTorch：当前有用进展与保留阻断
+
+最新增量是CP151空tensor零stride修补。完整新旧te_empty_contiguous均1989 B；唯一改变为av31处compare.gt(stride,0)→compare.ge(stride,0)，双向全文替换核对成立。候选blob3af7c04788186ff85642cde3a7e8c5cf6ef0e592 / SHAc9830bff971f9e16354ec01abd9cb3141e6fd1aa026003903f72179b99f02d62。完整函数中原descriptor读取、循环、shape-product预算及checked除法保持；u64的ge(x,0)本身不检查signed stride，该私有helper仍依赖原caller/descriptor门，不能将此扩大为任意布局或signed输入新资格。
+
+CHECK_ZERO_STRIDES.py全文显示真实原VM、固定原4483函数runtime与before/after全pin，六组为两dtype×rank5/17/64；完整构造owner，old backward拒绝，candidate建立empty gradient并再次backward验证同gradient版本1→2。APPLY_ZERO_CANDIDATE.py全文显示完整64-unit重建、14原编译限额相等、唯一function/unit替换、全输出回读；显式拒绝继承expected native/object资格。候选不是仅一个示例函数，但本次没有重新读取15MB完整runtime或执行builder。
+
+记录报告Mac六组wall40.970436333s/CPU40.460034s、149组wall33.705857042s/CPU33.277379s、full64 source application约1.048s。本次全文读对应README/ROOT_REVIEW，未重新读全部Mac46KB/681KB/55KB原报告及压缩owner/trace，故这些是准确来源绑定的既有报告数，不是本代理重测或独立全量trace验收。
+
+Linux则读取了真实stdout987 B、PROCESS_RESULT721 B和RESOURCE_REVIEW1565 B：6组functional pass、exit0/reaped/pipesEOF，CPU110.019838666s超过原90s，wall110.561972623s低于120s；原(90,90)读取与CPU超界不一致尚未闭合。正式分类FUNCTIONAL_PASS_RESOURCE_ADMISSION_FAIL，不能因exit0或小限额probe通过改写资源通过。Mac亦没有强制AS资格。
+
+另已全文读word primitive equivalence README2639 B与ROOT_REVIEW1741 B：报告针对两个完整word readers证明ordered8byte reads、64bit结果、first-trap prefix与固定opaque object_address调用等价，并记录14负突变/1等价正变体和230857 B proof回读一致。本代理未读591行checker/完整proof，故不独立背书全域证明；尤其不能继承native、stack/resource exhaustion或Core准入。
+
+当前明确HOLD：canonical full-target资格仍0/0/0，完整SOURCE/Core、Linux aggregate cgroup、native image/machine/stack及新zero-stride压缩trace全Git运输仍有独立义务。所读有限证据没有WSP共享dual或我们joint76的真实数值owner接线，也没有可主张的全模型速度提升。root README的Owner Actions success仅是该提交报告时点的状态，本次没有查询实时CI或审完artifact。
+
+## Trillionnium-Chain：可复用字节/Cell边界，不等于模型计算
+
+当前main的最近提交为public-evidence projection/held-validation记录，未改ML科学实现。根README实际是0 B。全文docs/README、RELEASE_READINESS、CURRENT_IMPLEMENTATION明确：26 packages、39注册procedures只是生成导航；所有18模块product entrypoints为0，product_integrated与independent_accepted均false，release/production未准入。本文不分析共识、密码学原语或其硬度，只检查普通模型数据和执行接口。
+
+已全文读三个具体模型入口：
+- cell_model/mod.rs（4660 B，blob1d02495ea2458e5b86deefdc13ed3bd104f2f447）按独立pin读closure/parent roots，parent≤16，create_new+sync_all发布descriptor；prepare_tensor验证model_root与tensor_contract。明确selection_authority=false、use_authority=false；没有读取tensor权重或调用模型。
+- model_root.rs（6915 B，blobe073b728532e695cc6d0a31d115cba15b0d8d7bd）TMR1绑定完整TCD1 closure、router roster、严格递增非零direct lineage；验证同family、较旧generation、caller固定root及loader context，decode要求canonical重编码。family/base/parent/tokenizer/layout/runtime/loader profile/generation由内嵌closure绑定。身份与caller pin不自动构成CURRENT选择、发布者认证、可执行模型或FinalUse。
+- tensor_reader.rs（3430 B，blob80a303b71f572a5a871bcc8f65496137ba7df076）固定manifest/deadline的Read+Seek，只缓存一个已验证≤4MiB chunk，读取前后检查deadline；seek不改pin/deadline。不重构整模型，也没有forward。
+
+working_set.rs全文7247 B（blob8b769ec1f15f31a98daad74fc102ef59959de0af）提供task-scoped borrowed RAM readiness：完整canonical closure集合、固定task/context、独立bytes/reference预算，缺任何成员整体拒绝，无cold网络/磁盘fallback。借用维持Rust不可变存活；timeout/cancellation一旦观察即sticky停止，热查找前重新核caller当前context。usage是payload/reference记账，不是allocator/RSS/VRAM证据；consumer callback没有被deadline强制抢占，也不补上真正owner withdrawal/FinalUse guard。
+
+这些是对已知模型文件进行存储/版本/有限读取的具体实现，可作为未来物理owner输入的字节边界。本次所读模块没有joint76的constraint/feature/common-dual身份与完整4/4数值response merge，不能把缓存命中、四份数据齐备或model-root descriptor当共同对偶重构、参数编辑正确性或实际推理通过。下一步只应在既有数学协议下逐字段绑定这些bytes/context；普通模型调用与数值完整合并仍须对应真实owner证据。
+
+worker-agent README明确默认模型adapter为显式mock，另有真实bounded child接口。特意核过模块接线：磁盘中的llm_runtime_exec.rs虽然含一个旧.output()重试函数，但当前main.rs未声明llm_runtime模块；main实际声明command_runtime_exec，并在run_adapter_with_retry_bounded调用run_command_with_timeout。故不能仅依据那个侧文件宣称当前生产入口无timeout或编译失败。main只定点阅读，未对整个进程管理作新验收。
+
+目前这些阅读没有提供新的WAN/多主机、实际physical compute、native模型效能或性能数值证据；README明确local-only/cooperative filesystem边界。已有来源中的其它证据目录只做metadata导航，未用其数量冒充测试成功或实测加速。最近隐私projection文档也明确投影不是原raw字节；历史原SHA资格不能自动迁移到被投影的内容。
+
+## 交付和下一步
+
+保留原数据/实验/UNKNOWN，0执行。最小可用增量是：HeptaTorch继续既定完整native/Core资源门；Chain复用固定model-root/loader-context与borrowed working-set的字节来源接口，但数值owner、共享对偶、设备实现和实际成本必须单独绑定。此报告不新增任务、框架或实验。
