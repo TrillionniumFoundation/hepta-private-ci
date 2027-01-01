@@ -48,23 +48,53 @@ Y=\begin{bmatrix}G_{new}\\G_c\end{bmatrix}.
 
 微小梯度使用缩放范数。矩阵乘法、误差界中的标量乘积、距离和 gap 出现未解析下溢或非有限值时明确拒绝。NumPy/BLAS 的浮点状态检查与有限对照不构成任意平台的区间包围证明。
 
+平方能量使用缩放及 `frexp/ldexp` 重建，支持精确零或正常范围内的正 F64 平方范数。
+非零平方范数和最终半平方目标若小于最小 normal F64，均显式拒绝；不会把它们默认为零能量。
+这是有意收窄的数值域，不承诺任意 subnormal 能量、区间包围或精确实数计算。
+
 ## 4. 联合陈旧数据和目标的误差界
 
-设原始增广面板为 A,Y，实际面板为 A+E,Y+F，整面板满足 ||E||2≤eps、||F||F≤eta。r 包含两类 QR 常数残差的完整拟合范数，zeta 为当前 field 的实际中心化驻点残差。则
+设原始增广面板为 A,Y，实际面板为 A+E,Y+F，整面板满足 ||E||2≤eps、||F||F≤eta。r 包含两类 QR 常数残差的完整拟合范数，zeta 为当前 field 的实际中心化驻点残差。令 P_center 为输出行均值为零的切空间正交投影，则
 
 \[
-\|\nabla F_{true}(B)\|_F\le g
+\|P_{center}\nabla F_{true}(B)\|_F\le g
 =\zeta+\epsilon r+(\|A\|_2+\epsilon)(\epsilon\|B\|_F+\eta).
 \]
 
-若 mu=(sigma_min(A)−eps)²>0，强凸性给出
+若 mu=(sigma_min(A)−eps)²>0，且 B_* 表示约束 B·1=0 子空间内的真实最优解，
+令 B_c=P_center B、B_n=B−B_c、v=||B_n||_F。由于设计矩阵作用于 feature 轴，
+输出投影与设计矩阵作用可交换，B 与 B_c 的切向梯度相同。强凸性首先给出投影后的界：
 
 \[
-\|B-B_*\|_F\le g/\mu,\qquad
-F_{true}(B)-F_{true}(B_*)\le g^2/(2\mu).
+\|B_c-B_*\|_F\le g/\mu,\qquad
+F_{true}(B_c)-F_{true}(B_*)\le g^2/(2\mu).
 \]
 
+接口的 field 校验接受每个 feature 的输出均值绝对值不大于 1e-10；这不等于实数中严格居中。
+因此对原始传入的 B，必须计入它的法向分量。若 h 为 B 处的完整真实梯度上界，正交性及二次展开给出
+
+\[
+\|B-B_*\|_F\le\sqrt{(g/\mu)^2+v^2},
+\]
+\[
+F_{true}(B)-F_{true}(B_c)
+=\langle\nabla F_{true}(B),B_n\rangle-\tfrac12\|(A+E)B_n\|_F^2\le h v,
+\]
+\[
+F_{true}(B)-F_{true}(B_*)\le g^2/(2\mu)+h v.
+\]
+
+最后一个 raw-field gap 相对居中最优值定义；非可行 B 可能取得更低费用，不能把该差值当作必然非负。
+`solution_error_upper_bound` 和 `objective_gap_upper_bound` 对原始 field 返回上述已计入 v 的界。
+`gauge_violation_fro` 报告 v；`projected_solution_error_upper_bound` 与
+`projected_objective_gap_upper_bound` 单独报告 B_c 的界。`field_evaluation_domain` 标明原始输入语义。
+
 `metric_perturbation_bound` 记录整面板证据范围，并检查正曲率在数值系统中是否可分辨。少量 probe 行不能建立未观察数据的 eps 或 eta。返回量是浮点诊断，而不是 outward-rounded 上界。
+
+为保留已有键且不误导旧调用方，`true_gradient_upper_bound` 现在返回保守的完整梯度界；`tangent_gradient_upper_bound` 单独返回切向界。
+`gradient_bound_domain`、`stationarity_domain` 和 `solution_domain` 明确约束域。
+另返回未投影的 `full_gradient_residual_fro` 与 `true_full_gradient_upper_bound`；后者以完整当前梯度范数替换 zeta，使用同一漂移预算。
+右端行均值不为零时，切向驻点可以为零而完整梯度非零。投影界使用切向量，原始 field 的界还计入容差内的法向分量；两者均以居中最优解为参照，不能当作到无约束最优解的距离。
 
 ## 5. 多 cell 合并
 

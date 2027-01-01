@@ -90,6 +90,18 @@ def _product(a, b):
     return value
 
 
+def _half_energy(fit, constant):
+    """Refuse positive non-normal final energy, including supplied constants."""
+    try:
+        total = math.fsum((_norm2(fit), constant))
+    except OverflowError as exc:
+        raise ValueError("objective is outside the resolved floating-point domain") from exc
+    value = 0.5 * total
+    if not math.isfinite(value) or (total > 0 and value < np.finfo(np.float64).tiny):
+        raise ValueError("objective is outside the resolved floating-point domain")
+    return value
+
+
 def make_penalty(factor, prior, *, coordinate_id, penalty_id):
     """Compress ||L (B-B0)||², allowing a singular or rectangular L.
 
@@ -154,7 +166,7 @@ def metric_objective(summary, penalty, field, *, coordinate_id):
     a, b, constant = _system(summary, penalty, coordinate_id)
     w = _field(field, (b.shape[1], a.shape[1]), "field")
     fit = _finite_product(a, w.T, "objective product") - b
-    return 0.5 * math.fsum((_norm2(fit), constant))
+    return _half_energy(fit, constant)
 
 
 def recover_metric(summary, penalty, *, coordinate_id, anchor=None,
@@ -164,7 +176,8 @@ def recover_metric(summary, penalty, *, coordinate_id, anchor=None,
     No normal equation or matrix inverse is formed. The default rejects loss
     of column rank. Explicit closest_anchor chooses the least Frobenius change
     from anchor among minimizers of the retained numerical singular system.
-    Discarded directions and the full original stationarity residual are reported.
+    The untruncated tangent stationarity and the full gradient are reported
+    separately; minimization is restricted to the centered-output subspace.
     """
     a, b, constant = _system(summary, penalty, coordinate_id)
     shape = (b.shape[1], a.shape[1])
@@ -212,7 +225,7 @@ def recover_metric(summary, penalty, *, coordinate_id, anchor=None,
     fit = _finite_product(a, w.T, "fit product") - b
     gradient = _finite_product(a.T, fit, "stationarity product")
     tangent_gradient = gradient - gradient.mean(axis=1, keepdims=True)
-    objective = 0.5 * math.fsum((_norm2(fit), constant))
+    objective = _half_energy(fit, constant)
     stationarity = _norm(tangent_gradient)
     actual_delta = w - before
     if not np.isfinite(actual_delta).all() or not math.isfinite(objective):
@@ -227,6 +240,8 @@ def recover_metric(summary, penalty, *, coordinate_id, anchor=None,
         "largest_discarded_singular_value": float(s[~keep][0]) if (~keep).any() else None,
         "objective": objective, "orthogonal_residual_squared": constant,
         "stationarity_residual_fro": stationarity,
+        "stationarity_domain": "centered_output_tangent",
+        "full_gradient_residual_fro": _norm(gradient),
         "retained_solution_relative_error": retained_error,
         "solution_tolerance": solution_tolerance,
         "actual_update_fro": _norm(actual_delta),
@@ -244,6 +259,9 @@ def metric_perturbation_bound(summary, penalty, field, *, coordinate_id,
     Bounds refer to the original stacked data AND penalty rows, before QR.
     Epsilon and eta must be externally established spectral/Frobenius bounds.
     A singular control Gramian requires separate reachability constraints.
+    The legacy true_gradient_upper_bound now conservatively bounds the full
+    gradient. Projected distance and gap use the centered-output tangent bound;
+    raw-field bounds also account for the accepted nonzero output gauge.
     """
     a, b, constant = _system(summary, penalty, coordinate_id)
     w = _field(field, (b.shape[1], a.shape[1]), "field")
@@ -262,25 +280,44 @@ def metric_perturbation_bound(summary, penalty, field, *, coordinate_id,
         raise ValueError("drift leaves no positive strong-convexity lower bound")
     fit = _finite_product(a, w.T, "bound fit") - b
     grad = _finite_product(a.T, fit, "bound gradient")
+    full_zeta = _norm(grad)
     grad -= grad.mean(axis=1, keepdims=True)
     zeta = _norm(grad)
     rnorm = math.hypot(_norm(fit), math.sqrt(constant))
     wnorm = _norm(w)
-    g = math.fsum((zeta, _product(eps, rnorm),
+    drift = math.fsum((_product(eps, rnorm),
         _product(float(singular[0])+eps, _product(eps, wnorm)+eta)))
+    g, full_g = math.fsum((zeta, drift)), math.fsum((full_zeta, drift))
     mu = _product(lower_singular, lower_singular)
     if mu == 0 or not math.isfinite(mu):
         raise ValueError("strong-convexity lower bound is not representable")
-    distance = g / mu
-    if g != 0 and distance == 0:
+    projected_distance = g / mu
+    if g != 0 and projected_distance == 0:
         raise ValueError("solution bound is outside the resolved floating-point domain")
-    gap = _product(_product(0.5, g), distance)
-    if not all(math.isfinite(v) for v in (g, distance, gap)):
+    projected_gap = _product(_product(0.5, g), projected_distance)
+    # Feature-side design commutes with output centering. Its tangent gradient
+    # is unchanged by projecting w; the normal component is orthogonal to every
+    # centered solution and still contributes to the raw-field objective.
+    gauge = _norm(np.broadcast_to(w.mean(axis=0, keepdims=True), w.shape))
+    distance = math.hypot(projected_distance, gauge)
+    gap = projected_gap + _product(full_g, gauge)
+    if not all(math.isfinite(v) for v in (g, full_g, distance, gap, projected_gap)):
         raise ValueError("nonfinite joint perturbation diagnostic")
     return {
         "evidence_scope": evidence_scope, "design_drift_bound": eps,
         "target_drift_bound": eta, "full_residual_fro": rnorm,
-        "stationarity_residual_fro": zeta, "true_gradient_upper_bound": g,
+        "stationarity_residual_fro": zeta, "true_gradient_upper_bound": full_g,
+        "stationarity_domain": "centered_output_tangent",
+        "gradient_bound_domain": "full_output_space",
+        "solution_domain": "centered_output",
+        "tangent_gradient_upper_bound": g,
+        "full_gradient_residual_fro": full_zeta,
+        "true_full_gradient_upper_bound": full_g,
+        "gauge_violation_fro": gauge,
+        "output_mean_tolerance": 1e-10,
+        "field_evaluation_domain": "raw_supplied_field",
+        "projected_solution_error_upper_bound": projected_distance,
+        "projected_objective_gap_upper_bound": projected_gap,
         "strong_convexity_lower_bound": mu, "solution_error_upper_bound": distance,
         "objective_gap_upper_bound": gap, "population_claimed": False,
         "interval_rounding_enclosure_claimed": False,
