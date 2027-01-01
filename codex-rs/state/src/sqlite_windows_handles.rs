@@ -156,6 +156,11 @@ fn open_native(
         None
     };
     if status != 0 {
+        eprintln!(
+            "Windows SQLite NtCreateFile failure: status={status:#x}, name={:?}, relative={}, access={access:#x}, share={share:#x}, disposition={disposition:#x}, options={options:#x}",
+            String::from_utf16_lossy(&name),
+            parent.is_some(),
+        );
         drop(file);
         let kind = match status {
             STATUS_OBJECT_NAME_COLLISION => io::ErrorKind::AlreadyExists,
@@ -275,7 +280,6 @@ pub(super) fn validate_kind(file: &File, kind: ObjectKind) -> Result<(), SqliteR
             ObjectKind::PrivateFile => !metadata.is_file(),
         }
     {
-        #[cfg(test)]
         eprintln!(
             "Windows SQLite handle kind rejection at {}:{}",
             file!(),

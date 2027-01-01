@@ -359,6 +359,12 @@ impl CognitiveStore {
         #[cfg(any(unix, windows))]
         sqlite_config
             .prepare_private_bootstrap_database(&path)
+            .inspect_err(|_error| {
+                #[cfg(windows)]
+                eprintln!(
+                    "Windows SQLite cognitive bootstrap failed: path={path:?}, error={_error}"
+                );
+            })
             .map_err(unavailable)?;
         let commit_gate = CognitiveCommitGate::default();
         let connection_gate = commit_gate.clone();
@@ -1743,7 +1749,13 @@ fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError>
             }
             Err(error) => return Err(unavailable(error)),
         };
-        SqliteConfig::prepare_private_recovery_directory(&requested).map_err(unavailable)?;
+        SqliteConfig::prepare_private_recovery_directory(&requested)
+            .inspect_err(|error| {
+                eprintln!(
+                    "Windows SQLite cognitive directory failed: path={requested:?}, error={error}"
+                );
+            })
+            .map_err(unavailable)?;
     }
     let canonical = canonical_path_without_redirection(path)
         .map_err(unavailable)?
@@ -1765,7 +1777,13 @@ fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError>
 
 fn protect_database_file(_path: &Path) -> Result<(), CognitiveStoreError> {
     #[cfg(windows)]
-    SqliteConfig::validate_private_recovery_file(_path).map_err(unavailable)?;
+    SqliteConfig::validate_private_recovery_file(_path)
+        .inspect_err(|error| {
+            eprintln!(
+                "Windows SQLite cognitive existing file failed: path={_path:?}, error={error}"
+            );
+        })
+        .map_err(unavailable)?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;

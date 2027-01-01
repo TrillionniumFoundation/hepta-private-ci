@@ -50,12 +50,12 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
 }
 
 fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
-    let file = if readonly_witness {
-        must(File::open(fixture.root.join("witness")))
-    } else {
-        fixture.file("witness")
-    };
-    let witness = must(LedgerWitnessStore::recover(file, binding()));
+    let mut witness = must(LedgerWitnessStore::recover(fixture.file("witness"), binding()));
+    if readonly_witness {
+        // Recovery must synchronize the owner before read-only historical use.
+        // A real read-only handle still refuses any later attempted append.
+        witness.use_append_file_for_test(must(File::open(fixture.root.join("witness"))));
+    }
     let frontier = must(witness.frontier());
     let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),

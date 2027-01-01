@@ -712,12 +712,17 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
         trust,
     } = fixture.learning;
     drop(witness);
+    let mut witness = must(LedgerWitnessStore::recover(
+        fixture.learning_files.file("witness"),
+        binding(),
+    ));
+    // Preserve recovery sync and make every later witness append fail physically.
+    witness.use_append_file_for_test(must(File::open(
+        fixture.learning_files.root.join("witness"),
+    )));
     fixture.learning = LedgerWriter {
         backend,
-        witness: must(LedgerWitnessStore::recover(
-            must(File::open(fixture.learning_files.root.join("witness"))),
-            binding(),
-        )),
+        witness,
         trust,
     };
     let (plan, evaluator) = signed_plan(&fixture.learning);

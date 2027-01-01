@@ -140,7 +140,7 @@ enum EntryPayload {
     Symlink(PathBuf),
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn exact_current_cut_recovers_writable_generation_and_persists_activation() {
     let temp = TempDir::new().expect("temp dir");
@@ -393,10 +393,22 @@ async fn recovery_without_retained_descriptors_never_activates_a_writer() {
     let owner = agent_id(95);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
+    #[cfg(windows)]
+    let database = store.path().to_path_buf();
     store.pool.close().await;
     drop(store);
 
     let layout = layout(&temp, &owner);
+    #[cfg(windows)]
+    {
+        // Windows has a retained-handle backend. A real second link prevents
+        // its single-link identity proof without changing the recovery guard.
+        std::fs::hard_link(
+            &database,
+            layout.cognitive_root().join("unretained-source.alias"),
+        )
+        .expect("create a source identity that cannot be retained");
+    }
     let before = capture_recovery_tree(layout.cognitive_root());
     assert!(matches!(
         CognitiveStore::open_with_recovery(
