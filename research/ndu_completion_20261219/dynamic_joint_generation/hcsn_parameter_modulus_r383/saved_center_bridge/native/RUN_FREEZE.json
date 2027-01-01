@@ -1,0 +1,357 @@
+{
+  "schema": "hepta.raw32.center-bridge.native-run.v1",
+  "candidate_execution_mode": "ROOT_REVIEW_REQUIRED_EXACTLY_ONCE",
+  "request_key": "ndu-saved-center-bridge-282018-native-v1-once",
+  "run_root": "/tmp/ndu-r383-saved-center-bridge-282018-native-v1",
+  "source_stage": "/tmp/ndu-r383-saved-center-bridge-source-282018-v1/runtime",
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    }
+  },
+  "sources": {
+    "raw32_residual_intervals.py": {
+      "bytes": 11066,
+      "sha256": "76e6ee6fb1de3a59ede5d3b5a7d90d08ba50fbc4467c477c32c8ba8578914c7d"
+    },
+    "raw32_residual_point_model.py": {
+      "bytes": 16608,
+      "sha256": "e9275fd73f946f04999a9a92c497265f49244864366d4872cb6a48eebdfcf9a5"
+    },
+    "raw32_saved_center_bridge.py": {
+      "bytes": 17652,
+      "sha256": "de1811e729cd40ebe320f12d001d1de06c9e68cd5be66a3e5f58a0d7b49227c5"
+    },
+    "raw32_local_tube_inputs.py": {
+      "bytes": 7982,
+      "sha256": "3722e3e2cfba50bf62ce11833c56be986f34340a9506a1ec2c77e0ebfdf803df"
+    },
+    "hcsn_trunk_tube.py": {
+      "bytes": 16160,
+      "sha256": "acfd94ec625cf96ab41f4423a87759e19bc36a8d97d0fc1e6bfe3a1fc9e3c570"
+    },
+    "hcsn_parameter_modulus.py": {
+      "bytes": 11141,
+      "sha256": "f5bc884b9b2be10c32286c76e6e16eb903f47d252fa79e218afb3f220ae31e40"
+    },
+    "hcsn_influence_bounds.py": {
+      "bytes": 12025,
+      "sha256": "0b8aca6f90e8eafea448fef95adadfc31afbe97cb2d60b70c1c3494ebcb1f817"
+    },
+    "bridge_native_io.py": {
+      "bytes": 8347,
+      "sha256": "6707b57e00e1bbd5838298f9d062f4d29f127fc5c0d57631affbccd97013abd9"
+    },
+    "bridge_native_stream.py": {
+      "bytes": 9767,
+      "sha256": "5664e78188bab81ba8857e8df2d2a9d51fe174a201b89b261bfcf94cb917dd48"
+    },
+    "bridge_native_loader.py": {
+      "bytes": 22707,
+      "sha256": "920e208b8541ede8ba8780a30106cdd52998301a40d7768fe12ebfbadf68b904"
+    },
+    "bridge_native_work.py": {
+      "bytes": 10359,
+      "sha256": "a2c8f08832de61ff00a2454bc465b28cfaaf66ad24c0cdff01ba9ab8185f2aa4"
+    },
+    "WORKER.py": {
+      "bytes": 11194,
+      "sha256": "986cb3799bd2dc3810d802bf60e2dc20678d1d93ebb36b80521e816cd3ccf4f1"
+    },
+    "bridge_native_supervisor.py": {
+      "bytes": 7765,
+      "sha256": "6539bb244475f741b9e71b4d9ffe210d230c4238bd27c40ec111eae4efecd37d"
+    },
+    "OWNER.py": {
+      "bytes": 16472,
+      "sha256": "b72ff92465aa7c0760867c5ccb4b8c16f6ec0d93202ecfde02b1198be0e99ce9"
+    },
+    "NATIVE_ACCEPTANCE.original.json": {
+      "bytes": 21067,
+      "sha256": "4fe3162dfe8b77cad543f234f1e66c77f6fb076d1ab5a3cb6aedaa64b03019c6"
+    },
+    "NATIVE_LINEAGE.original.json": {
+      "bytes": 2808,
+      "sha256": "6aac28d797d1acb9754f6fc4700b1acb6458f2db93b1feacbb81020b05b471b7"
+    },
+    "MATHEMATICAL_SOURCE_PACKAGE.original.json": {
+      "bytes": 357952,
+      "sha256": "46f896b742fc8acdb2688b14e481166fcbcc4aede71d74caa1241f5b6512df65"
+    },
+    "SOURCE_PORTABLE_VERIFIER.original.py": {
+      "bytes": 18399,
+      "sha256": "d26d75d0db3ec2f96a9c8c51ab9136889e4827d6cb671b3e20046fbcb52c7ba9"
+    }
+  },
+  "source_roles": {
+    "raw32_residual_intervals.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "raw32_residual_point_model.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "raw32_saved_center_bridge.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "raw32_local_tube_inputs.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "hcsn_trunk_tube.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "hcsn_parameter_modulus.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "hcsn_influence_bounds.py": "UNCHANGED_MATHEMATICAL_RUNTIME",
+    "bridge_native_io.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "bridge_native_stream.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "bridge_native_loader.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "bridge_native_work.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "WORKER.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "bridge_native_supervisor.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "OWNER.py": "NEW_NATIVE_OWNER_RUNTIME",
+    "NATIVE_ACCEPTANCE.original.json": "AUDIT_OR_INPUT_LINEAGE_ONLY_NOT_EXECUTED",
+    "NATIVE_LINEAGE.original.json": "AUDIT_OR_INPUT_LINEAGE_ONLY_NOT_EXECUTED",
+    "MATHEMATICAL_SOURCE_PACKAGE.original.json": "AUDIT_OR_INPUT_LINEAGE_ONLY_NOT_EXECUTED",
+    "SOURCE_PORTABLE_VERIFIER.original.py": "AUDIT_ONLY_NEVER_IMPORT_OR_CALL_OLD_RUN"
+  },
+  "inputs": {
+    "Q2_META00.jsonpart": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_META00.jsonpart",
+      "pin": {
+        "bytes": 2120367,
+        "sha256": "bf75a6b6889178f647f65b685024d648056001b935773e78cdd447b085cae093"
+      },
+      "cap": 8388608
+    },
+    "Q2_META01.jsonpart": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_META01.jsonpart",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cap": 8388608
+    },
+    "Q2_RAW00.bin": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW00.bin",
+      "pin": {
+        "bytes": 3974784,
+        "sha256": "5e7df2aa5fb4c76b6a7f924ddce8d29da9a74f7eebd856b8392c75585802babd"
+      },
+      "cap": 8388608
+    },
+    "Q2_RAW01.bin": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW01.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cap": 8388608
+    },
+    "Q2_RAW02.bin": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW02.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cap": 8388608
+    },
+    "Q2_RAW03.bin": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW03.bin",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cap": 8388608
+    },
+    "Q2_EVIDENCE_INDEX.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_EVIDENCE_INDEX.json",
+      "pin": {
+        "bytes": 196272,
+        "sha256": "244666ef34c2bbd6d38efdf04c0e7e8d7ce50a30c468975e1278096ec47922e0"
+      },
+      "cap": 8388608
+    },
+    "Q2_OWNER_RESULT.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_OWNER_RESULT.json",
+      "pin": {
+        "bytes": 62100,
+        "sha256": "d30a7be2c2e811db3b0213cdc206f0f3537fc552700873f2ee84e339e73a1c47"
+      },
+      "cap": 8388608
+    },
+    "Q2_WORKER_RESULT.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_WORKER_RESULT.json",
+      "pin": {
+        "bytes": 26740,
+        "sha256": "ecb2bb087d4920bf67e46d3727b5423e3d29ee165bdd992ba6a28ba49a9b6a7e"
+      },
+      "cap": 8388608
+    },
+    "Q2_RUN_FREEZE.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RUN_FREEZE.json",
+      "pin": {
+        "bytes": 14714,
+        "sha256": "e70285f1707cc41e8548d8b31cc9842e409867b56a5da9ad9b413c4d1eadba4f"
+      },
+      "cap": 8388608
+    },
+    "Q2_ADMISSION.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/Q2_ADMISSION.json",
+      "pin": {
+        "bytes": 18344,
+        "sha256": "619135f123d5b2a1b056e63bfd02daf0d105bb0f245e7d1429d1af05a0069c2d"
+      },
+      "cap": 8388608
+    },
+    "SOURCE_Q2_IO.py": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_Q2_IO.py",
+      "pin": {
+        "bytes": 18603,
+        "sha256": "d06a671af9b6a53fb1e64e6c299d8322c42ec78252ffbe673a713a1294484c76"
+      },
+      "cap": 8388608
+    },
+    "SOURCE_Q2_OWNER.py": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_Q2_OWNER.py",
+      "pin": {
+        "bytes": 31599,
+        "sha256": "43a6d6bfc11392e2655e0f47e87d7df5631e93bb8f37757d199fdd7af70db930"
+      },
+      "cap": 8388608
+    },
+    "SOURCE_EXPECTATIONS.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_EXPECTATIONS.json",
+      "pin": {
+        "bytes": 8962,
+        "sha256": "1a84e33b345a8b1e083246d633f8b0c6c39995a6864b06eb8d788a2bdadfc0ed"
+      },
+      "cap": 8388608
+    },
+    "SOURCE_ORIGINAL_CONTEXT_BINDING.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_ORIGINAL_CONTEXT_BINDING.json",
+      "pin": {
+        "bytes": 12031,
+        "sha256": "dee88b52266072b23d4261387383f7e690428543dba227214b515f2b0727d778"
+      },
+      "cap": 8388608
+    },
+    "SOURCE_hcsn_parameter_modulus.py": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_hcsn_parameter_modulus.py",
+      "pin": {
+        "bytes": 11141,
+        "sha256": "f5bc884b9b2be10c32286c76e6e16eb903f47d252fa79e218afb3f220ae31e40"
+      },
+      "cap": 8388608
+    },
+    "PORTABLE_INPUTS.original.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/PORTABLE_INPUTS.json",
+      "pin": {
+        "bytes": 2887,
+        "sha256": "8db95805b0298769e43ef7d0292acf2a4ea59ed1046f0b68ca7dc6fc42226ffa"
+      },
+      "cap": 8388608
+    },
+    "PARAMETER_BOUNDS_00.private.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_00.private.json",
+      "pin": {
+        "bytes": 151524,
+        "sha256": "6e7ca5877cfeafc96fbd26dc501b3b611488f5fef8a199f366486a0f8be9ae2b"
+      },
+      "cap": 8388608
+    },
+    "PARAMETER_BOUNDS_01.private.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_01.private.json",
+      "pin": {
+        "bytes": 176451,
+        "sha256": "a4dcba7979174021ba97385a6f981b9908f7a4b6f69f0e8c9da1754363cae641"
+      },
+      "cap": 8388608
+    },
+    "PARAMETER_BOUNDS_02.private.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_02.private.json",
+      "pin": {
+        "bytes": 180716,
+        "sha256": "54d58279d5ce75de8d1a6f7cdcd45ab8ff1f667807a0e2b182ce7fc995100384"
+      },
+      "cap": 8388608
+    },
+    "PARAMETER_BOUNDS_03.private.json": {
+      "path": "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_03.private.json",
+      "pin": {
+        "bytes": 197689,
+        "sha256": "4df03ea400ba9e82253d0068eaceb222a120cbd53553f25a88b2c39c2538d3e0"
+      },
+      "cap": 8388608
+    },
+    "GLOBAL_TRACE.private.json": {
+      "path": "/tmp/ndu-r383-trunk-fixed12-282018-v1/TRACE00.private.jsonpart",
+      "pin": {
+        "bytes": 1475412,
+        "sha256": "5430e47a9799b5a971befcc1735a6d46b9e9d16a2d2e80e28cb8409aca0c7b83"
+      },
+      "cap": 8388608
+    }
+  },
+  "fixed_menu": {
+    "bytes": 5160,
+    "sha256": "696a4d307aa12e3cdfede461c16c698a61cdf3fe09e1713eb841fcb084b1d9ee"
+  },
+  "input_contract": {
+    "bytes": 10391,
+    "sha256": "9e486a997bf45f56942cd81d97d110824fe700736350a84efd2571c60b13789e"
+  },
+  "resource_retention_proof": {
+    "bytes": 11136,
+    "sha256": "4d6676c244525e9efcc249f42643646b4b5181d00fffc534c4a1516fefba20ad"
+  },
+  "owner_process": {
+    "cpu_seconds_soft": 120,
+    "cpu_seconds_hard": 1920,
+    "AS_soft_bytes": 536870912,
+    "AS_hard_bytes": 3221225472,
+    "FSIZE_bytes": 4194304,
+    "FD": 64,
+    "CORE": 0,
+    "affinity_cpus": 1,
+    "nice_minimum": 15
+  },
+  "worker_process": {
+    "CPU_soft_seconds": 1800,
+    "CPU_hard_seconds": 1920,
+    "AS_bytes": 3221225472,
+    "FSIZE_bytes": 4194304,
+    "FD": 64,
+    "CORE": 0,
+    "affinity_cpus": 1,
+    "nice_minimum": 15,
+    "new_session": true,
+    "parent_death_SIGKILL": true,
+    "expected_parent_PID_from_owner": true
+  },
+  "relative_deadlines_seconds": {
+    "normal_work": 1800,
+    "cooperative_retention_until": 1940,
+    "kill_reap_until": 1955,
+    "owner_final": 1980,
+    "normal_outer": 2100
+  },
+  "retention_caps": {
+    "logical_bytes": 2147483648,
+    "stored_gzip_physical_bytes": 2147745792,
+    "streams": 16,
+    "normal_complete_streams": 14,
+    "part_bytes": 4194304,
+    "parts": 528,
+    "work_files": 550,
+    "source_files": 48,
+    "source_file_bytes": 1048576,
+    "input_files": 32,
+    "input_file_bytes": 8388608,
+    "disk_free_minimum_bytes": 3221225472,
+    "worst_payload_bytes": 2853437440
+  },
+  "claims": {
+    "new_Torch_calls": 0,
+    "new_provider_calls": 0,
+    "new_H_calls": 0,
+    "new_risk_calls": 0,
+    "old_norm_extractions": 0,
+    "old_GLOBAL_core_calls": 0,
+    "further_LOCAL_final_output_cases_solved": 0,
+    "original_normal_Q2_collection_complete": false,
+    "current_new_candidate_calls": 0,
+    "completion_not_guaranteed_by_limits": true,
+    "ordinary_git_ref_changes": 0
+  }
+}

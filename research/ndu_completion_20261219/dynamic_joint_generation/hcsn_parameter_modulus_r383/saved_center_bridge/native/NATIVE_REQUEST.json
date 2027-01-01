@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.raw32.saved-center-native-normal-request.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_REVIEW",
+  "operation": "NEW_SAVED_DATA_MATHEMATICAL_CERTIFICATE",
+  "no_process_started_by_source_preparation": true,
+  "source_materialization_must_precede_execution": true,
+  "unchanged_original_science_request": "ndu-q2-torch8-282018-colab-qiqian-v1",
+  "process_start": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/tmp/ndu-r383-saved-center-bridge-source-282018-v1/runtime/OWNER.py",
+      "/tmp/ndu-r383-saved-center-bridge-source-282018-v1/RUN_FREEZE.json",
+      "12330",
+      "bc27c07d43d3f97b5ea529dfd4637fe31d5fc6f59fbfc5ab5ee324dfa8d44f1c"
+    ],
+    "cwd": "/tmp/ndu-r383-saved-center-bridge-source-282018-v1/runtime",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "TZ": "UTC",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "idempotency_key": "ndu-saved-center-bridge-282018-native-v1-once",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 3221225472,
+    "nice": 15,
+    "timeout_seconds": 2100
+  },
+  "request_semantics": {
+    "normal_tool": "mcp__codex_apps__h_process_start",
+    "tool_start_not_invoked_here": true,
+    "exact_same_key_reconciliation_only_after_unknown": true,
+    "new_key_or_math_replay_requires_separate_explicit_review": true,
+    "normal_tool_actual_resource_and_exit_receipts_required": true,
+    "caller_must_keep_full_normal_stdout_and_stderr": true,
+    "no_use_of_old_Colab_CPU600_profile": true,
+    "no_ledger_or_verified_cache_write": true,
+    "no_provider_calls": true
+  },
+  "expected_run_freeze": {
+    "bytes": 12330,
+    "sha256": "bc27c07d43d3f97b5ea529dfd4637fe31d5fc6f59fbfc5ab5ee324dfa8d44f1c"
+  },
+  "run_root": "/tmp/ndu-r383-saved-center-bridge-282018-native-v1",
+  "permitted_file_effects": {
+    "create_only_run_root": "/tmp/ndu-r383-saved-center-bridge-282018-native-v1",
+    "read_only_inputs": [
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_META00.jsonpart",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_META01.jsonpart",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW00.bin",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW01.bin",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW02.bin",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RAW03.bin",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_EVIDENCE_INDEX.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_OWNER_RESULT.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_WORKER_RESULT.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_RUN_FREEZE.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/Q2_ADMISSION.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_Q2_IO.py",
+      "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_Q2_OWNER.py",
+      "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_EXPECTATIONS.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_ORIGINAL_CONTEXT_BINDING.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/SOURCE_hcsn_parameter_modulus.py",
+      "/tmp/ndu_q2_actual_partial_282018_v1/PORTABLE_INPUTS.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_00.private.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_01.private.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_02.private.json",
+      "/tmp/ndu_q2_actual_partial_282018_v1/PARAMETER_BOUNDS_03.private.json",
+      "/tmp/ndu-r383-trunk-fixed12-282018-v1/TRACE00.private.jsonpart"
+    ],
+    "old_sources_never_changed": true,
+    "partial_new_files_never_deleted": true
+  },
+  "timeout_scope": "The owner supervises one independent-session child; Linux PDEATHSIG and exact parent-PID checks supplement the normal outer lifecycle. None of these proves synchronous completion after SIGKILL or recovers an unretained in-memory prefix."
+}
