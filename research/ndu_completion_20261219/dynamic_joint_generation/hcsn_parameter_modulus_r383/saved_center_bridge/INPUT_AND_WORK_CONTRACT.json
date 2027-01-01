@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.hcsn.saved-center-residual-plan.v1",
+  "status": "SOURCE_ONLY_NO_AST_IMPORT_OR_EXECUTION",
+  "objective": "strict real-source residuals on exactly the saved original T0/T1/T2; local RMS bridge preparation",
+  "math_target": {
+    "parameters": "all48 original binary64 word values lifted exactly",
+    "inputs": "original saved raw32 words and byte-joined histories",
+    "source": "literal source coefficients and near/far source formula, not exact ODE substitution",
+    "residual_scale": {
+      "default": [
+        "0",
+        "1"
+      ],
+      "word_explicitly_observed": false,
+      "range_is_mathematical_family": true,
+      "narrower_interval_requires_external_evidence": true
+    },
+    "precision_bits": 160,
+    "allowed_primitive_bits": [
+      128,
+      192
+    ],
+    "weight_perturbation": "no new weights computed; original four radii preserved for later local inputs"
+  },
+  "entry": {
+    "module": "raw32_saved_center_bridge.py",
+    "function": "center_bridges_three",
+    "arguments": [
+      "binding_raw",
+      "original_zero_radius_norm",
+      "accepted_original_Q2_retained_tree",
+      "fresh_caller_journal"
+    ],
+    "external_source_and_private_byte_acceptance_required": true,
+    "normal_collection_status": "25/26; must not change or populate verified cache"
+  },
+  "cases": [
+    {
+      "id": "T0",
+      "kind": "image",
+      "fixture": "image_grid",
+      "valid_length": 784,
+      "reads": 25,
+      "layer_point_nodes": 50,
+      "layer0_output_point_nodes": 25,
+      "decoder_point_nodes": 1
+    },
+    {
+      "id": "T1",
+      "kind": "speech",
+      "fixture": "speech_full",
+      "valid_length": 4096,
+      "reads": 128,
+      "layer_point_nodes": 256,
+      "layer0_output_point_nodes": 128,
+      "decoder_point_nodes": 1
+    },
+    {
+      "id": "T2",
+      "kind": "speech",
+      "fixture": "speech_33",
+      "valid_length": 33,
+      "reads": 2,
+      "layer_point_nodes": 4,
+      "layer0_output_point_nodes": 2,
+      "decoder_point_nodes": 1
+    }
+  ],
+  "unchanged_original_radii": [
+    "0",
+    "2^-24",
+    "2^-32",
+    "2^-40"
+  ],
+  "complete_path_expected_work": {
+    "cases": 3,
+    "all_parameter_hash_bytes": 3583104,
+    "all_parameter_tensor_identities": 48,
+    "active_tensors_decoded": 32,
+    "active_words_decoded": 346384,
+    "center_norm_identity_rows": 144,
+    "mathematical_source_point_nodes": 468,
+    "state_point_nodes": 310,
+    "output0_point_nodes": 155,
+    "decoder_point_nodes": 3,
+    "integer_sqrt_attempts": 620,
+    "integer_sqrt_returns": 620,
+    "affine_rows": 38928,
+    "affine_weight_coordinates": 1551360,
+    "affine_endpoint_products": 3102720,
+    "Torch_model_forward_calls": 0,
+    "H_calls": 0,
+    "risk_calls": 0,
+    "provider_calls": 0,
+    "new_norm_extractions": 0
+  },
+  "conditional_work": {
+    "exp_and_phi": "data-dependent, retain actual per-case counts and every primitive record",
+    "all_python_cpu_operations": "not equated with monitored algebra",
+    "old_model_work": "not reclassified as interval work",
+    "new_interval_work": "new substantive mathematical source evaluation; not an old FP observation"
+  },
+  "source_limits": {
+    "per_case_monitored_rational_operations": 30000000,
+    "per_case_retained_primitives": 250000,
+    "monitored_fraction_bits": 16384,
+    "upper_algebra_operations": 200000,
+    "affine_partial_rows_retained": true,
+    "exp_degree_lower": 31,
+    "exp_degree_upper": 32,
+    "phi_degree": 32,
+    "phi_absolute_tail": "3/34!",
+    "phi_tail_not_claimed_to_be_2_pow_minus_p": true,
+    "exp_reduction_halvings_maximum": 9
+  },
+  "future_physical_owner": {
+    "status": "NOT_CREATED_NOT_ADMITTED_NOT_DISPATCHED",
+    "must_freeze_before_execution": [
+      "exact original inputs and complete source closure",
+      "interpreter full identity and -I -S -B bootstrap",
+      "wall/CPU/AS/file/FD/CORE limits and single invocation",
+      "complete journal serialization size and artifact partition",
+      "capacity reservation including sources, raw retained input references, streams and all output parts",
+      "complete external stdout/stderr and primary/secondary failures",
+      "input/source/interpreter before and finally identities"
+    ],
+    "fit_in_existing_96MiB_profile_proved": false,
+    "old_source_or_budget_relaxation_allowed": false
+  },
+  "serialization": {
+    "encoder": "raw32_local_tube_inputs.exact_hex_export",
+    "fraction": {
+      "numerator_hex": "signed canonical integer hex",
+      "denominator_hex": "positive canonical integer hex"
+    },
+    "large_integer_threshold_bits": 53,
+    "bytes": "complete bytes_hex only when intentionally included in private evidence",
+    "floating_point_JSON_values_allowed": false,
+    "decimal_digit_limit_disabled": false,
+    "private_outputs_not_public_blobs": true
+  },
+  "acceptance": {
+    "must_have": [
+      "all three fixed cases and complete point/root/affine counts",
+      "complete original byte/source provenance outside the candidate",
+      "all successful interval/root/domain checks and no first error",
+      "physical owner successful retention and closure"
+    ],
+    "not_required": [
+      "non-saturated result",
+      "smaller bound than original GLOBAL",
+      "positive lower improvement",
+      "narrow residual_scale interval"
+    ],
+    "failure": "retain actual prefix and stop; no new radius, truncated input or retry under same identity"
+  },
+  "local_input_stage": {
+    "automatic": false,
+    "module": "raw32_local_tube_inputs.py",
+    "function": "local_tubes_from_saved",
+    "positive_radius_instances": 9,
+    "complete_rows": 465,
+    "root_calls_in_adapter": 0,
+    "core_bound_calls_in_adapter": 0,
+    "required_A": "externally supplied exact Fraction, 0<A<=1024, square checked on B_center+saved_GLOBAL_parameter_error",
+    "required_core_configuration": {
+      "output_bits": 128,
+      "rate_envelopes": null,
+      "same_complete_norm_object": true
+    },
+    "original_global_trace": {
+      "bytes": 1475412,
+      "sha256": "5430e47a9799b5a971befcc1735a6d46b9e9d16a2d2e80e28cb8409aca0c7b83"
+    },
+    "actual_bridge_receipt": "NOT_YET_EXISTS; cannot fill with source pin or planned hash",
+    "root_source_scope": "only conditional mathematical input declarations; does not execute a new LOCAL12"
+  },
+  "lineage": {
+    "prior_full_source_package": {
+      "blob": "9cd504c2433890ad0119d21989851d8c0dae6fa7",
+      "bytes": 239797,
+      "sha256": "157d1576e438c2140dce02826d2bca67ba2dc07d288fb6b5f6aeec75867d9f7f",
+      "members": 19,
+      "readback": true,
+      "all_members_pin_equal": true,
+      "freeze_join": 18
+    },
+    "native_successor": {
+      "job_id": "1a2cfa2d5b7-17916-2e8",
+      "result": {
+        "bytes": 21067,
+        "sha256": "4fe3162dfe8b77cad543f234f1e66c77f6fb076d1ab5a3cb6aedaa64b03019c6"
+      },
+      "predicates_attempted": 191173,
+      "predicates_passed": 191173,
+      "source_unchanged": {
+        "bytes": 18399,
+        "sha256": "d26d75d0db3ec2f96a9c8c51ab9136889e4827d6cb671b3e20046fbcb52c7ba9"
+      },
+      "input_contract_unchanged": {
+        "bytes": 2887,
+        "sha256": "8db95805b0298769e43ef7d0292acf2a4ea59ed1046f0b68ca7dc6fc42226ffa"
+      },
+      "interpreter": {
+        "bytes": 7477160,
+        "path": "/usr/bin/python3.14",
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "wall_seconds": 2.38039750399912,
+      "new_model_calls": 0,
+      "new_provider_calls": 0,
+      "result_blob": "9cd2936b2098d83709fb32d4f580d6aee3d58463",
+      "lineage": {
+        "blob": "b491241e77985acc355ddf9af14ce8ad180c9d1a",
+        "bytes": 2808,
+        "sha256": "6aac28d797d1acb9754f6fc4700b1acb6458f2db93b1feacbb81020b05b471b7"
+      },
+      "source_before": {
+        "bytes": 18399,
+        "sha256": "d26d75d0db3ec2f96a9c8c51ab9136889e4827d6cb671b3e20046fbcb52c7ba9"
+      },
+      "source_after": {
+        "bytes": 18399,
+        "sha256": "d26d75d0db3ec2f96a9c8c51ab9136889e4827d6cb671b3e20046fbcb52c7ba9"
+      },
+      "meaning": "separate later native saved-evidence execution of same verifier/input contract; not prior byte restoration or Q2 science replay"
+    },
+    "original_local": {
+      "result": {
+        "bytes": 21149,
+        "sha256": "160cf1174decfe8da9b0fdbb72d579f80f154748171c0f21566370f4a645de59"
+      },
+      "interpreter": "Python 3.12.16",
+      "predicates": 191173,
+      "artifact_bytes_temporarily_inaccessible": true,
+      "not_reconstructed": true,
+      "disposition": "retain old identity and inaccessibility; no original byte reconstruction"
+    },
+    "full_native_lineage": {
+      "blob": "b491241e77985acc355ddf9af14ce8ad180c9d1a",
+      "bytes": 2808,
+      "sha256": "6aac28d797d1acb9754f6fc4700b1acb6458f2db93b1feacbb81020b05b471b7"
+    },
+    "source_and_input_admission_package": {
+      "blob": "0bf8ed9a237c991874332f5fc26589b2d553019c",
+      "bytes": 47279,
+      "sha256": "774c7a2219fafc02eff617a9d0bf79c5e1de409a0081d72fd53465d86bec281e"
+    },
+    "unchanged_original_fixed12_actual": {
+      "result": {
+        "bytes": 11087,
+        "sha256": "073a020081c1d569bec3c84839f187da3d5715f0ee970f06272b31c85faa6109"
+      },
+      "trace": {
+        "bytes": 1475412,
+        "sha256": "5430e47a9799b5a971befcc1735a6d46b9e9d16a2d2e80e28cb8409aca0c7b83"
+      },
+      "archive": {
+        "bytes": 411303,
+        "sha256": "00e26aa1e316af73779074509d3b623dd5f164529ce952b07f3e6777c60377f0",
+        "commit": "bd5084d3e8b911b092b7ac2e9ab34b05a7a77b01",
+        "path": "research/ndu_completion_20261219/dynamic_joint_generation/hcsn_parameter_modulus_r383/trunk_fixed12_actual/FIXED12_COMPLETE.zip"
+      },
+      "scope": "parent full-readback report; not independently fetched here"
+    }
+  }
+}
