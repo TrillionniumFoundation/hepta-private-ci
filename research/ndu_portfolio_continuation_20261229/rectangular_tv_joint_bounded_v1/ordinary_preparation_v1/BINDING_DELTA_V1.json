@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.rectangular-tv.ordinary-preparation-delta.v1",
+  "original_science_packet": "f745dca35685f1c714326f7792d8c3ab9c40e697",
+  "current_root_acceptance": "4aa351b8f3726d2a7ac194a3b879b20f0938c523",
+  "original42_objects_unchanged": true,
+  "original_builder": {
+    "git_blob": "8672d504e4d3a14719c1cfd81cc12e7896daf0f4",
+    "bytes": 5968,
+    "sha256": "d0f484e17350dddfa6743cf18157de12c4da79abea964944298f0a7ead4cb4a1",
+    "lines": 80
+  },
+  "new_builder": {
+    "path": "BUILD_ORDINARY_RUNS_V1.py",
+    "bytes": 5916,
+    "sha256": "ed674872e0d2f52fff496d20623fbfcc5f6ea26d94dfbab94672e2bd661d4b91",
+    "lines": 80,
+    "git_blob": "6f9fc5e67263cf9627205863add57b2065d7221f"
+  },
+  "exact_changed_lines": [
+    {
+      "old": "base=Path(\"/tmp/ndu-ordinary-dag-tv104-preparation-ca8ebade3ce1-v1\")",
+      "new": "base=Path(\"/tmp/ndu-ordinary-rectangular-tv-preparation-ca8ebade3ce1-v1\")"
+    },
+    {
+      "old": "    elif task[\"entry_mode\"]==\"MODULE_UNITTEST\" and (task[\"test_module\"],task[\"test\"]) in ((\"test_bounded_dag\",\"tests/test_bounded_dag.py\"),(\"test_tv104_bounded_dag\",\"tests/test_tv104_bounded_dag.py\")):",
+      "new": "    elif task[\"entry_mode\"]==\"MODULE_UNITTEST\" and (task[\"test_module\"],task[\"test\"]) == (\"test_rectangular_tv\",\"tests/test_rectangular_tv.py\"):"
+    }
+  ],
+  "patch_reconstruction": true,
+  "launcher": {
+    "git_blob": "fb61224fe934d08afbe8afee8d72cd9aa9d287b1",
+    "unchanged": true,
+    "from": "f3132552c9ad55cf342c2cbcfbc30cfd2955c3de input.tasks[tag=joint_leaf]"
+  },
+  "supervisor": {
+    "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+    "unchanged": true
+  },
+  "task_binding": {
+    "root": "/tmp/ndu-rectangular-tv-joint-bounded-ordinary9-ca8ebade3ce1-v1",
+    "request_id": "ndu-rectangular-tv-joint-bounded-ordinary9-ca8ebade3ce1-v1",
+    "method": "test_rectangular_tv.RectangularTests",
+    "import_roots": [
+      "science_repo",
+      "tests"
+    ],
+    "test_methods": [
+      "test_final_checkpoint_preserves_complete_provisional",
+      "test_full_radius_stable_equal_values",
+      "test_nominal_zero_mass_is_retained",
+      "test_original_scope_rejects_before_lower",
+      "test_shared_budget_stops_after_fixed_model",
+      "test_shared_child_and_unequal_depth",
+      "test_singleton_full_radius_allzero_score",
+      "test_unreduced_radius_and_one_complete_P0",
+      "test_zero_radius_preserves_unreduced_words_and_ties"
+    ],
+    "counts": {
+      "source_planned_public_calls": 9,
+      "returns": 6,
+      "refusals": 3,
+      "public_bound": 9,
+      "expected_returns": 6,
+      "expected_refusals": 3,
+      "fixed_p0_attempts": 9,
+      "fixed_p0_returns": 8,
+      "leaf_calls": 15,
+      "fixed_backups": 9,
+      "lower_backups": 8,
+      "extremal_calls": 7,
+      "extremal_returns": 7,
+      "row_enclose_calls": 15,
+      "inverse_calls": 17,
+      "phi_calls": 26,
+      "moments_calls": 35,
+      "reference_calls": 0,
+      "model_calls": 0,
+      "native_calls": 0
+    },
+    "source_files": 45,
+    "source_bytes": 285499,
+    "largest": 22519,
+    "archive_members": 55
+  },
+  "new_runner": false,
+  "all_original_caps_unchanged": true,
+  "actual": {
+    "ast": 0,
+    "build": 0,
+    "imports": 0,
+    "tests": 0,
+    "candidate": 0,
+    "reference": 0,
+    "model": 0,
+    "provider": 0,
+    "git_ref_writes": 0
+  }
+}
