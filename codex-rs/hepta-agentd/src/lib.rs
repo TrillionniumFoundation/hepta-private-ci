@@ -63,6 +63,14 @@ mod objective_frozen_credit;
 mod objective_input_replay;
 mod objective_memory_command;
 mod objective_runtime;
+mod parameter_materialization_v1;
+pub use parameter_materialization_v1::ParameterMaterializationErrorV1;
+pub use parameter_materialization_v1::ParameterMaterializationInputV1;
+pub use parameter_materialization_v1::ParameterMaterializationOutcomeV1;
+pub use parameter_materialization_v1::ParameterMaterializationReceiptV1;
+pub use parameter_materialization_v1::ParameterMaterializerV1;
+pub use parameter_materialization_v1::materialize_parameter_candidate_v1;
+
 mod plasticity_anchor_journal;
 mod plasticity_host;
 mod plasticity_host_context;
