@@ -107,6 +107,10 @@ def manifest(repo):
     platform_names = [row["module"] for row in platform_rows]
     rows = [*rows, *platform_rows]
     owners, expected, sources, domain_abi = {}, {}, dict(platform_sources), []
+    for row in roles.get("local_numeric_modules", []):
+        sources[row["hia_source"]] = sha(repo / row["hia_source"])
+    for relative in lock.get("local_numeric_toolchains", {}).values():
+        sources["hia/" + relative] = sha(repo / "hia" / relative)
     cargo_rows, python_owners = [], []
     for row in rows:
         name = row["module"]

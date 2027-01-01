@@ -76,8 +76,47 @@ pub fn link_owned_native(module: &str) {
     ] {
         assert_eq!(get(key), expected, "allocator receipt {key}");
     }
-    let lock = hia_checked(&root.join("toolchain.json"), get("toolchain_lock_sha256"));
+    let lock = hia_checked(
+        &root.join("gaussian_pairwise_toolchain.json"),
+        get("toolchain_lock_sha256"),
+    );
     let lock = std::str::from_utf8(&lock).unwrap_or_else(|_| panic!("toolchain JSON UTF8"));
+    let fields = [
+        "schema",
+        "repository",
+        "revision",
+        "codex_baseline",
+        "target",
+        "borrowed_buffer_capacity",
+        "bootstrap_sha256",
+        "modules",
+        "entry_profiles",
+        "platform_components",
+        "memory_profiles",
+        "gaussian_pairwise_allocator_profile",
+    ]
+    .into_iter()
+    .map(str::to_owned)
+    .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(
+        hia_producer_fields(lock),
+        fields,
+        "allocator lock field scope"
+    );
+    assert_eq!(hia_producer_strings(lock, "modules"), [module.to_owned()]);
+    assert!(hia_producer_strings(lock, "platform_components").is_empty());
+    assert_eq!(hia_json_field(lock, "memory_profiles"), "{}");
+    let entries = hia_producer_container(lock, "entry_profiles", '{', '}');
+    assert_eq!(
+        hia_producer_fields(&entries),
+        std::collections::BTreeSet::from([module.to_owned()]),
+        "allocator entry profile scope"
+    );
+    assert_eq!(
+        hia_json_field(&entries, module),
+        "\"borrowed-buffers-u32-v1\"",
+        "allocator entry ABI"
+    );
     for (key, expected) in [
         ("revision", get("revision")),
         ("target", get("target")),
@@ -107,6 +146,8 @@ pub fn link_owned_native(module: &str) {
         ("status", "\"built\""),
         ("build_mode", "\"native-selfhost\""),
         ("compiler_fixed_point", "true"),
+        ("module_group", "\"local_numeric\""),
+        ("local_numeric_module", "\"gaussian_pairwise_frame\""),
         (
             "gaussian_pairwise_allocator_profile",
             "\"libc-calloc-free-v1\"",
@@ -118,6 +159,42 @@ pub fn link_owned_native(module: &str) {
             "allocator build {key}"
         );
     }
+    let main_lock = hia_checked(
+        &root.join("toolchain.json"),
+        &hia_json_hash(report, "main_toolchain_lock_sha256"),
+    );
+    let main_lock =
+        std::str::from_utf8(&main_lock).unwrap_or_else(|_| panic!("main toolchain JSON UTF8"));
+    for key in [
+        "schema",
+        "repository",
+        "revision",
+        "codex_baseline",
+        "target",
+        "borrowed_buffer_capacity",
+        "bootstrap_sha256",
+    ] {
+        assert_eq!(
+            hia_json_field(lock, key),
+            hia_json_field(main_lock, key),
+            "allocator/main lock binding {key}"
+        );
+    }
+    assert!(
+        !hia_producer_strings(main_lock, "modules").contains(&module.to_owned()),
+        "allocator module entered the main inventory"
+    );
+    let declarations = hia_producer_container(main_lock, "local_numeric_toolchains", '{', '}');
+    assert_eq!(
+        hia_producer_fields(&declarations),
+        std::collections::BTreeSet::from([module.to_owned()]),
+        "allocator registration scope"
+    );
+    assert_eq!(
+        hia_json_field(&declarations, "gaussian_pairwise_frame"),
+        "\"gaussian_pairwise_toolchain.json\"",
+        "allocator local toolchain registration"
+    );
     for key in [
         "toolchain_lock_sha256",
         "build_driver_sha256",

@@ -33,6 +33,34 @@ silently use a different compiler or substitute a Rust implementation for a
 failed native reply. Rust consumers retain host I/O, allocation and the remaining
 product responsibilities during migration.
 
+## Explicit local numeric build
+
+The main lock retains the complete ordered production/oracle module inventory.
+Gaussian pairwise numerical execution has a separate registered lock,
+`gaussian_pairwise_toolchain.json`, and a separate `local_numeric_modules` role
+table. The main and local tables must each match their complete lock and have
+no duplicate or shared module. The native source, naming, archive and shared
+linker paths continue to require every module in the selected main lock.
+
+Build the local Gaussian artifact only by naming it explicitly:
+
+```sh
+python3 hia/build.py \
+  --hepta-root /absolute/path/to/Hepta \
+  --output /absolute/path/outside/this/repository/gaussian-local \
+  --local-numeric gaussian_pairwise_frame
+```
+
+This path rebuilds the pinned B1/B2/B3 compiler and retains the existing bounded
+allocator profile with GNU postprocessing. It still rejects the native source
+producer, native archive/naming/shared/link-receipt selections and seed-only
+mode. Its build record identifies the local group and binds both locks. It
+does not issue a production owner, an observation permit, or an adoption.
+The standalone `gaussian-pairwise-native` feature remains outside `default`
+and `hia-native`; no feature is enabled by either build command. Its owned
+Cargo helper requires the separate lock and an explicit local build record.
+Old artifacts bound to the combined lock require rebuilding.
+
 ## Explicit native source producer
 
 The build driver also accepts `--native-source-producer /absolute/selection.json`.

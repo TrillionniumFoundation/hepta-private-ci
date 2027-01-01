@@ -3,7 +3,9 @@ include!("../../../hia/cargo_fd_build.rs");
 include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
-#[cfg(feature = "gaussian-pairwise-frame")]
+// The helper is part of the recorded build-script closure in every mode.
+// Linking remains gated at the call site and rechecks the feature and receipt.
+#[cfg_attr(not(feature = "gaussian-pairwise-frame"), allow(dead_code))]
 mod gaussian_owned {
     include!("../../../hia/cargo_owned_build.rs");
 }

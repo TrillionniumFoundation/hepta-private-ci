@@ -22,9 +22,9 @@ class LocalNumericManifestTests(unittest.TestCase):
         self.repo = Path(self.temp.name)
         self.lock = json.loads((REPO / "hia/toolchain.json").read_text())
         roles = json.loads((REPO / "hia/joint_module_roles.json").read_text())
-        self.row = copy.deepcopy(next(row for row in roles["modules"]
-                                      if row["module"] == local.MODULE))
-        self.roles = {"modules": [self.row]}
+        self.row = copy.deepcopy(roles["local_numeric_modules"][0])
+        self.roles = {"modules": copy.deepcopy(roles["modules"]),
+                      "local_numeric_modules": [self.row]}
         for name in local.SOURCES | {"codex-rs/Cargo.toml"}:
             destination = self.repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -91,6 +91,13 @@ class LocalNumericManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lost its exact feature guard"):
             self.read()
 
+    def test_helper_include_must_remain_in_every_recorded_build_closure(self):
+        self.change_source(local.SITE, "mod gaussian_owned {",
+                           '#[cfg(feature = "gaussian-pairwise-frame")]\n'
+                           "mod gaussian_owned {")
+        with self.assertRaisesRegex(ValueError, "recorded include"):
+            self.read()
+
     def test_source_closure_cannot_be_empty(self):
         self.row["qualification_sources"] = {}
         with self.assertRaisesRegex(ValueError, "source closure differs"):
@@ -99,6 +106,46 @@ class LocalNumericManifestTests(unittest.TestCase):
     def test_wrong_link_helper_is_rejected(self):
         self.row["qualification_link_helper"] = "link_native"
         with self.assertRaisesRegex(ValueError, "route declaration differs"):
+            self.read()
+
+    def test_missing_local_role_is_rejected(self):
+        self.roles["local_numeric_modules"] = []
+        with self.assertRaisesRegex(ValueError, "local roles and locked modules differ"):
+            self.read()
+
+    def test_duplicate_local_role_is_rejected(self):
+        self.roles["local_numeric_modules"].append(copy.deepcopy(self.row))
+        with self.assertRaisesRegex(ValueError, "local roles and locked modules differ"):
+            self.read()
+
+    def test_unregistered_local_role_is_rejected(self):
+        self.roles["local_numeric_modules"][0]["module"] = "unregistered"
+        with self.assertRaisesRegex(ValueError, "local roles and locked modules differ"):
+            self.read()
+
+    def test_local_role_cannot_enter_main_group(self):
+        self.roles["modules"].append(copy.deepcopy(self.row))
+        with self.assertRaisesRegex(ValueError, "main roles and locked modules differ"):
+            self.read()
+
+    def test_missing_main_role_is_rejected(self):
+        self.roles["modules"].pop()
+        with self.assertRaisesRegex(ValueError, "main roles and locked modules differ"):
+            self.read()
+
+    def test_duplicate_main_role_is_rejected(self):
+        self.roles["modules"].append(copy.deepcopy(self.roles["modules"][0]))
+        with self.assertRaisesRegex(ValueError, "main roles and locked modules differ"):
+            self.read()
+
+    def test_local_source_hash_is_checked_in_separate_group(self):
+        self.row["source_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "local numeric source or entry profile differs"):
+            self.read()
+
+    def test_local_entry_profile_is_checked_in_separate_group(self):
+        self.row["entry_profile"] = "u64-pair-to-u64-v1"
+        with self.assertRaisesRegex(ValueError, "local numeric source or entry profile differs"):
             self.read()
 
 

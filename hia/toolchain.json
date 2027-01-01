@@ -195,14 +195,12 @@
     "ndu_coefficient_profile",
     "knowledge_support_normalize",
     "memory_projection_digest",
-    "neuron_phase_belief",
-    "gaussian_pairwise_frame"
+    "neuron_phase_belief"
   ],
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
     "prefix_admission": "u64-pair-to-u64-v1",
-    "neuron_phase_belief": "borrowed-buffers-u32-v1",
-    "gaussian_pairwise_frame": "borrowed-buffers-u32-v1"
+    "neuron_phase_belief": "borrowed-buffers-u32-v1"
   },
   "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
   "platform_components": [
@@ -217,5 +215,7 @@
     "native_turn_capture_state": "worker-capture-state-owned-slice-extents-v1",
     "knowledge_support_normalize": "knowledge-support-normalize-owned-slice-extents-v1"
   },
-  "gaussian_pairwise_allocator_profile": "libc-calloc-free-v1"
+  "local_numeric_toolchains": {
+    "gaussian_pairwise_frame": "gaussian_pairwise_toolchain.json"
+  }
 }

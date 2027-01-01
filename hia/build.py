@@ -35,6 +35,72 @@ LINK_FIELDS = (
 )
 
 
+def module_toolchains(root):
+    """Read the main lock and each registered local lock without selecting code."""
+    root = Path(root)
+    main_path = root / "toolchain.json"
+    if main_path.is_symlink() or not main_path.is_file():
+        raise ValueError("main toolchain must be a regular source file")
+    main_raw = main_path.read_bytes()
+    main = json.loads(main_raw)
+    if not isinstance(main, dict):
+        raise ValueError("main toolchain must be an object")
+    modules = main.get("modules")
+    if (not isinstance(modules, list) or not modules or
+            any(not isinstance(name, str) or not name or
+                any(c not in "abcdefghijklmnopqrstuvwxyz0123456789_" for c in name)
+                for name in modules) or len(modules) != len(set(modules))):
+        raise ValueError("main toolchain requires unique named modules")
+    if (owned_backend.MODULE in modules or owned_backend.LOCK_FIELD in main or
+            owned_backend.MODULE in main.get("entry_profiles", {})):
+        raise ValueError("Gaussian numeric module requires its independent local toolchain")
+    declarations = main.get("local_numeric_toolchains", {})
+    allowed = {owned_backend.MODULE: "gaussian_pairwise_toolchain.json"}
+    if not isinstance(declarations, dict) or declarations not in ({}, allowed):
+        raise ValueError("unregistered local numeric toolchain")
+    inputs = {main_path: main_raw}
+    local = {}
+    common = ("schema", "repository", "revision", "codex_baseline", "target",
+              "borrowed_buffer_capacity", "bootstrap_sha256")
+    for name, filename in declarations.items():
+        path = root / filename
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("local numeric toolchain must be a regular source file")
+        raw = path.read_bytes()
+        lock = json.loads(raw)
+        fields = set(common) | {"modules", "entry_profiles", "platform_components",
+                                "memory_profiles", owned_backend.LOCK_FIELD}
+        if not isinstance(lock, dict) or set(lock) != fields:
+            raise ValueError("local numeric toolchain fields differ")
+        if any(key not in main or lock[key] != main[key] for key in common):
+            raise ValueError("local numeric compiler or target binding differs")
+        if (lock["modules"] != [name] or
+                lock["entry_profiles"] != {name: "borrowed-buffers-u32-v1"} or
+                lock["platform_components"] != [] or lock["memory_profiles"] != {} or
+                lock[owned_backend.LOCK_FIELD] != owned_backend.PROFILE):
+            raise ValueError("local numeric toolchain inventory or profile differs")
+        inputs[path] = raw
+        local[name] = {"path": path, "bytes": raw, "lock": lock}
+    return {"main": {"path": main_path, "bytes": main_raw, "lock": main},
+            "local": local, "source_inputs": inputs}
+
+
+def select_module_toolchain(root, local_numeric=None):
+    """Return one complete lock; never filter a selected lock's module order."""
+    groups = module_toolchains(root)
+    if local_numeric is None:
+        selected = groups["main"]
+        scope = "main"
+    else:
+        if local_numeric not in groups["local"]:
+            raise ValueError("local numeric module is not registered")
+        selected = groups["local"][local_numeric]
+        scope = "local_numeric"
+    return {**selected, "scope": scope, "local_numeric_module": local_numeric,
+            "main_toolchain_lock_sha256": hashlib.sha256(groups["main"]["bytes"]).hexdigest(),
+            "source_inputs": groups["source_inputs"]}
+
+
 def entry_profile(lock, name, program):
     """Bind the component's native calling convention to its checked Core."""
     profiles = lock.get("entry_profiles", {})
@@ -266,6 +332,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hepta-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--local-numeric", choices=[owned_backend.MODULE],
+                        help="explicit separate numeric lock; not a production owner selection")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--seed-only", action="store_true")
     mode.add_argument("--native-source-producer", type=Path,
@@ -291,9 +359,11 @@ def main():
         parser.error("native source layout requires explicit native source producer and ELF naming")
     if args.seed_only and (args.native_archive or args.native_elf_naming or args.native_elf_shared):
         parser.error("native archive/ELF naming/shared linking requires the actual native B1/B2/B3 build")
-    lock_path = ROOT / "toolchain.json"
-    lock_bytes = lock_path.read_bytes()
-    lock = json.loads(lock_bytes)
+    try:
+        selection = select_module_toolchain(ROOT, args.local_numeric)
+    except (OSError, TypeError, ValueError) as error:
+        parser.error(str(error))
+    lock_path, lock_bytes, lock = selection["path"], selection["bytes"], selection["lock"]
     if args.native_fd_link_receipt:
         try:
             fd_receipt_backend.check_selection(ROOT, args.native_fd_link_receipt, lock)
@@ -366,6 +436,9 @@ def main():
                    naming_backend.SCHEMA if args.native_elf_naming else
                    archive_backend.SCHEMA if args.native_archive else "codex.hia.native-build.v1"), "status": "building",
         "toolchain": lock, "toolchain_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
+        "module_group": selection["scope"],
+        "local_numeric_module": selection["local_numeric_module"],
+        "main_toolchain_lock_sha256": selection["main_toolchain_lock_sha256"],
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
         "cargo_helper_sha256": hashlib.sha256(helper_bytes).hexdigest(),
         "receipt_cargo_helper_sha256": hashlib.sha256(receipt_helper_bytes).hexdigest(),
@@ -423,6 +496,7 @@ def main():
                 raise RuntimeError("native compiler differs from the locked bootstrap SHA256")
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
+        source_inputs.update(selection["source_inputs"])
         source_inputs.update(owned_inputs)
         source_inputs[receipt_helper_path] = receipt_helper_bytes
         source_inputs[fd_receipt_helper_path] = fd_receipt_helper_bytes

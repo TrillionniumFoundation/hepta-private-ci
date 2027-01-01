@@ -6344,48 +6344,6 @@
           "link_feature": "neuron-phase-belief"
         }
       ]
-    },
-    {
-      "module": "gaussian_pairwise_frame",
-      "production_protocol_superseded": false,
-      "replacement": null,
-      "entry_profile": "borrowed-buffers-u32-v1",
-      "hia_source": "hia/gaussian_pairwise_frame.hepta",
-      "source_revision": "6818e92703035d5cb909d28b62938142499fd0f6",
-      "source_git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
-      "source_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
-      "historical_qualification_transferred": false,
-      "role": "local_numeric_qualification",
-      "production_link_sites": [],
-      "consumer_packages": [],
-      "production_entry": "No production owner is selected by this inventory. The separate gaussian-pairwise-native feature exposes local full-state numerical execution and deterministic replay; it does not establish a current Cell, authenticate history, commit a checkpoint, or issue an external dispatch permit.",
-      "qualification_link_sites": [
-        "codex-rs/utils/hia-native/build.rs"
-      ],
-      "qualification_consumer_packages": [
-        {
-          "package": "codex-hepta-neuron",
-          "path": "codex-rs/hepta-neuron",
-          "feature": "gaussian-pairwise-native",
-          "link_feature": "gaussian-pairwise-frame"
-        }
-      ],
-      "qualification_link_helper": "gaussian_owned::link_owned_native",
-      "qualification_sources": {
-        "codex-rs/hepta-neuron/Cargo.toml": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8",
-        "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs": "b541f50da6c204e1cfb3433c45e7a5f8d6bc9d046f58c9a617be4c540e8982b0",
-        "codex-rs/hepta-neuron/src/gaussian_pairwise_native.rs": "3b4ad9eb54b02b03ca5d5d405969eaeb60001879cfd47965658cd3040baebbb6",
-        "codex-rs/hepta-neuron/src/lib.rs": "5cc3ffff2d69ebfd3f62a74263f1b2543a353992f471ff41f600cb5d466bcf67",
-        "codex-rs/utils/hia-native/Cargo.toml": "94b5e2d3045316813481fe9d4c915600aa65f795b7fb7510e21769d849b5999e",
-        "codex-rs/utils/hia-native/build.rs": "8238f3b6f76e8d98ddc07461b2ab0c1c0902b1e27d79111c205417fd018059cd",
-        "codex-rs/utils/hia-native/src/gaussian_pairwise_frame.rs": "103e94f317c4aefa8d4318135d11eb39644a6d157405d68e22a5838dd16415f4",
-        "codex-rs/utils/hia-native/src/lib.rs": "3187f930212a5512d6f7d8141bc57976b919103ea6473ab97686ae0377ef08d4",
-        "hia/build.py": "266879e42fdbfa4bab18fdb4805680e5b3f9faefb3f49b2a23b074bc9bf225fc",
-        "hia/cargo_build.rs": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b",
-        "hia/cargo_owned_build.rs": "e672b826587b2e61eddfd6a903809fb09cb7a36be3d04455e16b1bd7fcb769bb",
-        "hia/cargo_owned_object.rs": "5a9ff8718832c976f124daf6ca34affd29fd581a1e800bad11d63db3bc073be9",
-        "hia/owned_allocator_backend.py": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab"
-      }
     }
   ],
   "platform_components": [
@@ -6463,6 +6421,53 @@
         "hia/fd_sync_syscalls.S": "d476ac6e16af3effeccf964af2d7c37aad51b41aed70535fc2d9aed78c4bcec2",
         "hia/fd_sync.contract.json": "58d308f3045f009b48f78391283b08f318e0bacda8c7c47e4e3b172a6ce29f34",
         "hia/fd_sync.provenance.json": "aad6565bbf70cb3d781b1b7f7fc5e5a359a4af0581109a129361f91c796ac3fe"
+      }
+    }
+  ],
+  "local_numeric_modules": [
+    {
+      "module": "gaussian_pairwise_frame",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/gaussian_pairwise_frame.hepta",
+      "source_revision": "6818e92703035d5cb909d28b62938142499fd0f6",
+      "source_git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
+      "source_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+      "historical_qualification_transferred": false,
+      "role": "local_numeric_qualification",
+      "production_link_sites": [],
+      "consumer_packages": [],
+      "production_entry": "No production owner is selected by this inventory. The separate gaussian-pairwise-native feature exposes local full-state numerical execution and deterministic replay; it does not establish a current Cell, authenticate history, commit a checkpoint, or issue an external dispatch permit.",
+      "qualification_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "qualification_consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "feature": "gaussian-pairwise-native",
+          "link_feature": "gaussian-pairwise-frame"
+        }
+      ],
+      "qualification_link_helper": "gaussian_owned::link_owned_native",
+      "qualification_sources": {
+        "codex-rs/hepta-neuron/Cargo.toml": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8",
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs": "b541f50da6c204e1cfb3433c45e7a5f8d6bc9d046f58c9a617be4c540e8982b0",
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_native.rs": "3b4ad9eb54b02b03ca5d5d405969eaeb60001879cfd47965658cd3040baebbb6",
+        "codex-rs/hepta-neuron/src/lib.rs": "5cc3ffff2d69ebfd3f62a74263f1b2543a353992f471ff41f600cb5d466bcf67",
+        "codex-rs/utils/hia-native/Cargo.toml": "94b5e2d3045316813481fe9d4c915600aa65f795b7fb7510e21769d849b5999e",
+        "codex-rs/utils/hia-native/build.rs": "f55189fa2f6b6b116f9744a1776503c724d58eb1b658115c3c8a2e600e2ffe2d",
+        "codex-rs/utils/hia-native/src/gaussian_pairwise_frame.rs": "103e94f317c4aefa8d4318135d11eb39644a6d157405d68e22a5838dd16415f4",
+        "codex-rs/utils/hia-native/src/lib.rs": "3187f930212a5512d6f7d8141bc57976b919103ea6473ab97686ae0377ef08d4",
+        "hia/build.py": "9d64f5081ac6a2662aae0f4e6fc1f78a9cd207607ee7bbec48c9d371e0ac1bdc",
+        "hia/cargo_build.rs": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b",
+        "hia/cargo_owned_build.rs": "ec514db1ab8dabef4feafadfb53d63b7ae80cb16b331462582d72ce066f36c7b",
+        "hia/cargo_owned_object.rs": "5a9ff8718832c976f124daf6ca34affd29fd581a1e800bad11d63db3bc073be9",
+        "hia/gaussian_pairwise_frame.hepta": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+        "hia/gaussian_pairwise_toolchain.json": "5b5c0a7bf70da4238c33a087db6715a3804e774212905de7f57e067190073e1f",
+        "hia/owned_allocator_backend.py": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab",
+        "hia/toolchain.json": "53577f52c31693a6056b58278c13d000f92e33d055840fc8082eae94a488df49"
       }
     }
   ]

@@ -515,8 +515,8 @@ class TargetProvenanceTests(unittest.TestCase):
 
 
     def test_current_v7_build_script_keeps_its_actual_new_include(self):
-        # Keep the old captured Clippy dependency fixture independent. This case
-        # compiles the current build script and checks its actual rustc dep-info.
+        # Keep the old captured Clippy dependency fixture independent. Compile
+        # both current feature selections and inspect actual rustc dep-info.
         self.clippy_source()
         bridge = self.repo / "codex-rs/utils/hia-native/build.rs"
         shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs", bridge)
@@ -527,22 +527,41 @@ class TargetProvenanceTests(unittest.TestCase):
         lease.acquire()
         rustc = os.environ.get("RUSTC") or subprocess.check_output(
             ["rustup", "which", "rustc"], cwd=REPO / "codex-rs", text=True).strip()
-        binary = self.target / "debug/build/hia-native-current/build_script_build-current"
-        binary.parent.mkdir(parents=True)
-        result = subprocess.run(
-            [rustc, "utils/hia-native/build.rs", "--edition=2024", "--crate-name", "build_script_build",
-             "--emit=dep-info,link", "-o", str(binary)], cwd=self.repo / "codex-rs",
-            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        records = []
+        for mode, cfg in (("default", []), ("local", [
+                "--cfg", 'feature="gaussian-pairwise-frame"'])):
+            binary = self.target / ("debug/build/hia-native-" + mode) / (
+                "build_script_build-" + mode)
+            binary.parent.mkdir(parents=True)
+            result = subprocess.run(
+                [rustc, "utils/hia-native/build.rs", "--edition=2024", "--crate-name",
+                 "build_script_build", "--emit=dep-info,link", "-o", str(binary), *cfg],
+                cwd=self.repo / "codex-rs", text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            depinfo = binary.with_suffix(".d")
+            records.append((mode, depinfo, depinfo.read_text()))
         observed = provenance.products(self.repo, self.target)
-        self.assertEqual(len(observed["hia_build_scripts"]), 1)
-        entry = next(iter(observed["hia_build_scripts"].values()))
-        helper = "hia/cargo_sqlite_owned_resource_v7.rs"
-        self.assertEqual(entry["inputs"][helper], provenance.file_record(self.repo / helper))
-        depinfo = binary.with_suffix(".d")
-        original = depinfo.read_text()
-        spelling = " utils/hia-native/../../../" + helper
-        self.assertIn(spelling, original)
+        self.assertEqual(len(observed["hia_build_scripts"]), 2)
+        helpers = ("hia/cargo_sqlite_owned_resource_v7.rs",
+                   "hia/cargo_owned_build.rs", "hia/cargo_owned_object.rs")
+        for entry in observed["hia_build_scripts"].values():
+            for helper in helpers:
+                self.assertEqual(entry["inputs"][helper],
+                                 provenance.file_record(self.repo / helper))
+        for mode, depinfo, original in records:
+            for helper in helpers:
+                with self.subTest(mode=mode, missing=helper):
+                    spelling = " utils/hia-native/../../../" + helper
+                    self.assertIn(spelling, original)
+                    depinfo.write_text(original.replace(spelling, ""))
+                    try:
+                        with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+                            provenance.products(self.repo, self.target)
+                    finally:
+                        depinfo.write_text(original)
+        _, depinfo, original = records[-1]
+        spelling = " utils/hia-native/../../../hia/cargo_owned_object.rs"
         depinfo.write_text(original.replace(spelling, ""))
         with self.assertRaisesRegex(ValueError, "dependency closure differs"):
             lease.finish(True)
