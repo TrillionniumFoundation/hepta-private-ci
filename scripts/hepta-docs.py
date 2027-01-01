@@ -710,11 +710,14 @@ def pull_request_changed_paths():
                 # identity step; retain both identities instead of equating their SHAs.
                 need(
                     os.environ.get("GITHUB_PROSPECTIVE_MERGE_SHA") == event_sha
-                    and os.environ.get("GITHUB_PROSPECTIVE_MERGE_TREE") == expected_tree,
+                    and os.environ.get("GITHUB_PROSPECTIVE_MERGE_TREE")
+                    == expected_tree,
                     "synthetic checkout requires the verified event tree binding",
                 )
                 tested = os.environ.get("TESTED_SHA", "")
-                need(re.fullmatch(r"[0-9a-f]{40}", tested), "exact synthetic tested SHA")
+                need(
+                    re.fullmatch(r"[0-9a-f]{40}", tested), "exact synthetic tested SHA"
+                )
         parents = git("rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
         try:
             verify_event_merge(

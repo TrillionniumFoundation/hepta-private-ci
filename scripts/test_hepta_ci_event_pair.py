@@ -62,9 +62,9 @@ class EventPairTests(unittest.TestCase):
         self.assertTrue(current["platform_matches_event_pair"])
         later = self.verify()
         self.assertEqual(later["candidate"]["sha"], self.candidate)
-        self.assertEqual(later["candidate"]["parents"], [
-            {"sha": self.base}, {"sha": self.source}
-        ])
+        self.assertEqual(
+            later["candidate"]["parents"], [{"sha": self.base}, {"sha": self.source}]
+        )
         self.assertEqual(later["candidate"]["tree"], {"sha": self.tree})
         self.assertEqual(later["platform_merge"]["tree"], {"sha": self.later_tree})
         self.assertEqual(later["platform_base_relation"], "descendant_base")
@@ -73,8 +73,10 @@ class EventPairTests(unittest.TestCase):
 
     def test_candidate_parent_order_count_and_wrong_base_are_rejected(self):
         for parents in (
-            [self.source, self.base], [self.later, self.source],
-            [self.base], [self.base, self.source, self.seed],
+            [self.source, self.base],
+            [self.later, self.source],
+            [self.base],
+            [self.base, self.source, self.seed],
         ):
             with self.subTest(parents=parents):
                 commit = self.merge("wrong candidate parents", parents=parents)
@@ -89,28 +91,34 @@ class EventPairTests(unittest.TestCase):
             self.verify(candidate_sha=commit)
         self.git("checkout", "-q", "--detach", self.candidate)
         for override in (
-            {"candidate_sha": self.source}, {"candidate_tree": self.later_tree},
+            {"candidate_sha": self.source},
+            {"candidate_tree": self.later_tree},
         ):
             with self.subTest(override=override), self.assertRaises(ValueError):
                 self.verify(**override)
 
     def test_platform_missing_wrong_parent_source_and_tree_are_rejected(self):
         invalid = [
-            "f" * 40, self.seed,
+            "f" * 40,
+            self.seed,
             self.merge("wrong platform source", parents=[self.base, self.seed]),
             self.merge("wrong platform order", parents=[self.source, self.base]),
-            self.merge("wrong platform count", parents=[self.base, self.source, self.seed]),
+            self.merge(
+                "wrong platform count", parents=[self.base, self.source, self.seed]
+            ),
             self.merge("wrong platform tree", tree=self.later_tree),
         ]
         for commit in invalid:
-            with self.subTest(commit=commit), self.assertRaises(
-                (ValueError, subprocess.SubprocessError)
+            with (
+                self.subTest(commit=commit),
+                self.assertRaises((ValueError, subprocess.SubprocessError)),
             ):
                 self.verify(event_sha=commit)
 
     def test_platform_older_or_unrelated_base_cannot_supply_the_new_contract(self):
         commit = self.merge(
-            "older platform base", parents=[self.seed, self.source],
+            "older platform base",
+            parents=[self.seed, self.source],
             tree=self.git("rev-parse", self.source + "^{tree}"),
         )
         with self.assertRaisesRegex(ValueError, "not the event base or its descendant"):
@@ -133,8 +141,11 @@ class EventPairTests(unittest.TestCase):
 
     def test_payload_arguments_must_match_the_frozen_repository_number_and_pair(self):
         args = SimpleNamespace(
-            repository=fixtures.REPO, pr_number=8906, base_ref="main",
-            base_sha=self.base, source_sha=self.source,
+            repository=fixtures.REPO,
+            pr_number=8906,
+            base_ref="main",
+            base_sha=self.base,
+            source_sha=self.source,
         )
         pair.verify_payload(self.event, args)
         for path, value in (
@@ -160,12 +171,18 @@ class EventPairTests(unittest.TestCase):
         output = self.root.parent / "pair-receipt.json"
         environment = self.root.parent / "pair-environment"
         values = {
-            "repository": fixtures.REPO, "pr-number": "8906",
-            "event-name": "pull_request", "event-merge-sha": event_sha,
-            "event-path": str(self.event_path), "base-sha": self.base,
-            "base-ref": "main", "source-sha": self.source,
-            "candidate-sha": self.candidate, "candidate-tree": self.tree,
-            "github-env": str(environment), "output": str(output),
+            "repository": fixtures.REPO,
+            "pr-number": "8906",
+            "event-name": "pull_request",
+            "event-merge-sha": event_sha,
+            "event-path": str(self.event_path),
+            "base-sha": self.base,
+            "base-ref": "main",
+            "source-sha": self.source,
+            "candidate-sha": self.candidate,
+            "candidate-tree": self.tree,
+            "github-env": str(environment),
+            "output": str(output),
         }
         argv = [part for key, value in values.items() for part in ("--" + key, value)]
         with (
@@ -174,8 +191,10 @@ class EventPairTests(unittest.TestCase):
             redirect_stdout(io.StringIO()),
         ):
             status = pair.main(argv)
-        return status, json.loads(output.read_text()), (
-            environment.read_text() if environment.exists() else ""
+        return (
+            status,
+            json.loads(output.read_text()),
+            (environment.read_text() if environment.exists() else ""),
         )
 
     def test_cli_exports_only_the_verified_pair_and_retains_platform_difference(self):
@@ -213,10 +232,12 @@ class EventPairTests(unittest.TestCase):
         self.assertEqual(record["candidate_sha"], self.candidate)
         with self.assertRaises(ValueError):
             fixtures.identity.verify_current_base(
-                {"ref": "refs/heads/main", "object": {
-                    "type": "commit", "sha": self.later
-                }},
-                base_ref="main", base=self.base,
+                {
+                    "ref": "refs/heads/main",
+                    "object": {"type": "commit", "sha": self.later},
+                },
+                base_ref="main",
+                base=self.base,
             )
 
     def bindings(self):
@@ -233,7 +254,8 @@ class EventPairTests(unittest.TestCase):
         self.assertEqual(self.changed_paths(**self.bindings()), {"source.txt"})
         with self.assertRaises(SystemExit):
             self.changed_paths(
-                GITHUB_SHA=self.platform, HEPTA_CI_LANE="base-merge",
+                GITHUB_SHA=self.platform,
+                HEPTA_CI_LANE="base-merge",
                 TESTED_SHA=self.candidate,
                 GITHUB_PROSPECTIVE_MERGE_SHA=self.platform,
                 GITHUB_PROSPECTIVE_MERGE_TREE=self.tree,
@@ -260,14 +282,22 @@ class EventPairTests(unittest.TestCase):
         output = self.root.parent / "action-output"
         self.git("checkout", "-q", "--detach", self.source)
         result = subprocess.run(
-            ["bash", "-c", shell], cwd=self.root,
+            ["bash", "-c", shell],
+            cwd=self.root,
             env={
-                **os.environ, "BASE_SHA": self.base, "SOURCE_SHA": self.source,
-                "PR_NUMBER": "8906", "AUTHOR_NAME": "CI control",
-                "AUTHOR_EMAIL": "control@example.invalid", "MESSAGE": "Synthetic merge",
+                **os.environ,
+                "BASE_SHA": self.base,
+                "SOURCE_SHA": self.source,
+                "PR_NUMBER": "8906",
+                "AUTHOR_NAME": "CI control",
+                "AUTHOR_EMAIL": "control@example.invalid",
+                "MESSAGE": "Synthetic merge",
                 "GITHUB_OUTPUT": str(output),
             },
-            capture_output=True, text=True, timeout=10, check=False,
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         values = dict(line.split("=", 1) for line in output.read_text().splitlines())

@@ -80,9 +80,10 @@ def verify_pair_candidate(
     platform_base = parents[0]["sha"]
     if parents[1]["sha"] != source:
         raise ValueError("platform merge source differs from the event source")
-    if platform_base != base and run_git(
-        "merge-base", "--all", base, platform_base
-    ) != base:
+    if (
+        platform_base != base
+        and run_git("merge-base", "--all", base, platform_base) != base
+    ):
         raise ValueError("platform merge base is not the event base or its descendant")
     platform_tree = (
         expected_tree
