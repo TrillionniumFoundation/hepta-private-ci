@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 11,
+  "sequence": 12,
   "created_ms": 1798810276165,
-  "previous_commit": "8d9dc253366e5cb5fb89bc74f231a24b8a5f9523",
-  "phase": "SCIENCE_PREFIX_PREPARE_RESERVED",
+  "previous_commit": "66967f2a4ff62acde1d2b330320c836b6f3bd892",
+  "phase": "SCIENCE_PREFIX_LIBRARY_RESERVED",
   "science": {
     "reserved": true,
     "job": {
@@ -116,18 +116,70 @@
       "lines": 89
     },
     "private_prefix": {
-      "phase": "LOCAL_PREPARE_RESERVED",
+      "phase": "LIBRARY_SAVE_RESERVED",
       "identity": {
         "bytes": 10802,
         "sha256": "d191ef25a097ab77196c59629466f8cecb56229c35d7cea9aabf3b9abe798bd7",
         "git_blob": "94f1f8a6d1800be895cef13a74fcc29c5676e839"
+      },
+      "attempts": 1,
+      "paths": [
+        "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_PRIVATE_SCIENCE_PREFIX_V1.json",
+        "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_SCIENCE_TERMINAL_V1.json"
+      ],
+      "identities": [
+        {
+          "bytes": 10802,
+          "sha256": "d191ef25a097ab77196c59629466f8cecb56229c35d7cea9aabf3b9abe798bd7",
+          "git_blob": "94f1f8a6d1800be895cef13a74fcc29c5676e839"
+        },
+        {
+          "bytes": 2782,
+          "sha256": "2a6643bacb7cdfff7d88e11b8e626d5ec8a7302f13990c3c62fa6968a809e752",
+          "git_blob": "4935ac7d19a2351f0ee60d4892d6d6673d7d1106"
+        }
+      ],
+      "local_verification": {
+        "authority": {
+          "exit_code": 0,
+          "session_id": null,
+          "observations": [
+            {
+              "chunk_id": "14be84",
+              "wall_time_seconds": 0.108057481,
+              "exit_code": 0,
+              "original_token_count": 142,
+              "output": "{\"files\":[{\"bytes\":10802,\"git_blob\":\"94f1f8a6d1800be895cef13a74fcc29c5676e839\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_PRIVATE_SCIENCE_PREFIX_V1.json\",\"sha256\":\"d191ef25a097ab77196c59629466f8cecb56229c35d7cea9aabf3b9abe798bd7\"},{\"bytes\":2782,\"git_blob\":\"4935ac7d19a2351f0ee60d4892d6d6673d7d1106\",\"path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_SCIENCE_TERMINAL_V1.json\",\"sha256\":\"2a6643bacb7cdfff7d88e11b8e626d5ec8a7302f13990c3c62fa6968a809e752\"}],\"local_census\":{\"bytes\":13915,\"entries\":4}}\n"
+            }
+          ]
+        },
+        "result": {
+          "files": [
+            {
+              "bytes": 10802,
+              "git_blob": "94f1f8a6d1800be895cef13a74fcc29c5676e839",
+              "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_PRIVATE_SCIENCE_PREFIX_V1.json",
+              "sha256": "d191ef25a097ab77196c59629466f8cecb56229c35d7cea9aabf3b9abe798bd7"
+            },
+            {
+              "bytes": 2782,
+              "git_blob": "4935ac7d19a2351f0ee60d4892d6d6673d7d1106",
+              "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_SCIENCE_TERMINAL_V1.json",
+              "sha256": "2a6643bacb7cdfff7d88e11b8e626d5ec8a7302f13990c3c62fa6968a809e752"
+            }
+          ],
+          "local_census": {
+            "bytes": 13915,
+            "entries": 4
+          }
+        }
       }
     }
   },
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810394879,
+    "last_clock_ms": 1798810399698,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -221,5 +273,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810394879
+  "updated_ms": 1798810399698
 }
