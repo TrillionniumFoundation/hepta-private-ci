@@ -50,6 +50,45 @@ def pin(raw):
     return len(raw), hashlib.sha256(raw).hexdigest()
 
 
+# BEGIN EXACT MAINFF52 BUILD CONTROLS
+MAINFF52_HELPER_BEFORE = (25866, '39f37ae8ba101fd0fcba5b783bf0096cb58be31e73436e97de40abd3cade26df')
+MAINFF52_HELPER_AFTER = (30084, '8e94e0f28aa260146292e399f70b45b4931e54cd4e21af2e2feeb97376bcba54')
+MAINFF52_REGISTRATION_BEFORE = (57605, '9d310f96f89e6e1dd3785205a254082cb9a7be460954aedaf7cf1c79c5f60446')
+MAINFF52_HELPER_BLOCK_SHA256 = '8d87366de2920253d47a26e0ec0bece8d93b627ca7c2ad3b01f8856f5652305b'
+MAINFF52_ADAPTER_CALL = '    content = project_mainff52_build(path, content)\n'
+
+
+def inverse_mainff52_helper(raw):
+    assert type(raw) is str and pin(raw.encode()) == MAINFF52_HELPER_AFTER
+    begin = "\n# BEGIN EXACT MAINFF52 BUILD SOURCE COMPOSITION\n"
+    end = "# END EXACT MAINFF52 BUILD SOURCE COMPOSITION\n\n"
+    assert raw.count(begin) == raw.count(end) == 1
+    first, last = raw.index(begin), raw.index(end) + len(end)
+    assert hashlib.sha256(raw[first:last].encode()).hexdigest() == MAINFF52_HELPER_BLOCK_SHA256
+    raw = raw[:first] + raw[last:]
+    assert raw.count(MAINFF52_ADAPTER_CALL) == 1
+    raw = raw.replace(MAINFF52_ADAPTER_CALL, "", 1)
+    assert pin(raw.encode()) == MAINFF52_HELPER_BEFORE
+    return raw
+
+
+def inverse_mainff52_registration_test(raw):
+    assert type(raw) is str
+    for begin, end in (
+            ("\n# BEGIN EXACT MAINFF52 BUILD CONTROLS\n",
+             "# END EXACT MAINFF52 BUILD CONTROLS\n\n"),
+            ("\n    # BEGIN EXACT MAINFF52 BUILD TEST METHODS\n",
+             "    # END EXACT MAINFF52 BUILD TEST METHODS\n\n")):
+        raw = remove_phase_owner_block(raw, begin, end)
+    for line in ("    raw = inverse_mainff52_helper(raw)\n",
+                 "    raw = inverse_mainff52_registration_test(raw)\n"):
+        assert raw.count(line) == 1
+        raw = raw.replace(line, "", 1)
+    assert pin(raw.encode()) == MAINFF52_REGISTRATION_BEFORE
+    return raw
+# END EXACT MAINFF52 BUILD CONTROLS
+
+
 # BEGIN EXACT MAIN3D7 SOURCE CONTROLS
 MAIN3D7_HELPER_BEFORE = (19439, '83c11c8232fcb366a5964b0b010cd90665f15546c9e6c8a466ab305f71238232')
 MAIN3D7_HELPER_AFTER = (25866, '39f37ae8ba101fd0fcba5b783bf0096cb58be31e73436e97de40abd3cade26df')
@@ -67,6 +106,7 @@ MAIN3D7_DIGEST_CALL_AFTER = '        for row in frozen:\n            exact(row, 
 
 
 def inverse_main3d7_helper(raw):
+    raw = inverse_mainff52_helper(raw)
     assert type(raw) is str and pin(raw.encode()) == MAIN3D7_HELPER_AFTER
     begin = "\n# BEGIN EXACT MAIN3D7 SOURCE COMPOSITION\n"
     end = "# END EXACT MAIN3D7 SOURCE COMPOSITION\n\n"
@@ -99,6 +139,7 @@ def inverse_main3d7_digest_control(raw):
 
 
 def inverse_main3d7_registration_test(raw):
+    raw = inverse_mainff52_registration_test(raw)
     assert type(raw) is str
     for begin, end in (
             ("\n# BEGIN EXACT MAIN3D7 SOURCE CONTROLS\n",
@@ -801,6 +842,81 @@ class PhaseRegistrationTests(unittest.TestCase):
                 self.assertIs(retained.project_current_main_source(row["path"], previous), previous)
 
     # END EXACT MAIN3D7 TEST METHODS
+
+
+    # BEGIN EXACT MAINFF52 BUILD TEST METHODS
+    def test_mainff52_complete_build_and_original_controls_have_exact_inverses(self):
+        layer = API.validated_mainff52_build_layer(API.MAINFF52_BUILD_LAYER)
+        self.assertEqual(layer["previous_source"], "825dfc915cebc46cb3ea0f133d5946f8278481ff")
+        self.assertEqual(layer["incoming_source"], "ff52f085d221f648186fbedeae70999da33e1626")
+        row, = layer["sources"]
+        self.assertEqual(row["path"], "codex-rs/utils/hia-native/build.rs")
+        self.assertEqual(len(row["operations"]), 3)
+        current = (ROOT / row["path"]).read_bytes()
+        API.exact(row["current_identity"], current)
+        previous = API.project_mainff52_build(row["path"], current)
+        API.exact(row["previous_identity"], previous)
+        self.assertEqual(API.project_main3d7_source(row["path"], current), previous)
+        replay = previous.decode()
+        for operation in reversed(row["operations"]):
+            self.assertEqual(replay.count(operation["previous_text"]), 1)
+            replay = replay.replace(operation["previous_text"], operation["current_text"], 1)
+        self.assertEqual(replay.encode(), current)
+        self.assertEqual(pin(inverse_mainff52_helper(SOURCE.read_text()).encode()),
+                         MAINFF52_HELPER_BEFORE)
+        self.assertEqual(pin(inverse_mainff52_registration_test(
+            Path(__file__).read_text()).encode()), MAINFF52_REGISTRATION_BEFORE)
+        for text, inverse in (
+                (SOURCE.read_text(), inverse_mainff52_helper),
+                (Path(__file__).read_text(), inverse_mainff52_registration_test)):
+            for changed in (text + "\n", text[:-1],
+                            text.replace("import hashlib", "import hashlib\n# unreviewed", 1)):
+                with self.assertRaises(AssertionError):
+                    inverse(changed)
+
+    def test_mainff52_rejects_changed_build_and_typed_metadata(self):
+        original = copy.deepcopy(API.MAINFF52_BUILD_LAYER)
+        row, = original["sources"]
+        current = (ROOT / row["path"]).read_bytes()
+        for changed in (current + b"\n", current[:-1],
+                        bytes([current[0] ^ 1]) + current[1:],
+                        bytearray(current), current.decode(),
+                        API.project_mainff52_build(row["path"], current)):
+            with self.subTest(kind=type(changed).__name__):
+                with self.assertRaises((AssertionError, TypeError, ValueError)):
+                    API.project_mainff52_build(row["path"], changed)
+        variants = []
+        for field in original:
+            value = copy.deepcopy(original); del value[field]; variants.append(value)
+        for field in ("historical_qualification_transferred",
+                      "native_qualification_transferred",
+                      "performance_qualification_transferred"):
+            self.assertIs(original[field], False)
+            for changed in (True, 0, 0.0, None):
+                value = copy.deepcopy(original); value[field] = changed; variants.append(value)
+        for field in ("bytes", "sha256", "git_blob"):
+            value = copy.deepcopy(original)
+            value["sources"][0]["current_identity"][field] = 0
+            variants.append(value)
+        for mode in ("missing", "duplicate", "reordered", "bool-count", "wrong-path", "extra"):
+            value = copy.deepcopy(original)
+            if mode == "missing": value["sources"].clear()
+            elif mode == "duplicate": value["sources"].append(copy.deepcopy(value["sources"][0]))
+            elif mode == "reordered": value["sources"][0]["operations"].reverse()
+            elif mode == "bool-count": value["sources"][0]["operations"][0]["occurrences"] = True
+            elif mode == "wrong-path": value["sources"][0]["path"] += ".unknown"
+            else: value["extra"] = False
+            variants.append(value)
+        for value in variants:
+            with self.assertRaises((AssertionError, TypeError, ValueError)):
+                API.validated_mainff52_build_layer(value)
+        untouched = b"unregistered exact bytes"
+        self.assertIs(API.project_mainff52_build("unregistered-path", untouched), untouched)
+        with self.assertRaises(AssertionError):
+            API.project_mainff52_build(Path("unregistered-path"), untouched)
+        self.assertEqual(API.MAINFF52_BUILD_LAYER, original)
+
+    # END EXACT MAINFF52 BUILD TEST METHODS
 
 
 
