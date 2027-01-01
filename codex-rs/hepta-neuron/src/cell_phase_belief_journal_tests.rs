@@ -22,6 +22,9 @@ type Kernel = CellRoleKernelV1<PhaseBeliefConfigV1>;
 type Definition = CellDefinitionV1<Kernel>;
 type Journal = CellOwnerJournalV1<FileAnchorWitnessStore, Kernel>;
 
+#[path = "cell_phase_belief_clone_tests.rs"]
+mod warm_clone;
+
 fn phase_definition(bytes: &[u8]) -> Definition {
     let base = definition();
     let native = checked(PhaseBeliefConfigV1::parse_numeric(
