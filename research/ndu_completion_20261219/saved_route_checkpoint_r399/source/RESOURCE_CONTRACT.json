@@ -1,0 +1,47 @@
+{
+  "H_timeout_seconds": 120,
+  "RLIMIT_AS": 17179869184,
+  "RLIMIT_CPU": [
+    110,
+    115
+  ],
+  "acceptance_requires": [
+    "H_exit_0",
+    "full_durable",
+    "dual_EOF",
+    "RESULT_passed",
+    "new_checkpoint_complete_readback"
+  ],
+  "cpu_affinity_count": 1,
+  "cpu_quota_percent": 100,
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1"
+  },
+  "fixed_remote_files": 6,
+  "full_private_archive_before_model_load": true,
+  "host": "rog",
+  "idempotency_key": "ndu-r399-saved-route-checkpoint-282018-v1",
+  "memory_max_bytes": 2147483648,
+  "metadata_file_cap_bytes": 262144,
+  "model_backwards": 0,
+  "model_constructions": 0,
+  "model_forwards": 0,
+  "nice": 15,
+  "original_inputs_modified": false,
+  "owner_alarm_seconds": 110,
+  "peak_retained_task_files_upper_bytes": 4853760,
+  "production_activation": false,
+  "root": "/home/qian-qi/ndu-r399-saved-route-checkpoint-282018-v1",
+  "schema": "hepta.saved-route-checkpoint.resource.v1",
+  "single_checkpoint_cap_bytes": 4194304,
+  "stdin_cap_bytes": 262144,
+  "torch_interop_threads": 1,
+  "torch_intraop_threads": 1,
+  "training_updates": 0,
+  "two_original_checkpoints_and_archive_hash_before_after": true
+}
