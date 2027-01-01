@@ -81,7 +81,8 @@ def inverse_mainff52_registration_test(raw):
              "    # END EXACT MAINFF52 BUILD TEST METHODS\n\n")):
         raw = remove_phase_owner_block(raw, begin, end)
     for line in ("    raw = inverse_mainff52_helper(raw)\n",
-                 "    raw = inverse_mainff52_registration_test(raw)\n"):
+                 "    raw = inverse_mainff52_registration_test(raw)\n",
+                 '            current = API.project_mainff52_build(item["path"], current)\n'):
         assert raw.count(line) == 1
         raw = raw.replace(line, "", 1)
     assert pin(raw.encode()) == MAINFF52_REGISTRATION_BEFORE
@@ -551,6 +552,7 @@ class PhaseRegistrationTests(unittest.TestCase):
         })
         for item in MAIN_PHASE_LAYER:
             current = (ROOT / item["path"]).read_bytes()
+            current = API.project_mainff52_build(item["path"], current)
             API.exact(item["current_identity"], current)
             previous = current
             for operation in item["operations"]:
