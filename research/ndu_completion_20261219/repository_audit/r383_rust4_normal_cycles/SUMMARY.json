@@ -1,0 +1,286 @@
+{
+  "schema": "hepta.r383.rust4.summary.v1",
+  "test_gates": [
+    {
+      "commit": "e594fc07199d80de12e114fc900f4e7fd5964bb7",
+      "job": "1a2cf6047fd-17916-60",
+      "status": {
+        "at_unix_ms": 1798775587542,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2cf6047fd-17916-60",
+        "launch_nonce": "f0012b9cf55fb80531be5c1208019786",
+        "log_bytes": {
+          "stderr": {
+            "seen": 48834,
+            "stored": 48834
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr": {
+        "bytes": 48834,
+        "sha256": "15abd1607e9e8126cc161b8a68097c0efa6ebdd7e895b784be5487faa484e7b7"
+      },
+      "stdout_bytes": 0,
+      "summary": [
+        "        PASS [   0.032s] (183/221) codex-state runtime::threads::git_info_tests::legacy_promotion_and_literal_upserts_keep_their_fill_missing_contract",
+        "        PASS [   0.030s] (184/221) codex-state runtime::threads::git_info_tests::snapshot_upsert_keeps_explicitly_cleared_paginated_git_fields",
+        "        PASS [   0.030s] (185/221) codex-state runtime::threads::git_info_tests::snapshot_upsert_preserves_a_partial_git_clear_and_newer_value",
+        "     Summary [   1.745s] 221 tests run: 221 passed, 0 skipped"
+      ],
+      "fix_fmt_entered": false
+    },
+    {
+      "head": "e594fc07199d80de12e114fc900f4e7fd5964bb7",
+      "job": "1a2cf649e05-17916-7d",
+      "native": {
+        "at_unix_ms": 1798775870479,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2cf649e05-17916-7d",
+        "launch_nonce": "076021402a9e99bbad2ba569866fe6e2",
+        "log_bytes": {
+          "stderr": {
+            "seen": 34642,
+            "stored": 34642
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr": {
+        "bytes": 34642,
+        "sha256": "e189e9465d20bef2ab1c4c3202357edda8ac65977352ec24f2e35d03ae8884ed"
+      },
+      "stdout_bytes": 0,
+      "summary": [
+        "     Summary [   2.303s] 125 tests run: 125 passed, 0 skipped"
+      ],
+      "fix_fmt_entered": false
+    },
+    {
+      "schema": "hepta.r383.rust-normal-package-gate.v1",
+      "package": "codex-thread-store",
+      "head": "a8fa52711b3e31df2aee7eb5b1f30d43debb1a25",
+      "job_id": "1a2cf71bb9b-17916-cd",
+      "native": {
+        "at_unix_ms": 1798776732722,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2cf71bb9b-17916-cd",
+        "launch_nonce": "503f398dadcfe199dfe352080d1e9fd2",
+        "log_bytes": {
+          "stderr": {
+            "seen": 56234,
+            "stored": 56234
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "invocation": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.cargo/bin/just",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "codex-thread-store"
+        ],
+        "cwd": "/tmp/ndu-r383-rust-validation-282018-v7",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_TARGET_DIR": "/tmp/ndu-r383-rust-target-282018-v3"
+        },
+        "idempotency_key": "ndu-r383-migration-stalegit-assertion-threadstore-normal-test-282018-v2",
+        "cpu_quota_percent": 400,
+        "memory_max_bytes": 68719476736,
+        "nice": 15,
+        "timeout_seconds": 3600
+      },
+      "tests_run": 235,
+      "passed": 235,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 56234,
+        "sha256": "59dea0482d1e2f5c4a95c8e60215c668801e4d1e250221f73fe12e72c0f5b257"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "new_regressions": [
+        "        PASS [   0.038s] ( 78/235) codex-thread-store local::rollout_migration::publish::recovery_sync_tests::compressed_recovery_syncs_original_rollout_parent",
+        "        PASS [   0.039s] ( 79/235) codex-thread-store local::rollout_migration::publish::recovery_sync_tests::recovery_syncs_rollout_parent_after_projection_rebuild",
+        "        PASS [   0.039s] ( 81/235) codex-thread-store local::rollout_migration::publish::recovery_sync_tests::recovery_syncs_rollout_parent_with_complete_projection",
+        "        PASS [   0.031s] (192/235) codex-thread-store local::update_thread_metadata::paginated_git_info_patch_tests::combined_literal_patch_fills_paginated_git_fields_after_an_explicit_clear"
+      ],
+      "earlier_compile_failure_preserved": true,
+      "fix_fmt": "NOT_YET_RUN"
+    },
+    {
+      "schema": "hepta.r383.rust-normal-package-gate.v1",
+      "package": "codex-hooks",
+      "head": "7713f2e9dd9900845136197f3fd33f501b53e520",
+      "job_id": "1a2cf8ae159-17916-1ad",
+      "native": {
+        "at_unix_ms": 1798778399045,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2cf8ae159-17916-1ad",
+        "launch_nonce": "a797492b5aa0deb3e078a9cfe2643744",
+        "log_bytes": {
+          "stderr": {
+            "seen": 30587,
+            "stored": 30587
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "invocation": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.cargo/bin/just",
+        "args": [
+          "test",
+          "--locked",
+          "-p",
+          "codex-hooks"
+        ],
+        "cwd": "/tmp/ndu-r383-rust-validation-282018-v8",
+        "env": {
+          "CARGO_BUILD_JOBS": "4",
+          "CARGO_TARGET_DIR": "/tmp/ndu-r383-rust-target-282018-v3"
+        },
+        "idempotency_key": "ndu-r383-hook-stdin-deadline-normal-test-282018-v1",
+        "cpu_quota_percent": 400,
+        "memory_max_bytes": 68719476736,
+        "nice": 15,
+        "timeout_seconds": 3600
+      },
+      "tests_run": 159,
+      "passed": 159,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 30587,
+        "sha256": "62735899753a36fc347f35e7e17deb8a0763c410557317c22aa3c509c6e53bce"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "new_regressions": [
+        "        PASS [   0.042s] ( 11/159) codex-hooks engine::command_runner::tests::fast_exiting_hook_preserves_stdout_when_stdin_is_not_consumed",
+        "        PASS [   2.006s] (158/159) codex-hooks engine::command_runner::tests::command_deadline_still_covers_wait_after_input_is_consumed",
+        "        PASS [   2.050s] (159/159) codex-hooks engine::command_runner::tests::user_prompt_submit_deadline_covers_blocked_stdin"
+      ],
+      "fix_fmt": "NOT_YET_RUN",
+      "static_diff_count_erratum": {
+        "author_claim": 156,
+        "git_compare_changed_lines": 126
+      }
+    }
+  ],
+  "tests_passed": 740,
+  "skipped": 0,
+  "fix_complete": true,
+  "fmt_complete": true,
+  "post_fix_fmt_tests": 0,
+  "whole_repository_ci_complete": false,
+  "source_specific_gates": true,
+  "initial_compile_and_disk_quota_failures_preserved": true,
+  "complete_evidence": {
+    "bytes": 393050,
+    "sha256": "3d63601cea8220c2c14cfa6db5861bb053e5900db6c25ca3c7840f17dd9bc4b0"
+  }
+}
