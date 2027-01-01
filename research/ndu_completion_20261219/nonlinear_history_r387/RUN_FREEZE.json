@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.nonlinear-history.fixed16.run-freeze.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "operation_key": "ndu-nonlinear-history-fixed16-282018-r386-v1",
+  "execution_root": "/tmp/ndu-nonlinear-history-fixed16-282018-r386-v1",
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "expected_version": "3.12.16",
+    "fresh_whole_file_admission_required": true
+  },
+  "files": {
+    "source/dyadic_interval.py": {
+      "bytes": 4622,
+      "sha256": "bd8c4364d8d93e30180b8a9a65cc5d9f9daf4efc3d191b250851b10cbdffb706"
+    },
+    "source/strict_h.py": {
+      "bytes": 11467,
+      "sha256": "ccedf731f9b60505d5938231c158d269dd93218197cc7a09096c875ae5a98add"
+    },
+    "source/strict_negative_h.py": {
+      "bytes": 12798,
+      "sha256": "4e305e4149bf4178a049c3fae482330cabe7ebf80607168d90ce150f4998921e"
+    },
+    "source/r381_general_h_bridge.py": {
+      "bytes": 17719,
+      "sha256": "4f16459b695253ea9212027792815b2aaec2120e96d6fc6832a6461d73f607e1"
+    },
+    "source/variance_history_types.py": {
+      "bytes": 7309,
+      "sha256": "24bc2ab572ce67d6dec2e3b047431b0c5706c515f9cedf0715dc32850e6cd97f"
+    },
+    "source/nonlinear_history_types.py": {
+      "bytes": 3294,
+      "sha256": "56cf4456a89aafc8a6028d49736ddba70613167d90671bd23631bbeacb4201d7"
+    },
+    "source/nonlinear_history_h.py": {
+      "bytes": 6128,
+      "sha256": "f4e4e118b555d79ca6b8cfa4a474c9cd87977432979bc2265b60c588839a5d70"
+    },
+    "source/nonlinear_history_admission.py": {
+      "bytes": 10995,
+      "sha256": "d0e54af867dde7cee986df473e465bee610dbd148e0f59ece0826289da62dfba"
+    },
+    "source/nonlinear_history_risk.py": {
+      "bytes": 3043,
+      "sha256": "11c0fae31c0a7c25c181355498f581b277dfd048d7913fc851bca866c44ca119"
+    },
+    "source/nonlinear_history_kernel.py": {
+      "bytes": 10698,
+      "sha256": "e72728cb75d2e54e346943c097644555d7e10f4c6f303789827a399782acf046"
+    },
+    "source/nonlinear_history_cases.py": {
+      "bytes": 7084,
+      "sha256": "3fe7701c6f311201cc9f112f3aa567240fcaf2cb14dcebc75601b80b77a560da"
+    },
+    "source/r381_h_positive_reference.py": {
+      "bytes": 14554,
+      "sha256": "4aa431e8f7c638c55706c3cd65e448f12975d6349f42763862380b0b404065dc"
+    },
+    "source/r381_h_journal_audit.py": {
+      "bytes": 12960,
+      "sha256": "853c9f08712964dfaf6d1a3345d2d50951e4a2ec38b4ba827d2e057c859cfb70"
+    },
+    "source/nonlinear_history_reference.py": {
+      "bytes": 8176,
+      "sha256": "2be8fc0b58a95cc8047dac4fc697d3d0711e1ca8a1d6c6601185c7c1716652a1"
+    },
+    "source/nonlinear_history_saved_audit.py": {
+      "bytes": 16113,
+      "sha256": "a1365dab83e56289517b4379169d4a2a53d196ebe1e1d3b1f9cfcfe0d258da32"
+    },
+    "source/nonlinear_history_policy_audit.py": {
+      "bytes": 7898,
+      "sha256": "b68765e507f6b79efe46fda02f497ddb30152334031df29e35edfc107fe1010b"
+    },
+    "source/nonlinear_history_expectations.py": {
+      "bytes": 9087,
+      "sha256": "4a7930b11be3d4b4574b365b7e7454984b8ef67707c92f4d8f2f2ce2b6e0b793"
+    },
+    "source/qualify_nonlinear_history16.py": {
+      "bytes": 15429,
+      "sha256": "01c2af0d09ae041214b0080b3a671858a05d0cf881e6124dc49709cc52bf0357"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 10538,
+      "sha256": "a93b98bf9b2a8fc3ca195774920f2418bf8db82e0719adf220763aa159d44ed6"
+    },
+    "RUN_ONCE.py": {
+      "bytes": 8815,
+      "sha256": "a478c74fae715e3fe5353cc1c1c789592e3338a7465576e3df0d26a441169631"
+    },
+    "QUALIFICATION_CONTRACT.json": {
+      "bytes": 4853,
+      "sha256": "d924f4a8fba00d4fb7ef345c3073ae35ebadc5d53f967f2e769945095b10b731"
+    },
+    "NONLINEAR_HISTORY_QUALIFICATION_BUDGET_ZH.md": {
+      "bytes": 10366,
+      "sha256": "4c1e8765d787b5df2f807bb0d8207b97addc0c7d8efb93a7fc596f7e506c60fd"
+    }
+  },
+  "entry": "source/qualify_nonlinear_history16.py:run_fixed",
+  "argv_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "dispatch_authority": "ROOT_ONLY_AFTER_FULL_SOURCE_REVIEW",
+  "calls_allowed": 1,
+  "source_modules": 18,
+  "limits": {
+    "CPU_soft": 120,
+    "CPU_hard": 150,
+    "AS": 536870912,
+    "FSIZE": 67108864,
+    "NOFILE": 64,
+    "CORE": 0,
+    "alarm": 180,
+    "parent_wait": 195,
+    "cleanup_wait": 5,
+    "nice_minimum": 15,
+    "one_eligible_CPU": true
+  },
+  "complete_counts": {
+    "cases_entered": 16,
+    "cases_returned": 8,
+    "exact_refusals": 8,
+    "H_public": 44,
+    "risk_isqrt": 4,
+    "RHS_compressions": 32,
+    "backups": 30,
+    "LP_records": 59,
+    "reference_H": 26,
+    "rational_bisection_steps": 576
+  },
+  "old_qualifications_replayed": false,
+  "model_or_provider_calls_allowed": 0,
+  "actual_execution_performed": false
+}
