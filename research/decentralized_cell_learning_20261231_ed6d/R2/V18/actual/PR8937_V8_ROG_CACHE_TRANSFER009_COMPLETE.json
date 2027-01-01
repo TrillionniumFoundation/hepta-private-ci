@@ -1,0 +1,115 @@
+{
+  "schema": "fixed-v8-rog-cache009-actual-complete-v1",
+  "source_blob": "9df65c938e18676d1b776c31ddb25a4cc1d4c402",
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import pathlib,os,sys,json,hashlib,stat,time,subprocess,signal,resource,shutil\nroot=pathlib.Path(\"/Users/qianqi/hepta-zbus0752-d87-ed6d\")\nev=root/\"v8-rog-cache-transfer009\";os.umask(0o077)\ntotal=32838188;expected=\"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\"\nsource=\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/\"+expected+\"/file\"\nr={\"schema\":\"fixed-v8-verified-existing-cache-transfer009-v1\",\"source_host\":\"rog\",\"source_path\":source,\"source_version\":\"66306:28239970:32838188:1798796754828214136:1798796754828214136\",\"started_unix\":time.time(),\"external_downloads\":0,\"repository_writes\":0,\"cache_writes\":0,\"archive_execution\":0,\"retries\":0}\nchild=None\ndef ident(p):\n h=hashlib.sha256();n=0\n with p.open(\"rb\") as f:\n  while b:=f.read(1048576):h.update(b);n+=len(b)\n return {\"bytes\":n,\"sha256\":h.hexdigest()}\ndef limits():resource.setrlimit(resource.RLIMIT_FSIZE,(total,total))\ntry:\n st=root.lstat()\n if not stat.S_ISDIR(st.st_mode) or st.st_uid!=os.getuid():raise RuntimeError(\"owned task root required\")\n ev.mkdir(exist_ok=False)\n raw=sys.stdin.buffer.read(65537)\n if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=\"817acc0b7d0099d8f684ef96749195d29b26be3ef783bd57388525d748b619ba\":raise RuntimeError(\"source evidence differs\")\n (ev/\"SOURCE_EVIDENCE.json\").write_bytes(raw)\n r[\"disk_before\"]=shutil.disk_usage(root)._asdict()\n if r[\"disk_before\"][\"free\"]<512*1024**2:raise RuntimeError(\"disk below512MiB\")\n tmp=ev/\"archive.download\";out=ev/\"15.0.245.2.tar.gz\"\n argv=[\"/usr/bin/scp\",\"-q\",\"-oBatchMode=yes\",\"-oStrictHostKeyChecking=yes\",\"-oConnectTimeout=15\",\"rog-ts:\"+source,str(tmp)]\n r[\"argv\"]=argv;r[\"source_transport\"]=\"existing previously verified Mac SSH alias rog-ts\"\n t=time.monotonic();u0=resource.getrusage(resource.RUSAGE_CHILDREN)\n with (ev/\"scp.stdout\").open(\"xb\") as fo,(ev/\"scp.stderr\").open(\"xb\") as fe:\n  child=subprocess.Popen(argv,cwd=ev,stdin=subprocess.DEVNULL,stdout=fo,stderr=fe,start_new_session=True,preexec_fn=limits)\n  try:child.wait(timeout=180);timed=False\n  except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait();timed=True\n u1=resource.getrusage(resource.RUSAGE_CHILDREN);r[\"returncode\"]=child.returncode;r[\"timed_out\"]=timed;r[\"child_reaped\"]=child.returncode is not None;r[\"wall_seconds\"]=time.monotonic()-t;r[\"waited_child_user_cpu\"]=u1.ru_utime-u0.ru_utime;r[\"waited_child_system_cpu\"]=u1.ru_stime-u0.ru_stime\n r[\"scp_stdout\"]=ident(ev/\"scp.stdout\");r[\"scp_stderr\"]=ident(ev/\"scp.stderr\")\n if tmp.exists():r[\"actual\"]=ident(tmp)\n if child.returncode!=0 or timed:raise RuntimeError(\"existing-alias transfer failed\")\n st=tmp.lstat()\n if not stat.S_ISREG(st.st_mode) or st.st_uid!=os.getuid() or st.st_nlink!=1:raise RuntimeError(\"regular owned unique archive required\")\n if ident(tmp)!={\"bytes\":total,\"sha256\":expected}:raise RuntimeError(\"whole destination identity differs\")\n tmp.rename(out);out.chmod(0o400)\n r[\"verified_archive\"]={\"path\":str(out),**ident(out)};r[\"result\"]=\"verified_same_archive\"\nexcept BaseException as e:r[\"result\"]=\"failed\";r[\"error_type\"]=type(e).__name__;r[\"error\"]=str(e)\nfinally:\n if child is not None and child.poll() is None:\n  os.killpg(child.pid,signal.SIGKILL);child.wait();r[\"forced_final_cleanup\"]=True\nr[\"ended_unix\"]=time.time()\nif ev.exists():\n with (ev/\"RESULT.json\").open(\"x\") as f:f.write(json.dumps(r,indent=2)+\"\\n\")\nprint(json.dumps({\"result\":r[\"result\"],\"error\":r.get(\"error\"),\"artifact\":r.get(\"verified_archive\"),\"receipt\":str(ev/\"RESULT.json\")}),flush=True)\nsys.exit(0 if r[\"result\"]==\"verified_same_archive\" else 1)\n"
+    ],
+    "created_unix_ms": 1798805709027,
+    "cwd": "/Users/qianqi",
+    "env_keys": [],
+    "executable": "/opt/homebrew/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a2d12ce0e3-5600-87b",
+    "idempotency_key": "hepta-fixed-v8-rog-cache-transfer009-ed6d",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2d12ce0e3-5600-87b",
+    "request_digest": "fe4c0882885b8ca3e18407271f99b8a6d77f1f04ea5791abe835610233e1c7c9",
+    "request_fingerprint": 18324030340590178000,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2d12ce0e3-5600-87b"
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798805709986,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2d12ce0e3-5600-87b\",\n  \"launch_nonce\": \"5c1ceeaf07f111169666035824548546\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 343,\n      \"stored\": 343\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "files": [
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/RESULT.json",
+      "sha256": "052916f7233c2bf43db2e21e565f599abd73fc7642cd90b00e7bebe8ea99ebb5",
+      "size": 1872,
+      "text": "{\n  \"schema\": \"fixed-v8-verified-existing-cache-transfer009-v1\",\n  \"source_host\": \"rog\",\n  \"source_path\": \"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\",\n  \"source_version\": \"66306:28239970:32838188:1798796754828214136:1798796754828214136\",\n  \"started_unix\": 1798805709.493279,\n  \"external_downloads\": 0,\n  \"repository_writes\": 0,\n  \"cache_writes\": 0,\n  \"archive_execution\": 0,\n  \"retries\": 0,\n  \"disk_before\": {\n    \"total\": 994610155520,\n    \"used\": 817891540992,\n    \"free\": 176718614528\n  },\n  \"argv\": [\n    \"/usr/bin/scp\",\n    \"-q\",\n    \"-oBatchMode=yes\",\n    \"-oStrictHostKeyChecking=yes\",\n    \"-oConnectTimeout=15\",\n    \"rog-ts:/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\",\n    \"/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/archive.download\"\n  ],\n  \"source_transport\": \"existing previously verified Mac SSH alias rog-ts\",\n  \"returncode\": 0,\n  \"timed_out\": false,\n  \"child_reaped\": true,\n  \"wall_seconds\": 0.3904260001145303,\n  \"waited_child_user_cpu\": 0.004678,\n  \"waited_child_system_cpu\": 0.021554,\n  \"scp_stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"scp_stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"actual\": {\n    \"bytes\": 32838188,\n    \"sha256\": \"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\"\n  },\n  \"verified_archive\": {\n    \"path\": \"/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/15.0.245.2.tar.gz\",\n    \"bytes\": 32838188,\n    \"sha256\": \"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\"\n  },\n  \"result\": \"verified_same_archive\",\n  \"ended_unix\": 1798805709.932986\n}\n",
+      "version": "16777232:914959386:1872:1798805709933248961:1798805709933248961"
+    },
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/scp.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "16777232:914959377:0:1798805709493677097:1798805709493677097"
+    },
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/scp.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "text": "",
+      "version": "16777232:914959378:0:1798805709493703347:1798805709493703347"
+    },
+    {
+      "eof": true,
+      "path": "/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/SOURCE_EVIDENCE.json",
+      "sha256": "817acc0b7d0099d8f684ef96749195d29b26be3ef783bd57388525d748b619ba",
+      "size": 962,
+      "text": "{\n  \"schema\": \"fixed-v8-existing-donor-source-v1\",\n  \"request\": {\n    \"host\": \"rog\",\n    \"path\": \"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\"\n  },\n  \"response\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\\"metadata\\\":{\\\"acl_sha256\\\":\\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\",\\\"gid\\\":1000,\\\"link_count\\\":1,\\\"metadata_platform\\\":\\\"linux\\\",\\\"mode\\\":384,\\\"uid\\\":1000,\\\"xattr_names\\\":[],\\\"xattr_sha256\\\":{}},\\\"mode\\\":384,\\\"path\\\":\\\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\\\",\\\"sha256\\\":\\\"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\\\",\\\"size\\\":32838188,\\\"version\\\":\\\"66306:28239970:32838188:1798796754828214136:1798796754828214136\\\"}\"\n      }\n    ],\n    \"structuredContent\": null,\n    \"isError\": false\n  }\n}\n",
+      "version": "16777232:914959376:962:1798805709493638804:1798805709493638804"
+    }
+  ],
+  "source_before": {
+    "request": {
+      "host": "rog",
+      "path": "/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file"
+    },
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\",\"sha256\":\"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\",\"size\":32838188,\"version\":\"66306:28239970:32838188:1798796754828214136:1798796754828214136\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "source_after": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.cache/bazel-repo-cache/content_addressable/sha256/164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5/file\",\"sha256\":\"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\",\"size\":32838188,\"version\":\"66306:28239970:32838188:1798796754828214136:1798796754828214136\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "destination": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":20,\"link_count\":1,\"metadata_platform\":\"darwin\",\"mode\":256,\"uid\":501,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":256,\"path\":\"/Users/qianqi/hepta-zbus0752-d87-ed6d/v8-rog-cache-transfer009/15.0.245.2.tar.gz\",\"sha256\":\"164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5\",\"size\":32838188,\"version\":\"16777232:914959379:32838188:1798805709848977120:1798805709918124441\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "checks": {
+    "source_version_unchanged": true,
+    "full_sha_both_ends_equal_fixed": true,
+    "full_size_both_ends_equal_fixed": true,
+    "repository_writes": 0,
+    "archive_execution": 0,
+    "prior_download_failures_preserved": true
+  }
+}

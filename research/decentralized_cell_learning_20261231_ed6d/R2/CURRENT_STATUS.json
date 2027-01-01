@@ -1,7 +1,7 @@
 {
   "schema": "hepta.decentral-learning.current.v18",
   "state": "ACTIVE_FINAL_CI_REPAIR",
-  "cutoff_utc": "2027-01-01 11:54:45 UTC",
+  "cutoff_utc": "2027-01-01 12:35:29 UTC",
   "active_started_utc": "2026-12-31 13:33:04 UTC",
   "twenty_hour_point_utc": "2027-01-01 09:33:04 UTC",
   "twenty_hours_completed": true,
@@ -550,11 +550,17 @@
         "compiler_only_vm_calls": 0,
         "later_small_receipts_native_calls": 793,
         "later_small_receipts_vm_calls": 23,
-        "complete_native_raw_archive_recovered": false,
-        "archive_recovery_state": "READING_FIXED_ROG_VERSION",
-        "missing_archive_bytes": 29269170,
-        "missing_archive_members": 2395,
-        "missing_archive_sha256": "b3390f57c3a75e2c1377e45704b62b9476ae5dc332bbf5c4830ac58fd2979fc2"
+        "complete_native_raw_archive_recovered": true,
+        "archive_recovery_state": "COMPLETE_FIXED_VERSION_ROOT_READBACK",
+        "archive_bytes": 29269170,
+        "archive_members": 2395,
+        "archive_sha256": "b3390f57c3a75e2c1377e45704b62b9476ae5dc332bbf5c4830ac58fd2979fc2",
+        "archive_library_file_id": "libfile_fde3_f-8c46e0ed28408191920dfbbbbcd80c50_8da960a3c0b48191a74898256d846263",
+        "recovered_member_logical_bytes": 37313629,
+        "root_verified_members": 2395,
+        "partial_chunks_identical": 145,
+        "new_scientific_executions": 0,
+        "custody_source": "R2/V18/custody/GAUSSIAN_R2_COMPLETE_RECOVERY.json"
       },
       "gamma_default": {
         "saved_replay_records": 208,
@@ -4670,7 +4676,7 @@
       "complete_original_blob": "2905dc504a4e82efa88da0cff3d30e00a1cfcde7"
     },
     "v8_archive_recovery005": {
-      "state": "RUNNING",
+      "state": "FAILED",
       "source_blob": "2cbcab3ac4050e83b563bb96b2b8070e08e73491",
       "preflight_blob": "90f7fbccf9212fb1241fbcf6b9e1e7d4e8c45729",
       "official_url": "https://github.com/v8/v8/archive/refs/tags/15.0.245.2.tar.gz",
@@ -4682,7 +4688,20 @@
       "retries": 0,
       "repository_changes": 0,
       "tests": 0,
-      "job_id": "1a2d112b404-5600-758"
+      "job_id": "1a2d112b404-5600-758",
+      "outer_exit": 1,
+      "transfer_exit": 28,
+      "transfer_wall_seconds": 600.0596510840114,
+      "outer_timed_out": false,
+      "child_reaped": true,
+      "actual_partial_bytes": 8497205,
+      "partial_sha256": "f620527f04cf608833c8c3e7a28df2d90dd094f8d05aaf29ded318f664a745f4",
+      "known_content_length": 32838188,
+      "partial_is_qualified": false,
+      "cache_writes": 0,
+      "complete_original_blob": "f173d2943eb17cf1e4e6424e671c6f72287707d0",
+      "next_state": "FIXED_ARCHIVE_AVAILABLE_FROM_VERIFIED_ROG_CACHE_COPY009",
+      "same_key_reissued": false
     },
     "hia_fixed_source_restoration008": {
       "state": "BASELINE_SOURCE_READY_AWAITING_FINAL_33_OVERLAYS",
@@ -4728,7 +4747,111 @@
         "bytes": 7182802,
         "sha256": "7098564c568b61b14a69c239a4d9e6d83103a54bc98c57d9ed5b23619a31784e",
         "git_blob": "fee48748a2c40c3e0ac7fa8f306ff7cdab190b4f"
+      },
+      "complete_original_archive": {
+        "bytes": 7182802,
+        "sha256": "7098564c568b61b14a69c239a4d9e6d83103a54bc98c57d9ed5b23619a31784e",
+        "files": 346,
+        "original_bytes": 34812452,
+        "all_file_identities_root_checked": true,
+        "library_file_id": "libfile_fde3_f-60f036dd72f081919a29ee91d45945a7_8da960a3c0b48191a74898256d846263",
+        "handoff_blob": "22f4eb189f5b251a246f180eacf259bbfbe85899",
+        "new_generator_or_tests": 0
       }
+    },
+    "runtime_weight_api_surface": {
+      "observed_utc": "2027-01-01 12:17:22 UTC",
+      "observation_blob": "47457d7389b6c2b496dd880a784161d482651e43",
+      "actual_calls_for_observation": 0,
+      "full_model_forward_verified": false,
+      "arbitrary_graph_supported_by_linear_tool": false,
+      "online_weight_consumption_qualified": false
+    },
+    "v8_rog_cache_transfer009": {
+      "job_id": "1a2d12ce0e3-5600-87b",
+      "actual_state": "succeeded",
+      "actual_exit": 0,
+      "source_version_unchanged": true,
+      "source_full_bytes": 32838188,
+      "source_sha256": "164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5",
+      "mac_full_bytes": 32838188,
+      "mac_sha256": "164f3d3e0a8b4c02a386d3a88d1b1133d37e5c20be0239fecdcdde414a4340d5",
+      "complete_original_blob": "ae3079164f5b342bb95dd097053230603f6f2ec7",
+      "prior_failures_preserved": true,
+      "repository_changes": 0,
+      "archive_execution": 0,
+      "lock_generation_qualified": false
+    },
+    "bazel_actual_interface010": {
+      "state": "actual_interface_confirmed",
+      "job": "1a2d12dc227-5600-886",
+      "exit_code": 0,
+      "tool": "Bazel 9.2.0",
+      "fetch_help_bytes": 216327,
+      "confirmed_options": [
+        "--repo",
+        "--distdir",
+        "--lockfile_mode"
+      ],
+      "new_repository_commands": 0,
+      "native_tests": 0,
+      "source": "R2/V18/actual/PR8937_BAZEL_HELP010_COMPLETE.json"
+    },
+    "protobuf_cache_transfer012": {
+      "state": "verified_same_archive",
+      "job": "1a2d1366cf9-5600-8df",
+      "exit_code": 0,
+      "bytes": 7036742,
+      "sha256": "78e81997b89a3f1441a7d295f5c39dfe810866f2e775e011c4b225618757f0ca",
+      "wall_seconds": 0.2580214999616146,
+      "new_http_downloads": 0,
+      "repository_writes": 0,
+      "lock_qualification": false,
+      "source": "R2/V18/actual/PR8937_PROTOBUF_CACHE012_COMPLETE.json"
+    },
+    "main_b522_same_handle_mapping": {
+      "state": "STATIC_INTERFACE_MAPPING_ONLY",
+      "source_commit": "b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc",
+      "existing_apis": [
+        "journal_bytes(&mut CellOwnerJournalV1)",
+        "FileAnchorWitnessStore::snapshot_bytes(&mut self)"
+      ],
+      "source_changes": 0,
+      "new_windows_tests": 0,
+      "separate_from_b38_final33": true,
+      "source": "R2/V18/audit/MAIN_B522_SAME_HANDLE_MAPPING.json"
+    },
+    "bazel_distdir011": {
+      "job": "1a2d12f1e0d-5600-896",
+      "state": "failed",
+      "exit_code": 1,
+      "fetch_exit": -9,
+      "fetch_timed_out": true,
+      "fetch_wall_seconds": 599.8651452064514,
+      "child_reaped": true,
+      "cleanup_qualified": true,
+      "bazel_shutdown_exit": 0,
+      "lock_qualification": false,
+      "next_job": "1a2d13aa087-5600-90f",
+      "next_state": "running_at_agent_report",
+      "source": "R2/V18/actual/PR8937_BAZEL_DISTDIR011_FAILED_COMPLETE.json"
+    },
+    "pr8937_b38_last_job_observation": {
+      "at": "2027-01-01 12:32:32 UTC",
+      "run": 53122278184,
+      "total_jobs": 40,
+      "in_progress": [
+        164502198090,
+        164502198259,
+        164502198290,
+        164502198341,
+        164502198437,
+        164502198454
+      ],
+      "latest_completed_at": "2027-01-01T11:26:00Z",
+      "source": "R2/V18/audit/PR8937_B38_JOBS_OBSERVATION_1232.json",
+      "head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "qualification_transfer": false
     }
   },
   "general_bp_replacement_proved": false,
@@ -4736,11 +4859,11 @@
   "teacher_disabled_natural_task_qualification": false,
   "publication": {
     "branch": "feature/hepta-decentral-learning-20261231-ed6d",
-    "prior_head": "4aaa73a17bdf0d0cbab9799403f7307263df68f0",
+    "prior_head": "0c5833fef842c9b9c6afaa16a53870caf42673c2",
     "force": false,
     "main_or_hia_branches_modified": false,
-    "stage": "V18_PROGRESS_B522_AND_EXACT_CELL_CONTROL",
-    "previous_progress_head": "4aaa73a17bdf0d0cbab9799403f7307263df68f0"
+    "stage": "V18_PROGRESS_CIRCUIT_FEEDBACK_AND_COMPLETE_GAUSSIAN",
+    "previous_progress_head": "0c5833fef842c9b9c6afaa16a53870caf42673c2"
   },
   "new_theory": {
     "cell_budget": {
@@ -4760,6 +4883,44 @@
       "blob": "b741a05d3cb8179c218ac665cb726f7211a05683",
       "execution_frozen_theory": "1e595874635ba26c35435fd1f9a6cea0245fe3c2",
       "production_global_trial_ledger_implemented": false
+    },
+    "circuit_overhead": {
+      "final_source": "cd42fd67684233cfe32fc8c80c23c24c00ef2e21",
+      "reviewed_source": "951fc041a185a13154883fde72a576902c5cfc16",
+      "independent_review_blob": "52a64348066dc542815737df8d2804da9ca1f5bb",
+      "final_clarification_addendum": "320633c0af521d2821db383d0fdae7b2bdf9cd33",
+      "new_scientific_executions": 0,
+      "domain": "Fixed orthonormal representation, coefficient-observation risk, frozen additive cost and quota contract",
+      "counterexample": {
+        "total_budget": 12,
+        "extra_overhead": 6,
+        "signal_coefficient": "3/4",
+        "old_risk": "31/48",
+        "new_risk": "32/48",
+        "integer_quotas": [
+          3,
+          3
+        ]
+      },
+      "unconditional_foundation_model_or_business_gain_proved": false,
+      "final_source_independently_rechecked": true
+    },
+    "circuit_feedback_admission": {
+      "state": "CONDITIONAL_PROOF_INDEPENDENTLY_REVIEWED",
+      "source": "R2/V18/theory/CIRCUIT_GROWTH_FEEDBACK_ADMISSION_ZH.md",
+      "sha": "5af6397a4db21b41a4bb8c3036838676ce1dff3f",
+      "reviewed_before_terminology_sha": "fac796c9135aa90543ccb6d81815f4950f66a665",
+      "matrix_condition": "rho([[C,B],[A,D]]) < 1 iff rho(D + A(I-C)^-1 B) < 1, C>=0 and rho(C)<1",
+      "single_cell": "sigma = d + a^T(I-C)^-1 b < 1",
+      "finite_residual_bounds": true,
+      "arbitrary_switching_counterexample": true,
+      "full_domain_lipschitz_required": true,
+      "h_common_domain_required": true,
+      "h_build_candidate_implemented": false,
+      "new_numerical_runs": 0,
+      "new_model_runs": 0,
+      "new_vm_native_runs": 0,
+      "final_wording_acceptance": "R2/V18/audit/CIRCUIT_FEEDBACK_FINAL_WORDING_ACCEPTANCE.json"
     }
   },
   "twenty_hour_observation": {
@@ -4844,5 +5005,5 @@
     ],
     "scientific_reruns": 0
   },
-  "elapsed_wall_seconds": 80501
+  "elapsed_wall_seconds": 82945
 }

@@ -86,7 +86,7 @@ PFT本次49件344593B已独立全文审阅，确定性单事件的盐跃矩阵�
 
 原V1因assert_eq宏歧义exit101、0测试；V2固定475bae8f加候选，定向4通过/509过滤，包512通过/1默认跳过，0retry。四个新case各执行两次，不是八个独立设计。原fix/fmt均exit0，fmt改变4文件，测试与格式后身份分开；根仅检查原件、没有重跑项目。新forecast恢复本身是同进程drop/reopen，不能借包内两套旧Phase进程测试称新格式已有跨进程资格。见[原报告](R2/V18/audit/MAINB522_PHASE_FORECAST_ORIGINAL_README_ZH.md)、[根原件核验](R2/V18/audit/MAINB522_PHASE_FORECAST_ROOT_ORIGINAL_REVIEW.json)。
 
-角色资格Harness还补齐objective与evaluation-profile精确绑定，并在每次owner操作前重新校验可变公共配置。父代仍可写，新目标校准、真实收益、异过滤权重迁移、采用、父fence/cutover和foundation/RSI闭环仍开放。源码另显示Phase测试用第二路径句柄读取live owner文件，注册没有Unix限定，而底层锁明确记录Windows排斥；这是一项待验证/修复的Windows平台义务，不能把Linux512通过推广，也不能冒称已经观察到b522 Windows失败。见[静态来源](R2/V18/audit/MAINB522_PHASE_WINDOWS_STATIC_OBSERVATION.json)。该义务与旧b38实际六项Agentd Os33失败分开记账。
+角色资格Harness还补齐objective与evaluation-profile精确绑定，并在每次owner操作前重新校验可变公共配置。父代仍可写，新目标校准、真实收益、异过滤权重迁移、采用、父fence/cutover和foundation/RSI闭环仍开放。源码另显示Phase测试用第二路径句柄读取live owner文件，注册没有Unix限定，而底层锁明确记录Windows排斥；这是一项待验证/修复的Windows平台义务，不能把Linux512通过推广，也不能冒称已经观察到b522 Windows失败。见[静态来源](R2/V18/audit/MAINB522_PHASE_WINDOWS_STATIC_OBSERVATION.json)。该义务与旧b38实际六项Agentd Os33失败分开记账。进一步固定八份源后确认，journal_bytes(&mut CellOwnerJournalV1)与FileAnchorWitnessStore::snapshot_bytes(&mut self)均已存在，可以直接复用owner持有的原句柄并恢复cursor。父Phase测试另有两处同类live路径读取。此处只完成接口映射，尚无源码修改或Windows运行；顺序读取两份文件也不等同跨文件原子快照。见[同句柄映射](R2/V18/audit/MAIN_B522_SAME_HANDLE_MAPPING.json)。
 
 
 ### 2.2.3 b522：事件合流、异构组织、控制与 Gaussian/Gamma
@@ -102,9 +102,11 @@ PFT本次49件344593B已独立全文审阅，确定性单事件的盐跃矩阵�
 | R19旧common-core四面板 | 56989条检查记录，285 entered calls；446成员原包身份全核 | 固定旧4bdada…/a3d967…两源，不转给当前核心 |
 | R19精确物理时长 | 当前8cb114…/241a63…两源与原包一致；16配置、820检查，34 entered/30 returned/4指定拒绝 | 参考至多两层；不是任意层数/参数误差界 |
 | Gaussian R2编译 | assemble6、verifier12、emit2、compile1原门通过 | 此compiler-only阶段VM/native均0 |
-| Gaussian R2后继数值 | 仓内小回执记793 native与23 VM | 29,269,170B/2395成员完整原包正在固定version只读取回，尚不称完整取得 |
+| Gaussian R2后继数值 | 原回执793 native与23 VM；完整29,269,170B原ZIP现已恢复 | 2395成员CRC/长度/SHA及23输入+2370输出+2清单闭合；owner/adopt/training仍0 |
 | Gamma strict default | 原确定性面板重放208records、12 NPY逐字一致、9gates、6708 Fraction坐标比较 | 同源重放；无新增随机数据、HIA/native或owner采用 |
 | Gamma adaptive NDU | 可预见动作、合法观测模型、有限控制与误差传播的条件推导 | 实际adaptive policy/在线编辑/owner仍未验收 |
+
+Gaussian完整原包的保管缺口已于12:28:26 UTC关闭：447块固定同一ROG file version，整包SHA与b522原记录一致；根再次从磁盘流式读完2395成员及37,313,629逻辑字节。原145块部分包的9,502,720B逐段等于完整包对应区间，最终交付采用完整包，旧部分Library和八次历史读取错误保留。恢复没有导入程序，也没有重跑科学门；756标量、780状态、12派生比较及54.309秒仍是作者原执行记录。见[恢复原件](R2/V18/custody/GAUSSIAN_R2_COMPLETE_RECOVERY.json)及[完整补充审阅](R2/V18/audit/GAUSSIAN_R2_COMPLETE_RECOVERY_ADDENDUM_ZH.md)。
 
 R19新修复保留精确物理时长，在每层先算E−n·h−z再转换一次binary64，修复严格正窗口被提前舍入吞掉的问题。原缺陷复现的35个流程检查通过，同时85个保存数值差中69个超新门限；这个旧PASS不能解释成旧核心数值正确。新820门的最大规定尺度误差约1.0648e−15，不是绝对误差；最坏age density绝对差约4.63。旧四面板、HIA、Rust与业务owner资格均不自动继承。
 
@@ -324,6 +326,16 @@ n_j^*=C\sqrt{v_j/c_j}/L_m,\qquad
 
 外部chunk b655f3、exit0，唯一科学调用、自动重试0；入口墙时1.320576867秒，进程累计user/system CPU1.185356/0.083387秒，峰值RSS34048KiB。真实资源门和全部原件均保存，root对56件索引原件、10件源码及封存顺序复核相等，没有再执行实验。这是固定正交表示、冻结预算和合成计价下的精确控制，0模型、0原生、0真实用户和0网络实验；共享编码器、通信、验证和持久化的生产成本仍须实测。见[实际报告](R2/V18/actual/CELL_BUDGET_CONTROL001_REPORT_ZH.md)、[完整原件索引](R2/V18/actual/CELL_BUDGET_CONTROL001_COMPLETE_INDEX.json)、[根复核](R2/V18/audit/CELL_BUDGET_CONTROL001_ROOT_REVIEW.json)。
 
+
+进一步把Circuit固定开销纳入同一总预算：令总预算B、固定初始化/通信/验证开销H、C=B−H。新增Cell令a=√(vc)，额外固定开销为h，且旧表示与v/c不变、H+h≥0、C−h>0。两个各自重新优化配额的连续风险前沿相比，严格改善当且仅当
+\[
+\theta_{\rm new}^{2}>
+\frac{(2L_ma+a^2)C+L_m^2h}{C(C-h)}.
+\]
+这比只看新增信号多了一项旧Cell失去采样预算的代价。一个整数可行的精确反例：B=12，旧Cell v=c=1，新特征θ=3/4、v=c=1。无新增开销时(6,6)风险1/3，低于旧组织31/48；若新组织固定开销h=6，实际可用(3,3)，风险32/48反而更高。两组连续最优配额都是整数，所以退化并非取整误差。
+
+该推论已完成独立静态审阅，最终稿补明m≥1及期望函数平方风险定义，代数与反例不变。成本为模型内合成计价，0新增科学/模型/HIA运行，旧九组控制不移借给它。它直接解释为何需要共享前向、Cell共置、批消息与单独测量采用费用；这些优化的实际节省仍须记录。见[完整推论](R2/V18/theory/CIRCUIT_OVERHEAD_AND_CELL_EXPANSION_ZH.md)及[独立审阅](R2/V18/audit/CIRCUIT_OVERHEAD_INDEPENDENT_REVIEW_ZH.md)。
+
 ### 6.2 模仿误差传播
 
 新证明要求共同受控环境核 K_t、共同可见历史及相同初始分布。若教师历史分布下每步动作总变差误差为 epsilon_t，最大耦合首次偏离给出：
@@ -374,6 +386,26 @@ Cell 合同至少绑定 schema、单位、表示/时间 epoch、内部状态、�
 
 固定快照残差 r 给出到固定点距离 r/(1-q)；它不是任务收益保证。reset 不连续、任意切换目标、无界延迟和不公平调度不自动满足条件。见[异步 Circuit 证明](R2/V17/theory/ASYNC_NEURAL_CIRCUIT_CONVERGENCE_ZH.md)。这为执行提供明确判据，而非用仿生名称代替收敛证明。
 
+
+### 7.4 新增 Cell 的反馈准入
+
+本轮进一步完整推导并独立逐式审查了增长条件。设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]。令 K=(I−C)⁻¹，则
+
+\[
+\rho(G)<1\quad\Longleftrightarrow\quad\rho(D+AKB)<1.
+\]
+
+它把新增 Cell 直接影响与经过旧网络返回的所有反馈路径一起核算。单个 Cell 对应 σ=d+aᵀKb<1。已有正权重 w、Cw≤q₀w 时，使用 z₀=0、zₖ₊₁=Czₖ+b、rₖ=Cᵏb，可得到 σ 的有限计算包络：
+
+\[
+d+a^\top z_k\le\sigma\le
+d+a^\top z_k+\frac{a^\top w}{1-q_0}\|r_k\|_w.
+\]
+
+上界<1才接受该收缩门，下界≥1可拒绝，余下保持未决；浮点实现需舍入误差界。直接系数全部小于1仍不充分：C=d=1/5、a=b=9/10时，σ=97/80，整体谱半径11/10。G若仅为保守上界，拒绝它不等于实际非线性系统必然发散。
+
+逐版本稳定也不保证任意切换稳定：两个各自谱半径0的2×2非负矩阵，其交替乘积可以有谱半径4。需要共同正权重和严格裕量，或另证切换/迁移条件；共同权重的增量稳定仍不自动给持续输入的Agent一个共同固定点。所有结论要求共同完备不变乘积域、对新版本仍有效的全域块Lipschitz界及相应异步调度条件。稀疏准入器适合HIA实现，但本次仅闭合条件推导，新增数值/模型/VM/native/激活均0。完整证明及反例见[反馈准入](R2/V18/theory/CIRCUIT_GROWTH_FEEDBACK_ADMISSION_ZH.md)。
+
 ## 8. HIA 的作用与边界
 
 HIA 对这条路线有实际用途：固定布局及算术语义；编辑域检查；确定量化；有限步骤 VM 对照；机器码热路径；typed 拒绝和借用 ABI。这有利于不同节点比较同一编辑程序的实际输出。
@@ -381,6 +413,15 @@ HIA 对这条路线有实际用途：固定布局及算术语义；编辑域检�
 本轮已有 JointReadout、HMM 矩反演、保存 tuple 回放、EM shard 合并的 VM/native 原件。新 PoUW 内核继续从源审、对象构建到数值/ABI 资格；每份资格绑定固定源码和编译器，不能拿旧 .so 当新程序执行。
 
 HIA 不替代 encoder 学习、目标识别、数据覆盖、反馈、独立评估或经济合同。宿主仍负责权限、owner、single writer、取消、恢复、可用性和结算。有限内核也不足以宣称整个框架全量 HIA 化，或全程序安全与性能已证明。
+
+
+### 8.1 当前连接的权重编辑接口
+
+本轮还核对了实际已暴露的HeptaRuntime接口合同。weight_artifact_patch能对单个safetensors tensor作1–1024个F32/F16/BF16精确字节修改，要求完整源SHA256与旧元素字节；最大源文件2GiB，生成独立候选及逆补丁。restore产生新恢复产物并匹配原父完整摘要。它们提供了可逆编辑的基础操作，尚不能代替模型评价或生产采用。
+
+weight_linear_forward的合同仅为Rust F32单层Linear：最多64行、4096维、1048576个权重及16777216对乘加；它不是任意完整模型图的forward。GGUF可被inspect也不意味着可由safetensors patch接口编辑。HIA程序candidate/adopt另外绑定context、服务端验证/评价证据及准确generation/epoch，候选受理不等于运行或采用。
+
+这说明端到端WSP的具体缺口还包括完整模型图/Cell实际forward、运行中权重消费与版本切换，以及完整文件身份核验和产物发布费用。后续分块张量或delta存储可作为实现方向，但必须单独开发验证。这里只读了[当前接口合同与边界](R2/V18/audit/RUNTIME_WEIGHT_EDIT_API_OBSERVATION.json)，0新增模型加载、编辑、推理或HIA采用，不以工具存在替代执行资格。
 
 ## 9. 最新权重编辑文献
 
@@ -446,6 +487,18 @@ cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，�
 
 官方Bazel 9.2.0工具恢复后，原just bazel-lock-update的004运行实际于973.071秒后exit37，外层failed/1，原因是固定V8 15.0.245.2官方源码归档Premature EOF；并未触及1800秒上限。所属workspace的bazel shutdown实际exit0，cleanup_qualified=true。没有可接受的新MODULE.bazel.lock。原日志、完整终态与原输入身份保存在[004失败原件](R2/V18/actual/PR8937_BAZEL_LOCK004_FAILED_COMPLETE.json)。针对已定位的传输问题，后继005仅恢复同一官方URL和MODULE固定SHA256的完整归档；先核两个已知精确缓存，再限定一次600秒/128MiB传输，完整摘要相同才接受。原HEAD最终200没有Content-Length，未编造归档长度；新锁仍须由原Bazel流程生成。见[冻结恢复源码](R2/V18/source/PR8937_V8_OFFICIAL_RECOVERY005_SOURCE.json)及[原HEAD与缓存观测](R2/V18/actual/PR8937_V8_OFFICIAL_PREFLIGHT005.json)。恢复是否成功由后继真实终态记录，不能从下载计划推断依赖门通过。
 
+
+005完整传输随后真实失败：curl在600.059651秒返回28，外层exit1；wrapper未超时，子进程已回收。实际收到8,497,205B，原GET响应这次给出总长32,838,188B，均速约14,161B/s，部分文件SHA保存但不具备依赖资格，repo/cache写入均0。原005身份未重派；后继先核官方Range语义，支持则从已保留前缀续取，不支持则由其他已授权host取得同一固定摘要文件。见[005完整失败原件](R2/V18/actual/PR8937_V8_ARCHIVE_RECOVERY005_FAILED_COMPLETE.json)。
+
+
+后继1字节Range探测收到200且无Content-Range，因此没有拼接既有partial。x230单次600秒GET也真实exit28，收到7,678,945B，原失败保留。最终在ROG的同摘要Bazel缓存找到完整32,838,188B归档；经已实证SSH别名一次scp于0.390426秒成功，Mac目的完整SHA与ROG原版本再次吻合，外层succeeded/0，0外网GET、0仓库写、0归档执行。它解决了固定依赖字节取得问题；锁仍由Mac原Bazel 9.2.0及原just命令生成，help与预取改绑这次成功的真实receipt，不覆盖旧005失败。见[完整缓存转运](R2/V18/actual/PR8937_V8_ROG_CACHE_TRANSFER009_COMPLETE.json)、[x230原失败](R2/V18/actual/PR8937_V8_X230_ACQUISITION008_FAILED.json)和[Range原探测](R2/V18/actual/PR8937_V8_RANGE007_ORIGINAL.json)。
+
+官方9.2.0的实际--version及完整fetch --long均exit0，三项所需选项--repo、--distdir、--lockfile_mode经真实帮助输出核对。继V8之后，预取定位到protobuf-34.0.bazel.tar.gz；ROG同一content-addressed缓存已有完整7,036,742B，原MODULE锁与官方registry source记录一致，Mac一次scp用0.2580215秒成功取得同SHA，运行中的011输入未改。归档取得、普通预取与原锁生成分别记账，只有最后一步实际成功才获得新锁。见[接口原件](R2/V18/actual/PR8937_BAZEL_HELP010_COMPLETE.json)、[Protobuf转运](R2/V18/actual/PR8937_PROTOBUF_CACHE012_COMPLETE.json)。另一次Range探测的初始包装源码因字符串替换错误在Python解析期exit1、HTTP请求0，原153B错误及修正源码完整保留，未从记录中删除；见[原解析失败](R2/V18/actual/PR8937_V8_PROBE006_SYNTAX_FAILURE.json)。
+
+V8单distdir预取011随后达到原预算：fetch返回−9、timed_out=true、记录墙时599.865秒，外层failed/1；原workspace shutdown成功并确认子进程回收。其当时等待的是Protobuf，13件完整原件保留；后继013使用已核对的两个独立distdir，正常预取实际状态另列，没有修改011的活动输入或将失败改名为成功。见[011完整失败](R2/V18/actual/PR8937_BAZEL_DISTDIR011_FAILED_COMPLETE.json)。
+
+HIA刷新工作树已按固定b38恢复4661路径、117639658B，含完整3883个HIA路径，源码身份错配0、tracked/untracked均clean、named refs不变。恢复过程完整346原件（原字节34812452B）已经固定version文件通道取回、逐件length/SHA/Git核对并存Library；一次缺块读取失败及此前网络失败均保留。该状态只表示最终输入准备完成，生成器与新native资格仍须等待最终33后像。见[完整源码交接](R2/V18/actual/PR8937_HIA_FIXED_SOURCE008_HANDOFF.json)及[346原件最终归档回执](R2/V18/custody/PR8937_HIA_FIXED_SOURCE346_COMPLETE_HANDOFF.json)。
+
 Rustfmt完整日志明确列出20个文件；最终原格式过程将覆盖这些文件、Objective后像以及新增Memory源和Worker BUILD，目前该最终过程尚未执行。锁和原20源变化直接触及47份当前HIA合同，加入新Memory输入后直接影响估计为49份，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；实际changed数待生成。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](R2/V18/PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
 
 根代理另已完成两项有完整前后原件的候选修复。Objective时间戳仅将qualification_sources中objective_runtime.rs一行绑定到已发布b38的20472B后像；11个路径中的其他10行、原算法source_authority、历史资格隔离和校验器均不变。原24测试先复现3个错误，更新后24/24通过、exit0、wall1.677873268秒。NDU bridge仅在精确集合中加入已由现有依赖启用的四个模块：joint-action-table-owner、world-model-probabilities、neuron-multimodal-affine和ndu-coefficient-profile。来自实际失败job的460308B Cargo metadata保持原样；原检查失败、新检查通过、缺模块/额外模块/缺owner原生特性三项负控制均仍拒绝，五项结果符合预期。没有重算Cargo图，也没有把这些元数据控制写成Rust编译或HIA执行通过。见[时间戳完整原件](R2/V18/source/PR8937_TIMESTAMP_BINDING001_FULL_ORIGINALS.json.gz)、[NDU完整原件](R2/V18/source/PR8937_NDU_CLOSURE001_FULL_ORIGINALS.json.gz)及[五份失败日志](R2/V18/audit/PR8937_B38_CI_FAILURE_LOGS.json.gz)。它们与剩余已审阅修复的最终提交、独立审阅及实际门状态另列。
@@ -483,7 +536,7 @@ Windows Os33四文件候选已冻结：历史Cell owner退出后再读原文件�
 | 轨迹可识别性 | 覆盖下界、隐藏信息反例、模仿误差界 | 允许的数据接口、共同历史和反馈覆盖 |
 | 可编辑表示 | 读出、两状态HMM/EM实际运行，最新四相CTMC专用EM推导 | 真实 encoder、多模态表示及同预算对照 |
 | 异步合并 | 同 E 步统计可加、旧统计反例、CAS 条件 | 多运营商丢包/延迟/版本变化端到端验证 |
-| Circuit 收敛 | 延迟/公平调度/压缩条件证明 | 真实 Cell 的域与常数、reset/switch 条件 |
+| Circuit 收敛 | 延迟/公平调度/压缩证明；新增块反馈等价条件与有限残差门 | 真实 Cell 的域与常数、reset/switch 条件 |
 | PoUW 统计 | 候选预算、随时检验、流式控制、归零反例及规范化财富新证明 | fresh feedback、去重、费用、采用绑定；新原型资格单列 |
 | PoUW HIA | 37 VM + 37 native + 8 ABI，750比较全过 | fresh反馈、宿主owner及链状态接入 |
 | 组件信用 | 同父相加反例、串行采用规则 | 交互贡献试验、实际合同结算 |

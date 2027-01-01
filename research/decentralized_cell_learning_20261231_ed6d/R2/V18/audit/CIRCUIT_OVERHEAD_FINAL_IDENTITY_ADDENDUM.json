@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.circuit.fixed-overhead.final-review-addendum.v1",
+  "decision": "ACCEPT_FINAL_CONDITIONAL_ALGEBRA",
+  "before": {
+    "bytes": 5490,
+    "sha256": "38b2687b17d99b174e48a80e919dd80118da056fa448c57a9fcc09581b22f717",
+    "git_blob": "951fc041a185a13154883fde72a576902c5cfc16"
+  },
+  "after": {
+    "bytes": 5709,
+    "sha256": "9b74a7f4ac339cde45f64eeffdfd8d4520471b3e1a7796668d96db39717bcf36",
+    "git_blob": "cd42fd67684233cfe32fc8c80c23c24c00ef2e21"
+  },
+  "prior_review_blob": "52a64348066dc542815737df8d2804da9ca1f5bb",
+  "strict_delta": {
+    "kind": "one pure UTF-8 insertion",
+    "offset_utf8_bytes": 407,
+    "inserted_bytes": 219,
+    "text": "旧组织取非空有限个 Cell（\\(m\\ge1\\)）。风险指训练随机性下的函数期望平方误差 \\(\\mathbb E\\|\\widehat f-f\\|_{L^2(P_X)}^2\\)，等价于扣除共同不可约观测噪声后的超额平方风险。",
+    "all_other_bytes_unchanged": true
+  },
+  "review": "新增定义准确补足非空旧组织 m>=1 与训练随机性下期望函数平方误差的风险含义。连续前沿、扩容充要条件、整数31/48到32/48反例、成本与实际采用界限均逐字不变；原完整独审结论适用于此最终身份。",
+  "new_control_or_training_or_native_runs": 0,
+  "old_nine_controls_unchanged": true,
+  "hia_final_refresh_not_started": true
+}

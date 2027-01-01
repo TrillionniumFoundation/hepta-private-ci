@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.hia.source-archive-preservation-status.v1",
+  "source_tree_state": "b38 baseline ready, untouched by archival operations; waiting final33 overlays",
+  "source_handoff_blob": "6123e53318439f78465597efc6b3f203d42d0bf1",
+  "whole_archive": {
+    "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-preservation009/FIXED_SOURCE_ORIGINALS.json.gz",
+    "bytes": 7182802,
+    "sha256": "7098564c568b61b14a69c239a4d9e6d83103a54bc98c57d9ed5b23619a31784e",
+    "computed_git_blob": "fee48748a2c40c3e0ac7fa8f306ff7cdab190b4f",
+    "whole_archive_git_created": false,
+    "whole_archive_library_saved": false,
+    "original_files": 346,
+    "original_bytes": 34812452
+  },
+  "complete_small_exports": {
+    "handoff_library_id": "libfile_fde3_f-68340158874081918dcb8f3f18881de3_8da960a3c0b48191a74898256d846263",
+    "source_manifest_library_id": "libfile_fde3_f-36c345974aa88191936e3fc3e42d8791_8da960a3c0b48191a74898256d846263",
+    "manifest_gzip_git": "13e04e6ce9d1767c876531610f0992085401b229"
+  },
+  "partial_mcp_transfer": {
+    "previous_verified_in_yielded_cell": 64,
+    "total": 160,
+    "local_durable_count": 0,
+    "reason": "Terminated yielded functions cell did not retain its store writes; remote original chunk files remain untouched. No repeat MCP reads issued."
+  },
+  "git_parts": {
+    "wrapper0": {
+      "bytes": 466988,
+      "sha256": "2afb71170b125dcebe604504ef9fed0e92182cb6fa706a705d3b479fd9915a16",
+      "git_blob": "4b05d2c54547e2add4dc3c63b4505f7799993b73"
+    },
+    "decoded0": {
+      "bytes": 350000,
+      "sha256": "d54b5acf901b85a2280d94d0bb1ba408eabf6fdfc2cf267a6f905633c5360b48",
+      "git_blob": "a091d37300c52a4111635487904e1a03b4e983c6"
+    },
+    "full_connector_readback": true,
+    "part001_expected_blob": "506be701827dbe78fb85f4a328bb2ed3d9343caf",
+    "part001_server_readonly_check": "404 NOT_FOUND",
+    "parts_created_and_read_back": 1,
+    "planned_parts": 21,
+    "whole_reconstruction_available_from_git": false
+  },
+  "archive_jobs": {
+    "chunks010": {
+      "job": "1a2d1168fde-5600-786",
+      "exit": 1,
+      "cause": "part000 create succeeded; gh readback HTTP/2 CANCEL. Full part000 later read back by GitHub connector."
+    },
+    "remaining011": {
+      "job": "1a2d119a61e-5600-7a8",
+      "exit": 1,
+      "cause": "part001 POST failed to dial api.github.com:443 with I/O timeout; no response bytes. Original prefix retained; no automatic retry.",
+      "request_blob": "8987faab6a91dcdd91cd44d0e2bfcfca53f8febb"
+    },
+    "identity012": {
+      "job": "1a2d11bb8d2-5600-7cf",
+      "exit": 0,
+      "operation": "read-only git hash-object on original part001 file; no -w"
+    }
+  },
+  "source_or_ref_changed": false,
+  "generator_test_calls": 0,
+  "files": [
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks010/RESULT.json",
+      "bytes": 596,
+      "sha256": "8cc23201fd4cd9963725855bfe902458845b523f993d389b294525598418b607",
+      "git_blob": "cbe5cb1ec239f71e362890fbc6cda87cf1c5812f",
+      "content": "{\n  \"schema\": \"hepta.hia.source-archive-git-chunks.v1\",\n  \"status\": \"failed\",\n  \"source_index_ref_changes\": false,\n  \"generator_test_calls\": 0,\n  \"automatic_retry\": false,\n  \"error_type\": \"RuntimeError\",\n  \"error\": \"FIXED_SOURCE_ORIGINALS.part000.json-readback failed; prefix retained, no retry\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 35, in <module>\\n  File \\\"<string>\\\", line 20, in publish\\n  File \\\"<string>\\\", line 12, in api\\nRuntimeError: FIXED_SOURCE_ORIGINALS.part000.json-readback failed; prefix retained, no retry\\n\",\n  \"wall_ns\": 43800994542\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks010/FIXED_SOURCE_ORIGINALS.part000.json-create.stdout.json",
+      "bytes": 178,
+      "sha256": "2df6859ccc09062d8ade72250bf5763e152bd6c11ca83e7bd3d42cc99cb32dc3",
+      "git_blob": "c008fcc70847d93cded16eb557f6ef39e5d9559c",
+      "content": "{\"sha\":\"4b05d2c54547e2add4dc3c63b4505f7799993b73\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4b05d2c54547e2add4dc3c63b4505f7799993b73\"}"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks010/FIXED_SOURCE_ORIGINALS.part000.json-create.RESULT.json",
+      "bytes": 401,
+      "sha256": "578165a87b3804e0f492ea974e3394c81893bda6fe5b1be1cb6e6cc46b0971e2",
+      "git_blob": "12e9c94e1d80a91b58f366837c643f5e22eef5d9",
+      "content": "{\n  \"exit_code\": 0,\n  \"wall_ns\": 12401524958,\n  \"stdout\": {\n    \"bytes\": 178,\n    \"sha256\": \"2df6859ccc09062d8ade72250bf5763e152bd6c11ca83e7bd3d42cc99cb32dc3\",\n    \"git_blob\": \"c008fcc70847d93cded16eb557f6ef39e5d9559c\"\n  },\n  \"stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"git_blob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\n  }\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks010/FIXED_SOURCE_ORIGINALS.part000.json-readback.RESULT.json",
+      "bytes": 405,
+      "sha256": "94e48727e39df02801279e7cbc9a2b7e3eea2837b58f4f6ad6c35b6c17f82cc9",
+      "git_blob": "873e59ca98ca8a87bf8431ffb867f8862dcc7b17",
+      "content": "{\n  \"exit_code\": 1,\n  \"wall_ns\": 31357563709,\n  \"stdout\": {\n    \"bytes\": 625574,\n    \"sha256\": \"a2c11090c04fc1d743dcc4cba205c5ae400e66aa2ad06b696f9762a093491809\",\n    \"git_blob\": \"1815424c37d7b8b7b47f658d7b21f78646ba018f\"\n  },\n  \"stderr\": {\n    \"bytes\": 54,\n    \"sha256\": \"e07007b39afb8a93beedec3ecc655222f0615a73ed8316a2a1d0c63699cf7441\",\n    \"git_blob\": \"a1f6f3eebbbd318bced3f87301343c4064e3000e\"\n  }\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks010/FIXED_SOURCE_ORIGINALS.part000.json-readback.stderr",
+      "bytes": 54,
+      "sha256": "e07007b39afb8a93beedec3ecc655222f0615a73ed8316a2a1d0c63699cf7441",
+      "git_blob": "a1f6f3eebbbd318bced3f87301343c4064e3000e",
+      "content": "stream error: stream ID 1; CANCEL; received from peer\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks011/RESULT.json",
+      "bytes": 595,
+      "sha256": "b0eb9619126d67c2747784b493c1d20e7456fbcc04e8015aafc06732b9932dd7",
+      "git_blob": "40f61ac0b28fad3f471d5d54c25ec9a6a493a742",
+      "content": "{\n  \"schema\": \"hepta.hia.source-archive-git-remaining.v1\",\n  \"status\": \"failed\",\n  \"source_index_ref_changes\": false,\n  \"generator_test_calls\": 0,\n  \"automatic_retry\": false,\n  \"error_type\": \"RuntimeError\",\n  \"error\": \"FIXED_SOURCE_ORIGINALS.part001.json-create failed; prefix retained, no retry\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 36, in <module>\\n  File \\\"<string>\\\", line 18, in publish\\n  File \\\"<string>\\\", line 12, in api\\nRuntimeError: FIXED_SOURCE_ORIGINALS.part001.json-create failed; prefix retained, no retry\\n\",\n  \"wall_ns\": 30085372250\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks011/FIXED_SOURCE_ORIGINALS.part001.json-create.RESULT.json",
+      "bytes": 401,
+      "sha256": "eeafde3ca64e08339e398e2b32442daa70ff1cc93521dd39e27d062baaa78463",
+      "git_blob": "7ca08c29ff98b0246acbd654f0fc3976514d80ad",
+      "content": "{\n  \"exit_code\": 1,\n  \"wall_ns\": 30038264875,\n  \"stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"git_blob\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\"\n  },\n  \"stderr\": {\n    \"bytes\": 126,\n    \"sha256\": \"a6760c5c614e515f25eac7dcd287387832d9a1f8bc978119774098bd16818515\",\n    \"git_blob\": \"b2c414d14d7cba1780b5984be463ae6fda4c4d97\"\n  }\n}\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks011/FIXED_SOURCE_ORIGINALS.part001.json-create.stderr",
+      "bytes": 126,
+      "sha256": "a6760c5c614e515f25eac7dcd287387832d9a1f8bc978119774098bd16818515",
+      "git_blob": "b2c414d14d7cba1780b5984be463ae6fda4c4d97",
+      "content": "Post \"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs\": dial tcp 140.82.121.5:443: i/o timeout\n"
+    },
+    {
+      "path": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/source-git-chunks011/FIXED_SOURCE_ORIGINALS.part001.json-create.stdout.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content": ""
+    }
+  ]
+}

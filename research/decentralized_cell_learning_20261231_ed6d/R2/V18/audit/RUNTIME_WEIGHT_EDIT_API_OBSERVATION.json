@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.runtime.weight-edit-api-observation.v1",
+  "observed_utc": "2027-01-01 12:17:22 UTC",
+  "source": "Enabled HeptaRuntime MCP tool metadata exposed in this session",
+  "scope": "Interface contracts and stated bounds only; no new model load, tensor patch, restore, forward, HIA candidate or adoption call was made for this observation",
+  "tools": [
+    {
+      "name": "h_rea_inspect_model",
+      "formats": [
+        "GGUF",
+        "safetensors"
+      ],
+      "operation": "Bounded native metadata/tensor-directory inspection",
+      "page_limit": 256,
+      "default_identity": "header",
+      "optional_full_file_sha256": true,
+      "header_is_not_payload_identity": true
+    },
+    {
+      "name": "h_weight_artifact_patch",
+      "format": "safetensors",
+      "tensor_dtypes": [
+        "F32",
+        "F16",
+        "BF16"
+      ],
+      "one_tensor_per_request": true,
+      "minimum_edits": 1,
+      "maximum_edits": 1024,
+      "maximum_source_bytes": 2147483648,
+      "requires_complete_source_sha256": true,
+      "requires_exact_prior_element_bytes": true,
+      "replacement_semantics": "Exact little-endian element bytes; no rounding",
+      "publishes": "Separate candidate and reverse-patch manifest",
+      "source_overwritten": false,
+      "inference_training_or_activation": false
+    },
+    {
+      "name": "h_weight_artifact_restore",
+      "input": "Exact verified private artifact ID",
+      "result": "New restored artifact whose full SHA256 matches the parent",
+      "source_or_candidate_overwritten": false,
+      "production_activation": false
+    },
+    {
+      "name": "h_weight_linear_forward",
+      "operation": "Single F32 Linear layer; explicit optional bias; finite F32 sequential accumulation in Rust",
+      "maximum_rows": 64,
+      "maximum_dimensions": 4096,
+      "maximum_weights": 1048576,
+      "maximum_multiply_add_pairs": 16777216,
+      "arbitrary_model_graph": false,
+      "training": false
+    },
+    {
+      "name": "h_hia_candidate",
+      "operation": "Isolated source import or exact-base structured Core patch",
+      "success_means": "Admission; whole resulting Core is rechecked",
+      "equivalence_or_execution_or_adoption_implied": false
+    },
+    {
+      "name": "h_hia_adopt",
+      "operation": "Conditional adoption of retained program candidate",
+      "requires": [
+        "Server-held evaluation and verification evidence",
+        "Declared acceptance criteria",
+        "Current execution authorization",
+        "Exact expected generation and epoch"
+      ],
+      "digest_or_client_assertion_is_authority": false,
+      "existing_inflight_leases": "Valid until retirement"
+    }
+  ],
+  "engineering_implications": [
+    "Weight artifact edit primitives exist at the connected API surface, but automatic full-model learning and production consumption are separate obligations.",
+    "GGUF inspection is not a promise of GGUF weight patch support.",
+    "Single-layer forward is not an arbitrary encoder/transformer/cell-graph evaluator.",
+    "Full-file identity checks and separate artifact publication belong in edit cost accounting.",
+    "Any proposed chunked/delta weight storage or live model adoption requires its own source implementation and functional qualification."
+  ],
+  "new_scientific_or_project_execution": 0
+}
