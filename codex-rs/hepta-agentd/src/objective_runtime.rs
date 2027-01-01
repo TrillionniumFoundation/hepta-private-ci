@@ -218,13 +218,13 @@ impl ObjectiveRuntimeHost {
                         if let Some(owner) = agentd.objective_input_owner.get()
                             && let Err(error) = owner.observe_canonical_handoff(
                                 agentd.identity(),
-                                &record,
-                                &published.publication,
+                                &publication.record,
+                                &publication.published.publication,
                                 &admission,
                             )
                         {
                             tracing::warn!(
-                                run_id = %record.snapshot.run_id, %error,
+                                run_id = %publication.record.snapshot.run_id, %error,
                                 "optional canonical handoff observation refused"
                             );
                         }
