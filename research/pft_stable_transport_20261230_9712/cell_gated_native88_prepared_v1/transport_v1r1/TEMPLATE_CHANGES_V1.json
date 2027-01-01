@@ -1,0 +1,103 @@
+{
+  "schema": "pft.cell.gated-native88.transport-delta.v1",
+  "base_template_blob": "5a16735c0bde52dbafacb5a176f5839ed958b559",
+  "base_transport_tree": "96e8ea93134d3d80b22d622a6558b1a753e6dde8",
+  "base_scope": "Previously accepted ordinary native88 public transport",
+  "replacements": [
+    {
+      "before": "\"\"\"Native88 public transport, fixed science bytes.\"\"\"",
+      "after": "\"\"\"Frozen Cell gated-native88 public transport; one fixed scientific child.\"\"\""
+    },
+    {
+      "before": "TASK = \"pft971240_joint76_native88_v1\"",
+      "after": "TASK = \"pft971240_cell_gated_native88_v1\""
+    },
+    {
+      "before": "REQUEST_ID = \"pft971240-joint76-native88-colab-v1\"",
+      "after": "REQUEST_ID = \"pft971240-cell-gated-native88-colab-v1\""
+    },
+    {
+      "before": "FREEZE_SHA = \"d3ae179f84a937f5254d9ac7fcb1c630294ca61269b886b199421af687cd87d5\"",
+      "after": "FREEZE_SHA = \"8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0\""
+    },
+    {
+      "before": "GITHUB = \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/\"\nRESEARCH = \"research/pft_stable_transport_20261230_9712/\"\nCANDIDATE_COMMIT = \"0295efb277e2b5b60dadb02b733cfebc15f9f3ee\"\nROOTS = (\n GITHUB + CANDIDATE_COMMIT + \"/\" + RESEARCH + \"pythia_kl_capsule_preparation_v1/\",\n GITHUB + \"cd22ed74ebb6943f146a3e62225a9d8e825d9a96/\" + RESEARCH + \"kl_actual_compare_v1/\",\n GITHUB + \"5bc7574808480b593d7b2584a34b828c21eee427/\" + RESEARCH + \"joint_schur_actual_v1/stored_f32_actual_v1r1/actual_local_v1/\",\n GITHUB + CANDIDATE_COMMIT + \"/\" + RESEARCH + \"v8_householder_candidate_v1/actual_v1/\")\nURLS = {name: ROOTS[index] + tail for name, index, tail in (\n (\"capsule_metadata\",0,\"CAPSULE.json\"),(\"capsule_data\",0,\"CAPSULE_DATA.bin\"),\n (\"old_results\",1,\"RESULTS.json\"),(\"old_operator\",1,\"OPERATOR_RESULT.json\"),\n (\"storage_receipt\",2,\"child/STORAGE_RECEIPT.json\"),(\"storage_outer\",2,\"OUTER_RECEIPT.json\"),\n (\"candidate_rows\",3,\"HOUSEHOLDER_ROWS_F32_LE.private.bin\"))}\nURLS[\"parent_new32_npz\"] = \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/a732f142957284c691ca03f1a6ee24aef2d876a9/research/pft_stable_transport_20261230_9712/joint76_native_public_inputs_v1/PARENT_NEW32.npz\"\nURLS[\"model\"] = \"https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors\"\n",
+      "after": "URLS = {\n    \"gate_body\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/cell_gated_parameter_field_v1/actual_v1/CELL_FIELD_BODY_V1.bin\",\n    \"native88_results\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/JOINT_NATIVE_RESULTS.json\",\n    \"retention64_results\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/RETENTION64_RESULTS.json\",\n    \"retention64_inputs\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/RETENTION_INPUTS.json\",\n    \"teacher_gold\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/KL_TEACHER.npz\",\n    \"free_gold\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/KL_FREE.npz\",\n    \"parent_a\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/parent_a/PARENT_NEW32.npz\",\n    \"parent_b\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/parent_b/PARENT_NEW32.npz\",\n    \"candidate_a\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/candidate_a/KL_NEW32.npz\",\n    \"candidate_b\": \"https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/candidate_b/KL_NEW32.npz\",\n    \"model\": \"https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors\"\n}\n"
+    },
+    {
+      "before": "ORDER = (\"capsule_metadata\", \"capsule_data\", \"old_results\", \"old_operator\",\n         \"parent_new32_npz\", \"candidate_rows\", \"storage_receipt\", \"storage_outer\", \"model\")",
+      "after": "ORDER = (\"gate_body\", \"native88_results\", \"retention64_results\", \"retention64_inputs\", \"teacher_gold\", \"free_gold\", \"parent_a\", \"parent_b\", \"candidate_a\", \"candidate_b\", \"model\")"
+    },
+    {
+      "before": "json.dumps(value, sort_keys=True, indent=2, allow_nan=False)",
+      "after": "json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False)"
+    },
+    {
+      "before": "require(len(PAYLOAD) == 222317",
+      "after": "require(len(PAYLOAD) == 193624"
+    },
+    {
+      "before": "require(len(entries) == 21 and len({x.filename for x in entries}) == 21",
+      "after": "require(len(entries) == 16 and len({x.filename for x in entries}) == 16"
+    },
+    {
+      "before": "{\"bytes\": 2989, \"sha256\": FREEZE_SHA}",
+      "after": "{\"bytes\": 2276, \"sha256\": FREEZE_SHA}",
+      "occurrences": 2
+    },
+    {
+      "before": "freeze[\"schema\"] == \"pft.joint76.native-source-freeze.v1\"",
+      "after": "freeze[\"schema\"] == \"pft.cell.gated-native88.source-freeze.v1\""
+    },
+    {
+      "before": "len(freeze[\"files\"]) == 20",
+      "after": "len(freeze[\"files\"]) == 15"
+    },
+    {
+      "before": "sum(x.file_size for x in entries) == 175203",
+      "after": "sum(x.file_size for x in entries) == 152853"
+    },
+    {
+      "before": "\"User-Agent\": \"HeptaRuntime-joint76-native88-v1\"",
+      "after": "\"User-Agent\": \"HeptaRuntime-cell-gated-native88-v1\""
+    },
+    {
+      "before": "allowed[\"OUTER_RECEIPT.json\"] = 65536",
+      "after": "allowed[\"OUTER_RECEIPT.json\"] = 131072"
+    },
+    {
+      "before": "\"schema\": \"pft.joint76.native88-colab-transport.v1\"",
+      "after": "\"schema\": \"pft.cell.gated-native88.colab-transport.v1\""
+    },
+    {
+      "before": "\"old_unknown_fetch\": \"unchanged; acquisition here belongs only to native88\"",
+      "after": "\"old_unknown_fetch\": \"unchanged; this acquisition belongs only to the new gated-native88 request\""
+    },
+    {
+      "before": "sum(v[\"body_bytes_returned\"] for v in result[\"assets\"].values()) == 35276036",
+      "after": "sum(v[\"body_bytes_returned\"] for v in result[\"assets\"].values()) == 59645120"
+    },
+    {
+      "before": "\"schema\": \"pft.joint76.native-input-paths.v1\"",
+      "after": "\"schema\": \"pft.cell.gated-native88.input-paths.v1\""
+    },
+    {
+      "before": "\"native88_frozen_outer\", source / \"joint_native_outer.py\"",
+      "after": "\"gated_native88_frozen_outer\", source / \"gated_native_outer.py\""
+    },
+    {
+      "before": "str(source / \"joint_native_outer.py\"), \"--inputs\"",
+      "after": "str(source / \"gated_native_outer.py\"), \"--inputs\""
+    },
+    {
+      "before": "raw = read_file(actual / \"OUTER_RECEIPT.json\", 65536",
+      "after": "raw = read_file(actual / \"OUTER_RECEIPT.json\", 131072"
+    },
+    {
+      "before": "\"parent_cost_before_final_receipt\", \"observed_wait4_usage\", \"child_reported\")",
+      "after": "\"parent_cost_before_final_receipt\", \"observed_wait4_usage\", \"child_reported\",\n                        \"inventory_complete\", \"retention_incomplete\")"
+    }
+  ],
+  "science_tree": "42a2f8bc277c7f7ce74e346c7b389720867f2db3",
+  "science_files_changed_by_transport": 0
+}

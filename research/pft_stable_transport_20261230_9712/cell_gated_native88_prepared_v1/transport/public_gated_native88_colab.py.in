@@ -1,0 +1,468 @@
+"""Frozen Cell gated-native88 public transport; one fixed scientific child."""
+import os
+import sys
+if not (sys.flags.isolated == 1 and sys.dont_write_bytecode):
+    os.execv(sys.executable, [sys.executable, "-I", "-B", os.path.abspath(__file__)])
+
+import base64
+import hashlib
+import importlib.metadata
+import importlib.util
+import io
+import json
+from pathlib import Path
+import platform
+import resource
+import signal
+import ssl
+import stat
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+TASK = "pft971240_cell_gated_native88_v1"
+REQUEST_ID = "pft971240-cell-gated-native88-colab-v1"
+PROFILE = "public-ml-600s-work1g-art32m-v1"
+PROFILE_SHA = "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+FREEZE_SHA = "8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0"
+ZIP_PIN = __ZIP_PIN__
+URLS = {
+    "gate_body": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/cell_gated_parameter_field_v1/actual_v1/CELL_FIELD_BODY_V1.bin",
+    "native88_results": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/JOINT_NATIVE_RESULTS.json",
+    "retention64_results": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/RETENTION64_RESULTS.json",
+    "retention64_inputs": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/RETENTION_INPUTS.json",
+    "teacher_gold": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/KL_TEACHER.npz",
+    "free_gold": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/KL_FREE.npz",
+    "parent_a": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/parent_a/PARENT_NEW32.npz",
+    "parent_b": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/parent_b/PARENT_NEW32.npz",
+    "candidate_a": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/candidate_a/KL_NEW32.npz",
+    "candidate_b": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/candidate_b/KL_NEW32.npz",
+    "model": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors"
+}
+PAYLOAD = "__SOURCE_ZIP_BASE85__"
+BLOCK, PREP_SECONDS, PACK_SECONDS = 1 << 20, 30, 10
+ARCHIVE_CAP, RECEIPT_CAP = 26 << 20, 524288
+ORDER = ("gate_body", "native88_results", "retention64_results", "retention64_inputs", "teacher_gold", "free_gold", "parent_a", "parent_b", "candidate_a", "candidate_b", "model")
+
+def require(ok, code):
+    if not ok:
+        raise ValueError(code)
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+
+def parse(raw):
+    def pairs(items):
+        out = {}
+        for k, v in items:
+            require(type(k) is str and k not in out, "DUPLICATE_JSON_KEY")
+            out[k] = v
+        return out
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: require(False, "NONFINITE_JSON"))
+
+def bump(record, key, n=1):
+    record[key] = record.get(key, 0) + n
+
+def kind(value):
+    return type(value).__name__.encode("ascii", "backslashreplace").decode("ascii")[:80]
+
+def safe_error(error, stage):
+    reason = getattr(error, "reason", None)
+    code = str(error) if type(error) in (ValueError, TimeoutError) else None
+    number = getattr(reason, "errno", getattr(error, "errno", None))
+    status = error.code if isinstance(error, urllib.error.HTTPError) else None
+    return {"stage": stage, "type": kind(error),
+            "code": code if code is not None and code.isascii() and code.replace("_", "").isalnum() and len(code) < 120 else None,
+            "http_status": status if type(status) is int and 100 <= status <= 599 else None,
+            "reason_type": kind(reason) if reason is not None else None,
+            "errno": number if type(number) is int and -(1 << 31) <= number < (1 << 31) else None,
+            "raw_exception_text_omitted": True}
+
+def read_file(path, cap, record):
+    bump(record, "opens_attempted")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    bump(record, "opens_returned")
+    try:
+        a = os.fstat(fd)
+        require(stat.S_ISREG(a.st_mode) and a.st_size <= cap, "READ_TYPE_SIZE")
+        bump(record, "reads_attempted")
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            raw = stream.read(cap + 1)
+            bump(record, "reads_returned")
+            bump(record, "bytes_returned", len(raw))
+        b = os.fstat(fd)
+        same = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
+        require(same(a) == same(b) and len(raw) == b.st_size <= cap, "READ_STABILITY")
+        bump(record, "reads_validated")
+        return raw
+    finally:
+        bump(record, "closes_attempted")
+        os.close(fd)
+        bump(record, "closes_returned")
+
+def write_file(path, raw, cap, record):
+    require(len(raw) <= cap, "WRITE_CAP")
+    bump(record, "writes_attempted")
+    with Path(path).open("xb") as stream:
+        n = stream.write(raw)
+        bump(record, "writes_returned")
+        bump(record, "bytes_reported_written", n)
+        require(n == len(raw), "WRITE_SHORT")
+        stream.flush()
+        os.fsync(stream.fileno())
+    bump(record, "writes_completed")
+    return identity(raw)
+
+def constrain():
+    values = ((resource.RLIMIT_CPU, 500, 510), (resource.RLIMIT_AS, 8 << 30, 8 << 30),
+              (resource.RLIMIT_FSIZE, 32 << 20, 32 << 20), (resource.RLIMIT_CORE, 0, 0),
+              (resource.RLIMIT_NOFILE, 128, 128))
+    observed = {}
+    for kind, soft, hard in values:
+        a, b = resource.getrlimit(kind)
+        hard = hard if b == resource.RLIM_INFINITY else min(hard, b)
+        soft = soft if a == resource.RLIM_INFINITY else min(soft, a)
+        resource.setrlimit(kind, (min(soft, hard), hard))
+        observed[str(kind)] = list(resource.getrlimit(kind))
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    if os.nice(0) < 15:
+        os.nice(15 - os.nice(0))
+    require(len(os.sched_getaffinity(0)) == 1 and os.nice(0) >= 15, "AFFINITY_NICE")
+    return {"rlimits": observed, "affinity": sorted(os.sched_getaffinity(0)), "nice": os.nice(0),
+            "AS_is_not_RSS_limit": True}
+
+def unpack_source(source, record):
+    bump(record, "base85_decodes_attempted")
+    require(len(PAYLOAD) == 193624 and PAYLOAD.isascii(), "SOURCE_ENCODING")
+    raw = base64.b85decode(PAYLOAD)
+    bump(record, "base85_decodes_returned")
+    require(identity(raw) == ZIP_PIN, "SOURCE_ZIP_IDENTITY")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        require(len(entries) == 16 and len({x.filename for x in entries}) == 16, "SOURCE_ROSTER")
+        freeze_raw = archive.read("SOURCE_FREEZE_V1.json")
+        require(identity(freeze_raw) == {"bytes": 2276, "sha256": FREEZE_SHA}, "SOURCE_FREEZE_IDENTITY")
+        freeze = parse(freeze_raw)
+        require(set(freeze) == {"schema", "files"} and
+                freeze["schema"] == "pft.cell.gated-native88.source-freeze.v1" and
+                len(freeze["files"]) == 15, "SOURCE_FREEZE_SCHEMA")
+        pins = dict(freeze["files"])
+        pins["SOURCE_FREEZE_V1.json"] = {"bytes": 2276, "sha256": FREEZE_SHA}
+        require({x.filename for x in entries} == set(pins), "SOURCE_FULL_ROSTER")
+        require(sum(x.file_size for x in entries) == 152853, "SOURCE_RAW_BYTES")
+        for entry in entries:
+            p = Path(entry.filename)
+            require(not p.is_absolute() and str(p) == entry.filename and ".." not in p.parts and
+                    "\\" not in entry.filename and not entry.extra and not entry.comment and
+                    entry.compress_type == zipfile.ZIP_STORED and entry.flag_bits == 0 and
+                    stat.S_ISREG(entry.external_attr >> 16) and
+                    entry.file_size == entry.compress_size == pins[entry.filename]["bytes"], "SOURCE_MEMBER")
+            bump(record, "source_members_attempted")
+            content = archive.read(entry)
+            bump(record, "source_members_returned")
+            bump(record, "source_member_bytes_returned", len(content))
+            require(identity(content) == pins[entry.filename], "SOURCE_MEMBER_IDENTITY")
+            target = source / p
+            target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            write_file(target, content, 1048576, record)
+            bump(record, "source_members_validated")
+    return freeze, raw
+
+class ManualRedirects(urllib.request.HTTPRedirectHandler):
+    def http_error_302(self, request, response, code, message, headers):
+        raise urllib.error.HTTPError(request.full_url, code, "MANUAL_REDIRECT", headers, response)
+    http_error_301 = http_error_303 = http_error_307 = http_error_308 = http_error_302
+
+def allowed(url, model):
+    p = urllib.parse.urlsplit(url)
+    h = p.hostname or ""
+    require(p.scheme == "https" and p.port in (None, 443) and p.username is None and
+            p.password is None and not p.fragment and h.isascii() and len(h) <= 253, "HTTPS_ONLY")
+    if model:
+        require(h in ("huggingface.co", "hf.co") or h.endswith(".huggingface.co") or h.endswith(".hf.co"),
+                "HF_REDIRECT_HOST")
+    else:
+        require(h == "raw.githubusercontent.com" and not p.query, "FIXED_GITHUB_ORIGIN")
+    return p
+
+def fetch_one(opener, target, name, pin, record, deadline):
+    begin, cpu = time.monotonic(), time.process_time()
+    digest = hashlib.sha256()
+    record.update(status="attempted", expected=pin, canonical_url=URLS[name], redirects=[],
+                  acquisition_attempted=1, acquisition_returned=0, acquisition_verified=0)
+    response = None
+    try:
+        url = URLS[name]
+        for n in range(5):
+            require(time.monotonic() < deadline, "PREPARATION_DEADLINE")
+            allowed(url, name == "model")
+            request = urllib.request.Request(url, method="GET", headers={"Accept": "application/octet-stream",
+                "Accept-Encoding": "identity", "User-Agent": "HeptaRuntime-cell-gated-native88-v1"})
+            bump(record, "http_open_attempted")
+            try:
+                response = opener.open(request, timeout=min(10.0, max(0.01, deadline - time.monotonic())))
+            except urllib.error.HTTPError as error:
+                try:
+                    record["last_http_status"] = error.code
+                    require(name == "model" and n < 4 and error.code in (301, 302, 303, 307, 308),
+                            "HTTP_STATUS_OR_REDIRECT")
+                    locations = error.headers.get_all("Location", [])
+                    require(len(locations) == 1 and 0 < len(locations[0]) <= 4096, "REDIRECT_LOCATION")
+                    url = urllib.parse.urljoin(url, locations[0])
+                    p = allowed(url, True)
+                    record["redirects"].append({"status": error.code, "host": p.hostname,
+                        "path_sha256": hashlib.sha256(p.path.encode()).hexdigest(), "query_recorded": False})
+                finally:
+                    error.close()
+            else:
+                bump(record, "http_open_returned")
+                break
+        require(response is not None, "HTTP_OPEN_NO_RESPONSE")
+        with response:
+            record["last_http_status"] = response.status
+            record["final_host"] = allowed(response.geturl(), name == "model").hostname
+            require(response.status == 200 and
+                    response.headers.get("Content-Encoding", "identity").lower() == "identity", "HTTP_RESPONSE")
+            lengths = response.headers.get_all("Content-Length", [])
+            require(not lengths or (len(lengths) == 1 and lengths[0].isdecimal() and
+                    int(lengths[0]) == pin["bytes"]), "HTTP_LENGTH")
+            bump(record, "writes_attempted")
+            with target.open("xb") as stream:
+                while True:
+                    require(time.monotonic() < deadline, "PREPARATION_DEADLINE")
+                    count = record.get("body_bytes_returned", 0)
+                    bump(record, "body_reads_attempted")
+                    block = response.read(min(BLOCK, pin["bytes"] - count + 1))
+                    bump(record, "body_reads_returned")
+                    bump(record, "body_bytes_returned", len(block))
+                    require(record["body_bytes_returned"] <= pin["bytes"], "ASSET_BYTE_CAP")
+                    if not block:
+                        break
+                    bump(record, "buffer_writes_attempted")
+                    n = stream.write(block)
+                    bump(record, "buffer_writes_returned")
+                    bump(record, "bytes_reported_written", n)
+                    digest.update(block[:n])
+                    require(n == len(block), "ASSET_SHORT_WRITE")
+                stream.flush()
+                os.fsync(stream.fileno())
+            bump(record, "writes_completed")
+        require(record["body_bytes_returned"] == pin["bytes"] and digest.hexdigest() == pin["sha256"],
+                "ASSET_FULL_IDENTITY")
+        raw = read_file(target, pin["bytes"], record)
+        bump(record, "full_rehash_attempted")
+        observed = identity(raw)
+        bump(record, "full_rehash_returned")
+        require(observed == pin and time.monotonic() < deadline, "ASSET_REHASH_OR_DEADLINE")
+        record.update(observed_identity=observed, acquisition_verified=1, status="completed_verified")
+    except BaseException as error:
+        record["status"] = "failed"
+        record["error"] = safe_error(error, "fetch")
+        raise
+    finally:
+        record["completed_write_prefix_sha256"] = digest.hexdigest()
+        record["wall_seconds"] = time.monotonic() - begin
+        record["cpu_seconds"] = time.process_time() - cpu
+
+def pack_owned(task, source, actual, native, record):
+    files = {"PREPARATION.json": task / "PREPARATION.json",
+             "INPUT_PATHS.json": task / "INPUT_PATHS.json",
+             "SOURCE_ARCHIVE.zip": task / "SOURCE_ARCHIVE.zip"}
+    limits = {"PREPARATION.json": 65536, "INPUT_PATHS.json": 8192, "SOURCE_ARCHIVE.zip": 262144}
+    if actual.is_dir():
+        allowed = dict(native.LIMITS) if native is not None else {}
+        allowed["OUTER_RECEIPT.json"] = 131072
+        for rel, cap in allowed.items():
+            files["native/" + rel], limits["native/" + rel] = actual / rel, cap
+    present, total = [], 0
+    for name, path in sorted(files.items()):
+        try:
+            s = path.lstat()
+        except FileNotFoundError:
+            continue
+        require(stat.S_ISREG(s.st_mode) and 0 <= s.st_size <= limits[name], "ARCHIVE_INPUT_TYPE_SIZE")
+        total += s.st_size
+        present.append((name, path, s.st_size))
+    require(len(present) <= 20 and total + 8192 <= ARCHIVE_CAP, "ARCHIVE_TOTAL_CAP")
+    path = task / "RESULTS_ARCHIVE.zip"
+    record["archive_entries"] = {}
+    with zipfile.ZipFile(path, "x", compression=zipfile.ZIP_STORED, allowZip64=False) as archive:
+        for name, source_path, size in present:
+            raw = read_file(source_path, size, record["io"])
+            item = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            item.create_system, item.external_attr = 3, (stat.S_IFREG | 0o600) << 16
+            item.compress_type = zipfile.ZIP_STORED
+            bump(record["io"], "archive_entries_attempted")
+            archive.writestr(item, raw)
+            bump(record["io"], "archive_entries_returned")
+            record["archive_entries"][name] = identity(raw)
+    raw = read_file(path, ARCHIVE_CAP, record["io"])
+    record["results_archive_identity"] = identity(raw)
+    record["archive_input_bytes"] = total
+    record["archive_completed"] = True
+
+def main():
+    start, cpu = time.monotonic(), time.process_time()
+    task = Path.cwd().resolve() / TASK
+    source, cache, actual = task / "source", task / "assets", task / "native"
+    own, native, before, manifest_pin = False, None, None, None
+    result = {"schema": "pft.cell.gated-native88.colab-transport.v1", "request_id": REQUEST_ID,
+        "status": "entered", "completed": False, "preparation_completed": False, "scientific_completed": False,
+        "scientific_gates_passed": None, "errors": [], "io": {}, "assets": {},
+        "source_archive": ZIP_PIN, "original_source_freeze_sha256": FREEZE_SHA,
+        "automatic_retry": False, "range_or_resume": False, "package_installations": 0,
+        "native_main_entered": 0, "native_main_returned": 0, "native_return_code": None,
+        "terminal_unknown": False, "archive_completed": False,
+        "normal_profile": PROFILE, "normal_profile_contract_sha256": PROFILE_SHA,
+        "old_unknown_fetch": "unchanged; this acquisition belongs only to the new gated-native88 request",
+        "physical_network_bytes_including_headers_tls_dns": None,
+        "provider_service_cpu_rss_and_monetary_cost": None,
+        "model_bytes_in_results_archive": False}
+    def deadline(_signum, _frame):
+        raise TimeoutError("TRANSPORT_PHASE_DEADLINE")
+    os.umask(0o077)
+    signal.signal(signal.SIGALRM, deadline)
+    signal.alarm(PREP_SECONDS)
+    try:
+        require(sys.platform.startswith("linux") and sys.flags.isolated == 1 and
+                sys.dont_write_bytecode and sys.byteorder == "little", "TRANSPORT_PLATFORM")
+        result["limits"] = constrain()
+        before = identity(read_file(Path(__file__).resolve(), 262144, result["io"]))
+        result["entry_before"] = before
+        task.mkdir(mode=0o700, parents=False, exist_ok=False)
+        own = True
+        source.mkdir(mode=0o700)
+        cache.mkdir(mode=0o700)
+        freeze, payload = unpack_source(source, result["io"])
+        write_file(task / "SOURCE_ARCHIVE.zip", payload, 262144, result["io"])
+        lock = parse(read_file(source / "reuse/data/SOFTWARE_LOCK.json", 8192, result["io"]))
+        observed = {"python": platform.python_version(), "machine": platform.machine(),
+                    "packages": {}}
+        result["metadata_environment"] = observed
+        for name in sorted(lock["packages"]):
+            bump(result["io"], "package_metadata_attempted")
+            version = importlib.metadata.version(name)
+            bump(result["io"], "package_metadata_returned")
+            result["metadata_value_admission"] = {"package": name, "type": kind(version),
+                "characters": len(version) if type(version) is str else None, "accepted": False}
+            require(type(version) is str and len(version) <= 128 and version.isascii(), "METADATA_VALUE_BOUND")
+            result["metadata_value_admission"]["accepted"] = True
+            observed["packages"][name] = version
+        require(observed == {key: lock[key] for key in ("python", "machine", "packages")},
+                "FROZEN_SOFTWARE_METADATA")
+        require(not any(name in sys.modules for name in ("numpy", "torch", "transformers", "safetensors")),
+                "NO_NUMERIC_IMPORT_IN_TRANSPORT")
+        protocol = parse(read_file(source / "PROTOCOL_V1.json", 65536, result["io"]))
+        require(set(protocol["inputs"]) == set(URLS) == set(ORDER), "FIXED_ASSET_ROSTER")
+        opener = urllib.request.build_opener(ManualRedirects(),
+            urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+        for name in ORDER:
+            record = {}
+            result["assets"][name] = record
+            fetch_one(opener, cache / name, name, protocol["inputs"][name], record, start + PREP_SECONDS)
+            bump(record, "acquisition_returned")
+        require(sum(v["body_bytes_returned"] for v in result["assets"].values()) == 59645120,
+                "TOTAL_FIXED_ASSET_BYTES")
+        manifest = {"schema": "pft.cell.gated-native88.input-paths.v1",
+                    "paths": {name: str(cache / name) for name in sorted(ORDER)}}
+        manifest_pin = write_file(task / "INPUT_PATHS.json", encoded(manifest), 8192, result["io"])
+        result["input_manifest_identity"] = manifest_pin
+        result["preparation_cost"] = {"wall_seconds": time.monotonic() - start,
+            "cpu_seconds": time.process_time() - cpu,
+            "scope": "same process; nested in native parent self CPU and transport self CPU"}
+        require(time.monotonic() < start + PREP_SECONDS, "PREPARATION_FINAL_DEADLINE")
+        result["preparation_completed"] = True
+        write_file(task / "PREPARATION.json", encoded(result), 65536, result["io"])
+        spec = importlib.util.spec_from_file_location("gated_native88_frozen_outer", source / "gated_native_outer.py")
+        native = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(native)
+        sys.argv = [str(source / "gated_native_outer.py"), "--inputs", str(task / "INPUT_PATHS.json"),
+            "--inputs-sha256", manifest_pin["sha256"], "--freeze-sha256", FREEZE_SHA, "--out", str(actual)]
+        require(time.monotonic() < start + PREP_SECONDS, "PREPARATION_IMPORT_DEADLINE")
+        signal.alarm(0)
+        result["native_main_entered"] = 1
+        native_start = time.monotonic()
+        result["native_return_code"] = native.main()
+        result["native_main_returned"] = 1
+        result["native_call_wall_seconds"] = time.monotonic() - native_start
+    except BaseException as error:
+        result["errors"].append(safe_error(error, "preparation_or_native"))
+        if result["native_main_entered"] and not result["native_main_returned"]:
+            result["terminal_unknown"] = True
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, deadline)
+        signal.alarm(PACK_SECONDS)
+        try:
+            if own:
+                if not (task / "PREPARATION.json").exists():
+                    write_file(task / "PREPARATION.json", encoded(result), 65536, result["io"])
+                if (actual / "OUTER_RECEIPT.json").exists():
+                    raw = read_file(actual / "OUTER_RECEIPT.json", 131072, result["io"])
+                    receipt = parse(raw)
+                    require(encoded(receipt) == raw, "CANONICAL_NATIVE_RECEIPT")
+                    result["native_receipt_identity"] = identity(raw)
+                    result["native_terminal"] = {k: receipt.get(k) for k in (
+                        "status", "completed", "scientific_completed", "scientific_gates_passed",
+                        "child_start_attempted", "child_handle_returned", "child_terminal_received",
+                        "child_exit_code", "terminal_unknown", "complete_child_cost_available",
+                        "whole_child_tree_cpu_seconds", "waited_process_peak_rss_kib",
+                        "parent_cost_before_final_receipt", "observed_wait4_usage", "child_reported",
+                        "inventory_complete", "retention_incomplete")}
+                    result["terminal_unknown"] = result["terminal_unknown"] or receipt.get("terminal_unknown") is True
+                    require(receipt.get("source_freeze_sha256") == FREEZE_SHA and
+                            receipt.get("input_manifest_identity") == manifest_pin, "NATIVE_RECEIPT_BINDING")
+                    result["scientific_completed"] = receipt.get("completed") is True
+                    result["scientific_gates_passed"] = receipt.get("scientific_gates_passed")
+                if before is not None:
+                    result["entry_after"] = identity(read_file(Path(__file__).resolve(), 262144, result["io"]))
+                    require(result["entry_after"] == before, "TRANSPORT_SOURCE_AFTER")
+                pack_owned(task, source, actual, native, result)
+                result["archive_cost_scope"] = "native originals/logs, source ZIP, preparation; fetched assets excluded"
+                require(time.monotonic() - start < 595, "FINAL_PROVIDER_BUDGET_MARGIN")
+        except BaseException as error:
+            result["errors"].append(safe_error(error, "publication"))
+        finally:
+            signal.alarm(0)
+        result["completed"] = (not result["errors"] and result["preparation_completed"] is True and
+            result["native_main_returned"] == 1 and result["native_return_code"] == 0 and
+            result["scientific_completed"] and result["archive_completed"] and not result["terminal_unknown"])
+        result["status"] = ("completed" if result["completed"] else
+            "terminal_unknown" if result["terminal_unknown"] else "failed")
+        usage = resource.getrusage(resource.RUSAGE_SELF)
+        result["transport_self_cost_before_final_receipt"] = {"wall_seconds": time.monotonic() - start,
+            "cpu_user_seconds": usage.ru_utime, "cpu_system_seconds": usage.ru_stime,
+            "peak_rss_kib": usage.ru_maxrss,
+            "scope": "self through packing; child/final receipt/provider excluded"}
+        result["accounting_note"] = ("Self-phase costs overlap; only wait4 child is disjoint. Body bytes exclude wire overhead. "
+            "Final receipt I/O/serialization is excluded.")
+        # All admitted foreign fields are bounded; see the static output ledger.
+        def final_bytes():
+            raw = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+            require(len(raw) <= RECEIPT_CAP, "FINAL_RECEIPT_CAP")
+            return raw
+        raw = final_bytes()
+        try:
+            if own:
+                write_file(task / "OPERATOR_RESULT.json", raw, RECEIPT_CAP, {})
+        except BaseException as error:
+            result["errors"].append(safe_error(error, "operator_file_write"))
+            result.update(completed=False, status="failed_receipt_publication",
+                          operator_artifact_may_be_partial_or_outdated=True)
+            raw = final_bytes()
+        # A failed artifact write must not suppress the independent complete stdout attempt.
+        try:
+            sys.stdout.write(raw.decode())
+            sys.stdout.flush()
+        except BaseException:
+            return 1
+    return 0 if result["completed"] else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

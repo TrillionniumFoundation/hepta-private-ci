@@ -92,3 +92,11 @@ main推进到99041e08440d9952b81fee198cb62eea6642189c。Root全文复核cell_hea
 原H通道故障记录仍保留，随后正常通道恢复并完成本轮新64；故障时的UNKNOWN没有被改写成科学失败。Physical4原Colab准备未执行，本地R1只调整解释器门与四输入获取方式，原数学核心不变。旧322未知请求仍沿其原状态留存，不重启。
 
 所有新源码、推导、正负结果、失败提取与独立复核按实际证据分批推Git。没有定时续研任务，没有用挂起长实验替代研究，也没有宣称系统全部blocker或连续二十小时已完成。
+
+## 最新推进：真实门控实验的运输 R1 已准入
+
+真实 gated-native88 科学源码16件保持冻结。独立审查在派发前发现运输V1的base85字符串被JavaScript replacement元序列破坏；原225154B错误入口和原无效同builder比较完整保留，从未执行。[修复R1](../cell_gated_native88_prepared_v1/transport_v1r1/TRANSPORT_PROTOCOL_V1R1_ZH.md)入口221170B、SHA642433d7d48be5e528770c66ac2bf8b47b9339c1ac0e329daec9db3e15239cdf，独立替回模板、base85解码、16件源SHA/CRC全部通过。Root42项检查及[独立peer](../cell_gated_native88_transport_peer_v1r1/STATIC_TRANSPORT_PEER_V1R1_ZH.md)均无剩余必修。
+
+Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先create-only源暂存并核完整身份，再普通plan/execute，明确终态后collect全部原件。provider/profile仍为Colab CPU600秒、32MiB产物，预算不扩张。此处是实际请求准入记录，尚无本轮模型通过结论；transport/setup、science wait4、原始输出收取都按实测记录。CLI源码已独立确认execute和collect不带--json；collect的32MiB和controller900秒为本轮明确参数，不冒称恢复出的旧命令。
+
+[早停独立符号审阅](../cell_gate_early_exit_static_peer_v1/STATIC_EARLY_EXIT_PEER_V1_ZH.md)已通过，0重跑140query。新的HIA完整12×128动态buffer门正在准备；旧V2 Q16 helper实际结果与原native88 full-scan源码保持不变。

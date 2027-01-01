@@ -1,0 +1,7 @@
+# 运输入口 R1：仅修字节封装
+
+V1 tree966295d69c8897ece33fc2b1b23f83534d7491fe及entry blob7f36b899544bb0a4d920661b3132fede5c244db0保留，0暂存/0plan/0执行。interval静态发现重复ZIP_PIN/PAYLOAD与载荷内模板插入，Root暂停V1。
+
+唯一可执行入口差异来自JS作者拼接修复：String.replace(marker, replacementString)改为String.replace(marker, () => replacementString)。不修改任何Python模板语句或科学源；另用独立index/slice拼接、最终逐行提取和独立base85解码进行字节核对。旧同builder复算不再作为有效独立证据。
+
+R1入口221170B/SHA642433d7d48be5e528770c66ac2bf8b47b9339c1ac0e329daec9db3e15239cdf；模板27486B/23adab89…、ZIP154899B/adb5c3c5…、source16件及FREEZE8a882a…均不变。输出与科学资源/阈值/11资产不变。plan/source-stage仅更新未使用入口身份；同request/key此前从未派发。等待Root与interval最终字节复核后才可进入普通运行。

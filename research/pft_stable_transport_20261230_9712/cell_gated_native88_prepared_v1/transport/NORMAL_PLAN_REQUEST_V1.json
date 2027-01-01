@@ -1,0 +1,44 @@
+{
+  "schema": "pft.cell.gated-native88.normal-plan.prepared.v1",
+  "status": "SOURCE_ONLY_AWAITING_ROOT_REVIEW_NOT_DISPATCHED",
+  "source_final_identity": {
+    "bytes": 225154,
+    "sha256": "8c42cb72222f76d52d9a42f023060ed36d0d05190c562858e3175c516baf56c4"
+  },
+  "normal_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--request-id",
+      "pft971240-cell-gated-native88-colab-v1",
+      "--source",
+      "/home/qian-qi/pft971240-cell-gated-native88-colab-v1.py",
+      "--artifact",
+      "pft971240_cell_gated_native88_v1/OPERATOR_RESULT.json",
+      "--artifact",
+      "pft971240_cell_gated_native88_v1/RESULTS_ARCHIVE.zip",
+      "--colab-resource-profile",
+      "public-ml-600s-work1g-art32m-v1",
+      "--json"
+    ],
+    "idempotency_key": "pft971240-cell-gated-native88-plan-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "required_profile_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "no_profile_changes": true,
+  "no_plan_dispatch": true,
+  "no_model_fetch": true,
+  "no_science_dispatch": true,
+  "readiness_observation": null,
+  "readiness_note": "No new readiness probe; previous jobs do not establish current allocation availability."
+}
