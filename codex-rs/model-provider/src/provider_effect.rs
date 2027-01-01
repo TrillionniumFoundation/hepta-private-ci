@@ -319,9 +319,29 @@ impl HttpProviderEffectAdapter {
         &self.config
     }
 
-    async fn body(response: codex_http_client::HttpResponse) -> Option<Vec<u8>> {
-        let bytes = response.bytes().await.ok()?;
-        (bytes.len() <= 65_536).then(|| bytes.to_vec())
+    async fn body(mut response: codex_http_client::HttpResponse) -> Option<Vec<u8>> {
+        const MAX_RESPONSE_BYTES: usize = 65_536;
+        if response
+            .content_length()
+            .is_some_and(|length| length > MAX_RESPONSE_BYTES as u64)
+        {
+            return None;
+        }
+        let mut bytes = Vec::new();
+        while let Some(chunk) = response.chunk().await.ok()? {
+            let next_len = bytes.len().checked_add(chunk.len())?;
+            if next_len > MAX_RESPONSE_BYTES {
+                return None;
+            }
+            if next_len > bytes.capacity() {
+                let capacity = next_len
+                    .max(bytes.capacity().saturating_mul(2))
+                    .min(MAX_RESPONSE_BYTES);
+                bytes.try_reserve_exact(capacity - bytes.len()).ok()?;
+            }
+            bytes.extend_from_slice(&chunk);
+        }
+        Some(bytes)
     }
 
     async fn dispatch_http(
@@ -641,7 +661,7 @@ mod tests {
     use wiremock::matchers::path;
     use wiremock::matchers::path_regex;
 
-    fn attested_fixture_config(
+    pub(super) fn attested_fixture_config(
         server_uri: &str,
         contract_id: &str,
         authority_epoch: u64,
@@ -677,7 +697,7 @@ mod tests {
         config
     }
 
-    fn intent() -> ProviderEffectIntent {
+    pub(super) fn intent() -> ProviderEffectIntent {
         let binding = ProviderRequestBinding {
             schema_version: PROVIDER_EVIDENCE_SCHEMA_VERSION,
             thread_id: "thread-effect".to_string(),
@@ -1031,3 +1051,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "provider_effect_response_body_tests.rs"]
+mod response_body_tests;
