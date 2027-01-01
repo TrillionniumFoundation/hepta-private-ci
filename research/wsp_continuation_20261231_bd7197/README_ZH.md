@@ -34,3 +34,7 @@ v4保存数据审核的真实成功外层终态已保留，原完整结果包在
 - [当时CI回退路径核查](ci_route_audit_v1/)和[未执行加载器初稿](guard_loader_draft_v1/)为各自阶段原文。夹具的实际结果在上方独立目录。
 
 Library报告已更新第2版，对应c364cbc快照；本追加的新数学与导入夹具以本分支文件为准。
+
+## 最新固定主干与执行状态
+
+[完整更新报告](WSP_CONTINUATION_REPORT_ZH.md)已纳入[4a5867主干增量](read_only_main_increment_v1/MAIN_INCREMENT_REVIEW_ZH.md)及[方法增量](read_only_main_increment_v1/WSP_NEW_RESEARCH_INCREMENT_ZH.md)。当前native v3r2完成19源/18输入最终独审，但宿主在root派发前离线；新native/head实际仍0。旧v5失败、两个high-hazard门和Pocket4完整forward缺口均保留。后续结果只按真实外部终态追加。
