@@ -1084,6 +1084,125 @@ class CurrentMainContinuationReviewTests(unittest.TestCase):
             gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
 
 
+class FixedSourceCapsuleReviewTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).parent
+        self.data = (root / Path(gate.CURRENT_SOURCE_CAPSULE_PATH).name).read_bytes()
+        self.review = gate.load_source_capsule_review(
+            self.data, gate.CURRENT_SOURCE_CAPSULE_DIGEST
+        )
+        self.prior = gate.load_current_review(
+            (root / Path(gate.CURRENT_REVIEW_PATH).name).read_bytes(),
+            gate.CURRENT_REVIEW_DIGEST,
+        )
+        for loader, path, digest, combine in (
+            (
+                gate.load_current_supplement,
+                gate.CURRENT_SUPPLEMENT_PATH,
+                gate.CURRENT_SUPPLEMENT_DIGEST,
+                gate.combine_current_reviews,
+            ),
+            (
+                gate.load_integration_review,
+                gate.CURRENT_INTEGRATION_PATH,
+                gate.CURRENT_INTEGRATION_DIGEST,
+                gate.combine_current_reviews,
+            ),
+            (
+                gate.load_main_sync_review,
+                gate.CURRENT_MAIN_SYNC_PATH,
+                gate.CURRENT_MAIN_SYNC_DIGEST,
+                gate.combine_main_sync_review,
+            ),
+            (
+                gate.load_main_continuation_review,
+                gate.CURRENT_MAIN_CONTINUATION_PATH,
+                gate.CURRENT_MAIN_CONTINUATION_DIGEST,
+                gate.combine_current_reviews,
+            ),
+        ):
+            self.prior = combine(
+                self.prior, loader((root / Path(path).name).read_bytes(), digest)
+            )
+
+    def test_capsule_addition_preserves_every_prior_binding_and_diagnostic(self):
+        before = tuple(dict(part) for part in self.prior)
+        combined = gate.combine_current_reviews(self.prior, self.review)
+        self.assertEqual(sum(self.prior[1].values()), 874)
+        self.assertEqual(sum(combined[1].values()), 875)
+        self.assertEqual(tuple(dict(part) for part in self.prior), before)
+        self.assertEqual(combined[0], {**self.prior[0], **self.review[0]})
+        self.assertEqual(combined[1] - self.prior[1], self.review[1])
+        self.assertFalse(self.prior[1] - combined[1])
+        self.assertEqual(combined[2], self.prior[2])
+
+    def test_capsule_seal_source_scope_and_review_basis_cannot_expand(self):
+        with self.assertRaises(ValueError):
+            gate.load_source_capsule_review(
+                self.data + b" ", gate.CURRENT_SOURCE_CAPSULE_DIGEST
+            )
+        variants = []
+        for field in ("source_commit", "prior_main_continuation_sha256"):
+            value = json.loads(self.data)
+            value[field] = "0" * len(value[field])
+            variants.append(value)
+        for field, replacement in (
+            ("review_note", ""),
+            ("review_basis", "unreviewed prose"),
+            ("path", "../outside.json"),
+        ):
+            value = json.loads(self.data)
+            value["entries"][0][field] = replacement
+            variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][0]["diagnostics"][0]["count"] = 2
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"] = []
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"].append(dict(value["entries"][0]))
+        variants.append(value)
+        for value in variants:
+            data = json.dumps(value).encode()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.load_source_capsule_review(data, hashlib.sha256(data).hexdigest())
+        for field, replacement in (
+            ("blob", "0" * 40),
+            ("path", "another-capsule.json"),
+        ):
+            value = json.loads(self.data)
+            value["entries"][0][field] = replacement
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gate.load_source_capsule_review(
+                    json.dumps(value).encode(), gate.CURRENT_SOURCE_CAPSULE_DIGEST
+                )
+
+    def test_capsule_review_accepts_only_one_exact_scanner_finding(self):
+        entry = json.loads(self.data)["entries"][0]
+        finding = (entry["path"], 29, "U" + "e", "Use, Due")
+        gate.verify_findings([finding], self.review[1])
+        for findings in (
+            [],
+            [finding, finding],
+            [(finding[0], 30, *finding[2:])],
+            [("another-capsule.json", *finding[1:])],
+            [(finding[0], finding[1], "another-token", finding[3])],
+            [(finding[0], finding[1], finding[2], "another suggestion")],
+        ):
+            with self.subTest(findings=findings), self.assertRaises(ValueError):
+                gate.verify_findings(findings, self.review[1])
+
+    def test_capsule_review_rejects_overlap_and_configuration_drift(self):
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            gate.combine_current_reviews(self.review, self.review)
+        for path in gate.CURRENT_CONFIG_PATHS:
+            files = dict(self.review[0])
+            files[path] = "0" * 40
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
+
+
 class HistoricalReplayTests(unittest.TestCase):
     @staticmethod
     def blob(data):
