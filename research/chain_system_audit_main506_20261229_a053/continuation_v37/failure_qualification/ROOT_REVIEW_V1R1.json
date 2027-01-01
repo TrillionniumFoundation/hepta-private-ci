@@ -1,0 +1,110 @@
+{
+  "schema": "a053.failure-finite-qualification-root-review.v1r1",
+  "status": "SOURCE_REVIEW_COMPLETE_EXECUTION_NOT_STARTED",
+  "original_frozen_page": "https://chatgpt.com/space/page_cb3850d39d488191b73934bc95838673",
+  "original_page_preserved": true,
+  "revision_reason": "Correct exactly how Harness selects the frozen entry and checks expected_exception; no candidate or harness implementation changes.",
+  "correction": {
+    "original": "FIXTURES 内的完整 104-entry call_plan 在每次实际调用前核对序号、id、入口和预期异常；不匹配就不调用。",
+    "revised": "FIXTURES 内的完整 104-entry call_plan 是冻结的顺序调用清单。每次实际调用前，Harness 核对下一项仍存在且该项 id 与调用标签一致；随后按该冻结项的 entry 选择入口，并在调用终态核对 expected_exception。入口与预期异常来自同一份已固定清单，不另称为调用前与第二份声明独立比较。"
+  },
+  "unchanged_code_and_fixtures": [
+    {
+      "path": "failure_aware_finite_v1r1.py",
+      "utf8_bytes": 15262,
+      "sha256": "1a0179e299c87288171b6866bc5297c54c9e225d3d57e3435cb0a2f576733f61",
+      "unchanged": true
+    },
+    {
+      "path": "FIXTURES_V1.json",
+      "utf8_bytes": 20772,
+      "sha256": "55edf07e4f1299d1705a1b8bdb8502b66b3b6bb7c6327551f9978bd1af90a6fa",
+      "unchanged": true
+    },
+    {
+      "path": "independent_policy_reference_v1.py",
+      "utf8_bytes": 6336,
+      "sha256": "2e01d13668bee42009bfebfabb13034eda7c5110208a04103f48b99ac210e1ec",
+      "unchanged": true
+    },
+    {
+      "path": "qualification_io_v1.py",
+      "utf8_bytes": 5545,
+      "sha256": "a4dc89e47e4a040ce1a2fd8347532dabd34a8a7838e15325154ed83d88c20924",
+      "unchanged": true
+    },
+    {
+      "path": "qualify_finite_failure_v1.py",
+      "utf8_bytes": 13998,
+      "sha256": "c3584147100b72260a67a5c9392e1ab77d2a80727400186d5d644a67df49a040",
+      "unchanged": true
+    },
+    {
+      "path": "run_once_finite_failure_v1.py",
+      "utf8_bytes": 13241,
+      "sha256": "c2a23f18606dbf483269ef27c7c49bd546a74fffe0c432c50df46e5a094f6ea1",
+      "unchanged": true
+    }
+  ],
+  "revised_runtime_document_inputs": [
+    {
+      "path": "FROZEN_QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "utf8_bytes": 9572,
+      "sha256": "116dee91670f545dffddeecc85cd7775451402b323f663d0b5967a82b2d351d9"
+    },
+    {
+      "path": "RUN_PLAN_V1.json",
+      "utf8_bytes": 6675,
+      "sha256": "69bfcce83fcdbcf60a98e7a2153fa9ed20c1ccc6714e6d8faa2c5018c7f57ae5"
+    },
+    {
+      "path": "FROZEN_DISPATCH_ARGUMENTS_V1.json",
+      "utf8_bytes": 1416,
+      "sha256": "5989d478311d2087554d5a9e365a09e3df8171c185e2e1bd897374ba888af235"
+    }
+  ],
+  "independent_peer_review": "Existing mp1_static agent reviewed complete 16-file V1 and all 5 earlier mathematical files; same source remains.",
+  "root_review_scope": [
+    "candidate/reference finite arithmetic and exact tie/cost semantics as previously read",
+    "complete supervisor, frozen plan/dispatch, protocol and environment pins",
+    "nine payload inputs plus separately pinned plan, four verified buffer-loaded modules",
+    "success 27-file closed set plus original complete tool exit 0",
+    "hard limits do not guarantee timely successful completion or final receipt on hard termination"
+  ],
+  "planned_counts": {
+    "groups": 5,
+    "direct_candidate_calls": 104,
+    "candidate_returns": 84,
+    "expected_rejections": 20,
+    "named_checks": 220,
+    "reference_calls": 15,
+    "syntax_policy_trees": 2204,
+    "leaf_evaluations": 16360,
+    "call_journal_events": 238,
+    "check_journal_events": 220,
+    "import_events": 8,
+    "verified_source_module_imports": 4,
+    "candidate_module_imports": 1,
+    "success_output_files": 27
+  },
+  "execution": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "scientific_runs": 0,
+    "owner_calls": 0,
+    "dispatch_started": false,
+    "current_local_environment": "offline",
+    "fresh_runtime_guard_observed": false
+  },
+  "required_interpretations": [
+    "40-second wall timer starts at main entry; Python startup and top-level standard-library imports are outside it",
+    "RUNNER_RESULT elapsed sampled before final writes; final stdout and original tool completion retain complete terminal context",
+    "native task/own-child checks are beginning/end observations, not continuous monitoring",
+    "selected runtime file identities are not complete OS, transitive dependency or loaded-bytecode attestation",
+    "summary, runner and post-final success fields cannot replace original tool exit0/full",
+    "original true Owner obligations FQ-O01..FQ-O10 remain unexecuted",
+    "all old rejected or unknown tasks remain separate; this never authorizes their retry or replacement"
+  ],
+  "root_disposition": "Static review accepts these corrected bytes for a new finite arithmetic qualification only after actual availability and all frozen runtime/input gates; no user confirmation is needed for the already-authorized task."
+}

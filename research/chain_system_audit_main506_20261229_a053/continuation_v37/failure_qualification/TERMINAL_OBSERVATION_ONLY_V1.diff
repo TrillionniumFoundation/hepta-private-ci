@@ -1,0 +1,60 @@
+--- baseline/run_once_finite_failure_v1.py
++++ candidate/run_once_finite_failure_v1.py
+@@ -133,6 +133,24 @@
+     sys.modules[name]=module
+     exec(compile(body,str(path),"exec",dont_inherit=True),module.__dict__)
+     return module
++
++def observe_terminal_scope():
++    """Observe self only; unavailable fields stay None and never mean empty."""
++    observed=dict(native_tasks=None,owned_children_observed=None,affinity=None)
++    errors={}
++    probes={
++        "native_tasks":lambda:len(list(Path("/proc/self/task").iterdir())),
++        "owned_children_observed":lambda:Path(
++            "/proc/self/task/"+str(os.getpid())+"/children").read_text().split(),
++        "affinity":lambda:sorted(os.sched_getaffinity(0)),
++    }
++    for name,probe in probes.items():
++        try:
++            observed[name]=probe()
++        except BaseException as error:
++            errors[name]=dict(type=type(error).__name__,message=str(error),
++                errno=getattr(error,"errno",None),traceback=traceback.format_exc())
++    return dict(available=not errors,observed=observed,errors=errors)
+ 
+ def main():
+     start=time.monotonic()
+@@ -225,9 +243,13 @@
+                          traceback=traceback.format_exc())
+     emit(out,"INPUTS_AFTER.json",dict(inputs=after,runtime=runtime_after,
+         equal_to_before=guards_equal,error=guard_error))
+-    tasks=len(list(Path("/proc/self/task").iterdir()))
+-    children=Path("/proc/self/task/"+str(os.getpid())+"/children").read_text().split()
+-    affinity=sorted(os.sched_getaffinity(0))
++    terminal_observation=observe_terminal_scope()
++    tasks=terminal_observation["observed"]["native_tasks"]
++    children=terminal_observation["observed"]["owned_children_observed"]
++    affinity=terminal_observation["observed"]["affinity"]
++    if not terminal_observation["available"] and failure is None:
++        failure=dict(type="TerminalObservationUnavailable",
++            stage="terminal_scope_observation",errors=terminal_observation["errors"])
+     h=recovery.get("harness")
+     counts=dict(candidate_started=0 if h is None else h.started,
+                 candidate_returned=0 if h is None else h.returned,
+@@ -237,6 +259,7 @@
+                 reference_returned=recovery["reference_returned"])
+     ok=(failure is None and guard_error is None and guards_equal
+         and summary is not None and summary.get("success") is True
++        and terminal_observation["available"]
+         and tasks==1 and not children and affinity==[0] and time.monotonic()-start<40)
+     pre_rows,_=output_rows(out)
+     expected_pre=sorted(set(plan["success_output_closed_set"])-
+@@ -249,6 +272,7 @@
+         counts=counts,imports_started=recovery.get("imports_started",[]),
+         imports_returned=recovery.get("imports_returned",[]),
+         native_tasks=tasks,owned_children_observed=children,affinity=affinity,
++        terminal_observation=terminal_observation,
+         elapsed_seconds=time.monotonic()-start,
+         maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+         stage=recovery["stage"],all_fsync_included_in_runtime_window=True,

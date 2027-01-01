@@ -1,0 +1,9 @@
+# 原 Colab 任务：保存行已找回，终态与资源归属仍未知
+
+本轮沿固定数据库文件版本只读取目标身份所需14页和前后两个100 B header，总计57,544 B。保存行仍为 unknown、submit_attempts=1，receipt/manifest均NULL；原runner、请求与代码身份匹配。这是原文件中的记录，不是新的云端回执。
+
+末端header字节相同，但WAL/SHM由开始存在变成末端明确缺失，未通过事先定义的同一sidecar后检查。不能把它当作事务快照、云端已停止或资源已回收。没有更换文件版本继续拼接，没有原任务重放、换键提交或新allocation。
+
+完整64份原件与根审阅已归档为 Colab_D627_Original_Row_Observation_V59_20261229.private.zip，104,110 B / SHA256 c49bc75cd9f0228980a55c91518050b8372ceb6c311fa6ef8ba57da42982a655。原路径、账户和连接元数据保存在私有Library；此公开文档只给状态与证据身份。
+
+另一次针对原x230环境探测job的只读状态查询仍返回原目录FileNotFoundError；它只能证明这次查询未取得原回执，不证明未执行或已回收。没有新进程启动。B14的原request/provider终态与完整回收条件继续开放。

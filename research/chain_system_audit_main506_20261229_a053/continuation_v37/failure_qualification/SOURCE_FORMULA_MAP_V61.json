@@ -1,0 +1,172 @@
+{
+  "schema": "a053.failure-finite-optimality.source-formula-map.v1",
+  "status": "ANALYTICAL_PROOF_AND_STATIC_SOURCE_MAP_ONLY",
+  "mathematical_domain": "All finite nonnegative integer symbol/attempt balances under A1-A8; exact-rational program claim is conditional on normal return.",
+  "code_domain": {
+    "symbols_max": 64,
+    "attempts_max": 64,
+    "outcomes_max": 8,
+    "states_max": 4096,
+    "internal_rational_bits": 8192,
+    "all_admitted_inputs_guaranteed_to_finish": false,
+    "law_likelihood_and_cost_input_bits": 64,
+    "posterior_input_bits": 8192
+  },
+  "candidates_changed": false,
+  "prior_proof": {
+    "path": "retained_sources/FAILURE_CENSORING_FINITE_OWNER_CONTRACT_V1R1_ZH.md",
+    "sha256": "0867a4edaab061a92c58592aa7686ae3b12bb2a20728c25d4d50aa4b342d2b36",
+    "already_contains": [
+      "Model assumptions and Bellman formulas in sections 3.1-3.2",
+      "Expected metrics and path bounds in section 3.3",
+      "Implementation caps in section 3.4",
+      "Cumulative accounting and sunk costs in section 4",
+      "Same-sufficient-state and rebase induction in section 6"
+    ],
+    "new_supplements": [
+      "Complete finite history-policy set",
+      "Optimality upper bound and attaining subtree construction by attempts induction",
+      "No advantage from independent randomization",
+      "Independent joint-leaf-weight evaluation",
+      "Stable first-maximum tie equivalence on positive-probability histories",
+      "Zero-probability syntax versus valid posterior distinction",
+      "Partial-correctness boundary under implementation limits",
+      "Actual action-domain equality versus a mere attempt upper bound"
+    ]
+  },
+  "mappings": [
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "Outcome.__post_init__",
+      "lines": [
+        83,
+        98
+      ],
+      "proof": "A2,A3,A5; valid I_y and nonnegative finite cost"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "DeclaredOutcomeLaw.__post_init__",
+      "lines": [
+        106,
+        119
+      ],
+      "proof": "Complete finite conditional columns; sum_y m_y=1"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "law_binding",
+      "lines": [
+        122,
+        150
+      ],
+      "proof": "Content identity of assumptions; not authority or calibration"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "_conditional",
+      "lines": [
+        163,
+        169
+      ],
+      "proof": "Positive-mass Bayes; ImpossibleOutcome before zero division"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "solve_conditional_finite.visit",
+      "lines": [
+        219,
+        245
+      ],
+      "proof": "Finite recursion on attempt balance and sufficient memo key"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "solve_conditional_finite.visit",
+      "lines": [
+        246,
+        261
+      ],
+      "proof": "Q,T,U,K,Pi conditional expectation recurrences"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "solve_conditional_finite.visit",
+      "lines": [
+        262,
+        268
+      ],
+      "proof": "Mass sum one; terminal-before-observe strict tie"
+    },
+    {
+      "file": "failure_aware_finite_v1r1.py",
+      "function": "solve_conditional_finite.visit",
+      "lines": [
+        269,
+        283
+      ],
+      "proof": "V=Pi-K and path budget invariants; memo only after completion"
+    },
+    {
+      "file": "independent_policy_reference_v1.py",
+      "function": "enumerate_exact.all_policies",
+      "lines": [
+        53,
+        63
+      ],
+      "proof": "Complete finite history-tree Cartesian construction"
+    },
+    {
+      "file": "independent_policy_reference_v1.py",
+      "function": "enumerate_exact.walk and leaf reduction",
+      "lines": [
+        71,
+        104
+      ],
+      "proof": "Joint hidden-state leaf weights; all path costs; first maximum"
+    },
+    {
+      "file": "qualify_finite_failure_v1.py",
+      "function": "run fixed Bellman comparisons",
+      "lines": [
+        63,
+        82
+      ],
+      "proof": "Saved finite action/metric comparison, not a full-domain proof"
+    }
+  ],
+  "unresolved_inputs": [
+    "Truth of posterior for the full actual information set",
+    "Known complete conditional terminal outcome law",
+    "Settled versus pending/censored event semantics",
+    "Authoritative original attempt and valid-symbol budgets",
+    "Real utility and comprehensive cost scale",
+    "Additional action constraints and time/pending state",
+    "Owner uniqueness/currentness/revocation/persistence",
+    "Whole qualification terminal and resource evidence"
+  ],
+  "original_attempt": {
+    "outer_chunk": "a83dc4",
+    "outer_exit": 1,
+    "whole_qualification_passed": false,
+    "internal_saved_calls": 104,
+    "internal_reference_calls": 15,
+    "internal_named_checks": 220,
+    "missing_terminal_files": [
+      "RUNNER_RESULT.json",
+      "OUTPUT_MANIFEST.json",
+      "POST_FINAL.json"
+    ],
+    "status_unchanged": true
+  },
+  "new_calls": {
+    "candidate": 0,
+    "reference": 0,
+    "qualifier": 0,
+    "supervisor": 0,
+    "owner": 0,
+    "provider": 0,
+    "h": 0,
+    "scientific_runs": 0
+  }
+}

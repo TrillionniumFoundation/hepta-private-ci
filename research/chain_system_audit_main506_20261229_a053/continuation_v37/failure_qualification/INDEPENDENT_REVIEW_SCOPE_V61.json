@@ -1,0 +1,190 @@
+{
+  "schema": "a053.finite-failure-v61.independent-review.v1",
+  "reviewer": "/root/latest_f1_scope",
+  "review_date": "2026-12-29",
+  "timezone": "America/New_York",
+  "status": "PASS_CONDITIONAL_MATHEMATICAL_AND_STATIC_REVIEW",
+  "reviewed_source_root": "/workspace/scratch/a05362eb1284/failure_finite_optimality_proof_v61",
+  "proof_pin": {
+    "path": "FINITE_FAILURE_OPTIMAL_STOPPING_PROOF_V61_ZH.md",
+    "bytes": 24660,
+    "sha256": "7338258725882ebcf79ba454d6cc6f426fe75bf94eb1af549d900ff95a87451f"
+  },
+  "map_pin": {
+    "path": "SOURCE_FORMULA_MAP_V61.json",
+    "bytes": 5283,
+    "sha256": "04f5c32ead25bb614356cd16dfaee8a9036f48cef8ea8e3cef7507a7837e5e1f"
+  },
+  "independence": "Reviewer did not author the V61 proof, candidate or independent reference; manually read original frozen text and constructed this separate analytical review.",
+  "accepted_domain": {
+    "mathematical": "All finite nonnegative integer symbol/attempt balances; finite complete terminal alphabet; A1-A8 including fixed hidden binary state, true posterior for full available information, a fixed kernel conditional on hidden state and complete history, original action set, deterministic known outcome costs, additive risk-neutral classification objective and exogenous nonanticipatory randomization.",
+    "program": "Partial correctness on normal return for exact accepted rational inputs, immutable declared objects and fixed interpreter semantics; no guarantee of total construction or system resource completion.",
+    "randomization": "Conditioned on starting information, the external seed carries no additional information about X or future outcomes. Correlation among the seed's history-indexed coins is allowed only under that independence.",
+    "authority": "The mathematical action set must equal the real allowed set, or be proved equivalent, for a claim of operational optimality. A mere upper bound on attempts grants no authority."
+  },
+  "checks": [
+    {
+      "id": "I01",
+      "status": "PASS",
+      "subject": "h=0 boundary",
+      "finding": "Explicit A4 action-set definition; not a theorem that nonsymbol failure is uninformative."
+    },
+    {
+      "id": "I02",
+      "status": "PASS",
+      "subject": "Informative failure",
+      "finding": "Bayes denominator positivity and posterior-shift identity correct; failure can update q while preserving symbol balance."
+    },
+    {
+      "id": "I03",
+      "status": "PASS",
+      "subject": "Complete law",
+      "finding": "Conditioning on the entire history is necessary; identical time marginals alone are insufficient and are explicitly excluded."
+    },
+    {
+      "id": "I04",
+      "status": "PASS",
+      "subject": "All-attempt accounting",
+      "finding": "Each observed terminal charges one attempt and its outcome cost; reference weights total path cost by w0+w1."
+    },
+    {
+      "id": "I05",
+      "status": "PASS",
+      "subject": "Policy completeness and attainment",
+      "finding": "Finite attempts induction gives every legal deterministic history tree, a Bellman upper bound and attaining subtree construction."
+    },
+    {
+      "id": "I06",
+      "status": "PASS",
+      "subject": "Zero-probability branches",
+      "finding": "Candidate skips only ImpossibleOutcome; reference keeps zero-weight syntax without posterior; positive-history behavior and expectations are comparable."
+    },
+    {
+      "id": "I07",
+      "status": "PASS",
+      "subject": "Recursive tie",
+      "finding": "Stop0 then stop1 then observe with strict replacement matches reference first-max product enumeration; metrics equality concerns this fixed tie policy, not all optimal policies."
+    },
+    {
+      "id": "I08",
+      "status": "PASS_WITH_EXPLICIT_A7_INTERPRETATION",
+      "subject": "Randomization",
+      "finding": "Exogenous nonanticipatory seed permits a mixture of deterministic trees; extra private information, changed kernels or risk constraints are outside scope."
+    },
+    {
+      "id": "I09",
+      "status": "PASS",
+      "subject": "Memo and implementation gates",
+      "finding": "Attempt decreases on active recursion; reserved counts started keys while memo contains completed rows.64/8/4096/8192 are code gates, not full mathematical-domain execution guarantees."
+    },
+    {
+      "id": "I10",
+      "status": "PASS",
+      "subject": "Cap versus feasible action",
+      "finding": "Relaxed attempt upper bound supplies at most a relaxed value, not permission; projection API is not policy admission."
+    },
+    {
+      "id": "I11",
+      "status": "PASS",
+      "subject": "Original failed qualification",
+      "finding": "Outer exit1 and three missing terminal files retained; no proof or readback converts it to a passed attempt."
+    }
+  ],
+  "required_mathematical_changes": [],
+  "required_source_changes": [],
+  "editorial_mapping_corrections": [
+    {
+      "id": "E01",
+      "severity": "LOW",
+      "location": "Proof section7 Outcome.__post_init__ table row",
+      "current": "删除两列皆零的字母",
+      "suggested": "拒绝两列皆零的字母，调用方须在声明时省略",
+      "source": "Candidate lines88-89 raise DomainError rather than deleting or filtering outcomes.",
+      "affects_optimality": false,
+      "original_modified": false
+    }
+  ],
+  "boundary_examples": {
+    "scope": "Pure analytical illustrations of excluded or narrower claims; not generated fixtures or scientific executions.",
+    "items": [
+      "h=0 with a hypothetically allowed informative nonsymbol experiment changes the action set and may improve value1/2 to1.",
+      "Equal per-time marginal observation laws can still have a hidden-state-dependent correlation structure; fixed complete-history kernel cannot be inferred from marginals.",
+      "Perfect observation at cost1/2 ties immediate classification at q1/2, while optimal-policy attempt/cost/success metrics differ; specified tie chooses stopping.",
+      "An attempt upper bound1 remains true even when the actual Owner authorizes0; the relaxed mathematical action is not operationally allowed."
+    ]
+  },
+  "full_text_reads": [
+    "FINITE_FAILURE_OPTIMAL_STOPPING_PROOF_V61_ZH.md",
+    "SOURCE_FORMULA_MAP_V61.json",
+    "ORIGINAL_SOURCE_PINS.json",
+    "READ_SCOPE_AND_NONEXECUTION_V61.json",
+    "retained_sources/failure_aware_finite_v1r1.py",
+    "retained_sources/independent_policy_reference_v1.py",
+    "retained_sources/FAILURE_CENSORING_FINITE_OWNER_CONTRACT_V1R1_ZH.md",
+    "retained_actual/ORIGINAL_EXECUTION_TOOL.json"
+  ],
+  "targeted_reads": [
+    {
+      "path": "retained_sources/qualify_finite_failure_v1.py",
+      "scope": "Lines1-110 including full original case/reference/action/metric comparison loop."
+    },
+    {
+      "path": "retained_sources/FIXTURES_V1.json",
+      "scope": "All four laws, all twelve Bellman case specifications and expected enumeration totals; remaining call/chain/rejection records not claimed fully reread."
+    },
+    {
+      "path": "retained_actual/reference/info21.json",
+      "scope": "Prior/balances, selected ordinal/policy, full selected three-leaf record."
+    },
+    {
+      "path": "retained_actual/reference/perfect11.json",
+      "scope": "Prior and selected action/value/metric record."
+    },
+    {
+      "path": "retained_actual/ROOT_SAVED_ORIGINAL_ACCEPTANCE_V1.json",
+      "scope": "Status, original exit/chunk, call counts, output count and missing terminal fields; not all saved-data checks rederived."
+    },
+    {
+      "path": "retained_actual/SUMMARY.json",
+      "scope": "Byte identity only."
+    }
+  ],
+  "mechanized_proof": false,
+  "source_mapping_is_executable_equivalence_proof": false,
+  "operational_or_natural_validation": false,
+  "original_attempt": {
+    "chunk": "a83dc4",
+    "exit": 1,
+    "whole_qualification_passed": false,
+    "missing": [
+      "RUNNER_RESULT.json",
+      "OUTPUT_MANIFEST.json",
+      "POST_FINAL.json"
+    ],
+    "status_unchanged": true
+  },
+  "operations": {
+    "local_text_and_JSON_read": true,
+    "local_byte_identity_checks": true,
+    "analytical_review_and_report_write": true,
+    "candidate_import": 0,
+    "reference_import": 0,
+    "scientific_AST": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "qualifier_calls": 0,
+    "supervisor_calls": 0,
+    "scientific_runs": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "owner_actions": 0,
+    "provider_actions": 0,
+    "H_calls": 0,
+    "git_writes": 0,
+    "original_source_or_result_writes": 0
+  },
+  "artifacts": {
+    "report": "INDEPENDENT_FINITE_FAILURE_REVIEW_V61_ZH.md",
+    "input_identities": "REVIEWED_INPUT_IDENTITIES_V1.json"
+  }
+}

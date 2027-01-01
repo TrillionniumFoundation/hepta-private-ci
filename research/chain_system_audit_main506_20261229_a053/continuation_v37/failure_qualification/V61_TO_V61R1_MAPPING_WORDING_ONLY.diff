@@ -1,0 +1,11 @@
+--- V61/FINITE_FAILURE_OPTIMAL_STOPPING_PROOF_V61_ZH.md
++++ V61R1/FINITE_FAILURE_OPTIMAL_STOPPING_PROOF_V61_ZH.md
+@@ -273,7 +273,7 @@
+ 
+ | 固定源码位置 | 公式或证明义务 | 静态结论 |
+ |---|---|---|
+-| `Outcome.__post_init__`，75–98 | 非负概率、非负成本、有效 \(I_y\)，删除两列皆零的字母 | 类型与数值检查；不认证真实分布 |
++| `Outcome.__post_init__`，75–98 | 非负概率、非负成本、有效 \(I_y\)，拒绝两列皆零的字母（调用方须省略） | 类型与数值检查；不认证真实分布 |
+ | `DeclaredOutcomeLaw.__post_init__`，101–119 | 有限有序字母表、标签唯一、每列和 1 | 支持质量归一化前提 |
+ | `law_binding`，122–150 | 固定 X / iid 核 / 双额度 / 0–1 效用 / tie | 仅假设内容身份，不能作授权凭据 |
+ | `_conditional`，163–169 | \(m_y,q_y\) 与零质量拒绝 | 除法之前先拒绝零分母 |

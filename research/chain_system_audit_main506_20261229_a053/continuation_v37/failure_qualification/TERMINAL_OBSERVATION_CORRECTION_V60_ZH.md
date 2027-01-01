@@ -1,0 +1,37 @@
+# 失败／删失资格：末端观测最小修订与一次元数据诊断 V60
+
+## 结论
+
+原资格仍为外层 a83dc4 exit1：内部104次候选调用、15次参考和220项保存比较完成，但最后读取 /proc/self/task/2/children 出现未捕获 FileNotFoundError。原24输出和17输入全文SHA仍与根原件清单一致；缺少的RUNNER_RESULT.json、OUTPUT_MANIFEST.json、POST_FINAL.json没有补写。
+
+完整修订监督器保持SOURCE_ONLY，未执行。另按授权恰一次运行了逐字相同的新观测函数副本，只读取新进程自己的task目录、children文件和affinity。原工具chunk24b6ff实际exit0，仅表示诊断原件已完整交付；函数实际available=false、children=null、errno=2/FileNotFoundError，严格末端门仍false。诊断不是第二次科学资格，也不替代旧run的终态。
+
+## 最小源差异
+
+原supervisor为13,241B/c2a23f18606dbf483269ef27c7c49bd546a74fffe0c432c50df46e5a094f6ea1；候选14,446B/25fa7ba990a65b6c5a2386e3bd90c95b4eb6d429a377ed0841cfae1f3b2c8694。差异3,107B/8c039d13b2ee281c3e7449b831ac17e672f58a2f076dc7f401c34e537342555a。
+
+只增加observe_terminal_scope，并替换末端三次直接读取、把available加入原成功门、把完整观测附入结果。每项分别捕获异常；失败值保持None，不是[]。若此前没有failure，记录TerminalObservationUnavailable；若已有异常，保留它，另保存观测错误。task=1、children为空、affinity=[0]及全部旧输入/资源/时间/闭集门保留。六个其他原函数AST逐一相同，科学源码和调用清单不变。
+
+函数原文843B/e1cee74423505f60ac09f2662b74888f9626ce9323ccdaeeefea712e71577121，在候选与独立观察脚本各出现恰一次、字节相同。完整supervisor未作新科学执行或最终写盘演练；不得把元数据诊断称为整个新监督器资格。
+
+## 唯一实际元数据观察
+
+独立目录为 /workspace/scratch/a05362eb1284/failure_terminal_observation_review_v60/metadata_observation_once。仅一个METADATA_OBSERVATION.original.json，2019B/5b42c51b75904b22a0a3d4140890b3787af3e39069533745e6ed91752fc63bec，原stdout与文件逐字一致。
+
+实际native_tasks=1，children未取得；自身affinity=[0,1,2,3,4,5,6,7,8]，脚本没有改affinity。因此除了children不可用外，当前诊断环境也未满足旧[0]门；不把此次affinity倒填到原资格。函数观测段elapsed为0.00621196399879409s，不包含后续JSON写盘/fsync与解释器启动；原工具wait字段另保留，不称完整运行总时间。
+
+新诊断资源为AS128MiB、CPU2/3秒、main入口alarm5秒、NOFILE32、FSIZE64KiB、结果16KiB上限。无子进程或测试线程创建代码，0候选/参考/qualifier/Owner/Provider导入调用。没有模拟缺失路径、修改/proc或替换Path/os；这是实际环境中同样路径规则的失败观察。硬终止或写盘失败仍可能阻止回执，不承诺所有异常都可完整记录。
+
+## 保存与复核范围
+
+98项核对只读已有文件/静态AST：原17输入和24输出的完整pins、旧三终态仍不存在、六旧函数未变、新函数同文、一次诊断原stdout与结果相同、unavailable没有被归为空。它们不是98个新科学测试，也不重跑220个比较或16,360叶参考。
+
+原失败完整包已由根保存：Hepta_Finite_Failure_Qualification_Failed_V59_20261229.private.zip，133533B/bbb456c18df73916e1b471f13bbd5ad9b5f79c04be3aba663c095b7c8e3e8810，Library libfile_fde3_f-4d38a7068630819192ae2ae4e46a0483_8da960a3c0b48191a74898256d846263 v0。本包携带原失败工具、根原件清单和Library原回执，不宣称再次复制全部历史策略正文。
+
+修订和诊断范围在实际调用前已保存12成员准备ZIP23296B/1cc672241003b0edae2f728a4aa2c0ffd8cb4ba91b530a626918e5efa17c2342，Library libfile_fde3_f-271a3de8fb508191971128899f4dd37c_8da960a3c0b48191a74898256d846263 v0及xattrs已核。
+
+另附V1R1文案修订窄审：五Python源及fixtures与V1逐字相同，Harness.call实际上在调用前核次序/id，依同一冻结entry选择入口，返回/异常后核expected_exception；修正文案准确。该窄审晚于实际失败，不提升其状态。
+
+## 后续边界
+
+没有为新科学attempt准备可执行身份，也未执行修订后的完整supervisor。旧namespace字符串仅为最小差分保留，不允许沿旧plan重用；是否需要新资格必须另行冻结新输入/身份。本次不降children、affinity、资源或完整终态门，不补旧文件、不换host、不写Git。原真实Owner十项义务仍开放。
