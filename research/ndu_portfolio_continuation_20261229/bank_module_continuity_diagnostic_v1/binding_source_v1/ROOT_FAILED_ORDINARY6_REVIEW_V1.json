@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.bank-module-diagnostic.root-failed-ordinary6-review.v1",
+  "status": "FAILED_TESTS_COMPLETE_DECLARED_ORIGINALS_RETAINED",
+  "scope": "Independent review of the one original diagnostic ordinary6 invocation; source representation correction remains a separate, unexecuted revision.",
+  "source_gate": "a76ae40561b88f3e9a67ce1ea04f385d2780fea6",
+  "run": "86c1d1330a94f1d62663771dd447d07205f34dc7",
+  "handoff": "416f9e6bfcd399e6e6f687129e35ff48b4872860",
+  "terminal": "a76ec06c4fb3590aad2312790b59adf922831ccc",
+  "delivery_v1": "37cecdc396fd7cb37e9aafa82b9e518e2a52ff6a",
+  "original_text_packet": "f441ceca799de3738463ff9eaa71811993ff3f12",
+  "readonly_readback_v2": "4eca06cbe42280743e905deff1533cf8a6f59f83",
+  "actual": {
+    "host": "rog",
+    "job_id": "1a2d112e407-5600-75c",
+    "outer_state": "failed",
+    "outer_exit_code": 1,
+    "science_exit_code": 1,
+    "attempted_test_methods": 6,
+    "passed_test_methods": 5,
+    "failed_test_methods": [
+      "test_02_added_real_module_retains_name_path_and_first_error"
+    ],
+    "unittest_seconds": 0.002,
+    "supervised_seconds": 1.892271595002967,
+    "scientific_timeout": false,
+    "subreaper_verified": true,
+    "complete_tree_quiescent": true,
+    "original_submissions": 1,
+    "automatic_retries": 0,
+    "new_production_compose_calls": 0,
+    "model_loads": 0,
+    "model_forwards": 0,
+    "owners": 0,
+    "renderer_calls": 0,
+    "physical_cost": null,
+    "source_planned_work_is_not_complete_dynamic_trace": true
+  },
+  "first_error": {
+    "stderr_blob": "4e5d2203dd8b8c4d0cbdd19188d2cb4daa2a1f18",
+    "test_source_blob": "17add9c397f7f958d2c77a8cdef46a9ca0e6654b",
+    "test_assertion": "complete(): json.loads(raw) == event['document']; line 91, invoked by test02 at line 113",
+    "diagnostic_source_blob": "be4768f2dc9756ccd2805f36777ec71b1788c79d",
+    "source_cause": "_diagnostic_path validates a five-integer tuple and assigns that tuple directly to row['version']. JSON serialization writes an array and json.loads returns a list, so the retained in-memory document differs on the real-file branch.",
+    "correction_direction": "Convert only the diagnostic output field to list(version). Keep regular_version tuples, the original admission guard, module allowlist, budget, and test assertions unchanged.",
+    "cause_scope": "Deterministic source explanation of the recorded round-trip assertion failure; the failed test did not emit its later MODULE_GUARD_UNIT summary, and no missing summary is reconstructed."
+  },
+  "independent_review": {
+    "direct_stderr_read": true,
+    "all_ten_embedded_originals_bytes_sha256_lines_exact": true,
+    "original_run_direct_blob_exact": true,
+    "source_before_after_identical": true,
+    "all_434_source_rows_equal_original_run": true,
+    "all_443_unique_manifest_rows_equal_readback": true,
+    "all_434_readback_source_pins_equal_original_run": true,
+    "original_supervision_and_terminal_read": true,
+    "readonly_v2_full_source_read": true,
+    "root_reparsed_zip": false,
+    "root_new_scientific_or_test_calls": 0,
+    "library_three_metadata_records_read": true,
+    "library_versions": [
+      "0",
+      "0",
+      "0"
+    ],
+    "library_sizes": [
+      1993171,
+      7418,
+      2691743
+    ]
+  },
+  "retention": {
+    "zip_bytes": 1993171,
+    "zip_sha256": "41be8fd8aff09aea8ac68d89ad5d39844e93d75eca3fe61fb0bf896a35689393",
+    "zip_byte_carrier_blob": "66fb9e9130b1b969d3403bb7dc36132b6609b92b",
+    "members": 444,
+    "sources": 434,
+    "actuals": 9,
+    "manifest_members": 1,
+    "expanded_bytes_including_manifest": 6862431,
+    "binary_reads": 31,
+    "maximum_binary_reads": 512,
+    "elapsed_ms_through_delivery": 149317,
+    "maximum_elapsed_ms": 900000,
+    "complete": true,
+    "crc_and_sha256_verification": "Performed by the bounded original launcher and the retained-archive reader; ROOT independently checked source and manifest metadata and original text identities.",
+    "library_zip": "libfile_fde3_f-77fd34298c3c8191b6547096578e3aac_8da960a3c0b48191a74898256d846263"
+  },
+  "historical_fields": {
+    "terminal_library_status": "NOT_YET_SAVED is preserved in the earlier terminal; subsequent delivery and Library metadata establish saved version 0.",
+    "original_terminal_archive_pending": "The original actual/TERMINAL.json was written before archive construction. Its true pending field is retained, not rewritten.",
+    "first_readonly_reader": "V1 returned exit 1 because it required all tests to pass. V2 retains the same original test failure and exports originals without rerunning science.",
+    "first_delivery_status": "ORIGINALS_SAVED_REVIEW_GAP is preserved in delivery V1; later handoff and this review close the retention review gap only."
+  },
+  "publication": {
+    "safe_review": true,
+    "recursive_private_originals_allowed": false,
+    "default_source_allowlist_unchanged": true,
+    "production_compose_authorized": false,
+    "new_ordinary_run_authorized": false,
+    "next_step": "Freeze and review the single diagnostic representation correction and its actual run binding."
+  },
+  "conclusion": "Original ordinary6 remains FAILED with one failed test. Complete retention is accepted. The real output-bank composition blocker is still open."
+}

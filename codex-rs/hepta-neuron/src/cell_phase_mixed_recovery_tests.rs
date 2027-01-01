@@ -1,6 +1,7 @@
 //! Recovery retains the original phase age, complete state and deadline.
-use super::*;
 use pretty_assertions::assert_eq;
+
+use super::*;
 
 #[test]
 fn pending_phase_readback_restores_original_age_and_full_state_without_fresh_deadline() {

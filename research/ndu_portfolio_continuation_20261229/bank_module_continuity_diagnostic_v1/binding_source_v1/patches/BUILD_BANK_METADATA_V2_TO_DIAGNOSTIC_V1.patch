@@ -1,0 +1,103 @@
+--- a/BUILD_BANK_METADATA.py
++++ b/BUILD_BANK_METADATA.py
+@@ -12,7 +12,7 @@
+ 
+ START = time.monotonic()
+ END = START + 60
++ROOT = Path("/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v1")
+-ROOT = Path("/home/qian-qi/.local/share/ndu-bank-attained-real-ca8ebade3ce1-v1")
+ 
+ 
+ def timeout(*args):
+@@ -139,7 +139,55 @@
+     sys.path.insert(0, str(transport))
+     from bank_retention_io import identity, snapshot, own_cgroup, put
+     resources = own_cgroup()
++    clone = specification["source_clone"]
++    base = Path(clone["source_root"])
++    need(clone["original_run_blob"] == "d2a1f76dfd57e06c19b8d0c2a77cc70131cc2551"
++         and base.resolve(strict=True) == base
++         and base != ROOT and ROOT not in base.parents,
++         "ORIGINAL_SOURCE_CLONE_BOUNDARY")
++    base_pins = clone["source_files"]
++    need(len(base_pins) == 428 and len(run["source_files"]) == 434,
++         "EXACT_DIAGNOSTIC_SOURCE_COUNTS")
++    base_before = snapshot(base, base_pins, END)
++    old_by_path = {row["path"]: row for row in base_pins}
++    overlays = specification["source_overlays"]
++    need(len(overlays) == 9, "NINE_EXACT_SOURCE_OVERLAYS")
++    by_path = {row["path"]: row for row in overlays}
++    need(len(by_path) == 9, "UNIQUE_SOURCE_OVERLAYS")
++    target = ROOT / "source"
++    need(Path(run["source_root"]) == target and not target.exists(),
++         "FRESH_DIAGNOSTIC_SOURCE")
++    target.mkdir(mode=0o700)
++    expected = {row["path"]: row for row in run["source_files"]}
++    need(len(expected) == 434 and set(expected) == set(old_by_path) | set(by_path),
++         "COMPLETE_SOURCE_CLONE_SET")
++    for relative, pin in expected.items():
++        tick()
++        part = Path(relative)
++        need(type(relative) is str and part.as_posix() == relative
++             and not part.is_absolute() and ".." not in part.parts
++             and "\\" not in relative and len(relative.encode("utf-8")) <= 505,
++             "BOUNDED_RELATIVE_SOURCE_PATH")
++        if relative in by_path:
++            item = by_path[relative]
++            original = item["text"].encode("utf-8")
++            need(len(original) <= 65536, "SOURCE_OVERLAY_BYTES")
++        else:
++            old_pin = old_by_path[relative]
++            need(all(old_pin[k] == pin[k] for k in ("bytes", "sha256", "git_blob")),
++                 "UNCHANGED_SOURCE_CLONE_PIN")
++            original = read(base / part, old_pin["bytes"])
++        observed = ident(original)
++        need(all(observed[k] == pin[k] for k in ("bytes", "sha256", "git_blob")),
++             "EXACT_ACTIVE_SOURCE_BYTES")
++        destination = target / part
++        destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
++        need(destination.parent.resolve(strict=True) == destination.parent,
++             "CANONICAL_NEW_SOURCE_PARENT")
++        put(destination, original, 2 << 20, END)
++    base_after = snapshot(base, base_pins, END)
++    need(base_after == base_before, "ORIGINAL_SOURCE_CLONE_UNCHANGED")
++    source_before = snapshot(target, run["source_files"], END)
+-    source_before = snapshot(Path(run["source_root"]), run["source_files"], END)
+     checks = []
+     for category, base, pins in (
+             ("private_inputs", run["private_inputs_root"], run["private_inputs"]),
+@@ -156,6 +204,19 @@
+     run_data = canonical(run)
+     need(ident(run_data) == specification["run_identity"], "RUN_TEXT_IDENTITY")
+     put(ROOT / "RUN.json", run_data, 1 << 20, END)
++    ordinary = specification["ordinary_run"]
++    ordinary_data = canonical(ordinary)
++    need(ident(ordinary_data) == specification["ordinary_run_identity"]
++         and len(ordinary_data) <= 262144
++         and ordinary["source_root"] == run["source_root"]
++         and ordinary["source_files"] == run["source_files"]
++         and ordinary["actual_root"] == str(ROOT / "ordinary_actual")
++         and ordinary["host_root"] == str(ROOT / "ordinary_host")
++         and not Path(ordinary["actual_root"]).exists()
++         and not Path(ordinary["host_root"]).exists(), "EXACT_ORDINARY_BINDING")
++    ordinary_path = ROOT / "RUN_DIAGNOSTIC_ORDINARY6.json"
++    put(ordinary_path, ordinary_data, 262144, END)
++    need(read(ordinary_path, 262144) == ordinary_data, "ORDINARY_RUN_READBACK")
+     authorization_path = ROOT / "EXECUTION_AUTHORIZATION.json"
+     need(not authorization_path.exists(), "AUTH_NOT_INSTALLED_BY_METADATA")
+     invocation = {
+@@ -170,8 +231,13 @@
+         "science_calls": 0, "owner_calls": 0, "model_loads": 0, "explicit_scientific_package_imports": 0,
+         "metadata_input": ident(data), "run_text": run_data.decode("ascii"),
+         "run_identity": ident(run_data), "invocation": invocation,
++        "ordinary_run_path": str(ordinary_path), "ordinary_run_identity": ident(ordinary_data),
++        "ordinary_run_exact_readback": True, "ordinary_tests_executed": 0,
+         "transport_readback": snapshot(transport, run["transport_files"], END),
++        "source_readback": source_before, "source_clone_before": base_before,
++        "source_clone_after_equal": base_after == base_before,
++        "source_clone_original_run": clone["original_run_blob"],
++        "private_and_environment": checks,
+-        "source_readback": source_before, "private_and_environment": checks,
+         "ast_only": ast_files, "own_cgroup": resources, "free_bytes_before": free,
+         "actual_absent": not Path(run["actual_root"]).exists(),
+         "host_absent": not Path(run["host_root"]).exists(), "auth_absent": not authorization_path.exists(),

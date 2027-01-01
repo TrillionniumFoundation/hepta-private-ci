@@ -821,3 +821,22 @@ runtime当前缺失不能推出原实验从未启动，也不能推出成功、�
 固定940591e5基线上新增Program/PhaseBelief分派，保留原三核。8文件实际格式化并完整回读；6新例覆盖交错文件恢复、错误状态/配置拒绝和pending原deadline晚到读回。候选首次Rust测试0，Clippy在依赖解析处失败，依赖准备继续。
 
 组合引理在固定配置、完整同输入和正常执行条件下证明分派保持及有限序列归纳；跨分区、journal、原owner/deadline和版本迁移另列前提。接口encoded-byte相等不证明RSS/Box成本相同。独立静审接受限定论证，不替代运行资格。[来源清单](mixed_kernel_r1/FORMATTED_SOURCE_CANDIDATE.json)、[引理](mixed_kernel_r1/MIXED_KERNEL_COMPOSITION_LEMMA_ZH.md)、[独审](mixed_kernel_r1/MIXED_KERNEL_COMPOSITION_INDEPENDENT_REVIEW_ZH.md)。
+
+
+## 86. Mixed R6：当前 neuron 的五核组合实际资格与活动集成
+
+8文件加入Program/PhaseBelief typed variant，保留原Sparse/Temporal/TemporalV2。固定940源码基底叠加当前neuron的15项上游改动及8候选后，原唯一 `just test -p codex-hepta-neuron --locked --offline` 实际516通过、1忽略，零重试；6新增必选各一次。原JUnit516case无failure/error/skipped；ignored项由nextest另报。全部11,879个源路径测试前后逐字相同。root完整核1,964,710B原ZIP的13成员/12payload、CRC、每件SHA与全部JUnit。
+
+随后原限定crate `just fix` 与 `just fmt` 均退出0，耗时分别11.4806和0.3199秒；原受测源字节全部保持。此后测试调用0。Clippy有四项未改动源码警告及未使用可选patch提示，不宣称零警告。当前主线读回证明所测neuron、默认路径依赖、Cargo锁/配置及27外部fixtures仍相同；其他workspace和全部optional feature未被一并验证。
+
+R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的posterior恰为Q24，原无条件“非Q24”断言错误。R5只修正该前提，并保留后续非零时间步、完整状态/回执/冷重开/原deadline断言；R5固定基线510通过，R6当前crate516通过。更早宏导入歧义编译失败及原wrapper误认nextest标准JUnit路径的失败，也由原记录加后继只读说明保留。
+
+本提交激活全部8源；异构kernel可共用原journal而不抹掉状态语义。没有新增daemon/hardware/自然任务或自主RSI资格。[完整结果](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)、[活动源码](mixed_kernel_r1/QUALIFIED_SOURCE_R6.json)、[依赖读回](mixed_kernel_r1/CURRENT_DEPENDENCY_CLOSURE_R6.json)、[首观察引理](mixed_kernel_r1/ZERO_ELAPSED_FIXTURE_LEMMA_ZH.md)。
+
+## 87. 状态流 codec R2：有限容量与原始位模式实际验证
+
+独立codec原执行outer0/child0，450项检查全部通过。99份原完整JSON记录逐字往返；固定面板1,560帧共3,895,344个原始F64槽全部位模式重建。完整原归档5成员/4payload经root另核CRC/SHA。科学候选导入、滤波、随机轨迹及模型调用均0。
+
+固定常数/交替观察面板的直接后验支持结构给出上界：数值21,989,760B、稀疏mask274,764B、其余保守开销3,232,396B，总计25,496,920B，低于原26MiB。证明依赖当前面板、状态头和零槽条件；泛用codec仍逐位保存负零。原未执行R1的流顺序错误经静审修正为R2，未冒称R1已运行。该容量与序列化资格不替代完整科学门。
+
+[交付索引](pred_continuous_prior/trace_codec_r2/DELIVERY_R2.json)绑定原结果、源、协议、容量推导及root保存原件复核；此前原科学的容量失败和未知云任务保持各自状态。

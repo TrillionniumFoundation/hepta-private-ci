@@ -215,15 +215,23 @@ fn phase_and_sparse_mixed_cold_reopen_preserves_full_typed_state_and_no_redispat
                 .checkpoint
                 .as_ref()
         );
-        // The first uniform-prior/F32 update is exactly Q24 in this fixture.
-        // Later nonzero-time propagation must exercise sub-Q24 state as well.
-        assert_eq!(
-            checkpoint
-                .probabilities()
-                .iter()
-                .any(|p| (p * Q as f64).fract() != 0.0),
-            checkpoint.sequence() > 1
-        );
+        if operation == "first" {
+            // Zero elapsed time and dyadic emissions preserve an exact Q24 initial state.
+            assert!(
+                checkpoint
+                    .probabilities()
+                    .iter()
+                    .all(|p| (p * Q as f64).fract() == 0.0)
+            );
+        } else {
+            // Continuous propagation must retain probability bits beyond Q24 precision.
+            assert!(
+                checkpoint
+                    .probabilities()
+                    .iter()
+                    .any(|p| (p * Q as f64).fract() != 0.0)
+            );
+        }
         assert_eq!(
             checked(mixed.step(&encoder, &mut transport, query.clone(), || time + 2)),
             receipt
