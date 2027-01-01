@@ -1,0 +1,68 @@
+{
+  "intent": {
+    "schema": "hepta.root.saved-grid-audit-intent.v1",
+    "actual_packet_blob": "604f5ad2d77c927e8f18a2a6bea2563aa076cba2",
+    "actual_packet_pin": {
+      "bytes": 3237922,
+      "sha256": "97e0a325956c2c0e522d69c169fa77abc191a04f71fddfc133aab85ada37f156"
+    },
+    "all49member_pins": true,
+    "inputs": {
+      "actual": {
+        "bytes": 1295137,
+        "sha256": "afc2df487c8b287d74bae94ccaca93b620a1f3b0727777e4232e45c5873e9d8c"
+      },
+      "baseline": {
+        "bytes": 354464,
+        "sha256": "7216d6da80902f62bc10317cc3adcab78ba59495917bf556e126c8b2fbcdb696"
+      },
+      "freeze": {
+        "bytes": 2080,
+        "sha256": "4ff257e21a5ad38713a74b5e164468c09420a2408b9f4b79d5af32a75346b4c1"
+      }
+    },
+    "auditor_blob": "367f3eb73e89bc6077d3e7a6ec913a30c90def6b",
+    "auditor_pin": {
+      "bytes": 16543,
+      "sha256": "7e2b6d7faf68784a6483b4bec22b665c314981e7d344b88705e86ad024ec921f"
+    },
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "execution_context": "functions V8; exact BigInt saved-data audit"
+  },
+  "result": {
+    "schema": "hepta.root.saved-grid-independent-audit.v1",
+    "status": "PASS",
+    "checks": 14077,
+    "current_section": null,
+    "current_index": null,
+    "first_error": null,
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "old_candidate_replays": 0,
+    "checked_grids": 139,
+    "checked_dp_positions": 8384,
+    "exact_probability": "11237234179387391768954561259330793/1329227995784915872903807060280344576",
+    "ever_crossed_paths": "2876731949923172292852367682388683008",
+    "first_crossing_prefix": "14",
+    "backup_errors": [
+      {
+        "name": "pending",
+        "original": "3125475/1048576",
+        "grid": "46893/16384",
+        "ratio": "34496/35925"
+      },
+      {
+        "name": "resolved",
+        "original": "274659/1048576",
+        "grid": "2349/16384",
+        "ratio": "1728/3157"
+      }
+    ],
+    "radius_comparison_counts": {
+      "smaller": 127,
+      "equal": 6,
+      "larger": 1
+    }
+  }
+}
