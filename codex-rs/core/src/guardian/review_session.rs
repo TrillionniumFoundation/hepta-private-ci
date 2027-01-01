@@ -125,6 +125,8 @@ pub(crate) struct GuardianReviewSessionParams {
 pub(crate) struct GuardianReviewSessionManager {
     state: Arc<Mutex<GuardianReviewSessionState>>,
     cancellation_token: CancellationToken,
+    #[cfg(test)]
+    spawn_owner_gate: std::sync::Mutex<Option<spawn_owner_tests::Gate>>,
 }
 
 #[derive(Default)]
@@ -557,6 +559,7 @@ impl GuardianReviewSessionManager {
 
                 if state.trunk.is_none() {
                     let spawn_cancel_token = self.cancellation_token.child_token();
+                    let spawn_cancel_guard = spawn_cancel_token.clone().drop_guard();
                     let review_session = match run_before_review_deadline_with_cancel(
                         deadline,
                         params.external_cancel.as_ref(),
@@ -585,6 +588,7 @@ impl GuardianReviewSessionManager {
                         }
                     };
                     state.trunk = Some(Arc::clone(&review_session));
+                    drop(spawn_cancel_guard.disarm());
                     spawned_trunk = true;
                 }
 
@@ -774,6 +778,8 @@ impl GuardianReviewSessionManager {
         fork_snapshot: Option<GuardianReviewForkSnapshot>,
     ) -> (GuardianReviewSessionOutcome, GuardianReviewAnalyticsResult) {
         let spawn_cancel_token = self.cancellation_token.child_token();
+        // Retain cancellation ownership until both registration and cleanup are installed.
+        let spawn_cancel_guard = spawn_cancel_token.clone().drop_guard();
         let mut fork_config = params.spawn_config.clone();
         fork_config.ephemeral = true;
         let review_session = match run_before_review_deadline_with_cancel(
@@ -803,10 +809,25 @@ impl GuardianReviewSessionManager {
                 return (outcome, GuardianReviewAnalyticsResult::without_session());
             }
         };
+        #[cfg(test)]
+        spawn_owner_tests::pause(
+            self,
+            spawn_owner_tests::GatePoint::BeforeRegister,
+            &review_session,
+        )
+        .await;
         self.register_active_ephemeral(Arc::clone(&review_session))
             .await;
         let mut cleanup =
             EphemeralReviewCleanup::new(Arc::clone(&self.state), Arc::clone(&review_session));
+        drop(spawn_cancel_guard.disarm());
+        #[cfg(test)]
+        spawn_owner_tests::pause(
+            self,
+            spawn_owner_tests::GatePoint::AfterRegister,
+            &review_session,
+        )
+        .await;
 
         let (outcome, _, analytics_result) = Box::pin(run_review_on_session(
             review_session.as_ref(),
@@ -1540,6 +1561,10 @@ async fn interrupt_and_drain_turn(
 }
 
 #[cfg(test)]
+#[path = "review_session_spawn_owner_tests.rs"]
+mod spawn_owner_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use codex_protocol::openai_models::AutoReviewMessages;
@@ -1623,7 +1648,7 @@ mod tests {
         }
     }
 
-    async fn test_review_params() -> GuardianReviewSessionParams {
+    pub(super) async fn test_review_params() -> GuardianReviewSessionParams {
         let (session, turn) = crate::session::tests::make_session_and_context().await;
         let model = turn.model_info.slug.clone();
         let reasoning_effort = turn.reasoning_effort.clone();
