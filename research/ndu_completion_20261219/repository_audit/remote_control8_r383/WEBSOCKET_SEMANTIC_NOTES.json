@@ -1,0 +1,28 @@
+{
+  "path": "codex-rs/app-server-transport/src/transport/remote_control/websocket.rs",
+  "read_scope": "Full 3591 lines, including complete inline tests. websocket_refresh_tests.rs is not read or counted.",
+  "production_join": "真实 RemoteControlWebsocket::run 按desired-state和shutdown驱动连接循环；每次run_connection仅spawn writer/reader两worker，在disable/shutdown/任一worker结束后cancel该connection token，5秒等待后abort剩余worker并drain，再进入下一cycle。原ClientTracker、server_event_rx和WebsocketState保留跨重连，不应把跨socket存续本身判为泄漏。",
+  "reader": "reader持同一ClientTracker Mutex串行bookkeep、idle sweep和handle_message。正文JSON-RPC进入真实client tracker；Pong刷新60秒deadline，数据/close/协议错误区分，ack/cursor和chunk完成水位在handle_message返回后更新。此完整原文进一步支持此前stale completion修复的串行前件；该修复保持独立包。",
+  "writer": "每次连接先重放未ACK的envelopes，再按buffer used<128决定是否继续取server-event，socket发送与cancel竞争。对同stream分配递增seq并将分段加入重放buffer；确认光标按(client,stream,seq,segment)清理。不同stream的HashMap遍历无全局顺序合同；每个stream的VecDeque保留内部顺序。",
+  "shutdown_boundaries": [
+    "5秒是合作worker等待期限，随后abort并await完成；不是对所有宿主IO/调度的hard real-time保证。",
+    "正常重连并不close所有ClientTracker clients。完整run退出才调用ClientTracker::shutdown，之后self及其receiver所有权析构。",
+    "未知Ping的独立send任务不在ClientTracker JoinSet。完整owner析构时receiver关闭可使其发送退出；disabled期间receiver仍保留，不能声称这些task在每个connection shutdown都被取消。",
+    "ClientTracker::ConnectionClosed可靠发送在活receiver不取消息时仍可阻塞；这里未证明更上层shutdown consumer顺序，因此不把该既有合同直接升级为已复现死锁。"
+  ],
+  "resource_boundaries": [
+    "BoundedOutboundBuffer::insert按每个wire envelope计数，但容量门在每次取一个logical event前只查一次。一个event可以分成多段并批量插入；128不是任何瞬间wire-frame数的严格上限。原segment最大1024与每消息100MiB限制提供另一局部边界，不是统一任务/费用lease。",
+    "server event bounded channel限制已入队消息数量，不自动限制所有未知Ping等待producer、client map或历史next_seq map。",
+    "buffer/replay clone、serde/base64和网络请求没有进入统一NDU条件law与物理费用账；从该transport源码不能宣称完整生成成本已接合。"
+  ],
+  "observed_write_completion_edge": {
+    "location": "run_server_writer_inner 1027–1064 and segment.rs 336–354/391–395",
+    "source_behavior": "split helper对于超过最大重组尺寸或无法装入segment的ServerMessage可返回Ok(empty)。writer仍推进seq，并在没有任何payload发送时对supplied write_complete_tx发送Ok(())。",
+    "status": "Concrete writer behavior; actual producer contract for Some(write_complete_tx) still needs its own caller review before classifying/fixing. No incident or new test result claimed.",
+    "next_obligation": "读真实Some producer和等待方，确认其成功含义；若要求实际write，最小修复应让被拒绝消息不发成功完成，同时保留原正常/错误/重连语义。不得靠生成超大实验来代替源码合同。"
+  },
+  "auth_state": "连接准备只按现有认证库和账号/目标身份做功能接合；同enrollment/token快照比对避免旧连接错误清掉新token。durable偏好在账号改变后经原persistence锁重读；网络成功之后desired-state再判定可能拒绝本地发布，不能把多系统效果当原子回滚。此审阅未开展密码算法/保护弱点研究。",
+  "timeouts": "30秒connect_async不含之前所有enrollment/数据库/host probe步骤；外层connect的shutdown/disable select覆盖整个连接future。认证恢复与退避watch有明确取消路径。读取到的测试/代码不是当前provider或真实account运行证据。",
+  "tests_read": "完整inline覆盖401/503错误细节、缺DB/认证、auth恢复revision、backoff取消、watch变化、周期Ping、worker abort、seq/ACK、chunk replay/dedup/invalidations及真实本机TCP测试helpers。均只读，0运行。外置refresh tests未纳信用。",
+  "ndu_scope": "真实平台连接和消息运输链，不是自然媒体encoder或全局NDU收益训练证明。"
+}

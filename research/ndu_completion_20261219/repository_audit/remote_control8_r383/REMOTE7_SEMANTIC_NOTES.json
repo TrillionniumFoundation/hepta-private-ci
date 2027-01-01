@@ -1,0 +1,68 @@
+[
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/clients.rs",
+    "read_scope": "full 304 lines",
+    "implementation": "list/revoke 构造真实 remote-control HTTP API URL，校验非空 environment 与可选 list limit 1..100，保留 cursor/order。请求使用已有授权恢复，只在401且可恢复时再发一次。成功体解码成 typed response；400/401/403/404 等转换为既有 io::ErrorKind。",
+    "caller_join": "RemoteControlHandle::list_clients/revoke_client 在本批 mod.rs 中真实调用；配置/账号/开启状态检查属于该正常入口，不是匿名网络接口或伪输入。",
+    "limits": "30秒是每个 HTTP request 的 timeout；一次恢复与第二次请求不自动共享30秒总墙钟。成功/失败响应 body 都整块 bytes 接收，此文件无字节 cap，也未对返回 data 长度重复应用请求 limit。只据此保留资源边界，未运行网络、未声称当前服务已经返回超大体。",
+    "ndu_cost": "这是连接管理 API，不产生用户任务 joint quality/条件 law 或统一 NDU 工作费用账。请求次数与模型生成费用不可混同。",
+    "scope_exclusions": "错误 preview/认证工具更深实现不在本文件全文信用中；不对未审部分声明脱敏安全。0测试。"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/client_tracker.rs",
+    "read_scope": "full 940 lines, including all inline tests",
+    "implementation": "按(client_id,stream_id)管理 ConnectionId、取消令牌、活动时刻、已交付seq和Pong状态；真实 initialize 先发 ConnectionOpened 再转 IncomingMessage。普通消息仅成功转发后更新去重水位；initialize保留重开语义。已有 ConnectionClosed 用独立任务保留 caller 取消后的发送，其他事件使用固定timeout。",
+    "primary_finding": {
+      "id": "stale_outbound_completion_closes_replacement",
+      "severity": "P1 source-confirmed",
+      "location": "handle_message 133–194; bookkeep_join_set 70–78; run_client_outbound 244–290",
+      "counterexample": "相同key再次initialize会cancel/remove旧connection并插入新ConnectionId。旧outbound随后完成只返回二元key；真实websocket reader再close_client(key)，可能关闭新连接并失效新stream状态。",
+      "current_join": "固定当前main8baf4a9d…及研究6a73ca52…目标原字相同，实际调用闭包见独立952a39f1… SOURCE_ONLY包。",
+      "minimal_fix": "completion携spawn时ConnectionId；只有当前同key被不同id持有时跳过旧完成。匹配和absent继续返回，保留正常close/stream清理。两真实生产owner回归源码已准备，未执行。"
+    },
+    "cancellation": "known-client outbound在收消息与发server队列时都select取消；shutdown先cancel child token、关闭所有map entries再drain JoinSet。既有full-queue关闭发送的detached语义有对应完整inline测试；本批不把有意可靠发送当成必然泄漏。",
+    "limits": "未知Ping各自spawn一次等待server_event_tx.send，未进此JoinSet；单队列容量不等于所有producer/clients的全局预算。进一步限制应结合完整connection生命周期与正常协议，不在这次代次修复中任意增加阈值。",
+    "tests": "原取消、阻塞队列、初始化失败、重试seq、同client不同stream与legacy测试全文已读，未运行；它们没有覆盖相同key旧completion对新代次的影响。"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/desired_state.rs",
+    "read_scope": "full 171 lines",
+    "implementation": "Unknown/Disabled/Enabled{persist_preference}明确分开。持久配置只有Some(true)判开启；缺失/false走Disabled。RPC和持久化使用独立Semaphore序列化；启用期间取得当前enrollment lease、完成正常enroll、重新检查账号，并在持久写入成功后发布watch状态。",
+    "caller_join": "同批mod.rs的enable/disable与pairing入口真实消费。current enrollment lock是带短StdMutex快照的私有Semaphore lease，不是持Tokio MutexGuard跨await；不能机械报告重入死锁。",
+    "limits": "这是同一进程RPC状态与持久配置的协调，不是网络/SQLite/进程间原子事务。await取消或后续失败的早先外部效果没有被源码宣称回滚。原错误与状态门保留。",
+    "ndu_cost": "无模型收益、生成控制或者费用采样接入。0执行。"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/host_device.rs",
+    "read_scope": "full 74 lines; external host_device_tests.rs not read",
+    "implementation": "非macOS返回None；macOS正常执行固定system_profiler硬件JSON探测，2秒timeout并kill_on_drop，取首个硬件项machine_name是否Mac mini以生成可选header。OnceCell get_or_try_init缓存成功的Some/None，错误可后续再试。",
+    "limits": "此probe stdout没有本函数内字节cap，但来源是固定本机系统命令；本批没有执行探测或推广成网络载荷问题。2秒是此probe约束，不是整个remote-control生命周期时钟。",
+    "scope": "外部测试文件没有算全文；不把设备header当已验证NDU物理费用或能力资格。"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/server_api.rs",
+    "read_scope": "full 339 lines",
+    "implementation": "enroll/refresh走真实授权HTTP API；typed错误保留message/status/retry_at，429/5xx/无status作为暂时失败。有效token的主动refresh失败可按既有退避继续，已经失效的required refresh保留失败。响应server/environment身份不符在更新token前拒绝。",
+    "caller_join": "同批mod.rs的ensure_fresh_server_credentials_with_lock、enable、pairing与websocket连接准备实际使用；不读取或导出任何凭据值。",
+    "limits": "每次request30秒，body按bytes全量读取且读取错误保留；没有此处响应体大小cap。Retry-After先按u64秒解析，再检查到i64与checked_add，不能套用此前SSE浮点溢出的结论。只有无有效未来Retry-After才选默认抖动退避。",
+    "scope": "功能与错误边界阅读，不研究认证/密码算法弱点。0网络、0测试、0凭据修改。"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/mod.rs",
+    "read_scope": "full 1090 lines; external tests modules not counted",
+    "implementation": "requirements/policy与StateRuntime可用性先决定正常入口；启动区分ResolvePersisted、DisabledEphemeral、EnabledEphemeral。shared enrollment owner使用Semaphore串行和短StdMutex快照，Drop写回快照再释放permit。enable/disable/pairing RPC采用固定锁序，更新账号前后会检查一致性。",
+    "caller_join": "RemoteControlHandle是真实公开入口，list/revoke调用clients，pairing/refresh调用server_api，start_remote_control创建真实websocket worker并返回handle+JoinHandle。worker panic按既有日志后resume。调用方持有shutdown token；不能把仅丢handle描述为已停止全部worker。",
+    "state_and_input": "配对/客户端名/watch/身份是真实连接状态，收到的JSON-RPC由transport向上转交；这里不直接编码自然媒体或计算用户任务NDU。",
+    "limits": "RPC序列化不提供跨进程事务或网络效果回滚。CHANNEL_CAPACITY仅限制对应channel，不能据此宣布所有HashMap/producer任务或消息总字节有统一lease。auth/token角色功能阅读不涉及密码分析。",
+    "tests": "本文件关联的外部测试只识别路径，未继承为全文或通过。"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/remote_control/segment.rs",
+    "read_scope": "full 469 lines",
+    "implementation": "普通非chunk事件直接Forward。chunk要求seq、stream与合法segment/count/size；最多1024段、重组消息100MiB、同时128个assembly，按客户端保持一份，顺序/metadata冲突按现有规则drop/reset。解码目标以声明size截断，不让该raw向量超过声明上限；完整消息再解JSONRPC。",
+    "caller_join": "实际WebsocketState.observe_client_message及reader在反序列化后进入该reassembler；因此普通同keyinitialize不会被chunk去重排除，支持client_tracker代次问题的真实可达性。",
+    "outbound": "普通ServerMessage先用CountingWriter计算序列化长度，超过150KiB才按目标段尺寸切片。完整raw先序列化，之后检查100MiB；过大/无法装入单段的消息按现有warn+空Vec返回，部分构造错误返回io错误。",
+    "limits": "128×100MiB只是raw assembly的逻辑上界，不是含JSON/base64/原message/输出克隆/任务的进程内存预算。未把preflight大小和后来序列化等同无分配准入；是否需要改出站丢弃语义须另读完整writer消费，当前不更改协议。",
+    "tests": "external segment_tests未读/未执行。"
+  }
+]
