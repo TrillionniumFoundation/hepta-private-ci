@@ -41,6 +41,24 @@ class RecordedReplayFormatTests(unittest.TestCase):
             ),
             (RUNTIME, RUNTIME / "HEXFIX_REVISION.json", "hex"),
             (FAILED, FAILED / "PUBLICATION_MANIFEST.json", "public"),
+            (
+                Path("research/cell_system_review_20261231/mixed_kernel_r1"),
+                Path(
+                    "research/cell_system_review_20261231/"
+                    "mixed_kernel_r1/FORMATTED_SOURCE_CANDIDATE.json"
+                ),
+                "mixed_review",
+            ),
+            (
+                Path(
+                    "research/cell_system_review_20261231/native_readiness_targeted_3p2_r1"
+                ),
+                Path(
+                    "research/cell_system_review_20261231/native_readiness_targeted_3p2_r1/"
+                    "TARGETED_3P2_R1_FIXTURE_SOURCE_MANIFEST.json"
+                ),
+                "targeted_fixture",
+            ),
         )
         for directory, manifest, layout in catalogs:
             raw = (FMT.REPO_ROOT / manifest).read_bytes()
@@ -62,6 +80,23 @@ class RecordedReplayFormatTests(unittest.TestCase):
                     for name, row in document["changes"].items()
                 )
                 rows["hex_format_check.rs"] = document["standard_library_format_check"]
+            elif layout == "mixed_review":
+                rows = {
+                    Path(row["publication_path"]).relative_to(directory).as_posix(): row
+                    for row in document["files"]
+                }
+                names = set(rows)
+            elif layout == "targeted_fixture":
+                rows = {
+                    "shared_terminal_runtime_test_support.before.rs": document[
+                        "before"
+                    ],
+                    "shared_terminal_runtime_test_support.candidate.rs": document[
+                        "candidate"
+                    ],
+                    "READINESS_FIX_R0.patch": document["patch"],
+                }
+                names = {name for name in rows if name.endswith(".rs")}
             else:
                 rows = document["public_member_hashes"]
                 names = {"hex_format_check.rs"}

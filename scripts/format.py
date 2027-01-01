@@ -919,6 +919,19 @@ def retained_recorded_replay_reference_paths(paths: set[str]) -> set[str]:
         "src/mcp/runtime/jobs_record_observe.rs",
         "src/mcp/runtime/jobs_record_observe_tests.rs",
     }
+    cell_review = Path("research/cell_system_review_20261231")
+    mixed = cell_review / "mixed_kernel_r1"
+    targeted = cell_review / "native_readiness_targeted_3p2_r1"
+    mixed_names = {
+        "source/cell_mixed.rs",
+        "source/cell_phase_belief_journal_tests.rs",
+        "source/cell_phase_mixed_journal_tests.rs",
+        "source/cell_phase_mixed_recovery_tests.rs",
+        "source/cell_program_journal_tests.rs",
+        "source/cell_program_mixed_journal_tests.rs",
+        "source/cell_temporal_v2_mixed_tests.rs",
+        "source/cell_typed_readback_tests.rs",
+    }
     catalogs = (
         (
             q32,
@@ -962,6 +975,29 @@ def retained_recorded_replay_reference_paths(paths: set[str]) -> set[str]:
             "public",
             15,
             {"hex_format_check.rs"},
+        ),
+        (
+            mixed,
+            mixed / "FORMATTED_SOURCE_CANDIDATE.json",
+            4960,
+            "a32841e0eaa59af68237dc9b0979a0e1bd1d5c4a6087f10d2d29a8aa0ba4f728",
+            "hepta.cell-mixed.formatted-source-candidate.v1",
+            "mixed_review",
+            8,
+            mixed_names,
+        ),
+        (
+            targeted,
+            targeted / "TARGETED_3P2_R1_FIXTURE_SOURCE_MANIFEST.json",
+            1006,
+            "785252ab8a530b97a5e807d35598978b2d02afb92240667f1d701f7a708ab694",
+            "hepta.native-readiness.targeted-3p2.fixture-source.v1",
+            "targeted_fixture",
+            3,
+            {
+                "shared_terminal_runtime_test_support.before.rs",
+                "shared_terminal_runtime_test_support.candidate.rs",
+            },
         ),
     )
 
@@ -1051,6 +1087,39 @@ def retained_recorded_replay_reference_paths(paths: set[str]) -> set[str]:
                     for name, row in changes.items()
                 )
                 rows["hex_format_check.rs"] = document["standard_library_format_check"]
+            elif layout == "mixed_review":
+                members = document["files"]
+                rows = {
+                    Path(row["publication_path"]).relative_to(directory).as_posix(): row
+                    for row in members
+                }
+                if (
+                    len(members) != count
+                    or set(rows) != mixed_names
+                    or document["source_qualification"][
+                        "candidate_rust_compilation_completed"
+                    ]
+                    is not False
+                    or document["source_qualification"]["clippy_completed"] is not False
+                ):
+                    raise ValueError("incomplete recorded mixed review source")
+            elif layout == "targeted_fixture":
+                if (
+                    document["path"]
+                    != "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs"
+                    or document["current_main_qualification"] is not False
+                    or document["production_change"] is not False
+                ):
+                    raise ValueError("invalid recorded targeted fixture source")
+                rows = {
+                    "shared_terminal_runtime_test_support.before.rs": document[
+                        "before"
+                    ],
+                    "shared_terminal_runtime_test_support.candidate.rs": document[
+                        "candidate"
+                    ],
+                    "READINESS_FIX_R0.patch": document["patch"],
+                }
             else:
                 rows = document["public_member_hashes"]
             if len(rows) != count or not names <= rows.keys():
