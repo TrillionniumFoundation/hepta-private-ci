@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.quadratic-grid13.fixed.run-freeze.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "owner_id": "ndu-quadratic-grid13-282018-local-v1-once",
+  "entry": "QUALIFY_QUADRATIC_GRID13.py",
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "version_observation": "3.12.16"
+  },
+  "sources": {
+    "quadratic_grid_selector.py": {
+      "bytes": 11821,
+      "sha256": "f9a42b93d2f42acc3085ff9b26d18fa5ea8b1b0a44a8d63e7f682d88f8c6a70f"
+    },
+    "direct_quadratic_reference.py": {
+      "bytes": 10678,
+      "sha256": "145c92249849928a491c1d07280c9bb5d807eef80153e5fe1d328c5b3362c70e"
+    },
+    "FIXED_EXECUTION_SPEC.json": {
+      "bytes": 20067,
+      "sha256": "2c356fa629425326fa49bf0399c978edcdf21a279a6fb52f82c7ecbb1079a372"
+    },
+    "QUALIFY_QUADRATIC_GRID13.py": {
+      "bytes": 22987,
+      "sha256": "d2b8afe869498dac91ef4d7fed32a2ec18fa4bfd9cced32f73b5c803a530fc45"
+    },
+    "EXECUTION_CONTRACT_ZH.md": {
+      "bytes": 8232,
+      "sha256": "1e71bce45c5f33fd8cc0f86d95c9824b22903520dc6adb73c1afc5ef18bc1d14"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 1868,
+      "sha256": "8297c3c35befc2e4d69b1106adb059f33ed83ed7a8bcaef395ec067e0e6aefe5"
+    }
+  },
+  "owner_source": {
+    "bytes": 19568,
+    "sha256": "b342de9ff36748910f6c5b641dfcd5982d5eed652e492c988c5c1109b9ef8220"
+  },
+  "parent_owner": {
+    "blob": "e2fcb2afbc4a38813e50d6f3ce8c72607920f43b",
+    "bytes": 18710,
+    "sha256": "2b7472dc4dbbabcec6fec777cfafeb21027438840ecde6e6fb8ab0da5ec296ff",
+    "relationship": "owner lifecycle mechanism only; prior actual statuses not inherited"
+  },
+  "limits": {
+    "CPU_soft": 25,
+    "CPU_hard": 30,
+    "AS": 268435456,
+    "FSIZE_per_stream": 2097152,
+    "NOFILE": 64,
+    "one_CPU": true,
+    "worker_soft_wall": 35,
+    "owner_wall": 45,
+    "retention_directory_bytes": 6291456
+  },
+  "no_execution_before_root_source_acceptance": true,
+  "external_capture_required_even_for_pre_admission_rejection": true
+}
