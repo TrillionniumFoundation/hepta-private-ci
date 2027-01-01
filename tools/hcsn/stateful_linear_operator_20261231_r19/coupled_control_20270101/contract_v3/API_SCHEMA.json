@@ -1,0 +1,75 @@
+{
+  "api": "independent_coupled_reference.run_reference(case)",
+  "input_fields": [
+    "id",
+    "time",
+    "temperature",
+    "terminal_cost",
+    "cells",
+    "hit_costs",
+    "pair_costs"
+  ],
+  "cell_input_fields": [
+    "beta",
+    "diffusion",
+    "reset",
+    "refractory",
+    "kind",
+    "coordinate",
+    "count"
+  ],
+  "pair_order": "lexicographic unique i<j, input order retained; zero J allowed",
+  "return": {
+    "id": "input id",
+    "method": "mpmath_100_digit_direct_joint_mp_diff",
+    "precision_digits": 100,
+    "complete_event_bounds": "integer list in cell order",
+    "joint": "[{counts: integer list, passive: decimal string, optimal: decimal string, cost: decimal string}] in itertools.product/lexicographic order",
+    "numeric_string_fields": [
+      "psi",
+      "log_psi",
+      "value",
+      "baseline",
+      "kl",
+      "energy_cost",
+      "objective",
+      "passive_regret",
+      "psi_T",
+      "V_T",
+      "linear_residual",
+      "hjb_residual"
+    ],
+    "passive_means": "decimal string list",
+    "optimal_means": "decimal string list",
+    "optimal_covariance": "square matrix of decimal strings",
+    "cells": "[{kind,prior_count,psi_x,psi_xx,psi_z,V_x,V_xx,V_z,u_star,Z}] in cell order; non-current-phase derivatives null; own age u_star=Z=0",
+    "cost_parameter_order": "kappa:0..kappa:M-1 then J:i:j in pair input order",
+    "cost_gradient": "decimal string list in cost_parameter_order",
+    "cost_hessian": "square decimal string matrix in cost_parameter_order; independently differentiated entries",
+    "counters": "integer dictionary"
+  },
+  "numeric_encoding": "100-working-digit decimal strings for mathematical values; identity, phase, count, bound, precision and counters retain JSON types",
+  "limits": {
+    "cells": 4,
+    "complete_events_per_cell": 8,
+    "complete_joint_grid": 4096,
+    "prior_count_per_cell": 64,
+    "complete_cost_over_temperature_span": 512
+  },
+  "reference_method": "direct complete passive product and Gibbs weights; mp.diff physical T, current-phase coordinates, and all cost derivatives; no conditional effective-cost mixture",
+  "case_ids": [
+    "pair_bernoulli_separable",
+    "pair_bernoulli_penalty",
+    "pair_bernoulli_reward",
+    "pair_bernoulli_history",
+    "pair_active_unreleased_age_history",
+    "pair_active_releasing_age",
+    "pair_multievent_mixed_sign",
+    "triple_active_signed_pairs",
+    "triple_mixed_ages_history",
+    "triple_all_age_atom",
+    "pair_rare_survival_high_cost",
+    "history_integer_cancellation"
+  ],
+  "history_extension": "one appended integer-history cancellation case; base case schemas and fields unchanged"
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.phase-projective.theory-addendum.v1",
+  "date": "2027-01-01",
+  "scope": "Real arithmetic counterpart of the actual Taylor32, circular squaring and uniform cutoff; strictly positive beliefs, common model, positive elapsed and common observations.",
+  "source": {
+    "ref": "c163eab353dd98356bfe4a7c7d5dd99355f91943",
+    "path": "codex-rs/hepta-neuron/src/phase_belief_cell.rs",
+    "git_blob": "bc3725afb1c61390913a7df9aafb7b0d2d975569",
+    "bytes": 13482,
+    "sha256": "bfd957067c55ae07f6f1cfdfe0938bdd5339121be277ab1f21194ef26c107a62"
+  },
+  "files": [
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_PROJECTIVE_STABILITY_ADDENDUM_ZH.md",
+      "bytes": 10548,
+      "sha256": "aa8e4ef5c3fa676d5d003c486754e77269049ffce6cebcaad44496d85879255b"
+    }
+  ],
+  "accepted_evidence_unchanged": [
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_SENSITIVITY_REVIEW_ZH.md",
+      "bytes": 13234,
+      "sha256": "3bcda203b210b8d9f8ec6e2d53e2b6c636f956adeed07772aae47961a400972f",
+      "unchanged": true
+    },
+    {
+      "path": "research/cell_event_confluence_20270101/phase_sensitivity_reference.py",
+      "bytes": 7072,
+      "sha256": "d7b9c8c2ca73eea5b055766ee8799ab2b4dab4c5d178f46e784d155b88d55124",
+      "unchanged": true
+    },
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_SENSITIVITY_REFERENCE.json",
+      "bytes": 5945,
+      "sha256": "5a14bc42007dec15c14f45ea2496fa14de5a4ef30c4df6603ce82ae003013ef5",
+      "unchanged": true
+    },
+    {
+      "path": "research/cell_event_confluence_20270101/PHASE_SENSITIVITY_SOURCE.json",
+      "bytes": 1274,
+      "sha256": "cbc60e6966eb075e217b2326fa5330051f88d1ca9cf4b5f4497fa89a35131aac",
+      "unchanged": true
+    }
+  ],
+  "new_executions": {
+    "numerical_experiments": 0,
+    "parameter_sweeps": 0,
+    "rust_tests": 0,
+    "hia_tests": 0,
+    "reference_script_runs": 0
+  },
+  "review": {
+    "independent_reviewer": "/root/hia_hcsn_audit/gaussian_renderer_review",
+    "scope": "Source and accepted proof read only; verifies positivity, minimum scaled a, convolution lower bound, domain exceptions and power-bound semantics.",
+    "mathematical_issue_found": false,
+    "clarifications_applied": [
+      "Positive-cone interior required",
+      "Zero elapsed excluded from strict bound",
+      "Power bound is an alternative upper bound, not equality"
+    ]
+  },
+  "historical_reference": {
+    "author": "Garrett Birkhoff",
+    "title": "Extensions of Jentzsch's Theorem",
+    "year": 1957,
+    "journal": "Transactions of the American Mathematical Society",
+    "volume": 85,
+    "issue": 1,
+    "pages": "219-227",
+    "verified_location": "Section 4, Lemma 1, equation (9a), pages 221-222",
+    "read_url": "https://paperzz.com/doc/7204910/extensions-of-jentzsch-s-theorem",
+    "doi": "10.1090/S0002-9947-1957-0087058-6",
+    "access_note": "Original-paper transcription read; direct AMS/DOI retrieval unavailable; no publisher PDF obtained. The finite-matrix proof is self-contained."
+  },
+  "not_qualified": [
+    "binary64 strict contraction",
+    "owner admission",
+    "network stability",
+    "RSI stability"
+  ]
+}

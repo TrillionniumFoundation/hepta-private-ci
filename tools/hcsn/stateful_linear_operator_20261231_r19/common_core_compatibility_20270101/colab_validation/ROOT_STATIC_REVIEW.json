@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.hcsn.common-core.root-independent-static-review.v1",
+  "suite_manifest_sha256": "ccd36e9762bc55d05b0a8122880522a6923d51f852ba85d8217b57df17422f1e",
+  "reviewed_core_source_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8",
+  "all_44_input_sizes_sha256_blob_sha1_verified": true,
+  "all_four_directory_closures_verified": true,
+  "panels": [
+    {
+      "panel": "single_cell",
+      "unchanged_files": [
+        "entropy_control.py",
+        "independent_entropy_reference.py",
+        "CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "API_SCHEMA.json",
+        "qualify_entropy_control.py"
+      ],
+      "exact_manifest_and_protocol_delta_verified": true,
+      "all_original_frozen_hashes_valid": true
+    },
+    {
+      "panel": "rate",
+      "unchanged_files": [
+        "entropy_control.py",
+        "rate_edit.py",
+        "independent_rate_reference.py",
+        "RATE_CASES.json",
+        "SENSITIVITY_CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "API_SCHEMA.json",
+        "qualify_rate_edit.py"
+      ],
+      "exact_manifest_and_protocol_delta_verified": true,
+      "all_original_frozen_hashes_valid": true
+    },
+    {
+      "panel": "coupled",
+      "unchanged_files": [
+        "entropy_control.py",
+        "count_potential.py",
+        "coupled_entropy_control.py",
+        "independent_coupled_reference.py",
+        "CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "API_SCHEMA.json",
+        "qualify_coupled_control.py"
+      ],
+      "exact_manifest_and_protocol_delta_verified": true,
+      "all_original_frozen_hashes_valid": true
+    },
+    {
+      "panel": "tree",
+      "unchanged_files": [
+        "entropy_control.py",
+        "count_potential.py",
+        "coupled_entropy_control.py",
+        "tree_entropy_control.py",
+        "independent_tree_reference.py",
+        "coupled_direct_reference.py",
+        "CASES.json",
+        "REFERENCE_PROTOCOL.json",
+        "API_SCHEMA.json",
+        "qualify_tree_control.py"
+      ],
+      "exact_manifest_and_protocol_delta_verified": true,
+      "all_original_frozen_hashes_valid": true
+    }
+  ],
+  "core_diff_review": "Only TransientLaw initial refractory release classification and Fraction import changed; preceding fixed kernel review/evidence retained. No claim of exact elapsed arithmetic or uniform numerical accuracy.",
+  "scientific_calls_in_this_review": 0,
+  "approved_mathematical_freeze_for_once_each_original_full_driver": true,
+  "resource_selection": "Await separately bounded current provider read-only check; no cloud allocation performed by this static review."
+}

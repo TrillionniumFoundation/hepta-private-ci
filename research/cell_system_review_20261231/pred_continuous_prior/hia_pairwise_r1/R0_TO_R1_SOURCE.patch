@@ -1,0 +1,242 @@
+--- r0/generate_reference.py
++++ r1/generate_reference.py
+@@ -116,7 +116,7 @@
+     remainder=f.calc('int.sub.checked',norm,mb)
+     f.jump('loop',(mb,exponent,remainder,f.c(1),f.c(0)))
+     e=f.block('loop',[('mb','u64'),('exponent','i64'),('r','u64'),('q','u64'),('i','u64')])
+-    f.branch(f.cmp('lt',e['i'],f.c(52)),'digit',list(e.values()),'round',list(e.values())[:4])
++    f.branch(f.cmp('lt',e['i'],f.c(52)),'digit',list(e.values()),'normal_edge',list(e.values())[:4])
+     e=f.block('digit',[('mb','u64'),('exponent','i64'),('r','u64'),('q','u64'),('i','u64')])
+     r2=f.calc('int.shl.checked',e['r'],f.c(1)); bit=f.cmp('ge',r2,e['mb'])
+     # Conditional subtraction cannot use checked subtraction on the untaken arm.
+@@ -125,6 +125,14 @@
+     digit=f.op('select',(bit,f.c(1),f.c(0)),'u64')
+     nq=f.calc('bit.or',f.calc('int.shl.checked',e['q'],f.c(1)),digit)
+     f.jump('loop',(e['mb'],e['exponent'],nr,nq,f.calc('int.add.checked',e['i'],f.c(1))))
++    # E=0 is below the normal interval before rounding. Its top half-ULP
++    # rounds to the even minimum-normal value; no subnormal output is emitted.
++    e=f.block('normal_edge',[('mb','u64'),('exponent','i64'),('r','u64'),('q','u64')])
++    f.branch(f.cmp('eq',e['exponent'],f.c(0,'i64')),
++             'minimum_normal',[e['q']],'round',list(e.values()))
++    e=f.block('minimum_normal',[('q','u64')])
++    at_boundary=f.cmp('eq',e['q'],f.c((1 << 53)-1))
++    f.ret(f.op('select',(at_boundary,f.c(1 << 52),f.c(0)),'u64'))
+     e=f.block('round',[('mb','u64'),('exponent','i64'),('r','u64'),('q','u64')])
+     r2=f.calc('int.shl.checked',e['r'],f.c(1))
+     odd=f.cmp('ne',f.calc('bit.and',e['q'],f.c(1)),f.c(0))
+@@ -424,7 +432,7 @@
+     scalar=raw.decode('ascii').split('\n',2)[2]
+     # Core explicit exports are scalar-only. The closed native byte manifest,
+     # not the Core scalar-export declaration, exposes the two borrowed entries.
+-    head='hia-asm.v1 hepta.hia.program.v9 gaussian_fixed_pairwise_r0\n'
++    head='hia-asm.v1 hepta.hia.program.v9 gaussian_fixed_pairwise_r1\n'
+     return head+scalar+'\n'+division()+pairwise()+scan_range()+equal_words()+copy_within()+copy_words()+prediction()+model_valid()+seed()+step()
+ 
+ 
+@@ -432,7 +440,7 @@
+     text=render()
+     destination=ROOT/'hia_binary64_gaussian_pairwise_reference.hepta'
+     destination.write_text(text,encoding='ascii')
+-    result={'schema':'gaussian-pairwise.source-materialization.r0',
++    result={'schema':'gaussian-pairwise.source-materialization.r1',
+             'source_bytes':len(text.encode('ascii')),'source_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),
+             'official_parse_calls':0,'compiler_calls':0,'core_vm_calls':0,'native_calls':0,
+             'note':'Source rendering only; no correctness or refinement qualification.'}
+--- r0/hia_binary64_gaussian_pairwise_reference.hepta
++++ r1/hia_binary64_gaussian_pairwise_reference.hepta
+@@ -1,4 +1,4 @@
+-hia-asm.v1 hepta.hia.program.v9 gaussian_fixed_pairwise_r0
++hia-asm.v1 hepta.hia.program.v9 gaussian_fixed_pairwise_r1
+ fn add64(v0:u64,v1:u64) -> (u64) effects(read,write,trap) entry(b0)
+ block b0(v0:u64,v1:u64)
+   v2:u64 = const() {"value":9223372036854775807}
+@@ -416,7 +416,7 @@
+ block loop(loop_mb:u64,loop_exponent:i64,loop_r:u64,loop_q:u64,loop_i:u64)
+   v35:u64 = const() {"value":52}
+   v36:bool = compare.lt(loop_i,v35)
+-  branch v36 digit(loop_mb,loop_exponent,loop_r,loop_q,loop_i) round(loop_mb,loop_exponent,loop_r,loop_q)
++  branch v36 digit(loop_mb,loop_exponent,loop_r,loop_q,loop_i) normal_edge(loop_mb,loop_exponent,loop_r,loop_q)
+ block digit(digit_mb:u64,digit_exponent:i64,digit_r:u64,digit_q:u64,digit_i:u64)
+   v37:u64 = const() {"value":1}
+   v38:u64 = int.shl.checked(digit_r,v37)
+@@ -432,46 +432,57 @@
+   v48:u64 = const() {"value":1}
+   v49:u64 = int.add.checked(digit_i,v48)
+   jump loop(digit_mb,digit_exponent,v41,v47,v49)
++block normal_edge(normal_edge_mb:u64,normal_edge_exponent:i64,normal_edge_r:u64,normal_edge_q:u64)
++  v50:i64 = const() {"value":0}
++  v51:bool = compare.eq(normal_edge_exponent,v50)
++  branch v51 minimum_normal(normal_edge_q) round(normal_edge_mb,normal_edge_exponent,normal_edge_r,normal_edge_q)
++block minimum_normal(minimum_normal_q:u64)
++  v52:u64 = const() {"value":9007199254740991}
++  v53:bool = compare.eq(minimum_normal_q,v52)
++  v54:u64 = const() {"value":4503599627370496}
++  v55:u64 = const() {"value":0}
++  v56:u64 = select(v53,v54,v55)
++  ret(v56)
+ block round(round_mb:u64,round_exponent:i64,round_r:u64,round_q:u64)
+-  v50:u64 = const() {"value":1}
+-  v51:u64 = int.shl.checked(round_r,v50)
+-  v52:u64 = const() {"value":1}
+-  v53:u64 = bit.and(round_q,v52)
+-  v54:u64 = const() {"value":0}
+-  v55:bool = compare.ne(v53,v54)
+-  v56:bool = compare.gt(v51,round_mb)
+-  v57:bool = compare.eq(v51,round_mb)
+-  v58:bool = bool.and(v57,v55)
+-  v59:bool = bool.or(v56,v58)
+-  v60:u64 = const() {"value":1}
++  v57:u64 = const() {"value":1}
++  v58:u64 = int.shl.checked(round_r,v57)
++  v59:u64 = const() {"value":1}
++  v60:u64 = bit.and(round_q,v59)
+   v61:u64 = const() {"value":0}
+-  v62:u64 = select(v59,v60,v61)
+-  v63:u64 = int.add.checked(round_q,v62)
+-  v64:u64 = const() {"value":9007199254740992}
+-  v65:bool = compare.eq(v63,v64)
+-  v66:u64 = const() {"value":1}
+-  v67:u64 = int.shr.checked(v63,v66)
+-  v68:u64 = select(v65,v67,v63)
+-  v69:i64 = const() {"value":1}
+-  v70:i64 = int.add.checked(round_exponent,v69)
+-  v71:i64 = select(v65,v70,round_exponent)
+-  v72:i64 = const() {"value":1}
+-  v73:bool = compare.ge(v71,v72)
+-  v74:i64 = const() {"value":2046}
+-  v75:bool = compare.le(v71,v74)
+-  v76:bool = bool.and(v73,v75)
+-  branch v76 guard_76(v68,v71) bad()
+-block guard_76(guard_76_mantissa:u64,guard_76_exponent:i64)
+-  v77:u64 = int.cast(guard_76_exponent) {"mode":"checked"}
+-  v78:u64 = const() {"value":52}
+-  v79:u64 = int.shl.checked(v77,v78)
+-  v80:u64 = const() {"value":4503599627370495}
+-  v81:u64 = bit.and(guard_76_mantissa,v80)
+-  v82:u64 = bit.or(v79,v81)
+-  ret(v82)
++  v62:bool = compare.ne(v60,v61)
++  v63:bool = compare.gt(v58,round_mb)
++  v64:bool = compare.eq(v58,round_mb)
++  v65:bool = bool.and(v64,v62)
++  v66:bool = bool.or(v63,v65)
++  v67:u64 = const() {"value":1}
++  v68:u64 = const() {"value":0}
++  v69:u64 = select(v66,v67,v68)
++  v70:u64 = int.add.checked(round_q,v69)
++  v71:u64 = const() {"value":9007199254740992}
++  v72:bool = compare.eq(v70,v71)
++  v73:u64 = const() {"value":1}
++  v74:u64 = int.shr.checked(v70,v73)
++  v75:u64 = select(v72,v74,v70)
++  v76:i64 = const() {"value":1}
++  v77:i64 = int.add.checked(round_exponent,v76)
++  v78:i64 = select(v72,v77,round_exponent)
++  v79:i64 = const() {"value":1}
++  v80:bool = compare.ge(v78,v79)
++  v81:i64 = const() {"value":2046}
++  v82:bool = compare.le(v78,v81)
++  v83:bool = bool.and(v80,v82)
++  branch v83 guard_83(v75,v78) bad()
++block guard_83(guard_83_mantissa:u64,guard_83_exponent:i64)
++  v84:u64 = int.cast(guard_83_exponent) {"mode":"checked"}
++  v85:u64 = const() {"value":52}
++  v86:u64 = int.shl.checked(v84,v85)
++  v87:u64 = const() {"value":4503599627370495}
++  v88:u64 = bit.and(guard_83_mantissa,v87)
++  v89:u64 = bit.or(v86,v88)
++  ret(v89)
+ block bad()
+-  v83:u64 = const() {"value":0}
+-  ret(v83)
++  v90:u64 = const() {"value":0}
++  ret(v90)
+ end
+ fn gp_pairwise(entry_buf:mutbuf,entry_base:usize,entry_count:usize) -> (u64) effects(read,write,trap) entry(entry)
+ block entry(entry_buf:mutbuf,entry_base:usize,entry_count:usize)
+--- r0/hia_binary64_gaussian_pairwise.py
++++ r1/hia_binary64_gaussian_pairwise.py
+@@ -1,4 +1,4 @@
+-"""Closed Gaussian 33x33 positive-mass Core-v9 profile, authored R0.
++"""Closed Gaussian 33x33 positive-mass Core-v9 profile, authored R1.
+ 
+ This candidate is not installed or qualified. All loops, memory, software
+ division, domain checks and commit ordering remain ordinary Core lowering.
+@@ -8,9 +8,9 @@
+ from pathlib import Path
+ import struct
+ 
+-PROFILE = 'hepta.hia.program.direct-linux-x86_64-gaussian33-pairwise-r0'
+-SELECTION = 'gaussian33-pairwise-rne-r0'
+-REFERENCE_SHA256 = '0d94f50db5bf0b76347f127a336a5bb7c273fcf79cb462a2cdf07c75851f1e1e'
++PROFILE = 'hepta.hia.program.direct-linux-x86_64-gaussian33-pairwise-r1'
++SELECTION = 'gaussian33-pairwise-rne-r1'
++REFERENCE_SHA256 = '23044f6892a52839f698a848b07a6e490e63433667003d37b284b381a537c1f5'
+ CORE_SCHEMA = 'hepta.hia.program.v9'
+ BUFFER_EXPORTS = (('gp_seed', 17584), ('gp_step', 17584))
+ PRIVATE = {name: '__gp_binary64_'+name+'_sse2' for name in ('add64','mul64')}
+@@ -19,7 +19,7 @@
+     'exact whole software-reference graph is pinned; no generic float type or opcode is introduced',
+     'only original add64/mul64 use existing complete scalar RNE templates; no DIVSD or FMA is introduced',
+     'each SSE2 leaf saves/restores MXCSR and runs with 0x1f80, RNE and gradual underflow',
+-    'positive-normal division uses ordinary integer Core with 52 exact quotient-bit rounds and ties-to-even',
++    'positive-normal division uses ordinary integer Core with 52 exact quotient-bit rounds, ties-to-even and the minimum-normal rounding edge',
+     'fixed adjacent-pair reductions carry odd final elements without arithmetic; tree order is never reassociated',
+     'ordinary Core owns all control, checked address arithmetic, byte guards, allocations and marker ordering',
+     'calloc returns fresh disjoint zeroed storage or null; free releases a live allocation; abort is the original trap exit',
+@@ -105,7 +105,7 @@
+                          adapter_bytes=len(adapter['body']), adapter_sha256=sha256(adapter['body']).hexdigest()))
+     return dict(selection=selection, isa='sse2', operations=rows,
+                 state_entries=2178, nodes_per_axis=33, horizon=64,
+-                division='integer-positive-normal-52-rounds-rne',
++                division='integer-positive-normal-52-rounds-rne-with-min-normal-edge',
+                 reduction='adjacent-pair; odd-last-copy; no-reassociation',
+                 local_heap_bytes=43560, max_borrowed_extent=17584,
+                 caller_provenance_authenticated=False, universal_refinement_proved=False)
+--- r0/hia_binary64_profile_dispatch.py
++++ r1/hia_binary64_profile_dispatch.py
+@@ -4,7 +4,7 @@
+   from . import hia_binary64_sse2 as module
+  elif type(selection)is str and selection=="r50-gemm2x128-f32lifted-rne-v1":
+   from . import hia_binary64_gemm as module
+- elif type(selection)is str and selection=="gaussian33-pairwise-rne-r0":
++ elif type(selection)is str and selection=="gaussian33-pairwise-rne-r1":
+   from . import hia_binary64_gaussian_pairwise as module
+  else:
+   from .hia_program_native import HIAProgramNativeRejected
+@@ -17,9 +17,9 @@
+ def inspect_image(data,image,program,selection,kind):
+  return owner(selection).inspect_image(data,image,program,selection,kind)
+ def uses_core_abort(selection):
+- return selection in ("r50-gemm2x128-f32lifted-rne-v1", "gaussian33-pairwise-rne-r0")
++ return selection in ("r50-gemm2x128-f32lifted-rne-v1", "gaussian33-pairwise-rne-r1")
+ def runtime_assumptions(selection):
+- if selection in ("r50-gemm2x128-f32lifted-rne-v1", "gaussian33-pairwise-rne-r0"):
++ if selection in ("r50-gemm2x128-f32lifted-rne-v1", "gaussian33-pairwise-rne-r1"):
+   return list(owner(selection).RUNTIME_ASSUMPTIONS)
+  owner(selection)
+  return [
+--- r0/pack_model.py
++++ r1/pack_model.py
+@@ -8,8 +8,8 @@
+ import math
+ import struct
+ 
+-PROFILE = 'gaussian33-pairwise-rne-r0'
+-SOURCE_SHA256 = '0d94f50db5bf0b76347f127a336a5bb7c273fcf79cb462a2cdf07c75851f1e1e'
++PROFILE = 'gaussian33-pairwise-rne-r1'
++SOURCE_SHA256 = '23044f6892a52839f698a848b07a6e490e63433667003d37b284b381a537c1f5'
+ RULES = {
+     '961d9cce0831c2d17d35d167fc96a93769e598daf0059d1cb741a4aa4089a6d1': (1,1,'lower'),
+     'b675c739c9b95aebdd95a0c9de1eb70aadb0e6a4d616154942ebcd5ca92ab5b1': (1,1,'upper'),
+--- r0/static_step_bound.py
++++ r1/static_step_bound.py
+@@ -74,7 +74,7 @@
+ def main():
+     source=(ROOT/'hia_binary64_gaussian_pairwise_reference.hepta').read_bytes()
+     blocks=inventory(source.decode('ascii'))
+-    result=dict(schema='gaussian-pairwise.static-source-step-bound.r0',
++    result=dict(schema='gaussian-pairwise.static-source-step-bound.r1',
+                 source_bytes=len(source),source_sha256=hashlib.sha256(source).hexdigest(),
+                 functions=len(blocks),blocks=sum(len(b)for b in blocks.values()),
+                 instructions_and_terminators=sum(x['ticks']for b in blocks.values()for x in b.values()),

@@ -1,0 +1,46 @@
+{
+  "base_commit": "475bae8f978796e2fb8cd7ffc33bd4f72a8ad230",
+  "tested_freeze_sha256": "e919ea0d67fa3c4ee8f3910bf5ef3c3609ff17319267e9cf5a952a17a572b975",
+  "gate_scope": "Combined V2 candidate; stages are not separately executed test gates",
+  "stages": [
+    {
+      "stage": "A",
+      "files": 11,
+      "added_lines": 477,
+      "deleted_lines": 3,
+      "changed_lines": 480,
+      "patch_sha256": "68fb0726adfd96b9a554d30b47e11a83c81fb1fd8b6e0350c437ef488308fb06",
+      "depends_on": "fixed baseline"
+    },
+    {
+      "stage": "B",
+      "files": 2,
+      "added_lines": 611,
+      "deleted_lines": 0,
+      "changed_lines": 611,
+      "patch_sha256": "30e8275d06c587d6a8999d0578c9abf6648c7c65522ce58c41d182ac829034aa",
+      "depends_on": "fixed baseline plus Stage A"
+    }
+  ],
+  "publication": {
+    "stage_A_commit": "bbb9e0baf08b65643442136f7ff8ae73a958d51d",
+    "stage_B_commit": "8e5390d23fde8261f67c2dddbd7ead86122358da",
+    "publisher": "root; exact expected preimages checked before CAS",
+    "scientific_source_remains": "475bae8f978796e2fb8cd7ffc33bd4f72a8ad230 plus frozen V2 candidate"
+  },
+  "files": [
+    {"path":"codex-rs/hepta-neuron/BUILD.bazel","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/BUILD.bazel","git_blob":"f86f1a504326e25ff281e973e4bea2fba1f4ec9c","sha256":"3d816e2fc6eff5e810a8edc8d2ffb6156e1ef8324791265c96c915bc3ed6f87e","bytes":1652,"lines":50},"tested":{"sha256":"8c283b6d5d6325bef22d62ae769d268d7d7b43c505034314ae7730372f36b71e","git_blob":"65c3416796892cdf926a0a5143d4396b25197b5b","bytes":1750,"lines":52},"final":{"sha256":"8c283b6d5d6325bef22d62ae769d268d7d7b43c505034314ae7730372f36b71e","git_blob":"65c3416796892cdf926a0a5143d4396b25197b5b","bytes":1750,"lines":52},"added_lines":2,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/fixtures/phase_forecast_delayed_v1.json","stage":"A","preimage":null,"tested":{"sha256":"6fddcbcf77f05c368f6fd56d3169c477cf4ce60deb78e95d0a779739865dc2d3","git_blob":"8a4231026a7e33a2c0be3c76e1afdb3872937582","bytes":584,"lines":36},"final":{"sha256":"6fddcbcf77f05c368f6fd56d3169c477cf4ce60deb78e95d0a779739865dc2d3","git_blob":"8a4231026a7e33a2c0be3c76e1afdb3872937582","bytes":584,"lines":36},"added_lines":36,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/fixtures/phase_forecast_now_v1.json","stage":"A","preimage":null,"tested":{"sha256":"4b86e1b273187de81b699ad5896617df3dfb990947854702684efac62fd23fe0","git_blob":"cba2621976cc425c454e2d9ae5e424eed4aaa1c3","bytes":578,"lines":36},"final":{"sha256":"4b86e1b273187de81b699ad5896617df3dfb990947854702684efac62fd23fe0","git_blob":"cba2621976cc425c454e2d9ae5e424eed4aaa1c3","bytes":578,"lines":36},"added_lines":36,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/cell_journal.rs","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/src/cell_journal.rs","git_blob":"0a96b1fdcb3b37540d73043bad2b2792ac74a704","sha256":"eacf2b955aa7ac905ac73b439bd104020db39acfe1b7a570127c3571c9b49a1d","bytes":21385,"lines":641},"tested":{"sha256":"c2e8df2b7baefde05a3fd149c8ae64b9c82d597c0dec6c7d57b1458265064dab","git_blob":"b1ce54332cfcccf8b5de474eb38bd4469cd26faa","bytes":21448,"lines":643},"final":{"sha256":"c2e8df2b7baefde05a3fd149c8ae64b9c82d597c0dec6c7d57b1458265064dab","git_blob":"b1ce54332cfcccf8b5de474eb38bd4469cd26faa","bytes":21448,"lines":643},"added_lines":2,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/cell_journal_genesis.rs","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/src/cell_journal_genesis.rs","git_blob":"ae648812942a71cb704a337fd1f9b84aa3445cf3","sha256":"0d327be4c9122cc36dfde986b3c2b400b5bffe7bf8fe861ef7bba23927f42276","bytes":9608,"lines":259},"tested":{"sha256":"9f377c31394574d42e596cc44ee8b0a70c347fc33ded7f2a59e7a79f1c23c274","git_blob":"33987623a3ea57c68602a0f3c08f225e8d2fd2bc","bytes":9790,"lines":262},"final":{"sha256":"9f377c31394574d42e596cc44ee8b0a70c347fc33ded7f2a59e7a79f1c23c274","git_blob":"33987623a3ea57c68602a0f3c08f225e8d2fd2bc","bytes":9790,"lines":262},"added_lines":4,"deleted_lines":1},
+    {"path":"codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs","git_blob":"c99c73a47221471bfdd31b69510fdd33c1b19ad0","sha256":"eb3c22d80297892c7bf6c2263ae9b1e006db48756ccc4d8ad05d0c49ec6d30ae","bytes":5182,"lines":133},"tested":{"sha256":"5a36ee9fa1c92b4eaf16855fca383b31bc897b959af78cbef0939a31410725bd","git_blob":"e58d189ddf58ee9d680991ceda21f8a97cd97cfc","bytes":5212,"lines":133},"final":{"sha256":"5a36ee9fa1c92b4eaf16855fca383b31bc897b959af78cbef0939a31410725bd","git_blob":"e58d189ddf58ee9d680991ceda21f8a97cd97cfc","bytes":5212,"lines":133},"added_lines":1,"deleted_lines":1},
+    {"path":"codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs","stage":"A","preimage":null,"tested":{"sha256":"554c03cbdfe70e19fceed0f4d712eda339300fec53870fe8af8fec280ad3fbb4","git_blob":"676c0a41f31e525d98615945a99c56108cf7531a","bytes":5038,"lines":103},"final":{"sha256":"cc2595ed22aeeaf919bc278b0dbdb66ebb3e508f6e2792a22950fe3c0f21fbe1","git_blob":"6a24d3d448cd62c8c475e788137120177ed2f635","bytes":5496,"lines":140},"added_lines":140,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/cell_journal_readback.rs","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/src/cell_journal_readback.rs","git_blob":"7cb07f3a3690d159734d7792779e84aa671af074","sha256":"6c2f334b50646b12eef834f6eb3524b4310012efa994d72546e5158864f840f4","bytes":6705,"lines":192},"tested":{"sha256":"baefcbc894e6e32ae0349775bcab64409f9cbb80fa5fa27d7e6b1215a396c8a4","git_blob":"effca5ccb9950f7a23cd77f58164dd7003e8c7ca","bytes":6744,"lines":192},"final":{"sha256":"baefcbc894e6e32ae0349775bcab64409f9cbb80fa5fa27d7e6b1215a396c8a4","git_blob":"effca5ccb9950f7a23cd77f58164dd7003e8c7ca","bytes":6744,"lines":192},"added_lines":1,"deleted_lines":1},
+    {"path":"codex-rs/hepta-neuron/src/cell_phase_belief_clone_tests.rs","stage":"B","preimage":{"path":"codex-rs/hepta-neuron/src/cell_phase_belief_clone_tests.rs","git_blob":"869cdad6d27c87b14e61ab8cd7d1e35abbdae293","sha256":"606802daad4b33c800d3dfa7438caca27b5129ff42fcb85c3eacaa49ec9bd5a2","bytes":15149,"lines":467},"tested":{"sha256":"dc5271786e6e452b98f07ef6335a65e3d8d2c2e7b68ba697e4714dc72117f4d4","git_blob":"cc481026975805d6c5054caaad2ac1bacb20dad3","bytes":15205,"lines":470},"final":{"sha256":"dc5271786e6e452b98f07ef6335a65e3d8d2c2e7b68ba697e4714dc72117f4d4","git_blob":"cc481026975805d6c5054caaad2ac1bacb20dad3","bytes":15205,"lines":470},"added_lines":3,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/cell_phase_forecast_tests.rs","stage":"B","preimage":null,"tested":{"sha256":"7457101d32cf5d159453396b51ba74ad2a4c90a0489d6913e490cb0e26ab3ee6","git_blob":"50e8926aa2ed1bcc0f171a3af07f75c311906849","bytes":16497,"lines":277},"final":{"sha256":"aaf8aad622e78db3edcc73a05c20790caa08e26121e3fe4be1c14b3b4837d7b4","git_blob":"22e3c88d7573a158ccf3dd1de5f7423fb56b1bf8","bytes":19868,"lines":608},"added_lines":608,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/lib.rs","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/src/lib.rs","git_blob":"93bd40f17837d4baa36e732422b30f0ab54c3b4a","sha256":"ed9c69b5138223e74b2661b2a95647a53ab5c6f7607e5b00af4438f8e4eab43b","bytes":19903,"lines":520},"tested":{"sha256":"47360b82831d3d3fe05d61747d724917b7c8052c61f762b22e17c2bf939a70ea","git_blob":"e844bcb98e9abce172a8b2988bc57058d7316884","bytes":20033,"lines":522},"final":{"sha256":"534af63158f0b1472c9b155916929f5b0f81f256e1de503809cb831b5d9f2483","git_blob":"8c39e16539b2ea50622326322da332660066e5f7","bytes":20033,"lines":522},"added_lines":2,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/phase_belief_cell.rs","stage":"A","preimage":{"path":"codex-rs/hepta-neuron/src/phase_belief_cell.rs","git_blob":"bc3725afb1c61390913a7df9aafb7b0d2d975569","sha256":"bfd957067c55ae07f6f1cfdfe0938bdd5339121be277ab1f21194ef26c107a62","bytes":13482,"lines":381},"tested":{"sha256":"f89d10b7dcdf163eaf2bacbca86bbea9acbccd769342cd39e3ba2791a2937a03","git_blob":"1b7eb07790b840158ed48e99739a938774f9742b","bytes":13545,"lines":384},"final":{"sha256":"f89d10b7dcdf163eaf2bacbca86bbea9acbccd769342cd39e3ba2791a2937a03","git_blob":"1b7eb07790b840158ed48e99739a938774f9742b","bytes":13545,"lines":384},"added_lines":3,"deleted_lines":0},
+    {"path":"codex-rs/hepta-neuron/src/phase_belief_forecast.rs","stage":"A","preimage":null,"tested":{"sha256":"1f6322c267229cb5ddc923b8687dd1ea7363f4b6c9572d25d4ad09d065bd00e6","git_blob":"76a32a4abc6f3884544ad57cd475dda6b865b124","bytes":9272,"lines":200},"final":{"sha256":"4482d481b81575fdf2f7df820cc597e359a14635529bd9446a1b3666b0c72e49","git_blob":"848bf9e157d03f80a418b33770910259bbad2eb6","bytes":10234,"lines":250},"added_lines":250,"deleted_lines":0}
+  ]
+}

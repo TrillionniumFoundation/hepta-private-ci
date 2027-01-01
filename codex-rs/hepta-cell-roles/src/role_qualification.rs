@@ -36,22 +36,38 @@ impl RoleQualificationHarnessV1 {
         definition: CellDefinitionV2,
         metric_profile: CellRoleMetricProfileV1,
     ) -> Result<Self, RoleQualificationErrorV1> {
-        definition
-            .validate()
-            .map_err(RoleQualificationErrorV1::Definition)?;
-        metric_profile
-            .validate()
-            .map_err(RoleQualificationErrorV1::Metric)?;
-        if definition.role != metric_profile.role {
-            return Err(RoleQualificationErrorV1::RoleMismatch {
-                expected: definition.role,
-                actual: metric_profile.role,
-            });
-        }
-        Ok(Self {
+        let harness = Self {
             definition,
             metric_profile,
-        })
+        };
+        harness.validate_bindings()?;
+        Ok(harness)
+    }
+
+    fn validate_bindings(&self) -> Result<(), RoleQualificationErrorV1> {
+        self.definition
+            .validate()
+            .map_err(RoleQualificationErrorV1::Definition)?;
+        let profile_digest = self
+            .metric_profile
+            .content_digest()
+            .map_err(RoleQualificationErrorV1::Metric)?;
+        if self.definition.role != self.metric_profile.role {
+            return Err(RoleQualificationErrorV1::RoleMismatch {
+                expected: self.definition.role,
+                actual: self.metric_profile.role,
+            });
+        }
+        if self.definition.objective_digest != self.metric_profile.objective_digest
+            || self.definition.capability_profile.objective_digest
+                != self.definition.objective_digest
+        {
+            return Err(RoleQualificationErrorV1::Binding("objective"));
+        }
+        if self.definition.capability_profile.evaluation_profile_digest != profile_digest {
+            return Err(RoleQualificationErrorV1::Binding("evaluation profile"));
+        }
+        Ok(())
     }
 
     /// Ask the existing owner to reload, execute one bounded step, and
@@ -142,6 +158,7 @@ impl RoleQualificationHarnessV1 {
         metric_receipt: &CellRoleMetricReceiptV1,
         fault: &RoleQualificationFaultReceiptV1,
     ) -> Result<Digest32, RoleQualificationErrorV1> {
+        self.validate_bindings()?;
         artifact.validate_against(&self.definition)?;
         step.validate()
             .map_err(RoleQualificationErrorV1::Contract)?;
@@ -189,6 +206,9 @@ impl RoleQualificationHarnessV1 {
         metric_receipt: &CellRoleMetricReceiptV1,
         fault_kind: RoleQualificationFaultKindV1,
     ) -> Result<RoleQualificationComponentsV1, RoleQualificationErrorV1> {
+        // Public configuration fields can change after construction. Revalidate
+        // the objective and profile before invoking any owner operation.
+        self.validate_bindings()?;
         require_digest(input_frontier_digest, "input frontier")?;
         let owner_definition = owner.definition();
         let owner_definition_digest = owner_definition

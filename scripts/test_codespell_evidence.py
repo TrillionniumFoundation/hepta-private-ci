@@ -682,6 +682,144 @@ class CurrentScanSupplementTests(unittest.TestCase):
                 gate.verify_findings(changed, selected)
 
 
+class CurrentMainSyncReviewTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).parent
+        self.data = (root / Path(gate.CURRENT_MAIN_SYNC_PATH).name).read_bytes()
+        self.document = json.loads(self.data)
+        self.main = gate.load_main_sync_review(self.data, gate.CURRENT_MAIN_SYNC_DIGEST)
+        self.base = gate.combine_current_reviews(
+            gate.load_current_review(
+                (root / Path(gate.CURRENT_REVIEW_PATH).name).read_bytes(),
+                gate.CURRENT_REVIEW_DIGEST,
+            ),
+            gate.load_current_supplement(
+                (root / Path(gate.CURRENT_SUPPLEMENT_PATH).name).read_bytes(),
+                gate.CURRENT_SUPPLEMENT_DIGEST,
+            ),
+        )
+
+    def test_main_scan_preserves_prior_scopes_and_exact_shared_findings(self):
+        self.assertEqual(len(self.main[0]), 11)
+        self.assertEqual(sum(self.main[1].values()), 22)
+        self.assertFalse(self.main[2])
+        before = tuple(dict(part) for part in self.base)
+        combined = gate.combine_main_sync_review(self.base, self.main)
+        self.assertEqual(sum(combined[1].values()), 692)
+        self.assertEqual(tuple(dict(part) for part in self.base), before)
+        if hasattr(gate, "load_integration_review"):
+            data = (
+                Path(__file__).parent / Path(gate.CURRENT_INTEGRATION_PATH).name
+            ).read_bytes()
+            integration = gate.load_integration_review(
+                data, gate.CURRENT_INTEGRATION_DIGEST
+            )
+            current = gate.combine_current_reviews(self.base, integration)
+            complete = gate.combine_main_sync_review(current, self.main)
+            self.assertEqual(sum(current[1].values()), 735)
+            self.assertEqual(sum(complete[1].values()), 754)
+
+    def test_main_review_seal_source_and_scope_cannot_be_extended(self):
+        with self.assertRaises(ValueError):
+            gate.load_main_sync_review(self.data + b" ", gate.CURRENT_MAIN_SYNC_DIGEST)
+        variants = []
+        for field in (
+            "source_commit",
+            "base_review_sha256",
+            "base_supplement_sha256",
+            "shared_integration_review_sha256",
+        ):
+            value = json.loads(self.data)
+            value[field] = "0" * len(value[field])
+            variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][0]["diagnostics"][0]["count"] += 1
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"].pop()
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][0]["review_note"] = ""
+        variants.append(value)
+        for value in variants:
+            data = json.dumps(value).encode()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.load_main_sync_review(data, hashlib.sha256(data).hexdigest())
+
+    def test_main_review_does_not_accept_other_coordinates_or_extra_copies(self):
+        path = self.document["entries"][0]["path"]
+        expected = Counter(
+            {
+                key: count
+                for key, count in self.main[1].items()
+                if key[:2] == (path, 148)
+            }
+        )
+        finding = (path, 148, "u" + "e", "use, due")
+        gate.verify_findings([finding], expected)
+        for findings in (
+            [finding, finding],
+            [(path, 150, finding[2], finding[3])],
+            [("other.py", *finding[1:])],
+        ):
+            with self.subTest(findings=findings), self.assertRaises(ValueError):
+                gate.verify_findings(findings, expected)
+
+    def test_shared_source_requires_identical_bytes_coordinates_and_multiplicity(self):
+        path = next(iter(gate.MAIN_SYNC_SHARED_SOURCES))
+        selected = (
+            {
+                name: blob
+                for name, blob in self.main[0].items()
+                if name in gate.CURRENT_CONFIG_PATHS or name == path
+            },
+            Counter(
+                {key: count for key, count in self.main[1].items() if key[0] == path}
+            ),
+            Counter(),
+        )
+        current = gate.combine_current_reviews(self.base, selected)
+        combined = gate.combine_main_sync_review(current, self.main)
+        self.assertEqual(sum(combined[1].values()), 692)
+        self.assertEqual(sum(current[1].values()), 673)
+        changed = []
+        files, expected, warnings = dict(selected[0]), selected[1].copy(), Counter()
+        files[path] = "0" * 40
+        changed.append((files, expected, warnings))
+        files, expected, warnings = dict(selected[0]), selected[1].copy(), Counter()
+        key = next(iter(expected))
+        expected[(key[0], key[1] + 1, key[2])] = expected.pop(key)
+        changed.append((files, expected, warnings))
+        files, expected, warnings = dict(selected[0]), selected[1].copy(), Counter()
+        expected[next(iter(expected))] += 1
+        changed.append((files, expected, warnings))
+        changed.append((dict(selected[0]), selected[1].copy(), Counter({path: 1})))
+        for review in changed:
+            current = gate.combine_current_reviews(self.base, review)
+            with self.subTest(review=review), self.assertRaises(ValueError):
+                gate.combine_main_sync_review(current, self.main)
+        other = self.document["entries"][0]["path"]
+        unapproved = (
+            {
+                name: blob
+                for name, blob in self.main[0].items()
+                if name in gate.CURRENT_CONFIG_PATHS or name == other
+            },
+            Counter(
+                {key: count for key, count in self.main[1].items() if key[0] == other}
+            ),
+            Counter(),
+        )
+        with self.assertRaisesRegex(ValueError, "unreviewed shared source"):
+            gate.combine_main_sync_review(
+                gate.combine_current_reviews(self.base, unapproved), self.main
+            )
+        config = dict(self.main[0])
+        config[".codespellrc"] = "0" * 40
+        with self.assertRaises(ValueError):
+            gate.combine_main_sync_review(self.base, (config, *self.main[1:]))
+
+
 class HistoricalReplayTests(unittest.TestCase):
     @staticmethod
     def blob(data):
@@ -714,6 +852,61 @@ class HistoricalReplayTests(unittest.TestCase):
                 bindings, {path: self.blob(current), source: self.blob(old)}
             )
             gate.verify_files(root, bindings)
+
+    def test_main_source_review_moves_only_the_sealed_diagnostic(self):
+        data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
+        ledger = json.loads(data)
+        files, expected, _ = gate.load_ledger(data, gate.LEDGER_DIGEST)
+        binding = ledger["current_main_changed_source_review"]["source_binding"]
+        path = binding["path"]
+        old_blob = binding["prior_entry"]["blob"]
+        current_blob = binding["new_source_blob"]
+        entry = gate.HISTORICAL_REPLAY[path]
+        self.assertEqual(files[path], current_blob)
+        sources, bindings = gate.historical_replay_plan(files)
+        self.assertEqual(sources[path], path)
+        self.assertEqual(bindings[path], current_blob)
+        self.assertEqual(bindings[entry["source"]], old_blob)
+        digest = binding["diagnostic_sha256"]
+        selected = Counter(
+            {key: count for key, count in expected.items() if key[0] == path}
+        )
+        self.assertEqual(selected, Counter({(path, binding["new_line"], digest): 1}))
+        self.assertNotIn((path, binding["old_line"], digest), expected)
+        for other, override in gate.HISTORICAL_REPLAY.items():
+            if other != path:
+                self.assertEqual(sources[other], override["source"])
+                with self.subTest(path=other), self.assertRaises(ValueError):
+                    gate.historical_replay_plan(
+                        {other: override["current_blob"]}, {other: override}
+                    )
+        old_sources, old_bindings = gate.historical_replay_plan(
+            {path: old_blob}, {path: entry}
+        )
+        self.assertEqual(old_sources, {path: entry["source"]})
+        self.assertEqual(old_bindings, {path: current_blob, entry["source"]: old_blob})
+        original_digest = gate.LEDGER_DIGEST
+        try:
+            gate.LEDGER_DIGEST = ledger["current_main_changed_source_review"][
+                "previous_ledger_sha256"
+            ]
+            with self.assertRaisesRegex(ValueError, "lacks its sealed review"):
+                gate.historical_replay_plan({path: current_blob}, {path: entry})
+        finally:
+            gate.LEDGER_DIGEST = original_digest
+        for changed in (
+            {**entry, "current_blob": old_blob},
+            {**entry, "current_blob": "0" * 40},
+            {**entry, "source": entry["source"].replace(old_blob, current_blob)},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.historical_replay_plan({path: current_blob}, {path: changed})
+        other = "unreviewed/" + Path(path).name
+        with self.assertRaisesRegex(ValueError, "must not alias"):
+            gate.historical_replay_plan(
+                {path: current_blob, other: old_blob},
+                {path: entry, other: dict(entry)},
+            )
 
     def test_staged_and_unstaged_changes_to_either_generation_fail(self):
         with tempfile.TemporaryDirectory() as temp:

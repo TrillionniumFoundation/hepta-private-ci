@@ -87,10 +87,22 @@ v4 对不能表示的临界年龄明确报错，保留尚未退出的物理语�
 
 ## HeptaRuntime Colab 实际回收
 
-两个冻结版本各通过一次 Colab CPU 执行。v3 的 [724 项结果](transient_results/colab_v3/results.json)及[执行回执](transient_results/colab_v3/RECEIPT.json)保留原候选；v4 的 [726 项结果](transient_results/colab_v4/results.json)及[执行回执](transient_results/colab_v4/RECEIPT.json)对应当前修复后的源码。
+两个冻结版本各通过一次 Colab CPU 执行。v3 的 [724 项结果](transient_results/colab_v3/results.json)及[执行回执](transient_results/colab_v3/RECEIPT.json)保留原候选；v4 的 [726 项结果](transient_results/colab_v4/results.json)及[执行回执](transient_results/colab_v4/RECEIPT.json)对应归档的 v4 源码，不自动赋予后续核心源相同资格。
 
 v4 使用 Python 3.13.18、NumPy 2.4.6、SciPy 1.16.3、mpmath 1.3.0，科学墙钟为 1.489033230 秒，CPU 为 1.469087732 秒。原 724 项检查记录与 v3 云端逐项相等，新增两条拒绝回归通过；18 个检查组的最大误差与本地 v4 一致。五份输入执行前后哈希不变，全部六份原始输出均完成整文件核对，两个 stderr 为空。这些时间是本次执行记录，不是实现间性能比较。
 
 两次请求均到达 `COLLECTED`，provider 为 `succeeded`，各自原 provision key 所属的 runtime/kernel 释放确认为 `confirmed`。每个目录保存实际 capsule 的五份冻结输入，供该次执行独立复验；相同 Git blob 由 Git 共用存储。它们不改变任意先验旧云请求的独立 reconciliation 状态。
 
 确定不应期的有限相位近似另见 [误差定理与反例](refractory_phase_reference/THEORY_ZH.md)：平滑读出的弱误差界与释放时刻的指示读出必须分别验收。该相位参考未替换本模块的确定不应期实现。
+
+## 已归档的精确初始释放分类修复
+
+旧 v4 的 `h−age` 先舍入再比较，会将 `h=1, age=2^-54, time=1` 的严格正活动窗口误判成 reset 原子。`c163eab3` 阶段用已存 F64 的 Fraction 精确差分类，但仍保留旧有效时间相减；正窗口被吞时拒绝，另一些窗口仍有明显时间误差。该阶段的 [341 项有限资格](core_release_boundary_20270101/README_ZH.md)与原像、失败发现保持不变，不自动属于后继源码。
+
+## 精确有效时间与逐层余时
+
+当前核心保存精确有效时间 E：活动初态为 T，已有年龄释放后为 T−h+age；`law.time` 仅是 E 的一次 F64 最近舍入。活动密度、年龄密度／区间、活动质量及计数尾统一先精确计算 E−n·h−z，再转换一次，避免初始窗口或后续事件余时被连续相减吞掉。完整层数与 `max_terms` 依据精确 E/h，保留整数比末层零时间约定；年龄输入仍限于 [0,h)，before 年龄舍至 h 的拒绝不变。
+
+[本次固定资格](exact_elapsed_20270101/README_ZH.md)覆盖 16 配置、34 次顶层调用，实际 30 返回／4 指定拒绝，820 项检查通过，其中 526 项实际数值对照；最大规定尺度误差 `1.065e-15`，冻结门限 `3e-12`。两个首达反例还核了完整活动／年龄质量、密度和 entropy 消费，三个普通精确路径的 6 次读出逐 bit 保持。普通 `.1` 可修正末位，不承诺所有普通小数逐 bit 不变。
+
+精确正余时在给定有限 F64 输入域内不会被此次转换舍为零；最小正时间仍可能对应不可表示的密度，既有范围保护保留。该有限门不提供特殊函数、系数或全参数传播误差外包界。旧 341／726／3265、Scheduled 299 与冻结 `FixedQuadrature` 各保留原身份，其他消费者须独立核绑定；不得从本次修复继承资格。

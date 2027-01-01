@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-LEDGER_DIGEST = "aa6cbe13daffea32abf024e84af559e68ce47375aa73d6ec2dffbe24aa6e1dc8"
+LEDGER_DIGEST = "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
@@ -39,6 +39,17 @@ HISTORICAL_REPLAY = {
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
     }
 }
+# This sealed main-ledger review moved one historical diagnostic to the
+# reviewed current source. Its prior source remains independently immutable.
+REVIEWED_CURRENT_HISTORICAL_SOURCES = {
+    "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md": {
+        "ledger_digest": (
+            "b155945f95e214b14c8ce4852e8cc8c1c71e2d3562b43447bd9b78647d4c6e59"
+        ),
+        "prior_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
+        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+    }
+}
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
     "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a"
@@ -48,6 +59,14 @@ CURRENT_SUPPLEMENT_DIGEST = (
     "067b5b0b51708ce193bd9e6e2c57b220f47f150304c00a2e285ba888e2183565"
 )
 CURRENT_SUPPLEMENT_COMMIT = "a82701758da423ee3dd2e9e0ffbdcbce46de0c01"
+CURRENT_MAIN_SYNC_PATH = "scripts/codespell_main_sync_scan_review.json"
+CURRENT_MAIN_SYNC_DIGEST = (
+    "28da4e885c569315b25d38281354cb5ad48c5fd56b6fa5be570a4395d0942c81"
+)
+CURRENT_MAIN_SYNC_COMMIT = "b63d56340a6d74e00c911b47ea61b2954d67c285"
+MAIN_SYNC_SHARED_SOURCES = {
+    "tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/cloud_v1_blocked/entropy_control_colab_capsule_v1.py": "a7f0a4aa1a6d263614736fa2cbea3f331c152460",
+}
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -420,6 +439,67 @@ def verify_files(root, files):
             raise ValueError(f"reviewed evidence or scanner config changed: {path}")
 
 
+def load_main_sync_review(data, expected_digest):
+    """Bind the fresh main scan without rewriting any earlier review."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main scan review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != CURRENT_MAIN_SYNC_COMMIT
+        or review.get("base_review_sha256") != CURRENT_REVIEW_DIGEST
+        or review.get("base_supplement_sha256") != CURRENT_SUPPLEMENT_DIGEST
+        or review.get("shared_integration_review_sha256")
+        != "034157019b735d145d67eca187ac4f3151b1651d9a6a823f53f830e2cb34e6ed"
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("main scan source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-main-scan-review",
+        (8, 22, 0),
+        CURRENT_REVIEW_BASES | {"program identifier"},
+    )
+
+
+def combine_main_sync_review(current, main_review):
+    """Count an identically bound shared source once; reject other overlap."""
+    current_files, current_expected, current_warnings = current
+    main_files, main_expected, main_warnings = main_review
+    shared = (current_files.keys() & main_files.keys()) - CURRENT_CONFIG_PATHS
+    if shared - MAIN_SYNC_SHARED_SOURCES.keys():
+        raise ValueError("main scan overlaps an unreviewed shared source")
+    for path in shared:
+        original = Counter(
+            {key: count for key, count in current_expected.items() if key[0] == path}
+        )
+        repeated = Counter(
+            {key: count for key, count in main_expected.items() if key[0] == path}
+        )
+        if (
+            current_files[path] != MAIN_SYNC_SHARED_SOURCES[path]
+            or main_files[path] != MAIN_SYNC_SHARED_SOURCES[path]
+            or not original
+            or original != repeated
+            or current_warnings.get(path, 0) != main_warnings.get(path, 0)
+        ):
+            raise ValueError("shared main source bytes or complete diagnostics differ")
+    remaining = (
+        {path: blob for path, blob in main_files.items() if path not in shared},
+        Counter(
+            {key: count for key, count in main_expected.items() if key[0] not in shared}
+        ),
+        Counter(
+            {path: count for path, count in main_warnings.items() if path not in shared}
+        ),
+    )
+    return combine_current_reviews(current, remaining)
+
+
 def historical_replay_plan(files, overrides=None):
     """Keep historical bytes and separately reviewed current bytes bound."""
     if overrides is None:
@@ -427,33 +507,49 @@ def historical_replay_plan(files, overrides=None):
     if set(overrides) - set(files):
         raise ValueError("historical replay mapping is outside the reviewed ledger")
     sources = {}
+    reserved_sources = set()
     bindings = dict(files)
     for path, blob in files.items():
         canonical_path(path)
         if not isinstance(blob, str) or not HEX40.fullmatch(blob):
             raise ValueError("invalid historical replay object identity")
         source = path
+        replay_current = False
         if path in overrides:
             entry = overrides[path]
             if not isinstance(entry, dict) or set(entry) != {"source", "current_blob"}:
                 raise ValueError("invalid historical replay mapping")
             source = canonical_path(entry["source"])
-            required = (
-                f"{HISTORICAL_REPLAY_PREFIX}/{blob}/{PurePosixPath(path).name}.bin"
-            )
+            archive_blob = blob
+            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
+            if review is not None and blob == review["current_blob"]:
+                if LEDGER_DIGEST != review["ledger_digest"]:
+                    raise ValueError(
+                        "current historical source lacks its sealed review"
+                    )
+                archive_blob = review["prior_blob"]
+                replay_current = True
+            required = f"{HISTORICAL_REPLAY_PREFIX}/{archive_blob}/{PurePosixPath(path).name}.bin"
             current = entry["current_blob"]
             if (
                 source != required
                 or source in files
                 or not isinstance(current, str)
                 or not HEX40.fullmatch(current)
-                or current == blob
+                or current == archive_blob
+                or (replay_current and current != blob)
             ):
                 raise ValueError("invalid historical replay source or current identity")
-            bindings[source] = blob
+            bindings[source] = archive_blob
             bindings[path] = current
-        if source in sources.values():
+        if source in reserved_sources:
             raise ValueError("historical replay sources must not alias")
+        reserved_sources.add(source)
+        if replay_current:
+            source = path
+            if source in reserved_sources:
+                raise ValueError("historical replay sources must not alias")
+            reserved_sources.add(source)
         sources[path] = source
     return sources, bindings
 
@@ -570,6 +666,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             base_current_review, supplement
         )
+        main_sync_path = root / CURRENT_MAIN_SYNC_PATH
+        main_sync = load_main_sync_review(
+            main_sync_path.read_bytes(), CURRENT_MAIN_SYNC_DIGEST
+        )
+        main_sync_blob = actual_blob(root, CURRENT_MAIN_SYNC_PATH)
+        current_files, current_expected, current_warnings = combine_main_sync_review(
+            (current_files, current_expected, current_warnings), main_sync
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -649,22 +753,26 @@ def main():
             raise ValueError("current scan review changed during scan")
         if actual_blob(root, CURRENT_SUPPLEMENT_PATH) != supplement_blob:
             raise ValueError("current scan supplement changed during scan")
+        if actual_blob(root, CURRENT_MAIN_SYNC_PATH) != main_sync_blob:
+            raise ValueError("main scan review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
         load_frozen_addendum(addendum_path.read_bytes(), ADDENDUM_DIGEST)
         load_current_review(current_path.read_bytes(), CURRENT_REVIEW_DIGEST)
         load_current_supplement(supplement_path.read_bytes(), CURRENT_SUPPLEMENT_DIGEST)
+        load_main_sync_review(main_sync_path.read_bytes(), CURRENT_MAIN_SYNC_DIGEST)
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
             "The original 220 diagnostics and 16 encoding warnings match their "
-            "original source, configuration and ignore-file bytes. "
+            "reviewed source, configuration and ignore-file bytes. "
             "The separate 4 frozen publication diagnostics match their "
             "source, freeze and manifest bindings. "
             "The current full-repository scan matches exactly the original "
             "132 diagnostics and 3 encoding warnings plus the separately reviewed "
-            "538 diagnostics and 13 encoding warnings. All configuration, exact-line "
+            "538 diagnostics and 13 encoding warnings, plus the separate main "
+            "review of 22 diagnostics and no encoding warnings. All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
         )

@@ -24,6 +24,9 @@ const FLOOR: f64 = 1.0 / ((1_u64 << 24) as f64);
 #[path = "phase_belief_clone.rs"]
 pub(crate) mod warm_clone;
 
+#[path = "phase_belief_forecast.rs"]
+pub(crate) mod forecast;
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
 #[serde(deny_unknown_fields)]
 struct NumericPhase {

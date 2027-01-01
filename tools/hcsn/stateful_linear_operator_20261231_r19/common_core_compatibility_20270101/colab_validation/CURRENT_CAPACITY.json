@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.hcsn.common-core-current-capacity.v1",
+  "observed_at_utc": "2027-01-01T09:52:40.538Z",
+  "provider_evaluation_at_utc": "2027-01-01T09:52:12.482530+00:00",
+  "new_current_evaluation": true,
+  "capacity_dispatches": 1,
+  "status_reads": 1,
+  "log_reads": 1,
+  "scientific_dispatches": 0,
+  "plan_allocate_execute": 0,
+  "terminal_state": "succeeded",
+  "exit_code": 0,
+  "stdout_bytes": 3391,
+  "stderr_bytes": 0,
+  "candidate_count": 6,
+  "candidates": [
+    {
+      "provider": "kaggle",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "resource": {
+        "accelerator": "cpu"
+      },
+      "completed_at": "2027-01-01T09:51:59.659251+00:00",
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "ordinal": 0
+    },
+    {
+      "provider": "kaggle",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "resource": {
+        "accelerator": "cpu"
+      },
+      "completed_at": "2027-01-01T09:51:59.940676+00:00",
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "ordinal": 1
+    },
+    {
+      "provider": "kaggle",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "HTTP_ERROR"
+      ],
+      "resource": {
+        "accelerator": "cpu"
+      },
+      "completed_at": "2027-01-01T09:52:02.171074+00:00",
+      "failure_diagnostic": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "remote_effect_unknown": true,
+        "rpc_action": "refresh"
+      },
+      "ordinal": 2
+    },
+    {
+      "provider": "colab",
+      "ready": true,
+      "authenticated": true,
+      "profile_binding_ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "capacity_observation": {
+        "allocation_guarantee": false,
+        "atomic_snapshot": false,
+        "list_count": 0,
+        "reason": "TWO_READOUTS_AGREE",
+        "reported_count": 0,
+        "schema": "hepta.inventory.capacity.v1",
+        "status": "consistent"
+      },
+      "completed_at": "2027-01-01T09:52:12.481930+00:00",
+      "ordinal": 3
+    },
+    {
+      "provider": "colab",
+      "ready": true,
+      "authenticated": true,
+      "profile_binding_ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "capacity_observation": {
+        "allocation_guarantee": false,
+        "atomic_snapshot": false,
+        "list_count": 0,
+        "reason": "TWO_READOUTS_AGREE",
+        "reported_count": 0,
+        "schema": "hepta.inventory.capacity.v1",
+        "status": "consistent"
+      },
+      "completed_at": "2027-01-01T09:52:11.024634+00:00",
+      "ordinal": 4
+    },
+    {
+      "provider": "colab",
+      "ready": true,
+      "authenticated": true,
+      "profile_binding_ready": true,
+      "active_runtime_count": 0,
+      "blockers": [],
+      "resource": {
+        "accelerator": "cpu",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "capacity_observation": {
+        "allocation_guarantee": false,
+        "atomic_snapshot": false,
+        "list_count": 0,
+        "reason": "TWO_READOUTS_AGREE",
+        "reported_count": 0,
+        "schema": "hepta.inventory.capacity.v1",
+        "status": "consistent"
+      },
+      "completed_at": "2027-01-01T09:52:10.083390+00:00",
+      "ordinal": 5
+    }
+  ],
+  "allocation_guarantee": false,
+  "account_and_host_identifiers": "retained only in private original receipt"
+}

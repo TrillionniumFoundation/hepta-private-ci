@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.hcsn.common-core-colab-public-receipt.v1",
+  "request_id": "hcsn-f7fe-common-core-compatibility-colab-v1",
+  "provider": "colab",
+  "orchestrator_role": "HeptaRuntime configured connected host; provider allocation and scientific execution are Colab. Host alias and private account/endpoint fields omitted.",
+  "execution_device_label": "process_local_cpu means CPU inside the provider process, not a claim of local workspace execution.",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "capsule_sha256": "20954c41ffc9fd7998a9ab5e851cf4d853f198b0e552abdaac400d1db62c45cd",
+  "suite_manifest_sha256": "ccd36e9762bc55d05b0a8122880522a6923d51f852ba85d8217b57df17422f1e",
+  "root_review_sha256": "e1f74ef1f521004f8d33844caa8b686bb3bd228aee43eebb448f05d89c412ac4",
+  "plan_state_observed": "PLANNED",
+  "final_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "scientific_status": "passed",
+  "scientific_checks": 56989,
+  "scientific_passed": 56989,
+  "scientific_dispatches": 1,
+  "original_qualifier_child_invocations": 4,
+  "automatic_retry": false,
+  "dependency_installations": 0,
+  "science_global_limit_seconds": 540,
+  "provider_job_limit_seconds": 600,
+  "global_science_wall_seconds": 37.950648656,
+  "wrapper_wall_seconds_including_packaging": 38.762898783000026,
+  "resource_metadata_scope": "Old frozen panel metadata records the earlier local fallback proposal. This independent pre-execution Colab contract and actual provider receipt record the true execution provider; none of the 44 reviewed input files was edited.",
+  "effects": {
+    "allocate": {
+      "at": "2027-01-01T09:57:25.130126+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2027-01-01T09:57:38.266025+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2027-01-01T09:59:29.332167+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2027-01-01T09:57:52.283950+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2027-01-01T09:57:51.337885+00:00",
+      "status": "confirmed"
+    }
+  },
+  "release": {
+    "confirmed": true,
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1
+  },
+  "missing_expected_artifacts": [],
+  "source_hash_gate_passed": true,
+  "all_input_bytes_unchanged": true,
+  "unrelated_resources_modified": false,
+  "old_entropy_colab_request": "remains paused",
+  "old_arbitrary_prior_cloud_request": "UNKNOWN unchanged",
+  "panels": [
+    {
+      "panel": "single_cell",
+      "status": "passed",
+      "check_count": 3265,
+      "passed": 3265,
+      "entered_calls": 92,
+      "wall_seconds": 2.1247239460000173,
+      "cpu_seconds": 2.290730088,
+      "result": {
+        "panel": "single_cell",
+        "path": "scientific_result/single_cell/RESULT.json",
+        "bytes": 556670,
+        "sha256": "5b022d73b3332d7598e72c32570e750c2b2f96a3caea245906d34d3a2fce411f"
+      }
+    },
+    {
+      "panel": "rate",
+      "status": "passed",
+      "check_count": 753,
+      "passed": 753,
+      "entered_calls": 67,
+      "wall_seconds": 2.7863095919999523,
+      "cpu_seconds": 3.0077921549999997,
+      "result": {
+        "panel": "rate",
+        "path": "scientific_result/rate/RESULT.json",
+        "bytes": 142478,
+        "sha256": "69ad36b995876a0a40a3f0a14ca9a90c200985d1ffd948ca2162609fc58f0011"
+      }
+    },
+    {
+      "panel": "coupled",
+      "status": "passed",
+      "check_count": 3216,
+      "passed": 3216,
+      "entered_calls": 51,
+      "wall_seconds": 9.168697282999972,
+      "cpu_seconds": 9.162877353,
+      "result": {
+        "panel": "coupled",
+        "path": "scientific_result/coupled/RESULT.json",
+        "bytes": 575998,
+        "sha256": "357a9aeb1a9cdb90b733298f6806519221710f03090bec7f957b2167061b2e23"
+      }
+    },
+    {
+      "panel": "tree",
+      "status": "passed",
+      "check_count": 49755,
+      "passed": 49755,
+      "entered_calls": 75,
+      "wall_seconds": 22.10380335299999,
+      "cpu_seconds": 21.892138857,
+      "result": {
+        "panel": "tree",
+        "path": "scientific_result/tree/RESULT.json",
+        "bytes": 9088181,
+        "sha256": "5011cab4c18f4ba0c2748dedb71f72fc0f885ef020e27f29412314b6c0a87083"
+      }
+    }
+  ],
+  "privacy": "Original provider orchestration responses retained privately; public receipt omits account identifiers, host alias, endpoints, runtime/kernel ids and private filesystem locations."
+}

@@ -1,0 +1,243 @@
+{
+  "schema": "hepta.hcsn.phase-event-bridge.protocol.v1",
+  "stage": "prepared_source_only_not_executed",
+  "purpose": "Single deterministic neural guard -> reset -> remaining original Phase4 ODE; numerical gradient consistency on one predeclared case",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "original_flow_commit": "76066dd654595b9daaf4cea419ba67f3859df248",
+  "event_core_tree": "d95f0bd125b0fa7c0341d8a763244003a9c90745",
+  "reused_files": [
+    {
+      "path": "vendor/tools/hcsn/phase_network_20261230/model.py",
+      "bytes": 10385,
+      "sha256": "942d2365f16b9e818a661e46145481821ae840d2f258c82532239353abfab711"
+    },
+    {
+      "path": "vendor/tools/hcsn/phase_network_20261230/feature_chart.py",
+      "bytes": 2578,
+      "sha256": "045465e951a6630b30b488ac4b47b871445e2bb2caebf95d5daff814bc9c710e"
+    },
+    {
+      "path": "vendor/tools/hcsn/parameter_gauge_20261230/gauge.py",
+      "bytes": 4289,
+      "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb"
+    },
+    {
+      "path": "vendor/tools/hcsn/feature_gauge_20261230/gauge.py",
+      "bytes": 4769,
+      "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d"
+    },
+    {
+      "path": "vendor/tools/hcsn/parameter_flow_20261230/model.py",
+      "bytes": 9130,
+      "sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4"
+    },
+    {
+      "path": "vendor/tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+      "bytes": 11926,
+      "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+    },
+    {
+      "path": "vendor/single_event/event_pullback.py",
+      "bytes": 11537,
+      "sha256": "698c281540a3933184b19bf1a6af8614f9911bf7ac951837677a73ad07d275a9"
+    },
+    {
+      "path": "vendor/single_event/phase_event_geometry.py",
+      "bytes": 3050,
+      "sha256": "36b69600e4b98fbebdccd897ab5a7fefe3f6bdeea9e8c2cde25cc997a4ae7667"
+    }
+  ],
+  "state_order": [
+    "z0",
+    "a0",
+    "z1",
+    "a1"
+  ],
+  "selected_original_fp_columns": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15
+  ],
+  "new_parameter_order": [
+    "cell0.r_m",
+    "cell0.delta_m",
+    "cell0.sigma_sqrt_m",
+    "cell0.alpha_canonical",
+    "cell0.tax_canonical",
+    "cell0.liquidity_m",
+    "cell0.principal_canonical",
+    "cell1.r_m",
+    "cell1.delta_m",
+    "cell1.sigma_sqrt_m",
+    "cell1.alpha_canonical",
+    "cell1.tax_canonical",
+    "cell1.liquidity_m",
+    "cell1.principal_canonical",
+    "neural_guard_h",
+    "neural_reset_r"
+  ],
+  "baseline": {
+    "eta_per_cell": [
+      0.08,
+      0.02,
+      0.23,
+      0.6,
+      0.27,
+      0.01,
+      61.68
+    ],
+    "initial": [
+      0,
+      -16,
+      0,
+      0
+    ],
+    "external_input": 0,
+    "h": 0.125,
+    "reset_r": -4,
+    "T": 0.125,
+    "fixed_maturity": 1,
+    "fixed_coupon": 6.39,
+    "original_flow_gains": [
+      5.9,
+      5.2
+    ],
+    "original_width": 0.08,
+    "original_input_gain": 0.04,
+    "original_coupling": 0.05,
+    "original_epsilon": 0.1,
+    "original_adaptation": 1
+  },
+  "event": {
+    "guard": "z0-h",
+    "reset": "(r,a0,z1,a1)",
+    "locator": "Monotone z0 coordinate; integrate dt/dz=1/F0 and other state rates/F0 to exactly the supplied h coordinate",
+    "raw_state_projection": false,
+    "retained_continuation_gate": "Original financial admission plus whole-chart log(V/b) lower bound > .01; not V>b+.01",
+    "time_numerical_gate_open": [
+      0.001953125,
+      0.0625
+    ],
+    "speed_numerical_gate": "F0 > 3",
+    "post_event_gate": "all accepted post nodes below h; final z0 < 1/16; analytic model has a stronger whole-interval bound",
+    "has_brownian_diffusion": false
+  },
+  "objective": {
+    "terminal": "||q(T)||^2/2",
+    "running_pre": "3/8",
+    "running_post": "1/8",
+    "junction": "a0_minus^2/128+tau/16+h/8+r/32",
+    "costate": "lambda=+gradient V; p=-lambda"
+  },
+  "new_checks": {
+    "baseline_forward_reverse_components": 16,
+    "directional_pairs": 3,
+    "physical_direction": [
+      0.006,
+      -0.004,
+      0.025,
+      0.04,
+      -0.04,
+      0.002,
+      2,
+      -0.006,
+      0.004,
+      -0.025,
+      -0.04,
+      0.04,
+      -0.002,
+      -2,
+      0,
+      0
+    ],
+    "other_directions": [
+      "h unit",
+      "r unit"
+    ],
+    "central_difference_step": "2^-14",
+    "hybrid_trajectories_if_completed": 7,
+    "ode_integrations_if_completed": 16,
+    "exact_api_calls_if_completed": 5,
+    "exact_api_breakdown": {
+      "phase_reset_geometry": 1,
+      "phase_parameter_columns": 1,
+      "event_pullback": 2,
+      "total_static_gradient": 1
+    },
+    "forward_reverse_gate": "abs error <= 5e-7 + 2e-6*max(abs(fwd),abs(reverse)), each component",
+    "central_difference_gate": "abs error <= 5e-6 + 5e-5*max(abs(fd),abs(adjoint_direction)), each direction",
+    "omitted_clock_gate": "max abs h column of event_state_theta > 1e-3",
+    "old_tests_replayed": 0,
+    "automatic_parameter_search": false,
+    "automatic_retry": false,
+    "precision_or_tolerance_tuning_after_observation": false
+  },
+  "numerical": {
+    "method": "DOP853",
+    "rtol": 2e-10,
+    "atol": 2e-12,
+    "max_step": "interval length / 16",
+    "first_step": "interval length / 32",
+    "max_flow_evaluations_admitted": 6000,
+    "max_integrations_admitted": 16,
+    "max_accepted_steps_per_returned_integration": 256,
+    "baseline_forward_dimensions": [
+      68,
+      68
+    ],
+    "baseline_reverse_dimensions": [
+      20,
+      20
+    ],
+    "value_only_dimensions": [
+      4,
+      4
+    ],
+    "no_uniform_roundoff_or_interval_certificate": true
+  },
+  "resources": {
+    "process_count": 1,
+    "cpu_affinity_count": 1,
+    "cpu_soft_seconds": 90,
+    "cpu_hard_seconds": 95,
+    "address_space_bytes": 536870912,
+    "internal_wall_alarm_seconds": 120,
+    "stdout_bytes": 1048576,
+    "authored_error_stderr_characters_max": 4096,
+    "source_file_read_cap": 65536,
+    "explicit_source_total_read_returned_cap": 524288,
+    "scientific_file_writes": 0,
+    "network": false,
+    "package_install": false,
+    "outer_requirement": "Root must bind actual environment before dispatch, cap durable logs, and retain complete terminal/full-process cost; inner costs stop before serialization."
+  },
+  "execution_command": "python -I -B run_fixed_probe.py --freeze-sha <exact SOURCE_FREEZE_V1.json SHA256>",
+  "prepared_execution_counts": {
+    "imports": 0,
+    "ast_or_compile": 0,
+    "ode": 0,
+    "array_reads": 0,
+    "model": 0,
+    "qualification": 0,
+    "cloud": 0,
+    "hia": 0
+  },
+  "boundaries": [
+    "Source-only mathematical reachability is conditional on the original smooth financial continuation domain.",
+    "Numeric event guard is exact in supplied coordinate; true ODE time/state error is not certified.",
+    "Directional checks do not test every parameter direction independently.",
+    "The original literal event suite and all old scientific tasks are untouched.",
+    "No task-quality, speedup, stochastic-first-passage or decentralized-network claim."
+  ]
+}

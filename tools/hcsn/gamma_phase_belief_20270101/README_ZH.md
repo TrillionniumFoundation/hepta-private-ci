@@ -67,6 +67,7 @@ M=256，末尾预测 1/4 秒和 1 秒。没有新抽样数据，也没有重复�
 - oracle_smoke_preflight.json：独立 oracle 的事前 cap=0 解析/空观测积分烟测，非正式六轨迹结果。
 - artifact_hashes_v1.json：本次源码、结果、日志及文档的 SHA256 与字节数。
 
-在只含冻结源文件的全新目录安装已记录的 NumPy/SciPy 后运行 `python -u qualify.py`。
-驱动拒绝覆盖既有结果或失败文件；重现时应保留原件并使用新的工作目录。
+后续受支持的资格入口为 `python3 -I -B qualify_cli_v2.py`：在全新目录保留原六份冻结源、freeze_manifest_v1.json 和新 launcher，使用已记录且在隔离模式可见的 NumPy/SciPy。新入口先核原 manifest 与全部科学源码，再从核验后的字节加载候选/oracle；不从当前目录、PYTHONPATH 或候选 pyc 选择替代模块。
+原完整报告写完后，必须存在精确九项 gate 且全部为 JSON bool true，并且 all_gates_pass 为一致的 bool true，CLI 才返回 0。任一 false 返回非零；缺失、类型错误、重复 JSON 键、非有限常量或不一致也拒绝。失败报告与原始输出保留，不自动重试或覆盖。
+原 qualify.py 的科学字节及冻结清单保持不变；直接执行它是历史裸入口，不能仅凭其 exit 0 接收资格。`python3 -I -B qualify_cli_v2.py --check-saved results_v1.json` 只读检查保存结果的退出合同，不认证来源、也不执行科学。新入口的进程合同 fixture 与原 6708 数值门分别记录，不能互相转移成绩。
 本组件按两阶段提交：先协议/源码/冻结清单，再原始结果与本说明，每阶段均少于 800 行。出版整理只调整本文的表述及其文档哈希，运行前冻结的六份源文件与全部原始结果保持不变。
