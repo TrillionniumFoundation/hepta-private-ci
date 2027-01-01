@@ -979,17 +979,24 @@ async fn consume_output(
     })?;
 
     let retained_bytes_cap = capture_policy.retained_bytes_cap();
+    let stdout_drain_cancel = CancellationToken::new();
+    let stderr_drain_cancel = CancellationToken::new();
+    // Cancel both readers on an early error or when this future is dropped.
+    let _stdout_drain_guard = stdout_drain_cancel.clone().drop_guard();
+    let _stderr_drain_guard = stderr_drain_cancel.clone().drop_guard();
     let stdout_handle = tokio::spawn(read_output(
         BufReader::new(stdout_reader),
         stdout_stream.clone(),
         /*is_stderr*/ false,
         retained_bytes_cap,
+        stdout_drain_cancel.clone(),
     ));
     let stderr_handle = tokio::spawn(read_output(
         BufReader::new(stderr_reader),
         stdout_stream.clone(),
         /*is_stderr*/ true,
         retained_bytes_cap,
+        stderr_drain_cancel.clone(),
     ));
 
     let expiration_wait = async {
@@ -1057,34 +1064,40 @@ async fn consume_output(
         }
     };
 
-    // We need mutable bindings so we can `abort()` them on timeout.
     use tokio::task::JoinHandle;
 
     async fn await_output(
         handle: &mut JoinHandle<std::io::Result<StreamOutput<Vec<u8>>>>,
+        drain_cancel: &CancellationToken,
         timeout: Duration,
     ) -> std::io::Result<StreamOutput<Vec<u8>>> {
-        match tokio::time::timeout(timeout, &mut *handle).await {
-            Ok(join_res) => match join_res {
-                Ok(io_res) => io_res,
-                Err(join_err) => Err(std::io::Error::other(join_err)),
-            },
+        let join_result = match tokio::time::timeout(timeout, &mut *handle).await {
+            Ok(result) => result,
             Err(_elapsed) => {
-                // Timeout: abort the task to avoid hanging on open pipes.
-                handle.abort();
-                Ok(StreamOutput {
-                    text: Vec::new(),
-                    truncated_after_lines: None,
-                })
+                // Both reader awaits observe this token, so cancellation returns
+                // the retained prefix instead of discarding it with task abort.
+                drain_cancel.cancel();
+                (&mut *handle).await
             }
-        }
+        };
+        join_result.map_err(std::io::Error::other)?
     }
 
     let mut stdout_handle = stdout_handle;
     let mut stderr_handle = stderr_handle;
 
-    let stdout = await_output(&mut stdout_handle, capture_policy.io_drain_timeout()).await?;
-    let stderr = await_output(&mut stderr_handle, capture_policy.io_drain_timeout()).await?;
+    let stdout = await_output(
+        &mut stdout_handle,
+        &stdout_drain_cancel,
+        capture_policy.io_drain_timeout(),
+    )
+    .await?;
+    let stderr = await_output(
+        &mut stderr_handle,
+        &stderr_drain_cancel,
+        capture_policy.io_drain_timeout(),
+    )
+    .await?;
     let aggregated_output = aggregate_output(&stdout, &stderr, retained_bytes_cap);
 
     Ok(RawExecToolCallOutput {
@@ -1101,6 +1114,7 @@ async fn read_output<R: AsyncRead + Unpin + Send + 'static>(
     stream: Option<StdoutStream>,
     is_stderr: bool,
     max_bytes: Option<usize>,
+    drain_cancel: CancellationToken,
 ) -> io::Result<StreamOutput<Vec<u8>>> {
     let mut buf = Vec::with_capacity(
         max_bytes.map_or(AGGREGATE_BUFFER_INITIAL_CAPACITY, |max_bytes| {
@@ -1111,9 +1125,20 @@ async fn read_output<R: AsyncRead + Unpin + Send + 'static>(
     let mut emitted_deltas: usize = 0;
 
     loop {
-        let n = reader.read(&mut tmp).await?;
+        let n = tokio::select! {
+            biased;
+            _ = drain_cancel.cancelled() => break,
+            result = reader.read(&mut tmp) => result?,
+        };
         if n == 0 {
             break;
+        }
+
+        // Commit each consumed chunk before live delivery can block.
+        if let Some(max_bytes) = max_bytes {
+            append_capped(&mut buf, &tmp[..n], max_bytes);
+        } else {
+            buf.extend_from_slice(&tmp[..n]);
         }
 
         if let Some(stream) = &stream
@@ -1133,15 +1158,13 @@ async fn read_output<R: AsyncRead + Unpin + Send + 'static>(
                 id: stream.sub_id.clone(),
                 msg,
             };
-            #[allow(clippy::let_unit_value)]
-            let _ = stream.tx_event.send(event).await;
-            emitted_deltas += 1;
-        }
-
-        if let Some(max_bytes) = max_bytes {
-            append_capped(&mut buf, &tmp[..n], max_bytes);
-        } else {
-            buf.extend_from_slice(&tmp[..n]);
+            tokio::select! {
+                biased;
+                _ = drain_cancel.cancelled() => break,
+                _ = stream.tx_event.send(event) => {
+                    emitted_deltas += 1;
+                }
+            }
         }
         // Continue reading to EOF to avoid back-pressure
     }

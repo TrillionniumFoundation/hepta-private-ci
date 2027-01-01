@@ -110,6 +110,7 @@ async fn read_output_limits_retained_bytes_for_shell_capture() {
         /*stream*/ None,
         /*is_stderr*/ false,
         Some(EXEC_OUTPUT_MAX_BYTES),
+        CancellationToken::new(),
     )
     .await
     .expect("read");
@@ -207,7 +208,11 @@ async fn read_output_retains_all_bytes_for_full_buffer_capture() {
     });
 
     let out = read_output(
-        reader, /*stream*/ None, /*is_stderr*/ false, /*max_bytes*/ None,
+        reader,
+        /*stream*/ None,
+        /*is_stderr*/ false,
+        /*max_bytes*/ None,
+        CancellationToken::new(),
     )
     .await
     .expect("read");
@@ -326,8 +331,254 @@ async fn exec_full_buffer_capture_keeps_io_drain_timeout_when_descendant_holds_p
     .await
     .expect("full-buffer exec should return once the I/O drain guard fires")?;
 
+    assert_eq!(output.stdout.text, b"hello".to_vec());
     assert!(!output.timed_out);
 
+    Ok(())
+}
+
+#[tokio::test]
+async fn read_output_drain_cancellation_preserves_chunk_blocked_on_live_delivery() {
+    let (mut writer, reader) = tokio::io::duplex(/*max_buf_size*/ 8);
+    let (tx_event, rx_event) = async_channel::bounded(/*cap*/ 1);
+    let queued = Event {
+        id: "existing-event".to_string(),
+        msg: EventMsg::ExecCommandOutputDelta(ExecCommandOutputDeltaEvent {
+            call_id: "existing-call".to_string(),
+            stream: ExecOutputStream::Stdout,
+            chunk: b"queued".to_vec(),
+        }),
+    };
+    let expected_event = serde_json::to_value(&queued).expect("serialize queued event");
+    tx_event.try_send(queued).expect("fill event channel");
+    writer.write_all(b"abcdefgh").await.expect("fill pipe");
+    let drain_cancel = CancellationToken::new();
+    let handle = tokio::spawn(read_output(
+        reader,
+        Some(StdoutStream {
+            sub_id: "blocked-event".to_string(),
+            call_id: "blocked-call".to_string(),
+            tx_event,
+        }),
+        /*is_stderr*/ false,
+        /*max_bytes*/ Some(4),
+        drain_cancel.clone(),
+    ));
+
+    // The ninth byte fits only after read_output consumes the first eight.
+    // Its live send is still blocked by the queued event.
+    timeout(Duration::from_secs(/*secs*/ 1), writer.write_all(b"x"))
+        .await
+        .expect("reader should consume the first chunk")
+        .expect("write next byte");
+    drain_cancel.cancel();
+    let output = timeout(Duration::from_secs(/*secs*/ 1), handle)
+        .await
+        .expect("drain cancellation should not wait for the live consumer")
+        .expect("reader should not panic")
+        .expect("read output");
+
+    assert_eq!(output.text, b"abcd".to_vec());
+    assert_eq!(
+        serde_json::to_value(rx_event.try_recv().expect("original event")).expect("serialize"),
+        expected_event
+    );
+    assert!(rx_event.try_recv().is_err());
+}
+
+#[cfg(unix)]
+fn child_with_retained_drain_pipes() -> io::Result<(Child, io::PipeWriter, io::PipeWriter)> {
+    use std::os::fd::OwnedFd;
+
+    let (stdout_reader, stdout_writer) = io::pipe()?;
+    let (stderr_reader, stderr_writer) = io::pipe()?;
+    let mut child = tokio::process::Command::new("/bin/sh")
+        .args(["-c", "exit 0"])
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .kill_on_drop(true)
+        .spawn()?;
+    child.stdout = Some(tokio::process::ChildStdout::from_std(
+        std::process::ChildStdout::from(OwnedFd::from(stdout_reader)),
+    )?);
+    child.stderr = Some(tokio::process::ChildStderr::from_std(
+        std::process::ChildStderr::from(OwnedFd::from(stderr_reader)),
+    )?);
+    Ok((child, stdout_writer, stderr_writer))
+}
+
+#[cfg(unix)]
+#[tokio::test(flavor = "current_thread")]
+async fn consume_output_drop_cancels_both_pipe_read_waiters() -> Result<()> {
+    let (child, stdout_writer, stderr_writer) = child_with_retained_drain_pipes()?;
+    let (tx_event, rx_event) = async_channel::bounded(/*cap*/ 1);
+    let mut collecting = Box::pin(consume_output(
+        child,
+        ExecExpiration::DefaultTimeout,
+        ExecCapturePolicy::FullBuffer,
+        Some(StdoutStream {
+            sub_id: "drop-read".to_string(),
+            call_id: "drop-read-call".to_string(),
+            tx_event,
+        }),
+    ));
+    assert!(futures::poll!(collecting.as_mut()).is_pending());
+    // Both pipe writers remain alive, so neither reader can finish through EOF.
+    tokio::task::yield_now().await;
+    drop(collecting);
+    let closed = timeout(Duration::from_secs(/*secs*/ 1), rx_event.recv()).await;
+    drop((stdout_writer, stderr_writer));
+    assert!(
+        closed
+            .expect("dropping the owner should release both reader senders")
+            .is_err()
+    );
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+fn unread_drain_pipe_bytes(writer: &io::PipeWriter) -> io::Result<libc::c_int> {
+    use std::os::fd::AsRawFd;
+
+    let mut unread: libc::c_int = 0;
+    // SAFETY: writer owns an open pipe fd, and unread is a valid writable int.
+    if unsafe { libc::ioctl(writer.as_raw_fd(), libc::FIONREAD, &mut unread) } == -1 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(unread)
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test(flavor = "current_thread")]
+async fn consume_output_drop_cancels_both_full_queue_send_waiters() -> Result<()> {
+    let (child, mut stdout_writer, mut stderr_writer) = child_with_retained_drain_pipes()?;
+    std::io::Write::write_all(&mut stdout_writer, b"stdout-prefix")?;
+    std::io::Write::write_all(&mut stderr_writer, b"stderr-prefix")?;
+    let (tx_event, rx_event) = async_channel::bounded(/*cap*/ 1);
+    let queued = Event {
+        id: "existing-event".to_string(),
+        msg: EventMsg::ExecCommandOutputDelta(ExecCommandOutputDeltaEvent {
+            call_id: "existing-call".to_string(),
+            stream: ExecOutputStream::Stdout,
+            chunk: b"queued".to_vec(),
+        }),
+    };
+    let expected_event = serde_json::to_value(&queued).expect("serialize queued event");
+    tx_event.try_send(queued).expect("fill event channel");
+    let mut collecting = Box::pin(consume_output(
+        child,
+        ExecExpiration::DefaultTimeout,
+        ExecCapturePolicy::FullBuffer,
+        Some(StdoutStream {
+            sub_id: "drop-send".to_string(),
+            call_id: "drop-send-call".to_string(),
+            tx_event,
+        }),
+    ));
+    assert!(futures::poll!(collecting.as_mut()).is_pending());
+    timeout(Duration::from_secs(/*secs*/ 1), async {
+        loop {
+            if unread_drain_pipe_bytes(&stdout_writer)? == 0
+                && unread_drain_pipe_bytes(&stderr_writer)? == 0
+            {
+                return Ok::<(), io::Error>(());
+            }
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .expect("both readers should consume their pipe prefixes")?;
+
+    // No other reader exists. On this current-thread runtime both tasks have
+    // consumed their prefixes and yielded at live sends into the full queue.
+    drop(collecting);
+    assert_eq!(
+        serde_json::to_value(rx_event.recv().await.expect("original queued event"))
+            .expect("serialize"),
+        expected_event
+    );
+    let closed = timeout(Duration::from_secs(/*secs*/ 1), rx_event.recv()).await;
+    drop((stdout_writer, stderr_writer));
+    assert!(
+        closed
+            .expect("owner cancellation should retire both blocked sends")
+            .is_err()
+    );
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn shell_tool_drain_preserves_both_prefixes_after_direct_child_exit() -> Result<()> {
+    let temp_dir = tempfile::TempDir::new()?;
+    let descendant_pid_marker = temp_dir.path().join("descendant-pid");
+    let mut env: HashMap<String, String> = std::env::vars().collect();
+    env.insert(
+        "CODEX_TEST_DRAIN_DESCENDANT_PID".to_string(),
+        descendant_pid_marker.to_string_lossy().into_owned(),
+    );
+    let cwd = codex_utils_absolute_path::AbsolutePathBuf::current_dir()?;
+    let result = timeout(
+        Duration::from_millis(IO_DRAIN_TIMEOUT_MS * 3),
+        process_exec_tool_call(
+            ExecParams {
+                command: vec![
+                    "/bin/sh".to_string(),
+                    "-c".to_string(),
+                    r#"printf stdout-prefix; printf stderr-prefix >&2
+sleep 30 &
+printf '%s' "$!" > "$CODEX_TEST_DRAIN_DESCENDANT_PID""#
+                        .to_string(),
+                ],
+                cwd: cwd.clone(),
+                expiration: ExecExpiration::DefaultTimeout,
+                capture_policy: ExecCapturePolicy::ShellTool,
+                env,
+                network: None,
+                network_environment_id: None,
+                sandbox_permissions: SandboxPermissions::UseDefault,
+                windows_sandbox_level: WindowsSandboxLevel::Disabled,
+                windows_sandbox_private_desktop: false,
+                justification: None,
+                arg0: None,
+            },
+            &PermissionProfile::Disabled,
+            &cwd,
+            std::slice::from_ref(&cwd),
+            &None,
+            /*use_legacy_landlock*/ false,
+            /*stdout_stream*/ None,
+        ),
+    )
+    .await;
+
+    // Clean up the task-owned descendant before asserting the captured result.
+    if let Ok(pid) = std::fs::read_to_string(descendant_pid_marker)
+        && let Ok(pid) = pid.parse::<i32>()
+        && pid > 0
+    {
+        unsafe {
+            libc::kill(pid, libc::SIGKILL);
+        }
+    }
+    let output = result.expect("the original I/O drain guard should bound the command")?;
+    assert_eq!(
+        (
+            output.exit_code,
+            output.timed_out,
+            output.stdout.text,
+            output.stderr.text,
+            output.aggregated_output.text,
+        ),
+        (
+            0,
+            false,
+            "stdout-prefix".to_string(),
+            "stderr-prefix".to_string(),
+            "stdout-prefixstderr-prefix".to_string(),
+        )
+    );
     Ok(())
 }
 

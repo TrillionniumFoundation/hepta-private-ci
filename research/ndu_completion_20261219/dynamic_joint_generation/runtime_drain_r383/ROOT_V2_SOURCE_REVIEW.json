@@ -1,0 +1,48 @@
+{
+  "schema": "root-drain-v2-source-review-v1",
+  "status": "SOURCE_ACCEPTED_NORMAL_RUST_GATES_UNRUN",
+  "packet": {
+    "blob": "6dba67f2ef798752a070fe8f2937879545f7b2ac",
+    "bytes": 622688,
+    "sha256": "8019a49f96b05de562d1fc21c5903e61a062fdc141e9963e0607554aaa35769c"
+  },
+  "checks": 58,
+  "changed_lines": 326,
+  "targets": [
+    "codex-rs/core/src/exec.rs",
+    "codex-rs/core/src/exec_tests.rs"
+  ],
+  "root_read": "Complete original-to-V2 patch, full affected consume_output body, imports, full new regressions, source reachability, regression design, normal gates, apply guards and dependency API scope",
+  "verification": "40 complete member pins, exact in-memory application of all unified hunks to complete before/after texts, V1-to-V2 production delta; not a Rust parser/compiler/test",
+  "accepted": [
+    "Retain every returned read chunk before awaiting live event delivery",
+    "On drain timeout request cooperative cancellation and join retained reader output",
+    "Arm both drop guards before either reader is spawned; scope exit requests cancellation of both",
+    "Distinct real future-drop read-wait and full-channel send-wait fixtures; writers retained until observation"
+  ],
+  "limitations": [
+    "No synchronous join guarantee on Future drop",
+    "No output delivery to an already dropped caller",
+    "Original primary Io/Join behavior preserved; I/O error prefix retention is not newly claimed",
+    "Runtime scheduling and legal nonblocking AsyncRead behavior remain required"
+  ],
+  "normal_gate_order": [
+    "just test -p codex-core",
+    "just test",
+    "just fix -p codex-core",
+    "just fmt"
+  ],
+  "actual": {
+    "Rust_compile": 0,
+    "Rust_tests": 0,
+    "H_requests": 0,
+    "normal_fix": 0,
+    "normal_fmt": 0
+  },
+  "execution_environment": "Client reported offline before new normal execution; no dispatch",
+  "references": [
+    "https://docs.rs/tokio-util/0.7.20/tokio_util/sync/struct.CancellationToken.html",
+    "https://docs.rs/tokio/1.53.3/tokio/process/struct.ChildStdout.html",
+    "https://man7.org/linux/man-pages/man7/pipe.7.html"
+  ]
+}
