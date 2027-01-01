@@ -896,3 +896,14 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 新种子科学源冻结协议15,932B/SHA c09ad228b649ee8c9844457f60ba35287c4c5c554c9952d7d868f26c1789b85a，完整输入ZIP641,712B/SHA05e614feddb0c08d7204cc9610fd0f220fca9307e61992cc8f13fd7c70e78e5b。root逐字核对18源、19归档负载的SHA/Git身份/CRC和协议/packet等价，完整读取5份新源码及最终verifier。两族各16镜像对、4非特权方法加独立known-law参考；16对的bootstrap区间仅描述性、不作采用门。true p/h及latent不进入非特权actor。两个原权重逐字固定，只在原reset词不同。
 
 容量按新随机流支持重新推导：两族各4,160帧/10,387,584个F64槽，每族完整trace上界92,452,972B，合计184,905,944B；不能沿用旧常值/交替面板容量。单族archive上界120MiB、单文件资源边界128MiB；要求同一原执行两族都完整结束，不能只交小面板或scalar替代状态。源审阅和静态审计没有import actor、生成RNG或运行新科学；实际执行身份、环境、全部成本与终态在后续独立记录。[范围与容量](pred_new_seed_diagnostic_r1/SCOPE_AND_CAPACITY_ZH.md)、[主审完整源校验](pred_new_seed_diagnostic_r1/ROOT_FROZEN_SOURCE_REVIEW_R1.json)。
+
+
+## 94. 固定终点PRED→CTRL精确参考及主树两条内核增量
+
+新参考的所有动作均预测同一个deadline隐状态；wait推进隐状态但不取得发射，observe先推进再取得发射，两者扣声明费用。完整联合belief作Bayes更新，零证据分支不构造后验。至多4参数对/8原子、深度6；1093/728是节点/观察分支数量界，不是任意有理输入的CPU界。
+
+最终实际标准库检查exit0、15项通过；完整结果159,144B/SHA53d81af87fe78dacde2749c6ccd79807e2e0ecaa81b3616567b769a6875cf2cd。独立完整路径解释器枚举全部243个深度2策略，在32条正质量潜在路径上保存所有精确值，最优139/200。另核三步自适应值637/800、期望观察19/8、弃权值329/400，以及“当前S确定但终点S均匀”的身份反例。首轮14项结果保留，后续仅缩窄两个检查名并增加该反例；solver源码相同。
+
+并行静审未执行程序，核对了完整两份源码和理论。逐路径次数证明还表明：t>=1、被动生成律和同一有限历史策略集合下，若t+H<=2q_p−1且t−1+H<=2q_h−1，精确Gaussian规则保持每个策略的条件价值与有限最大值。F64、改变动力学的动作、无限时域与实际计算费用仍需独立处理。此次随机样本、训练、Gaussian/HIA内核、生产采用均为0。[源与理论](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)、[完整结果](pred_control_reference_r1/RESULT_R1.json)、[独立静审](pred_control_reference_r1/INDEPENDENT_REVIEW_R1.json)。
+
+另读取85abeee固定树8份HCSN材料，逐字Git/SHA身份相同；对公开721check/39call结果只做结构核对，不冒充新的高精度复算。其82方法原报告与历史18次训练缺失回执分别保留范围。fa4b030e又新增Phase HIA的18路径；生产adapter和配置/谱系/构建差异已审，新增测试未由本审阅运行。当前Gaussian的6个重叠父文件须三方合并并重新给出组合资格，旧516测试不自动延展到这批活动改动。

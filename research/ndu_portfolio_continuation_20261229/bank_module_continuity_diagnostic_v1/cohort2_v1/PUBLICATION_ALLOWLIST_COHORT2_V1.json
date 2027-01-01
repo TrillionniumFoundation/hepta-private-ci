@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.bank-diagnostic-cohort2.publication-allowlist.v1",
+  "allow": [
+    {
+      "path": "BUILD_BANK_DIAGNOSTIC_METADATA_COHORT2_V1.py",
+      "git_blob": "da05abcd4473e5487f30e0eeb6f7a7e519ac84a9",
+      "bytes": 12117,
+      "sha256": "4641c1297e9ab85ec8e329f74f989c1127571397d6bd2c105e50b16e88de56fb"
+    },
+    {
+      "path": "patches/BUILDER_FRESH_ROOT_V2.patch",
+      "git_blob": "f3a87488eafee08eeec7f85ff211fabed6c66181",
+      "bytes": 351,
+      "sha256": "822a80cd320c9d569e7ec81b593e32207eb69c128f935f135f58d22c8148c59b"
+    },
+    {
+      "path": "CAPACITY_AND_COUNTS_COHORT2_V1.json",
+      "git_blob": "f271f621f648bff2dc535228cf4241605ed1ba83",
+      "bytes": 3330,
+      "sha256": "66ea71a6481bc0d495c20d1c4e7925ac9d7df12e5480b3f03386ec1b88b80370"
+    },
+    {
+      "path": "AUTHOR_STATIC_IDENTITY_COHORT2_V1.json",
+      "git_blob": "c89c147b2e9027ef04448ff42173c9451717e580",
+      "bytes": 4803,
+      "sha256": "1c1e4afd1015b0c2662e85c270aa9c5a76fb56a70bcbc3f4ff8e691f80a6670f"
+    },
+    {
+      "path": "PROTOCOL_COHORT2_V1_ZH.md",
+      "git_blob": "bad30cbecaa29d7db929afba5adeaed6bd046d58",
+      "bytes": 2881,
+      "sha256": "cd108b5ff3e3823cf0072d2e59a91d764e1d1ec0727b2df295e63f22c0d66f74"
+    },
+    {
+      "path": "basis/BUILD_BANK_DIAGNOSTIC_METADATA_V1.py",
+      "git_blob": "6935aac55d3b6d1e1bb6af2153740f8e6c9d7f83",
+      "bytes": 12117,
+      "sha256": "fbaabbd9e9a888b9b6634e47a4da3a0374aa80c1fa8573fe00a981bdc1b66f56"
+    },
+    {
+      "path": "ROOT_JSON_LIST_SOURCE_ACCEPTANCE_V2.json",
+      "git_blob": "0440a05fc67d109f8332d8e19ec767ad5794a595",
+      "bytes": 3805,
+      "sha256": "9ccee4cc8afdb1f9429bab35fdec596140cdb03084728e07bca62e24df5d4b3b"
+    },
+    {
+      "path": "PARENT_REFERENCES_COHORT2_V1.json",
+      "git_blob": "ddc876c79d34f3587bd7477009c8b5a0e50d8ca0",
+      "bytes": 1481,
+      "sha256": "b1cc1f3b2fd29686a8eba5275ec7d71beaf5d70c41a53d2a96d4769a6678d51e"
+    }
+  ],
+  "allow_self_path": "PUBLICATION_ALLOWLIST_COHORT2_V1.json",
+  "default": "not public",
+  "prohibited_recursive_paths": [
+    "runtime_private/",
+    "basis/runtime_private/",
+    "full packet/map/freeze",
+    "actual/",
+    "private_inputs/",
+    "old stderr/stdout/R0077",
+    "owner DB/WAL/SHM"
+  ],
+  "parent_references_do_not_grant_recursive_disclosure": true,
+  "concrete_ROOT_review_pending": true
+}

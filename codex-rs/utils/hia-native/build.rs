@@ -4,6 +4,18 @@ include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_NEURON_PHASE_BELIEF").is_some() {
+        link_native("neuron_phase_belief");
+        // link_native has admitted and captured these exact archive bytes.
+        let out =
+            std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
+        let archive = std::fs::read(out.join("libcodex_hia_neuron_phase_belief.a"))
+            .expect("read admitted Phase archive from Cargo output directory");
+        println!(
+            "cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}",
+            hia_sha256(&archive)
+        );
+    }
     if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {
         link_native("native_turn_capture_state");
     }

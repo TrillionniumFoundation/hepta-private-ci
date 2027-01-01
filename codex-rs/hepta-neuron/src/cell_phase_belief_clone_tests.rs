@@ -483,3 +483,7 @@ mod process_tests;
 
 #[path = "cell_phase_forecast_tests.rs"]
 mod forecast;
+
+#[cfg(feature = "hia-native")]
+#[path = "cell_phase_belief_hia_tests.rs"]
+mod hia_native;

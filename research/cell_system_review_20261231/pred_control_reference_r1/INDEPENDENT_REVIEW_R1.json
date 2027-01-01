@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.pred-control.independent-static-review.r1",
+  "reviewer": "parallel cell-audit agent",
+  "scope": "Complete theory and both source files inspected without execution.",
+  "status": "no_blocking_mathematical_issue_identified",
+  "checked": [
+    "Fixed terminal hidden-state target for all actions",
+    "Transition before optional emission; wait has no observation",
+    "243 complete depth-two policies and 32 positive-mass full paths",
+    "1093 belief-node and 728 observation-branch bounds at depth six",
+    "Adaptive-majority net value 637/800 and abstention policy value 329/400",
+    "Gaussian polynomial degrees t+H and t-1+H for one common finite observation-history policy class",
+    "Explicit t>=1, passive dynamics, declared finite costs, floating-point and owner boundaries"
+  ],
+  "reviewer_executions": 0,
+  "root_current_verifier_execution": {
+    "exit_code": 0,
+    "checks": 15,
+    "result_bytes": 159144,
+    "result_sha256": "53d81af87fe78dacde2749c6ccd79807e2e0ecaa81b3616567b769a6875cf2cd"
+  },
+  "earlier_verifier_revision": {
+    "exit_code": 0,
+    "checks": 14,
+    "result_bytes": 158108,
+    "result_sha256": "f6c7ad8e4c62637e511f9b188c73774e0ff3f50b709010612105d79a765c00f2",
+    "change": "Two assertion labels narrowed; fixed-deadline counterexample added. The solver bytes did not change."
+  },
+  "new_model_training_random_tasks_native_owner_runs": 0
+}

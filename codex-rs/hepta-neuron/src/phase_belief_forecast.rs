@@ -62,6 +62,11 @@ impl CellPhaseForecastGenesisV1 {
         let def = &self.source.definition;
         let native = def.native.kernel();
         let mut bytes = b"hepta.phase-forecast.poisson32-filter.v1".to_vec();
+        #[cfg(feature = "hia-native")]
+        if let super::NumericalBackend::HiaP32B3 { build_seal } = native.numerical_backend {
+            bytes = b"hepta.phase-forecast.hia-poisson32-filter.v1".to_vec();
+            put_digest(&mut bytes, build_seal);
+        }
         bytes.extend_from_slice(&native.numeric.rate_bits.to_be_bytes());
         for sensor in native.numeric.emission_bits {
             for row in sensor {

@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31。既有 Rust Cell 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；仓库树增量已核至 `85abeee76c8b0c99043c0035990c6f5679a24ef7`，其中新增研究与 HIA 发布模块分别保留自身资格，不自动继承旧研究图的原生结果。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
+日期按用户时区记为 2026-12-31。既有 Mixed Rust 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；仓库增量已核至 `fa4b030e0c4b46272140bdfe12559604f1ac183c`。后者新增Phase HIA接入的18个活动路径已作源码增量审阅，其新测试未由本审阅重跑。各研究、编译后端和调用结果分别保留自身资格。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -38,7 +38,7 @@
 
 本轮把 Program 和 PhaseBelief 纳入 mixed 内核，保留原校准、候选、成本和 checkpoint identity。不同 partition 可以选择不同内核，但既有 partition 不会静默改变状态解释。错误 checkpoint 类型在委派给内核前即被拒绝。
 
-当前源码投影的实际 `hepta-neuron` 验证为 **516 passed、1 ignored**，涉及 8 个测试 binary。新增文件回归覆盖 Program/PhaseBelief 与 Sparse 混合提交、全状态冷重开、pending readback、原截止时间保持、错误状态/参数表替换拒绝及不重复 dispatch。最后 scoped fix/fmt 成功且 11,879 个源路径前后字节不变；这不是全 workspace 或所有 feature 的通过结论。[实际资格](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)
+Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed、1 ignored**，涉及 8 个测试 binary。新增文件回归覆盖 Program/PhaseBelief 与 Sparse 混合提交、全状态冷重开、pending readback、原截止时间保持、错误状态/参数表替换拒绝及不重复 dispatch。最后 scoped fix/fmt 成功且 11,879 个源路径前后字节不变；这不是全 workspace 或所有 feature 的通过结论。[实际资格](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)
 
 曾失败的零 elapsed 夹具也保留了原因：等先验和该 dyadic likelihood 下，第一步 posterior 恰好仍在 Q24 网格上，不能断言必有低位。修复只改变这一错误断言；后续非 Q24 状态精度检查保留。[推导](mixed_kernel_r1/ZERO_ELAPSED_FIXTURE_LEMMA_ZH.md)
 
@@ -58,9 +58,23 @@
 
 ### 3.4 真实执行链仍在推进
 
-原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store；Clippy 已产生的一个夹具 clone 清理也完整保留在新源码中。后继原任务正在验证，尚未取得该84文件集合的构建/测试通过结论。
+原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较；该原任务仍在验证，实际测试仍为0。
 
 生产 Gaussian 单入口封装的正式构建已达到 B0/B1/B2/B3 固定点并完成既有190模块，但新模块因 helper 与下一函数间一个空行触发自举 parser 拒绝，原失败保留。Python assembler 的接受不能替代自举后端接受。后续还需处理 owned buffer 产生的 calloc/free 重定位：现有无外部导入的六节 ET_REL 合同不能静默扩大，新 profile 必须明确分配器边界、完整链接与实际调用成本。这些构建进展没有新增 Gaussian 科学调用。
+
+普通启动的selected-ranker组合正在补真实适配：原ranker loader把compat manifest的support_digest当成dataset digest，原artifact owner却将它绑定完整V2 manifest digest。应由同一owner证明rich provenance到payload dataset的对应，并同时核实时withdrawal/current；不能改写旧registry或仅加载一个历史快照来消除此差异。新启动草案尚未作为生产通过项发布。
+
+### 3.5 新恢复HCSN路线与主树Phase HIA增量
+
+[HCSN增量审阅](hcsn_stem_increment_review/REVIEW_ZH.md)完整读取当前operator/contract和模型说明，并核公开报告：初始稀有Gaussian格质量及绝对log一阶反传已有实际修复；独立工作流保存82/82原方法结果。root本次做八份材料的逐字身份与定向JSON结构核对，没有重跑其原科学或私有归档。历史18次接口训练缺失原回执的HOLD保持不变。
+
+该HCSN状态是活跃格、返回尾格、剩余确定时间格和marked content，其QPR有限投影不具精确半群。它不能被当成Gaussian后验或有限相位的另一名称。[Phase HIA新增源码](PHASE_NATIVE_MAIN_INCREMENT_ZH.md)则保留显式Rust/HIA后端身份、u64原时钟、完整数值输出及不同后端checkpoint拒绝；其原执行资格与Gaussian独立进行。新Gaussian父文件将三方合并保留这批并发代码。
+
+### 3.6 有限PRED→CTRL决策参考
+
+[新精确参考](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)已对同一个固定终点隐状态比较提交、弃权、等待与取样，包含获取/等待费用和完整联合belief。真实15项有理检查通过；243个两步策略在32条完整路径上的全部值保留，最优策略为等待后取样、值139/200。三步静态例子的自适应停止保持正确率27/32、期望观察次数19/8、净值637/800，优于总是观察三次的627/800。
+
+独立静审核对递推、路径枚举、次数与有限Gaussian策略价值条件，未发现阻断。它给出了可直接用作后续有界query的oracle；没有生成随机任务、运行Gaussian/HIA内核或取得实际业务收益。查询必须在只读快照上模拟，真实观察与执行继续通过原owner。
 
 ## 4. 对框架的三项增量重构
 
@@ -108,7 +122,7 @@ Dohare 等的持续学习实验提示：保留旧任务性能与保持继续学�
 | PRED 新任务诊断 | 新 seed 的随机 regime；旧失败家族作为显式诊断对象；Gaussian/direct/fixed-hazard 同输入同预算 | 固定源码、模型/基线、seed 不碰撞、完整时间序列与成本；镜像对作为独立单位；不混入 privileged 参数 |
 | ACT/MEM 执行链 | 84 文件实际 scoped build/test；真实 retrieval 到 executed context、原 Decision/outcome 与长期 owner | 真实构建及测试日志、当前依赖闭包、实际消费内容身份；格式通过不能替代构建 |
 | LEARN 单 head 改进 | 原任务到参数组的 typed eligibility，受约束 exact payload，完整候选评价与采用 | baseline/new bytes、原选择/采用 receipt、不同任务冷加载和回滚；no-change 不计为能力增长 |
-| CTRL 多步价值 | PRED 分布接 continuation Q/NDU；总成本、abstention 与有限搜索预算 | 同观测、同总预算、无更新/简化控制/现存 agent 对照；收益与失败同时保留 |
+| CTRL 多步价值 | 已有固定终点wait/observe/abstain精确参考；下一步实现HIA有界只读query，再接continuation Q/NDU真实单位 | 精确面板与预算耗尽、原frame不变；同观测同总预算的真实任务对照与全部成本 |
 | PERC/MEM 扩展 | 固定真实共享 encoder，organ adapter/细胞 head；记忆的因果存取 | 缺失模态、容量/干扰、删除与保持；不把四种独立请求称为同输入多模态融合 |
 | 结构分化 | 版本化 parent→children migration、writer fence、shadow、路由切换 | 原父停止写、完整充分状态、新 generation 实际使用；包含断电/重开/回滚 |
 | 改进器改进 | 将更新规则/搜索策略自身作为冻结候选，由前一代产生并采用 | 多代真实谱系、独立外层任务、全部发现与部署成本后的净收益 |

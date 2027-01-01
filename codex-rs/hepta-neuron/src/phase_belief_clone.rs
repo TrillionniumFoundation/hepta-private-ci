@@ -273,6 +273,7 @@ impl CellPhaseCloneGenesisV1 {
                 })
                 || numeric.generation.get() != generation
                 || numeric.numeric != original.numeric
+                || numeric.numerical_backend != original.numerical_backend
                 || numeric.model_digest != original.model_digest
                 || numeric.runtime_digest != original.runtime_digest
                 || numeric.clock_epoch != original.clock_epoch
