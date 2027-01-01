@@ -2,6 +2,8 @@
 
 ## 最新结论
 
+[有限自回归轨迹的条件性实现定理](../finite_autoregressive_cell_realization_v1/FINITE_AUTOREGRESSIVE_CELL_REALIZATION_V1_ZH.md)及[Root独立数学审阅](../finite_autoregressive_cell_realization_v1/ROOT_INDEPENDENT_REVIEW_V1_ZH.md)已完成：已知固定父主体、非零合法hidden、原可编辑行覆盖和至多64个分离Cell时，局部闭式编辑给出精确实数构造；逐前缀完整词表严格margin与固定停止语义推出整个预定token串及最后EOS。原生结论另需存储、hidden、路由与head误差门，或独立真实递归验证。相同量化key不必然冲突；不同raw hidden可共享可行patch，真正冲突由同状态相反target或共同margin系统判定。非二进有理δ不自动兼容现有F64 factor字段。此项是新证明与算法合同，0新模型/solver/门/RNE执行。
+
 [HIA索引门indexed13完整实际](../hia_q16_indexed13_actual_v1/RESULTS_AND_COST_V1_ZH.md)已全部保全：13个固定字面边界、两角色26次VM及26次native、两个构建均通过，冻结检查器194/194，Root另从原存记录核295项，未重跑科学。49个公开文件包括完整object9576B、ELF22216B及精确request费用投影；15服务artifact/45页/2088159B完整收齐。可归属服务前缀加本次evaluation为12.868585094秒，子项已包含，完整CPU/RSS和外部费用仍未知；同代码双角色不构成加速比较。原140真实hidden的capture-root缺口、V2可变N门及真实owner仍各自推进。
 
 [三条基线的独立源码审阅](../baseline_execution_static_peer_v1/EXECUTION_PATH_REVIEW_V1_ZH.md)及[冻结比较设计](../baseline_execution_static_peer_v1/COMPARISON_PROTOCOL_SOURCE_ONLY_V1_ZH.md)已完成；Root核14项来源身份并独立复核核心路径。AlphaEdit的target优化、StableEdit缓存梯度以及MEMOIR更新均有应计入的计算；MEMOIR dense运算与条件性的weight-decay效应不被写成实测速度或遗忘。尚未运行这些基线，不能报告SOTA领先。
