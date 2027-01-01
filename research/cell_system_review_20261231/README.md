@@ -1,8 +1,32 @@
 # Hepta Cell系统审计与研究索引
 
+## 当前综合结论、数值资格与真实 native 历史
+
+[当前 Cell 系统综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)直接回答干细胞选择、七族/十一角色、框架保留与重构、最新研究映射和后续真实开发终点。[收益与谱系推导](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)说明有限候选/任务族下的净收益充分条件，并显式写出评价后部署条件均值；它不把外部开发或数值一致性当作自主 RSI。
+
+[可观测分布与行动收益推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)补齐有限后验表示到CTRL的条件：逐路径积分次数、任务TV到价值区间，以及proper score改善而动作收益下降的反例。配套纯有理核验实际19项通过；这不是新增任务样本。[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)
+
+[联合状态与按查询读出](PRED_JOINT_STATE_SUFFICIENCY_ZH.md)给出相同全部二元边缘、最优下一动作却相反的全正质量反例；21项Fraction检查通过。它明确区分通用belief与当前先验的reachable set，并保留特定八原子支持能够闭合的例外。[完整结果](PRED_JOINT_STATE_SUFFICIENCY_RESULT.json)
+
+[新种子诊断冻结协议](pred_new_seed_diagnostic_r1/SCOPE_AND_CAPACITY_ZH.md)包含完整18源、两份原权重和精确规则：两种已知旧失败家族、各16镜像对、64条长度64的流、四种非特权方法及known-law参考。完整输入ZIP为641,712B；根审查逐字核对所有19个ZIP负载。冻结材料发布时科学执行为0；现已取得唯一原Colab科学子进程exit0、外层exit1的小原件，29种实际计数均完成。外层失败来自协议复制格式比较，原失败与未来validator修复分别保留。[当前原始诊断与分族结果](pred_new_seed_wrapper_fix_r0/ORIGINAL_DIAGNOSTIC_STATUS_ZH.md)；两个大状态归档的独立读回尚在进行，其他旧UNKNOWN不变。
+
+[保留完整历史的T64→T128精确参考](pred_horizon_reprojection_r0/THEORY_AND_MIGRATION_ZH.md)已实际通过13项检查：255条短历史、21,844条唯一隐路径实例、90个积分和252个固定参数对照；T64、全部4个T66分支及2个T128分支的完整整数数组/分数保留。独立静审完成，原HIA上限未变，生产迁移仍需同一owner接管。[完整原件包](pred_horizon_reprojection_r0/EXACT_HISTORY_REFERENCE_R1.zip)
+
+[84文件集合的scoped修复](native_current84_fix_r3/RESULT_PUBLIC_R3.json)现已实际完成24阶段、outer0，Clippy约285.98秒；此阶段实际测试0。后继完整五库、三个集成目标和实际二进制构建已经启动，须以其自身原终态确定通过范围。
+
+[PRED→CTRL固定终点决策参考](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)已实现完整belief上的commit/abstain/wait/observe动态规划。真实15项Fraction检查通过；全部243个两步策略用32条完整潜在路径核对，保存所有值。已独立静审，但没有Gaussian/HIA/生产owner执行。[完整结果](pred_control_reference_r1/RESULT_R1.json)
+
+[可微HCSN与干细胞选择增量](hcsn_stem_increment_review/REVIEW_ZH.md)核对新恢复的QPR/首达/reset路线、数值修复与82方法原报告，保留其历史训练HOLD。[主树Phase HIA源码增量](PHASE_NATIVE_MAIN_INCREMENT_ZH.md)另记fa4b030e的18路径，区分新后端身份、实际执行资格与当前Gaussian的三方合并要求。
+
+[HIA 原 Core/ELF 数值门](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/NUMERIC_RESULT_ZH.md)实际完成36个VM cases、20次native、75个完整实际buffer，保存原件的独立复核560项通过。[Gaussian科学R2](pred_gaussian_node_binary_r2/RESULTS_ZH.md)实际完成1,524个Fraction对照、48项拒绝、1,560帧/3,895,344个原F64槽；root独立重算并恢复完整79,845,641B JSON流。两项均有各自原outer0及完整原始证据，未继承彼此的调用或业务资格。
+
+[真实native64步历史](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)也已取得原outer0与root独立2,139项保存件复核：66次原调用、65帧、263个完整buffer，下一步逐字消费上一实际输出，T64拒绝保持全状态。该单条固定序列没有新增业务owner、采用或任意轨迹证明。
+
+较早发布的[Mixed五核活动实现](mixed_kernel_r1/README.md)保持516通过、1忽略。84文件实际构建、普通任务changed-adoption与新任务净收益继续按独立结果更新。以下历史标题保留各自发布时点。
+
 ## 当前进度：Mixed 五核进入活动源码
 
-[Mixed R6](mixed_kernel_r1/README.md)已在当前 neuron 源码和固定依赖闭包上实际通过 **516 项测试，1 项忽略**，随后 Clippy/fmt 均退出0且所有已测源码字节不变。本提交激活8文件，Program与PhaseBelief加入原三核；完整状态、冷恢复、原回执和原截止时间都有真实文件用例。[实际结果](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)、[验证第86节](VALIDATION.md)。
+[Mixed R6](mixed_kernel_r1/README.md)已在当前 neuron 源码和固定依赖闭包上实际通过 **516 项测试，1 项忽略**，随后 Clippy/fmt 均退出0且所有已测源码字节不变。Mixed R6发布时激活8文件，Program与PhaseBelief加入原三核；完整状态、冷恢复、原回执和原截止时间都有真实文件用例。[实际结果](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)、[验证第86节](VALIDATION.md)。
 
 [状态流 codec R2](pred_continuous_prior/trace_codec_r2/DELIVERY_R2.json)另有实际450项检查通过：完整保存1,560帧的3,895,344个原始F64位槽；其固定面板容量上界25,496,920B低于26MiB。这里只更新序列化的有限资格。连续滤波科学执行与HIA数值执行各用自己的原终态和归档，见后续验证记录。
 

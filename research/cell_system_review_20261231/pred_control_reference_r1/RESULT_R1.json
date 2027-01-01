@@ -1,0 +1,8238 @@
+{
+  "abstention": {
+    "action_values": [
+      [
+        "commit_minus",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "commit_plus",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "abstain",
+        {
+          "denominator": "5",
+          "numerator": "4"
+        }
+      ],
+      [
+        "wait",
+        {
+          "denominator": "400",
+          "numerator": "329"
+        }
+      ],
+      [
+        "observe",
+        {
+          "denominator": "400",
+          "numerator": "329"
+        }
+      ]
+    ],
+    "counts": {
+      "belief_nodes": 16,
+      "observation_branches": 18,
+      "zero_evidence_branches": 0
+    },
+    "memo_entries": 16,
+    "policy": [
+      "wait",
+      [
+        "observe",
+        [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "commit_plus"
+          ]
+        ]
+      ]
+    ],
+    "value": {
+      "denominator": "400",
+      "numerator": "329"
+    }
+  },
+  "adaptive_three_step": {
+    "path_evaluation": {
+      "expected_observations": {
+        "denominator": "8",
+        "numerator": "19"
+      },
+      "expected_waits": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "value": {
+        "denominator": "800",
+        "numerator": "637"
+      }
+    },
+    "solution": {
+      "action_values": [
+        [
+          "commit_minus",
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        [
+          "commit_plus",
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        [
+          "abstain",
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          "wait",
+          {
+            "denominator": "100",
+            "numerator": "73"
+          }
+        ],
+        [
+          "observe",
+          {
+            "denominator": "800",
+            "numerator": "637"
+          }
+        ]
+      ],
+      "counts": {
+        "belief_nodes": 16,
+        "observation_branches": 18,
+        "zero_evidence_branches": 0
+      },
+      "memo_entries": 16,
+      "policy": [
+        "observe",
+        [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ]
+      ],
+      "value": {
+        "denominator": "800",
+        "numerator": "637"
+      }
+    }
+  },
+  "all_checks_passed": true,
+  "check_count": 15,
+  "checks": [
+    {
+      "name": "all_243_depth_two_policies_present",
+      "passed": true
+    },
+    {
+      "name": "dynamic_value_equals_full_path_policy_maximum",
+      "passed": true
+    },
+    {
+      "name": "selected_policy_full_path_value_matches",
+      "passed": true
+    },
+    {
+      "name": "chosen_information_policy_beats_immediate_symmetric_commit",
+      "passed": true
+    },
+    {
+      "name": "all_policy_observation_counts_respect_depth_two",
+      "passed": true
+    },
+    {
+      "name": "known_current_state_is_not_confused_with_random_terminal_state",
+      "passed": true
+    },
+    {
+      "name": "three_step_value_matches_analytic_adaptive_majority",
+      "passed": true
+    },
+    {
+      "name": "selected_adaptive_policy_matches_full_paths",
+      "passed": true
+    },
+    {
+      "name": "expected_senses_is_19_over_8",
+      "passed": true
+    },
+    {
+      "name": "adaptive_stopping_beats_always_acquiring_three",
+      "passed": true
+    },
+    {
+      "name": "excessive_information_cost_commits_without_sensing",
+      "passed": true
+    },
+    {
+      "name": "abstention_is_compared_inside_adaptive_policy",
+      "passed": true
+    },
+    {
+      "name": "impossible_observation_has_zero_mass_and_no_posterior",
+      "passed": true
+    },
+    {
+      "name": "endpoint_zero_branch_is_not_evaluated_as_real_history",
+      "passed": true
+    },
+    {
+      "name": "all_four_contract_violations_rejected",
+      "passed": true
+    }
+  ],
+  "endpoint": {
+    "action_values": [
+      [
+        "commit_minus",
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      [
+        "commit_plus",
+        {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      ],
+      [
+        "abstain",
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      [
+        "wait",
+        {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      ],
+      [
+        "observe",
+        {
+          "denominator": "10",
+          "numerator": "9"
+        }
+      ]
+    ],
+    "counts": {
+      "belief_nodes": 3,
+      "observation_branches": 4,
+      "zero_evidence_branches": 2
+    },
+    "memo_entries": 3,
+    "policy": [
+      "commit_plus"
+    ],
+    "value": {
+      "denominator": "1",
+      "numerator": "1"
+    }
+  },
+  "exhaustive_depth_two": {
+    "abstention_reward": {
+      "denominator": "5",
+      "numerator": "2"
+    },
+    "all_policies": [
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 0,
+        "policy": [
+          "commit_minus"
+        ],
+        "value": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 1,
+        "policy": [
+          "commit_plus"
+        ],
+        "value": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 2,
+        "policy": [
+          "abstain"
+        ],
+        "value": {
+          "denominator": "5",
+          "numerator": "2"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 3,
+        "policy": [
+          "wait",
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 4,
+        "policy": [
+          "wait",
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 5,
+        "policy": [
+          "wait",
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "79"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "id": 6,
+        "policy": [
+          "wait",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "49"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "id": 7,
+        "policy": [
+          "wait",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "49"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "id": 8,
+        "policy": [
+          "wait",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "39"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 9,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "89"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 10,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "139"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 11,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "25",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 12,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "39"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 13,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "89"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 14,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "27"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 15,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "27"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 16,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "25",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 17,
+        "policy": [
+          "wait",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "69"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 18,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "20",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 19,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "51"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 20,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "79"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 21,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "179"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 22,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "127"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 23,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "393"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 24,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "17"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 25,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "103"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 26,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "323"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 27,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "63"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 28,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "49"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 29,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "303"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 30,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "249"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 31,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "389"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 32,
+        "policy": [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "15"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 33,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "21"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 34,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "20",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 35,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "49"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 36,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "50",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 37,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "179"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 38,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "243"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 39,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "19"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 40,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "73"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 41,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "203"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 42,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "33"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 43,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "17"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 44,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "183"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 45,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "129"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 46,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "269"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 47,
+        "policy": [
+          "observe",
+          [
+            "commit_plus"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 48,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "49"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 49,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "79"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 50,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "20",
+          "numerator": "7"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 51,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "243"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 52,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "393"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 53,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "139"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 54,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 55,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 56,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "231"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 57,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 58,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "15"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 59,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "211"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 60,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "157"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 61,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "297"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 62,
+        "policy": [
+          "observe",
+          [
+            "abstain"
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 63,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "179"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 64,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "127"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 65,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "393"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 66,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "89"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 67,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "253"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 68,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "391"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 69,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "169"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 70,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "513"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 71,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1607"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 72,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "313"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 73,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "61"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 74,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1507"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 75,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1237"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 76,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1937"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 77,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "373"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 78,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "50",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 79,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "179"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 80,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "243"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 81,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "103"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 82,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "89"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 83,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "241"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 84,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "47"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 85,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "363"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 86,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1007"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 87,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "163"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 88,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "169"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 89,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "907"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 90,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "637"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 91,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1337"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 92,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "223"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 93,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "243"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 94,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "393"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 95,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "139"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 96,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "241"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 97,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "391"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "id": 98,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "69"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 99,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "223"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 100,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "199"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 101,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1147"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 102,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 103,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "373"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 104,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1047"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 105,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "777"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 106,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1477"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 107,
+        "policy": [
+          "observe",
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "129"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 108,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "17"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 109,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "49"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 110,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "15"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 111,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "169"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 112,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "100",
+          "numerator": "61"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 113,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "373"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 114,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "5",
+          "numerator": "2"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 115,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 116,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "307"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 117,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "59"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 118,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "47"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 119,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "287"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 120,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "233"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 121,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "373"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 122,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "71"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 123,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "73"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 124,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "103"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 125,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 126,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "363"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 127,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "513"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 128,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "199"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 129,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "69"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 130,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "20",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 131,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "327"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 132,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "5",
+          "numerator": "2"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 133,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 134,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "307"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 135,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "253"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 136,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "393"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 137,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "19"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 138,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "269"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 139,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "389"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 140,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "297"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 141,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1337"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 142,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1937"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 143,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1477"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 144,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "253"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 145,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "393"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 146,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "19"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 147,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "233"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 148,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "373"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 149,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "71"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 150,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "64",
+          "numerator": "23"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 151,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "64",
+          "numerator": "37"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 152,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "281"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 153,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "33"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 154,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "63"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 155,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 156,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "163"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 157,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "313"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 158,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 159,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "29"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 160,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "5",
+          "numerator": "2"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 161,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "167"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 162,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "20",
+          "numerator": "3"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 163,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "59"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 164,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "147"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 165,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "93"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 166,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "233"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 167,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 168,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "19"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 169,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "17"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 170,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 171,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "200",
+          "numerator": "47"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 172,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "169"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 173,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "223"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 174,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "80",
+          "numerator": "17"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 175,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "69"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 176,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "187"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 177,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "29"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 178,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "5",
+          "numerator": "2"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 179,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "167"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 180,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "113"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 181,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "253"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 182,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "41"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 183,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "129"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 184,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "249"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 185,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "157"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 186,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "637"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 187,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1237"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 188,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "777"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 189,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "113"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 190,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "253"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 191,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "41"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 192,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "93"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 193,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "233"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 194,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 195,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "64",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 196,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "64",
+          "numerator": "23"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 197,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "141"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 198,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "183"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 199,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "303"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 200,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "211"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 201,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "907"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 202,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1507"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 203,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1047"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 204,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "167"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 205,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "307"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 206,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "320",
+          "numerator": "109"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 207,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "147"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 208,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "287"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 209,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "320",
+          "numerator": "99"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 210,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 211,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "71"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 212,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "128",
+          "numerator": "39"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 213,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "203"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 214,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "323"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 215,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "231"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 216,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1007"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 217,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1607"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 218,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "3200",
+          "numerator": "1147"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 219,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "187"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 220,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "327"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 221,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "320",
+          "numerator": "119"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 222,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "167"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 223,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "307"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 224,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "320",
+          "numerator": "109"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 225,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "41"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 226,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "19"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 227,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "128",
+          "numerator": "43"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 228,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_minus"
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 229,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "commit_plus"
+          ]
+        ],
+        "value": {
+          "denominator": "32",
+          "numerator": "15"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 230,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "abstain"
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "13"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 231,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "223"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 232,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "800",
+          "numerator": "373"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "2",
+          "numerator": "3"
+        },
+        "expected_waits": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "id": 233,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "wait",
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "400",
+          "numerator": "129"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 234,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "41"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 235,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "19"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 236,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_minus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "128",
+          "numerator": "43"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 237,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "40",
+          "numerator": "9"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 238,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "160",
+          "numerator": "71"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 239,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "commit_plus"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "128",
+          "numerator": "39"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 240,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_minus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "141"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 241,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "commit_plus"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "640",
+          "numerator": "281"
+        }
+      },
+      {
+        "expected_observations": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "expected_waits": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "id": 242,
+        "policy": [
+          "observe",
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ],
+          [
+            "observe",
+            [
+              "abstain"
+            ],
+            [
+              "abstain"
+            ]
+          ]
+        ],
+        "value": {
+          "denominator": "10",
+          "numerator": "3"
+        }
+      }
+    ],
+    "belief": [
+      [
+        {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        {
+          "denominator": "8",
+          "numerator": "1"
+        },
+        -1,
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        {
+          "denominator": "8",
+          "numerator": "1"
+        },
+        1,
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ]
+    ],
+    "positive_mass_full_paths": 32,
+    "sensing_cost": {
+      "denominator": "20",
+      "numerator": "1"
+    },
+    "solution": {
+      "action_values": [
+        [
+          "commit_minus",
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        [
+          "commit_plus",
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        [
+          "abstain",
+          {
+            "denominator": "5",
+            "numerator": "2"
+          }
+        ],
+        [
+          "wait",
+          {
+            "denominator": "200",
+            "numerator": "139"
+          }
+        ],
+        [
+          "observe",
+          {
+            "denominator": "20",
+            "numerator": "13"
+          }
+        ]
+      ],
+      "counts": {
+        "belief_nodes": 13,
+        "observation_branches": 8,
+        "zero_evidence_branches": 0
+      },
+      "memo_entries": 13,
+      "policy": [
+        "wait",
+        [
+          "observe",
+          [
+            "commit_minus"
+          ],
+          [
+            "commit_plus"
+          ]
+        ]
+      ],
+      "value": {
+        "denominator": "200",
+        "numerator": "139"
+      }
+    },
+    "waiting_cost": {
+      "denominator": "200",
+      "numerator": "1"
+    }
+  },
+  "expensive_information": {
+    "action_values": [
+      [
+        "commit_minus",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "commit_plus",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "abstain",
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      [
+        "wait",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "observe",
+        {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      ]
+    ],
+    "counts": {
+      "belief_nodes": 16,
+      "observation_branches": 18,
+      "zero_evidence_branches": 0
+    },
+    "memo_entries": 16,
+    "policy": [
+      "commit_minus"
+    ],
+    "value": {
+      "denominator": "2",
+      "numerator": "1"
+    }
+  },
+  "fixed_terminal_target": {
+    "action_values": [
+      [
+        "commit_minus",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "commit_plus",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "abstain",
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ],
+      [
+        "wait",
+        {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      ],
+      [
+        "observe",
+        {
+          "denominator": "4",
+          "numerator": "-1"
+        }
+      ]
+    ],
+    "counts": {
+      "belief_nodes": 4,
+      "observation_branches": 2,
+      "zero_evidence_branches": 0
+    },
+    "memo_entries": 4,
+    "policy": [
+      "commit_minus"
+    ],
+    "value": {
+      "denominator": "2",
+      "numerator": "1"
+    }
+  },
+  "new_random_samples_training_native_owner_runs": 0,
+  "schema": "hepta.pred-control.fixed-deadline.exact-reference.r1",
+  "scope": "Finite-support passive sensing reference; no Gaussian/HIA/model training or production owner execution.",
+  "source_identities": {
+    "exact_control.py": {
+      "bytes": 4671,
+      "sha256": "9c0e869b7e9868f2e2064d58b36d8a15f3c0bc08a04c2aac8247f72a02bb70db"
+    },
+    "verify_exact_control.py": {
+      "bytes": 7945,
+      "sha256": "7090f893734e09fa63f171a1c393b01ab0b7aface65c34b5a2ab76a3366685aa"
+    }
+  }
+}

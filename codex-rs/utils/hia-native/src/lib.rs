@@ -175,6 +175,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-f32le-q24",
     feature = "neuron-multimodal-affine",
     feature = "binary64-affine",
+    feature = "neuron-phase-belief",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "supervisor-lifecycle",
@@ -524,6 +525,13 @@ pub use neuron_f32le_q24::neuron_f32le_q24;
 mod neuron_multimodal_affine;
 #[cfg(feature = "neuron-multimodal-affine")]
 pub use neuron_multimodal_affine::neuron_multimodal_affine;
+
+#[cfg(feature = "neuron-phase-belief")]
+mod neuron_phase_belief;
+#[cfg(feature = "neuron-phase-belief")]
+pub use neuron_phase_belief::NEURON_PHASE_BELIEF_ARCHIVE_SHA256;
+#[cfg(feature = "neuron-phase-belief")]
+pub use neuron_phase_belief::neuron_phase_belief;
 
 #[cfg(feature = "binary64-affine")]
 mod binary64_affine;
