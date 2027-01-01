@@ -1,0 +1,27 @@
+{
+  "schema":"hepta.r19.transient-reference-protocol.v1",
+  "theory_base":"7ef551bb88742cd8bf49d4dc5d80469ddc4505ed",
+  "theory_file":"EXACT_TRANSIENT_KERNEL_ZH.md",
+  "arithmetic":"binary64 candidate; independent mpmath 100 decimal digits and adaptive real-time convolution",
+  "models":[
+    {"beta":1.0,"diffusion":0.5,"scale":1.5,"reset":0.5,"refractory":0.25},
+    {"beta":0.0,"diffusion":0.3,"scale":0.8,"reset":0.7,"refractory":0.2},
+    {"beta":-0.6,"diffusion":0.4,"scale":1.2,"reset":0.6,"refractory":0.3}
+  ],
+  "sources":[0.08,0.4,1.3],
+  "horizon_multipliers":[0.5,1.0,2.5,5.0],
+  "target_multipliers":[0.001,0.5,1.0,1.001,3.0],
+  "cdf_extremes":[
+    {"beta":1000.0,"diffusion":0.5,"distance":1000.0,"time":1.0},
+    {"beta":-1000.0,"diffusion":0.5,"distance":0.001,"time":1.0},
+    {"beta":0.5,"diffusion":0.3,"distance":100000.0,"time":1.0},
+    {"beta":0.0,"diffusion":0.3,"distance":0.000001,"time":0.000000000001}
+  ],
+  "semigroup":{"source":0.4,"first":0.31,"second":0.19},
+  "resolvent":{"source":0.4,"q":0.8,"discount_extent":28.0},
+  "limits":{"cdf_abs":3e-14,"density_scaled":2e-12,"convolution_abs":2e-10,"mass_abs":2e-10,"semigroup_abs":2e-9,"flux_scaled":2e-6,"jump_scaled":2e-6,"resolvent_abs":2e-10},
+  "negative_controls":["drop existing age by resetting its mass immediately","replace a two-atom initial distribution by its mean","omit nonunit physical clock scale"],
+  "scope":"Fixed constant-clock model; complete terminal densities and atoms, finite event moments. Does not qualify nonconstant theta, controlled switching, grid projections, HIA, learned representation or real application returns.",
+  "no_renormalization":true,
+  "output_policy":"New output path only; preserve failed execution records; source hashes before and after must agree."
+}
