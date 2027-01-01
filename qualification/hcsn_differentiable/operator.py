@@ -51,6 +51,36 @@ def _logcdf(value):
     return _LogNormalCDF.apply(value)
 
 
+class _CheckedPositiveLog(torch.autograd.Function):
+    """Keep the absolute-coordinate first derivative or reject its overflow.
+
+    An admissible positive forward input does not imply that upstream/value
+    is representable in FP64. This check changes no finite derivative and
+    does not clip unresolved sensitivities. Higher derivatives unsupported.
+    """
+
+    @staticmethod
+    def forward(ctx, value):
+        ctx.save_for_backward(value)
+        result = torch.log(value)
+        if not bool(torch.isfinite(result).all()):
+            raise FloatingPointError("positive logarithm is unresolved in FP64")
+        return result
+
+    @staticmethod
+    @once_differentiable
+    def backward(ctx, upstream):
+        value, = ctx.saved_tensors
+        result = upstream / value
+        if not bool(torch.isfinite(result).all()):
+            raise FloatingPointError("absolute-log derivative is unresolved in FP64")
+        return result
+
+
+def _checked_positive_log(value):
+    return _CheckedPositiveLog.apply(value)
+
+
 @lru_cache(maxsize=8)
 def _gauss_legendre_unit(order):
     """Fixed positive Gauss rule on (0,1), using only the standard library."""
@@ -118,7 +148,7 @@ def _check_parameters(params):
         raise ValueError("declared numerical domain: 0.001<=discount<=4")
     if bool(params.absolute_reset <= 0):
         raise ValueError("absolute_reset must be positive")
-    margin = torch.log(params.absolute_reset) - params.log_boundary
+    margin = _checked_positive_log(params.absolute_reset) - params.log_boundary
     if bool((margin < 1e-4) | (margin > 8.0)):
         raise ValueError("log(absolute_reset)-log_boundary must be in [1e-4,8]")
     return margin
@@ -257,6 +287,8 @@ class DifferentiableDistributionOperator(torch.nn.Module):
             "occupation_quadrature": "positive_gauss_legendre_squared_time",
             "tail_basis": "returning_shifted_exponential",
             "initial_prior": "conditioned_physical_lognormal",
+            "initial_bin_probability": "direct_gaussian_interval_logdiff_v1",
+            "absolute_log_derivatives": "first_order_checked_fp64",
             "reset_location": "continuous_absolute_log_mapping",
             "content_reset": "identity",
             "row_normalization": False,
@@ -289,14 +321,17 @@ class DifferentiableDistributionOperator(torch.nn.Module):
             raise ValueError("absolute_initial must be a positive scalar or batch vector")
         _finite("absolute_initial", value)
         _finite("log_boundary", log_boundary)
-        mean = torch.log(value) - log_boundary
+        mean = _checked_positive_log(value) - log_boundary
         if bool(((mean <= 0) | (mean > 8.0)).any()):
             raise ValueError("initial log-median margin must be in (0,8]")
         _, _, edges = self._constants(log_boundary)
         denominator = _logcdf(mean / self.grid.initial_log_std)
-        tails = torch.exp(_logcdf((mean[..., None] - edges) / self.grid.initial_log_std)
-                          - denominator[..., None])
-        active = torch.cat((tails[..., :-1] - tails[..., 1:], tails[..., -1:]), dim=-1)
+        lower = (edges[:-1] - mean[..., None]) / self.grid.initial_log_std
+        upper = (edges[1:] - mean[..., None]) / self.grid.initial_log_std
+        bins = torch.exp(_normal_interval_logprob(lower, upper) - denominator[..., None])
+        tail = torch.exp(_logcdf((mean[..., None] - edges[-1:]) / self.grid.initial_log_std)
+                         - denominator[..., None])
+        active = torch.cat((bins, tail), dim=-1)
         _nonnegative("initial active coefficients", active)
         return torch.cat((active, active.new_zeros(active.shape[:-1] + (self.grid.phase_cells,))), dim=-1)
 
