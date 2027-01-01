@@ -14,10 +14,15 @@ pub enum MemoryProjectionCanonicalizeAbiError {
 impl fmt::Display for MemoryProjectionCanonicalizeAbiError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::InvalidExtent => formatter.write_str("canonical projection extent is not representable"),
+            Self::InvalidExtent => {
+                formatter.write_str("canonical projection extent is not representable")
+            }
             Self::InvalidRequest => formatter.write_str("canonical projection frame is invalid"),
             Self::InsufficientBuffer => formatter.write_str("canonical projection buffer is short"),
-            Self::InvalidResult(value) => write!(formatter, "canonical projection returned invalid status {value}"),
+            Self::InvalidResult(value) => write!(
+                formatter,
+                "canonical projection returned invalid status {value}"
+            ),
         }
     }
 }
@@ -54,8 +59,12 @@ pub fn memory_projection_canonicalize(
     // and the HIA entry checks complete extents before its first write.
     let value = unsafe {
         codex_hia_memory_projection_canonicalize(
-            source.as_ptr(), source_len, output.as_mut_ptr(), output_len,
-            workspace.as_mut_ptr(), workspace_len,
+            source.as_ptr(),
+            source_len,
+            output.as_mut_ptr(),
+            output_len,
+            workspace.as_mut_ptr(),
+            workspace_len,
         )
     };
     match value {

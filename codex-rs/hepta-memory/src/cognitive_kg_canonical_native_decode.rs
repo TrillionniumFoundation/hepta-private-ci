@@ -1,17 +1,21 @@
 //! Admit the entire private workspace and all three index permutations before
 //! any successful generation is materialized.
 
-use super::boundary;
-use super::encode;
 use super::ProjectionEdge;
 use super::ProjectionNode;
+use super::boundary;
+use super::encode;
 use crate::CognitiveStoreError;
 
 pub(super) fn word(bytes: &[u8], offset: usize) -> Result<u64, CognitiveStoreError> {
-    let end = offset.checked_add(8).ok_or_else(|| boundary("canonical projection word overflow"))?;
-    let value: [u8; 8] = bytes.get(offset..end)
+    let end = offset
+        .checked_add(8)
+        .ok_or_else(|| boundary("canonical projection word overflow"))?;
+    let value: [u8; 8] = bytes
+        .get(offset..end)
         .ok_or_else(|| boundary("canonical projection word is truncated"))?
-        .try_into().map_err(|_| boundary("canonical projection word has an invalid extent"))?;
+        .try_into()
+        .map_err(|_| boundary("canonical projection word has an invalid extent"))?;
     Ok(u64::from_le_bytes(value))
 }
 
@@ -25,10 +29,14 @@ fn index(bytes: &[u8], offset: usize, bound: usize) -> Result<usize, CognitiveSt
 }
 
 pub(super) fn digest(bytes: &[u8], offset: usize) -> Result<[u8; 32], CognitiveStoreError> {
-    let end = offset.checked_add(32).ok_or_else(|| boundary("canonical projection digest overflow"))?;
-    bytes.get(offset..end)
+    let end = offset
+        .checked_add(32)
+        .ok_or_else(|| boundary("canonical projection digest overflow"))?;
+    bytes
+        .get(offset..end)
         .ok_or_else(|| boundary("canonical projection digest is truncated"))?
-        .try_into().map_err(|_| boundary("canonical projection digest extent differs"))
+        .try_into()
+        .map_err(|_| boundary("canonical projection digest extent differs"))
 }
 
 pub(super) struct Admitted {
@@ -48,12 +56,16 @@ fn permutation(
     for position in 0..count {
         let value = index(work, offset + 8 * position, count)?;
         if std::mem::replace(&mut seen[value], true) {
-            return Err(boundary("canonical projection index permutation repeats a row"));
+            return Err(boundary(
+                "canonical projection index permutation repeats a row",
+            ));
         }
         result.push(value);
     }
     if seen.iter().any(|value| !value) {
-        return Err(boundary("canonical projection index permutation omits a row"));
+        return Err(boundary(
+            "canonical projection index permutation omits a row",
+        ));
     }
     Ok(result)
 }
@@ -67,10 +79,13 @@ pub(super) fn edge_base(nodes: usize, index: usize) -> usize {
 }
 
 fn header_count(header: &[u8], offset: usize, expected: usize) -> Result<(), CognitiveStoreError> {
-    if word(header, offset)? != u64::try_from(expected)
-        .map_err(|_| boundary("canonical projection expected count is not u64"))?
+    if word(header, offset)?
+        != u64::try_from(expected)
+            .map_err(|_| boundary("canonical projection expected count is not u64"))?
     {
-        return Err(boundary("canonical projection reply changed original row counts"));
+        return Err(boundary(
+            "canonical projection reply changed original row counts",
+        ));
     }
     Ok(())
 }
@@ -82,19 +97,27 @@ pub(super) fn header(
     edges: usize,
 ) -> Result<u64, CognitiveStoreError> {
     if written != 64 || bytes.len() != 64 || word(bytes, 0)? != 1 {
-        return Err(boundary("canonical projection reply version or extent is invalid"));
+        return Err(boundary(
+            "canonical projection reply version or extent is invalid",
+        ));
     }
     header_count(bytes, 32, nodes)?;
     header_count(bytes, 40, edges)?;
     let status = word(bytes, 8)?;
     if status > 10 {
-        return Err(boundary("canonical projection returned an unknown semantic status"));
+        return Err(boundary(
+            "canonical projection returned an unknown semantic status",
+        ));
     }
     if status == 0 && (word(bytes, 16)? != 0 || word(bytes, 24)? != 0) {
-        return Err(boundary("canonical projection success carries a rejection index"));
+        return Err(boundary(
+            "canonical projection success carries a rejection index",
+        ));
     }
     if status != 0 && (word(bytes, 48)? != 0 || word(bytes, 56)? != 0) {
-        return Err(boundary("canonical projection rejection carries a partial generation"));
+        return Err(boundary(
+            "canonical projection rejection carries a partial generation",
+        ));
     }
     Ok(status)
 }
@@ -119,7 +142,9 @@ pub(super) fn admit(
             let previous = occurrence_order[position - 1];
             let comparison = nodes[previous].node_id.cmp(&nodes[current].node_id);
             if comparison.is_gt() || (comparison.is_eq() && previous >= current) {
-                return Err(boundary("canonical projection occurrence permutation is not canonical"));
+                return Err(boundary(
+                    "canonical projection occurrence permutation is not canonical",
+                ));
             }
             if comparison.is_lt() {
                 is_last_occurrence[previous] = true;
@@ -136,7 +161,9 @@ pub(super) fn admit(
     for current in node_order.iter().copied() {
         let base = node_base(current);
         if word(work, base)? != current as u64 || word(work, base + 24)? != 0 {
-            return Err(boundary("canonical projection node record identity changed"));
+            return Err(boundary(
+                "canonical projection node record identity changed",
+            ));
         }
         let first = index(work, base + 8, nodes.len())?;
         let group = usize::try_from(word(work, base + 16)?)
@@ -146,7 +173,9 @@ pub(super) fn admit(
         });
         if is_new {
             if first != current || group != node_groups {
-                return Err(boundary("canonical projection node group boundary is invalid"));
+                return Err(boundary(
+                    "canonical projection node group boundary is invalid",
+                ));
             }
             if previous_node.is_some_and(|previous| {
                 nodes[previous].canonical_entity_id >= nodes[current].canonical_entity_id
@@ -156,18 +185,26 @@ pub(super) fn admit(
             representative = current;
             node_groups += 1;
         } else {
-            let previous = previous_node.ok_or_else(|| boundary("canonical projection missing prior node"))?;
+            let previous =
+                previous_node.ok_or_else(|| boundary("canonical projection missing prior node"))?;
             if first != representative
-                || group != node_groups.checked_sub(1).ok_or_else(|| boundary("canonical projection node group is empty"))?
+                || group
+                    != node_groups
+                        .checked_sub(1)
+                        .ok_or_else(|| boundary("canonical projection node group is empty"))?
                 || previous >= current
             {
-                return Err(boundary("canonical projection node group did not retain original order"));
+                return Err(boundary(
+                    "canonical projection node group did not retain original order",
+                ));
             }
             let first_base = node_base(representative);
             if digest(work, base + 32)? != digest(work, first_base + 32)?
                 || digest(work, base + 64)? != digest(work, first_base + 64)?
             {
-                return Err(boundary("canonical projection node group changed shared digests"));
+                return Err(boundary(
+                    "canonical projection node group changed shared digests",
+                ));
             }
         }
         if nodes[first].canonical_entity_id != nodes[current].canonical_entity_id {
@@ -176,7 +213,9 @@ pub(super) fn admit(
         if nodes[first].entity_type != nodes[current].entity_type
             || nodes[first].label != nodes[current].label
         {
-            return Err(boundary("canonical projection accepted conflicting complete node fields"));
+            return Err(boundary(
+                "canonical projection accepted conflicting complete node fields",
+            ));
         }
         previous_node = Some(current);
     }
@@ -188,38 +227,56 @@ pub(super) fn admit(
     for current in edge_order.iter().copied() {
         let base = edge_base(nodes.len(), current);
         if word(work, base)? != current as u64 {
-            return Err(boundary("canonical projection edge record identity changed"));
+            return Err(boundary(
+                "canonical projection edge record identity changed",
+            ));
         }
         let source = index(work, base + 8, nodes.len())?;
         let target = index(work, base + 16, nodes.len())?;
-        if !is_last_occurrence[source] || !is_last_occurrence[target]
+        if !is_last_occurrence[source]
+            || !is_last_occurrence[target]
             || nodes[source].node_id != edges[current].from_node_id
             || nodes[target].node_id != edges[current].to_node_id
         {
-            return Err(boundary("canonical projection edge did not select the last exact occurrence"));
+            return Err(boundary(
+                "canonical projection edge did not select the last exact occurrence",
+            ));
         }
-        let key = (nodes[source].canonical_entity_id.as_str(), digest(work, base + 32)?,
-                   nodes[target].canonical_entity_id.as_str());
+        let key = (
+            nodes[source].canonical_entity_id.as_str(),
+            digest(work, base + 32)?,
+            nodes[target].canonical_entity_id.as_str(),
+        );
         let group = usize::try_from(word(work, base + 24)?)
             .map_err(|_| boundary("canonical projection edge group is not representable"))?;
         let validity = digest(work, base + 128)?;
         if previous_key.is_none_or(|previous| previous != key) {
             if group != edge_groups || previous_key.is_some_and(|previous| previous >= key) {
-                return Err(boundary("canonical projection edge group boundary or order differs"));
+                return Err(boundary(
+                    "canonical projection edge group boundary or order differs",
+                ));
             }
             edge_groups += 1;
             group_validity = validity;
         } else {
-            if group != edge_groups.checked_sub(1).ok_or_else(|| boundary("canonical projection edge group is empty"))?
+            if group
+                != edge_groups
+                    .checked_sub(1)
+                    .ok_or_else(|| boundary("canonical projection edge group is empty"))?
                 || validity != group_validity
             {
-                return Err(boundary("canonical projection edge group changed its full validity-set digest"));
+                return Err(boundary(
+                    "canonical projection edge group changed its full validity-set digest",
+                ));
             }
-            let previous = previous_edge.ok_or_else(|| boundary("canonical projection missing prior edge"))?;
+            let previous =
+                previous_edge.ok_or_else(|| boundary("canonical projection missing prior edge"))?;
             if support_key(work, nodes.len(), &edges[previous], previous)?
                 > support_key(work, nodes.len(), &edges[current], current)?
             {
-                return Err(boundary("canonical projection edge supports are not in derived order"));
+                return Err(boundary(
+                    "canonical projection edge supports are not in derived order",
+                ));
             }
         }
         previous_edge = Some(current);
@@ -227,7 +284,12 @@ pub(super) fn admit(
     }
     header_count(header, 48, node_groups)?;
     header_count(header, 56, edge_groups)?;
-    Ok(Admitted { node_order, edge_order, node_groups, edge_groups })
+    Ok(Admitted {
+        node_order,
+        edge_order,
+        node_groups,
+        edge_groups,
+    })
 }
 
 type SupportKey<'a> = (&'a str, u64, [u8; 32], [u8; 32], i64, Option<i64>);
@@ -242,8 +304,16 @@ fn support_key<'a>(
     let revision = u64::try_from(edge.memory_revision)
         .map_err(|_| boundary("canonical projection accepted a negative edge revision"))?;
     if revision == 0 {
-        return Err(boundary("canonical projection accepted a zero edge revision"));
+        return Err(boundary(
+            "canonical projection accepted a zero edge revision",
+        ));
     }
-    Ok((edge.edge_id.as_str(), revision, digest(work, base + 64)?,
-        digest(work, base + 96)?, edge.valid_from, edge.valid_to))
+    Ok((
+        edge.edge_id.as_str(),
+        revision,
+        digest(work, base + 64)?,
+        digest(work, base + 96)?,
+        edge.valid_from,
+        edge.valid_to,
+    ))
 }

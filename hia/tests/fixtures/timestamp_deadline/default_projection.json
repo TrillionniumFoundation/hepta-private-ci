@@ -759,7 +759,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3",
+      "current_sha256": "753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b",
       "changes": [
         {
           "current_start": 15,
@@ -822,11 +822,12 @@
         },
         {
           "current_start": 144,
-          "current_end": 147,
+          "current_end": 148,
           "current_lines": [
             "native-turn-capture-state = [\"hia-native\"]\n",
             "knowledge-support-normalize = [\"hia-native\"]\n",
-            "memory-projection-digest = [\"hia-native\"]\n"
+            "memory-projection-digest = [\"hia-native\"]\n",
+            "memory-projection-canonicalize = [\"hia-native\"]\n"
           ],
           "original_lines": []
         }
@@ -834,7 +835,7 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5",
+      "current_sha256": "a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255",
       "changes": [
         {
           "current_start": 6,
@@ -924,7 +925,7 @@
         },
         {
           "current_start": 427,
-          "current_end": 436,
+          "current_end": 439,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -934,6 +935,9 @@
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_MEMORY_PROJECTION_DIGEST\").is_some() {\n",
             "        link_native(\"memory_projection_digest\");\n",
+            "    }\n",
+            "    if std::env::var_os(\"CARGO_FEATURE_MEMORY_PROJECTION_CANONICALIZE\").is_some() {\n",
+            "        link_native(\"memory_projection_canonicalize\");\n",
             "    }\n"
           ],
           "original_lines": []
@@ -942,7 +946,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "a75dafaceef3e513d83ea77e130a5c0d139981f8e673615a7bb0e416076641ef",
+      "current_sha256": "c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5",
       "changes": [
         {
           "current_start": 53,
@@ -1095,7 +1099,7 @@
         },
         {
           "current_start": 877,
-          "current_end": 938,
+          "current_end": 945,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -1157,7 +1161,14 @@
             "#[cfg(feature = \"memory-projection-digest\")]\n",
             "mod memory_projection_digest;\n",
             "#[cfg(feature = \"memory-projection-digest\")]\n",
-            "pub use memory_projection_digest::memory_projection_digest;\n"
+            "pub use memory_projection_digest::memory_projection_digest;\n",
+            "\n",
+            "#[cfg(feature = \"memory-projection-canonicalize\")]\n",
+            "mod memory_projection_canonicalize;\n",
+            "#[cfg(feature = \"memory-projection-canonicalize\")]\n",
+            "pub use memory_projection_canonicalize::MemoryProjectionCanonicalizeAbiError;\n",
+            "#[cfg(feature = \"memory-projection-canonicalize\")]\n",
+            "pub use memory_projection_canonicalize::memory_projection_canonicalize;\n"
           ],
           "original_lines": []
         }
@@ -1660,7 +1671,7 @@
     },
     "hia/build.py": {
       "original_sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
-      "current_sha256": "3b336a429a8b21eb5a18b337c9592e4338e0f6880fb3790790c143886846150b",
+      "current_sha256": "0e98dceacb4202534bd09946b4740b7382fada2d2ca8901d6b41daf9aceca55b",
       "changes": [
         {
           "current_start": 4,
@@ -1685,20 +1696,22 @@
         },
         {
           "current_start": 68,
-          "current_end": 74,
+          "current_end": 76,
           "current_lines": [
             "    if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
             "        expected[\"model_metadata_lookup\"] = \"model-metadata-owned-slice-extents-v1\"\n",
             "    if \"native_turn_capture_state\" in lock[\"modules\"]:\n",
             "        expected[\"native_turn_capture_state\"] = \"worker-capture-state-owned-slice-extents-v1\"\n",
             "    if \"knowledge_support_normalize\" in lock[\"modules\"]:\n",
-            "        expected[\"knowledge_support_normalize\"] = \"knowledge-support-normalize-owned-slice-extents-v1\"\n"
+            "        expected[\"knowledge_support_normalize\"] = \"knowledge-support-normalize-owned-slice-extents-v1\"\n",
+            "    if \"memory_projection_canonicalize\" in lock[\"modules\"]:\n",
+            "        expected[\"memory_projection_canonicalize\"] = \"memory-projection-canonicalize-owned-slice-extents-v1\"\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 75,
-          "current_end": 77,
+          "current_start": 77,
+          "current_end": 79,
           "current_lines": [
             "        if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
             "            raise ValueError(\"memory profiles must exactly bind the admitted Candidate and model metadata modules\")\n"
@@ -1706,8 +1719,8 @@
           "original_lines": []
         },
         {
-          "current_start": 78,
-          "current_end": 79,
+          "current_start": 80,
+          "current_end": 81,
           "current_lines": [
             "    if \"control_candidate_digest\" in expected:\n"
           ],
@@ -1716,8 +1729,8 @@
           ]
         },
         {
-          "current_start": 86,
-          "current_end": 110,
+          "current_start": 88,
+          "current_end": 120,
           "current_lines": [
             "    if \"model_metadata_lookup\" in expected:\n",
             "        entries = lock.get(\"entry_profiles\", {})\n",
@@ -1742,13 +1755,21 @@
             "                != \"borrowed-buffers-u32-v1\"):\n",
             "            raise ValueError(\"Support normalization requires its borrowed-buffer entry\")\n",
             "        if seed_only:\n",
-            "            raise ValueError(\"seed-only does not support knowledge-support-normalize-owned-slice-extents-v1; use the complete B3 build\")\n"
+            "            raise ValueError(\"seed-only does not support knowledge-support-normalize-owned-slice-extents-v1; use the complete B3 build\")\n",
+            "    if \"memory_projection_canonicalize\" in expected:\n",
+            "        entries = lock.get(\"entry_profiles\", {})\n",
+            "        if (not isinstance(entries, dict)\n",
+            "                or entries.get(\"memory_projection_canonicalize\", \"borrowed-buffers-u32-v1\")\n",
+            "                != \"borrowed-buffers-u32-v1\"):\n",
+            "            raise ValueError(\"Canonical projection requires its borrowed-buffer entry\")\n",
+            "        if seed_only:\n",
+            "            raise ValueError(\"seed-only does not support memory-projection-canonicalize-owned-slice-extents-v1; use the complete B3 build\")\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 228,
-          "current_end": 229,
+          "current_start": 238,
+          "current_end": 239,
           "current_lines": [
             "def write_link_receipt(output, name, row, record, report_hash, *, emitter=None):\n"
           ],
@@ -1757,8 +1778,8 @@
           ]
         },
         {
-          "current_start": 245,
-          "current_end": 248,
+          "current_start": 255,
+          "current_end": 258,
           "current_lines": [
             "    if emitter is not None:\n",
             "        emitter.emit(output, name, version, [(key, fields[key]) for key in (*LINK_FIELDS, *extra)], report_hash)\n",
@@ -1767,8 +1788,8 @@
           "original_lines": []
         },
         {
-          "current_start": 279,
-          "current_end": 283,
+          "current_start": 289,
+          "current_end": 293,
           "current_lines": [
             "    parser.add_argument(\"--native-link-receipt\", type=Path,\n",
             "                        help=\"explicit HIA canonical static-link receipt emission; retains original grammar\")\n",
@@ -1778,8 +1799,8 @@
           "original_lines": []
         },
         {
-          "current_start": 284,
-          "current_end": 288,
+          "current_start": 294,
+          "current_end": 298,
           "current_lines": [
             "    if args.seed_only and args.native_link_receipt:\n",
             "        parser.error(\"native link receipts require the actual native B1/B2/B3 build\")\n",
@@ -1789,8 +1810,8 @@
           "original_lines": []
         },
         {
-          "current_start": 295,
-          "current_end": 300,
+          "current_start": 305,
+          "current_end": 310,
           "current_lines": [
             "    if args.native_fd_link_receipt:\n",
             "        try:\n",
@@ -1801,8 +1822,8 @@
           "original_lines": []
         },
         {
-          "current_start": 308,
-          "current_end": 312,
+          "current_start": 318,
+          "current_end": 322,
           "current_lines": [
             "    receipt_helper_path = ROOT / \"cargo_native_link_receipt.rs\"\n",
             "    receipt_helper_bytes = receipt_helper_path.read_bytes()\n",
@@ -1812,8 +1833,8 @@
           "original_lines": []
         },
         {
-          "current_start": 316,
-          "current_end": 318,
+          "current_start": 326,
+          "current_end": 328,
           "current_lines": [
             "    producer_transport_helper_path = ROOT / \"cargo_native_source_transport.rs\"\n",
             "    producer_transport_helper_bytes = producer_transport_helper_path.read_bytes()\n"
@@ -1821,8 +1842,8 @@
           "original_lines": []
         },
         {
-          "current_start": 327,
-          "current_end": 330,
+          "current_start": 337,
+          "current_end": 340,
           "current_lines": [
             "    shared_fd_driver = ROOT / \"native_elf_shared_fd.py\"\n",
             "    shared_fd_helper = ROOT / \"cargo_native_elf_shared_fd.rs\"\n",
@@ -1833,8 +1854,8 @@
           ]
         },
         {
-          "current_start": 359,
-          "current_end": 361,
+          "current_start": 369,
+          "current_end": 371,
           "current_lines": [
             "        \"receipt_cargo_helper_sha256\": hashlib.sha256(receipt_helper_bytes).hexdigest(),\n",
             "        \"fd_receipt_cargo_helper_sha256\": hashlib.sha256(fd_receipt_helper_bytes).hexdigest(),\n"
@@ -1842,16 +1863,16 @@
           "original_lines": []
         },
         {
-          "current_start": 363,
-          "current_end": 364,
+          "current_start": 373,
+          "current_end": 374,
           "current_lines": [
             "        \"producer_source_transport_cargo_helper_sha256\": hashlib.sha256(producer_transport_helper_bytes).hexdigest(),\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 371,
-          "current_end": 373,
+          "current_start": 381,
+          "current_end": 383,
           "current_lines": [
             "        \"shared_fd_driver_sha256\": hashlib.sha256(shared_inputs[shared_fd_driver]).hexdigest(),\n",
             "        \"shared_fd_cargo_helper_sha256\": hashlib.sha256(shared_inputs[shared_fd_helper]).hexdigest(),\n"
@@ -1859,8 +1880,8 @@
           "original_lines": []
         },
         {
-          "current_start": 409,
-          "current_end": 411,
+          "current_start": 419,
+          "current_end": 421,
           "current_lines": [
             "        source_inputs[receipt_helper_path] = receipt_helper_bytes\n",
             "        source_inputs[fd_receipt_helper_path] = fd_receipt_helper_bytes\n"
@@ -1868,16 +1889,16 @@
           "original_lines": []
         },
         {
-          "current_start": 413,
-          "current_end": 414,
+          "current_start": 423,
+          "current_end": 424,
           "current_lines": [
             "        source_inputs[producer_transport_helper_path] = producer_transport_helper_bytes\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 442,
-          "current_end": 454,
+          "current_start": 452,
+          "current_end": 464,
           "current_lines": [
             "        receipt_engine = receipt_backend.NativeLinkReceipt(\n",
             "            ROOT, args.native_link_receipt, hepta, lock, assemble_program,\n",
@@ -1895,8 +1916,8 @@
           "original_lines": []
         },
         {
-          "current_start": 477,
-          "current_end": 481,
+          "current_start": 487,
+          "current_end": 491,
           "current_lines": [
             "            if receipt_engine is not None:\n",
             "                prepared[receipt_backend.AUXILIARY] = receipt_engine.prepared\n",
@@ -1906,8 +1927,8 @@
           "original_lines": []
         },
         {
-          "current_start": 506,
-          "current_end": 516,
+          "current_start": 516,
+          "current_end": 526,
           "current_lines": [
             "        if receipt_engine is not None:\n",
             "            receipt_engine.build(output, compiler, component_compile, inspect_selfhost_object,\n",
@@ -1923,8 +1944,8 @@
           "original_lines": []
         },
         {
-          "current_start": 527,
-          "current_end": 529,
+          "current_start": 537,
+          "current_end": 539,
           "current_lines": [
             "                    if name == \"model_metadata_lookup\":\n",
             "                        raise ValueError(\"Model metadata dynamic extents require the complete B3 borrowed-buffer path\")\n"
@@ -1932,8 +1953,8 @@
           "original_lines": []
         },
         {
-          "current_start": 641,
-          "current_end": 642,
+          "current_start": 651,
+          "current_end": 652,
           "current_lines": [
             "                naming_builder=naming_engine, shared_builder=shared_engine, module=name)\n"
           ],
@@ -1942,8 +1963,8 @@
           ]
         },
         {
-          "current_start": 652,
-          "current_end": 653,
+          "current_start": 662,
+          "current_end": 663,
           "current_lines": [
             "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish([*lock[\"modules\"], *lock.get(\"platform_components\", [])])\n"
           ],
@@ -1952,8 +1973,8 @@
           ]
         },
         {
-          "current_start": 674,
-          "current_end": 708,
+          "current_start": 684,
+          "current_end": 718,
           "current_lines": [
             "        try:\n",
             "            for name, row in record[\"modules\"].items():\n",
@@ -2031,7 +2052,7 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "ddead03746358f04292fb9ebeb9ba60956b83f44efcb7e2800bd16b7b910fceb",
+      "current_sha256": "84fc6b0d2d7c3f32dff3db4903b60872a3b42e3f6dbdd2425df6d103a6654386",
       "changes": [
         {
           "current_start": 173,
@@ -2043,7 +2064,7 @@
         },
         {
           "current_start": 175,
-          "current_end": 197,
+          "current_end": 198,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
@@ -2066,20 +2087,22 @@
             "    \"external_system_manifest_encoding\",\n",
             "    \"ndu_coefficient_profile\",\n",
             "    \"knowledge_support_normalize\",\n",
-            "    \"memory_projection_digest\"\n"
+            "    \"memory_projection_digest\",\n",
+            "    \"memory_projection_canonicalize\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 210,
-          "current_end": 214,
+          "current_start": 211,
+          "current_end": 216,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\",\n",
             "    \"native_turn_capture_state\": \"worker-capture-state-owned-slice-extents-v1\",\n",
-            "    \"knowledge_support_normalize\": \"knowledge-support-normalize-owned-slice-extents-v1\"\n"
+            "    \"knowledge_support_normalize\": \"knowledge-support-normalize-owned-slice-extents-v1\",\n",
+            "    \"memory_projection_canonicalize\": \"memory-projection-canonicalize-owned-slice-extents-v1\"\n"
           ],
           "original_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\"\n"

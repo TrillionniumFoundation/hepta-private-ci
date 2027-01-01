@@ -21,10 +21,10 @@ use super::ProjectionEdge;
 use super::ProjectionNode;
 use crate::CognitiveStoreError;
 
-#[path = "cognitive_kg_canonical_native_encode.rs"]
-mod encode;
 #[path = "cognitive_kg_canonical_native_decode.rs"]
 mod decode;
+#[path = "cognitive_kg_canonical_native_encode.rs"]
+mod encode;
 
 fn boundary(message: impl Into<String>) -> CognitiveStoreError {
     CognitiveStoreError::NativeBoundary(message.into())
@@ -32,7 +32,9 @@ fn boundary(message: impl Into<String>) -> CognitiveStoreError {
 
 fn accepted_id(value: &str) -> Result<StableId, CognitiveStoreError> {
     StableId::new(value).map_err(|error| {
-        boundary(format!("canonical projection accepted an invalid stable identity: {error}"))
+        boundary(format!(
+            "canonical projection accepted an invalid stable identity: {error}"
+        ))
     })
 }
 
@@ -40,7 +42,9 @@ fn accepted_revision(value: i64) -> Result<Revision, CognitiveStoreError> {
     let value = u64::try_from(value)
         .map_err(|_| boundary("canonical projection accepted a negative revision"))?;
     Revision::new(value).map_err(|error| {
-        boundary(format!("canonical projection accepted an invalid revision: {error}"))
+        boundary(format!(
+            "canonical projection accepted an invalid revision: {error}"
+        ))
     })
 }
 
@@ -54,7 +58,9 @@ fn rejected_id(value: &str, label: &str, detail: u64) -> CognitiveStoreError {
         IdentityError::Bounded(BoundedValueError::TooLarge { .. }) => 2,
         IdentityError::Bounded(BoundedValueError::Nul) => 3,
         IdentityError::InvalidCharacter => 4,
-        _ => return boundary("canonical projection identity rejection is not the original grammar"),
+        _ => {
+            return boundary("canonical projection identity rejection is not the original grammar");
+        }
     };
     if detail != expected {
         return boundary("canonical projection identity rejection detail differs");
@@ -73,55 +79,92 @@ fn semantic_rejection(
             .map_err(|_| boundary("canonical projection rejection index is not representable"))?;
         let detail = decode::word(header, 24)?;
         if !matches!(status, 1 | 2 | 5 | 8) && detail != 0 {
-            return Err(boundary("canonical projection rejection has a noncanonical detail"));
+            return Err(boundary(
+                "canonical projection rejection has a noncanonical detail",
+            ));
         }
         let error = match status {
             1..=5 => {
-                let node = nodes.get(index)
-                    .ok_or_else(|| boundary("canonical projection node rejection index is out of range"))?;
+                let node = nodes.get(index).ok_or_else(|| {
+                    boundary("canonical projection node rejection index is out of range")
+                })?;
                 match status {
                     1 => rejected_id(&node.canonical_entity_id, "canonical entity id", detail),
                     2 => rejected_id(&node.node_id, "KG node occurrence id", detail),
                     3 if node.memory_revision < 0 => CognitiveStoreError::Corrupt(
-                        "KG node memory revision is negative".to_string()),
-                    4 if node.memory_revision == 0 => CognitiveStoreError::Corrupt(
-                        format!("KG node memory revision is invalid: {}", IdentityError::Zero)),
+                        "KG node memory revision is negative".to_string(),
+                    ),
+                    4 if node.memory_revision == 0 => CognitiveStoreError::Corrupt(format!(
+                        "KG node memory revision is invalid: {}",
+                        IdentityError::Zero
+                    )),
                     5 => {
-                        let first = nodes[..index].iter()
+                        let first = nodes[..index]
+                            .iter()
                             .find(|first| first.canonical_entity_id == node.canonical_entity_id)
-                            .ok_or_else(|| boundary("canonical projection conflict has no earlier canonical node"))?;
-                        let expected = if first.entity_type != node.entity_type { 1 }
-                            else if first.label != node.label { 2 } else { 0 };
+                            .ok_or_else(|| {
+                                boundary(
+                                    "canonical projection conflict has no earlier canonical node",
+                                )
+                            })?;
+                        let expected = if first.entity_type != node.entity_type {
+                            1
+                        } else if first.label != node.label {
+                            2
+                        } else {
+                            0
+                        };
                         if expected == 0 || detail != expected {
-                            return Err(boundary("canonical projection conflict does not match complete original fields"));
+                            return Err(boundary(
+                                "canonical projection conflict does not match complete original fields",
+                            ));
                         }
                         CognitiveStoreError::Conflict(
-                            "canonical KG node supports disagree on kind or payload".to_string())
+                            "canonical KG node supports disagree on kind or payload".to_string(),
+                        )
                     }
-                    _ => return Err(boundary("canonical projection node rejection contradicts its input")),
+                    _ => {
+                        return Err(boundary(
+                            "canonical projection node rejection contradicts its input",
+                        ));
+                    }
                 }
             }
             6..=10 => {
-                let edge = edges.get(index)
-                    .ok_or_else(|| boundary("canonical projection edge rejection index is out of range"))?;
+                let edge = edges.get(index).ok_or_else(|| {
+                    boundary("canonical projection edge rejection index is out of range")
+                })?;
                 match status {
                     6 if !nodes.iter().any(|node| node.node_id == edge.from_node_id) => {
                         CognitiveStoreError::Corrupt(
-                            "KG edge source occurrence has no canonical node identity".to_string())
+                            "KG edge source occurrence has no canonical node identity".to_string(),
+                        )
                     }
                     7 if !nodes.iter().any(|node| node.node_id == edge.to_node_id) => {
                         CognitiveStoreError::Corrupt(
-                            "KG edge target occurrence has no canonical node identity".to_string())
+                            "KG edge target occurrence has no canonical node identity".to_string(),
+                        )
                     }
                     8 => rejected_id(&edge.edge_id, "KG edge occurrence id", detail),
                     9 if edge.memory_revision < 0 => CognitiveStoreError::Corrupt(
-                        "KG edge memory revision is negative".to_string()),
-                    10 if edge.memory_revision == 0 => CognitiveStoreError::Corrupt(
-                        format!("KG edge memory revision is invalid: {}", IdentityError::Zero)),
-                    _ => return Err(boundary("canonical projection edge rejection contradicts its input")),
+                        "KG edge memory revision is negative".to_string(),
+                    ),
+                    10 if edge.memory_revision == 0 => CognitiveStoreError::Corrupt(format!(
+                        "KG edge memory revision is invalid: {}",
+                        IdentityError::Zero
+                    )),
+                    _ => {
+                        return Err(boundary(
+                            "canonical projection edge rejection contradicts its input",
+                        ));
+                    }
                 }
             }
-            _ => return Err(boundary("canonical projection semantic rejection has an unknown status")),
+            _ => {
+                return Err(boundary(
+                    "canonical projection semantic rejection has an unknown status",
+                ));
+            }
         };
         Ok(error)
     })();
@@ -179,9 +222,11 @@ fn materialize(
                 supports: Vec::new(),
             });
         }
-        canonical_nodes.get_mut(group)
+        canonical_nodes
+            .get_mut(group)
             .ok_or_else(|| boundary("canonical projection admitted node group is missing"))?
-            .supports.push(support);
+            .supports
+            .push(support);
     }
     let mut canonical_edges = Vec::<KnowledgeEdgeV2>::with_capacity(admitted.edge_groups);
     for index in admitted.edge_order {
@@ -207,7 +252,9 @@ fn materialize(
             canonical_edges.push(KnowledgeEdgeV2 {
                 identity: KnowledgeEdgeIdentityV2 {
                     source_node_id: accepted_id(&nodes[source].canonical_entity_id)?,
-                    relation: KnowledgeRelationKindV2::Custom(accepted_id(&format!("kg-rel-kind:v1:{relation}"))?),
+                    relation: KnowledgeRelationKindV2::Custom(accepted_id(&format!(
+                        "kg-rel-kind:v1:{relation}"
+                    ))?),
                     target_node_id: accepted_id(&nodes[target].canonical_entity_id)?,
                 },
                 confidence: ProbabilityQ32::ONE,
@@ -215,9 +262,11 @@ fn materialize(
                 supports: Vec::new(),
             });
         }
-        canonical_edges.get_mut(group)
+        canonical_edges
+            .get_mut(group)
             .ok_or_else(|| boundary("canonical projection admitted edge group is missing"))?
-            .supports.push(support);
+            .supports
+            .push(support);
     }
     Ok((canonical_nodes, canonical_edges))
 }

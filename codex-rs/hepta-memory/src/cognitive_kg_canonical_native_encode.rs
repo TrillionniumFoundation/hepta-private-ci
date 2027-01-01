@@ -1,9 +1,9 @@
 //! Complete typed source layout. No projection string is hashed or shortened
 //! by this transport, and canonical-count ceilings are not occurrence limits.
 
-use super::boundary;
 use super::ProjectionEdge;
 use super::ProjectionNode;
+use super::boundary;
 use crate::CognitiveStoreError;
 
 pub(super) const HEADER: usize = 64;
@@ -18,17 +18,22 @@ pub(super) struct Packet {
 }
 
 pub(super) fn total(nodes: usize, edges: usize) -> Result<usize, CognitiveStoreError> {
-    nodes.checked_add(edges).ok_or_else(|| boundary("canonical projection row count overflow"))
+    nodes
+        .checked_add(edges)
+        .ok_or_else(|| boundary("canonical projection row count overflow"))
 }
 
 pub(super) fn workspace_bytes(nodes: usize, edges: usize) -> Result<usize, CognitiveStoreError> {
-    total(nodes, edges)?.checked_mul(184).and_then(|size| size.checked_add(WORK_HEADER))
+    total(nodes, edges)?
+        .checked_mul(184)
+        .and_then(|size| size.checked_add(WORK_HEADER))
         .ok_or_else(|| boundary("canonical projection workspace extent overflow"))
 }
 
 fn zeroed(size: usize) -> Result<Vec<u8>, CognitiveStoreError> {
     let mut value = Vec::new();
-    value.try_reserve_exact(size)
+    value
+        .try_reserve_exact(size)
         .map_err(|error| boundary(format!("canonical projection allocation: {error}")))?;
     value.resize(size, 0);
     Ok(value)
@@ -48,21 +53,31 @@ fn signed(bytes: &mut [u8], offset: usize, value: i64) {
 
 fn strings<const N: usize>(node: &[&str; N]) -> Result<usize, CognitiveStoreError> {
     node.iter().try_fold(0_usize, |sum, text| {
-        sum.checked_add(text.len()).ok_or_else(|| boundary("canonical projection text extent overflow"))
+        sum.checked_add(text.len())
+            .ok_or_else(|| boundary("canonical projection text extent overflow"))
     })
 }
 
 fn node_strings(node: &ProjectionNode) -> [&str; 6] {
     [
-        &node.node_id, &node.canonical_entity_id, &node.entity_type,
-        &node.label, &node.memory_id, &node.source_id,
+        &node.node_id,
+        &node.canonical_entity_id,
+        &node.entity_type,
+        &node.label,
+        &node.memory_id,
+        &node.source_id,
     ]
 }
 
 fn edge_strings(edge: &ProjectionEdge) -> [&str; 7] {
     [
-        &edge.edge_id, &edge.canonical_relation_id, &edge.from_node_id,
-        &edge.to_node_id, &edge.relation, &edge.memory_id, &edge.source_id,
+        &edge.edge_id,
+        &edge.canonical_relation_id,
+        &edge.from_node_id,
+        &edge.to_node_id,
+        &edge.relation,
+        &edge.memory_id,
+        &edge.source_id,
     ]
 }
 
@@ -100,47 +115,80 @@ pub(super) fn encode(
     nodes: &[ProjectionNode],
     edges: &[ProjectionEdge],
 ) -> Result<Packet, CognitiveStoreError> {
-    let edge_table = nodes.len().checked_mul(144)
+    let edge_table = nodes
+        .len()
+        .checked_mul(144)
         .and_then(|bytes| bytes.checked_add(HEADER))
         .ok_or_else(|| boundary("canonical projection node table overflow"))?;
-    let payload = edges.len().checked_mul(160)
+    let payload = edges
+        .len()
+        .checked_mul(160)
         .and_then(|bytes| bytes.checked_add(edge_table))
         .ok_or_else(|| boundary("canonical projection edge table overflow"))?;
     let mut extent = payload;
     for node in nodes {
-        extent = extent.checked_add(strings(&node_strings(node))?)
+        extent = extent
+            .checked_add(strings(&node_strings(node))?)
             .ok_or_else(|| boundary("canonical projection source extent overflow"))?;
     }
     for edge in edges {
-        extent = extent.checked_add(strings(&edge_strings(edge))?)
+        extent = extent
+            .checked_add(strings(&edge_strings(edge))?)
             .ok_or_else(|| boundary("canonical projection source extent overflow"))?;
     }
     if count(extent)? > MAX_SOURCE {
-        return Err(boundary("canonical projection framed SHA bit length is not representable"));
+        return Err(boundary(
+            "canonical projection framed SHA bit length is not representable",
+        ));
     }
     let mut source = Vec::new();
-    source.try_reserve_exact(extent)
+    source
+        .try_reserve_exact(extent)
         .map_err(|error| boundary(format!("canonical projection source allocation: {error}")))?;
     source.resize(payload, 0);
-    for (index, value) in [1, count(nodes.len())?, count(edges.len())?,
-                           count(HEADER)?, count(edge_table)?, count(payload)?,
-                           count(extent)?, 0].into_iter().enumerate() {
+    for (index, value) in [
+        1,
+        count(nodes.len())?,
+        count(edges.len())?,
+        count(HEADER)?,
+        count(edge_table)?,
+        count(payload)?,
+        count(extent)?,
+        0,
+    ]
+    .into_iter()
+    .enumerate()
+    {
         word(&mut source, 8 * index, value);
     }
     for (index, node) in nodes.iter().enumerate() {
         let row = HEADER + 144 * index;
         append_strings(&mut source, row, node_strings(node))?;
-        numbers(&mut source, row + 96, node.valid_from, node.valid_to,
-                node.memory_revision, node.source_revision);
+        numbers(
+            &mut source,
+            row + 96,
+            node.valid_from,
+            node.valid_to,
+            node.memory_revision,
+            node.source_revision,
+        );
     }
     for (index, edge) in edges.iter().enumerate() {
         let row = edge_table + 160 * index;
         append_strings(&mut source, row, edge_strings(edge))?;
-        numbers(&mut source, row + 112, edge.valid_from, edge.valid_to,
-                edge.memory_revision, edge.source_revision);
+        numbers(
+            &mut source,
+            row + 112,
+            edge.valid_from,
+            edge.valid_to,
+            edge.memory_revision,
+            edge.source_revision,
+        );
     }
     if source.len() != extent {
-        return Err(boundary("canonical projection complete source extent changed"));
+        return Err(boundary(
+            "canonical projection complete source extent changed",
+        ));
     }
     Ok(Packet {
         source,
