@@ -1,0 +1,64 @@
+name: PFT pinned wheel tag diagnostic V1
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/wheel_tag_diagnostic_v1/ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-wheel-tag-diagnostic-v1
+  cancel-in-progress: false
+jobs:
+  once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/wheel_tag_diagnostic_v1
+      LOCK: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v3/source/ENVIRONMENT_SUPPLY_LOCK_V1.json
+      ADMISSION_SHA: 58277b6c9ddd76278da3a2f7cd291a3892fad6667a0d7146a155041ebb7d6bc9
+      SOURCE_SHA: aaf1b060c2731140892423c44e056dd97324aa78c161b9acccfa4c0699280165
+      LOCK_SHA: 49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059
+    steps:
+      - name: Checkout exact diagnostic and existing lock
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/wheel_tag_diagnostic_v1/
+            /research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v3/source/ENVIRONMENT_SUPPLY_LOCK_V1.json
+          sparse-checkout-cone-mode: false
+      - name: Read one pinned wheel without installation or code execution
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python3 -I -B -S - <<'CHECK'
+          import hashlib,json,os,pathlib
+          p=pathlib.Path(os.environ['PACKAGE']); raw=(p/'ADMISSION.json').read_bytes()
+          assert len(raw)<32768 and hashlib.sha256(raw).hexdigest()==os.environ['ADMISSION_SHA']
+          a=json.loads(raw); event=pathlib.Path(os.environ['GITHUB_EVENT_PATH'])
+          assert event.stat().st_size<=1048576
+          e=json.loads(event.read_bytes())
+          assert a['root_admitted'] is True and a['namespace']=='pft971240-wheel-tag-diagnostic-v1'
+          assert a['repository']==os.environ['GITHUB_REPOSITORY'] and a['ref']==os.environ['GITHUB_REF']
+          assert os.environ['GITHUB_RUN_ATTEMPT']=='1' and os.environ['GITHUB_EVENT_NAME']=='push'
+          assert e['before']==a['expected_before'] and e['after']==os.environ['GITHUB_SHA'] and e['deleted'] is False
+          assert a['source_sha256']==os.environ['SOURCE_SHA'] and a['lock_sha256']==os.environ['LOCK_SHA']
+          assert hashlib.sha256((p/'inspect_pinned_wheel.py').read_bytes()).hexdigest()==os.environ['SOURCE_SHA']
+          CHECK
+          python3 -I -B -S "$PACKAGE/inspect_pinned_wheel.py" \
+            --out "$RUNNER_TEMP/pft971240-wheel-tags-$GITHUB_RUN_ID" \
+            --lock "$LOCK" --lock-sha "$LOCK_SHA" --source-sha "$SOURCE_SHA"
+      - name: Retain full pinned bytes and original metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 1
+        with:
+          name: pft971240-wheel-tags-${{ github.run_id }}
+          path: ${{ runner.temp }}/pft971240-wheel-tags-${{ github.run_id }}/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

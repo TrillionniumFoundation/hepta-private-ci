@@ -236,3 +236,11 @@ run53124661446/job164507499824已完整回收：os-release实际相对vendor链�
 ## Native88 V3：标准依赖解析的新有限运行
 
 在保存V2完整失败后，新V3使用原52对象锁中的packaging25.0 wheel（66469B/SHA29572ef2…），完整hash后从该zip加载Requirement；按Counter比较全部声明并保留actual/lock原字符串及解析表示。B安装前预固定12个正负parser控制，owner额外要求其通过；未知/解析失败不删除条目、不改锁、不重跑旧请求。22/24owning源及全部16科学源逐字不变，科学88forward/1136positions预算不变。新ADMISSION绑定fresh parent3ee177c8…，新工作流仅一次push启动；实际模型结果仍待新run原件。
+
+
+## Native88 V3 实际回收与固定 wheel 诊断
+
+- V3 aa398ba / run53126076568 / job164511899166：A52对象335617260B完成；B52对象全哈希、3类身份和 packaging25.0 的12项控制通过。22个wheel元数据通过，pydantic-core2.41.5停在WHEEL_TAGS；0安装、0模型加载、0forward。
+- 两原始ZIP、完整job、全部8成员、24个源码前后身份及17项保存记录复核已保存。annotated-types单双引号差异已由V3原始元数据实际确认并通过标准解析。平台标签具体差异尚无原始文本，不能预判原因。
+- 新 wheel_tag_diagnostic_v1 为固定2,073,164B单wheel只读诊断：1GET、零重试、零安装、零wheel执行、完整WHEEL/METADATA和原wheel保留；不重跑V3旧namespace。
+- Runtime真实F32 sidecar五份Rust候选已完成Root源码阅读，尚待固定1.96工具链实际编译与12父控制/4故障子进程；NDU同147参数安全射线算法已有源码，尚待固定数据实际验收。它们没有被登记为生产闭合。
