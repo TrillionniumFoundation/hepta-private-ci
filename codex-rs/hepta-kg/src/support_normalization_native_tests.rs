@@ -138,7 +138,14 @@ fn native_live_normalization_preserves_complete_original_error_population() {
 
 #[test]
 fn native_order_uses_full_signed_options_unsigned_revisions_and_lexical_fields() {
-    let options = [None, Some(i64::MIN), Some(-1), Some(0), Some(1), Some(i64::MAX)];
+    let options = [
+        None,
+        Some(i64::MIN),
+        Some(-1),
+        Some(0),
+        Some(1),
+        Some(i64::MAX),
+    ];
     let mut fields = Vec::new();
     for from in options {
         for to in options {
@@ -157,7 +164,13 @@ fn native_order_uses_full_signed_options_unsigned_revisions_and_lexical_fields()
     fields.reverse();
     agrees_with_original(&fields);
     let mut ids = Vec::new();
-    for id in ["a".to_string(), "a0".to_string(), "a".repeat(127), "a".repeat(128), "b".to_string()] {
+    for id in [
+        "a".to_string(),
+        "a0".to_string(),
+        "a".repeat(127),
+        "a".repeat(128),
+        "b".to_string(),
+    ] {
         for revision in [1, 2, 256, 1_u64 << 63, u64::MAX] {
             ids.push(support(&id, revision));
         }
@@ -224,7 +237,8 @@ fn native_equal_rows_retain_original_index_order_even_when_rejected() {
         for index in 0..values.len() {
             assert_eq!(word(&output, HEADER_BYTES + index * 8), index as u64);
         }
-        let reply = decode(&source, values.len(), written, &output).expect("complete rejected reply");
+        let reply =
+            decode(&source, values.len(), written, &output).expect("complete rejected reply");
         assert_eq!(reply.retained, values.len());
     }
 }
@@ -296,7 +310,12 @@ fn native_frame_and_capacity_rejections_preserve_complete_buffers_and_priority()
     base.valid_from_unix_seconds = None;
     base.valid_to_unix_seconds = None;
     let source = encode(&[base], /*action*/ 1).expect("typed source");
-    let mut cases = vec![(source.clone(), 16, 63, KnowledgeSupportNormalizeAbiError::InsufficientBuffer)];
+    let mut cases = vec![(
+        source.clone(),
+        16,
+        63,
+        KnowledgeSupportNormalizeAbiError::InsufficientBuffer,
+    )];
     for (offset, value) in [
         (0, 2),
         (16, 2),
@@ -311,9 +330,19 @@ fn native_frame_and_capacity_rejections_preserve_complete_buffers_and_priority()
     ] {
         let mut malformed = source.clone();
         put(&mut malformed, offset, value);
-        cases.push((malformed, 16, 63, KnowledgeSupportNormalizeAbiError::InvalidRequest));
+        cases.push((
+            malformed,
+            16,
+            63,
+            KnowledgeSupportNormalizeAbiError::InvalidRequest,
+        ));
     }
-    cases.push((source.clone(), 15, 63, KnowledgeSupportNormalizeAbiError::InvalidRequest));
+    cases.push((
+        source,
+        15,
+        63,
+        KnowledgeSupportNormalizeAbiError::InvalidRequest,
+    ));
     for (frame, workspace_len, output_len, expected) in cases {
         let before = frame.clone();
         let mut output = vec![0xa5; output_len];
