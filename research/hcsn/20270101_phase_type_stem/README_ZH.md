@@ -17,6 +17,7 @@
 - [WeightCode、Spec2Weights、HAR 与 HiEdit 文献补充](LITERATURE_UPDATE_ZH.md)
 - [Colab CPU、冷进程与格式配方实际结果](CLOUD_VALIDATION_ZH.md)
 - [正式 CellKernel 与 typed journal 接入评估](PRODUCTION_INTEGRATION_REVIEW_ZH.md)
+- [Rust 完整状态与原 journal 的实际接入结果](RUST_INTEGRATION_RESULT_ZH.md)
 - [实际模型与数学说明](../../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)
 - [模型源码及运行说明](../../../tools/hcsn/phase_type_stem_20270101/README.md)
 - [初始冻结协议](../../../tools/hcsn/phase_type_stem_20270101/BENCHMARK_PROTOCOL.md)
@@ -138,7 +139,7 @@ v1 原始记录保留；v2 使用新源码身份。`runtime_id` 只绑定模型�
 | 工作 | 当前状态 | 完成条件 |
 | --- | --- | --- |
 | 已知律直接赋权及连续相位贡献 | 本组件已验证 | 保留公开协议、强基线与真实参数消费 |
-| 正式 HCSN CellKernel | 接口和持久化缺口明确 | 同一生产 owner 的 typed journal、完整 checkpoint 和重放 |
+| 正式 HCSN CellKernel | 有界 Phase profile 已接原 journal，503 项项目测试通过；格式作业结果核对中 | 真实 artifact/准入、校准、分裂及后继消费继续接线 |
 | 原始多模态 Encoder | 尚未由本次构权建立 | 从实际像素／语音／文本取得任务语义，独立验证 |
 | 多模态 Decoder 与器官 | 尚未建立通用输出能力 | 真实文本／图像／音视频 artifact 和任务完成指标 |
 | 未知世界与模型失配 | 本实验采用已知律 | 校准、非平稳性、相关噪声和实际费用下的独立评价 |
