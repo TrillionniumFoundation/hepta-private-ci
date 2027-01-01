@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 29,
+  "sequence": 30,
   "created_ms": 1798810276165,
-  "previous_commit": "dab004179d53092d03453cab3cf68d249792b414",
-  "phase": "VOLUME_LIBRARY_RESPONSE_RETAINED",
+  "previous_commit": "56ff185962fb5583f05bc8609738f176accda4fc",
+  "phase": "VOLUME_DURABLE_BEFORE_CACHE_CULL",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810574259,
+    "last_clock_ms": 1798810578930,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -318,7 +318,7 @@
     "volumes": [],
     "active": {
       "index": 0,
-      "phase": "LIBRARY_RESPONSE_RETAINED",
+      "phase": "DURABLE_BEFORE_CACHE_CULL",
       "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
       "local_prepare": {
         "authority": {
@@ -771,7 +771,108 @@
           ],
           "expected_sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9"
         }
-      ]
+      ],
+      "attributes": {
+        "authority": {
+          "exit_code": 0,
+          "session_id": null,
+          "observations": [
+            {
+              "chunk_id": "a1bf4c",
+              "wall_time_seconds": 0.054247752,
+              "exit_code": 0,
+              "original_token_count": 16,
+              "output": "{\"files\":2,\"index\":0,\"read_only\":false,\"xattrs_verified\":true}\n"
+            }
+          ]
+        },
+        "result": {
+          "files": 2,
+          "index": 0,
+          "read_only": false,
+          "xattrs_verified": true
+        }
+      },
+      "hash_after": {
+        "h": [
+          3038446348,
+          3661125546,
+          3219269251,
+          3659698212,
+          903713050,
+          2825163772,
+          821172551,
+          3375971601
+        ],
+        "block": [
+          106,
+          115,
+          111,
+          110,
+          80,
+          75,
+          5,
+          6,
+          0,
+          0,
+          0,
+          0,
+          131,
+          0,
+          131,
+          0,
+          152,
+          48,
+          0,
+          0,
+          44,
+          9,
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "used": 26,
+        "bytes": 1718746
+      }
     },
     "info": {
       "path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
@@ -869,5 +970,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810574259
+  "updated_ms": 1798810578930
 }
