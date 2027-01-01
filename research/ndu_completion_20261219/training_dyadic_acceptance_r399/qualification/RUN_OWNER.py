@@ -1,5 +1,6 @@
 """Create-only bounded owner for one fixed observed-terminal dyadic qualification."""
 import hashlib
+from dataclasses import asdict, is_dataclass
 from fractions import Fraction
 import json
 import os
@@ -134,6 +135,8 @@ def emit_summary(value):
 def exact_value(value):
     if type(value) is Fraction:
         return {"numerator_hex": hex(value.numerator), "denominator_hex": hex(value.denominator)}
+    if is_dataclass(value) and not isinstance(value, type):
+        return asdict(value)
     raise TypeError("unsupported retained value: " + type(value).__name__)
 
 

@@ -7,6 +7,7 @@ from math import nextafter
 from unittest.mock import patch
 
 import training_dyadic_gate as gate
+from global_ndu_embedding import EmbeddedValue
 
 
 def require(condition, message):
@@ -50,10 +51,11 @@ def reference(row, old, candidate, beta, expected_accept):
     require(journal["old_moments"]["binary64_hex_prefix"] == [x.hex() for x in old]
             and journal["candidate_moments"]["binary64_hex_prefix"] == [x.hex() for x in candidate],
             "complete ordered binary64 witnesses")
-    require(journal["old_embedding"]["prepared_result"]["eta"] == eta
-            and journal["candidate_embedding"]["prepared_result"]["eta"] == eta
-            and journal["old_embedding"]["prepared_result"]["scale"] == scale
-            and journal["candidate_embedding"]["prepared_result"]["scale"] == scale,
+    old_prepared = journal["old_embedding"]["prepared_result"]
+    candidate_prepared = journal["candidate_embedding"]["prepared_result"]
+    require(type(old_prepared) is EmbeddedValue and type(candidate_prepared) is EmbeddedValue
+            and old_prepared.eta == eta and candidate_prepared.eta == eta
+            and old_prepared.scale == scale and candidate_prepared.scale == scale,
             "both actual embedding calls use the old auxiliary pair")
     rows = (journal, journal["old_moments"], journal["candidate_moments"],
             journal["old_root"], journal["old_embedding"], journal["candidate_embedding"])
