@@ -8,8 +8,10 @@ are generated here. Generation is not assembly, native execution or admission.
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 BASE_COMMIT = "33b63dd09444742fa2329df2c0ab58c54d8f0bc5"
 SHA_SOURCE = "hia/control_candidate_digest.hepta"
@@ -258,9 +260,9 @@ def state_valid():
     return f
 
 
-def begin_projection():
+def begin_projection(memo=False):
     params = [("work", "mutbuf"), ("domain", "u64"), ("first", "u64"), ("second", "u64")]
-    f = Function("begin_projection", params, None, ["read", "write", "trap"])
+    f = Function("begin_projection_cached" if memo else "begin_projection", params, None, ["read", "write", "trap"])
     p = f.params
     f.op(None, "buffer.fill_range", [p["work"], c(f, 0, "usize"),
                                     c(f, WORKSPACE, "usize"), c(f, 0, "u8")])
@@ -268,12 +270,14 @@ def begin_projection():
                           (40, c(f, 1)), (184, p["first"]), (192, p["second"])):
         write(f, p["work"], offset, value)
     f.call(None, "initialize", [p["work"]])
+    if memo:
+        f.call(None, "memo_begin", [p["work"]])
     f.branch(eq(f, p["domain"], 1), "input", [p["work"]], "output", [p["work"]])
     for name, domain in zip(("input", "output"), DOMAINS, strict=True):
         w = f.block(name, [("work", "mutbuf")])["work"]
-        f.call(None, "projection_append_u64_be", [w, c(f, len(domain))])
+        f.call(None, "memo_append_u64_be" if memo else "projection_append_u64_be", [w, c(f, len(domain))])
         for byte in domain:
-            f.call(None, "append_one_byte", [w, c(f, byte, "u8")])
+            f.call(None, "memo_append_one_byte" if memo else "append_one_byte", [w, c(f, byte, "u8")])
         f.ret()
     return f
 
@@ -352,12 +356,12 @@ def stream_helpers():
     return functions
 
 
-def frame_number():
-    f = Function("frame_number", [("work", "mutbuf"), ("bits", "u64")],
+def frame_number(memo=False):
+    f = Function("frame_number_cached" if memo else "frame_number", [("work", "mutbuf"), ("bits", "u64")],
                  None, ["read", "write", "trap"])
     p = f.params
-    f.call(None, "projection_append_u64_be", [p["work"], c(f, 8)])
-    f.call(None, "projection_append_u64_be", [p["work"], p["bits"]])
+    f.call(None, "memo_append_u64_be" if memo else "projection_append_u64_be", [p["work"], c(f, 8)])
+    f.call(None, "memo_append_u64_be" if memo else "projection_append_u64_be", [p["work"], p["bits"]])
     f.ret()
     return f
 
@@ -401,8 +405,8 @@ def changed(p, **updates):
     return p | updates
 
 
-def parser():
-    f = Function("projection_chunk", [
+def parser(memo=False):
+    f = Function("projection_chunk_cached" if memo else "projection_chunk", [
         ("source", "readbuf"), ("work", "mutbuf"), ("commit", "bool"),
     ], "bool", ["read", "write", "trap"])
     p = f.params | {
@@ -430,7 +434,7 @@ def parser():
     args = values(p) + [take]
     f.branch(p["commit"], "text_hash", args, "text_after", args)
     p = f.block("text_hash", PARSER_FIELDS + [("take", "usize")])
-    f.call(None, "projection_absorb_bytes", [p["source"], p["work"], p["position"], p["take"]])
+    f.call(None, "memo_absorb_bytes" if memo else "projection_absorb_bytes", [p["source"], p["work"], p["position"], p["take"]])
     f.jump("text_after", values(p) + [p["take"]])
     p = f.block("text_after", PARSER_FIELDS + [("take", "usize")])
     take = cast(f, p["take"], "u64")
@@ -478,7 +482,7 @@ def parser():
     p = f.block("text_length_valid", PARSER_FIELDS)
     f.branch(p["commit"], "text_length_hash", values(p), "text_length_after", values(p))
     p = f.block("text_length_hash", PARSER_FIELDS)
-    f.call(None, "projection_append_u64_be", [p["work"], p["accum"]])
+    f.call(None, "memo_append_u64_be" if memo else "projection_append_u64_be", [p["work"], p["accum"]])
     f.jump("text_length_after", values(p))
     p = f.block("text_length_after", PARSER_FIELDS)
     p = changed(p, total=add(f, p["total"], c(f, 8)), remaining=p["accum"],
@@ -491,7 +495,7 @@ def parser():
     p = f.block("number_valid", PARSER_FIELDS)
     f.branch(p["commit"], "number_hash", values(p), "number_after", values(p))
     p = f.block("number_hash", PARSER_FIELDS)
-    f.call(None, "frame_number", [p["work"], p["accum"]])
+    f.call(None, "frame_number_cached" if memo else "frame_number", [p["work"], p["accum"]])
     f.jump("number_after", values(p))
     p = f.block("number_after", PARSER_FIELDS)
     p = changed(p, total=add(f, p["total"], c(f, 16)), accum=c(f, 0),
@@ -523,7 +527,7 @@ def parser():
         f.branch(p["commit"], f"{prefix}_count_hash", values(p),
                  f"{prefix}_count_after", values(p))
         p = f.block(f"{prefix}_count_hash", PARSER_FIELDS)
-        f.call(None, "frame_number", [p["work"], read(f, p["work"], offset)])
+        f.call(None, "frame_number_cached" if memo else "frame_number", [p["work"], read(f, p["work"], offset)])
         f.jump(f"{prefix}_count_after", values(p))
         p = f.block(f"{prefix}_count_after", PARSER_FIELDS)
         p = changed(p, total=add(f, p["total"], c(f, 16)))
@@ -576,8 +580,8 @@ def io(p):
     return [p[name] for name, _ in IO_FIELDS]
 
 
-def entry():
-    f = Function("f0", IO_FIELDS, "u32", ["read", "write", "trap"])
+def entry(memo=None):
+    f = Function("projection_cached" if memo else "projection_stateless", IO_FIELDS, "u32", ["read", "write", "trap"])
     p = f.params
     source_len = f.op("usize", "buffer.len", [p["source"]])
     output_len = f.op("usize", "buffer.len", [p["output"]])
@@ -586,7 +590,7 @@ def entry():
         f, compare(f, "ge", source_len, c(f, HEADER, "usize")),
         compare(f, "le", source_len, c(f, CAPACITY, "usize")),
         compare(f, "le", output_len, c(f, CAPACITY, "usize")),
-        compare(f, "le", work_len, c(f, CAPACITY, "usize")),
+        compare(f, "le", work_len, c(f, memo.MAX_WORKSPACE if memo else CAPACITY, "usize")),
     )
     f.branch(valid, "header", io(p), "invalid", [])
     p = f.block("header", IO_FIELDS)
@@ -598,23 +602,29 @@ def entry():
         f, both(f, is_chunk, compare(f, "gt", payload, c(f, 0))),
         both(f, either(f, eq(f, action, 1), eq(f, action, 3)), eq(f, payload, 0)),
     )
-    valid = both(f, eq(f, version, 1), either(f, eq(f, domain, 1), eq(f, domain, 2)),
+    valid = both(f, eq(f, version, memo.CACHED_MAGIC if memo else 1), either(f, eq(f, domain, 1), eq(f, domain, 2)),
                  either(f, eq(f, domain, 2), eq(f, second, 0)),
                  compare(f, "eq", payload, exact_payload), body_shape)
     f.branch(valid, "capacity", io(p), "invalid", [])
     p = f.block("capacity", IO_FIELDS)
     room = both(f, compare(f, "ge", f.op("usize", "buffer.len", [p["output"]]), c(f, REPLY, "usize")),
-                compare(f, "ge", f.op("usize", "buffer.len", [p["work"]]), c(f, WORKSPACE, "usize")))
-    f.branch(room, "dispatch", io(p), "short", [])
+                compare(f, "ge", f.op("usize", "buffer.len", [p["work"]]), c(f, memo.BASE + memo.DESCRIPTOR_START if memo else WORKSPACE, "usize")))
+    f.branch(room, "memo_admit" if memo else "dispatch", io(p), "short", [])
+    if memo:
+        p = f.block("memo_admit", IO_FIELDS)
+        admitted = f.call("bool", "memo_admit", [p["work"], c(f, memo.BASE, "usize")])
+        f.branch(admitted, "dispatch", io(p), "invalid", [])
     p = f.block("dispatch", IO_FIELDS)
     f.branch(eq(f, read(f, p["source"], 8), 1), "begin_check", io(p), "state_check", io(p))
 
     p = f.block("begin_check", IO_FIELDS)
-    fresh = both(f, eq(f, read(f, p["work"], 0), 0),
-                 eq(f, read(f, p["source"], 24), 0), eq(f, read(f, p["source"], 56), 0))
+    ready = eq(f, read(f, p["work"], 0), 0)
+    if memo:
+        ready = either(f, ready, both(f, eq(f, read(f, p["work"], 0), 1), eq(f, read(f, p["work"], 8), 2)))
+    fresh = both(f, ready, eq(f, read(f, p["source"], 24), 0), eq(f, read(f, p["source"], 56), 0))
     f.branch(fresh, "begin", io(p), "invalid", [])
     p = f.block("begin", IO_FIELDS)
-    f.call(None, "begin_projection", [p["work"], read(f, p["source"], 16),
+    f.call(None, "begin_projection_cached" if memo else "begin_projection", [p["work"], read(f, p["source"], 16),
                                       read(f, p["source"], 32), read(f, p["source"], 40)])
     f.jump("reply", io(p))
 
@@ -628,10 +638,10 @@ def entry():
     p = f.block("continue", IO_FIELDS)
     f.branch(eq(f, read(f, p["source"], 8), 2), "validate_chunk", io(p), "finish_check", io(p))
     p = f.block("validate_chunk", IO_FIELDS)
-    valid = f.call("bool", "projection_chunk", [p["source"], p["work"], c(f, False, "bool")])
+    valid = f.call("bool", "projection_chunk_cached" if memo else "projection_chunk", [p["source"], p["work"], c(f, False, "bool")])
     f.branch(valid, "commit_chunk", io(p), "invalid", [])
     p = f.block("commit_chunk", IO_FIELDS)
-    committed = f.call("bool", "projection_chunk", [p["source"], p["work"], c(f, True, "bool")])
+    committed = f.call("bool", "projection_chunk_cached" if memo else "projection_chunk", [p["source"], p["work"], c(f, True, "bool")])
     f.branch(committed, "advance_chunk", io(p), "invalid", [])
     p = f.block("advance_chunk", IO_FIELDS)
     consumed = add(f, read(f, p["work"], 48), read(f, p["source"], 48))
@@ -641,7 +651,7 @@ def entry():
     p = f.block("finish_check", IO_FIELDS)
     f.branch(eq(f, read(f, p["work"], 128), 4), "finish_hash", io(p), "invalid", [])
     p = f.block("finish_hash", IO_FIELDS)
-    f.call(None, "finish_stream", [p["work"]])
+    f.call(None, "memo_finish" if memo else "finish_stream", [p["work"]])
     f.jump("advance_sequence", io(p))
     p = f.block("advance_sequence", IO_FIELDS)
     write(f, p["work"], 40, add(f, read(f, p["work"], 40), c(f, 1)))
@@ -684,8 +694,15 @@ def generate(source):
     import re
 
     helpers = imported_helpers(source)
-    functions = [entry(), field_kind(), state_valid(), begin_projection(),
-                 frame_number(), reply(), parser(), *stream_helpers()]
+    memo_path = Path(__file__).with_name("memory_projection_digest_memo.py")
+    spec = importlib.util.spec_from_file_location("projection_digest_complete_memo_author", memo_path)
+    if spec is None or spec.loader is None:
+        raise ValueError("complete projection memo author is unavailable")
+    memo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(memo)
+    functions = [*memo.emit(SimpleNamespace(**globals())), entry(), field_kind(), state_valid(),
+                 begin_projection(), frame_number(), reply(), parser(), *stream_helpers(),
+                 entry(memo), begin_projection(True), frame_number(True), parser(True)]
     signatures = {f.name: (tuple(v.kind for v in f.params.values()), f.result) for f in functions}
     for name, body in helpers.items():
         declaration = re.match(r"fn \w+\((.*?)\) -> \((.*?)\) effects", body)

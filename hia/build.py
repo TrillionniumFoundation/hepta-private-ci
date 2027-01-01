@@ -74,6 +74,8 @@ def admitted_memory_profiles(lock, *, seed_only):
         expected["knowledge_support_normalize"] = "knowledge-support-normalize-owned-slice-extents-v1"
     if "memory_projection_canonicalize" in lock["modules"]:
         expected["memory_projection_canonicalize"] = "memory-projection-canonicalize-owned-slice-extents-v1"
+    if "memory_projection_digest" in lock["modules"]:
+        expected["memory_projection_digest"] = "memory-projection-digest-owned-memo-extents-v1"
     if not isinstance(profiles, dict) or profiles != expected:
         if "model_metadata_lookup" in lock["modules"]:
             raise ValueError("memory profiles must exactly bind the admitted Candidate and model metadata modules")
@@ -118,6 +120,14 @@ def admitted_memory_profiles(lock, *, seed_only):
             raise ValueError("Canonical projection requires its borrowed-buffer entry")
         if seed_only:
             raise ValueError("seed-only does not support memory-projection-canonicalize-owned-slice-extents-v1; use the complete B3 build")
+    if "memory_projection_digest" in expected:
+        entries = lock.get("entry_profiles", {})
+        if (not isinstance(entries, dict)
+                or entries.get("memory_projection_digest", "borrowed-buffers-u32-v1")
+                != "borrowed-buffers-u32-v1"):
+            raise ValueError("Projection memo requires its borrowed-buffer entry")
+        if seed_only:
+            raise ValueError("seed-only does not support memory-projection-digest-owned-memo-extents-v1; use the complete B3 build")
     return dict(profiles)
 
 

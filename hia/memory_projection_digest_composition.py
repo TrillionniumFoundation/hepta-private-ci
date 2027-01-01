@@ -28,6 +28,16 @@ PRODUCTION_PATHS = {
 }
 
 
+
+MEMO_PROFILE = "memory-projection-digest-owned-memo-extents-v1"
+MEMO_EXPORT_PATH = "codex-rs/utils/hia-native/src/lib.rs"
+MEMO_EXPORT_IDENTITY = {
+    "bytes": 32369,
+    "sha256": "9c9a245aad757b4c90f87c2d2909409c07b5b6d3f250301d9615cdbac0b081a6",
+    "git_blob": "8af1de686ce2eb5c3c080480bc6758f459436adc",
+}
+MEMO_EXPORT = "#[cfg(feature = \"memory-projection-digest\")]\npub use memory_projection_digest::memory_projection_digest_memo;\n"
+
 def identity(content):
     assert type(content) is bytes
     return {
@@ -119,6 +129,8 @@ class Composition:
         assert len(modules) in (189, 190)
         composed = len(modules) == 190
         if composed:
+            memo_profile = lock["memory_profiles"].pop(DIGEST_MODULE)
+            assert type(memo_profile) is str and memo_profile == MEMO_PROFILE
             assert modules[-1] == CANONICAL_MODULE
             assert module_roles[-1]["module"] == CANONICAL_MODULE
             assert type(lock["memory_profiles"]) is dict
@@ -151,6 +163,7 @@ class Composition:
             )
             assert modules.pop() == CANONICAL_MODULE
         else:
+            assert DIGEST_MODULE not in lock["memory_profiles"]
             assert CANONICAL_MODULE not in modules
             assert CANONICAL_MODULE not in lock["memory_profiles"]
 
@@ -178,6 +191,11 @@ class Composition:
         assert type(path) is str and path in self.production
         assert type(content) is bytes
         row = self.production[path]
+        if self.composed and path == MEMO_EXPORT_PATH:
+            exact(MEMO_EXPORT_IDENTITY, content)
+            fragment = MEMO_EXPORT.encode("utf-8")
+            assert content.count(fragment) == 1
+            content = content.replace(fragment, b"", 1)
         expected = (
             row["current_identity"] if self.composed
             else row["predecessor_identity"]

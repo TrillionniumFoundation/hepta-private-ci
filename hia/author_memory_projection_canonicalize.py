@@ -878,7 +878,7 @@ def main():
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    api = author_api(args.repo / "hia/author_memory_projection_digest.py")
+    api = author_api(args.repo / "hia/tests/fixtures/memory_projection_digest_stateless_author_v1.py")
     raw, receipt = Generator(api).generate((args.repo / api.SHA_SOURCE).read_bytes())
     path = args.repo / "hia/memory_projection_canonicalize.hepta"
     if args.write:

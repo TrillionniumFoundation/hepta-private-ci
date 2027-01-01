@@ -15,6 +15,9 @@ use crate::cognitive_kg_store::ProjectionEdge;
 use crate::cognitive_kg_store::ProjectionHead;
 use crate::cognitive_kg_store::ProjectionNode;
 
+#[path = "memory_projection_digest_memo_native.rs"]
+mod memo;
+
 const HEADER_BYTES: usize = 64;
 const REPLY_BYTES: usize = 160;
 const WORKSPACE_BYTES: usize = 608;
@@ -104,14 +107,51 @@ struct Session {
     packet: Vec<u8>,
     reply: [u8; REPLY_BYTES],
     workspace: [u8; WORKSPACE_BYTES],
+    memo: Option<memo::Lease>,
 }
 
 impl Session {
+    #[cfg(test)]
     fn start(
         domain: Domain,
         first_count: usize,
         second_count: usize,
         chunk_bytes: usize,
+    ) -> Result<Self, CognitiveStoreError> {
+        Self::start_with_memo(domain, first_count, second_count, chunk_bytes, false)
+    }
+
+    fn start_cached(
+        domain: Domain,
+        first_count: usize,
+        second_count: usize,
+        chunk_bytes: usize,
+    ) -> Result<Self, CognitiveStoreError> {
+        Self::start_with_memo(domain, first_count, second_count, chunk_bytes, true)
+    }
+
+    fn start_with_memo(
+        domain: Domain,
+        first_count: usize,
+        second_count: usize,
+        chunk_bytes: usize,
+        use_memo: bool,
+    ) -> Result<Self, CognitiveStoreError> {
+        Self::start_with_owner(domain, first_count, second_count, chunk_bytes, || {
+            if use_memo {
+                memo::Lease::acquire()
+            } else {
+                Ok(None)
+            }
+        })
+    }
+
+    fn start_with_owner(
+        domain: Domain,
+        first_count: usize,
+        second_count: usize,
+        chunk_bytes: usize,
+        owner: impl FnOnce() -> Result<Option<memo::Lease>, CognitiveStoreError>,
     ) -> Result<Self, CognitiveStoreError> {
         if chunk_bytes == 0 || chunk_bytes > MAX_SOURCE_BYTES - HEADER_BYTES {
             return Err(boundary("projection digest chunk extent is invalid"));
@@ -122,6 +162,7 @@ impl Session {
             .map_err(|_| boundary("projection digest second row count is not representable"))?;
         let mut packet = Vec::with_capacity(HEADER_BYTES + chunk_bytes);
         packet.resize(HEADER_BYTES, 0);
+        let memo = owner()?;
         let mut session = Self {
             domain,
             first,
@@ -132,6 +173,7 @@ impl Session {
             packet,
             reply: [0; REPLY_BYTES],
             workspace: [0; WORKSPACE_BYTES],
+            memo,
         };
         session.exchange(Action::Begin)?;
         Ok(session)
@@ -149,7 +191,11 @@ impl Session {
             .checked_add(payload)
             .ok_or_else(|| boundary("projection digest typed extent overflow"))?;
         let header = [
-            1,
+            if self.memo.is_some() {
+                memo::CACHED_VERSION
+            } else {
+                1
+            },
             action as u64,
             self.domain as u64,
             self.sequence,
@@ -161,12 +207,16 @@ impl Session {
         for (destination, value) in self.packet[..HEADER_BYTES].chunks_exact_mut(8).zip(header) {
             destination.copy_from_slice(&value.to_le_bytes());
         }
-        let written = codex_utils_hia_native::memory_projection_digest(
-            &self.packet,
-            &mut self.reply,
-            &mut self.workspace,
-        )
-        .map_err(|error| boundary(format!("projection digest native ABI: {error}")))?;
+        let written = if let Some(memo) = self.memo.as_mut() {
+            memo.exchange(&self.packet, &mut self.reply, &mut self.workspace)?
+        } else {
+            codex_utils_hia_native::memory_projection_digest(
+                &self.packet,
+                &mut self.reply,
+                &mut self.workspace,
+            )
+            .map_err(|error| boundary(format!("projection digest native ABI: {error}")))?
+        };
         self.admit(action, written, expected_sequence, expected_typed)?;
         self.sequence = expected_sequence;
         self.typed_bytes = expected_typed;
@@ -353,6 +403,9 @@ impl Session {
         let digest: [u8; 32] = self.reply[112..144]
             .try_into()
             .map_err(|_| boundary("projection digest final extent is invalid"))?;
+        if let Some(memo) = self.memo.as_mut() {
+            memo.release()?;
+        }
         Ok(Sha256Digest::from_sha256_output(digest.into()))
     }
 }
@@ -369,7 +422,7 @@ fn input_with_chunks(
     heads: &[ProjectionHead],
     chunk_bytes: usize,
 ) -> Result<Sha256Digest, CognitiveStoreError> {
-    let mut session = Session::start(
+    let mut session = Session::start_cached(
         Domain::Heads,
         heads.len(),
         /*second_count*/ 0,
@@ -401,7 +454,7 @@ fn output_with_chunks(
     edges: &[ProjectionEdge],
     chunk_bytes: usize,
 ) -> Result<Sha256Digest, CognitiveStoreError> {
-    let mut session = Session::start(Domain::Output, nodes.len(), edges.len(), chunk_bytes)?;
+    let mut session = Session::start_cached(Domain::Output, nodes.len(), edges.len(), chunk_bytes)?;
     session.text(scope)?;
     for node in nodes {
         session.text(&node.node_id)?;
@@ -434,3 +487,7 @@ fn output_with_chunks(
 #[cfg(test)]
 #[path = "memory_projection_digest_native_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "memory_projection_digest_memo_tests.rs"]
+mod memo_tests;

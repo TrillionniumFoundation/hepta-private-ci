@@ -53,7 +53,7 @@ class CanonicalSourceTests(unittest.TestCase):
         self.assertFalse(receipt["assembler_executed"])
         self.assertEqual((receipt["vm_cases"], receipt["native_calls"], receipt["rust_tests"]), (0, 0, 0))
         author = load("canonical_source_author", ROOT / "hia/author_memory_projection_canonicalize.py")
-        api = author.author_api(ROOT / "hia/author_memory_projection_digest.py")
+        api = author.author_api(ROOT / "hia/tests/fixtures/memory_projection_digest_stateless_author_v1.py")
         helpers = api.imported_helpers((ROOT / api.SHA_SOURCE).read_bytes())
         current = (ROOT / "hia/memory_projection_canonicalize.hepta").read_text()
         self.assertEqual(len(helpers), 9)

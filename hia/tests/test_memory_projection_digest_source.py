@@ -204,7 +204,14 @@ CURRENT_INPUTS = [
   "hia/tests/test_network_host_abi.py",
   "hia/toolchain.json",
   "justfile",
-  "scripts/run-nextest.py"
+  "scripts/run-nextest.py",
+  "codex-rs/hepta-memory/src/memory_projection_digest_memo_native.rs",
+  "codex-rs/hepta-memory/src/memory_projection_digest_memo_tests.rs",
+  "hia/memory_projection_digest_memo.py",
+  "hia/tests/fixtures/memory_projection_digest_stateless_author_v1.py",
+  "hia/tests/memory_projection_digest_memo_raw.py",
+  "hia/tests/test_memory_projection_digest_memo_source.py",
+  "hia/tests/fixtures/memory_projection_digest_memo_report_v1.json"
 ]
 
 

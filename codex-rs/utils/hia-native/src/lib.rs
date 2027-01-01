@@ -936,6 +936,8 @@ pub use knowledge_support_normalize::knowledge_support_normalize;
 mod memory_projection_digest;
 #[cfg(feature = "memory-projection-digest")]
 pub use memory_projection_digest::memory_projection_digest;
+#[cfg(feature = "memory-projection-digest")]
+pub use memory_projection_digest::memory_projection_digest_memo;
 
 #[cfg(feature = "memory-projection-canonicalize")]
 mod memory_projection_canonicalize;

@@ -60,7 +60,14 @@ CURRENT_INPUTS = [
   "hia/tests/test_network_host_abi.py",
   "hia/toolchain.json",
   "justfile",
-  "scripts/run-nextest.py"
+  "scripts/run-nextest.py",
+  "codex-rs/hepta-memory/src/memory_projection_digest_memo_native.rs",
+  "codex-rs/hepta-memory/src/memory_projection_digest_memo_tests.rs",
+  "hia/memory_projection_digest_memo.py",
+  "hia/tests/fixtures/memory_projection_digest_stateless_author_v1.py",
+  "hia/tests/memory_projection_digest_memo_raw.py",
+  "hia/tests/test_memory_projection_digest_memo_source.py",
+  "hia/tests/fixtures/memory_projection_digest_memo_report_v1.json"
 ]
 
 
@@ -117,6 +124,55 @@ def corpus_module():
     return module
 
 
+
+def admit_memo_report(value, scope, symbol, inputs):
+    assert type(value) is dict and type(scope) is dict
+    assert value["schema"] == "codex.hia.memory-projection-digest-memo-raw.v3"
+    assert value["passed"] is True and value["inputs_unchanged"] is True
+    assert value["capacity_qualified"] is False
+    assert type(value["field_mutations"]) is int and value["field_mutations"] == 27
+    assert value["symbol"] == symbol
+    for name in ("skipped", "retries", "rust_tests"):
+        assert type(value[name]) is int and value[name] == 0
+    expected = scope["expected_counts_per_export"]
+    assert type(expected) is dict and all(type(k) is str and type(v) is int and v > 0 for k, v in expected.items())
+    total = scope["expected_native_calls_per_export"]
+    assert type(total) is int and total == sum(expected.values())
+    for name in ("native_calls", "native_attempts_observed"):
+        assert type(value[name]) is int and value[name] == total
+    for name in ("attempted", "verified"):
+        assert type(value[name]) is dict and set(value[name]) == set(expected)
+        assert all(type(v) is int and v == expected[k] for k, v in value[name].items())
+    for name, field in (("success_cases", "expected_success_cases"), ("original_valid_cases", "expected_valid_case_population")):
+        assert type(value[name]) is dict and set(value[name]) == set(scope[field])
+        assert all(type(v) is int and v == scope[field][k] for k, v in value[name].items())
+    assert type(value["inputs"]) is list and len(value["inputs"]) == 3
+    assert value["inputs"] == [{key: row[key] for key in ("path", "bytes", "sha256")} for row in inputs]
+    assert all(type(row["bytes"]) is int and row["bytes"] > 0 for row in value["inputs"])
+    resources = value["resource_observations"]
+    assert type(resources) is dict and set(resources) == {
+        "peak_rss_kib", "workspace_upper_bound_bytes", "maximum_actual_workspace_bytes",
+        "allocated_contexts", "allocated_context_bytes", "hia_initializations", "hia_destructions", "hia_session_releases",
+    }
+    assert all(type(v) is int and v > 0 for v in resources.values())
+    assert resources["workspace_upper_bound_bytes"] == resources["maximum_actual_workspace_bytes"] == 100_664_480
+    assert resources["allocated_contexts"] == scope["workspace_allocations_per_export"] == 7
+    assert resources["hia_initializations"] == scope["hia_initializations_per_export"] == 9
+    assert resources["hia_destructions"] == scope["hia_destructions_per_export"] == 9
+    assert resources["hia_session_releases"] == scope["hia_releases_per_export"] == 3
+    assert 0 < resources["peak_rss_kib"] < 2 * 1024 * 1024
+    states = value["cache_states"]
+    assert type(states) is list and len(states) == 7
+    assert json.dumps(states, sort_keys=True, allow_nan=False) == json.dumps(scope["expected_cache_states"], sort_keys=True, allow_nan=False)
+    for state in states:
+        assert type(state) is dict and set(state) == {"size", "entries", "budget"}
+        assert all(type(v) is int and v >= 0 for v in state.values())
+        assert state["entries"] <= 8 and state["budget"] <= 48 * 1024 * 1024
+        assert state["size"] == 608 + 128 + 48 * 1024 * 1024 + state["entries"] * 56 + state["budget"]
+    assert resources["allocated_context_bytes"] == sum(state["size"] for state in states)
+    return total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
@@ -168,7 +224,7 @@ def main():
         build = json.loads((library / "build.json").read_bytes())
         assert MODULE in build["modules"] and MODULE in build["toolchain"]["modules"]
         assert build["toolchain"]["borrowed_buffer_capacity"] == 1_048_576
-        assert MODULE not in build["toolchain"]["memory_profiles"]
+        assert build["toolchain"]["memory_profiles"][MODULE] == "memory-projection-digest-owned-memo-extents-v1"
 
         check = run_logged(
             [sys.executable, "-I", "-B", str(HERE / "test_memory_projection_digest_source.py")],
@@ -256,6 +312,44 @@ def main():
                 "stderr": identity(directory / (symbol + ".stderr.log")),
             })
         assert report["native_calls"] == 2 * expected_total
+
+        report["original_stateless_native_calls"] = report["native_calls"]
+        memo_check = run_logged(
+            [sys.executable, "-I", "-B", str(HERE / "test_memory_projection_digest_memo_source.py")],
+            directory, "memo-source-admission", 60)
+        assert memo_check.returncode == 0, memo_check.stderr[-4096:]
+        assert re.findall(rb"Ran ([0-9]+) tests? in ", memo_check.stderr) == [b"5"] and b"OK" in memo_check.stderr
+        memo_scope = contract["owned_memo"]
+        assert memo_scope["schema"] == "codex.hia.memory-projection-digest-owned-memo.v1"
+        assert memo_scope["original_qualification_transferred"] is False
+        assert memo_scope["whole_consumer_qualified"] is False and memo_scope["capacity_qualified"] is False
+        assert type(memo_scope["per_symbol_timeout_seconds"]) is int and memo_scope["per_symbol_timeout_seconds"] == 60
+        memo_script = HERE / "memory_projection_digest_memo_raw.py"
+        report["memo_admission"] = {"source_tests": 5, "native_calls": 0, "symbols": []}
+        for filename, symbol in (
+            (MODULE + ".so", "f0"),
+            ("libcodex_hia_" + MODULE + ".so", "codex_hia_" + MODULE),
+        ):
+            path = library / filename
+            track(report, path)
+            memo_report = directory / ("memo-" + symbol + ".json")
+            completed = run_logged(
+                [sys.executable, "-I", "-S", "-B", str(memo_script),
+                 "--library", str(path), "--symbol", symbol, "--raw-reference", str(raw_script),
+                 "--report", str(memo_report)], directory, "memo-" + symbol, 60)
+            assert completed.returncode == 0, completed.stderr[-4096:]
+            raw = json.loads(memo_report.read_bytes())
+            calls = admit_memo_report(raw, memo_scope, symbol,
+                                      [identity(path), identity(raw_script), identity(memo_script)])
+            report["memo_admission"]["native_calls"] += calls
+            report["memo_admission"]["symbols"].append({
+                "symbol": symbol, "report": identity(memo_report),
+                "native_calls": calls, "resource_observations": raw["resource_observations"],
+                "stdout": identity(directory / ("memo-" + symbol + ".stdout.log")),
+                "stderr": identity(directory / ("memo-" + symbol + ".stderr.log")),
+            })
+        assert report["memo_admission"]["native_calls"] == 2 * memo_scope["expected_native_calls_per_export"]
+        report["native_calls"] += report["memo_admission"]["native_calls"]
         report["passed"] = True
     except BaseException as error:
         report.update(passed=False, error=f"{type(error).__name__}: {error}")
