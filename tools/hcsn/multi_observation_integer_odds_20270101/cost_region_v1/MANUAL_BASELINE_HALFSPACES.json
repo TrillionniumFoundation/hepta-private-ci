@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.manual-baseline-cost-halfspaces.v1",
+  "derivation": "THEORY_ZH.md section 6; manually written exact coefficients, no candidate execution",
+  "coefficient_order": ["constant", "first_channel_cost", "second_channel_cost"],
+  "baseline_task": {
+    "prior":"1/2", "odds_base":"3/1", "steps":[1,2], "costs":["2/25","7/50"],
+    "utilities":[["1/1","0/1"],["0/1","1/1"]]
+  },
+  "source_cache": {
+    "I":[-2,-1,0,1,2], "policy":[-1,0,1,0,-1], "S":[-1,0,1], "Z":[-2,2],
+    "H":[["13/16","3/16"],["1/2","1/2"],["3/16","13/16"]],
+    "M":[["1/1","3/8"],["0/1","1/1"],["1/1","3/8"]]
+  },
+  "exterior_points": [
+    {"index":-3,"belief":"1/28","advantage":"1/28"},
+    {"index":3,"belief":"27/28","advantage":"1/28"}
+  ],
+  "rows": [
+    {"id":"bellman:-2:0","relation":">=","values":["4/5","0/1","0/1"]},
+    {"id":"bellman:-2:1","relation":">=","values":["0/1","0/1","0/1"]},
+    {"id":"bellman:-2:2","relation":">=","values":["-9/200","13/10","9/80"]},
+    {"id":"bellman:-2:3","relation":">=","values":["-9/125","0/1","59/50"]},
+    {"id":"bellman:-1:0","relation":">=","values":["13/20","-1/1","-3/8"]},
+    {"id":"bellman:-1:1","relation":">=","values":["3/20","-1/1","-3/8"]},
+    {"id":"bellman:-1:2","relation":">=","values":["0/1","0/1","0/1"]},
+    {"id":"bellman:-1:3","relation":">=","values":["-9/200","-7/10","59/80"]},
+    {"id":"bellman:0:0","relation":">=","values":["2/5","0/1","-1/1"]},
+    {"id":"bellman:0:1","relation":">=","values":["2/5","0/1","-1/1"]},
+    {"id":"bellman:0:2","relation":">=","values":["0/1","2/1","-5/8"]},
+    {"id":"bellman:0:3","relation":">=","values":["0/1","0/1","0/1"]},
+    {"id":"bellman:1:0","relation":">=","values":["3/20","-1/1","-3/8"]},
+    {"id":"bellman:1:1","relation":">=","values":["13/20","-1/1","-3/8"]},
+    {"id":"bellman:1:2","relation":">=","values":["0/1","0/1","0/1"]},
+    {"id":"bellman:1:3","relation":">=","values":["-9/200","-7/10","59/80"]},
+    {"id":"bellman:2:0","relation":">=","values":["0/1","0/1","0/1"]},
+    {"id":"bellman:2:1","relation":">=","values":["4/5","0/1","0/1"]},
+    {"id":"bellman:2:2","relation":">=","values":["-9/200","13/10","9/80"]},
+    {"id":"bellman:2:3","relation":">=","values":["-9/125","0/1","59/50"]},
+    {"id":"positive_cost:0","relation":">","values":["0/1","1/1","0/1"]},
+    {"id":"envelope:0","relation":">=","values":["-1/28","1/1","0/1"]},
+    {"id":"positive_cost:1","relation":">","values":["0/1","0/1","1/1"]},
+    {"id":"envelope:1","relation":">=","values":["-1/28","0/1","1/1"]}
+  ],
+  "witness_equalities": ["bellman:-2:1", "bellman:-1:2", "bellman:0:3", "bellman:1:2", "bellman:2:0"],
+  "envelope_threshold": "1/28",
+  "first_cost_section": {
+    "other_costs": {"1":"7/50"},
+    "lower":"7/160", "upper":"233/2800", "lower_closed":true, "upper_closed":true,
+    "binding_lower":["bellman:0:2"],
+    "binding_upper":["bellman:-1:3","bellman:1:3"]
+  },
+  "second_cost_section": {
+    "other_costs": {"0":"2/25"},
+    "lower":"202/1475", "upper":"14/75", "lower_closed":true, "upper_closed":true,
+    "binding_lower":["bellman:-1:3","bellman:1:3"],
+    "binding_upper":["bellman:-1:1","bellman:1:0"]
+  }
+}

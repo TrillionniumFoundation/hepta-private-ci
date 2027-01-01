@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.cost-region-input-manifest.v1",
+  "status": "frozen_before_regional_execution",
+  "files": [
+    {
+      "role": "integer_odds",
+      "path": "integer_odds.py",
+      "bytes": 17131,
+      "sha256": "ebe5b2d5c9a2326a1ce05cd688f89334099a8c0adf53fa246d421981fefe46e0"
+    },
+    {
+      "role": "cost_region",
+      "path": "cost_region.py",
+      "bytes": 7893,
+      "sha256": "a098f9b68a519e72e1388183d7083c9307cedafe58bc4999a1841e303ecc0529"
+    },
+    {
+      "role": "manual",
+      "path": "MANUAL_BASELINE_HALFSPACES.json",
+      "bytes": 3146,
+      "sha256": "11eefbc56ffdd0ce725fd4d3e4b3d2abf428df7d0628d561d759f0c027f8729f"
+    },
+    {
+      "role": "protocol",
+      "path": "PROTOCOL.json",
+      "bytes": 13115,
+      "sha256": "3a8b230e5a06d6f062a2efe8af02936058641dbc9af9980a81af04da3a67e8cc"
+    },
+    {
+      "role": "driver",
+      "path": "qualify_cost_region.py",
+      "bytes": 14746,
+      "sha256": "ac27158e5c8c33b21225fff7d61d1ea740eb798fd9385729181dab7cd69644b8"
+    },
+    {
+      "role": "baseline",
+      "path": "head_inputs/baseline.json",
+      "bytes": 1897,
+      "sha256": "d011510a50992e82c01555bb29203b512afc589eb632d7dd33e4bf2c9689b0f5"
+    },
+    {
+      "role": "accepted_cost_edit",
+      "path": "head_inputs/accepted_cost_edit.json",
+      "bytes": 1927,
+      "sha256": "1fc94b1efce2dbdfa585c7e5ec227c0dad1c1ed79d40828394ff6a030763162c"
+    },
+    {
+      "role": "new_abstain",
+      "path": "head_inputs/new_abstain.json",
+      "bytes": 1965,
+      "sha256": "2b4702619d8b3fb4aae11caaa956cf8e832ae8d8173fe85c6dbddfd03d64d102"
+    },
+    {
+      "role": "empty_head",
+      "path": "head_inputs/empty_head.json",
+      "bytes": 624,
+      "sha256": "5006d260538c8a5aa7a99b6d1ab835410b1672eb5d5da02b52cb24507bfc537c"
+    }
+  ],
+  "provenance": {
+    "provider": "Colab",
+    "prior_scientific_result_sha256": "1f6d6819deb0c72f1e23859a80019a78a08a1ad60982835a2cc115ccd41e182d",
+    "prior_scientific_status": "passed",
+    "original_artifacts": [
+      {
+        "role": "baseline",
+        "original_member": "heads/baseline.json",
+        "origin": "actual completed Colab integer-odds qualification output",
+        "sha256": "d011510a50992e82c01555bb29203b512afc589eb632d7dd33e4bf2c9689b0f5"
+      },
+      {
+        "role": "accepted_cost_edit",
+        "original_member": "edits/accepted_cost_edit.json",
+        "origin": "same actual Colab output",
+        "sha256": "1fc94b1efce2dbdfa585c7e5ec227c0dad1c1ed79d40828394ff6a030763162c"
+      },
+      {
+        "role": "new_abstain",
+        "original_member": "edits/new_abstain.json",
+        "origin": "same actual Colab output",
+        "sha256": "2b4702619d8b3fb4aae11caaa956cf8e832ae8d8173fe85c6dbddfd03d64d102"
+      },
+      {
+        "role": "empty_head",
+        "original_member": "heads/high_cost_empty.json",
+        "origin": "same actual Colab output",
+        "sha256": "5006d260538c8a5aa7a99b6d1ab835410b1672eb5d5da02b52cb24507bfc537c"
+      }
+    ],
+    "regional_scientific_invocations_at_freeze": 0
+  },
+  "qualification_command": "python -B qualify_cost_region.py --manifest INPUT_MANIFEST.json --output-dir scientific_result"
+}
