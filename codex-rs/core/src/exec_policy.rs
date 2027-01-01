@@ -12,13 +12,10 @@ use codex_execpolicy::Decision;
 use codex_execpolicy::Error as ExecPolicyRuleError;
 use codex_execpolicy::Evaluation;
 use codex_execpolicy::MatchOptions;
-use codex_execpolicy::NetworkRuleProtocol;
 use codex_execpolicy::Policy;
 use codex_execpolicy::PolicyParser;
 use codex_execpolicy::RequirementsExecPolicy;
 use codex_execpolicy::RuleMatch;
-use codex_execpolicy::blocking_append_allow_prefix_rule;
-use codex_execpolicy::blocking_append_network_rule;
 use codex_protocol::approvals::ExecPolicyAmendment;
 use codex_protocol::config_types::WindowsSandboxLevel;
 use codex_protocol::models::PermissionProfile;
@@ -29,7 +26,6 @@ use codex_shell_command::is_dangerous_command::dangerous_command_match;
 use thiserror::Error;
 use tokio::fs;
 use tokio::sync::Semaphore;
-use tokio::task::spawn_blocking;
 use tracing::instrument;
 
 use crate::config::Config;
@@ -41,6 +37,7 @@ use shlex::try_join as shlex_try_join;
 
 mod executable_identity;
 mod model_policy;
+mod update;
 
 pub(crate) use model_policy::AllowPrefixRules;
 
@@ -272,8 +269,8 @@ pub enum ExecPolicyUpdateError {
 }
 
 pub(crate) struct ExecPolicyManager {
-    policy: ArcSwap<Policy>,
-    update_lock: Semaphore,
+    policy: Arc<ArcSwap<Policy>>,
+    update_lock: Arc<Semaphore>,
 }
 
 pub(crate) struct ExecApprovalRequest<'a> {
@@ -290,8 +287,8 @@ pub(crate) struct ExecApprovalRequest<'a> {
 impl ExecPolicyManager {
     pub(crate) fn new(policy: Arc<Policy>) -> Self {
         Self {
-            policy: ArcSwap::from(policy),
-            update_lock: Semaphore::new(/*permits*/ 1),
+            policy: Arc::new(ArcSwap::from(policy)),
+            update_lock: Arc::new(Semaphore::new(/*permits*/ 1)),
         }
     }
 
@@ -438,102 +435,6 @@ impl ExecPolicyManager {
                 },
             },
         }
-    }
-
-    pub(crate) async fn append_amendment_and_update(
-        &self,
-        codex_home: &Path,
-        amendment: &ExecPolicyAmendment,
-    ) -> Result<(), ExecPolicyUpdateError> {
-        let _update_guard =
-            self.update_lock
-                .acquire()
-                .await
-                .map_err(|_| ExecPolicyUpdateError::AddRule {
-                    source: ExecPolicyRuleError::InvalidRule(
-                        "exec policy update semaphore closed".to_string(),
-                    ),
-                })?;
-        let policy_path = default_policy_path(codex_home);
-        spawn_blocking({
-            let policy_path = policy_path.clone();
-            let prefix = amendment.command.clone();
-            move || blocking_append_allow_prefix_rule(&policy_path, &prefix)
-        })
-        .await
-        .map_err(|source| ExecPolicyUpdateError::JoinBlockingTask { source })?
-        .map_err(|source| ExecPolicyUpdateError::AppendRule {
-            path: policy_path,
-            source,
-        })?;
-
-        let current_policy = self.current();
-        let match_options = MatchOptions {
-            resolve_host_executables: true,
-        };
-        let existing_evaluation = current_policy.check_multiple_with_options(
-            [&amendment.command],
-            &|_| Decision::Forbidden,
-            &match_options,
-        );
-        let already_allowed = existing_evaluation.decision == Decision::Allow
-            && existing_evaluation.matched_rules.iter().any(|rule_match| {
-                is_policy_match(rule_match) && rule_match.decision() == Decision::Allow
-            });
-        if already_allowed {
-            return Ok(());
-        }
-
-        let mut updated_policy = current_policy.as_ref().clone();
-        updated_policy.add_prefix_rule(&amendment.command, Decision::Allow)?;
-        self.policy.store(Arc::new(updated_policy));
-        Ok(())
-    }
-
-    pub(crate) async fn append_network_rule_and_update(
-        &self,
-        codex_home: &Path,
-        host: &str,
-        protocol: NetworkRuleProtocol,
-        decision: Decision,
-        justification: Option<String>,
-    ) -> Result<(), ExecPolicyUpdateError> {
-        let _update_guard =
-            self.update_lock
-                .acquire()
-                .await
-                .map_err(|_| ExecPolicyUpdateError::AddRule {
-                    source: ExecPolicyRuleError::InvalidRule(
-                        "exec policy update semaphore closed".to_string(),
-                    ),
-                })?;
-        let policy_path = default_policy_path(codex_home);
-        let host = host.to_string();
-        spawn_blocking({
-            let policy_path = policy_path.clone();
-            let host = host.clone();
-            let justification = justification.clone();
-            move || {
-                blocking_append_network_rule(
-                    &policy_path,
-                    &host,
-                    protocol,
-                    decision,
-                    justification.as_deref(),
-                )
-            }
-        })
-        .await
-        .map_err(|source| ExecPolicyUpdateError::JoinBlockingTask { source })?
-        .map_err(|source| ExecPolicyUpdateError::AppendRule {
-            path: policy_path,
-            source,
-        })?;
-
-        let mut updated_policy = self.current().as_ref().clone();
-        updated_policy.add_network_rule(&host, protocol, decision, justification)?;
-        self.policy.store(Arc::new(updated_policy));
-        Ok(())
     }
 }
 
