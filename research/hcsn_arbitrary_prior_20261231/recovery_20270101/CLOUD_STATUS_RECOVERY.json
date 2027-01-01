@@ -1,0 +1,114 @@
+{
+  "schema": "hcsn.cloud-execution-recovery.v1",
+  "observed_at_utc": "2027-01-01T06:36:11.164Z",
+  "request_id": "hcsn-f7fe-arbitrary-prior-colab-v3",
+  "capsule_sha256": "a8f589ab146c540bbcb211bf49f50fd0666917287a724848907931c76dc8173b",
+  "provider": "colab",
+  "orchestrator": "HeptaRuntime",
+  "resource_request": {
+    "accelerator": "cpu",
+    "provider_timeout_seconds": 60
+  },
+  "original_plan_job_id": "1a2ce22c256-13a23-5f86",
+  "recovered_original_execution_job_id": "1a2ce23360e-13a23-5f95",
+  "recovery_inspection_job_id": "1a2cff30cc5-17916-5fd",
+  "original_execution_identity_reused": true,
+  "substitute_cloud_request_submitted": false,
+  "connector": {
+    "host_inventory_available": true,
+    "orchestrator_authenticated": true,
+    "orchestrator_reachable": true,
+    "orchestrator_health": "healthy"
+  },
+  "frozen_source": {
+    "bytes": 105599,
+    "sha256": "a8f589ab146c540bbcb211bf49f50fd0666917287a724848907931c76dc8173b",
+    "matches_original_capsule": true,
+    "prior_input_manifest": "CLOUD_INPUT_MANIFEST_V3.json",
+    "prior_input_hash_gate_count": 23,
+    "prior_local_head_count": 17,
+    "current_recovery_did_not_rerun_input_qualification": true
+  },
+  "original_execution_process": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "stdout_complete": true,
+    "stderr_bytes": 0,
+    "cloud_success_implied": false
+  },
+  "router_state": "RECONCILIATION_REQUIRED",
+  "effect_state": {
+    "allocate": "unknown",
+    "recorded_effect_stages": [
+      "allocate"
+    ]
+  },
+  "latest_provisioning_observation": {
+    "error_code": "PROVISIONING_REQUEST_NOT_FOUND",
+    "failure_diagnostic": {
+      "kind": "BootstrapError",
+      "schema": "hepta.colab.reconcile-failure.v1",
+      "secondary": [],
+      "stage": "record_validation"
+    }
+  },
+  "first_provisioning_observation_failure": {
+    "error_code": "BOOTSTRAP_OPERATION_FAILED",
+    "failure_diagnostic": {
+      "kind": "other_exception",
+      "schema": "hepta.colab.reconcile-failure.v1",
+      "secondary": [],
+      "stage": "backend_construction"
+    }
+  },
+  "original_history": [
+    {
+      "at": "2026-12-31T22:05:30.650343+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-31T22:05:44.434497+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T22:05:49.922752+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T22:06:12.819991+00:00",
+      "error_code": "BOOTSTRAP_OPERATION_FAILED",
+      "event": "effect_response_unconfirmed",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-31T22:06:12.826079+00:00",
+      "error_code": "BOOTSTRAP_OPERATION_FAILED",
+      "event": "execution_needs_observation"
+    },
+    {
+      "at": "2026-12-31T22:06:22.539483+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2027-01-01T06:32:28.777781+00:00",
+      "event": "observed_original_binding"
+    }
+  ],
+  "cloud_allocation": "unknown",
+  "cloud_scientific_execution": "unconfirmed",
+  "adapter_job_id_confirmed": false,
+  "artifacts_collected": false,
+  "local_heads_loaded_on_colab": "unconfirmed",
+  "fresh_head_bytes_compared_on_colab": "unconfirmed",
+  "resource_release": "unknown",
+  "resource_release_attempted_in_recovery": false,
+  "cloud_qualification_status": "blocked_reconciliation_required",
+  "blocker": "The original provisioning request record was not found during reconciliation. An allocation effect remains unknown; neither an owned runtime nor a cloud result is established.",
+  "permitted_next_steps": [
+    "Restore or reconcile the original provisioning journal and binding using the original request identity.",
+    "If original task ownership and completion become verifiable, collect the original RESULT.json, portability.json, heads.tar.gz and execution_manifest.json, verify source and head hashes, and reconcile release of only that owned resource.",
+    "Keep the prior cloud qualification blocked until its scientific artifacts and release evidence are confirmed."
+  ],
+  "ownership_rule": "Current unbound runtimes are retained; no session is released or adopted based only on an account match."
+}

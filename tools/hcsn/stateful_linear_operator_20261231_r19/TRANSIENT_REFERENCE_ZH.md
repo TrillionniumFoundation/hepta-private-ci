@@ -81,6 +81,16 @@ python3 -B tools/hcsn/stateful_linear_operator_20261231_r19/qualify_transient.py
 
 v4 对不能表示的临界年龄明确报错，保留尚未退出的物理语义；数值模型准入要求 D/s 不低于最小正规 binary64 数，拒绝当前实现尚未支持的 subnormal 系数。没有把它们截成合法状态，也未把原解析模型改成随机不应期。概率 CDF 在 1 附近仍有 8e−16 的范围容差及 min(1,result) 修正，不能将“未做整分布归一化”误读成完全没有局部浮点范围修正。
 
-原参数与精度阈值保持不变，新增两条拒绝回归；[v4 完整结果](transient_results/local_review_v4.json)726 项通过。当前固定面板实测仍不构成全域误差界。v3 已提交身份与已派发 Colab 结果继续按 v3 保存；v4 的跨环境资格另行记录。
+原参数与精度阈值保持不变，新增两条拒绝回归；[v4 完整结果](transient_results/local_review_v4.json)726 项通过。当前固定面板实测仍不构成全域误差界。v3 与 v4 的跨环境资格分别保存，原版本的执行身份和失败发现保持可追溯。
 
 [v4 独立复验](independent_review/fix_v4/REVIEW_ZH.md)的 20 项检查全部通过：两条原失败被拒绝，可表示的相邻年龄仍保质量并能正确续接至释放；最小正规扩散系数附近 10 项 CDF 与 100 位参照的最大差为 7.33e−17。它不扩大为整个正规数参数域的误差保证。
+
+## HeptaRuntime Colab 实际回收
+
+两个冻结版本各通过一次 Colab CPU 执行。v3 的 [724 项结果](transient_results/colab_v3/results.json)及[执行回执](transient_results/colab_v3/RECEIPT.json)保留原候选；v4 的 [726 项结果](transient_results/colab_v4/results.json)及[执行回执](transient_results/colab_v4/RECEIPT.json)对应当前修复后的源码。
+
+v4 使用 Python 3.13.18、NumPy 2.4.6、SciPy 1.16.3、mpmath 1.3.0，科学墙钟为 1.489033230 秒，CPU 为 1.469087732 秒。原 724 项检查记录与 v3 云端逐项相等，新增两条拒绝回归通过；18 个检查组的最大误差与本地 v4 一致。五份输入执行前后哈希不变，全部六份原始输出均完成整文件核对，两个 stderr 为空。这些时间是本次执行记录，不是实现间性能比较。
+
+两次请求均到达 `COLLECTED`，provider 为 `succeeded`，各自原 provision key 所属的 runtime/kernel 释放确认为 `confirmed`。每个目录保存实际 capsule 的五份冻结输入，供该次执行独立复验；相同 Git blob 由 Git 共用存储。它们不改变任意先验旧云请求的独立 reconciliation 状态。
+
+确定不应期的有限相位近似另见 [误差定理与反例](refractory_phase_reference/THEORY_ZH.md)：平滑读出的弱误差界与释放时刻的指示读出必须分别验收。该相位参考未替换本模块的确定不应期实现。

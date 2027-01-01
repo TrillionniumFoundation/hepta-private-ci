@@ -56,3 +56,23 @@ The controls include 20,090 valid positive-division cases, 10,000 add/multiply
 cases, 1,000 independent array-forward cases, invalid probability contracts,
 zero evidence and a minimum-subnormal evidence case. They are sampled numerical
 checks, not a proof of compiler refinement or whole-language correctness.
+
+## Repaired source and fresh confirmation
+
+The v2 boundary fix is commit `f260bb7b21e73ebe8f8fcdaccee36bab257ea010`.
+Its model SHA-256 is
+`ae7d31f0a71ad8734af39e203930b322a46202cba63d5969a0d4e8aba5e0facd`.
+`boundary_v2_RESULTS.json` and the actual test log record 13 passing tests.
+The weight identity is unchanged because the repair changes input validation
+and clock semantics, not the stored generator or emission parameters.
+
+`confirmation_v2_run.tar.gz` preserves all original artifacts for 6,000 fresh
+episodes, with both Python and HIA outputs. Its SHA-256 is
+`0b98c690b6a8abe2e892954dde4d40fb1e5e298d9e1c298be5ef29cfc6542547`.
+The maximum HIA discrepancy was `3.4416913763379853e-15`; the run made 3,021,018
+native entrypoint calls and took 142.242675272 seconds including every baseline.
+
+Seeds 2027011101, 2027011102 and 2027011103 were declared before generating this
+new panel. The runner's only task-design change is explicit `seed_offset=1000`.
+The old and new panels contain 12,000 distinct episodes in total. Parameter
+artifacts, all scores and intervals remain visible regardless of outcome.
