@@ -431,4 +431,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_SUPPORT_NORMALIZE").is_some() {
         link_native("knowledge_support_normalize");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_PROJECTION_DIGEST").is_some() {
+        link_native("memory_projection_digest");
+    }
 }
