@@ -1,0 +1,176 @@
+{
+  "schema": "RECTANGULAR_TV_GAP_ORDINARY_PLAN_V1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "entry": {
+    "path": "tests/test_rectangular_gap.py",
+    "module": "test_rectangular_gap",
+    "class": "RectangularGapTests",
+    "runner": "stdlib unittest; no new runner"
+  },
+  "import_roots": [
+    "science_repo",
+    "basis/rectangular_tv_joint_bounded_source_v1/science_repo",
+    "basis/approximate_inner_gap_source_v1/science_repo"
+  ],
+  "scope": "Only new composition tests. Do not automatically discover or rerun inherited parent tests or qualification.",
+  "ordinary_methods": 11,
+  "new_evaluate_calls": 11,
+  "planned_returns": 3,
+  "planned_failures": 8,
+  "cases": [
+    {
+      "method": "test_all_paid_zero_is_retained",
+      "outcome": "RETURN",
+      "gap_k": 2,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 1,
+      "gap_returns": 1
+    },
+    {
+      "method": "test_sparse_paid_face_keeps_fee_and_truncated_domain",
+      "outcome": "RETURN",
+      "gap_k": 2,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 1,
+      "gap_returns": 1
+    },
+    {
+      "method": "test_single_paid_coordinate_keeps_nonzero_inner_error",
+      "outcome": "RETURN",
+      "gap_k": 1,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 1,
+      "gap_returns": 1
+    },
+    {
+      "method": "test_paid_zero_cannot_be_removed_to_satisfy_epsilon",
+      "outcome": "PAID_FACE_EPSILON",
+      "gap_k": 0,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 0,
+      "gap_returns": 0
+    },
+    {
+      "method": "test_wide_ascii_label_is_not_silently_normalized",
+      "outcome": "GAP_MODEL_LABEL",
+      "gap_k": 0,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 0,
+      "gap_returns": 0
+    },
+    {
+      "method": "test_original_scope_failure_is_preserved",
+      "outcome": "WIDE_SCOPE_MISMATCH",
+      "gap_k": 0,
+      "bound_attempts": 1,
+      "bound_returns": 0,
+      "gap_attempts": 0,
+      "gap_returns": 0
+    },
+    {
+      "method": "test_shared_budget_refuses_before_constructing_gap_work",
+      "outcome": "BudgetStop",
+      "gap_k": 0,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 0,
+      "gap_returns": 0
+    },
+    {
+      "method": "test_gap_final_hook_preserves_local_provisional",
+      "outcome": "RuntimeError:gap final hook",
+      "gap_k": 2,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 1,
+      "gap_returns": 0
+    },
+    {
+      "method": "test_outer_check_after_local_return_preserves_complete_result",
+      "outcome": "RuntimeError:outer after gap",
+      "gap_k": 2,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 1,
+      "gap_returns": 1
+    },
+    {
+      "method": "test_combined_final_checkpoint_preserves_provisional",
+      "outcome": "RuntimeError:combined final",
+      "gap_k": 2,
+      "bound_attempts": 1,
+      "bound_returns": 1,
+      "gap_attempts": 1,
+      "gap_returns": 1
+    },
+    {
+      "method": "test_bool_epsilon_rejects_before_bound",
+      "outcome": "GAP_EPSILON_TYPE",
+      "gap_k": 0,
+      "bound_attempts": 0,
+      "bound_returns": 0,
+      "gap_attempts": 0,
+      "gap_returns": 0
+    }
+  ],
+  "planned_totals": {
+    "bound_attempts": 10,
+    "bound_returns": 9,
+    "fixed_P0_attempts": 10,
+    "fixed_P0_returns": 9,
+    "leaf_calls": 18,
+    "fixed_backups": 9,
+    "lower_backups": 9,
+    "TV_extrema": 9,
+    "row_enclose": 18,
+    "inverse": 18,
+    "phi": 27,
+    "moments": 36,
+    "gap_public_attempts": 6,
+    "gap_public_returns": 5,
+    "gap_outer_returns": 4,
+    "gap_completed_steps": 293,
+    "gap_checkpoint_attempts": 598,
+    "gap_checkpoint_completed": 597,
+    "gap_hook_attempts": 598,
+    "gap_hook_completed": 597
+  },
+  "work_contract": {
+    "per_evaluate_outer_limit": 100000000,
+    "ordinary_class_shared_absolute_seconds": 300,
+    "original_GapWork_cap_seconds": 5,
+    "original_GapWork_operation_limit": 128,
+    "gap_outer_reservation": 128,
+    "adapter_additional_units_formula": "640+7*full_K+16*paid_K",
+    "adapter_additional_units_max": 732,
+    "adapter_upper_bound": 1024,
+    "by_kind": "original shared Work; local Gap exact counters separate",
+    "actual_host_cost": null
+  },
+  "failure_sites": {
+    "gap_final_hook": "After original compute_gap stores provisional, before its final checkpoint completes; hook throws once while status ENTERED.",
+    "outer_after_gap": "After original Gap RETURNED and capture completed, before outer.atomic final check succeeds.",
+    "combined_final": "After composite provisional is assigned, before original Trace.step post-check returns."
+  },
+  "no_extra_calls": {
+    "reference": 0,
+    "finite_difference": 0,
+    "training": 0,
+    "model": 0,
+    "provider": 0,
+    "old_Gap22_qualification": 0,
+    "old_bound_nine_tests": 0
+  },
+  "actual": {
+    "candidate_calls": 0,
+    "tests": 0,
+    "imports": 0,
+    "AST": 0
+  },
+  "retained_scope": "No custom file writer. Caller-owned Progress keeps bound/source/P0/uncertainty/Gap input+work+provisional and original primary/tb."
+}

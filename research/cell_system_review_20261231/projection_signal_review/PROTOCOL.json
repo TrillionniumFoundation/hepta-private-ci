@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.cell-projection-signal.protocol.v1",
+  "source_git_blob": "f2bd2fd831837cd9f9290d03f2189f3deb837753",
+  "source_ref": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
+  "source_inputs": [
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+      "git_blob": "37b9c009748f3d0d766120fdf8cbd754dc4acde5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+      "git_blob": "5d239066eeda1727b42aad6e16896346dd39e1e0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+      "git_blob": "fad9c8ee12811a0ec3578ebfa8d31c2da39e8d3c"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+      "git_blob": "3a78be1eec9406d2fb6735a69557fc262c68e5b9"
+    }
+  ],
+  "cases": [
+    "unequal_widths",
+    "rounded_error_means",
+    "rounded_active_fractions",
+    "nonidentifiable_from_signal_only",
+    "q61_projection_and_low_bits"
+  ],
+  "maximum_dimension": 256,
+  "maximum_cases": 5,
+  "expected_checks": 14,
+  "reference_integer_kind": "BigInt",
+  "execution_environment": "functions.exec V8, separate from the offline local executor and disconnected HeptaRuntime",
+  "no_rust_hia_provider_or_owner_execution": true,
+  "failure_policy": "Preserve source, protocol and first result; do not replace a failed run with a relabelled success"
+}

@@ -302,3 +302,200 @@ Markov、高hazard相对原fast分别−4.6875、−3.90625个百分点，旧门
 
 新 external samples/provider/native/训练/owner 写入/签名均为 0。没有据此声明实际状态迁移、物理 action clock、完整成本或 RSI 资格。五份依赖、一次原终态、协议与原件可由[交付清单](../hcsn_binary_stopping_field_20261231/rebase_qualification/DELIVERY_MANIFEST.json)复核；独立 N+1 静审的 0 执行口径不与本次新实验混淆。
 
+## 22. Temporal 投影与信号的精确整数见证
+
+固定原源码 7600a0b；参考源码 blob f2bd2fd831837cd9f9290d03f2189f3deb837753、冻结协议 blob b6a967bab0a44cf560dd9322fca346abbf4815e0。2026-12-31 22:37:15 UTC 的唯一 functions.exec V8 BigInt 执行，5 组见证、14/14 项检查通过，完整结果 blob 67fcadc7ec0f9797ac8bf3162a250aaa20a9c4c8。没有 Rust、HIA、provider 或实际 owner 调用，也没有性能测量。
+
+覆盖非等宽均值的 128 倍差、等宽误差余数、活动比例的 1 ppm 差、完整 child signals 相同而一般父误差不同的强反例，以及 Q61 低位 round-trip 反例。代数证明另给所有合法坐标的投影交换和正确维数加权偏差≤1 的界；有限样例不代替原 lowering 验证。原 activation 足以重算活动比例；原 prediction 必须从同一 receipt 获取，零 prediction Reader 单列。
+
+见[完整证明](projection_signal_review/PROJECTION_SIGNAL_THEORY_ZH.md)、[原结果](projection_signal_review/RESULT.json)及[原 owner 独审](projection_signal_review/ORIGINAL_OWNER_INTERFACE_REVIEW_ZH.md)。原历史 API 的精确 commit 身份不等于最终 shared head，也不等于实际当前使用；没有新 journal writer 或生产聚合通过结论。
+
+## 23. Stage1 全工作区执行与原失败恢复
+
+完整门固定基线 5a39f8609ba5156515c840f826b86f1e5830f970 加 15 份确切 source overlay；190-member 原工作区、原 Cargo.lock/config/justfile。723 executed = 722 passed + 1 failed，另 1 skipped；含 1 次 flaky pass，已包含在 722 中。Neuron 415、WorkerHost 167、Ledger 140 的通过数均来自该原门，不加到此前 410 投影回归上。
+
+原 WorkerHost 集成失败因为需要源码 CLI，保留失败。实际同源码重建完成，二进制 602,238,792 字节、SHA256 76ee09a6f80c078069fd38973154f63f96bcbb2e0608b686b9189fa73b9287f4；随后默认 macOS TMPDIR 的 Unix socket 路径过长两次失败亦保留。缩短该测试的临时目录后，原目标用例 1 pass、167 filtered；nextest summary 0.659 秒，包含增量编译的命令 248.872982125 秒，另行 CLI 重建 511.467810459 秒，不混淆范围。
+
+原 signed-product history 增长测试显式运行：64/256/1,024/4,096 records 的 append/fsync、lookup、cold reopen、exact retry，1 pass/140 filtered/0 retry。nextest summary 41.568 秒，完整命令 55.287655333 秒。Mac RSS/CPU 原字段为 null，未填造。scoped just fix 与 just fmt 均 exit0，全部 15 源字节未变。
+
+这不能合并写成一次全套 723/723 成功。新 Neuron 5、Ledger 4 个用例已实际通过；WorkerHost 新 recovery 测试位于 Linux-only 祖先 cfg，Mac 未执行。后续固定 9e729 Stage2 已启动但终态未读取，保持 launched/unobserved，不重复启动。完整身份与时间/计数口径见 [CHECKPOINT](PHASE4_STAGE1_VALIDATION_CHECKPOINT.json)，原工具回执及中间失败保存在私密执行证据包。
+
+## 24. 独立 Stage10 的实际 Git 发布与待执行 Linux 门
+
+[PR #8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916) head c8ea58d13037de322383c1380ee290b516aa3ade，父 7600a0b，tree e5f0936071305bf9978e5ea8a0a6f36a3c3a514d。九文件 203,321 字节，七个原父文件与 b648 基线相同，补丁预检与全部最终字节读回相符；完整 Git 工作区与原 lock 未变。它独立于未发布的 Stage1–9 接口。
+
+四个新用例沿 cfg(test)+cfg(unix) 的真实祖先模块进入 Linux：原 publication/exact retry、半配置拒绝、provider 替换完整输入拒绝、旧 provider 默认委托与原 source 预算。独立类型/可见性/借用/Bazel 审查见 [Stage10报告](STAGE10_COMPILE_BOUNDARY_REVIEW_ZH.md)，其 Rust 执行数为 0。
+
+原 blocking-ci run 53048257875 于 22:25:58 UTC 创建；22:44:54 UTC 读取仍 queued，conclusion=null，attempt=1。没有重跑或取消队列，没有编造 lint、compile 或测试通过，也没有把 Stage1 的 macOS 结果转移给这个 head。普通 production Cell registry、真实 permit/ACK、effect 与自主改进闭环仍需各自实现和执行门。
+
+## 25. Stage11 独立源码候选的实际发布
+
+[PR #8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918) head 2ae29c0216dc18a16a35a51713df8589b880a835，父 8774b736，tree 273685dfe9678d03dc5d083ff1ba491980de769e。23 文件、235,178 字节（19 源码/Bazel、4 文档）全部从该 head 逐字读回；10 个基线父文件完全相同，10 个最小补丁原实际 git apply 通过。完整 R0 transport 为 406,072 字节，SHA256 508664ebd71b14941e1fbe7d5c0f7e5f777f13a77157e7bd7005b0e25b72cac0，Git blob da90baaf23c72b7e38b132db4fb7fca24e263c6c。
+
+候选保留旧 Reader/input/bridge，新增真实 ordered projection profile、typed encoder/backend/bridge 和原 owner projection 只读核验；没有新持久格式或 writer。两个 include_bytes 源已列 Bazel compile_data。2 portable + 6 Linux 测试均 authored_not_compiled；没有 Rust、Bazel、HIA、模型或科学执行通过。独立源码审查进行中；原 blocking-ci run 53051483555 已创建并 queued。主干尚未合并该实现。
+
+## 26. NDU V5 / Gap 源码和条件数学增量
+
+[独立增量审计](NDU_V5_GAP_SOURCE_REVIEW_ZH.md)固定 8774b736。同一目标的非活跃可行模型仍可给出全局上界，但其同点超梯度支持必须与内层误差 U0−L 合用；省略该项会把零线性 gap 错当稳健最优。现核消费给定的可靠 L/U0/gradient box，返回 DENY_ALL，不计算 NDU 或梯度，也不认证真实模型、校准或成本。
+
+Gap22 的候选22/参考8尚未执行。原 metadata job 的实际成功范围是16旧核字节、13 Python AST及清单；candidate/reference/import/fixture/model/training均0。固定 Cell 与 research_joint_portfolio 源码仍为原 one-hot 决策和 opt-in entropic 研究接口。报告没有重跑其他线程任务，也没有据此关闭普通全局 NDU、物理 effect-clock 或 RSI。
+
+## 27. 有限观察额度头的唯一实际资格
+
+固定7600依赖，新增 finite_observation.py / qualify_finite_observation.py；协议 SHA256 2a463b616a3092dc4d5fef8eb5ca8d9f5f2b41b28b54bc1641c24c66f364ec0c。唯一 Python3.12.16/Linux 原执行 exit0，6,328项全部通过。53原头/536原行、536保存重基，3,119映射行与3,498反事实边；H≤3完整树2,984条，41根查询/21,790策略值，旧标量参照1,244调用；459预期拒绝分为424终止观察和35独立负例。
+
+RESULT 526,100字节，SHA256 1081392d74cdd8817a65b96d3eb9fa031d6c2dd390cc397d1d0e5e66bc44da2c。模块入口至RESULT写前17.136601303秒、读回17.150988345秒，非含启动/收据/stdout的端到端时间。显式构造70/60返回、加载595/590、proposal542/541、verify546/536；内部重复构造成本不冒充零。10输入执行前后SHA相同。
+
+全部1,145 manifest成员及manifest自身共1,146文件/3,061,310字节。root在执行器再次离线前独立读取每个原文件，核全部大小、SHA、无额外成员、RESULT收据和全部保存通过项，未重新导入候选或求解。ZIP1,049,963字节，SHA256 5fdcd48d313a4f3d726dea4945bde4831ebb695c6f2d7cd85e758befd2f105e2，完整原件保留。
+
+H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举最大域。保存头重读发生在同一个Python进程，不是OS或Cell冷恢复。原8态三步基线按posterior+h精确映射到新10行，另2行是反事实末层，V3=413/512保持相等。正负两次后k=0但h=1、已付1/32，重基不能重置；超过新输入64bit的派生posterior明确拒绝。真实owner当前性、实际额度账、物理时钟、HIA/native、训练和生产采用均未由本实验取得。
+
+完整源码、协议、结果、原件与一般归纳见[结果报告](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)和[理论/owner合同](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)。
+
+
+## 28. 有限额度完整远端回读
+
+固定提交 d6c847e9944d7302d9ac47209a0a94bbf05a760e 的20件交付全部挂入main并读回。ROOT核对19件UTF-8全文与各自Git blob；原执行者按固定提交路径以base64读取1,049,963字节ZIP，与保留的原ZIP逐字节及规范base64完全相同，SHA256为5fdcd48d313a4f3d726dea4945bde4831ebb695c6f2d7cd85e758befd2f105e2，非LFS。[原始读回记录](../hcsn_binary_stopping_field_20261231/finite_observation_qualification/PUBLISHED_ZIP_READBACK.json)不新增模型或oracle调用。
+
+## 29. Stage11 R0独立静态审查及原CI等待状态
+
+输入transport为406,072字节、SHA256 508664ebd71b14941e1fbe7d5c0f7e5f777f13a77157e7bd7005b0e25b72cac0，base b648eab6a6f50d3cd557733480c1595c17cb6bdb。23候选Git对象全部逐字相同；逐读三生产模块、十父补丁、测试辅助与八测试。固定Neuron库141个直接Rust文件、1,470,284字符的构造符号扫描无获取错误。该扫描不是141文件全面语义证明。
+
+审查确认原validated初始化、generic getter、私有模块内pub(crate)类型推断、跨await借用结构、原Unix FinalUse与queue/pending恢复、Bazel compile_data及测试模块链。无必改发现；真实rustfmt仍需处理格式。两portable与六Linux-only测试已经写入，Rust/Bazel/新测试执行均0，详情和固定来源见[独审](STAGE11_R0_INDEPENDENT_REVIEW_ZH.md)及[coverage](STAGE11_R0_INDEPENDENT_REVIEW_COVERAGE.json)。
+
+原PR8916/head c8ea58d13037de322383c1380ee290b516aa3ade/run53048257875、PR8918/head2ae29c0216dc18a16a35a51713df8589b880a835/run53051483555均返回queued，conclusion=null。各run仅三个初始job，runner_id全部0；标签分别为ubuntu-24.04-arm、ubuntu-latest和ubuntu-24.04。没有实际编译终态、没有取消重跑、没有合并。执行器再次返回502，HeptaRuntime tunnel未连接；原Mac Stage2作业仍为launched-unobserved，未将未知当作失败而重投。
+
+## 30. PRED联合校准只读研究
+
+五份原科学源码与原panel协议身份相符，均未修改或导入。原forecast在观察前、step后取终端readout，未发现新的时点错误。对于cursor>0，下一观察均值等于当前隐态均值乘混合gamma均值，加上(1-rho)乘条件协方差；这是给定模型的代数恒等式。协方差可正确地非零，代数反例没有声称是原实际轨迹或从原初态可达。
+
+原记录缺逐步joint，故只给出可证伪诊断设计，不能确诊现有退化、清零协方差或直接采用候选。原Markov/high-hazard终端门失败、Dense64/renewal后续失败均保留。本次0模型导入、0filter运行、0新样本、0provider。详见[PRED审查](PRED_CALIBRATION_GAP_REVIEW_ZH.md)。
+
+## 31. 同期停止场接口与NDU新增原件
+
+[三profile核对](HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)固定18c4d411，全文核实际parser/loader/solver和依赖。64位loader重新构造并求解，32位和finite-utility重建轨道及已存Bellman行；没有“零成本加载”结论。finite-utility15头与32位13头/448参考系统各自独立，同进程恢复不提升为冷进程或owner采用。本次接口审查科学执行0。
+
+同期主干在b661906f242dd0f88483f1b4da2d0c66c08b370f发布[TV24原件与接受](../ndu_portfolio_continuation_20261229/tv24_actual_v1/README_ZH.md)及[two-moment/TV104普通测试原件](../ndu_portfolio_continuation_20261229/ordinary_two_moment_tv104_actual_v1/README_ZH.md)。ROOT本次全文读两份README、两份实际接受及TV24冻结协议，不声称再次核完其全部归档。
+
+原接受记录：TV24唯一一次24候选调用（10返回、14拒绝）和10独立参考调用，精确CDF资格通过；两套ordinary tests分别8/8通过。原静态API位置计数没有新增动态计量，保持原范围。TV24的global_coupled_row_extrema、natural_calibration、net_natural_utility_improvement仍为null；这些新增有限数学结果没有关闭普通Cell真实NDU消费或系统RSI。原NDU V5 gap报告仍是固定8774b736的历史范围，不把后来TV24成功写成其22+8资格已执行。
+
+## 32. 有限观察的原预算/时钟接线与集成候选
+
+固定d951的[预算/时钟报告](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)核对33个来源并区分全文、关键路径和仅入口定位；0科学、0模型、0native、0provider、0Rust编译/测试。现有AuthBusAuthorityHost已实现额度守恒、精确重试、派发围栏、未知占额、认证结算和重启恢复；Bao真实消费者证明该链可组合。当前未闭合的是已注册观察来源/decoder、原terminal到有效符号、以及同一原owner内的持久化消费，不是重造预算账户。
+
+成功观察h、尝试A、认证费用C、未决P/预留R、绝对D和时钟epoch分别绑定。收费失败也能Completed；Settled计数不能作为成功S。ProgramCell无匹配仍返回Ok并产生checkpoint，activation状态段可非零，不能据此声称前置拒绝。报告中的新成功槽位不变量和十项退出测试均属待接线合同，不算执行。
+
+三个未合并源码候选按各自固定head保留：PR8916 c8ea58d13037de322383c1380ee290b516aa3ade（4测试），PR8918 2ae29c0216dc18a16a35a51713df8589b880a835（2portable+6Linux测试），PR8919 23e8fb29c3aa42a39e4355f886eb11e40f3fb220（6portable测试）。2026-12-31 23:33 UTC各原blocking-ci仍queued：53048257875、53051483555、53054664040。无重派/取消、无Rust或格式门通过声明。新Stage12 R1完成production、测试、4原文件补丁和原语义的独立静审及10件完整读回；未用静审替代编译。
+
+总审计第11节另记录并发18a7c41的NDU V6：旧四模态JointOwner实际事务与新只读family、有号DAG源码分别保留资格。读取并发报告不产生新的模型或native执行。原private运行回执已在Library同一文件第3版保留，75个旧成员逐字不变，加原有限额度执行回执和公开发布/CI观察；未把私有原件推到Git。
+
+## 33. PRED 原失败族R1：已启动，原终态未观察
+
+[R1冻结包](pred_old_panel_diagnostic/R1_DELIVERY_MANIFEST.json)包含8件源码/协议/执行前记录，63424B；加manifest、完整R0/R1源码transport及原启动观察共11件211224B。Root全文读R0三源码/协议及R1最小diff，实际核8件本地bytes/SHA；结构比较确认仅sources/revision/supersedes/revision_changes变化，科学预算、oracle、scoring与原协议一致。R1修复提前禁用bytecode、独立核终端/原baseline元数据、最终回执后复检截止三个边界。
+
+唯一实际调用已启动，初始和第一次同身份轮询为running；随后exec-server断连，45秒恢复超时。**原outer exit、是否实验超时、actual科学调用数、completed_rows和accepted均为null/未知。** 传输错误不是科学失败证据，不补跑、不改预算、不将其计为0科学。后续必须只取原调用的外层终态与原输出。
+
+预注册数据为两个旧失败族512记录/256镜像对/32768观察；原regime actor、原权重、已知律oracle、概率域独立保存态核对、全部数组和成本均固定。CPU180秒/main截止240秒/外层245秒/总输出64MiB保持原值。原STATUS/协议/manifest的0执行字段是启动前冻结快照；当前观察另在[EXECUTION_OBSERVATION_R1.json](pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json)。没有新holdout、candidate训练、HIA资格或生产adoption。
+
+
+## 34. 有限观察 native bridge R1 与原件保管
+
+四件新源固定7f1926f/9ec5ab8/421fe1e/53bf9a6；14件原依赖固定d951。完整头与row(k,h)绑定、Qw·S_h·M逐节点归一化、h0不可观察槽/平局顺序、三组admission workload都有源码与两份独审。字宽证明使用t+r≤3，不把posterior继续当64位输入。
+
+作者实际R0 9/9（test .061s/command .262032160s）、R1 10/10（test .144s/command .389476287s）均为host机械检查，使用构造buffer/receipt和mock未知；新compiler/Core VM/native/provider0。Root逐读源码/R1变更，没有独立重跑。R0六份持久原件SHA相同；R1临时原件重置后缺失，保留已观察摘要，不重造日志。安装与完整请求仍需实际物化；数学一致性不提升为owner当前性或native资格。[完整报告](finite_observation_native_bridge/FINITE_OBSERVATION_NATIVE_BRIDGE_REVIEW_ZH.md)。
+
+## 35. 真实记忆观察与 Bao 派发后错误保留
+
+[Memory报告](MEMORY_RETRIEVAL_OBSERVATION_REVIEW_ZH.md)固定d951，37文件范围见source index，本次科学/Rust/HIA/provider0。已有原CognitiveStore内容重验、dispatch context绑定、native终态、同一control durable capture、独立Observer和ledger correction。缺口为context_query=None、两writer互斥、assignment↔run/Decision显式join和一次capture以外的correction producer。真实内容≠任务真值/IID；同一自适应有限流最多一个未决观察。
+
+[PR8920](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8920) head6a9eb0e3b810037dfa9868760386a1775bd3467d，父1f4b36e，tree e652790c785dfbbba7b44d0b5fcf404321541c9a；7文件逐字读回。三处派发后分支保留receipt/reservation/provider uncertainty，不改权限/费用。3项Unix TLS测试已写；root git apply --check与apply均exit0，三输出逐字相同。独审无必改；Rust/fmt/TLS实际0，draft未合并。
+
+## 36. PRED 原 invocation 恢复只读结果
+
+2026-12-31 23:59:27 UTC原session为unknown_process_id，原output/wrapper/prepared目录不存在。唯一调用曾running，恢复结果不能判定success/failure/timeout或科学调用数。EXECUTION_OBSERVATION_R1保留全部启动字段并追加custody；protocol未改，replacement/retry0。后验consumer缺原outer0与512完整记录不得实证汇总。该缺失与bridge R1 host原件缺失分别记录，不互换资格。
+
+
+## 37. 原保存终端的条件风险源码
+
+[8件作者交付](pred_terminal_conditional_risk/DELIVERY_MANIFEST.json)共50,749B；源87e42e8、协议0adb493，原R1协议119ec91保持不变。作者仅实际Python3.12.16 AST与静态导入/字节回读；consumer imports/executions、模型/过滤器/provider均0。Root全文读505行consumer、理论和全部合同，核原wrapper字段及其原换行AST；没有调用consumer。
+
+0–1、单坐标Brier和KL恒等式成立于冻结参考律，p保留binary64标量、d保留原plus-minus>0；原生成器有限精度不升级为参考律真实性证明。q区间/位宽与镜像对精确算术有界；400/440位KL不是误差区间。缺原outer0、完整23成员ZIP、512记录/七数组、原独立check时拒绝。512/256/6144与60秒CPU/90秒main/4MiB均为未来上限，非已耗成本。无新holdout、标签、因果/总体结论或adoption。
+
+## 38. 共享 retrieval writer 的固定源码设计
+
+设计R0三件全文回读，5个拟改父+7个原依赖已本地重算Git blob共12/12。Root独立读原retrieval sink、process bootstrap全文及config/with_writer/pointer关键块。现有runtime顺序可用，拟改3生产文件；旧两侧互斥保留，只允许已有bootstrap派生原Arc的显式启用。原5tests需迁移，另有8组真实链/SQLite/互斥/身份/精确重试/源漂移/重开/witness失败义务。此设计发布时production候选及测试尚在后续独立实现，无Rust/fmt通过。
+
+原retrieval sink将IndeterminateAfterLedgerCommit的typed receipt转String，上层再折Unavailable；同writer不解决这个消费者事实缺口。后续恢复设计须追原ledger历史入口和原协议，不增旁路owner，不重append/dispatch，不悄改V1 wire。
+
+
+## 39. Retrieval 历史提交与 ACK 的恢复合同
+
+[报告](RETRIEVAL_ACK_RECOVERY_REVIEW_ZH.md)、[24源索引](RETRIEVAL_ACK_RECOVERY_SOURCE_INDEX.json)及[交付manifest](RETRIEVAL_ACK_RECOVERY_MANIFEST.json)固定4a5867e，5关键来源与d951相同。作者3件共46,275B已逐字远端回读；root全文读报告/manifest及原historical_append.rs、retrieval_assignment.rs，并核共享writer候选的原调用结构。此处不把作者24源范围描述为root逐行重审全部24件。
+
+原historical_record经同一backend的索引、frontier与validate_witness_state；historical_receipt仅作纯prepare并要求原IdempotentReplay，不写ledger/witness。拟议retrieval查询先核expected ledger binding、record/episode，再返回完整原RetrievalAssignmentFact、原predecessor和既有HistoricalAppendReceiptV1。poison拒绝，合法落后一条保持LedgerCommittedUnacknowledged；已有A后的B不替换A身份。
+
+现有String错误、成功receipt丢弃，以及core之后wrapper/State/socket失败均仍是实际缺口。原V1持久事件压缩候选身份且未保存原query/limit/上下文正文/完整request-binding；历史查询不补造这些内容、不恢复lease或当前使用权。spawn_blocking的接收future丢失不代表工作已取消，NotObserved不得当作未提交或重试授权。新wire方法需遵守当前外层schema2、严格未知字段和64KiB frame；六组测试义务尚待实现。本片生产修改、Rust测试、模型、provider均0。
+
+## 40. 共享 retrieval writer 的实际源码发布
+
+[PR8921](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8921) head f011f614ad0b60f0bea0e71ac86bfcc0fab27747，父8baf4a9d，tree efa9f3652ee266e3974c2fdc2c11b1cb93cbc6cd；7Rust文件+576/−37，生产+51/−14。迁移5原测试，新增6项真实writer/SQLite/witness/同文件reopen测试。[作者](SHARED_RETRIEVAL_WRITER_IMPLEMENTATION_R0_ZH.md)与[独审](SHARED_RETRIEVAL_WRITER_INDEPENDENT_REVIEW_R0_ZH.md)保留执行前快照。Root后来实际git init/check/apply全exit0，七件bytes/blob/SHA精确，原外层exit0且日志完整；内部0.04620025秒非完整外层成本。Rust/fmt/Clippy仍0、draft未合并。[实际记录](RETRIEVAL_SOURCE_APPLICATION_ACTUAL_R0.json)。
+
+## 41. 原 Stage2 终态已恢复
+
+[报告](STAGE2_ORIGINAL_TERMINAL_RECOVERY_ZH.md)与[原身份/失败清单](STAGE2_ORIGINAL_TERMINAL_RECOVERY.json)：9e729加34overlay，原job exit100；942run=928pass+14fail，7skipped。test命令414.7832624169532秒，其中nextest112.129秒；fmt1.5425019168760628秒、exit0。全部905B/236366B原输出已无缺口读回，原outer无timeout/cancel/retry，失败用例保留TRY1/TRY2。12项test父目录问题与2项旧fallback worker问题分别进入新隔离资格，结果待其原回执；不能继续称原Stage2未知或合成942/942。
+
+## 42. Retrieval 历史只读源码
+
+[PR8922](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8922) head efb0264b69a792a16ed1e86c64c652ae34dbe606，父8baf4a9d，tree2a8a9a5865e47af81930507ad4973daf3c4e2d9c；5Rust文件+318/−0。复用原binding/index/witness和pure prepare，返回完整原fact/predecessor/receipt，不写入、不隐式重开；None为NotObserved、poison拒绝、lag-one保留未ACK。三portable与一Unix测试尚未运行。[独审](LEDGER_RETRIEVAL_HISTORY_INDEPENDENT_REVIEW_R0_ZH.md)无静态阻断；root真实git check/apply均0、五件精确、外层exit0/完整日志；内部0.05110275秒非端到端。Rust/fmt/Clippy仍0、draft未合并；typed carrier、版本化control与当前权限义务仍在。
+
+## 43. 有限成功槽h与尝试槽a的唯一实际资格
+
+[R1完整结果](finite_attempt_reference_r1_results/RESULTS_ZH.md)固定协议253b30adde8e30c63fcca671a5b9d25e8d1557336985a76b50c59996082d93b2；HeptaRuntime Linux/Python3.14.4一次进程，outer exit0，stdout659B/stderr0完整。1800DP、1800joint-history、54完整枚举/18972策略完成；实际11466/26100/206892展开节点。原RESULT466108B/SHA b1be6a177c3972c4b3f2fd139ebc18591dd35523ea520b7786cfbcfb5c20dc70，八段同version取回，五实际源逐字相同，终态后精确FAILURE路径ENOENT。
+
+RESULT前0.801341363秒、出版后0.815738139秒、runtime创建至终态1.342秒分列。R1保持原timer贯穿结果fsync与stdout flush；本次无超时故障注入。冻结源码中科学0为冻结时历史，实际执行另记为1。全部h/a保存态由root在V8做73673项精确字段/代数检查（含形状检查），全部通过；新solver/model/native/physical调用0。完整策略枚举仅三个小状态，H3A4不是全策略穷举。
+
+指定收费失败反例：b1/2、p3/4、c1/5、h=a1，η1/2时Q17/40应停止，错误η1时Q11/20会观察。理论要求已知标签独立η、已解析尝试；未知physical attempt不进入失败分支。真实source/decoder/费用/额度/deadline及HIA/owner采用未由该数学资格成立。
+
+## 44. h/a R1 当前公开视图修正
+
+确认仓库 `private=false, visibility=public`。7 份环境/启动/完整运行时原记录经逐字 SHA256 核对后保存在授权主机的私密 ZIP（34,634 B；SHA256 `693b45eb842d33e99f6c7e54087eba468d77850f2471186af53516d72d29d6cf`）。当前树用 `finite_attempt_reference_r1_results/PUBLIC_RUNTIME_RECEIPT.json` 保留原执行身份、环境二进制哈希、预算、终态、计数、时间和接受条件。未改写 Git 历史；旧对象中的原元数据并未因此消失。Library 上传尚未完成。
+
+数学源码、协议、RESULT、INTENT、STDOUT、STDERR 和 ACCEPTANCE 的对象身份不变。此操作仅修正公开记录，新增数学/Python/HIA/native/生产任务调用均为 0。第 43 节的实际 R1 资格、73,673 项原结果只读核对及其范围均不改变。
+
+
+## 45. C1 共享 writer 与历史查询组合的实际资格
+
+新组合 run `73d66a48-d773-449f-a56b-7b33accf4bcc` 实际 23 项通过、选中失败/跳过均 0，test 与 outer 均 exit 0。nextest 6.128 秒，test 含编译 233.444254 秒，outer 256.493718 秒。444 skipped 属于过滤用例。原 Stage2 checkout 的 10,807 文件库存前后不变；12 个候选源的实际格式化字节与完整 SHA 清单见 [报告](C1_CONTINUATION_ACTUAL_R1_ZH.md) 和 [受测清单](c1_retrieval_actual_r1/TESTED_SOURCE_MANIFEST.json)。
+
+其中 5 个仅格式变化的精确源已推 PR 8921 的 `d0f4fb91eb6539645f9f42ba000ce602146c59da`。Ledger 两处保留原 current_read overlay，因此该成绩限定于组合工作区，不能转给干净 PR、当前 main 全仓、Linux 或新的 typed carrier。原 scoped lint 后续在 cache preflight 停止，fix/fmt/test 都为 0。
+
+## 46. C1 两项 CLI PASS 与原收集器 outer 1
+
+新原 worker 构建 exit 0、314.768995 秒；两项原 Agentd CLI 消费测试各 PASS 一次、test exit 0。nextest run `7048c7b1-ce38-4012-b0e8-2d290d91d5b9`，选中 skip 0，314 项未选中。原 wrapper 因查错 JUnit 位置 exit 1；后续只读恢复原 JUnit、47 源核验和 worker hash，没有重建或重跑。根已从 93 成员原始 ZIP 直接核原 RESULT、JUnit 与恢复记录。[公开摘要](c1_cli_recovery_r1/PUBLIC_CLI_RECOVERY_R1.json) 与 [恢复投影](c1_cli_recovery_r1/POST_RUN_RECONCILIATION_PUBLIC_R1.json) 保留不同退出状态。
+
+## 47. 原失败、后续未执行与证据保管
+
+五处 canonical parent 修复后的 12 项实际资格仍是 11 pass、1 fail，失败为 control socket 的 SUN_LEN。第六个短 socket fixture 候选的另一次尝试仅完成原源 guard/copy，因 cache 不存在在测试前停止，fmt/test 0。先前 shared-writer target 也在 scoped lint 准备时不存在；原因未确定。后续采用新身份和实际可用环境，原失败/未执行记录不改写。
+
+Library V5 已实际保存 336 成员、3,177,426 B，SHA256 `f81cad6488e9fec6712e664ec3d4dfea830cc1f7807844271918aad86c0153f0`，原 V4 全部 102 成员逐字保留。封包/根读取 JUnit 是证据核对，新增科学或测试执行数为 0。原始环境路径仅保存在私密证据；公开 Git 当前视图保留必要执行摘要，旧历史没有改写。
+
+
+## 48. macOS 短 socket 单例的实际修复资格
+
+独立 R3 使用六份已冻结 fixture 和空构建目录，`just fmt` exit 0 且无源码更改，指定 objective_input_replay 用例实际 1 PASS，选中失败/跳过 0，315 项未选中。nextest 0.815 秒，含新构建的 test 482.739376 秒，wrapper 493.537325 秒；test/原 runtime outer 均 exit 0。根直接读取原 JUnit、test receipt 与外层状态，六源 SHA 全部匹配，原源库存未变。原 12 项的 11/1 和 preflight 0 测试不改写；见 [详细报告](C1_SOCKET_FIX_ACTUAL_R3_ZH.md)。
+
+## 49. 发布目录树纠正
+
+`f7700ef7` 报告发布时漏传基础树，目录仅含 8 份报告。`997da698` 已恢复发布前完整树并保留该 8 份更新，未 force/未改写历史。逐层 Git 对象比对覆盖 384 个未改目录项或子树，差异恰为预期 8 文件。其余源码与原完整父版本完全同对象。详见 [恢复记录](PUBLICATION_TREE_RECOVERY_ZH.md)。恢复没有重新运行科学或测试任务。
+
+## 50. 多代 RSI 采用判据的精确算术参考
+
+见 `rsi_acceptance_r0/`。条件独立的新确认单位、预先固定 n/K/δ/成本尺度下，分配 α/[t(t+1)K]，使用有理数 log 上界和正 gap 检查。原一次46项合成算术检查全PASS，child/outer0，参考内部0.237658s、runner0.432715s，源码前后不变；独立审查仅静读。真实Agent任务、HIA、采用均0。旧holdout不可恢复独立，owner轮次/α/单位身份持久化和完整有限位宽ABI尚未闭合。
+
+## 51. HIA 桥接 R2 的实际步数阻断
+
+原唯一 `1a2cef85a16-13a23-6215`：service1、compiler emissions2、CoreVM reference process1/case1，10000001步触发10M上限，正常case0/native0/owner未获取。reference确定终止9.383853094s、wrapper失败19.354855492s、outer1且输出完整。104成员原件逐103个hash核验，失败及不完整全成本保持。固定4959的公开context无steps参数；source-only接口审查不是新运行资格。见 `finite_native_bridge/NATIVE_R2_RESULT_ZH.md`。
+
+## 52. 原 scoped lint 范围失败后的独立格式化收尾
+
+fresh R1原 `1a2cefe2a4f-13a23-6238`：fix0，285.561519s；因两处等价poison写法位于12候选外，wrapper1/292.052783s，未fmt。逐段审查后新format-only `1a2cf0ccec1-13a23-62bb`：fmt0/3.305691s、outer0/12.409894s，13最终源与冻结输入完全相同；原12受测候选、原10807库存及旧失败receipt不变。根直接读两job终态并比对13完整源码。仅额外两处等价代码修改被本次main采用；新测试/fix/科学/provider均0。旧23成绩仍为Stage1组合资格，clean-main闭包与新增R1的14测试另行验证。详见 `c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md`。

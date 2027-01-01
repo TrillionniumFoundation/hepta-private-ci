@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.finite-observation-native-pre-execution-plan.v1",
+  "revision": "R1",
+  "status": "pending_restore_of_prepared_checkout_actual_installation_and_materialized_request_protocol",
+  "base_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+  "source_manifest": "SOURCE_MANIFEST_R1.json",
+  "native_profile": {
+    "prior": [
+      1,
+      2
+    ],
+    "emission_correct": [
+      3,
+      4
+    ],
+    "observation_cost": [
+      1,
+      64
+    ],
+    "horizon": 3,
+    "row_index": 9,
+    "net_index": 0,
+    "remaining": 3,
+    "operation": "query",
+    "expected_tree_nodes": 15,
+    "expected_distinct_head_rows": 10,
+    "phase": "ordinary",
+    "prune": false,
+    "hazard": [
+      0,
+      1
+    ],
+    "discount": [
+      1,
+      1
+    ]
+  },
+  "source_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "HIA_source": {
+    "path": "tools/hcsn/integer_mass_bellman_native_20261231/integer_mass_bellman.hepta",
+    "git_blob": "43fe377bd3186fe78544efccf0f990fd9d6d1b9a",
+    "bytes": 131102,
+    "sha256": "50ed655ca6abc5a821bc1ac5014cb98d654600b37f5d007f66d156e384e24390"
+  },
+  "expected_image": {
+    "bytes": 145824,
+    "sha256": "9738afa1be18a752b607bf0dada64535f29b7e2518d65ac01f7e4642ee6c61d6",
+    "format": "ELF64 little-endian x86_64 shared object"
+  },
+  "expected_installation": {
+    "backend_sha256": "5446ab62b956d27670654321afffeedb9d973990ec44dc1453ab16be7b40728c",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "worker_sha256": "a3745b9c1d5814fe0b4511d46a3390560c9a42a7e7fb98d1fcdd8d510240a7cc"
+  },
+  "expected_pinned_client_sha256": "6c3cc066fec04a9a70963c0c974c14a81af73a5dc3a21ae295cfd9dbaab05dbd",
+  "observed_runtime": {
+    "host_machine": "x86_64",
+    "host_libc": "glibc 2.41",
+    "candidate_python": "3.14.10",
+    "candidate_python_binary_sha256": "adc2a3862d2ba4bf36d34b764b5d0e29eb7c0ad54ebaa397054f853e28586084",
+    "old_qualification_python": "3.14.4",
+    "same_python_version_as_old": false,
+    "image_loaded_or_executed": false
+  },
+  "planned_calls": {
+    "maximum_build_attempts": 1,
+    "admission_native": 6,
+    "owned_native": 1,
+    "total_native_maximum": 7,
+    "additional_Core_VM": "Record actual build ledger separately; do not count as native or assume zero.",
+    "scientific_panel_replays": 0,
+    "automatic_retry": false
+  },
+  "original_adapter_budget": {
+    "max_candidates": 1,
+    "max_total_wall_ms": 600000,
+    "max_native_wall_ms": 5000,
+    "scope": "Unmodified original session.freeze budget, not a claimed whole-process elapsed-time guarantee."
+  },
+  "ordered_preconditions": [
+    "Reconcile environment and re-read retained existing source/host evidence; never replay an UNKNOWN old job.",
+    "Verify four new source bytes, fixed references, clean Hepta pin, local architecture and actual installation identities.",
+    "Use original FiniteObservationField to construct the complete frozen head; bind original initial row 9 and coordinates (0,3).",
+    "Materialize admission_workload(request), config/query/before, head and freeze_protocol(request) before service construction.",
+    "Retain complete bytes, hashes and actual one-run protocol identity; send exact preparation identity for parent review before invocation.",
+    "Start a fresh process with no preloaded Hepta, use exact frozen admission_workload(request)['cases'], create one new original adapter workdir.",
+    "After original six-call admission, invoke_once once under the same protocol; compare all 15 nodes and preserve original policy ranks.",
+    "Always retain actual constructor/owned failure, return buffers and closure evidence. UNKNOWN fences the same identity and is not replayed."
+  ],
+  "materialized_request_protocol": null,
+  "actual_counts": {
+    "HIA_service_instances": 0,
+    "HIA_compiler_calls": 0,
+    "Core_VM_calls": 0,
+    "admission_native_calls": 0,
+    "owned_native_calls": 0,
+    "provider_requests": 0
+  },
+  "closure_required": {
+    "owner_state": "closed",
+    "active": [],
+    "blocked": [],
+    "released": [
+      "kernel"
+    ],
+    "service_closed": true,
+    "journal_closed": true,
+    "evidence": "Actual receipts only; presently pending."
+  },
+  "claims_excluded": [
+    "general H64 native qualification",
+    "full native ABI proof",
+    "real observation origin",
+    "Cell/Agentd current owner",
+    "effect permission",
+    "cost settlement",
+    "physical deadline",
+    "production adoption",
+    "same-objective task improvement"
+  ],
+  "privacy": "Public repository gets source and sanitized evidence. Raw service/account/job locations remain private.",
+  "readiness_custody": {
+    "prepared_checkout_and_image_copy": "Previously observed and verified; the owned temporary directory is now missing after environment reset.",
+    "recovery": "Restore exact original source/image identities before preflight. Do not replay prior UNKNOWN jobs.",
+    "native_runs_started": 0
+  }
+}

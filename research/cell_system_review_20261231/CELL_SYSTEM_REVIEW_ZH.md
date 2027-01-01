@@ -1,6 +1,6 @@
 # Hepta Cell 系统：架构、研究进度与实际推进
 
-日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；本轮功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
+日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；早期功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`；后续实际推进与当前判断见第11、12节。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
 
 ## 1. 三个核心问题
 
@@ -196,3 +196,68 @@ Fraction检查器含120个带符号矩形矩阵的顶点枚举、消息/版本/r
 ## Agentd历史来源接线的进一步定位
 
 [PHASE4_AGENTD_OWNER_BINDING_ZH.md](PHASE4_AGENTD_OWNER_BINDING_ZH.md)与[25源索引](PHASE4_SOURCE_INDEX.json)把下一次实现缩到三条真实依赖：原Cell commit与Decision/action的耐久关系；同一个LedgerWriter的owner-native V2 admission；实际Artifact/CURRENT重新核验后接CellSparseHistory resolver。整个journal的当前shared head不能代替原动作commit frame。这里是构造链审计，尚无新Phase4生产实现。
+
+## 11. 后续实际推进与当前研究判断
+
+本节接续上述早期审计，固定本轮公开研究进展至d9510860b5238cfa7aab6b9f272104bfba8c4d4d，并读取并发主线18a7c41fbc8c458d65207d6d99a5349baed80a10的V6增量；源候选另以各PR固定head为准。早期固定版本的SOURCE_ONLY、失败和UNKNOWN记录保留，其后实际执行由独立回执补充。
+
+### 11.1 已新增的能力与结果
+
+| 工作 | 后续已完成的具体范围 | 当前边界 |
+| --- | --- | --- |
+| 任意先验停止 | 64位精确构造140头，6581检查；同目标7先验独立比较57检查 | 已知静态IID二元观察律，未证明一般真实任务校准 |
+| 精确条件重基 | 16原头、121原行、2357检查；精确核Q/V/成功率/期望步数和可达边 | 数学当前行不认证原owner当前性；任务身份变化不继承权限 |
+| 有限剩余观察数 | 首次实际CPU执行6328检查、53头、536行；全部536重基保留剩余h；原三步值413/512不变 | 观察次数、尝试次数、金钱、时钟不能混用；原源码尚无新HIA资格 |
+| 原Temporal状态/信号 | Q61投影交换条件与原prediction必要性；冻结V8 BigInt参考5组、14检查 | V8不是Rust/HIA；Q24标量聚合不等于父策略或任务等价 |
+| Objective真实输入 | [PR8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)把原AuthBus/RunStart完整输入交给provider并核返回值 | 4测试已写；原blocking-ci排队，未编译或合并 |
+| typed Reader与split | [PR8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918)绑定global head、ordered projection、原genesis和真实scalar backend | 2portable+6Linux测试已写；静审完成，原CI排队 |
+| 完整current cut | [PR8919](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8919)复用原journal，配对全部当前receipt/checkpoint，先合原量再除一次 | 6portable测试已写；R0缺Ordering已修，R1未编译，当前切面不等同轮次/权限 |
+
+有限额度20件交付已在d6c847e完整回读：19UTF-8文件与原文相等，原ZIP 1049963字节逐字节相等。536原状态不能与检查数混计独立任务样本。完整证明、计数、失败拒绝、原始结果和资源口径见[有限额度资格](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)及[VALIDATION](VALIDATION.md)第27–31节。
+
+原R8/R9/R10后来已取得实际字段执行，不能继续按早期d4ab74e的0执行状态描述整个路线。R8完整原件、R9/R10保存字段及原Regime/CTMC归档已另行核验；这类核验没有重复原求解或原生运行。原三crate410回归、后续完整workspace Stage1的722/723及单项修复通过、已恢复终态的Stage2，各有不同源码/平台/范围，不合并成全树全绿。
+
+### 11.2 统一stem应当统一什么
+
+目前最有价值的统一对象是可替换计算合同：原始输入与端口、完整持久状态、参数代次、时钟、输出含义、历史与来源、真实费用，以及受控学习/迁移。至少保留连续/事件态、有限精确控制态、精确事实/检索态三种状态语义；它们不是已经全部实现为相同CellKernel的三种现成产品。
+
+重新读取当前ProgramCell实际源码确认其有界离散合同：state_width≤32、event_width≤16、rule_count≤128、output_width≤32，输入事件严格one-hot，按第一匹配规则更新状态。没有规则匹配时保留状态并给零输出。它能提供有限精确规则计算，不能仅靠这组矩阵证明观测前的真实额度预留、外部effect或通用语言能力。[固定ProgramCell](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d9510860b5238cfa7aab6b9f272104bfba8c4d4d/codex-rs/hepta-neuron/src/program_cell.rs)
+
+同理，HCSN的first-passage/reset、belief和连续场适合具体动态子问题；任意先验、终端效用和观察预算的成功说明控制表达力在增加，不说明一个机制已经替代全部感知、事实记忆、语义建模和学习。七族/十一角色/十七绑定继续保留，实例数和可训练自由度由真实任务收益及成本决定。
+
+### 11.3 当前最关键的科学断点
+
+[PRED联合校准审查](PRED_CALIBRATION_GAP_REVIEW_ZH.md)发现原模型已经区分下一观察预测与当前隐态判断。原概率模型中两种读出相差可靠性/持续性与隐态的联合项；观察NLL改善不单独推出终端分类改善。完整panel缺逐步joint，不能从末端结果直接确诊退化机制。下一项应保存原联合态和两种目标评分，以已知律oracle作诊断，再用另一次冻结候选和独立未来任务作采用判断。
+
+继续保留原Markov/high-hazard门失败、Dense64与renewal后续失败、自然视频上MLP强基线、REG96未过原16路/4秒门。有限数学任务的Bellman最优值已经被精确求解时，更换符号或改写FBSDE不会提高同任务、同信息、同预算下的最优值；需要改进的是任务模型/表示、校准、原生成本或真实行动连接。
+
+[NDU V5审查](NDU_V5_GAP_SOURCE_REVIEW_ZH.md)要求保留内层误差U0−L；同期TV24精确CDF和two-moment/TV104有限测试已有自己的实际结果，但自然校准、耦合全局极值与净真实收益仍未由它们证明。并发主线[V6增量](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/18a7c41fbc8c458d65207d6d99a5349baed80a10/research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md)进一步记录固定联合律有号DAG源码、只读首步续行family接口与既有FourModal/JointOwner真实执行证据；DAG与新family仍是SOURCE_ONLY，旧四模态实际运行不能被重标为新目标的自然收益。普通Cell选择路径不能因为研究目录有NDU求解器就被描述成已经采用该全局目标。
+
+V6的仿射CTMC资源时钟推论允许把连续反馈Hamiltonian归约到完整顶点目录；固定整槽动作的exp(dQ)不保持这项仿射性，不能据此删掉内部资源动作。对cell circuit，是否可以只选一个活跃子核，取决于真实生成元、持有时间、切换成本和共同噪声；最终输出组合的二次协方差模型另行处理。本段读取的是固定推论及原审计记录，没有重新执行其原科学任务。
+
+### 11.4 HIA与原owner之间的开发边界
+
+[停止场profile核对](HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)表明64位载荷加载会重求解，32位和有限效用加载会重建轨道并核Bellman行；这些成本必须在部署账中。三种wire/source/runtime不互通，源派生也不继承资格。
+
+新增native工作应复用已经发表的真实HIA源、ABI和输入域，逐项比较新头的Q、停止优先规则、观察mask、状态和拒绝。旧Integer Bellman或Stopping的原生调用不是新有限额度头的通过记录。数学head只能计算在其模型下的未来动作价值；可用观察额度、pending未知效果、真实支出、绝对截止与撤销由原owner提供，rebase不重置它们。
+
+[预算与时钟源码审查](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)已确认原AuthBusAuthorityHost具有available+reserved+consumed守恒、精确重试、派发围栏、Indeterminate保留占额和认证结算，Bao已有真实组合；框架并非没有预算owner。当前缺的是真实观察来源/decoder、原terminal到有效符号的接受关系，以及它在原操作owner中的持久化消费。收费失败也能Completed，不能用已结算次数当成功观察数；ProgramCell no-match仍生成checkpoint，不能承担观察前拒绝。原quota单位、成功观察h、尝试A、费用C和绝对D分开绑定，跨时钟域需原宿主锚点。V6另有JointOwner事务链，其事实保持原scope，不与AuthBus任意互认。
+
+框架的改动中心仍是这几处真实连接，而非推倒四十模块。保留single writer、原journal/witness和独立评价；热路径执行数值核，慢路径验证候选、更新参数代次和迁移结构。首条完整学习闭环仍按原DEVELOPMENT推进memory retrieval ranking到真实outcome/delayed correction，再到独立评价、原owner采用和后继冷消费。
+
+### 11.5 RSI的验收对象
+
+本轮外部研发者写代码、局部权重编辑成功、更多cell实例或结构迁移正确，都不足以直接记为系统已递归自我改进。需要版本化的不仅是被改模型theta，还包括提出修改的过程phi；在相同父代、信息和总成本下，比较改进后的phi在后续未暴露任务上的贡献，同时保留旧能力和失败回退。
+
+ICML2026 Self-Evolvers的因果经验干预支持检验经验是否真正被使用；PLATE提供固定几何子空间、可训练低秩部分的强对照；2026树突向量教学及平台可塑性研究支持可检验的分组credit和事件触发更新。它们给出机制和对照，不替代Hepta自身的多代未来任务证据。当前可以继续推进cell-based架构，不能把已完成的局部合同写成全面超越现存Agent或全部blocker闭合。
+
+
+## 12. C1 原 owner 接通后的实际进度
+
+共享 retrieval writer 与同一 Ledger 的历史只读接口已经通过一组 23 项限定测试，原签名链、SQLite、同 Arc writer、source drift、witness 失败及之后继续写入的历史读取都有实际用例。五份受测格式化源码已同步 PR 8921。两项普通 CLI 通过新构建 worker 与真实 Agentd 消费已注册 head，原 outer 1 是收集器错误，后续只读恢复不增加执行数。[本轮详细结果](C1_CONTINUATION_ACTUAL_R1_ZH.md) 保留源码、组合 overlay 和失败范围。
+
+这支持沿现有框架定向改造：统一干细胞协议及生命周期，容纳连续/事件态、精确离散控制态、精确记忆三类状态语义；暂保留七个功能族，以消融收益决定进一步分化。新增细胞数和仿生名称本身不是能力证据。
+
+下一条连接是 typed retrieval commit/ACK 穿过 core、wrapper、State、socket，再把原 assignment、实际送达 context、physical request、RunStart/Decision 和独立 Outcome 显式关联。当前 typed carrier 源码候选与借用式 NativeTerminalRead 草案仍须各自独立资格，不能继承前述 23 或 2 项成绩。历史读取保留未确认 ACK 和实际失败状态；它不补造原输入、不恢复预算，也不赋予当前权限。
+
+h/a 有限尝试参考另已完成 1800 posterior、1800 joint-history 与 54 个小状态完整枚举；它解决已知观察律的有限决策计算。新的 HIA 主机环境要先冻结真实 compiler/loader/source/预算，再取得原生运行结果。系统递归自我改进仍需可版本化改进器、多代未来任务、完整成本下的强基线、因果消融和实际采用；由外部开发者持续提交代码不能代替这些实验。

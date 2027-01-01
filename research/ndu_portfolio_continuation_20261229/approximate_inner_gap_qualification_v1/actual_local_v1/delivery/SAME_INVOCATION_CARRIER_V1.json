@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.gap22.same-invocation-delivery-carrier.v1",
+  "invocation": {
+    "args": [
+      "-B",
+      "-I",
+      "/tmp/ndu-gap22-local-transport-ca8ebade3ce1-v1/transport/CAPTURE_ONCE.py",
+      "--run",
+      "/tmp/ndu-gap22-local-transport-ca8ebade3ce1-v1/RUN_V1.json",
+      "--run-sha256",
+      "958c70af94b58ac3a5485eb6a206d00bcaf725563b7f4937757c0870c88ee994",
+      "--authorization",
+      "/tmp/ndu-gap22-local-transport-ca8ebade3ce1-v1/EXECUTION_AUTHORIZATION_V1.json",
+      "--authorization-sha256",
+      "ROOT_AUTHORIZATION_SHA256_REQUIRED"
+    ],
+    "cwd": "/tmp/ndu-gap22-local-transport-ca8ebade3ce1-v1",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "maximum_invocations": 1,
+    "outer_seconds": 240,
+    "post_terminal": "Save archive and receipt to Library in the same orchestration invocation.",
+    "schema": "hepta.gap22.local-invocation.v1"
+  },
+  "authorization_sha256": "e6f2aaf0bcc4a79d8d0d2456d3d689e246c88748c99fad51866a3c19146058c3",
+  "authoritative_terminal": {
+    "chunk_id": "be6959",
+    "wall_time_seconds": 0.181064509,
+    "exit_code": 0,
+    "original_token_count": 233,
+    "output": "{\"event\":\"GAP22_ARCHIVE_READY\",\"receipt\":{\"absolute_archive_path\":\"/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/GAP22_COMPLETE_ORIGINALS_V1.zip\",\"actual_bytes\":1570588,\"actual_files\":195,\"all_member_crc_and_bytes_verified\":true,\"archive\":{\"bytes\":406198,\"path\":\"GAP22_COMPLETE_ORIGINALS_V1.zip\",\"sha256\":\"734ba53c0c5b0a077182da78c563aa926057d954e7c0ef247a058cba27423720\"},\"complete_static_source_packet_blob\":\"a2231afd9d424049f983da580c4fb5ff07837019\",\"complete_tree_quiescent\":true,\"delivery_authority_requires_library_identity\":true,\"host_bytes\":576,\"inner_launcher_exit_code\":0,\"member_bytes\":2312068,\"members\":269,\"request_id\":\"ndu-gap22-local-ca8ebade3ce1-v1\",\"run_sha256\":\"958c70af94b58ac3a5485eb6a206d00bcaf725563b7f4937757c0870c88ee994\",\"schema\":\"hepta.gap22.complete-archive-receipt.v1\",\"static_bytes\":703345,\"static_files\":70,\"terminal_authority_requires_outer_exit_zero\":true,\"whole_worker_bytes_before_receipt\":2680707}}\n"
+  },
+  "all_tool_responses": [
+    {
+      "chunk_id": "29d0c5",
+      "wall_time_seconds": 1.00068041,
+      "session_id": 69097,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "be6959",
+      "wall_time_seconds": 0.181064509,
+      "exit_code": 0,
+      "original_token_count": 233,
+      "output": "{\"event\":\"GAP22_ARCHIVE_READY\",\"receipt\":{\"absolute_archive_path\":\"/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/GAP22_COMPLETE_ORIGINALS_V1.zip\",\"actual_bytes\":1570588,\"actual_files\":195,\"all_member_crc_and_bytes_verified\":true,\"archive\":{\"bytes\":406198,\"path\":\"GAP22_COMPLETE_ORIGINALS_V1.zip\",\"sha256\":\"734ba53c0c5b0a077182da78c563aa926057d954e7c0ef247a058cba27423720\"},\"complete_static_source_packet_blob\":\"a2231afd9d424049f983da580c4fb5ff07837019\",\"complete_tree_quiescent\":true,\"delivery_authority_requires_library_identity\":true,\"host_bytes\":576,\"inner_launcher_exit_code\":0,\"member_bytes\":2312068,\"members\":269,\"request_id\":\"ndu-gap22-local-ca8ebade3ce1-v1\",\"run_sha256\":\"958c70af94b58ac3a5485eb6a206d00bcaf725563b7f4937757c0870c88ee994\",\"schema\":\"hepta.gap22.complete-archive-receipt.v1\",\"static_bytes\":703345,\"static_files\":70,\"terminal_authority_requires_outer_exit_zero\":true,\"whole_worker_bytes_before_receipt\":2680707}}\n"
+    }
+  ],
+  "archive_receipt": {
+    "absolute_archive_path": "/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/GAP22_COMPLETE_ORIGINALS_V1.zip",
+    "actual_bytes": 1570588,
+    "actual_files": 195,
+    "all_member_crc_and_bytes_verified": true,
+    "archive": {
+      "bytes": 406198,
+      "path": "GAP22_COMPLETE_ORIGINALS_V1.zip",
+      "sha256": "734ba53c0c5b0a077182da78c563aa926057d954e7c0ef247a058cba27423720"
+    },
+    "complete_static_source_packet_blob": "a2231afd9d424049f983da580c4fb5ff07837019",
+    "complete_tree_quiescent": true,
+    "delivery_authority_requires_library_identity": true,
+    "host_bytes": 576,
+    "inner_launcher_exit_code": 0,
+    "member_bytes": 2312068,
+    "members": 269,
+    "request_id": "ndu-gap22-local-ca8ebade3ce1-v1",
+    "run_sha256": "958c70af94b58ac3a5485eb6a206d00bcaf725563b7f4937757c0870c88ee994",
+    "schema": "hepta.gap22.complete-archive-receipt.v1",
+    "static_bytes": 703345,
+    "static_files": 70,
+    "terminal_authority_requires_outer_exit_zero": true,
+    "whole_worker_bytes_before_receipt": 2680707
+  },
+  "library": [
+    {
+      "path": "/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/GAP22_COMPLETE_ORIGINALS_V1.zip",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "operation": "create_library_file",
+          "status": "succeeded",
+          "path": "/GAP22_COMPLETE_ORIGINALS_V1.zip",
+          "file_id": "file_0000000099b091f5bb73028e0e925233",
+          "library_file_id": "libfile_fde3_f-e108d0d5e2fc8191b45e7925a2e76f8b_8da960a3c0b48191a74898256d846263",
+          "file_name": "GAP22_COMPLETE_ORIGINALS_V1.zip",
+          "current_version_number": 0,
+          "restored_from_version_number": null,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "directory_id": "personal-root:v1",
+          "mime_type": "application/zip",
+          "library_artifact_type": "other",
+          "file_size_bytes": 406198,
+          "external_connectors_accessed": false
+        },
+        "isError": false
+      }
+    },
+    {
+      "path": "/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/ARCHIVE_RECEIPT_V1.json",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "operation": "create_library_file",
+          "status": "succeeded",
+          "path": "/ARCHIVE_RECEIPT_V1(4).json",
+          "file_id": "file_00000000dcc491f588bf3760c99db034",
+          "library_file_id": "libfile_fde3_f-e8eedfd0f8908191bbb865baf24fe247_8da960a3c0b48191a74898256d846263",
+          "file_name": "ARCHIVE_RECEIPT_V1(4).json",
+          "current_version_number": 0,
+          "restored_from_version_number": null,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "directory_id": "personal-root:v1",
+          "mime_type": "application/json",
+          "library_artifact_type": "report",
+          "file_size_bytes": 890,
+          "external_connectors_accessed": false
+        },
+        "isError": false
+      }
+    }
+  ],
+  "library_local_identity": {
+    "chunk_id": "3af620",
+    "wall_time_seconds": 0.149983631,
+    "exit_code": 0,
+    "original_token_count": 111,
+    "output": "{\"bytes\": 406198, \"library_file_id\": \"libfile_fde3_f-e108d0d5e2fc8191b45e7925a2e76f8b_8da960a3c0b48191a74898256d846263\", \"path\": \"/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/GAP22_COMPLETE_ORIGINALS_V1.zip\", \"verified\": true}\n{\"bytes\": 890, \"library_file_id\": \"libfile_fde3_f-e8eedfd0f8908191bbb865baf24fe247_8da960a3c0b48191a74898256d846263\", \"path\": \"/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/ARCHIVE_RECEIPT_V1.json\", \"verified\": true}\n"
+  },
+  "library_identity_readback": [
+    {
+      "bytes": 406198,
+      "library_file_id": "libfile_fde3_f-e108d0d5e2fc8191b45e7925a2e76f8b_8da960a3c0b48191a74898256d846263",
+      "path": "/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/GAP22_COMPLETE_ORIGINALS_V1.zip",
+      "verified": true
+    },
+    {
+      "bytes": 890,
+      "library_file_id": "libfile_fde3_f-e8eedfd0f8908191bbb865baf24fe247_8da960a3c0b48191a74898256d846263",
+      "path": "/tmp/ndu-gap22-local-launch-ca8ebade3ce1-v1/ARCHIVE_RECEIPT_V1.json",
+      "verified": true
+    }
+  ],
+  "library_identity_error": null,
+  "scientific_dispatches_in_this_cohort": 1,
+  "maximum_scientific_executions_all_routes": 1,
+  "scientific_retry_after_delivery_failure": false,
+  "process_exit_scope": "The producer deadline is 240 seconds; Library transfer is subsequent data-only work.",
+  "scientific_status": "ZERO_EXIT_OBSERVED",
+  "delivery_status": "COMPLETE_ZIP_AND_RECEIPT_SAVED_WITH_IDENTITIES"
+}

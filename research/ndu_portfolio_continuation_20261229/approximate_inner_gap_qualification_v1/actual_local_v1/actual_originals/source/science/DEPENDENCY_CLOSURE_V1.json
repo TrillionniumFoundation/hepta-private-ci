@@ -1,0 +1,68 @@
+{
+  "schema": "approximate-inner-gap22.dependencies.v1",
+  "runtime_packages": {
+    "approximate_inner_gap_v1": "core_source/science_repo/approximate_inner_gap_v1",
+    "approximate_inner_gap_qualification_v1": "science_repo/approximate_inner_gap_qualification_v1"
+  },
+  "entry": "RUN_QUALIFICATION.py",
+  "new_python_files": [
+    "science_repo/approximate_inner_gap_qualification_v1/capture_input.py",
+    "science_repo/approximate_inner_gap_qualification_v1/fixtures.py",
+    "science_repo/approximate_inner_gap_qualification_v1/capture.py",
+    "science_repo/approximate_inner_gap_qualification_v1/layout.py",
+    "science_repo/approximate_inner_gap_qualification_v1/support.py",
+    "science_repo/approximate_inner_gap_qualification_v1/admission.py",
+    "science_repo/approximate_inner_gap_qualification_v1/reference.py",
+    "science_repo/approximate_inner_gap_qualification_v1/reference_calls.py",
+    "science_repo/approximate_inner_gap_qualification_v1/checks.py",
+    "science_repo/approximate_inner_gap_qualification_v1/run.py",
+    "science_repo/approximate_inner_gap_qualification_v1/entry.py",
+    "science_repo/approximate_inner_gap_qualification_v1/__init__.py",
+    "RUN_QUALIFICATION.py"
+  ],
+  "core_python_files": [
+    "core_source/science_repo/approximate_inner_gap_v1/contract.py",
+    "core_source/science_repo/approximate_inner_gap_v1/work.py",
+    "core_source/science_repo/approximate_inner_gap_v1/kernel.py",
+    "core_source/science_repo/approximate_inner_gap_v1/wire.py",
+    "core_source/science_repo/approximate_inner_gap_v1/__init__.py"
+  ],
+  "postseal_only": [
+    "approximate_inner_gap_qualification_v1.checks",
+    "approximate_inner_gap_qualification_v1.reference"
+  ],
+  "python_stdlib": [
+    "argparse",
+    "dataclasses",
+    "fractions",
+    "hashlib",
+    "importlib",
+    "json",
+    "math",
+    "os",
+    "pathlib",
+    "re",
+    "resource",
+    "signal",
+    "stat",
+    "sys",
+    "time",
+    "traceback"
+  ],
+  "scientific_third_party_dependencies": [],
+  "source_profile": {
+    "platform": "Linux",
+    "python_minimum": [
+      3,
+      11
+    ],
+    "source_file_maximum_bytes": 2097152,
+    "source_file_count_cap": 96,
+    "root_ascii_characters_maximum": 240
+  },
+  "source_review_basis": [
+    "basis/ROOT_CORE_ACCEPTANCE_V1.json",
+    "basis/ROOT_CORE_METADATA_V1.json"
+  ],
+  "entry_authority": "Transport pins the entry and qualification freeze before starting one process; ordinary module origins do not authenticate arbitrary mutated in-memory code."
+}

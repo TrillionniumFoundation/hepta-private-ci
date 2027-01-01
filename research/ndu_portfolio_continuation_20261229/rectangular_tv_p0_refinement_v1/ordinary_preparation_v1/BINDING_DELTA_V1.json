@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.ordinary-pstar-refinement.binding-delta.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_PREPARATION_REVIEW",
+  "science_packet": {
+    "bytes": 859269,
+    "sha256": "7516a874cd3955a305007e634ef2350dcd4d6ccbff2f757e1f91a7d7c48f27c2",
+    "git_blob": "ecbd5b3151a34c374cdd38ce893bcb6fad8e880b",
+    "lines": 1288
+  },
+  "source_acceptance": {
+    "bytes": 5507,
+    "sha256": "414c04edf3b5f0d380a39790626dfcd99f0139117a161f2f4923a622a0ace855",
+    "git_blob": "b4e4dc85f2267522272860f7168e725a277eb00d",
+    "lines": 103
+  },
+  "peer_packet": {
+    "bytes": 29763,
+    "sha256": "c96a647062afc7c60feec4a18a9ccf5f516689b88fad65226f6b405758d382c2",
+    "git_blob": "bb933f3f9ce109fc091675161e0da1ede5a9138a",
+    "lines": 29
+  },
+  "parent_preparation": "cc12406a7e637d6d8ad1eb8273aaa5bbb7c7ca92",
+  "parent_preparation_acceptance": "e4e3f1ed98817be67109cdc7c4044a198fbab6d8",
+  "original_eight_launcher": {
+    "before": "e561145c6ca1888bc4148a1bed9635891360eb5b",
+    "actual_acceptance": "30c156f2c8caf0cbc47eab4f3579a2af6b28d3bd",
+    "after": "3c3e51cc3a722e24e781760abc79e6c2320fa9be",
+    "changed_lines": [
+      124
+    ],
+    "change": "Only original count63 to111. Original Ran8 summary, all first-error, sources, supervision, timings, byte and archive predicates stay unchanged."
+  },
+  "builder": {
+    "before": "94395fdf074da49ab3dff710fb6753436b0b177d",
+    "after": "ff4300bfd6e6aabd319c424328edd03b7ef2905f",
+    "changed_lines": [
+      8,
+      44,
+      49,
+      64
+    ],
+    "changes": [
+      "Dedicated fresh preparation root",
+      "Four exact nested original import roots",
+      "Exact test_refinement module/file guard",
+      "RUN archive_originals95 to111 matching the producer"
+    ]
+  },
+  "supervisor": {
+    "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+    "byte_identical": true
+  },
+  "entry": {
+    "mode": "FILE_MAIN",
+    "file": "tests/test_refinement.py",
+    "module_label": "test_refinement",
+    "class": "RefinementTests",
+    "method_count": 8,
+    "methods": [
+      "test_all_rows_shared_node_zero_axis_and_unequal_depth",
+      "test_budget_before_new_P0_keeps_complete_baseline_and_model",
+      "test_budget_during_new_P0_keeps_leaf_prefix",
+      "test_composite_final_retains_both_pairs",
+      "test_fixed_only_graph_is_wholly_reestimated_and_ties_keep_original",
+      "test_new_Gap_final_hook_retains_new_complete_model",
+      "test_outer_after_new_Gap_retains_returned_pair",
+      "test_real_reestimation_keeps_different_selections_separate"
+    ],
+    "import_roots": [
+      "science_repo",
+      "basis/rectangular_tv_gap_source_v1/science_repo",
+      "basis/rectangular_tv_gap_source_v1/basis/rectangular_tv_joint_bounded_source_v1/science_repo",
+      "basis/rectangular_tv_gap_source_v1/basis/approximate_inner_gap_source_v1/science_repo"
+    ],
+    "original_main_guard_preserved": true,
+    "no_broad_discovery": true
+  },
+  "source": {
+    "all3_peer_members_retained": true,
+    "runtime_generation": "bb1f5c62da85bd0731124aaf20474dfd2ddf28e9749f7530319d7c3d5c546b27",
+    "original94_file_bodies_and_declared_identity_fields_unchanged": true,
+    "inherited75_file_bodies_and_declared_identity_fields_unchanged": true,
+    "staging_row_scope": {
+      "unchanged_fields": [
+        "path",
+        "text",
+        "bytes",
+        "sha256",
+        "git_blob",
+        "lines"
+      ],
+      "metadata_adapter": "Original structured origin metadata is represented by the staging label original94_exact; original metadata remains in the original packet/map/freeze.",
+      "JSON_row_object_identity_claimed": false
+    }
+  },
+  "algorithm": {
+    "original_three_pass_inverse_unchanged": true,
+    "original_work_limit": 100000000,
+    "original_inverse_reservation": 200000,
+    "original_Gap_limit": 128,
+    "original_Gap_seconds": 5,
+    "original_test_class_shared_deadline_seconds": 300,
+    "source_total_upper": 156118384,
+    "all_admitted_shapes_guaranteed_to_return": false,
+    "outer_supervisor_remains20_seconds": true,
+    "source_planned_counts": {
+      "source_planned_ordinary_methods": 8,
+      "evaluate_attempts": 8,
+      "expected_returns": 3,
+      "expected_refusals": 5,
+      "baseline_attempts": 8,
+      "baseline_returns": 8,
+      "complete_P0_attempts": 15,
+      "complete_P0_returns": 14,
+      "extra_P0_attempts": 7,
+      "extra_P0_returns": 6,
+      "leaf_returns": 29,
+      "inverse_backup_calls": 25,
+      "phi_calls": 41,
+      "moments_calls": 57,
+      "TV_extrema": 8,
+      "TV104_row_conversions": 23,
+      "gap_attempts": 14,
+      "gap_returns": 13,
+      "gap_completed_operations": 728,
+      "gap_checkpoint_attempts": 1484,
+      "gap_checkpoint_completed": 1483,
+      "new_gap_outer_returns": 4,
+      "original_work_limit": 100000000,
+      "original_inverse_reservation": 200000,
+      "h_evaluations": null,
+      "reference_calls": 0,
+      "model_calls": 0,
+      "native_calls": 0,
+      "old_suite_invocations": 0,
+      "call_trace_instrumentation_added": false,
+      "planned_counts_not_dynamic_measurements": true
+    }
+  },
+  "count_change": {
+    "source": 100,
+    "normal_premanifest": 109,
+    "normal_archive": 110,
+    "old_premanifest": 95,
+    "new_premanifest": 111,
+    "new_total": 112,
+    "all_other_byte_time_memory_cpu_caps_unchanged": true
+  },
+  "future_routing": {
+    "all_route_maximum": 1,
+    "prior": 0,
+    "automatic_retries": 0
+  },
+  "Python_AST": 0,
+  "BUILD": 0,
+  "tests": 0,
+  "environment": "OFFLINE"
+}

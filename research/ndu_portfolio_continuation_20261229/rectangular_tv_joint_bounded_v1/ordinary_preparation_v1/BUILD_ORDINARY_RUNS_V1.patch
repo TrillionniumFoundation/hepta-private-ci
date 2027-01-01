@@ -1,0 +1,12 @@
+--- a/BUILD_ORDINARY_RUNS_V1.py
++++ b/BUILD_ORDINARY_RUNS_V1.py
+@@ -7,3 +7,3 @@
+ os.umask(0o077)
+-base=Path("/tmp/ndu-ordinary-dag-tv104-preparation-ca8ebade3ce1-v1")
++base=Path("/tmp/ndu-ordinary-rectangular-tv-preparation-ca8ebade3ce1-v1")
+ raw_input=(base/"PREPARATION_INPUT_V1.json").read_bytes()
+@@ -48,3 +48,3 @@
+         bootstrap+="sys.argv=["+repr(str(source/task["test"]))+",'-v']; runpy.run_path(sys.argv[0],run_name='__main__')"
+-    elif task["entry_mode"]=="MODULE_UNITTEST" and (task["test_module"],task["test"]) in (("test_bounded_dag","tests/test_bounded_dag.py"),("test_tv104_bounded_dag","tests/test_tv104_bounded_dag.py")):
++    elif task["entry_mode"]=="MODULE_UNITTEST" and (task["test_module"],task["test"]) == ("test_rectangular_tv","tests/test_rectangular_tv.py"):
+         bootstrap+="sys.argv=['unittest','-v',"+repr(task["test_module"])+"]; runpy.run_module('unittest',run_name='__main__')"

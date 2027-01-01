@@ -32,6 +32,10 @@
 
 ## 当前交付状态
 
+最新测试修复见 [C1_SOCKET_FIX_ACTUAL_R3_ZH.md](C1_SOCKET_FIX_ACTUAL_R3_ZH.md)。报告发布过程中的一次目录树遗漏已由 `997da698` 恢复，完整对象核对见 [PUBLICATION_TREE_RECOVERY_ZH.md](PUBLICATION_TREE_RECOVERY_ZH.md)。
+
+**最新 C1 执行结果：** 原 Stage2 已取回 942 run（928 pass、14 fail，另 7 skipped）；共享 retrieval writer 与 Ledger 历史只读组合实际 23/23 PASS；两项 CLI 测试实际 PASS，原采集器 outer 1 与只读补收结果分别保留。原 canonical fixture 资格为 11/12；short socket R3 新单例已 PASS；scoped lint 已另从新 target 执行，终态按独立记录。详情与限定源码清单见 [C1_CONTINUATION_ACTUAL_R1_ZH.md](C1_CONTINUATION_ACTUAL_R1_ZH.md)。Library V5 已保存全部旧 102 成员和新增原件，共 336 成员。
+
 最终hepta-neuron在三crate精确源码投影内实测410/410、0 skipped；最终13文件已发布且逐字节等于测试源码。394与397是前两阶段递进回归，不与410累加。形态比较系统V2在heptaruntime Colab真实执行15项，全部通过，完整收集并释放资源。
 
 19-op与26-op分别完成17112、21087个本地算术输入核对。19-op原HIA身份仍UNKNOWN；26-op尚无native admission/execution。这些不构成Agentd生产资格或速度提升证明。
@@ -50,7 +54,7 @@ R4冷输入三方身份修复已发布并读回，字段、任务、seed、门�
 
 新增固定 `f01bb236` 审查读取R8资格程序、R9耦合推导/编译源以及正重心的已完成阴性结果。R9带噪异步界已补上初始误差地板；确切反例表明E_init=0时不能直接递推首周期epsilon。独立10项有理检查通过，未调用字段编译或网络求值。另核三常场已保存结果的12项摘要/端点检查；正重心面板则保留原15/36检查点失败，不以三常场或静态耦合结论覆盖它。
 
-新的原工作区门使用固定5a39完整Cargo依赖和原nextest配置。Stage1、RootV4/CellR1、Stage3–5及严格冷恢复按依赖顺序接入；当前阶段的编译/测试终态尚未取得。Stage5源码提供实际canonical prefix消费原committed checkpoint的接口，限定Sparse非late Action，普通Agentd runner/真实permit/RunStart/后置签名仍有接线义务。严格冷恢复草案通过原Ledger历史、原Evaluator/Generator证据与真实Artifact ACK/CURRENT重建当前runtime候选，四项Ledger与四项Agentd真实文件重开测试已经写好、独审完成，等待实际编译执行。它们尚不继承已发布410项的资格。
+新的原工作区门使用固定5a39完整Cargo依赖和原nextest配置。Stage1、RootV4/CellR1、Stage3–5及严格冷恢复按依赖顺序接入；该阶段终态已取得：原 Stage2 为 942 run、928 pass、14 fail，另 7 skipped；后续限定资格见最新 C1 报告。Stage5源码提供实际canonical prefix消费原committed checkpoint的接口，限定Sparse非late Action，普通Agentd runner/真实permit/RunStart/后置签名仍有接线义务。严格冷恢复草案通过原Ledger历史、原Evaluator/Generator证据与真实Artifact ACK/CURRENT重建当前runtime候选，四项Ledger与四项Agentd真实文件重开测试已经写好、独审完成，等待实际编译执行。它们尚不继承已发布410项的资格。
 
 ## 固定身份与发布
 
@@ -107,3 +111,92 @@ V2 首次因模型记录顺序关联错误而失败的源码和结果保留；�
 
 这闭合了静态二元 IID 模型中“条件未来如何精确改写先验”的数学与 CPU 实现缺口。`current_state` 只验证保存头内的有效行，原 owner 的真实当前性仍须独立证明；105 个 case 的 task identity 改变，不能沿用旧 objective-class 权限。净索引归零不重置观察次数、已付费用或绝对截止。可达图限定于 Loaded head 允许的最优策略转移；没有新增实际 Cell journal 迁移或 HIA 执行资格。原 N+1 策略求值界另经[独立静审](../hcsn_binary_stopping_field_20261231/STATIC_REVIEW_ZH.md)。
 
+## Temporal 分裂的数值合同与信号聚合
+
+新的[投影与聚合证明](projection_signal_review/PROJECTION_SIGNAL_THEORY_ZH.md)给出坐标更新交换关系、Q61 低位保留条件，以及子细胞取整均值不可直接聚合的反例。冻结后一次 V8 BigInt 参考执行通过 5 组见证、14 项检查；Rust/HIA/provider 调用为 0。正确维数加权的误差均值仍可能少 1 个 Q24 LSB，活动比例可能少 1 ppm；原完整 activation 可恢复活动计数，一般 prediction error 则还需要原 prediction。当前零 prediction Reader 是可恢复的特例。
+
+[原 owner 接口独审](projection_signal_review/ORIGINAL_OWNER_INTERFACE_REVIEW_ZH.md)核对原 receipt、typed checkpoint、完整 split cohort 与 historical read。下一实现可复用这些数值原件，保持原 journal；历史提交、当前 readback、同周期 cohort 和真实使用权限分别验证。报告没有声称主干已实际使用错误聚合，也不把状态投影等价提升为 NDU 或任务等价。
+
+## 原工作区门与 Objective 输入切片
+
+[Stage1 精确执行范围](PHASE4_STAGE1_VALIDATION_CHECKPOINT.json)补齐原完整工作区结果：723 个实际执行用例中 722 通过、1 失败，另 1 skipped；原失败来自测试需要的源码 CLI 缺失。恢复同源码 CLI 并使用短 Unix socket 临时目录后，该失败用例单独通过；不宣称一次 723/723 全绿。原增长测试另实际通过，Linux-only WorkerHost 新用例仍需 Linux 资格。该 Mac Stage2 原作业终态后来已只读取回，未重投：942 run、928 pass、14 fail，另 7 skipped。
+
+独立 Stage10 输入切片已发布至 [PR #8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)，固定 head c8ea58d13037de322383c1380ee290b516aa3ade，共 9 文件。它把实际 AuthBus/RunStart 的完整原输入以不可公开构造的借用视图交给既有 provider，并在 canonical runner 前逐值比较返回输入。四个真实 control socket/AuthBus/WAL 测试已写入；[独立编译边界审查](STAGE10_COMPILE_BOUNDARY_REVIEW_ZH.md)未发现必改问题。截至 2026-12-31 22:44:54 UTC，原 Linux CI run 53048257875 仍 queued，尚无编译、测试或合并通过结论。
+
+## Stage11 候选与 NDU V5 增量
+
+typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918)，固定 head 2ae29c0216dc18a16a35a51713df8589b880a835。23 文件、235,178 字节均从固定提交读回相等，10 个原父文件逐字匹配；2 个 portable Neuron 与 6 个 Linux Reader 测试已编写，未编译，原 Linux blocking-ci run 53051483555 已创建并 queued。旧 scalar Reader/input/bridge 三文件不改；新投影、真实 backend 与原 genesis 绑定不意味着普通 registry 已安装。
+
+[NDU V5 / Approximate Inner Gap 增量审计](NDU_V5_GAP_SOURCE_REVIEW_ZH.md)固定 8774b736，确认有符号支持上界必须保留内层误差 U0−L；新核消费已给定的可靠界，不产生完整模型可行性、NDU 值或梯度。22+8 科学资格仍未执行，原成功 job 仅核 metadata/AST/身份。普通 Cell 仍为 one-hot 激活决策，research portfolio 仍 opt-in；Value/Decision/Action 的具体接线和真实费用闭环在报告中分别列明。
+
+## 有限剩余观察额度：实际新增 CPU 资格
+
+[有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)已完成首次冻结执行：6,328/6,328 检查、53 个原头、536 个状态及全部 536 次保额度重基；独立完整策略树在 H≤3 上求值 21,790 次，H=6 另用旧标量 oracle 逐行核对。完整 1,146 原件、3,061,310 字节已核 manifest，原 ZIP 和 exit0 回执随源码保存。
+
+同一后验必须和剩余 h 一起作为数学状态：正负各一次可以回到原后验，却消耗两次观察。新 head 严格继承原行 h；观察 Q 在 h=0 时为 None 且 mask=false。当前 owner 的真实计数、已付费用和绝对 deadline 仍由原执行历史提供；本次没有 HIA/native 或生产写入。它与同期终端效用/多通道工作是不同能力轴，没有借更大观察预算宣称同预算性能提升。
+
+
+## 独立源码审查、预测诊断与 profile 入口
+
+[Stage11 R0 独审](STAGE11_R0_INDEPENDENT_REVIEW_ZH.md)逐字核对23候选对象，读取三个新增生产模块、十个父补丁和八项测试；另扫描固定 hepta-neuron/src 的141个直接Rust文件构造点。未发现必改的新增类型/绑定问题。Rust、rustfmt、Bazel与八项测试仍未实际运行；两项portable和六项Linux-only测试分别保留。两个PR的原blocking-ci均仍queued，三个初始job各自runner_id=0，不用静审代替编译。
+
+[PRED联合校准缺口](PRED_CALIBRATION_GAP_REVIEW_ZH.md)确认原实现已经分开下一观察forecast和当前隐态readout。两者依赖不同联合统计量，下一观察NLL改善不能单独证明当前隐态更准确。原完整panel没有逐步log_joint，现有记录不足以确诊Markov/high-hazard退化原因；Dense64、renewal阴性结果保留。后续诊断须保存完整joint、正确时点与两个目标评分，已看panel的重放只能作为旧样本诊断。
+
+[停止场接口核对](HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)区分64位重新求解loader、32位stored-Bellman核验loader，以及独立finite-utility派生。源/runtime、wire、预算和状态合同不能互换；构造、加载、forward、observe成本分别计量。中央导航已澄清归档v1–v3的历史范围，不删除冻结源码或沿用他者资格。
+
+有限额度在固定d6c847e的20件发布材料已全部回读：19文本逐字一致，1,049,963字节原ZIP按base64路径逐字节一致，[ZIP回读记录](../hcsn_binary_stopping_field_20261231/finite_observation_qualification/PUBLISHED_ZIP_READBACK.json)保留原SHA256，科学执行仍为首次一次。
+
+## 有限观察的真实预算接口与三项集成候选
+
+[总审计第11节](CELL_SYSTEM_REVIEW_ZH.md)接续有限额度6328检查、536状态及全部20件发布读回，归并三个源码候选：[Objective真实输入PR8916](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8916)、[typed/split Reader PR8918](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8918)、[current-cut聚合PR8919](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8919)。2026-12-31 23:33 UTC原CI仍queued，三者不在Rust已编译资格内。Stage12的[独审](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/23e8fb29c3aa42a39e4355f886eb11e40f3fb220/research/cell_system_review_20261231/STAGE12_R1_INDEPENDENT_REVIEW_ZH.md)保留6个portable测试的未执行状态。
+
+[有限观察预算/时钟审查](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)及[33源索引](FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_SOURCE_INDEX.json)确认已有AuthBus预算owner，定位有效观察接受关系的缺口。费用结算、成功观察数、尝试、pending及绝对deadline分别保留；Program no-match不是派发前拒绝。新分析不创建第二个owner，也不新增科学或native执行。[验证第32节](VALIDATION.md)说明当前状态。
+
+## PRED 原失败族的实际诊断调用
+
+[冻结诊断与当前状态](pred_old_panel_diagnostic/README_ZH.md)保存R1三份源码、完整协议、R0/R1原文及root源码审查。唯一实际调用已经启动；执行器随后断连，原外层终态待核，实际完成量保持未知。它选择512条已见记录补逐步联合态，不是新holdout、不改权重和原十族门；[执行观察](pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json)禁止把断连记为失败、通过或零计算。当前不得重派原调用。
+
+
+## 有限头 HIA 接口、真实记忆观察与派发后修复
+
+[有限头 bridge R1](finite_observation_native_bridge/README_ZH.md)已有四件源、精确归一化和完整admission workload绑定，host机械门曾观察9/9及10/10；新HIA/native为0。R0日志完整回读，R1临时日志重置后缺失，未重造或重跑。
+
+[记忆观察审查](MEMORY_RETRIEVAL_OBSERVATION_REVIEW_ZH.md)核37原文件：真实内容、native terminal与独立Observer持久意图已有；当前CLI context_query=None、retrieval与shared writer互斥、assignment到原Decision的join和独立correction producer仍需实现。来源/终态不自动成为已校准±1观察。
+
+Bao派发后事实保留已推[PR8920](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8920)，head6a9eb0e3b810037dfa9868760386a1775bd3467d。三处错误分支修复、三项TLS回归源码、独审和root实际git apply结果共7件全读回。Rust/fmt未执行，draft未合并。
+
+PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新观察](pred_old_panel_diagnostic/RECOVERY_STATUS_R1.json)保持actual counts/exit=null，不重投、不改冻结预算。
+
+
+## 终端条件风险与共享 writer 最小实现路线
+
+[PRED终端风险](pred_terminal_conditional_risk/README.md)发布完整标准库只读消费者及三项条件超额风险恒等式。实际动作保留plus-minus>0；逐行/逐对0–1和单坐标Brier精确，KL高精度双表达式仅为数值一致性。原成功R1数据缺失，consumer imports/executions均0；原件null pins拒绝，未重放。
+
+[共享writer设计](shared_retrieval_writer/SHARED_RETRIEVAL_WRITER_DESIGN_R0_ZH.md)给出3生产文件的明确组合：保留standalone构造，借原Arc<IntuitionPolicyLearningSink>，原identity/pointer校验后显式opt-in。12源本地重算Git身份一致；现已转入独立候选实现，文中R0仍是未实施设计快照。检索String错误丢失完整已提交receipt的消费问题另列，不能由同writer组合宣称闭合。
+
+
+## 检索提交事实的原 owner 恢复路径
+
+[Retrieval ACK 恢复审查](RETRIEVAL_ACK_RECOVERY_REVIEW_ZH.md)沿24个固定来源核到 core、context wrapper、State 和 socket 的提交后失败边界。既有历史接口可恢复完整的原学习事件、原前驱及 witness 状态；拟新增 retrieval 专属只读入口，不能用 append_current 代替查询。暂未找到记录只表示 NotObserved，不能授权重派仍可能晚完成的 blocking worker。
+
+新合同须保留外层 control schema=2 与旧方法形状，分别处理 typed 内部提交知识和版本化外部查询。原 ledger 未保存的 query/limit、上下文正文和进程 lease 无法由旧事实追溯补齐。该报告仍为源码审计，生产修改与新 Rust 执行均0；共享 writer 实现和此恢复接口分片审阅。[验证第39节](VALIDATION.md)记录审查边界。
+
+## 共享 writer、历史入口与原 Stage2 终态
+
+[共享writer七文件PR8921](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8921) head f011f614ad0b60f0bea0e71ac86bfcc0fab27747、[历史入口五文件PR8922](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8922) head efb0264b69a792a16ed1e86c64c652ae34dbe606均已发布并全量读回。两项root实际git apply检查通过，最终7/5件逐字相同；Rust/fmt/新测试尚待执行，draft未合并。[应用记录](RETRIEVAL_SOURCE_APPLICATION_ACTUAL_R0.json)与[共享实现](SHARED_RETRIEVAL_WRITER_IMPLEMENTATION_R0_ZH.md)、[历史实现](retrieval_history/RETRIEVAL_HISTORY_READONLY_R0_ZH.md)分别保留时间与范围。String提交知识、版本化control消费、原request/body缺失和当前权限仍独立处理。
+
+[原Stage2终态](STAGE2_ORIGINAL_TERMINAL_RECOVERY_ZH.md)现已完整恢复：exit100、942run、928pass、14fail、7skipped。12项父目录规范化与2项旧worker/profile错配正按新隔离资格修复；不重投原作业，不合成一次全套通过。此前未观察状态由此更新。
+
+## 成功观察与尝试额度：一次真实精确资格
+
+[h/a参考R1原结果](finite_attempt_reference_r1_results/RESULTS_ZH.md)已在HeptaRuntime AI395执行一次：1800 posterior与1800独立joint-history查询、54组完整枚举/18972策略全部完成，原outer exit0及完整原件保留。Root另对全部保存状态与枚举做[精确只读复核](finite_attempt_reference_r1_results/ROOT_SAVED_RESULT_REVIEW_ZH.md)，未重跑候选。固定已知、标签独立η和每次已解析尝试收费模型下，忽略η会把17/40的观察Q错写为11/20，翻转动作。真实UNKNOWN、余额、decoder、校准和时钟仍须原owner绑定；Python参考不继承HIA或RSI资格。
+
+### h/a R1 公开材料修正
+
+仓库为 public。当前版本以 [公开运行摘要](finite_attempt_reference_r1_results/PUBLIC_RUNTIME_RECEIPT.json) 代替 7 份原始主机环境记录；原始字节已私密保管，数学源码与全部原始数值结果不变。旧 Git 历史未改写，原元数据仍可能存在于旧对象。此修正新增科学执行 0 次；详见 [结果说明](finite_attempt_reference_r1_results/RESULTS_ZH.md)。
+
+## 多代采用判据与 HIA R2 实际结果
+
+[多代采用判据](rsi_acceptance_r0/RSI_ACCEPTANCE_SEQUENCE_THEORY_ZH.md)补充跨确认轮次的错误预算、完整任务流统计单位和未决区间处理；精确有理数参考的原46项算术检查通过，独立静态审查完成，真实Agent任务/HIA调用/采用均为0。[HIA R2原件核对](finite_native_bridge/NATIVE_R2_RESULT_ZH.md)确认首个CoreVM case达到10M步上限，outer1、native0；接口复核已定位固定预算入口，下一步推进ABI保持优化。
+
+[共享写入器 scoped lint 收尾](c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md)：原fix0但范围守卫wrapper1保持；逐段审查两处等价poison写法后，新format-only原执行fmt0/outer0、13源不变，0重跑测试。干净main整合仍单独执行，不能沿用缺少Stage1模块的组合源覆盖主线。

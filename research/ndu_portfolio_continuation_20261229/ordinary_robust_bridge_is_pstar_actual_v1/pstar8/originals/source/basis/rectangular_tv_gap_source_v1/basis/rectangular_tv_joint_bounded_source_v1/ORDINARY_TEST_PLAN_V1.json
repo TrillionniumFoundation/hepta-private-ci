@@ -1,0 +1,84 @@
+{
+  "schema": "general.rectangular-tv.ordinary-plan.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "test_path": "tests/test_rectangular_tv.py",
+  "test_module": "test_rectangular_tv",
+  "test_class": "RectangularTests",
+  "import_roots": [
+    "science_repo",
+    "tests"
+  ],
+  "methods": [
+    {
+      "name": "test_unreduced_radius_and_one_complete_P0",
+      "outcome": "return",
+      "purpose": "Raw 2/8 radius: TV24 denominator8, scaling2, original denominator16, masses(12,4); lower strictly below center P0."
+    },
+    {
+      "name": "test_zero_radius_preserves_unreduced_words_and_ties",
+      "outcome": "return",
+      "purpose": "Raw 0/3 words retained; factor3; equal child values keep original tie order."
+    },
+    {
+      "name": "test_nominal_zero_mass_is_retained",
+      "outcome": "return",
+      "purpose": "Center(0,2),radius1/2 retains both children; worst raw denominator4 masses(2,2)."
+    },
+    {
+      "name": "test_singleton_full_radius_allzero_score",
+      "outcome": "return",
+      "purpose": "One label,radius1,all utility coefficients0; exact zero lower and fixed upper."
+    },
+    {
+      "name": "test_full_radius_stable_equal_values",
+      "outcome": "return",
+      "purpose": "Two tied values,radius1; deterministic original-position worst(2,0),best(0,2)."
+    },
+    {
+      "name": "test_shared_child_and_unequal_depth",
+      "outcome": "return",
+      "purpose": "Shared leaf and short/long paths; one node law, no padded clock, no duplicate leaf evaluation."
+    },
+    {
+      "name": "test_original_scope_rejects_before_lower",
+      "outcome": "refuse",
+      "purpose": "Mismatch of objective; original WIDE_SCOPE_MISMATCH, no lower work or leaf evaluation."
+    },
+    {
+      "name": "test_shared_budget_stops_after_fixed_model",
+      "outcome": "refuse",
+      "purpose": "Test-owned Work lowers remaining budget to zero at first extrema reservation; original take raises BudgetStop after retaining full P0. No refund/reset."
+    },
+    {
+      "name": "test_final_checkpoint_preserves_complete_provisional",
+      "outcome": "refuse",
+      "purpose": "Test-owned final check raises exact RuntimeError after Bound construction; full provisional retained and returned remains false."
+    }
+  ],
+  "paper_calls": {
+    "public_bound": 9,
+    "expected_returns": 6,
+    "expected_refusals": 3,
+    "fixed_p0_attempts": 9,
+    "fixed_p0_returns": 8,
+    "leaf_calls": 15,
+    "fixed_backups": 9,
+    "lower_backups": 8,
+    "extremal_calls": 7,
+    "extremal_returns": 7,
+    "row_enclose_calls": 15,
+    "inverse_calls": 17,
+    "phi_calls": 26,
+    "moments_calls": 35
+  },
+  "count_scope": "Paper counts if all earlier expected conditions hold; no fixtures or functions executed. One bound invocation per method; no separate baseline call or reference.",
+  "work": "Each test owns one inherited Work(limit<=100000000,deadline<=300s) shared by both passes. Budget injection only lowers a test-owned cap. Runtime must separately bind the existing ordinary carrier and its overall limit; no total wall-time completion claim.",
+  "actual": {
+    "test_methods": 0,
+    "candidate_calls": 0,
+    "fixture_construction": 0,
+    "python_ast": 0,
+    "provider_calls": 0
+  },
+  "new_runner": false
+}

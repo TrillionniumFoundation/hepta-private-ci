@@ -1,0 +1,268 @@
+{
+  "schema": "hepta.rectangular-tv-two-pass.original-nine.root-acceptance.v1",
+  "state": "ACCEPTED_ORIGINAL_NINE_TESTS_WITH_COMPLETE_RETAINED_ORIGINALS",
+  "reviewer": "ROOT",
+  "source_acceptance": "cdf68cd7c5c62922241c0e4ed592cee7bc19e2da",
+  "preparation_acceptance": "17a8d872a134bb0ac89ca6fe8144afde4dcc6200",
+  "handoff": "4d67160885c679dc907eaa7d9352e9e394be1604",
+  "concrete_metadata": "d945cd23c477b2f2343b71e4115f07cee4d1f753",
+  "full_original_stdout": "b302fc71f8be0514d0438c995207a472f4285db0",
+  "carrier": "122858824c3905c11f373c2f2e4e8fc5a8812457",
+  "delivery_completion": "4f7db2cc2452fffebf315f08e07260471cc84a9a",
+  "original_authority": {
+    "name": "twopass9",
+    "intent": {
+      "git_blob": "71db612e442ebc780d7eaa6abbe60d07e64b3ccc",
+      "bytes": 4146,
+      "full_text_equal": true
+    },
+    "responses": [
+      {
+        "chunk_id": "19cf05",
+        "wall_time_seconds": 0.8771429,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    ],
+    "actual_exit_code": 0,
+    "scientific_invocations_submitted": 1
+  },
+  "checks": [
+    {
+      "name": "single_original_invocation_no_retries",
+      "pass": true
+    },
+    {
+      "name": "accepted_source_and_preparation",
+      "pass": true
+    },
+    {
+      "name": "all126_source_pins_match_input",
+      "pass": true
+    },
+    {
+      "name": "all126_source_full_text_locations",
+      "pass": true
+    },
+    {
+      "name": "concrete_run_exact_build",
+      "pass": true
+    },
+    {
+      "name": "before_after_source_exact",
+      "pass": true
+    },
+    {
+      "name": "all10_originals_direct_Git_exact",
+      "pass": true
+    },
+    {
+      "name": "archive_manifest_all135_originals",
+      "pass": true
+    },
+    {
+      "name": "nine_frozen_methods_passed",
+      "pass": true
+    },
+    {
+      "name": "supervision_ECHILD_zero_exit",
+      "pass": true
+    },
+    {
+      "name": "outer_authority_tool_exit_zero",
+      "pass": true,
+      "detail": {
+        "name": "twopass9",
+        "intent": {
+          "git_blob": "71db612e442ebc780d7eaa6abbe60d07e64b3ccc",
+          "bytes": 4146,
+          "full_text_equal": true
+        },
+        "responses": [
+          {
+            "chunk_id": "19cf05",
+            "wall_time_seconds": 0.8771429,
+            "exit_code": 0,
+            "original_token_count": 0,
+            "output": ""
+          }
+        ],
+        "actual_exit_code": 0,
+        "scientific_invocations_submitted": 1
+      }
+    },
+    {
+      "name": "environment_and_caps_exact",
+      "pass": true
+    },
+    {
+      "name": "source_call_plan_preserved_not_measurement",
+      "pass": true
+    },
+    {
+      "name": "original_archive_complete_identity",
+      "pass": true
+    },
+    {
+      "name": "postsave_readonly_originals_match",
+      "pass": true,
+      "detail": "RUN in the retained reader is an identity triple; compared to the original RUN byte/SHA/Git identity. Full original RUN separately matched BUILD exactly."
+    },
+    {
+      "name": "Library_two_items_version0_exact",
+      "pass": true
+    },
+    {
+      "name": "original_pending_and_null_projection_preserved",
+      "pass": true
+    },
+    {
+      "name": "readonly_delta_exact",
+      "pass": true,
+      "detail": [
+        {
+          "line": 69,
+          "before": "    if member_cap != run[\"bounds\"][\"archive_originals\"] + 1 or member_cap not in (64, 96, 112):",
+          "after": "    if member_cap != run[\"bounds\"][\"archive_originals\"] + 1 or member_cap not in (64, 96, 112, 138):"
+        }
+      ]
+    },
+    {
+      "name": "orchestration_delta_exact",
+      "pass": true
+    }
+  ],
+  "actual_originals": [
+    {
+      "bytes": 385,
+      "git_blob": "5dbe126614810df9b5bec73fbc5b4fca28ac94af",
+      "path": "actual/ENVIRONMENT_BEFORE.json",
+      "sha256": "95ea91121dffc65b6f051ed0179884fc48205a63061cec1482e6f27c9101d786"
+    },
+    {
+      "bytes": 38091,
+      "git_blob": "ec363584d1065059bbbac4376d9d7b4aad8682e2",
+      "path": "actual/RUN_ORIGINAL.json",
+      "sha256": "3e808a7670972554455756bd580065b746276ad84d386001c48171e6618322bf"
+    },
+    {
+      "bytes": 26726,
+      "git_blob": "e3c478bedc13eea33521b5e069996c9fad5069fe",
+      "path": "actual/SOURCE_AFTER.json",
+      "sha256": "2bad9bf28eb66b3d14731584a723944656ab62a179dad8a95f402be6c5af0e7d"
+    },
+    {
+      "bytes": 26726,
+      "git_blob": "e3c478bedc13eea33521b5e069996c9fad5069fe",
+      "path": "actual/SOURCE_BEFORE.json",
+      "sha256": "2bad9bf28eb66b3d14731584a723944656ab62a179dad8a95f402be6c5af0e7d"
+    },
+    {
+      "bytes": 628,
+      "git_blob": "4cf4cec0e31fcbea75f6301d7bf9808d34320c34",
+      "path": "actual/SUPERVISION.json",
+      "sha256": "45f835f908cc0e3ef16c31c4fc2bcfbc1df271218c8c33850b9e45d822459f6b"
+    },
+    {
+      "bytes": 1329,
+      "git_blob": "58f69f006f87789d427a4b4f563d809b66300ac4",
+      "path": "actual/SUPERVISOR_COMMAND.json",
+      "sha256": "bf9917dabb21c811a28bbbfcfec6038a850ee300dad0bf38581b3a7c417bfe5a"
+    },
+    {
+      "bytes": 3188,
+      "git_blob": "8a9d94dd1d87c1cfd9f53fd267ab30f860fa153f",
+      "path": "actual/TERMINAL.json",
+      "sha256": "c2bbe080e48e4acf37fc5ea2b43b217c620e9d3a5068db386d085f20217d32e0"
+    },
+    {
+      "bytes": 1445,
+      "git_blob": "36dcff4b1b88dff1492e6c8b8e20995ea73cb408",
+      "path": "actual/unittest.stderr.log",
+      "sha256": "f16958e9f4ca5b21c5815fc5733a28eb8ccaa87a930d4014ec007a83a6f958e6"
+    },
+    {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "actual/unittest.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ARCHIVE_MANIFEST.json",
+      "bytes": 28822,
+      "git_blob": "6758d99f4a7a286f0ddc2a3cddb13c73045493ea",
+      "sha256": "ea333a155a4525d28193fe22efd59a729b2d79d8533dcac178541304b98dfca6"
+    }
+  ],
+  "archive": {
+    "path": "/tmp/ndu-rectangular-tv-two-pass-ordinary9-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
+    "bytes": 429900,
+    "sha256": "981026d92d4a5fa9754be2bf437468c983d5f0f034a174b6c9131fa1ee2e2c04",
+    "members": 136,
+    "original_bytes": 1177751,
+    "expanded_inclusive_bytes": 1206573,
+    "producer_all_members_crc_and_sha256_verified": true,
+    "secondary_decoder_run": false
+  },
+  "Library": [
+    {
+      "status": "succeeded",
+      "operation": "create_library_file",
+      "library_file_id": "libfile_fde3_f-0f15e3b4a91c8191beb3f99eaf574c16_8da960a3c0b48191a74898256d846263",
+      "file_id": "file_0000000094cc91f59860f8a7ec6e388a",
+      "name": "ORDINARY_TEST_ORIGINALS(20270101-020640).zip",
+      "path": "/ORDINARY_TEST_ORIGINALS(20270101-020640).zip",
+      "version": 0,
+      "bytes": 429900,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "status": "succeeded",
+      "operation": "create_library_file",
+      "library_file_id": "libfile_fde3_f-d3c0ef7cbb448191b9844cb23befc203_8da960a3c0b48191a74898256d846263",
+      "file_id": "file_0000000036ec91f58d83e6e4fcefca4b",
+      "name": "twopass9.RETENTION_RECEIPT_V1.json",
+      "path": "/twopass9.RETENTION_RECEIPT_V1.json",
+      "version": 0,
+      "bytes": 4467,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "readonly": {
+    "reader": "ac7fb42ba9c81485babf842d299a6c993f192984",
+    "report": "c9349b32961b9edaf852dfe44583bbdd16bad665",
+    "receipt": "05afd27df24b567908266beb22a0ccab71dab0dc",
+    "executions": 1,
+    "scientific_calls": 0
+  },
+  "interpretation": [
+    "The original nine methods passed in one supervised invocation. The complete source123, staging126, actual9 and manifest were retained; no old suite was rerun.",
+    "The accepted mathematical reservation upper is 78,814,264 shared logical units, including point-inverse lower, complete selected model, original Gap envelope and thin code. This is not a measured CPU or wall-time guarantee.",
+    "Source-planned counts remain plans: eight public evaluate attempts, three returns, five expected failures, and one private full-RHS admission refusal. No trace instrument was added.",
+    "The result preserves selected full probability rows, one same-call leaf evaluation set, complete selected-model propagation, fixed paid zero coordinates, prior Work and late-failure originals. It is a finite bounded problem, not a foundation-model global optimization claim.",
+    "Full protected original inverse checks remain 200,000; scalar point reservation100,000 is justified by the earlier bound84,112. Original Work100M, Gap128/5s, original admissibility gates and failure semantics are preserved.",
+    "The original prearchive archive_pending flag and precompletion null Library version projection are retained as history; completion independently records two successful Library writes at version0.",
+    "The first ROOT metadata comparison used the retained reader RUN identity triple as if it were the full RUN and used a delta array as a Boolean object. Both comparisons were corrected against their actual schemas; no source, test or saved original changed."
+  ],
+  "scope": {
+    "new_scientific_calls_by_ROOT": 0,
+    "new_scientific_invocations_total": 1,
+    "old_suite_replays": 0,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "global_policy_optimality_claimed": false,
+    "benchmark_speedup_claimed": false,
+    "all_user_blockers_closed": false
+  }
+}

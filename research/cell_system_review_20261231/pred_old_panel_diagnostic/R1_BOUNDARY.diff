@@ -1,0 +1,46 @@
+--- a/tools/hcsn/pred_old_panel_diagnostic_20261231/replay.py
++++ b/tools/hcsn/pred_old_panel_diagnostic_20261231/replay.py
+@@ -14,6 +14,8 @@
+ import traceback
+ import zipfile
+ 
++# Prevent repository-local bytecode writes before importing the local contract.
++sys.dont_write_bytecode = True
+ import contract
+ from contract import ARRAYS, DEPENDENCIES, FAMILIES, MODEL_ID, RUNTIME_ID, SOURCE_BASE
+ from contract import WEIGHT_SHA, check_quota, check_sources, json_bytes, line
+@@ -335,6 +337,7 @@
+         }
+         write_new(output/"EXECUTION_TERMINAL.json", terminal)
+         check_quota(output)
++        guard()
+         signal.alarm(0)
+         print(json.dumps(terminal, sort_keys=True, allow_nan=False), flush=True)
+         return 0
+--- a/tools/hcsn/pred_old_panel_diagnostic_20261231/verify_saved.py
++++ b/tools/hcsn/pred_old_panel_diagnostic_20261231/verify_saved.py
+@@ -75,6 +75,24 @@
+         require(episode["index"] == index and episode["input_sha256"] == row["input_sha256"]
+                 and episode["family"] == row["family"] and episode["pair"] == row["pair"]
+                 and episode["mirror"] == row["mirror"], "episode identity")
++        require(type(episode.get("cursor")) is int and episode["cursor"] == 64
++                and type(episode.get("terminal_label")) is int
++                and episode["terminal_label"] == row["label"]
++                and episode.get("per_step_latent_truth_available") is False,
++                "terminal-only observation and label contract")
++        require(set(episode["saved_baselines"]) == {"base", "hcsn_fast"},
++                "exact saved baseline inventory")
++        for name in ("base", "hcsn_fast"):
++            expected_saved = {
++                "score": row["scores"][name],
++                "observation_nll": row["prequential_log_loss"][name],
++                "correct": int((1 if row["scores"][name] > 0 else -1) == row["label"]),
++            }
++            actual_saved = episode["saved_baselines"][name]
++            require(actual_saved == expected_saved
++                    and all(type(actual_saved[key]) is type(value)
++                            for key, value in expected_saved.items()),
++                    "original saved baseline values and types: " + name)
+         joint = prior / prior.sum()
+         close("joint", arrays["joint"][index, 0], joint, 1e-12)
+         close("log_joint_projection", np.exp(arrays["log_joint"][index]),
