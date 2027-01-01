@@ -2,13 +2,14 @@ use codex_protocol::openai_models::ModelInfo;
 use serde::Deserialize;
 use serde::Serialize;
 use std::fmt;
+use std::fs;
+use std::fs::OpenOptions;
 use std::future::Future;
 use std::io;
 use std::io::ErrorKind;
 use std::path::PathBuf;
 use std::pin::Pin;
 use std::time::Duration;
-use tokio::fs;
 use tracing::info;
 
 /// Asynchronous storage for model catalog snapshots used by the models manager.
@@ -42,8 +43,9 @@ pub trait ModelsCache: fmt::Debug + Send + Sync {
 
     /// Extends the freshness of the entry for `client_version` without changing its catalog.
     ///
-    /// The models manager calls this after the endpoint confirms that the cached ETag is still
-    /// current. Implementations must preserve the models, ETag, and client version. This operation
+    /// This legacy operation does not identify which catalog was revalidated. Callers that observed
+    /// a particular entry should use [`ModelsCache::refresh_ttl_if_matches`] instead. Implementations
+    /// must preserve the models, ETag, and client version. This operation
     /// cannot be expressed in terms of [`ModelsCache::load`], because `load` intentionally omits
     /// expired entries. File-backed implementations can read and revalidate the stored entry
     /// directly, while backends with native TTL support can extend the entry in place.
@@ -51,6 +53,20 @@ pub trait ModelsCache: fmt::Debug + Send + Sync {
         &'a self,
         client_version: &'a str,
     ) -> ModelsCacheFuture<'a, Result<(), ModelsCacheError>>;
+
+    /// Extends freshness only while the stored catalog still matches `expected`.
+    ///
+    /// Compare the models, ETag, and client version in the same transaction as the TTL update;
+    /// another owner may have replaced the entry after it was loaded. The fetch timestamp is not
+    /// catalog identity, so another renewal of identical content may still match. Return `false`
+    /// for an absent or replaced entry, or when conditional renewal is unsupported. The default
+    /// deliberately does not call the unconditional legacy method.
+    fn refresh_ttl_if_matches<'a>(
+        &'a self,
+        _expected: &'a ModelsCacheEntry,
+    ) -> ModelsCacheFuture<'a, Result<bool, ModelsCacheError>> {
+        Box::pin(async { Ok(false) })
+    }
 }
 
 /// Boxed future returned by [`ModelsCache`] implementations.
@@ -77,6 +93,12 @@ pub struct ModelsCacheEntry {
 }
 
 impl ModelsCacheEntry {
+    pub(crate) fn has_same_catalog(&self, other: &Self) -> bool {
+        self.models == other.models
+            && self.etag == other.etag
+            && self.client_version == other.client_version
+    }
+
     /// Returns `true` when the cache entry has not exceeded the configured TTL.
     fn is_fresh(&self, ttl: Duration) -> bool {
         if ttl.is_zero() {
@@ -135,37 +157,102 @@ impl ModelsCache for FileModelsCache {
         &'a self,
         client_version: &'a str,
     ) -> ModelsCacheFuture<'a, Result<Option<ModelsCacheEntry>, ModelsCacheError>> {
-        Box::pin(
-            async move { load_fresh_file(&self.cache_path, self.cache_ttl, client_version).await },
-        )
+        let cache_path = self.cache_path.clone();
+        let cache_ttl = self.cache_ttl;
+        let client_version = client_version.to_owned();
+        Box::pin(async move {
+            // A missing cache is a normal miss without creating its parent directory.
+            if !tokio::fs::try_exists(&cache_path).await.map_err(cache_error)? {
+                return Ok(None);
+            }
+            with_locked_file(cache_path, move |path| {
+                load_fresh_file(path, cache_ttl, &client_version)
+            })
+            .await
+        })
     }
 
     fn store<'a>(
         &'a self,
         entry: &'a ModelsCacheEntry,
     ) -> ModelsCacheFuture<'a, Result<(), ModelsCacheError>> {
-        Box::pin(async move { save_file(&self.cache_path, entry).await })
+        let entry = entry.clone();
+        Box::pin(with_locked_file(self.cache_path.clone(), move |path| {
+            save_file(path, &entry)
+        }))
     }
 
     fn refresh_ttl<'a>(
         &'a self,
-        _client_version: &'a str,
+        client_version: &'a str,
     ) -> ModelsCacheFuture<'a, Result<(), ModelsCacheError>> {
-        Box::pin(async move {
-            let mut entry = load_file(&self.cache_path)
-                .await
+        let client_version = client_version.to_owned();
+        let cache_ttl = self.cache_ttl;
+        Box::pin(with_locked_file(self.cache_path.clone(), move |path| {
+            let mut entry = load_file(path)
                 .map_err(cache_error)?
                 .ok_or_else(|| ModelsCacheError::new("cache not found"))?;
-            if entry.is_fresh(self.cache_ttl / 2) {
+            if entry.client_version.as_deref() != Some(client_version.as_str())
+                || entry.is_fresh(cache_ttl / 2)
+            {
                 return Ok(());
             }
             entry.fetched_at = codex_utils_time::Timestamp::now();
-            save_file(&self.cache_path, &entry).await
-        })
+            save_file(path, &entry)
+        }))
+    }
+
+    fn refresh_ttl_if_matches<'a>(
+        &'a self,
+        expected: &'a ModelsCacheEntry,
+    ) -> ModelsCacheFuture<'a, Result<bool, ModelsCacheError>> {
+        let expected = expected.clone();
+        let cache_ttl = self.cache_ttl;
+        Box::pin(with_locked_file(self.cache_path.clone(), move |path| {
+            let Some(mut entry) = load_file(path).map_err(cache_error)? else {
+                return Ok(false);
+            };
+            if !entry.has_same_catalog(&expected) {
+                return Ok(false);
+            }
+            if !entry.is_fresh(cache_ttl / 2) {
+                entry.fetched_at = codex_utils_time::Timestamp::now();
+                save_file(path, &entry)?;
+            }
+            Ok(true)
+        }))
     }
 }
 
-async fn load_fresh_file(
+// Keep the stable sidecar: removing it would let owners lock different inodes. All cooperative
+// file-cache reads and writes use this lock. Contention is a non-fatal cache error, not an unbounded
+// blocking-pool wait. The blocking closure owns the lock through the complete operation even when
+// its awaiting future is dropped; it never carries a lock across an async suspension.
+async fn with_locked_file<T: Send + 'static>(
+    cache_path: PathBuf,
+    operation: impl FnOnce(&PathBuf) -> Result<T, ModelsCacheError> + Send + 'static,
+) -> Result<T, ModelsCacheError> {
+    tokio::task::spawn_blocking(move || {
+        if let Some(parent) = cache_path.parent() {
+            fs::create_dir_all(parent).map_err(cache_error)?;
+        }
+        let mut lock_path = cache_path.as_os_str().to_os_string();
+        lock_path.push(".lock");
+        let lock = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(lock_path)
+            .map_err(cache_error)?;
+        lock.try_lock().map_err(io::Error::from).map_err(cache_error)?;
+        operation(&cache_path)
+    })
+    .await
+    .map_err(cache_error)?
+}
+
+fn load_fresh_file(
     cache_path: &PathBuf,
     cache_ttl: Duration,
     expected_version: &str,
@@ -175,7 +262,7 @@ async fn load_fresh_file(
         expected_version,
         "models cache: attempting load_fresh"
     );
-    let Some(cache) = load_file(cache_path).await.map_err(cache_error)? else {
+    let Some(cache) = load_file(cache_path).map_err(cache_error)? else {
         return Ok(None);
     };
     info!(
@@ -210,8 +297,8 @@ async fn load_fresh_file(
     Ok(Some(cache))
 }
 
-async fn load_file(cache_path: &PathBuf) -> io::Result<Option<ModelsCacheEntry>> {
-    match fs::read(cache_path).await {
+fn load_file(cache_path: &PathBuf) -> io::Result<Option<ModelsCacheEntry>> {
+    match fs::read(cache_path) {
         Ok(contents) => {
             let cache = serde_json::from_slice(&contents)
                 .map_err(|err| io::Error::new(ErrorKind::InvalidData, err.to_string()))?;
@@ -222,14 +309,18 @@ async fn load_file(cache_path: &PathBuf) -> io::Result<Option<ModelsCacheEntry>>
     }
 }
 
-async fn save_file(cache_path: &PathBuf, cache: &ModelsCacheEntry) -> Result<(), ModelsCacheError> {
+fn save_file(cache_path: &PathBuf, cache: &ModelsCacheEntry) -> Result<(), ModelsCacheError> {
     if let Some(parent) = cache_path.parent() {
-        fs::create_dir_all(parent).await.map_err(cache_error)?;
+        fs::create_dir_all(parent).map_err(cache_error)?;
     }
     let json = serde_json::to_vec_pretty(cache).map_err(cache_error)?;
-    fs::write(cache_path, json).await.map_err(cache_error)
+    fs::write(cache_path, json).map_err(cache_error)
 }
 
 fn cache_error(error: impl fmt::Display) -> ModelsCacheError {
     ModelsCacheError::new(error.to_string())
 }
+
+#[cfg(test)]
+#[path = "cache_tests.rs"]
+mod tests;
