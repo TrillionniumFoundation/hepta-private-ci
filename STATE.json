@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 33,
+  "sequence": 34,
   "created_ms": 1798810276165,
-  "previous_commit": "fcd0f282f261bef988d9b1fa3ec3d5c4f363ea33",
-  "phase": "FINAL_MANIFEST_LIBRARY_RESERVED",
+  "previous_commit": "5d0c0a0a3e34115c99f1f76e8628cebcac709d9a",
+  "phase": "FINAL_MANIFEST_LIBRARY_RESPONSE",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810593424,
+    "last_clock_ms": 1798810597796,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -571,13 +571,31 @@
         "git_blob": "24502eed6f9687125fa00ae298757aac306f129a",
         "lines": 190
       },
-      "phase": "LIBRARY_SAVE_RESERVED",
+      "phase": "LIBRARY_RESPONSE_RETAINED",
       "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/GAMMA95_ZIP_VOLUME_MANIFEST_V1.json",
       "expected_bytes": 5441,
-      "attempts": 1
+      "attempts": 1,
+      "Library": [
+        {
+          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/GAMMA95_ZIP_VOLUME_MANIFEST_V1.json",
+          "status": "succeeded",
+          "library_file_id": "libfile_fde3_f-812e778d26a08191867d0d236e386101_8da960a3c0b48191a74898256d846263",
+          "file_name": "GAMMA95_ZIP_VOLUME_MANIFEST_V1.json",
+          "path": "/GAMMA95_ZIP_VOLUME_MANIFEST_V1.json",
+          "current_version_number": 0,
+          "file_size_bytes": 5441,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "expected_sha256": "07c99987070f4a1e0de6dc24ea56f823633e30cf8300d9e9fef8b607461c77db"
+        }
+      ]
     }
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810593424
+  "updated_ms": 1798810597796
 }
