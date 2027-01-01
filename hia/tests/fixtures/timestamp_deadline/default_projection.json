@@ -2076,7 +2076,7 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "84fc6b0d2d7c3f32dff3db4903b60872a3b42e3f6dbdd2425df6d103a6654386",
+      "current_sha256": "b7428f551ca9fe8022b9e2d7f0d3bf9e9b799ed4f0576805f133a7fa1aaa1bb7",
       "changes": [
         {
           "current_start": 173,
@@ -2088,7 +2088,7 @@
         },
         {
           "current_start": 175,
-          "current_end": 198,
+          "current_end": 199,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
@@ -2112,15 +2112,27 @@
             "    \"ndu_coefficient_profile\",\n",
             "    \"knowledge_support_normalize\",\n",
             "    \"memory_projection_digest\",\n",
-            "    \"memory_projection_canonicalize\"\n"
+            "    \"memory_projection_canonicalize\",\n",
+            "    \"neuron_phase_belief\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 211,
-          "current_end": 216,
+          "current_start": 202,
+          "current_end": 204,
+          "current_lines": [
+            "    \"prefix_admission\": \"u64-pair-to-u64-v1\",\n",
+            "    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\"\n"
+          ],
+          "original_lines": [
+            "    \"prefix_admission\": \"u64-pair-to-u64-v1\"\n"
+          ]
+        },
+        {
+          "current_start": 213,
+          "current_end": 218,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\",\n",
