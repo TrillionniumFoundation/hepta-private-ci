@@ -986,6 +986,9 @@ impl LocalThreadStore {
         if let Some(decompressed_path) = decompressed_path.as_ref() {
             remove_file_if_present(decompressed_path).await?;
         }
+        // A visible rename may come from a failed or cancelled publication barrier.
+        // Make that same rollout directory durable before retiring its pending journal.
+        sync_parent_directory(rollout_path).await?;
         self.finish_published_migration(thread_id, journal_path, legacy_names)
             .await?;
         Ok(rollout_path.to_path_buf())

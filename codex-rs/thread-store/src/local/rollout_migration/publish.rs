@@ -251,6 +251,8 @@ pub(super) async fn write_migration_journal(path: &Path) -> ThreadStoreResult<()
 pub(super) async fn sync_parent_directory(path: &Path) -> ThreadStoreResult<()> {
     #[cfg(unix)]
     {
+        #[cfg(test)]
+        recovery_sync_tests::before_parent_sync(path)?;
         let parent = path
             .parent()
             .ok_or_else(|| migration_error("rollout path has no parent directory"))?
@@ -266,3 +268,7 @@ pub(super) async fn sync_parent_directory(path: &Path) -> ThreadStoreResult<()> 
     }
     Ok(())
 }
+
+#[cfg(all(test, unix))]
+#[path = "recovery_sync_tests.rs"]
+mod recovery_sync_tests;
