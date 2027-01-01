@@ -244,9 +244,11 @@ fn one_unix_sample_preserves_microsecond_phase_and_boundary() {
         );
         assert_eq!(time.unix_micros() / 1_000, time.unix_millis());
     }
-    assert!(
-        SelfEvolutionUnixTimeV1::from_system_time(UNIX_EPOCH - Duration::from_nanos(1)).is_err()
-    );
+    let before_epoch = UNIX_EPOCH
+        .checked_sub(Duration::from_micros(1))
+        .expect("representable time before Unix epoch");
+    assert!(before_epoch.duration_since(UNIX_EPOCH).is_err());
+    assert!(SelfEvolutionUnixTimeV1::from_system_time(before_epoch).is_err());
 }
 
 #[test]

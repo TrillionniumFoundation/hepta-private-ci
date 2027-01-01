@@ -98,19 +98,13 @@ fn temporal_trace_cannot_enter_the_plasticity_action_source() {
     let mut model = RecordedControl::new();
     let receipt = commit_typed(&mut owner, &definition, &encoder, &mut model, input("run1"));
     let (query, _) = capture_typed(&owner, &receipt);
-    let before = (
-        checked(fs::read(fixture.0.join(FILE))),
-        checked(owner.witness.current()),
-    );
+    let before = (journal_bytes(&mut owner), checked(owner.witness.current()));
     assert_eq!(
         owner.witnessed_plasticity_action(&query),
         Err(CellExecutionError::IncompatibleBundle)
     );
     assert_eq!(
-        (
-            checked(fs::read(fixture.0.join(FILE))),
-            checked(owner.witness.current())
-        ),
+        (journal_bytes(&mut owner), checked(owner.witness.current())),
         before
     );
     assert_eq!((encoder.0.get(), model.executions, model.reads), (1, 1, 0));

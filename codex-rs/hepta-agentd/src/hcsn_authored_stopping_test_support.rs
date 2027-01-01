@@ -175,3 +175,37 @@ pub(crate) fn files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
     walk(root, root, &mut result);
     result
 }
+
+pub(crate) fn learning_files(
+    root: &Path,
+    learning: &crate::IntuitionPolicyLearningSink,
+) -> BTreeMap<PathBuf, Vec<u8>> {
+    let actual = std::fs::read_dir(root)
+        .expect("original learning directory")
+        .map(|entry| {
+            let entry = entry.expect("original learning entry");
+            let kind = entry.file_type().expect("original learning type");
+            assert!(
+                kind.is_file() && !kind.is_symlink(),
+                "original regular learning file"
+            );
+            entry.file_name()
+        })
+        .collect::<std::collections::BTreeSet<_>>();
+    let expected = ["ledger", "witness"]
+        .into_iter()
+        .map(std::ffi::OsString::from)
+        .collect::<std::collections::BTreeSet<_>>();
+    assert_eq!(
+        actual, expected,
+        "all original learning files remain present"
+    );
+    let (ledger, witness) = learning
+        .with_writer(codex_hepta_learning_ledger::LedgerWriter::durable_bytes_for_qualification)
+        .expect("same original learning writer")
+        .expect("complete original learning bytes");
+    BTreeMap::from([
+        (PathBuf::from("ledger"), ledger),
+        (PathBuf::from("witness"), witness),
+    ])
+}

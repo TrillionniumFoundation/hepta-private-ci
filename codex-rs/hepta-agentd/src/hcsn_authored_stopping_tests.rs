@@ -19,7 +19,7 @@ async fn authored_real_parameters_publication_requires_original_ack_and_preserve
     let mut baseline = support::baseline(&mut f);
     let intent = support::intent(&f, &baseline);
     let original = support::append(&f, &intent);
-    let before = support::files(&f.root.path().join("learning"));
+    let before = support::learning_files(&f.root.path().join("learning"), &f.learning);
     f.state.mark_app_server_ready().expect("ready");
     let task = f.start();
     let Reply::AuthoredStoppingPublication(receipt) = f
@@ -90,7 +90,10 @@ async fn authored_real_parameters_publication_requires_original_ack_and_preserve
     };
     assert_eq!(prediction.prediction.value, [1965, 2240]);
     assert_eq!(prediction.prediction.head_digest, receipt.candidate_digest);
-    assert_eq!(before, support::files(&f.root.path().join("learning")));
+    assert_eq!(
+        before,
+        support::learning_files(&f.root.path().join("learning"), &f.learning)
+    );
     f.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
@@ -119,7 +122,7 @@ async fn authored_bad_current_missing_ack_and_wrong_ledger_leave_no_publication(
             intent.publication.operation_id = id("another-operation");
         }
         let artifacts = support::files(&f.root.path().join("artifacts"));
-        let learning = support::files(&f.root.path().join("learning"));
+        let learning = support::learning_files(&f.root.path().join("learning"), &f.learning);
         f.state.mark_app_server_ready().expect("ready");
         let task = f.start();
         assert!(
@@ -138,7 +141,7 @@ async fn authored_bad_current_missing_ack_and_wrong_ledger_leave_no_publication(
         );
         assert_eq!(
             learning,
-            support::files(&f.root.path().join("learning")),
+            support::learning_files(&f.root.path().join("learning"), &f.learning),
             "{case}"
         );
         f.cancellation.cancel();
@@ -183,7 +186,7 @@ async fn authored_dropped_reply_and_expired_generator_reconcile_only_exact_histo
     let wait = expires.saturating_sub(crate::authbus_ingress::now_ms().expect("clock")) + 25;
     tokio::time::sleep(std::time::Duration::from_millis(wait)).await;
     let artifacts = support::files(&f.root.path().join("artifacts"));
-    let learning = support::files(&f.root.path().join("learning"));
+    let learning = support::learning_files(&f.root.path().join("learning"), &f.learning);
     let Reply::HistoricalAuthoredStoppingPublication(Some(after)) = f
         .handle
         .call(Request::HistoricalAuthoredStopping {
@@ -215,7 +218,10 @@ async fn authored_dropped_reply_and_expired_generator_reconcile_only_exact_histo
             .is_err()
     );
     assert_eq!(artifacts, support::files(&f.root.path().join("artifacts")));
-    assert_eq!(learning, support::files(&f.root.path().join("learning")));
+    assert_eq!(
+        learning,
+        support::learning_files(&f.root.path().join("learning"), &f.learning)
+    );
     f.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
@@ -287,8 +293,12 @@ async fn authored_current_use_rejects_unacknowledged_suffix_while_original_histo
         let baseline = support::baseline(&mut f);
         let intent = support::intent(&f, &baseline);
         let acknowledged = support::append(&f, &intent);
-        let retained =
-            std::fs::read(f.root.path().join("learning/witness")).expect("acknowledged prefix");
+        let retained = f
+            .learning
+            .with_writer(codex_hepta_learning_ledger::LedgerWriter::durable_bytes_for_qualification)
+            .expect("same original learning writer")
+            .expect("complete acknowledged prefix")
+            .1;
         let descriptor = crate::shared_terminal_process_ledger::tests::descriptor(
             &f,
             LedgerAnchor {
@@ -351,5 +361,8 @@ async fn authored_current_use_rejects_unacknowledged_suffix_while_original_histo
             );
         })
         .expect("same recovered writer");
-    assert_eq!(before, support::files(&root.path().join("learning")));
+    assert_eq!(
+        before,
+        support::learning_files(&root.path().join("learning"), &learning)
+    );
 }

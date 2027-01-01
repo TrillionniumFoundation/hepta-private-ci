@@ -239,12 +239,14 @@ async fn native_credit_lost_reply_reconciles_exact_expired_intent_without_writes
         event_digest: record.event_digest,
         chain_digest: record.chain_digest,
     };
-    let ledger_path = fixture.root.path().join("learning/ledger");
-    let witness_path = fixture.root.path().join("learning/witness");
-    let durable_before = (
-        std::fs::read(&ledger_path).expect("ledger"),
-        std::fs::read(&witness_path).expect("witness"),
-    );
+    let owner_bytes = || {
+        fixture
+            .learning
+            .with_writer(codex_hepta_learning_ledger::LedgerWriter::durable_bytes_for_qualification)
+            .expect("same original learning writer")
+            .expect("complete original durable bytes")
+    };
+    let durable_before = owner_bytes();
     tokio::time::timeout(Duration::from_secs(3), async {
         while crate::authbus_ingress::now_ms().expect("clock") <= expires_at {
             tokio::time::sleep(Duration::from_millis(5)).await;
@@ -327,13 +329,7 @@ async fn native_credit_lost_reply_reconciles_exact_expired_intent_without_writes
         panic!("expected snapshot")
     };
     assert_eq!(after, before);
-    assert_eq!(
-        (
-            std::fs::read(ledger_path).expect("ledger"),
-            std::fs::read(witness_path).expect("witness")
-        ),
-        durable_before
-    );
+    assert_eq!(owner_bytes(), durable_before);
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
