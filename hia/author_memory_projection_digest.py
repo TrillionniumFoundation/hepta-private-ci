@@ -271,19 +271,93 @@ def begin_projection():
     f.branch(eq(f, p["domain"], 1), "input", [p["work"]], "output", [p["work"]])
     for name, domain in zip(("input", "output"), DOMAINS, strict=True):
         w = f.block(name, [("work", "mutbuf")])["work"]
-        f.call(None, "append_u64_be", [w, c(f, len(domain))])
+        f.call(None, "projection_append_u64_be", [w, c(f, len(domain))])
         for byte in domain:
             f.call(None, "append_one_byte", [w, c(f, byte, "u8")])
         f.ret()
     return f
 
 
+
+def stream_helpers():
+    # These private helpers copy the same admitted stream in whole words when
+    # both extents permit it. Compression, padding and split-word behavior use
+    # the unchanged complete SHA helpers retained below.
+    functions = []
+    fields = [
+        ("source", "readbuf"), ("work", "mutbuf"), ("position", "usize"),
+        ("end", "usize"), ("used", "u64"), ("total", "u64"),
+    ]
+    f = Function("projection_absorb_bytes",
+                 fields[:2] + [("start", "usize"), ("length", "usize")],
+                 None, ["read", "write", "trap"])
+    p = f.params
+    end = add(f, p["start"], p["length"])
+    f.jump("loop", [p["source"], p["work"], p["start"], end,
+                    read(f, p["work"], 24), read(f, p["work"], 16)])
+    p = f.block("loop", fields)
+    f.branch(compare(f, "lt", p["position"], p["end"]), "width", list(p.values()),
+             "done", [p["work"], p["used"], p["total"]])
+    p = f.block("width", fields)
+    wide = both(f, compare(f, "ge", sub(f, p["end"], p["position"]), c(f, 8, "usize")),
+                compare(f, "le", p["used"], c(f, 56)))
+    f.branch(wide, "word", list(p.values()), "byte", list(p.values()))
+    for label, step in (("word", 8), ("byte", 1)):
+        p = f.block(label, fields)
+        destination = add(f, cast(f, p["used"], "usize"), c(f, 64, "usize"))
+        if step == 8:
+            value = f.op("u64", "buffer.load.u64.le", [p["source"], p["position"]])
+            f.op(None, "buffer.store.u64.le", [p["work"], destination, value])
+        else:
+            value = f.op("u8", "buffer.load", [p["source"], p["position"]])
+            f.op(None, "buffer.store", [p["work"], destination, value])
+        f.jump("advance", [p["source"], p["work"], add(f, p["position"], c(f, step, "usize")),
+                           p["end"], add(f, p["used"], c(f, step)),
+                           add(f, p["total"], c(f, step))])
+    p = f.block("advance", fields)
+    f.branch(eq(f, p["used"], 64), "compress", list(p.values()), "loop", list(p.values()))
+    p = f.block("compress", fields)
+    f.call(None, "compress_block", [p["work"]])
+    f.jump("loop", [p["source"], p["work"], p["position"], p["end"], c(f, 0), p["total"]])
+    p = f.block("done", [("work", "mutbuf"), ("used", "u64"), ("total", "u64")])
+    write(f, p["work"], 16, p["total"])
+    write(f, p["work"], 24, p["used"])
+    f.ret()
+    functions.append(f)
+
+    fields = [("work", "mutbuf"), ("value", "u64")]
+    f = Function("projection_append_u64_be", fields, None, ["read", "write", "trap"])
+    p = f.params
+    used = read(f, p["work"], 24)
+    f.branch(compare(f, "le", used, c(f, 56)),
+             "word", list(p.values()) + [used], "split", list(p.values()))
+    p = f.block("word", fields + [("used", "u64")])
+    destination = add(f, cast(f, p["used"], "usize"), c(f, 64, "usize"))
+    f.op(None, "buffer.store.u64.be", [p["work"], destination, p["value"]])
+    used = add(f, p["used"], c(f, 8))
+    total = add(f, read(f, p["work"], 16), c(f, 8))
+    f.branch(eq(f, used, 64), "compress", [p["work"], total],
+             "done", [p["work"], used, total])
+    p = f.block("compress", [("work", "mutbuf"), ("total", "u64")])
+    f.call(None, "compress_block", [p["work"]])
+    f.jump("done", [p["work"], c(f, 0), p["total"]])
+    p = f.block("done", [("work", "mutbuf"), ("used", "u64"), ("total", "u64")])
+    write(f, p["work"], 16, p["total"])
+    write(f, p["work"], 24, p["used"])
+    f.ret()
+    p = f.block("split", fields)
+    f.call(None, "append_u64_be", list(p.values()))
+    f.ret()
+    functions.append(f)
+    return functions
+
+
 def frame_number():
     f = Function("frame_number", [("work", "mutbuf"), ("bits", "u64")],
                  None, ["read", "write", "trap"])
     p = f.params
-    f.call(None, "append_u64_be", [p["work"], c(f, 8)])
-    f.call(None, "append_u64_be", [p["work"], p["bits"]])
+    f.call(None, "projection_append_u64_be", [p["work"], c(f, 8)])
+    f.call(None, "projection_append_u64_be", [p["work"], p["bits"]])
     f.ret()
     return f
 
@@ -356,7 +430,7 @@ def parser():
     args = values(p) + [take]
     f.branch(p["commit"], "text_hash", args, "text_after", args)
     p = f.block("text_hash", PARSER_FIELDS + [("take", "usize")])
-    f.call(None, "absorb_bytes", [p["source"], p["work"], p["position"], p["take"]])
+    f.call(None, "projection_absorb_bytes", [p["source"], p["work"], p["position"], p["take"]])
     f.jump("text_after", values(p) + [p["take"]])
     p = f.block("text_after", PARSER_FIELDS + [("take", "usize")])
     take = cast(f, p["take"], "u64")
@@ -375,6 +449,15 @@ def parser():
     f.branch(eq(f, p["tag"], 1), "scan", values(next_p), "invalid", [])
 
     p = f.block("scalar", PARSER_FIELDS)
+    wide = both(f, eq(f, p["have"], 0),
+                compare(f, "ge", sub(f, p["end"], p["position"]), c(f, 8, "usize")))
+    f.branch(wide, "scalar_word", values(p), "scalar_byte", values(p))
+    p = f.block("scalar_word", PARSER_FIELDS)
+    word = f.op("u64", "buffer.load.u64.le", [p["source"], p["position"]])
+    p = changed(p, position=add(f, p["position"], c(f, 8, "usize")),
+                accum=f.op("u64", "bit.or", [p["accum"], word]), have=c(f, 8))
+    f.jump("scalar_complete", values(p))
+    p = f.block("scalar_byte", PARSER_FIELDS)
     byte = cast(f, f.op("u8", "buffer.load", [p["source"], p["position"]]), "u64")
     shift = f.op("u64", "int.mul.checked", [p["have"], c(f, 8)])
     part = f.op("u64", "int.shl.checked", [byte, shift])
@@ -395,7 +478,7 @@ def parser():
     p = f.block("text_length_valid", PARSER_FIELDS)
     f.branch(p["commit"], "text_length_hash", values(p), "text_length_after", values(p))
     p = f.block("text_length_hash", PARSER_FIELDS)
-    f.call(None, "append_u64_be", [p["work"], p["accum"]])
+    f.call(None, "projection_append_u64_be", [p["work"], p["accum"]])
     f.jump("text_length_after", values(p))
     p = f.block("text_length_after", PARSER_FIELDS)
     p = changed(p, total=add(f, p["total"], c(f, 8)), remaining=p["accum"],
@@ -602,7 +685,7 @@ def generate(source):
 
     helpers = imported_helpers(source)
     functions = [entry(), field_kind(), state_valid(), begin_projection(),
-                 frame_number(), reply(), parser()]
+                 frame_number(), reply(), parser(), *stream_helpers()]
     signatures = {f.name: (tuple(v.kind for v in f.params.values()), f.result) for f in functions}
     for name, body in helpers.items():
         declaration = re.match(r"fn \w+\((.*?)\) -> \((.*?)\) effects", body)

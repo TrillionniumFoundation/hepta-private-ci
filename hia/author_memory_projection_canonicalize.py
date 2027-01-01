@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 BASE = "d5c767efe11f76e024f3e34d2f54ee8a1cb03a00"
-AUTHOR_SHA = "a924f25004d2cbbc3267d6abc8a837db2fc99d4aa63feb3bf69684e9010b1a28"
+AUTHOR_SHA = "f904021db08657da1d79b0207b15bd892c7337a32e7dd52c371df3155f7f7640"
 MAX_SOURCE = (1 << 61) - 4096
 BAD = (1 << 64) - 1
 GRAPH_MAGIC = int.from_bytes(b"HKGCAC01", "little")
