@@ -690,3 +690,16 @@ R1原outer1、完整持久、非超时。两binary构建与前置fmt均0；五�
 冻结并全量读回同一JS源码后，以BigInt交叉乘精确核不等式，direct posterior relative<9e-14、covariance absolute<4.6e-13。保留R0独审；候选代码、实际结果和阈值未改。这是明确求和假设下的条件命题，不替代任意先验或自然任务实验。
 
 [R1推导](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_THEORY_R1_ZH.md)、[精确计算](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_INEQUALITIES_R1.json)、[R0独审](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_REVIEW_R0_ZH.md)。
+
+
+## 73. HIA count 原数值 R0 与完整保存测量的独立复核
+
+冻结源码、Core、ELF与独立组合数期望帧保持不变。原唯一 evaluate 请求 outer0，输出完整且持久：24个独特案例，8正例及16拒绝例；两次发射、两个CoreVM进程共48案例、两个native进程共48调用。baseline/candidate是同一Core与ELF的两组角色，独立性来自先前不同算法的BigInt oracle，不来自角色名称。
+
+8正例每角色步数为537744、537744、538106、538106、1280618、1280618、1280618、1280618；最大值低于执行前1,290,000静态界，也保持原10,000,000入口预算。16负例全部返回原约定10或11，三块原缓冲摘要保持，预置提交标志未被成功路径掩盖。两批native墙钟分别0.134228587和0.138770314秒，总0.272998901秒；reference分别7.455830207和7.622263643秒。这些是固定小面板及进程批次时间，不是任务吞吐优势。
+
+原measurements为6,607,290B，SHA6294c09abcd027da5c9ffc4e23ad597441476252d0ef452d2fe1286f89f4296b；完整私密归档4,098,577B，SHA9641062739ab62a8ecf7d1553b72b11cc07f4aa07e9110c305814e06fe6c93cb，140成员/139成员哈希。原独立收集器核1114条件，未重新编译或执行。root随后直接读取完整保存测量，核72输入缓冲、288输出摘要记录、全部4个子报告、逐例返回码及正例步数，实际只读checker outer0。
+
+当前接口返回的是完整缓冲的摘要记录；上述原件核对没有解码原返回帧字节。HIA执行owner、PRED业务owner、真实观察语义、后验层、模型收益和采用分别保留为独立事项。本次新增owner/adopt/model均0。另拟完整帧profile须使用原OwnedSlotLeases与原artifact store，不能由摘要或期望输出重建实际输出。
+
+[完整交付索引](pred_count_kernel/COUNT_NUMERIC_DELIVERY_R0.json)、[原数值结果](pred_count_kernel/COUNT_NUMERIC_RESULT_R0.json)、[原收集器核对](pred_count_kernel/COUNT_NUMERIC_READONLY_RESULT_R0.json)、[root保存原件复核](pred_count_kernel/COUNT_NUMERIC_ROOT_RAW_REVIEW_R0.json)、[只读checker](../../tools/hcsn/pred_observation_counts_20261231/verify_count_numeric_saved.py)、[静态步数证明](pred_count_kernel/COUNT_STATIC_STEP_PROOF_ZH.md)。
