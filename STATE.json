@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 14,
+  "sequence": 15,
   "created_ms": 1798810276165,
-  "previous_commit": "1e43b27cdad78765d0ed5b719bb110bd55c42167",
-  "phase": "SCIENCE_PREFIX_DURABLE",
+  "previous_commit": "54ef6c7a89982bd571e4a60a84b776e020e8dadd",
+  "phase": "VOLUME_LOCAL_READY",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810410241,
+    "last_clock_ms": 1798810415001,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -316,7 +316,37 @@
     "attempted_file_info": 0,
     "next_offset": 0,
     "volumes": [],
-    "active": null,
+    "active": {
+      "index": 0,
+      "phase": "LOCAL_READY",
+      "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
+      "local_prepare": {
+        "authority": {
+          "exit_code": 0,
+          "session_id": null,
+          "observations": [
+            {
+              "chunk_id": "0b69ca",
+              "wall_time_seconds": 0.899252038,
+              "exit_code": 0,
+              "original_token_count": 58,
+              "output": "{\"directory\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000\",\"free_bytes\":2239021056,\"input_path\":\"/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json\",\"local_before\":{\"bytes\":13915,\"entries\":4}}\n"
+            }
+          ]
+        },
+        "result": {
+          "directory": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000",
+          "free_bytes": 2239021056,
+          "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
+          "local_before": {
+            "bytes": 13915,
+            "entries": 4
+          }
+        }
+      },
+      "reservations": [],
+      "known_results": []
+    },
     "info": null,
     "hash_state": {
       "h": [
@@ -402,5 +432,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810410241
+  "updated_ms": 1798810415001
 }
