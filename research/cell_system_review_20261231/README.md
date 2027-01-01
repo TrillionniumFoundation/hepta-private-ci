@@ -200,3 +200,8 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [多代采用判据](rsi_acceptance_r0/RSI_ACCEPTANCE_SEQUENCE_THEORY_ZH.md)补充跨确认轮次的错误预算、完整任务流统计单位和未决区间处理；精确有理数参考的原46项算术检查通过，独立静态审查完成，真实Agent任务/HIA调用/采用均为0。[HIA R2原件核对](finite_native_bridge/NATIVE_R2_RESULT_ZH.md)确认首个CoreVM case达到10M步上限，outer1、native0；接口复核已定位固定预算入口，下一步推进ABI保持优化。
 
 [共享写入器 scoped lint 收尾](c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md)：原fix0但范围守卫wrapper1保持；逐段审查两处等价poison写法后，新format-only原执行fmt0/outer0、13源不变，0重跑测试。干净main整合仍单独执行，不能沿用缺少Stage1模块的组合源覆盖主线。
+
+
+## 原 owner TerminalRead 的实际限定资格
+
+[TerminalRead 结果](terminal_read_qualification/RESULTS_ZH.md)：原唯一执行 outer0，infer-core 122 PASS、两项同源 Codex capture 集成 2 PASS，7 项新增只读视图用例各运行一次；保留原 core 1 项既有 ignored 历史测量。最终五源与受测字节相同，scoped fix/最终 fmt 无变化。三份主线父文件与冻结候选逐字匹配后纳入实现；资格仍为固定 9e 加阶段组合，干净 Rust workspace 的整合另行验证。该接口提供原终态与 capture 的借用读取，不赋予重派、当前权限或任务收益。

@@ -258,6 +258,6 @@ ICML2026 Self-Evolvers的因果经验干预支持检验经验是否真正被使�
 
 这支持沿现有框架定向改造：统一干细胞协议及生命周期，容纳连续/事件态、精确离散控制态、精确记忆三类状态语义；暂保留七个功能族，以消融收益决定进一步分化。新增细胞数和仿生名称本身不是能力证据。
 
-下一条连接是 typed retrieval commit/ACK 穿过 core、wrapper、State、socket，再把原 assignment、实际送达 context、physical request、RunStart/Decision 和独立 Outcome 显式关联。当前 typed carrier 源码候选与借用式 NativeTerminalRead 草案仍须各自独立资格，不能继承前述 23 或 2 项成绩。历史读取保留未确认 ACK 和实际失败状态；它不补造原输入、不恢复预算，也不赋予当前权限。
+下一条连接是 typed retrieval commit/ACK 穿过 core、wrapper、State、socket，再把原 assignment、实际送达 context、physical request、RunStart/Decision 和独立 Outcome 显式关联。typed carrier R1 的14项新增用例仍待干净组合执行；借用式 NativeTerminalRead 已取得另一原唯一执行的限定资格：infer-core 122 PASS（7新增）、两个同源 Codex capture 集成 2 PASS，最终五源与受测字节相同。该成绩属于固定9e加阶段组合，不继承前述23/2项，也不代表当前主线整合已通过。[TerminalRead原结果](terminal_read_qualification/RESULTS_ZH.md)保留原ignored1及完整执行范围。历史读取保留未确认 ACK 和实际失败状态；它不补造原输入、不恢复预算，也不赋予当前权限。
 
 h/a 有限尝试参考另已完成 1800 posterior、1800 joint-history 与 54 个小状态完整枚举；它解决已知观察律的有限决策计算。新的 HIA 主机环境要先冻结真实 compiler/loader/source/预算，再取得原生运行结果。系统递归自我改进仍需可版本化改进器、多代未来任务、完整成本下的强基线、因果消融和实际采用；由外部开发者持续提交代码不能代替这些实验。

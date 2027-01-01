@@ -499,3 +499,10 @@ Library V5 已实际保存 336 成员、3,177,426 B，SHA256 `f81cad6488e9fec671
 ## 52. 原 scoped lint 范围失败后的独立格式化收尾
 
 fresh R1原 `1a2cefe2a4f-13a23-6238`：fix0，285.561519s；因两处等价poison写法位于12候选外，wrapper1/292.052783s，未fmt。逐段审查后新format-only `1a2cf0ccec1-13a23-62bb`：fmt0/3.305691s、outer0/12.409894s，13最终源与冻结输入完全相同；原12受测候选、原10807库存及旧失败receipt不变。根直接读两job终态并比对13完整源码。仅额外两处等价代码修改被本次main采用；新测试/fix/科学/provider均0。旧23成绩仍为Stage1组合资格，clean-main闭包与新增R1的14测试另行验证。详见 `c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md`。
+
+
+## 53. TerminalRead 原唯一执行与最终源码
+
+原 `1a2cf071d70-13a23-6291` 的七阶段均 exit0，权威外层0/1086.018324s，原输出完整且持久，0重试。infer-core 122选中/122 PASS，7新增全部各一次；原显式 ignored 历史测量1保持。两个 Agentd capture integration 2 PASS，使用同源构建 Codex 610724024B/SHA256 `9c5e410103a34dd8a19f2e34bdd8d5cddb2d25596cf4107efe60fe75f5d34537`，集成前后字节相同。没有外部provider或科学任务。
+
+Root从56成员原始ZIP逐55 manifest核SHA、CRC，直接解析两个JUnit（122/2、无选中failure/error/skip、7新名各一），读取原runtime outer0，并比对最终五源。首次fmt只改变两个新文件排版；fix/最终fmt无变化，最终源等于受测输入。原10807库存不变；新三份生产父文件与当前主线逐字相同，两个新文件此前不存在。此为原9e加阶段组合的限定资格，不能写成干净main全仓通过。详见 [原结果](terminal_read_qualification/RESULTS_ZH.md) 和 [机器清单](terminal_read_qualification/TERMINAL_READ_QUALIFICATION_R0.json)。
