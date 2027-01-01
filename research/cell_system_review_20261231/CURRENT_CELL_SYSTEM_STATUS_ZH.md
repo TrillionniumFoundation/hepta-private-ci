@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31，原执行 UTC 日期不变。本次研究材料以 `70848273b8eef6ad8b7eb703e152ee7b78374d7a` 为父树，保留全部并发 CI 修复。活动 Gaussian 源已在 `14e9b584625b0605da6a29a997350da7e1569824` 发布，其 578/604/4 项资格各自保持固定源码范围。本轮新增 hazard prior 的 402 次真实 native 资格、完整 episode 精确拟合和两族保存件复核，不把不同执行相加为全仓通过或 RSI 收益。
+日期按用户时区记为 2026-12-31，原执行 UTC 日期不变。本次研究材料以 `a2c8f0d4873f0a0d3ed225624207756048bea23e` 为父树，保留并发 CI 及原共享 learning owner 修复；新增固定有限网格的统一数值误差推导与精确前提核对。活动 Gaussian 源已在 `14e9b584625b0605da6a29a997350da7e1569824` 发布，其 578/604/4 项资格各自保持固定源码范围。本轮新增 hazard prior 的 402 次真实 native 资格、完整 episode 精确拟合和两族保存件复核，不把不同执行相加为全仓通过或 RSI 收益。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -108,6 +108,10 @@ Gaussian 单入口现已进入活动源码，并完成正式 191 模块、2 平�
 
 这些结果分别闭合有限数值一致性、候选选择参考和原件保管。普通启动/冷撤回实际门、原生故障隔离、HIA选择器及后续独立净收益继续沿各自固定源推进。外部研发提交不等于系统自主递归改进。
 
+### 3.12 固定有限网格的统一舍入界
+
+[正值过滤推导与实际前提核对](positive_filter_roundoff_r0/RESULT_ZH.md)利用累计证据与存储后验的共同归一化因子消去，给出任意t≤64二值历史的条件解析界：后验相对/L1误差<2^-43，累计证据相对误差<2^-44，本步条件因子与观测前预测相对误差<2^-43。唯一只读检查实际0，4模型792正正规字、264补概率、99权重RNE、197精确不等式通过；另有不重执行的独立静审。此项是固定有限网格/RNE源算法的数值传播证明，未增加native轨迹或科学样本，连续Gauss误差、机器码全域正确性和任务收益分别开放。
+
 ## 4. 对框架的三项增量重构
 
 第一项是 **Cell/organ 的类型与批执行接口**。底层保持清晰的 `step(state,input,parameters)→state/output`，批执行共享 immutable model/encoder；每种状态保留自己的 codec、数值范围与迁移定义。HIA 原生内核通过确定的 ABI、effects、内存与返回码进入同一 host owner。当前五核 exhaustive dispatch 是起点，不能用 opaque bytes 消除类型不兼容。
@@ -177,7 +181,7 @@ HIA 的开发应沿可用原始工具链逐算子、逐状态 codec、逐 owner 
 
 [联合状态推导](PRED_JOINT_STATE_SUFFICIENCY_ZH.md)还构造了两种具有相同全部二元边缘但下一观察概率分别为31/64、33/64的belief。这说明通用Cell不能把六项摘要当作完整内部状态；特定八原子支持在补齐三阶矩后能够闭合，故不能误称该有限例子也需要无限矩。实际21项Fraction检查通过，未新增模型或任务样本。
 
-[新种子协议](pred_new_seed_diagnostic_r1/PROTOCOL_R1.json)已冻结：两个已知失败家族、每族16镜像对，Gaussian/direct/original-reset/original-no-reset同输入比较，另列known-law参考；保存8,320帧和20,775,168个完整F64槽，所有正负分数方向都保留。每族完整trace上界92,452,972B，分别封装后满足单文件128MiB资源边界。root完整读取五份新源码、协议及最终保存件验证器，并逐字核18源/19归档负载；冻结发布时科学执行为0；现唯一原Colab子进程已完整exit0，原outer因canonical协议副本与缩进输入的格式比较而exit1。[实际分层状态](pred_new_seed_wrapper_fix_r0/ORIGINAL_DIAGNOSTIC_STATUS_ZH.md)保留失败：29类计数均达冻结值，high-hazard全时点分类较rho=1/128增加4.296875个百分点，iid下降0.5859375个百分点，描述性配对区间分别为[2.34375,6.640625]与[-3.90625,2.34375]个百分点。全部正负指标保留；大归档的root独立回读仍在进行，业务采用0。未来协议复制validator的5项回归已通过，原实验不重跑、不改写成功。
+[新种子协议](pred_new_seed_diagnostic_r1/PROTOCOL_R1.json)已冻结：两个已知失败家族、每族16镜像对，Gaussian/direct/original-reset/original-no-reset同输入比较，另列known-law参考；保存8,320帧和20,775,168个完整F64槽，所有正负分数方向都保留。每族完整trace上界92,452,972B，分别封装后满足单文件128MiB资源边界。root完整读取五份新源码、协议及最终保存件验证器，并逐字核18源/19归档负载；冻结发布时科学执行为0；现唯一原Colab子进程已完整exit0，原outer因canonical协议副本与缩进输入的格式比较而exit1。[实际分层状态](pred_new_seed_wrapper_fix_r0/ORIGINAL_DIAGNOSTIC_STATUS_ZH.md)保留失败：29类计数均达冻结值，high-hazard全时点分类较rho=1/128增加4.296875个百分点，iid下降0.5859375个百分点，描述性配对区间分别为[2.34375,6.640625]与[-3.90625,2.34375]个百分点。全部正负指标保留；两族完整归档已经取回并完成[保存件独立复核](new_seed_saved_state_review_r0/SAVED_STATE_REVIEW_ZH.md)，原child0/outer1保持，业务采用0。未来协议复制validator的5项回归已通过，原实验不重跑、不改写成功。
 
 ## 8. 审计覆盖与交付口径
 
