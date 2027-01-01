@@ -56,6 +56,8 @@ pub use readback::CellOwnerJournalReadbackV1;
 mod genesis;
 #[path = "cell_journal_phase_clone.rs"]
 mod phase_clone;
+#[path = "cell_journal_phase_forecast.rs"]
+mod phase_forecast;
 
 #[path = "cell_journal_fence.rs"]
 mod fence;
