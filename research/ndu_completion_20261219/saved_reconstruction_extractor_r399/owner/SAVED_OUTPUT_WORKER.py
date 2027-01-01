@@ -216,7 +216,8 @@ def main(argv):
             checked(binding["path"], binding["pin"], row, 4 * MIB, name == "provenance_receipt", False)
         if str((Path(sys.prefix) / "pyvenv.cfg").resolve()) != runtime["pyvenv_cfg"]["path"]:
             raise ValueError("same bound virtual environment")
-        torch = sys.modules["saved_tensor_codec"].torch_runtime()
+        report["runtime_admission"] = {}
+        torch = sys.modules["saved_tensor_codec"].torch_runtime(journal=report["runtime_admission"])
         numpy = sys.modules["numpy"]
         if (str(Path(torch.__file__).resolve()) != runtime["torch"]["path"]
                 or str(Path(numpy.__file__).resolve()) != runtime["numpy"]["path"]):

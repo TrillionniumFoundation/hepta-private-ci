@@ -4,13 +4,16 @@ The weights-only loader is not a sandbox for attacker-controlled files. Its proc
 must have separately admitted CPU/AS limits and the pinned Torch runtime.
 """
 from io import BytesIO
+from pathlib import Path
+import importlib.util
 import os
 import pickletools
 import re
 import struct
 import sys
+import types
 import zipfile
-from saved_tensor_io import FILE_CAP, identity
+from saved_tensor_io import FILE_CAP, identity, read_pinned
 from saved_reconstruction_words import TensorWords
 
 GLOBALS = {"torch._utils _rebuild_tensor_v2", "torch DoubleStorage",
@@ -146,18 +149,94 @@ def inspect_archive(raw, journal):
         raise
 
 
-def torch_runtime(expected_version="2.9.1+cpu"):
-    if sys.byteorder != "little":
-        raise ValueError("fixed little endian host")
-    if any(os.environ.get(k) not in (None, "", "0") for k in
-           ("TORCH_FORCE_WEIGHTS_ONLY_LOAD", "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD")):
-        raise ValueError("explicit unchanged weights-only environment")
-    import torch
-    import numpy
-    if str(torch.__version__) != expected_version or numpy.__version__ != "2.3.5":
-        raise ValueError("bound Torch and NumPy versions")
-    if torch.serialization.get_safe_globals():
-        raise ValueError("no caller-added deserialization globals")
+DEFAULT_REGISTRY_SOURCES = {
+    "__init__.py": (102969, "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288"),
+    "serialization.py": (85086, "7fe6755ba65409b510e75e0435a33f444c893a82ea817ff618a5be5943298a3c"),
+    "_weights_only_unpickler.py": (22378, "76b2eafeda2078538987d5cf18e99d6371b2f747eb4f059a513fcf0ef81cf10e"),
+    "nested/__init__.py": (22077, "edb10fc1d29928572fcf636df878d0c749c2273895f3f2cac293f7dcf63110b5"),
+    "nested/_internal/nested_tensor.py": (25064, "3e3dce2199718d3ef034c05e38ad86db9a774b7d6f20b2b743ffbb098647e3d2"),
+}
+
+
+def _default_globals(torch, journal):
+    """Allow the two observed package defaults by object identity, never by name."""
+    journal.update(status="STARTED", observed=[], registry_mutation_calls=0)
+    try:
+        items = torch.serialization.get_safe_globals()
+        if type(items) is not list:
+            raise ValueError("runtime safe-global list")
+        describe = lambda x: dict(type=type(x).__module__ + "." + type(x).__qualname__,
+                                  module=getattr(x, "__module__", None), qualname=getattr(x, "__qualname__", None))
+        for index, item in enumerate(items):
+            journal["observed"].append(dict(index=index, **describe(item)))
+        module = sys.modules.get("torch.nested._internal.nested_tensor")
+        if type(module) is not types.ModuleType:
+            raise ValueError("already imported canonical nested Tensor module")
+        expected = (module.NestedTensor, module._rebuild_njt)
+        journal["expected_exports"] = [describe(x) for x in expected]
+        if (len(items) != 2 or expected[0] is expected[1]
+                or not all(any(item is export for export in expected) for item in items)
+                or not all(any(export is item for item in items) for export in expected)):
+            raise ValueError("exact package-default globals; caller additions forbidden")
+        journal.update(status="COMPLETE", exact_identity_set=True)
+    except BaseException as error:
+        journal.update(status="FAILED", first_error=dict(type=type(error).__name__, message=str(error)))
+        raise
+
+
+def torch_runtime(expected_version="2.9.1+cpu", journal=None):
+    if journal is None:
+        journal = {}
+    if type(journal) is not dict or journal:
+        raise ValueError("fresh runtime admission journal")
+    journal.update(status="STARTED", sources_before={}, sources_after={}, globals={}, secondary_errors=[])
+    package, primary, torch = None, None, None
+    try:
+        if sys.byteorder != "little":
+            raise ValueError("fixed little endian host")
+        if any(os.environ.get(k) not in (None, "", "0") for k in
+               ("TORCH_FORCE_WEIGHTS_ONLY_LOAD", "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD")):
+            raise ValueError("explicit unchanged weights-only environment")
+        journal["existing_runtime"] = {name: name in sys.modules for name in ("torch", "numpy")}
+        specification = importlib.util.find_spec("torch")
+        if specification is None or specification.origin is None:
+            raise ValueError("installed Torch source location")
+        package = Path(specification.origin).parent
+        for name, (size, sha256) in DEFAULT_REGISTRY_SOURCES.items():
+            row = {}
+            journal["sources_before"][name] = row
+            read_pinned(package / name, dict(bytes=size, sha256=sha256), row, private=False)
+        import torch
+        import numpy
+        if str(torch.__version__) != expected_version or numpy.__version__ != "2.3.5":
+            raise ValueError("bound Torch and NumPy versions")
+        for module_name, relative in (("torch", "__init__.py"), ("torch.serialization", "serialization.py"),
+                ("torch._weights_only_unpickler", "_weights_only_unpickler.py"),
+                ("torch.nested", "nested/__init__.py"),
+                ("torch.nested._internal.nested_tensor", "nested/_internal/nested_tensor.py")):
+            module = sys.modules.get(module_name)
+            if type(module) is not types.ModuleType or Path(module.__file__) != package / relative:
+                raise ValueError("loaded default-global module is the pinned source")
+        _default_globals(torch, journal["globals"])
+    except BaseException as error:
+        primary = error
+        journal.update(status="FAILED", first_error=dict(type=type(error).__name__, message=str(error)))
+    finally:
+        if package is not None:
+            for name, (size, sha256) in DEFAULT_REGISTRY_SOURCES.items():
+                row = {}
+                journal["sources_after"][name] = row
+                try:
+                    read_pinned(package / name, dict(bytes=size, sha256=sha256), row, private=False)
+                except BaseException as error:
+                    if primary is None:
+                        primary = error
+                        journal.update(status="FAILED", first_error=dict(type=type(error).__name__, message=str(error)))
+                    else:
+                        journal["secondary_errors"].append(dict(scope=name, type=type(error).__name__, message=str(error)))
+    if primary is not None:
+        raise primary
+    journal["status"] = "COMPLETE"
     return torch
 
 

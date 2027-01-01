@@ -120,7 +120,8 @@ def run_saved_outputs(manifest, output_root, report, wall_seconds=900):
         documents = load_bindings(manifest, report["bindings"])
         check()
         report["torch_import_entered"] = True
-        torch = torch_runtime()
+        report["runtime_recheck"] = {}
+        torch = torch_runtime(journal=report["runtime_recheck"])
         report.update(torch_import_returned=True, torch_version=str(torch.__version__))
         validation_journal = {}
         report["splits"]["validation"] = validation_journal
