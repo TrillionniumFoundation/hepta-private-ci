@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.moment-ndu.time-family.source-basis.v1",
+  "status": "SOURCE_ONLY",
+  "publication_prefix": "research/ndu_portfolio_continuation_20261229/moment_ndu_time_family_bridge_v1",
+  "basis_files": [
+    {
+      "path": "basis/source/moment_consumer.py",
+      "git_blob": "9c129fb4539b2fa2296596a12266810f8cb750c0",
+      "bytes": 5709,
+      "sha256": "9ded5b812b12d923398a5ece04614e017b7c37bece111079dd795430a34472ff",
+      "lines": 126,
+      "citation": "S1",
+      "scope": "_moments/_phi_point/enclose; exact unscaled h=1 consumer; repository path not inferred"
+    },
+    {
+      "path": "basis/source/m9_interval_math.py",
+      "git_blob": "2c01e690377be3a1c3eb104b18a66fda74d09bd1",
+      "bytes": 3918,
+      "sha256": "ed905eb90563e7f15b605f0dc709e4afc988899b4400cd0dc72a595e20ca7f12",
+      "lines": 92,
+      "citation": "S2",
+      "scope": "fixed-coefficient inverse/slope and shared Work reservations"
+    },
+    {
+      "path": "basis/source/m9_interval_fixed.py",
+      "git_blob": "7d7bf149a0492c24849bdfc3a28a302202d7a437",
+      "bytes": 4212,
+      "sha256": "f99a073a08fd2b35fac942d008ebfa62cce90dc4d5995d01c0904159839df3e9",
+      "lines": 129,
+      "citation": "S3",
+      "scope": "DELTA=1, M=9, recorded binary64 constants and P256 gates"
+    },
+    {
+      "path": "basis/source/m9_elementary.py",
+      "git_blob": "93b1fec5081d5a3f045ec24a180ab40dde261b9e",
+      "bytes": 3933,
+      "sha256": "f7b3ee2ccd45cfd71f12338d345100568d93938ac29afe6e0225fb52d4e3aae0",
+      "lines": 99,
+      "citation": "S4",
+      "scope": "fixed h_point, directed series and ROOT_BITS=160 inverse"
+    },
+    {
+      "path": "basis/theory/dynamic_control.md",
+      "git_blob": "8ba724db1ad8637e1701da3142780fa46bd96d09",
+      "bytes": 14489,
+      "sha256": "8332c8891ae18f0cb03574ddd4db41faaf2842146b80b285a4141e4e9da83a8a",
+      "lines": 171,
+      "citation": "R1",
+      "scope": "existing implicit h family and conditional perturbation"
+    },
+    {
+      "path": "basis/theory/compute_clock.md",
+      "git_blob": "56f1b8c250223ad5be4f634a739de4da0b184153",
+      "bytes": 13334,
+      "sha256": "092cc535e3924889ef6a8382bef29b80b04737c2c83ad2ffde102cc98df7bf93",
+      "lines": 197,
+      "citation": "R2",
+      "scope": "service-clock vs exposure distinction; stated jump-driver scope"
+    },
+    {
+      "path": "basis/theory/unscaled_finite_ctmc.md",
+      "git_blob": "3ba27e8240873d0db00aa8b40b0c69c0878e112f",
+      "bytes": 17828,
+      "sha256": "d3fff35c852d3d25643f04592b0874cf92e1cd0986b98c0ca03da7aa65c628b4",
+      "lines": 320,
+      "citation": "P1",
+      "scope": "existing unscaled finite-state convergence; no reproof claimed"
+    },
+    {
+      "path": "basis/theory/variance_rate_finite_ctmc.md",
+      "git_blob": "42d095ff347965d9b5325c68ab4650c2c82f2857",
+      "bytes": 14212,
+      "sha256": "4c65ffe99ce4b4c49b7694391f1c5e5b4cedab71d8ad894392458d1c0d129991",
+      "lines": 218,
+      "citation": "P2",
+      "scope": "separate variance-rate family"
+    },
+    {
+      "path": "basis/theory/variance_rate_generator.md",
+      "git_blob": "908b7e5064a9519417850c3941b1c45d4545e566",
+      "bytes": 8813,
+      "sha256": "61ec5c3ea3788934b4fb26054c014a728a7b4703a5422361d91d15a7862db918",
+      "lines": 157,
+      "citation": "P3",
+      "scope": "separate variance-rate local generator and conditional convergence"
+    }
+  ],
+  "m9_original_packet": {
+    "git_blob": "41bf1189c64ec35becf4eb6409dd5c17612a4471",
+    "bytes": 96818,
+    "sha256": "1d72333e7fd5088d39748f0842fcc0a050f4835d050a04d3b301bc6cc4c19941",
+    "purpose": "locate elementary; directly fetched original matched"
+  },
+  "evidence_paths_are_read_only_not_a_runnable_import_closure": true,
+  "old_sources_modified": false,
+  "old_tests_inherited_as_continuous_limit_evidence": false,
+  "new_result_scope": [
+    "current h1 source binding",
+    "two h families and limits",
+    "uniform moment/inverse remainder",
+    "finite-jump entropic distinction",
+    "finite interface and unexecuted analytic cases"
+  ],
+  "existing_results_not_relabelled": [
+    "finite CTMC existence/feedback/global convergence",
+    "encoder lumpability/control reduction",
+    "complete policy regret"
+  ],
+  "unknown_physical_calibration": true,
+  "unknown_numerical_h_family_qualification": true,
+  "execution": {
+    "AST": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "solver": 0,
+    "reference": 0,
+    "model": 0,
+    "provider": 0,
+    "tests": 0,
+    "refs": 0
+  }
+}
