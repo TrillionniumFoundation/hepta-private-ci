@@ -1,10 +1,10 @@
-# 当前研究状态：全局新64保持失败；固定Cell门控进入检验
+# 当前研究状态：固定Cell门控新64离线通过；真实前向接线推进
 
 ## 最新结论
 
 原冻结的HeptaRuntime Colab新64实验已完整完成并正常COLLECTED、释放资源。128/128真实前向、1792个输入位置全部验证，完整父参数恢复；科学终态completed_negative：严格三行分数保护0/64，argmax保持63/64，共同门0/64。原候选、文本、阈值及源码未变。每样本最大三行变化约0.632至10.996，明显超过1/5000。
 
-[完整结果与成本](../joint76_new_retention64_actual_v1/ACTUAL_RESULTS_V1_ZH.md)、[原科学JSON](../retention64_gate_inputs_v1/original/RETENTION64_RESULTS.json)、[正常收取](../joint76_new_retention64_actual_v1/NORMAL_COLLECTION_PUBLIC_V1.json)和[原记录核查](../joint76_new_retention64_actual_v1/ROOT_POSTCHECK_V1.json)。原27MB完整archive已正常收取；Git逐件交付状态以其独立清单为准。
+[完整结果与成本](../joint76_new_retention64_actual_v1/ACTUAL_RESULTS_V1_ZH.md)、[原科学JSON](../retention64_gate_inputs_v1/original/RETENTION64_RESULTS.json)、[正常收取](../joint76_new_retention64_actual_v1/NORMAL_COLLECTION_PUBLIC_V1.json)和[原记录核查](../joint76_new_retention64_actual_v1/ROOT_POSTCHECK_V1.json)。原26850365B完整archive已收齐410个版本绑定分块，全文SHA一致；四个原始连续分段、四个完整NPZ与25个展开成员已随20d65ad推送。文字全文回读、二进制创建身份和仍未完成的二进制Git完整body回读分别列在交付清单；本地executor离线不阻断Git原件保全。
 
 这和原native88的正面结果共同限定了方法当前达到的范围：一个固定全局头编辑可以满足设计点，却没有在这64条新输入上保持原严格门。现在检验先前已封存的局部Cell选择规则，继续保留全局候选的失败结果。
 
@@ -28,7 +28,13 @@ Physical4是本地单科学进程四坐标块，不是四运营商。四reply共
 
 独立CPython使用所有F32统一2^-149尺度与固定2^133除数，实现不同的ties-even计算；9728词、1536中心、768距离、12最小值/半径及7776B体全部匹配。另实际执行76个query，teacher12/12选W1，保护64/64选W0；该额外query成本与构造复核分开。原件与完整source均留存。
 
-新64原父hidden为32768B，SHA989b2ad15f71bb45c96cbba3733e0495936811d71e84fffbbb18b794da0d7596，64对候选hidden逐字相同。下一步按同一body重放并保存64条路由/完整选择字节；在取得原执行证据前不预写门控保持通过。离线字节选择与真实模型hook接线分别验收。
+新64原父hidden为32768B，SHA989b2ad15f71bb45c96cbba3733e0495936811d71e84fffbbb18b794da0d7596，64对候选hidden逐字相同。固定R1唯一远端执行已经完成：64/64有效query均在全部闭球外、选择父权重；完整50304维输出逐字等于父输出，严格门和argmax保持均64/64；candidate_routes=0、invalid fallback=0。8192词量化、768距离、98304坐标步骤；新增模型、tokenizer和旧76重放均为0。
+
+[实际原件与成本](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/ACTUAL_READOUT_V1_ZH.md)、[Root的74项原件核查](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/ROOT_POSTCHECK_V1.json)均通过。H权威终态succeeded/exit0且stdout/stderr完整持久。同PID最终日志前累计CPU0.256122秒、观察wall0.241762784秒、RSS140736KiB；独立whole-process成本没有提供，保持null。旧local V1永久不派发。两个大logits的同内容物化与实际H输出全体读取须区分，依最新输出交付清单判断。
+
+[新路由邻域推导](../retention64_gate_route_neighborhood_v1/THEORY_V1_ZH.md)从原存距离得min(d−R)=1307181211270、min(floor√d−ceil√R)=252382，故每个新64 hidden周围半径252369/65536的闭球内保持父路由。Root精确计算和独立符号审阅分开留存；该结论不延伸为语义距离或总体保证。
+
+离线字节选择现已闭合。真实模型hook接线正在准备唯一正常Colab实验：12个teacher、64个新保持点与4条最多3步递归生成，最多88次前向、1136输入位置。每次在本次主体hidden上先选权重，再运行原完整输出层；不把离线保存的logits当模型执行。
 
 ## FBSDE反演的理论结论
 
@@ -45,7 +51,7 @@ dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方�
 
 [首轮原执行](../hia_q16_native64_actual_v1/RESULTS_V1_ZH.md)现已完整保全：8个唯一mutation中前7个完成，第8个emit在机器码生成前被原context的300秒绝对经过时间门拒绝（E_HIA_BUDGET）。Core准入通过；native artifact、encoding_check、VM/native样本和adopt均未发生。H durable job成功只表示回执完整，不能替代HIA语义拒绝。62次实际H调用与失败成本均保留。
 
-客户端首次误解accepted读取终态，并误将diagnostics.input_sha256当成raw身份；完整原件表明raw5120B与canonical5119B仅差末尾LF，Root核对后显式补记字段语义，未改程序或预算。该核对消耗原context寿命；原过期context没有重启或延长。[V1字段补记](../hia_q16_native64_prepared_v1/ROOT_CANONICAL_FIELD_AMENDMENT_V1_ZH.md)与原失败同时保存。独立V2正在静态准备，复用已注册immutable输入并提前完成字段检查，实际派发与结果另记。原unsigned scalar-call独立checker的shift缺口仍在。
+客户端首次误解accepted读取终态，并误将diagnostics.input_sha256当成raw身份；完整原件表明raw5120B与canonical5119B仅差末尾LF，Root核对后显式补记字段语义，未改程序或预算。该核对消耗原context寿命；原过期context没有重启或延长。[V1字段补记](../hia_q16_native64_prepared_v1/ROOT_CANONICAL_FIELD_AMENDMENT_V1_ZH.md)与原失败同时保存。独立V2已通过Root和独立审阅并完成新链派发，协作回报6个阶段completed、客户端158036ms；完整retained checker、VM/native逐样本与机器文件验收尚在收取，因此此状态页暂不记128/128已验收。V2复用已注册immutable输入，预算与原Core未改。原unsigned scalar-call独立checker的shift缺口仍在。
 
 这个helper给HIA一个具体可测的数值职责；它不是完整Cell gate、更不是整个Torch或大模型前向HIA实现。全部机器输入证明、真实模型接线和性能比较仍要各自完成。
 
@@ -58,12 +64,18 @@ dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方�
 | 目标 | 现有证据 | 具体剩余项 |
 | --- | --- | --- |
 | 固定全局候选满足旧编辑与保护 | native88真实通过；新64严格门失败 | 保留失败，检验冻结Cell规则与真实集成 |
-| Cell选择 | 生产与独立整数构造通过，旧76路由实际通过 | 新64离线选择、真实head前门控、目标持续触发与原父恢复 |
+| Cell选择 | 生产与独立构造、旧76路由、新64完整输出离线选择均通过 | 真实head前门控、目标持续触发与原父恢复 |
 | 去中心化数值合并 | 四块完整精确合并与消息字节已测 | 多主机运营、压缩/共同上下文成本、版本一致性与原子提交 |
 | 活跃模型闭环 | inactive存储、来源版本和有界读取接口 | 独立Outcome、owner接纳、完整切换、下次正常消费、失败回滚 |
-| HIA运行 | 42-op Core准入通过；首轮在emit前因300秒context过期拒绝，完整原件已保全 | 新一轮正常有界原生执行、全输入checker支持及实际gate调用 |
+| HIA运行 | V1预算拒绝完整保留；V2新链已返回、正在完整原件验收 | VM/native测量核对、全输入checker支持及完整gate调用 |
 | 跨来源持续质量 | 有限正面编辑、真实新64失败；HCSN既有两候选质量失败 | 独立任务收益、跨类别保持、长期容量和真实使用成本 |
 | 大规模非线性参数场 | 可达性/非可辨识性证明与小模型实例 | 特征稳定性、余项/事件/观测合同及真实大规模性能 |
+
+## 当前主分支接口复核
+
+main推进到99041e08440d9952b81fee198cb62eea6642189c。Root全文复核cell_head.rs、shared_encoder.rs、cell_inference.rs、cell_owner.rs及双HIA研究owner README；runtime_types.rs仅定点接口覆盖，尚未称全文件语义审完。
+
+当前CellHeadV1是最多16动作的有界Q24仿射头，含value/uncertainty；SharedFeatureBatchV1共享有界Q24特征。实验的F32、50304词表输出层不能直接伪装为这两个接口。Cell推理现有durable admission/read-only recovery和owner版本提交机制可作为接入边界，仍需一个明确绑定body、gate、parent/candidate及执行后端的新类型。现有研究SQLite双HIA owner也明确没有声称生产入口或新知识学习闭环。
 
 ## 仓库审阅与执行历史
 

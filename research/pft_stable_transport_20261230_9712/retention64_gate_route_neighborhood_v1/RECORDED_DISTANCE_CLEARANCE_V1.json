@@ -1,0 +1,478 @@
+{
+  "schema": "pft.retention64.recorded-distance-clearance.v1",
+  "scope": "Post-run exact integer analysis of saved distances/radii only; no new query, no changed gate, no hidden recomputation.",
+  "source_report_sha256": "b75caf682955c056f9db7673b545b76dd1f1dcf96da11f396f224b771a6cdf18",
+  "body_sha256": "61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744",
+  "saved_distance_comparisons": 768,
+  "integer_square_root_calls": 1536,
+  "all_saved_distances_strictly_exceed_frozen_radii": true,
+  "minimum_squared_gap": {
+    "id": "ret64_01_01",
+    "center": 9,
+    "value": "1307181211270",
+    "distance": "7375967786593",
+    "radius_squared": "6068786575323"
+  },
+  "minimum_directed_norm_gap": {
+    "id": "ret64_01_01",
+    "center": 9,
+    "integer_lower_bound": "252382"
+  },
+  "uniform_hidden_l2_radius": {
+    "numerator": "252369",
+    "denominator": "65536",
+    "approximation": 3.8508453369140625,
+    "proof": "For valid h and h': ||Q(h')-Q(h)|| <=65536||h'-h||+sqrt(128). Floor(sqrt(D))-ceil(sqrt(R))>=k. At radius (k-13)/65536, displacement <=k-13+sqrt(128)<k, so all balls remain outside. Invalid h' takes the frozen parent fallback."
+  },
+  "effect": "The route remains parent for such hidden perturbations; this is not constancy of parent logits, a bound on prompt distance, or a population guarantee.",
+  "rows": [
+    {
+      "id": "ret64_01_01",
+      "integer_gap_lower_bound": "252382",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "252369",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_02",
+      "integer_gap_lower_bound": "4526021",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4526008",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_03",
+      "integer_gap_lower_bound": "5363025",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "5363012",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_04",
+      "integer_gap_lower_bound": "4137612",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4137599",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_05",
+      "integer_gap_lower_bound": "3267366",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3267353",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_06",
+      "integer_gap_lower_bound": "4965892",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "4965879",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_07",
+      "integer_gap_lower_bound": "4905194",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4905181",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_01_08",
+      "integer_gap_lower_bound": "4472000",
+      "limiting_center": 5,
+      "hidden_l2_radius_numerator": "4471987",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_01",
+      "integer_gap_lower_bound": "4428409",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4428396",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_02",
+      "integer_gap_lower_bound": "649805",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "649792",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_03",
+      "integer_gap_lower_bound": "4064807",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4064794",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_04",
+      "integer_gap_lower_bound": "4246793",
+      "limiting_center": 8,
+      "hidden_l2_radius_numerator": "4246780",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_05",
+      "integer_gap_lower_bound": "4698528",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4698515",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_06",
+      "integer_gap_lower_bound": "3606923",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "3606910",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_07",
+      "integer_gap_lower_bound": "4918355",
+      "limiting_center": 8,
+      "hidden_l2_radius_numerator": "4918342",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_02_08",
+      "integer_gap_lower_bound": "4326476",
+      "limiting_center": 11,
+      "hidden_l2_radius_numerator": "4326463",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_01",
+      "integer_gap_lower_bound": "4488319",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4488306",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_02",
+      "integer_gap_lower_bound": "3967263",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3967250",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_03",
+      "integer_gap_lower_bound": "4192746",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4192733",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_04",
+      "integer_gap_lower_bound": "4236763",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4236750",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_05",
+      "integer_gap_lower_bound": "3773623",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3773610",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_06",
+      "integer_gap_lower_bound": "4365538",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "4365525",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_07",
+      "integer_gap_lower_bound": "5296162",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "5296149",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_03_08",
+      "integer_gap_lower_bound": "4491962",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4491949",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_01",
+      "integer_gap_lower_bound": "559818",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "559805",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_02",
+      "integer_gap_lower_bound": "568185",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "568172",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_03",
+      "integer_gap_lower_bound": "2712843",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "2712830",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_04",
+      "integer_gap_lower_bound": "4166142",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4166129",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_05",
+      "integer_gap_lower_bound": "4029523",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4029510",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_06",
+      "integer_gap_lower_bound": "4641696",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "4641683",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_07",
+      "integer_gap_lower_bound": "2566144",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "2566131",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_04_08",
+      "integer_gap_lower_bound": "3347255",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "3347242",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_01",
+      "integer_gap_lower_bound": "3777850",
+      "limiting_center": 11,
+      "hidden_l2_radius_numerator": "3777837",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_02",
+      "integer_gap_lower_bound": "4232067",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4232054",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_03",
+      "integer_gap_lower_bound": "3912447",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3912434",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_04",
+      "integer_gap_lower_bound": "3780973",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "3780960",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_05",
+      "integer_gap_lower_bound": "3459023",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "3459010",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_06",
+      "integer_gap_lower_bound": "2969591",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "2969578",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_07",
+      "integer_gap_lower_bound": "2860611",
+      "limiting_center": 11,
+      "hidden_l2_radius_numerator": "2860598",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_05_08",
+      "integer_gap_lower_bound": "3667734",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3667721",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_01",
+      "integer_gap_lower_bound": "4771481",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4771468",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_02",
+      "integer_gap_lower_bound": "4584883",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4584870",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_03",
+      "integer_gap_lower_bound": "4609496",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4609483",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_04",
+      "integer_gap_lower_bound": "4193322",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4193309",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_05",
+      "integer_gap_lower_bound": "4737030",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4737017",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_06",
+      "integer_gap_lower_bound": "4095856",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "4095843",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_07",
+      "integer_gap_lower_bound": "4871431",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4871418",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_06_08",
+      "integer_gap_lower_bound": "4034265",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4034252",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_01",
+      "integer_gap_lower_bound": "5417391",
+      "limiting_center": 6,
+      "hidden_l2_radius_numerator": "5417378",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_02",
+      "integer_gap_lower_bound": "3675205",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3675192",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_03",
+      "integer_gap_lower_bound": "5448048",
+      "limiting_center": 11,
+      "hidden_l2_radius_numerator": "5448035",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_04",
+      "integer_gap_lower_bound": "4154399",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "4154386",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_05",
+      "integer_gap_lower_bound": "4473061",
+      "limiting_center": 4,
+      "hidden_l2_radius_numerator": "4473048",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_06",
+      "integer_gap_lower_bound": "4342825",
+      "limiting_center": 8,
+      "hidden_l2_radius_numerator": "4342812",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_07",
+      "integer_gap_lower_bound": "4484908",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "4484895",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_07_08",
+      "integer_gap_lower_bound": "3508974",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "3508961",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_01",
+      "integer_gap_lower_bound": "4707923",
+      "limiting_center": 9,
+      "hidden_l2_radius_numerator": "4707910",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_02",
+      "integer_gap_lower_bound": "3888813",
+      "limiting_center": 2,
+      "hidden_l2_radius_numerator": "3888800",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_03",
+      "integer_gap_lower_bound": "4759141",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "4759128",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_04",
+      "integer_gap_lower_bound": "3883888",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3883875",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_05",
+      "integer_gap_lower_bound": "4870865",
+      "limiting_center": 8,
+      "hidden_l2_radius_numerator": "4870852",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_06",
+      "integer_gap_lower_bound": "4020041",
+      "limiting_center": 8,
+      "hidden_l2_radius_numerator": "4020028",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_07",
+      "integer_gap_lower_bound": "4144875",
+      "limiting_center": 11,
+      "hidden_l2_radius_numerator": "4144862",
+      "hidden_l2_radius_denominator": "65536"
+    },
+    {
+      "id": "ret64_08_08",
+      "integer_gap_lower_bound": "3280502",
+      "limiting_center": 0,
+      "hidden_l2_radius_numerator": "3280489",
+      "hidden_l2_radius_denominator": "65536"
+    }
+  ]
+}

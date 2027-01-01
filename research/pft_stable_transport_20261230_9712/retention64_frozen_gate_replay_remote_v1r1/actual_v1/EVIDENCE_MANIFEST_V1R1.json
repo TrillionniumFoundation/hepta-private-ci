@@ -1,0 +1,91 @@
+{
+  "schema": "pft.retention64.frozen-gate-remote-evidence.v1r1",
+  "source_tree": "79809d772d0332d9d86d13a2b696f51f09180e62",
+  "root_review_blob": "d2d9426caadaaa75f4aead56061c285077920f60",
+  "job_id": "1a2cf8d34e1-17916-1c2",
+  "dispatches": 1,
+  "local_v1_dispatches": 0,
+  "model_calls": 0,
+  "native_gated_forward": false,
+  "whole_process_cost": null,
+  "raw_text_files": [
+    {
+      "name": "RUN_RECEIPT_V1.json",
+      "blob": "a0c9c7bd3014397fd830cec47e44649f97a70ce2",
+      "bytes": 70590,
+      "sha256": "4b9449c2e3810e2ce73677c60094cc3f0329926b1aa56bc1f45c17b2d7afd9ca"
+    },
+    {
+      "name": "REPLAY_REPORT_V1.json",
+      "blob": "f92de8156780739c65aa0e5ea6af7a9b2341bd93",
+      "bytes": 66106,
+      "sha256": "b75caf682955c056f9db7673b545b76dd1f1dcf96da11f396f224b771a6cdf18"
+    },
+    {
+      "name": "REMOTE_STDERR.json",
+      "blob": "0f6fb8d3d6bdc1f7cf98d0afbec66bbff87bfe3e",
+      "bytes": 4900,
+      "sha256": "615b795322b9e1b5dc29867947d649f5e341f8a861b4cb935dce84f4935d2852"
+    },
+    {
+      "name": "REMOTE_STDOUT.json",
+      "blob": "f75efa63eaa6e8013f3977774cd39d3f35952005",
+      "bytes": 258,
+      "sha256": "18d6d1fec54971ef8aaeeec1143919d9f277a0db31d423159eccbeb3bffd9c20"
+    },
+    {
+      "name": "H_START_RESPONSE.original.json",
+      "bytes": 14415,
+      "sha256": "83b869ad9962bc3d490a2bb9f093e3181060ed7b40215d8feae5ab11845e6bd8"
+    },
+    {
+      "name": "H_TERMINAL_RESPONSE.original.json",
+      "bytes": 735,
+      "sha256": "9d2e97f8ced7910a78d6ec7a87b5f3f817712c832d2be9040cf69056954a1bc3"
+    },
+    {
+      "name": "H_LOG_READ_RESPONSE.original.json",
+      "bytes": 16179,
+      "sha256": "febc2f79d3179cc8e0131cda48cdce22fea2e0922427753498173ebc8c5343db"
+    },
+    {
+      "name": "ACTUAL_READOUT_V1_ZH.md",
+      "bytes": 5592,
+      "sha256": "ad6fabc5a3200ae609b91c2940a5e23ceb83a2752ba566b45982912cf2f59762"
+    },
+    {
+      "name": "OUTPUT_READ_BINDINGS_V1.json",
+      "bytes": 2496,
+      "sha256": "38c39632996c5d5455c77fdd5f0ec34529091ebda9abe6b0599e21048347df36"
+    }
+  ],
+  "selected_hidden": {
+    "filename": "SELECTED_HIDDEN.f32le",
+    "bytes": 32768,
+    "sha256": "989b2ad15f71bb45c96cbba3733e0495936811d71e84fffbbb18b794da0d7596",
+    "blob": "03e963a4b18c48955e44990644acde825275ed8d",
+    "source": "fixed extracted capsule parent_hidden_base64, exact identical content to replay output identity; not a new full remote read",
+    "git_binary_readback": false,
+    "reason": "connector only accepts UTF-8; source capsule bytes and create_blob response retained"
+  },
+  "pending_same_content_payload_materialization": {
+    "SELECTED_A_LOGITS.f32le": {
+      "bytes": 6438912,
+      "sha256": "c25ef94a06ba4b7b55db729901a576dfb58f1ed5ecdbdc99ca5fc97cff7f3768"
+    },
+    "SELECTED_B_LOGITS.f32le": {
+      "bytes": 6438912,
+      "sha256": "7b9c180f107f509a6919a7669131fd762663662e1261a36abc2bfc883de3cfa9"
+    }
+  },
+  "pending_scope": "Two logits files remain in authoritative remote output; this tree includes hidden but does not claim logits bytes newly materialized. Root authorized original parent NPZ same-content payload reuse.",
+  "rules_unchanged": true,
+  "body_unchanged": true,
+  "candidate_unchanged": true,
+  "original_negative64_preserved": true,
+  "old_teacher_routes_one": 12,
+  "old_development_routes_zero": 64,
+  "prior_queries_rerun": 0,
+  "metadata_draft_tree_preserved": "9c7f02f5ff0db614e3b6ade4a5a9ec597c774a5c",
+  "metadata_delta": "Fill chunk_sha256/length from original binary_read response fields and restrict pending payload list to the two not-yet-materialized logits. Original output and H receipts unchanged."
+}
