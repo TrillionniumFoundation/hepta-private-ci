@@ -1,0 +1,84 @@
+{
+  "schema": "pft.variable-roster-codec.v2.design-status",
+  "status": "SOURCE_ONLY_DESIGN_NOT_IMPLEMENTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "repository_visibility": "public",
+  "purpose": "Make R0 and cell13 expressible under a new bounded formal codec/roster version, while preserving original V1 bytes and claims",
+  "source_review": {
+    "legacy_decoder": {
+      "blob": "c3ed65affd69343dc072467fdaba7e56367c3df9",
+      "bytes": 4307,
+      "sha256": "65a4bb97a5520cde6385dfdd83fc4ce8d48dbdf625f59bd596232126efa3b644",
+      "read_complete": true,
+      "execution": 0
+    },
+    "legacy_codec_package": "af217557bc5dbb08b017231655d55381eb42d7bf",
+    "fixed12_indexed_core": {
+      "blob": "495c92af20601c5ebf97877857eeb9e5b05f09c6",
+      "bytes": 22550,
+      "sha256": "9632aed0aac9572b6a2452d37d53c2815a2a3641b81268e542459b546da5fc60",
+      "prior_static_peer_tree": "faeae7e8fb359582fb34d885561165f69198e2c7"
+    },
+    "append_geometry": {
+      "blob": "747019ee86a54d5c9be557ea9c76b1775d4c2c2a",
+      "sha256": "72265114a911bccc5b219481747ea9888d2acc27a61bb5476ac76b1cfb19f2ee",
+      "prepared_tree": "4d4b78c0910a498b8119f206c2fdfa55ea650473"
+    },
+    "typed_owner_source_only": "da0cbe0201d6bbb61b4455c2229ecf514bd3b5ad"
+  },
+  "final_format_decisions": {
+    "legacy_factor_record_bytes": 544,
+    "codec_v2_header_bytes": 192,
+    "max_cells": 64,
+    "zero_radius_allowed": true,
+    "zero_hidden_allowed": false,
+    "max_factor_container_bytes": 35008,
+    "max_expanded_patch_bytes": 98304,
+    "future_gate_center_wire": "u32 biased Q16, not F32",
+    "future_gate_record_bytes": 520,
+    "future_gate_header_bytes": 32,
+    "max_future_gate_body_bytes": 33312,
+    "future_gate_generation_parameter": true,
+    "future_gate_reserved_status_codes": "0x80000000..0x80000003",
+    "codec_radius_max": "144115188075855872",
+    "gate_radius_max": "36028797018963968",
+    "no_implicit_radius_clipping": true,
+    "old_payload_prefix_preserved": true,
+    "old_fixed12_gate_body_literal_bytes_reused": false
+  },
+  "draft_history": {
+    "preliminary_format_blob": "79f5012905a60ae80a1e8ee1419fb88e1b34031e",
+    "preliminary_migration_blob": "3784f7fa8b6f1803b02ddec87d900e53b2af7cf7",
+    "note": "Unreviewed drafts retained. Final types clarify exact digest-domain byte0, and choose packed u32 centers:32+520N. The earlier u64-center draft32+1032N would reach66080B and is not the final proposal."
+  },
+  "unchanged": [
+    "legacy codec source",
+    "legacy payload and outputs",
+    "old shared-W1 gate",
+    "fixed12 indexed gate",
+    "active generations",
+    "native88/retention evidence",
+    "original thresholds"
+  ],
+  "remaining_before_execution": [
+    "Root review of this design",
+    "new decoder/gate/owner-adapter source and source freeze",
+    "official buffer/profile/ABI admission",
+    "finite new-version qualification",
+    "input and predecessor binding",
+    "explicit authorized migration/append and atomic owner publication",
+    "separate native/model acceptance if required"
+  ],
+  "execution": {
+    "new_decoder_implemented": false,
+    "new_gate_implemented": false,
+    "codec_calls": 0,
+    "Core": 0,
+    "VM": 0,
+    "native": 0,
+    "model": 0,
+    "query": 0,
+    "old_qualification": 0,
+    "ref_or_commit": 0
+  }
+}

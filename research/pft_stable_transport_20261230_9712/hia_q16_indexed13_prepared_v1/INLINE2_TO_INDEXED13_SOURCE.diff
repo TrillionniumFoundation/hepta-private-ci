@@ -1,0 +1,239 @@
+--- a/RUN_GATE_INLINE2_V1.js
++++ b/RUN_INDEXED13_V1.js
+@@ -1,10 +1,10 @@
++// Source-only indexed-thirteen-case coordinator. Defining this function performs no tool call.
+-// Source-only inline-two-case coordinator. Defining this function performs no tool call.
+ // Root must verify the immutable source freeze and explicitly invoke it once.
+ // No old V1 context, candidate, mutation key, or UNKNOWN job is resumed.
++async function runQ16Indexed13V1(rt) {
+-async function runQ16GateInline2V1(rt) {
+   "use strict";
++  const KEY = "q16_indexed13_v1_actual_state";
++  const PINS = {"Q16_CELL_INDEX12X128.core.json":{"bytes":22550,"sha256":"9632aed0aac9572b6a2452d37d53c2815a2a3641b81268e542459b546da5fc60"},"WORKLOAD_INDEXED13_V1.json":{"bytes":62331,"sha256":"7c239f22142c0ba9587ca21d40e29fc381cd14b27a6173c4018e12a564a399fa"},"LITERAL_ORACLE_INDEXED13_V1.json":{"bytes":14446,"sha256":"07fcfbb7ec46ed2c60d30b8cf3a196c68902212840b9a4cd21382d75817417cc"},"OBJECTIVE_FINITE_OBSERVATION_V1.json":{"bytes":237,"sha256":"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028"},"COST_POLICY_V1.json":{"bytes":226,"sha256":"4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753"},"REQUEST_SEQUENCE_INDEXED13_V1.json":{"bytes":15723,"sha256":"56f183719059ac2257c66e7181a6f1e5571cb0f060dd3e5aab5a6ed0d5f7030b"}};
+-  const KEY = "q16_gate_inline2_v1_actual_state";
+-  const PINS = {"Q16_DISTANCE_GATE12X128.core.json":{"bytes":22277,"sha256":"66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291"},"WORKLOAD_INLINE2_V1.json":{"bytes":52562,"sha256":"ea01d9652495fda0342b2aad82ac799e95573f79aaf61997e29ee9429ac744dc"},"LITERAL_ORACLE_INLINE2_V1.json":{"bytes":1835,"sha256":"cb3374dbd38855b4decbdd2bd62956ea8771ee67f99e1c84973ed97cc41dc1d8"},"OBJECTIVE_FINITE_OBSERVATION_V1.json":{"bytes":237,"sha256":"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028"},"COST_POLICY_V1.json":{"bytes":226,"sha256":"4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753"},"REQUEST_SEQUENCE_INLINE2_V1.json":{"bytes":14436,"sha256":"fe777da31d6d57ca5f4048d67a4829ae7e3ece83b9d9dcdc97035c4ce1181ef2"}};
+   const CONTRACT = "hepta.hia.agent-native.v1";
+   const TOOLS = new Set(["hia_artifact","hia_context","hia_candidate","hia_verify","hia_emit","hia_evaluate","hia_read","process_wait"]);
+   const now = () => Date.now();
+@@ -16,7 +16,7 @@
+   const require = (ok, code) => { if (!ok) { const e = new Error(code); e.name = "ClientGateRejected"; throw e; } };
+   require(rt && rt.tools && typeof rt.load === "function" && typeof rt.store === "function", "RUNTIME_INTERFACE");
+   require(rt.load(KEY) === undefined, "ALREADY_ENTERED_NO_AUTOMATIC_RESTART");
++  const state = {schema:"pft.q16.indexed13.actual.v1",status:"PREFLIGHT",steps:[],calls:[],
+-  const state = {schema:"pft.q16.gate-inline2.actual.v1",status:"PREFLIGHT",steps:[],calls:[],
+     artifacts:[],checks:[],pending_references:[],first_context_call_ms:null,
+     client_deadline_ms:null,creation_attempted:0,unique_mutation_attempted:0,
+     tool_calls_attempted:0,tool_calls_returned:0,read_pages:0,read_payload_bytes:0,
+@@ -177,38 +177,57 @@
+       const content=rt.files?.[name];
+       require(typeof content==="string"&&byteLength(content)===pin.bytes&&sha256Utf8(content)===pin.sha256,"PRE_CONTEXT_FILE_"+name);
+     }
++    plan=JSON.parse(rt.files["REQUEST_SEQUENCE_INDEXED13_V1.json"]);
++    workload=JSON.parse(rt.files["WORKLOAD_INDEXED13_V1.json"]);
++    literal=JSON.parse(rt.files["LITERAL_ORACLE_INDEXED13_V1.json"]);
+-    plan=JSON.parse(rt.files["REQUEST_SEQUENCE_INLINE2_V1.json"]);
+-    workload=JSON.parse(rt.files["WORKLOAD_INLINE2_V1.json"]);
+-    literal=JSON.parse(rt.files["LITERAL_ORACLE_INLINE2_V1.json"]);
+     require(plan.mutation_requests===8&&plan.sequence.length===8&&same(plan.sequence.map(x=>x.step),
+       ["core_artifact","workload_artifact","context","candidate","verify_core","emit","verify_encoding","evaluate"]),"PLAN");
+     require(plan.budget.max_total_wall_ms===300000&&plan.budget.max_native_wall_ms===10000
+       &&plan.budget.max_memory_bytes==="268435456"&&plan.budget.max_candidates===1&&plan.budget.max_model_tokens===0,"BUDGET");
++    const raw=rt.files["Q16_CELL_INDEX12X128.core.json"],canonicalCore=raw.slice(0,-1);
+-    const raw=rt.files["Q16_DISTANCE_GATE12X128.core.json"],canonicalCore=raw.slice(0,-1);
+     require(raw.endsWith("\n")&&sha256Utf8(raw)===plan.raw_core_sha256
+       &&sha256Utf8(canonicalCore)===plan.canonical_sha256
+       &&same(JSON.parse(raw),JSON.parse(canonicalCore)),"RAW_CANONICAL_PRECOMPUTED");
++    require(workload.schema==="hepta.hia.agent.workload.v2"&&workload.cases.length===13&&literal.cases.length===13
+-    require(workload.schema==="hepta.hia.agent.workload.v2"&&workload.cases.length===2&&literal.cases.length===2
+       &&workload.warmup_iterations===0&&workload.repetitions===1
++      &&byteLength(rt.files["WORKLOAD_INDEXED13_V1.json"])<65536
++      &&same(workload.foreign_buffer_exports,[{function:"q16_cell_index12x128",max_buffer_bytes:12384}])
++      &&same(plan.foreign_buffer_exports,[["q16_cell_index12x128",12384]]),"WORKLOAD");
++    const fill=(byte_length,fill_byte=0)=>({byte_length,fill_byte}),hex=bytes_hex=>({bytes_hex});
++    const q0=fill(512),b0=fill(12384),empty=fill(0);
++    // Byte fixtures only. Radius 2^55+1 is literal LE hex, never a JS Number.
++    const descriptors=[
++      [q0,hex("00".repeat(11264)+"0000000100000000".repeat(128)+"00".repeat(96))],
++      [hex("000080c3".repeat(128)),b0],[q0,b0],[hex("00000080".repeat(128)),b0],
++      [hex("00008043".repeat(128)),b0],[hex("010080c3"+"00000000".repeat(127)),b0],
++      [hex("0000807f"+"00000000".repeat(127)),b0],[hex("0000c07f"+"00000000".repeat(127)),b0],
++      [hex("000080c3".repeat(127)+"0000c07f"),b0],[empty,empty],[q0,empty],
++      [q0,fill(12384,255)],[q0,hex("00".repeat(12288)+"0100000000008000"+"00".repeat(88))]
++    ];
++    const values=[12,1,0,0,0,13,13,13,13,13,14,14,14];
++    const allocated=[1,1,1,1,1,1,1,1,1,0,0,0,0],loans=[267,256,140,140,140,0,0,0,127,0,0,0,0];
++    const extent=d=>"bytes_hex" in d?d.bytes_hex.length/2:d.byte_length;
++    require(literal.schema==="pft.q16-indexed13.literal-oracle.v1"
++      &&literal.source_core_sha256===plan.raw_core_sha256&&literal.entry==="q16_cell_index12x128"
+-      &&same(workload.foreign_buffer_exports,[{function:"q16_distance_gate12x128",max_buffer_bytes:12384}])
+-      &&same(plan.foreign_buffer_exports,[["q16_distance_gate12x128",12384]]),"WORKLOAD");
+-    require(literal.query_raw_f32_hex==="c3000000"&&literal.query_little_endian_pattern_hex==="000000c3"
+-      &&literal.center_little_endian_pattern_hex==="0000800100000000"
+       &&literal.dimension===128&&literal.centers===12
++      &&literal.radius_above_cap_exact_hex_le==="0100000000008000"
++      &&same(literal.expected_values,values),"HAND_LITERAL_CONTRACT");
++    for(let i=0;i<13;i++) {
++      const c=workload.cases[i],o=literal.cases[i],a=allocated[i],v=o.vm_expected;
++      require(c.function==="q16_cell_index12x128"&&same(c.arguments,descriptors[i])
++        &&o.index===i&&o.route===values[i]&&o.query_bytes===extent(descriptors[i][0])
++        &&o.body_bytes===extent(descriptors[i][1])
++        &&same(c.expected,{status:"returned",values:[values[i]],buffers:[
++          {argument:0,kind:"readbuf",byte_length:o.query_bytes,sha256:o.query_sha256},
++          {argument:1,kind:"readbuf",byte_length:o.body_bytes,sha256:o.body_sha256}]})
++        &&v.allocation_attempts===a&&v.allocations===a&&v.frees===a
++        &&v.owners_created===a&&v.owners_dropped===a&&v.peak_bytes===1024*a
++        &&v.loans_started===loans[i]&&v.loans_ended===loans[i]
++        &&v.live_owners===0&&v.live_bytes===0&&v.live_local_loans===0
++        &&v.live_chains===0&&v.live_chain_nodes===0,"LITERAL_EXPECTED_"+i);
+-      &&literal.cases[0].radius_hex_le==="0000000000008000"
+-      &&literal.cases[1].radius_hex_le==="ffffffffffff7f00"
+-      &&same(literal.cases.map(x=>x.route),[1,0]),"HAND_LITERAL_CONTRACT");
+-    for(let i=0;i<2;i++) {
+-      const c=workload.cases[i],o=literal.cases[i];
+-      require(c.function==="q16_distance_gate12x128"
+-        &&same(c.arguments,[{bytes_hex:literal.query_little_endian_pattern_hex.repeat(128)},
+-          {bytes_hex:literal.center_little_endian_pattern_hex.repeat(1536)+o.radius_hex_le.repeat(12)}])
+-        &&same(c.expected,{status:"returned",values:[o.route],buffers:[
+-          {argument:0,kind:"readbuf",byte_length:512,sha256:literal.query_sha256},
+-          {argument:1,kind:"readbuf",byte_length:12384,sha256:o.body_sha256}]}),"LITERAL_EXPECTED_"+i);
+     }
+     for(const ref of Object.values(plan.reused_artifacts))reference(ref);
++    state.preflight_passed=true;state.plan_sha256=PINS["REQUEST_SEQUENCE_INDEXED13_V1.json"].sha256;save();
+-    state.preflight_passed=true;state.plan_sha256=PINS["REQUEST_SEQUENCE_INLINE2_V1.json"].sha256;save();
+     for(const item of plan.sequence) {
+       newCallWindow();
+       const args=resolve(item.arguments);
+@@ -223,7 +242,7 @@
+       const r=n.result;require(n.status==="completed"&&r&&typeof r==="object","COMPLETED_RESULT");
+       if(item.step==="core_artifact"||item.step==="workload_artifact") {
+         reference(r.artifact);
++        const name=item.step==="core_artifact"?"Q16_CELL_INDEX12X128.core.json":"WORKLOAD_INDEXED13_V1.json";
+-        const name=item.step==="core_artifact"?"Q16_DISTANCE_GATE12X128.core.json":"WORKLOAD_INLINE2_V1.json";
+         check(item.step+":retained_identity",r.artifact.sha256===PINS[name].sha256
+           &&r.byte_length===String(PINS[name].bytes)&&r.content_admitted_as_program===false
+           &&r.execution_authority_granted===false);
+@@ -283,7 +302,7 @@
+         rejectAlternate(r);
+       } else stop("ClientGateRejected","UNKNOWN_PLAN_STEP");
+       rec.validated=true;results[item.step]=clone(r);state.status=item.step+":VALIDATED";save();
++      note("Q16 indexed13："+item.step+" 原身份阶段已完成。");
+-      note("Q16 inline2："+item.step+" 原身份阶段已完成。");
+     }
+     state.status="CHAIN_COMPLETED_PENDING_RETAINED_RESULTS_AUDIT";
+     state.fully_verified_success=false;state.results=results;save();
+--- a/CHECK_RETAINED_INLINE2_V1.js
++++ b/CHECK_RETAINED_INDEXED13_V1.js
+@@ -1,6 +1,6 @@
+ // Pure retained-result checker. No tool calls, Core, VM or native execution.
+ // data(label) supplies the complete original UTF-8 artifact, not a summary.
++function checkQ16Indexed13Retained(state, plan, workload, data) {
+-function checkQ16GateInline2Retained(state, plan, workload, data) {
+   "use strict";
+   const canonical=v=>v&&typeof v==="object"?(Array.isArray(v)?v.map(canonical):
+     Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]))):v;
+@@ -12,17 +12,17 @@
+     check(label+":whole_sha",typeof text==="string"&&sha256Utf8(text)===ref.sha256);
+     return JSON.parse(text);
+   };
++  const result={schema:"pft.q16.indexed13.retained-checks.v1",status:"entered",checks,counts,
+-  const result={schema:"pft.q16.gate-inline2.retained-checks.v1",status:"entered",checks,counts,
+     finite_only:true,universal_machine_refinement:false,optimization_speedup_claim:false,
+     server_cpu_seconds:null,server_peak_rss_bytes:null};
+   try {
+     check("chain_terminal",state.status==="CHAIN_COMPLETED_PENDING_RETAINED_RESULTS_AUDIT"
+       &&state.steps.length===8&&state.steps.every(x=>x.validated===true));
++    check("pinned_request_and_workload",sha256Utf8(JSON.stringify(plan,null,2)+"\n")==="56f183719059ac2257c66e7181a6f1e5571cb0f060dd3e5aab5a6ed0d5f7030b"
++      &&sha256Utf8(JSON.stringify(workload)+"\n")==="7c239f22142c0ba9587ca21d40e29fc381cd14b27a6173c4018e12a564a399fa"
++      &&state.preflight_passed===true&&state.plan_sha256==="56f183719059ac2257c66e7181a6f1e5571cb0f060dd3e5aab5a6ed0d5f7030b");
+-    check("pinned_request_and_workload",sha256Utf8(JSON.stringify(plan,null,2)+"\n")==="fe777da31d6d57ca5f4048d67a4829ae7e3ece83b9d9dcdc97035c4ce1181ef2"
+-      &&sha256Utf8(JSON.stringify(workload)+"\n")==="ea01d9652495fda0342b2aad82ac799e95573f79aaf61997e29ee9429ac744dc"
+-      &&state.preflight_passed===true&&state.plan_sha256==="fe777da31d6d57ca5f4048d67a4829ae7e3ece83b9d9dcdc97035c4ce1181ef2");
+     const r=state.results,ctx=r.context.context,candidate=r.candidate.candidate,emitted=r.emit.native_artifact;
++    check("fixed_workload",workload.cases.length===13&&workload.warmup_iterations===0&&workload.repetitions===1);
+-    check("fixed_workload",workload.cases.length===2&&workload.warmup_iterations===0&&workload.repetitions===1);
+     const core=load("core_verification_receipt",r.verify_core.verification_receipt);
+     const enc=load("encoding_verification_receipt",r.verify_encoding.verification_receipt);
+     for(const [name,a,expected,args] of [
+@@ -76,9 +76,9 @@
+       &&same(measures.baseline_artifact,emitted)&&same(measures.candidate_artifact,emitted)
+       &&measures.metric==="artifact_bytes"&&measures.baseline_value===String(build.native_build.artifact_bytes)
+       &&measures.baseline_value===measures.candidate_value&&measures.improvement_ratio===0
++      &&measures.planned_cases===13&&measures.planned_workload_complete===true
+-      &&measures.planned_cases===2&&measures.planned_workload_complete===true
+       &&measures.outcome==="unchanged"&&measures.universal_equivalence_or_native_refinement_proved===false);
++    check("combined_rows",Array.isArray(measures.observations)&&measures.observations.length===13);
+-    check("combined_rows",Array.isArray(measures.observations)&&measures.observations.length===2);
+     for(const role of ["baseline","candidate"]) {
+       const ref=measures.reference_runs[role],native=measures.native_runs[role].normal;
+       check(role+":reference_terminal",ref.status==="returned"&&ref.started===true
+@@ -89,15 +89,15 @@
+       for(const [kind,run,sha] of [["reference",ref,plan.canonical_sha256],["native",native,emitted.sha256]]) {
+         const report=run.report;
+         check(role+":"+kind+":counts",report.schema==="hepta.hia.agent."+kind+"-observation.v1"
++          &&report.artifact_sha256===sha&&report.complete===true&&report.planned_cases===13
++          &&report.completed_cases===13&&report.warmup===0&&report.repetitions===1
++          &&Array.isArray(report.observations)&&report.observations.length===13);
+-          &&report.artifact_sha256===sha&&report.complete===true&&report.planned_cases===2
+-          &&report.completed_cases===2&&report.warmup===0&&report.repetitions===1
+-          &&Array.isArray(report.observations)&&report.observations.length===2);
+         if(kind==="reference") {
+           check(role+":VM_only",report.native_code_executed===false);counts.reference_batches++;
+         } else {
++          check(role+":measured_calls",report.measured_calls===13);counts.native_batches++;
+-          check(role+":measured_calls",report.measured_calls===2);counts.native_batches++;
+         }
++        for(let i=0;i<13;i++) {
+-        for(let i=0;i<2;i++) {
+           const actual=report.observations[i],wanted=workload.cases[i].expected;
+           check(role+":"+kind+":"+i,actual.status==="returned"&&same(actual.values,wanted.values)
+             &&same(actual.buffers,wanted.buffers)
+@@ -106,29 +106,32 @@
+             same(actual,measures.observations[i][role+(kind==="native"?"_native":"_vm")]));
+           if(kind==="native")counts.native_calls++;else {
+             counts.reference_calls++;
++            const ledger=actual.ledger,resource=ledger?.resources;
++            // Independent source-path accounting; these are not VM-generated expectations.
++            const allocated=i<9?1:0,loans=[267,256,140,140,140,0,0,0,127,0,0,0,0][i];
++            const externalBytes=wanted.buffers.reduce((n,b)=>n+b.byte_length,0);
+-            const ledger=actual.ledger,resource=ledger?.resources,loans=128+(i===0?128:1536);
+             check(role+":reference:owned_cleanup:"+i,ledger?.program_sha256===plan.canonical_sha256
++              &&ledger.input_sha256===plan.canonical_sha256&&ledger.function==="q16_cell_index12x128"
+-              &&ledger.input_sha256===plan.canonical_sha256&&ledger.function==="q16_distance_gate12x128"
+               &&ledger.status==="returned"&&same(ledger.values,wanted.values)
+               &&Number.isSafeInteger(ledger.steps)&&ledger.steps>0&&ledger.steps<=10000000
++              &&resource?.allocation_attempts===allocated&&resource.allocations===allocated&&resource.frees===allocated
++              &&resource.owners_created===allocated&&resource.owners_dropped===allocated
++              &&resource.live_owners===0&&resource.live_bytes===0&&resource.peak_bytes===1024*allocated
+-              &&resource?.allocation_attempts===1&&resource.allocations===1&&resource.frees===1
+-              &&resource.owners_created===1&&resource.owners_dropped===1
+-              &&resource.live_owners===0&&resource.live_bytes===0&&resource.peak_bytes===1024
+               &&resource.live_local_loans===0&&resource.loans_started===loans&&resource.loans_ended===loans
+               &&resource.live_chains===0&&resource.live_chain_nodes===0
+               &&same(ledger.external_buffers,{profile:"hepta.hia.agent.borrowed-byte-snapshots.v1",
++                byte_length:externalBytes,distinct_roots:2,included_in_core_heap_ledger:false}));
+-                byte_length:12896,distinct_roots:2,included_in_core_heap_ledger:false}));
+           }
+         }
+       }
+     }
++    for(let i=0;i<13;i++) {
+-    for(let i=0;i<2;i++) {
+       const row=measures.observations[i],w=workload.cases[i];
+       check("input:"+i,row.index===i&&row.function===w.function&&same(row.arguments,w.arguments));
+       check("VM_resource_observables:"+i,row.baseline_vm.ledger?.resources!==undefined
+         &&same(row.baseline_vm.ledger.resources,row.candidate_vm.ledger?.resources));
+     }
++    check("complete_26_26",counts.reference_calls===26&&counts.native_calls===26
+-    check("complete_4_4",counts.reference_calls===4&&counts.native_calls===4
+       &&counts.reference_batches===2&&counts.native_batches===2);
+     result.private_cost_ledger={artifact:r.evaluate.full_cost_ledger,whole_sha_verified:true,
+       schema:ledger?.schema??null,top_level_keys:Object.keys(ledger).sort(),
+@@ -136,7 +139,7 @@
+     // The data provider retains the complete original ledger privately. Never
+     // copy unrelated global history into this result or a public Git object.
+     result.cost_scope="Full returned ledger SHA checked through private data provider; exact experiment attribution and complete custody remain separately reviewed. Null CPU/RSS is not zero.";
++    result.status="FIXED_INDEXED13_FUNCTIONAL_OBSERVATIONS_VERIFIED";
+-    result.status="FIXED_INLINE2_FUNCTIONAL_OBSERVATIONS_VERIFIED";
+     result.binary_artifact_custody_requirement="Before full delivery, separately retain and SHA-check both object and final ELF; this JSON checker does not decode ELF or prove its semantics.";
+   } catch(e) {
+     result.status="FAILED";result.error={name:String(e?.name||"Error"),message:String(e?.message||e)};

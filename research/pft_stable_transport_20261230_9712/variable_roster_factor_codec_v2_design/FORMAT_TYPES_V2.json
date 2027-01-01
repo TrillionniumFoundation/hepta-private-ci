@@ -1,0 +1,383 @@
+{
+  "schema": "pft.cell-factor.v2.format-design",
+  "status": "SOURCE_ONLY_NOT_IMPLEMENTED",
+  "integers": "All binary integers little-endian unsigned; all JSON u64 values canonical decimal strings",
+  "factor_container": {
+    "version": 2,
+    "header_bytes": 192,
+    "n_cells": {
+      "minimum": 1,
+      "maximum": 64
+    },
+    "record_bytes": 544,
+    "feature_dim": 128,
+    "edited_row_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "payload_bytes": "544*n_cells",
+    "container_bytes": "192+544*n_cells",
+    "maximum_bytes": 35008,
+    "header": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "type": "bytes",
+        "name": "magic"
+      },
+      {
+        "offset": 8,
+        "bytes": 2,
+        "type": "u16",
+        "name": "version",
+        "equals": 2
+      },
+      {
+        "offset": 10,
+        "bytes": 2,
+        "type": "u16",
+        "name": "header_bytes",
+        "equals": 192
+      },
+      {
+        "offset": 12,
+        "bytes": 4,
+        "type": "u32",
+        "name": "flags",
+        "equals": 0
+      },
+      {
+        "offset": 16,
+        "bytes": 4,
+        "type": "u32",
+        "name": "n_cells",
+        "minimum": 1,
+        "maximum": 64
+      },
+      {
+        "offset": 20,
+        "bytes": 4,
+        "type": "u32",
+        "name": "record_bytes",
+        "equals": 544
+      },
+      {
+        "offset": 24,
+        "bytes": 4,
+        "type": "u32",
+        "name": "feature_dim",
+        "equals": 128
+      },
+      {
+        "offset": 28,
+        "bytes": 4,
+        "type": "u32",
+        "name": "edited_rows",
+        "equals": 3
+      },
+      {
+        "offset": 32,
+        "bytes": 8,
+        "type": "u64",
+        "name": "generation"
+      },
+      {
+        "offset": 40,
+        "bytes": 12,
+        "type": "u32[3]",
+        "name": "row_ids",
+        "equals": [
+          0,
+          2502,
+          4797
+        ]
+      },
+      {
+        "offset": 52,
+        "bytes": 4,
+        "type": "u32",
+        "name": "reserved",
+        "equals": 0
+      },
+      {
+        "offset": 56,
+        "bytes": 8,
+        "type": "u64",
+        "name": "payload_bytes",
+        "equals_expression": "544*n_cells"
+      },
+      {
+        "offset": 64,
+        "bytes": 32,
+        "type": "digest_bytes",
+        "name": "parent_rows_sha256"
+      },
+      {
+        "offset": 96,
+        "bytes": 32,
+        "type": "digest_bytes",
+        "name": "common_context_sha256"
+      },
+      {
+        "offset": 128,
+        "bytes": 32,
+        "type": "digest_bytes",
+        "name": "roster_sha256"
+      },
+      {
+        "offset": 160,
+        "bytes": 32,
+        "type": "digest_bytes",
+        "name": "payload_sha256"
+      }
+    ],
+    "record": [
+      {
+        "offset": 0,
+        "bytes": 512,
+        "type": "finite_f32_le[128]",
+        "name": "hidden",
+        "coordinate_abs_max": 256
+      },
+      {
+        "offset": 512,
+        "bytes": 24,
+        "type": "finite_f64_le[3]",
+        "name": "delta"
+      },
+      {
+        "offset": 536,
+        "bytes": 8,
+        "type": "u64",
+        "name": "squared_radius",
+        "minimum": "0",
+        "maximum": "144115188075855872"
+      }
+    ],
+    "extra_conditions": [
+      "nonzero exact hidden squared norm",
+      "no trailing bytes",
+      "same parent and row order",
+      "RNE semantics identical to pinned V1 pure scalar algorithm"
+    ],
+    "maximum_expanded_patch_bytes": 98304,
+    "maximum_candidate_words": 24576,
+    "mathematical_all_temporary_integer_bits": 2256,
+    "proposed_explicit_check_bit_cap": 8192,
+    "magic_hex": "5046544643563200",
+    "magic_description": "ASCII(PFTFCV2) followed by byte0"
+  },
+  "companions": {
+    "parent_rows": {
+      "bytes": 1536,
+      "type": "finite_f32_le[3,128]",
+      "expected_sha_required": true
+    },
+    "common_context": {
+      "max_bytes": 65536,
+      "schema": "pft.cell-factor.common-context.v2",
+      "digest_domain_ascii": "pft.cell-factor.common-context.v2",
+      "digest_domain_terminator_byte": 0,
+      "fields": [
+        "schema",
+        "feature_dim",
+        "vocab_size",
+        "edited_row_ids",
+        "head_semantics",
+        "model_sha256",
+        "body_sha256",
+        "parent_full_head_sha256",
+        "parent_rows_sha256",
+        "tokenizer_sha256",
+        "preprocess_contract_sha256",
+        "q16_quantizer_contract_sha256",
+        "factor_semantics_sha256",
+        "geometry_contract_sha256",
+        "gate_abi",
+        "gate_source_sha256",
+        "head_kernel_contract_sha256",
+        "backend_contract_sha256",
+        "software_lock_sha256",
+        "algorithm_source_freeze_sha256"
+      ],
+      "fixed_values": {
+        "feature_dim": 128,
+        "vocab_size": 50304,
+        "edited_row_ids": [
+          0,
+          2502,
+          4797
+        ],
+        "head_semantics": "untied_bias_free_full_vocab_f32",
+        "gate_abi": "q16_cell_index_bounded_v2"
+      },
+      "hash_field_note": "sha256 fields are lowercase64-hex identities bound to external expected objects; algorithm_source_freeze excludes all per-generation data to avoid cyclic self-hashes"
+    },
+    "roster": {
+      "max_bytes": 32768,
+      "schema": "pft.cell-factor.roster.v2",
+      "fields": [
+        "schema",
+        "generation",
+        "n_cells",
+        "common_context_sha256",
+        "records"
+      ],
+      "record_fields": [
+        "index",
+        "cell_id",
+        "record_sha256"
+      ],
+      "cell_id_pattern": "[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}",
+      "record_count_max": 64,
+      "unique_ids": true,
+      "contiguous_indices": true,
+      "digest_domain_ascii": "pft.cell-factor.roster.v2",
+      "digest_domain_terminator_byte": 0
+    },
+    "canonicalization": {
+      "encoding": "ASCII",
+      "sorted_object_keys": true,
+      "compact_separators": true,
+      "one_terminal_newline": true,
+      "duplicate_keys_rejected": true,
+      "extra_fields_rejected": true,
+      "JSON_floats_for_integer_fields_rejected": true
+    },
+    "maximum_four_primary_inputs_bytes": 134848
+  },
+  "future_gate": {
+    "implementation_present": false,
+    "entry": "q16_cell_index_bounded_v2",
+    "params": [
+      "query:readbuf",
+      "body:readbuf",
+      "expected_generation:u64"
+    ],
+    "returns": "u32",
+    "query_bytes": 512,
+    "owned_cache_bytes": 1024,
+    "header_bytes": 32,
+    "record_bytes": 520,
+    "body_bytes": "32+520*n_cells",
+    "maximum_body_bytes": 33312,
+    "header": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "name": "magic",
+        "type": "bytes"
+      },
+      {
+        "offset": 8,
+        "bytes": 4,
+        "name": "abi_version",
+        "type": "u32",
+        "equals": 2
+      },
+      {
+        "offset": 12,
+        "bytes": 4,
+        "name": "n_cells",
+        "type": "u32",
+        "minimum": 1,
+        "maximum": 64
+      },
+      {
+        "offset": 16,
+        "bytes": 8,
+        "name": "generation",
+        "type": "u64"
+      },
+      {
+        "offset": 24,
+        "bytes": 4,
+        "name": "feature_dim",
+        "type": "u32",
+        "equals": 128
+      },
+      {
+        "offset": 28,
+        "bytes": 4,
+        "name": "flags",
+        "type": "u32",
+        "equals": 0
+      }
+    ],
+    "record": [
+      {
+        "offset": 0,
+        "bytes": 512,
+        "name": "biased_q16_centers",
+        "type": "u32_le[128]",
+        "minimum": "0",
+        "maximum": "33554432"
+      },
+      {
+        "offset": 512,
+        "bytes": 8,
+        "name": "squared_radius",
+        "type": "u64_le",
+        "minimum": "0",
+        "maximum": "36028797018963968"
+      }
+    ],
+    "status_codes": {
+      "parent_miss": "0",
+      "cell_hit": "1..n_cells",
+      "invalid_query_parent": "0x80000000",
+      "invalid_body_reject": "0x80000001",
+      "allocation_failure_reject": "0x80000002",
+      "generation_mismatch_reject": "0x80000003",
+      "all_other_values": "reject"
+    },
+    "error_priority": [
+      "query_length",
+      "body_header_count_and_exact_length",
+      "generation",
+      "all_body_values",
+      "allocation",
+      "all_query_words",
+      "distance"
+    ],
+    "maximum_distance_terms": 8192,
+    "maximum_coordinate_square": "1125899906842624",
+    "maximum_distance_sum": "144115188075855872",
+    "last_radius_offset": 33304,
+    "SHA_and_owner_authentication": "external typed binding, not performed by Core",
+    "legacy_fixed12_ABI_compatible": false,
+    "magic_hex": "5046544749563200",
+    "magic_description": "ASCII(PFTGIV2) followed by byte0",
+    "last_center_u32_offset": 33300,
+    "last_packed_center_u64_load_offset": 33296
+  },
+  "migration": {
+    "legacy_factor_record_bytes_unchanged": true,
+    "legacy12_payload_bytes": 6528,
+    "wrapped12_container_bytes": 6720,
+    "legacy_export_requires": [
+      "n_cells==12",
+      "every R>0",
+      "all remaining pinned V1 gates",
+      "same parent and fixed row order"
+    ],
+    "new13_container_bytes": 7264,
+    "V2_append_record_prefix_unchanged": true,
+    "old_fixed12_gate_body_bytes": 12384,
+    "new_gate12_body_bytes": 6272,
+    "gate_body_migration_requires_explicit_reorder": true,
+    "no_implicit_clipping": true,
+    "no_old_radius_change": true,
+    "no_old_receipt_relabel": true
+  },
+  "execution": {
+    "decoder": 0,
+    "gate": 0,
+    "VM": 0,
+    "native": 0,
+    "model": 0,
+    "old_suite": 0,
+    "ref_commit": 0
+  }
+}

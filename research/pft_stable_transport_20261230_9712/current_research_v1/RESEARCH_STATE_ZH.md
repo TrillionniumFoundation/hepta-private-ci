@@ -146,3 +146,9 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 ## 原件交付增量
 
 本次追加原门控native88完整archive及HIA inline2实际39文件，完整树/已存输出/manifest的Root检查见[交付后验核对](../completion_receipt_review_v1/ROOT_POSTCHECK_V1.json)。原科学失败、旧过期context及早期进度快照保持原样；归档恢复、运行、分析和发表分别记录，不累计重叠wall。12patch自己的模型结果与索引Core的真实VM/native仍待其独立执行。
+
+## 扩展格式与下一项有限资格的冻结准备
+
+[V2格式设计](../variable_roster_factor_codec_v2_design/FORMAT_AND_TYPES_V2_ZH.md)及[迁移/ABI](../variable_roster_factor_codec_v2_design/MIGRATION_AND_GATE_ABI_V2_ZH.md)已完整冻结：192B头、544B旧record原样、N1..64与R0合法；未来gate采用32+520N的packed-u32布局及高位错误码。原codec V1、固定12 Core及活动generation不变；V2实现和资格继续推进。
+
+[indexed13独立准备](../hia_q16_indexed13_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)冻结13个手算边界，正常inline为62331字符，计划26VM+26native；Root全文审协调器、checker、请求、协议、预言和ABI，并核94项字面原件身份。当前是SOURCE_ONLY，独立peer及明确准入后才打开唯一正常context。没有把准备包写成实际成功或140原始hidden资格。
