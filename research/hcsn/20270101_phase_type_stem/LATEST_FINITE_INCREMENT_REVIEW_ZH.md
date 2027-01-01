@@ -31,3 +31,13 @@ V3另给有界连续likelihood共同缩放、有限历史树entropic递归效用
 ## 4. 读取边界
 
 本次没有宣称16个NDU合并提交、全部Bank/HIA serial材料或整个新main逐行审阅完成。成功、失败、未知与本轮独立Phase507结果分别记账，新增索引维护不增加科学调用。
+
+## 后继固定增量：组织观测合流与组合恢复
+
+固定1280afc的合流主文及独审给出：在共同模型／真实因子分解、来源不改名、原发生时刻、可忽略或已建模选择机制与足够历史条件下，观测集合并集沿原时间线重放具有合流性。缺失真实联合因子满足0<m≤L≤M时，当前边缘TV不超过(√M−√m)/(√M+√m)；没有正下界时不能把缺证据预算写成零。详细代码／保留结果核对见[组织合流审阅](CONFLUENCE_IMPLEMENTATION_REVIEW_ZH.md)及[七份固定原件](CONFLUENCE_SOURCE_MANIFEST.json)。该审阅未运行原程序。
+
+两个覆盖表述需准确保留：Phase首事件以dt=0锚定，严格正dt适用于已有previous的后续事件；独立程序144次循环包含重复因子，归一化后只有两种likelihood ratio，不能记成144个独立条件。生产来源投影、迟到后缀重放、依赖组和实际组织消费仍未接通。
+
+另读取固定0d124aa的[组合原记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d124aa722ed42b3678c1d46f5dd47cf0648c465/research/cell_system_review_20261231/audit_20270101/COMBINED_PHASE_GATE.json)和[并发child/control审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d124aa722ed42b3678c1d46f5dd47cf0648c465/research/cell_system_review_20261231/audit_20270101/PHASE_PROCESS_REVIEW.md)。前者保留实际77,248字节原日志，SHA256为4b1453544b0c9719032025963c4b160418a6f6c1367511d73e0a374bd508e29b；独立解析核对508个唯一PASS、两套process case各一次、无FAIL/RETRY/TIMEOUT标记及3份源码身份。
+
+该另一分支的一次`just test -p codex-hepta-neuron`实际得到508通过／1跳过／8 binaries；测试源匹配1280afc的相关生产和测试树，539行parent与449行child/control案例在同一可执行文件共存，未改源码或执行fix/fmt。本次只是审读保留证据，未另跑该508门。原d10冻结V2的507门、格式前后源身份及此前失败保持原记录；这个新组合结果不授权daemon/HIA/设备、非正常断电恢复或父代权限撤销。

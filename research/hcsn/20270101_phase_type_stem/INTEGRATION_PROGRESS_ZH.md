@@ -28,7 +28,7 @@
 源码：[model.py](../../../tools/hcsn/phase_type_stem_20270101/model.py)、[理论](../../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)。
 证据：[实存参数](evidence/authored_weights.json)、[初始结果](evidence/python_v1_results.json)、[确认结果](evidence/confirmation_v2_results.json)、[旧 HIA 结果](evidence/hia_v1_results.json)。
 
-## 2. Rust 生产接口切片：17 个 F32，503 → 506 → 507
+## 2. Rust 生产接口切片：17 个 F32，503 → 506 → 507 → 508
 
 两传感器、rate=1.25、预测窗口 300,000 微秒的独立 profile 使用 17 个 F32，不继承上述 25 F32 的任务成绩。
 sealed PhaseBelief 复用 Prediction／Predictor／InferenceOnly、原 typed journal 与 witness。
@@ -58,9 +58,14 @@ producer创建父历史与两个shadow子代后，父和两子继续推进；pro
 四个旧操作重放得到原receipt，且无encoder/model调用和写盘；父已离开clone点后，旧receipt再prepare返回CommitConflict。三路随后各提交一次，终态sequence均为4，其余状态隔离保持。
 两轮worker PID分别10797/10799、11013/11021；正常退出、同binary/platform，未做OS重启、断电或跨平台恢复。
 
-后续just fix/fmt均exit0。被测process为308行，格式后539行；身份与变化分别保留，未在格式后重复测试。并发6407ddd7另有双child与不中断control恢复测试，本轮以不同文件名互补整合于de845c21，没有覆盖它；两套507不相加，整合main未宣称508已过。
+后续just fix/fmt均exit0。被测process为308行，格式后539行；身份与变化分别保留，未在格式后重复测试。并发6407ddd7另有双child与不中断control恢复测试，本轮以不同文件名互补整合于de845c21，没有覆盖它；两套507不相加；该原CI本身未测试整合main。
 原42成员ZIP与22成员外层回执已逐件核对并发布于0e924bb7。JUnit XML、ELF本体及journal/witness二进制的缺失明确列出；完整日志、worker IO、state/receipt、源码和摘要保留。前三次workflow配置失败为0job/0科学，失败和修复同样留档。
 源码：[父与子新进程测试](../../../codex-rs/hepta-neuron/src/cell_phase_belief_parent_process_tests.rs)；[实际结果与原件](evidence/rust_phase_parent_process_ci_v2/README_ZH.md)。该范围关闭正常退出后跨进程恢复，不关闭不同参数分化、父fence/cutover、daemon admission或RSI。
+
+## 2.2 后继组合门：两套process测试共存
+
+另一并发分支在固定1280afc的相关源码组合上执行一次包命令，实际508通过／1跳过／8 binaries。原记录保留完整77,248字节日志及三份源码精确身份；本轮独立解析508个唯一PASS及两套process case各一次，核验日志SHA256与最终539行parent、449行child/control、467行注册helper字节。
+该新门未改源码、未运行fix/fmt；它补上两套测试共存的有限资格，不改写各自旧507门与格式前后记录，也不代表整个仓库CI或HIA/daemon/设备任务通过。[固定组合原记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0d124aa722ed42b3678c1d46f5dd47cf0648c465/research/cell_system_review_20261231/audit_20270101/COMBINED_PHASE_GATE.json)、[范围与独立核对](LATEST_FINITE_INCREMENT_REVIEW_ZH.md)。
 
 ## 3. 完整 HIA 数值步骤：179 + 33 = 212
 
@@ -155,6 +160,7 @@ entropy 原资格来自本地 CPU，限定匹配二次漂移费用、共同常�
 已知律用精确 belief，未知参数用声明先验与误差合同；事实／程序保留来源与撤销，角色读出承担具体能力。
 PFT 管理可证明的坐标编辑，theta 保留物理时间与成本；生产 owner 管理代际、采用和回退。
 同源子代不等于独立证据；融合须保存共同历史与观察时刻，参见 [融合合同](FUSION_CONTRACT_ZH.md)。
+后继[组织合流审阅](CONFLUENCE_IMPLEMENTATION_REVIEW_ZH.md)核对固定来源并集、原时刻重放及有界缺失因子TV预算。只读生产视图还需真实origin、已消费来源覆盖、过滤身份、依赖和选择机制；现有toy结果不授权组织采用。
 新增[时钟与分化合同](CLOCK_AND_DIFFERENTIATION_CONTRACT_ZH.md)区分计算服务、环境物理率、输出敞口与观察动作，属于静态设计而非新增运行。
 跨参数分化分别判断追溯历史重放／已证迁移与未来分段模型初始化；修改belief模型不表示物理环境已切换，也不扩大现有owner准入。[forecast/readout接口审阅](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)说明保持过滤律时可复用posterior，但当前clone连只改horizon也会拒绝；这项生产分化仍待实现。
 
