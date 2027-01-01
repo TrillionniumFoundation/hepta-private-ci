@@ -16,6 +16,7 @@ BASE = "d5c767efe11f76e024f3e34d2f54ee8a1cb03a00"
 AUTHOR_SHA = "a924f25004d2cbbc3267d6abc8a837db2fc99d4aa63feb3bf69684e9010b1a28"
 MAX_SOURCE = (1 << 61) - 4096
 BAD = (1 << 64) - 1
+GRAPH_MAGIC = int.from_bytes(b"HKGCAC01", "little")
 DOMAINS = (
     b"hepta:cognitive:kg-node-support:v1",
     b"hepta:cognitive:kg-validity:v1",
@@ -32,6 +33,14 @@ def author_api(path):
     if hashlib.sha256(raw).hexdigest() != AUTHOR_SHA:
         raise ValueError("the existing complete source author differs")
     spec = importlib.util.spec_from_file_location("canonical_fold_source_api", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def memo_api():
+    path = Path(__file__).with_name("memory_projection_canonical_memo.py")
+    spec = importlib.util.spec_from_file_location("canonical_projection_hia_memo", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -275,17 +284,18 @@ class Generator:
         p = f.params
         f.op(None, "buffer.fill_range", [p["work"], self.c(f, 0), self.c(f, 608), self.c(f, 0, "u8")])
         f.call(None, "initialize", [p["work"]])
+        f.call(None, "memo_begin", [p["work"]])
         for i, domain in enumerate(DOMAINS):
             next_name = "choose" + str(i + 1)
             f.branch(self.eq(f, p["domain"], i), "domain" + str(i), [p["work"]], next_name, list(p.values()))
             w = f.block("domain" + str(i), [("work", "mutbuf")])["work"]
-            f.call(None, "canonical_append_u64_be", [w, self.c(f, len(domain), "u64")])
+            f.call(None, "memo_append_u64_be", [w, self.c(f, len(domain), "u64")])
             complete_words = len(domain) // 8
             for index in range(complete_words):
                 value = int.from_bytes(domain[8 * index:8 * index + 8], "big")
-                f.call(None, "canonical_append_u64_be", [w, self.c(f, value, "u64")])
+                f.call(None, "memo_append_u64_be", [w, self.c(f, value, "u64")])
             for byte in domain[8 * complete_words:]:
-                f.call(None, "append_one_byte", [w, self.c(f, byte, "u8")])
+                f.call(None, "memo_append_one_byte", [w, self.c(f, byte, "u8")])
             f.ret()
             p = f.block(next_name, [("work", "mutbuf"), ("domain", "u64")])
         # All generated callers use a literal valid domain.
@@ -294,17 +304,17 @@ class Generator:
         p = f.params
         at = self.add(f, p["row"], self.mul(f, p["field"], self.c(f, 16)))
         start, length = self.load(f, p["source"], at), self.load(f, p["source"], at, 8)
-        f.call(None, "canonical_append_u64_be", [p["work"], length])
-        f.call(None, "canonical_absorb_bytes", [p["source"], p["work"], self.cast(f, start), self.cast(f, length)])
+        f.call(None, "memo_append_u64_be", [p["work"], length])
+        f.call(None, "memo_absorb_bytes", [p["source"], p["work"], self.cast(f, start), self.cast(f, length)])
         f.ret()
         f = self.function("hash_number", [("work", "mutbuf"), ("bits", "u64")], None)
         p = f.params
-        f.call(None, "canonical_append_u64_be", [p["work"], self.c(f, 8, "u64")])
-        f.call(None, "canonical_append_u64_be", [p["work"], p["bits"]])
+        f.call(None, "memo_append_u64_be", [p["work"], self.c(f, 8, "u64")])
+        f.call(None, "memo_append_u64_be", [p["work"], p["bits"]])
         f.ret()
         f = self.function("hash_end", [("work", "mutbuf"), ("destination", "usize")], None)
         p = f.params
-        f.call(None, "finish_stream", [p["work"]])
+        f.call(None, "memo_finish", [p["work"]])
         for off in range(0, 32, 8):
             word = self.load(f, p["work"], self.c(f, 320 + off))
             self.store(f, p["work"], p["destination"], word, off, "be")
@@ -647,9 +657,9 @@ class Generator:
         index = self.cast(f, self.load(f, p["work"], self.at_index(f, array, p["position"])))
         row = self.derived(f, p["source"], index, True)
         self.store(f, p["work"], row, p["groups"], 24)
-        f.call(None, "canonical_append_u64_be", [p["work"], self.c(f, 32, "u64")])
+        f.call(None, "memo_append_u64_be", [p["work"], self.c(f, 32, "u64")])
         for offset in range(96, 128, 8):
-            f.call(None, "canonical_append_u64_be", [p["work"], self.load(f, p["work"], row, offset, "be")])
+            f.call(None, "memo_append_u64_be", [p["work"], self.load(f, p["work"], row, offset, "be")])
         f.jump("next", [p[name] for name, _ in fields] + [self.plus(f, p["position"], 1)])
         p = f.block("next", loop)
         f.branch(self.cmp(f, "lt", p["position"], self.count(f, p["source"], True)), "compare", list(p.values()), "finish", list(p.values()))
@@ -660,7 +670,7 @@ class Generator:
         result = f.call("u64", "compare_edge_identity", [p["source"], p["work"], first, next_index])
         f.branch(self.eq(f, result, 0), "hash", list(p.values()), "finish", list(p.values()))
         p = f.block("finish", loop)
-        f.call(None, "finish_stream", [p["work"]])
+        f.call(None, "memo_finish", [p["work"]])
         f.jump("copy", list(p.values()) + [p["start"]])
         copy = loop + [("cursor", "usize")]
         p = f.block("copy", copy)
@@ -699,7 +709,7 @@ class Generator:
 
     def entry(self):
         fields = [("source", "readbuf"), ("output", "mutbuf"), ("work", "mutbuf")]
-        f = self.function("f0", fields, "u32")
+        f = self.function("canonical_graph", fields, "u32")
         p = f.params
         size = f.op("usize", "buffer.len", [p["source"]])
         bounded = self.a.both(f, self.cmp(f, "ge", size, self.c(f, 64)),
@@ -710,10 +720,12 @@ class Generator:
         available = self.cast(f, self.a.sub(f, f.op("usize", "buffer.len", [p["source"]]), self.c(f, 64)), "u64")
         node_extent_bound = f.op("u64", "int.div.checked", [available, self.c(f, 144, "u64")])
         edge_extent_bound = f.op("u64", "int.div.checked", [available, self.c(f, 160, "u64")])
-        valid = self.a.both(f, self.eq(f, self.load(f, p["source"], self.c(f, 0)), 1),
+        version = self.load(f, p["source"], self.c(f, 0))
+        valid = self.a.both(f, self.a.either(f, self.eq(f, version, 1), self.eq(f, version, GRAPH_MAGIC)),
                             self.cmp(f, "le", nodes, node_extent_bound),
                             self.cmp(f, "le", edges, edge_extent_bound),
-                            self.eq(f, self.load(f, p["source"], self.c(f, 56)), 0))
+                            self.a.either(f, self.eq(f, version, GRAPH_MAGIC),
+                                          self.eq(f, self.load(f, p["source"], self.c(f, 56)), 0)))
         f.branch(valid, "tables", list(p.values()), "invalid", [])
         p = f.block("tables", fields)
         edge_table = self.plus(f, self.mul(f, self.count(f, p["source"]), self.c(f, 144)), 64)
@@ -760,6 +772,9 @@ class Generator:
         p = f.block("initialize", fields)
         workspace = self.plus(f, self.mul(f, self.total(f, p["source"]), self.c(f, 184)), 640)
         f.op(None, "buffer.fill_range", [p["work"], self.c(f, 0), workspace, self.c(f, 0, "u8")])
+        memo_base = self.a.select(f, self.eq(f, self.load(f, p["source"], self.c(f, 0)), GRAPH_MAGIC),
+                                  self.load(f, p["source"], self.c(f, 56)), self.c(f, 0, "u64"))
+        self.store(f, p["work"], self.c(f, 632), memo_base)
         f.call(None, "initialize_indices", [p["source"], p["work"]])
         f.call(None, "sort_indices", [p["source"], p["work"], self.array(f, p["source"], 0),
                                        self.array(f, p["source"], 1), self.count(f, p["source"]), self.c(f, 1, "u64")])
@@ -790,6 +805,7 @@ class Generator:
 
     def generate(self, sha_source):
         helpers = self.a.imported_helpers(sha_source)
+        memo_api().emit(self)
         self.entry()
         self.byte_comparator()
         self.byte_comparator(True)

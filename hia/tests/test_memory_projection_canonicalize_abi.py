@@ -28,6 +28,8 @@ CURRENT_INPUTS = [
     "codex-rs/hepta-memory/src/cognitive_framed_digest_memo_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_calculation_reference.rs",
+    "codex-rs/hepta-memory/src/cognitive_kg_canonical_memo.rs",
+    "codex-rs/hepta-memory/src/cognitive_kg_canonical_memo_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_canonical_native.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_canonical_native_decode.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_canonical_native_encode.rs",
@@ -61,9 +63,11 @@ CURRENT_INPUTS = [
     "hia/consumer_manifest.py",
     "hia/control_candidate_digest.hepta",
     "hia/joint_module_roles.json",
+    "hia/memory_projection_canonical_memo.py",
     "hia/memory_projection_canonicalize.hepta",
     "hia/memory_projection_canonicalize_reference.py",
     "hia/memory_projection_digest.hepta",
+    "hia/tests/memory_projection_canonical_memo_raw.py",
     "hia/tests/memory_projection_canonicalize_raw.py",
     "hia/tests/memory_projection_digest_raw.py",
     "hia/tests/test_memory_projection_canonicalize_abi.py",
@@ -76,7 +80,6 @@ CURRENT_INPUTS = [
     "scripts/run-nextest.py",
     "tools/refresh_hia_union_current_bindings_v2.py"
 ]
-
 
 def identity(path):
     raw = path.read_bytes()
@@ -140,7 +143,7 @@ def main():
     assert not report_path.exists() and not directory.exists()
     assert directory != ROOT and ROOT not in directory.parents
     directory.mkdir(parents=True, mode=0o700)
-    report = {"schema": "codex.hia.memory-projection-canonicalize-abi.v1", "passed": False,
+    report = {"schema": "codex.hia.memory-projection-canonicalize-abi.v2", "passed": False,
               "inputs": {}, "native_calls": 0, "symbols": [], "skipped": 0, "retries": 0,
               "original_rust_executed": False, "whole_consumer_qualified": False, "full_product_migration": False}
     started = time.monotonic()
@@ -226,6 +229,85 @@ def main():
             report["symbols"].append({"symbol": symbol, "report": identity(raw_report), "native_calls": raw["native_calls"],
                                       "stdout": identity(directory / (symbol + ".stdout.log")), "stderr": identity(directory / (symbol + ".stderr.log"))})
         assert report["native_calls"] == 2 * total
+        report["stateless_native_calls"] = report["native_calls"]
+        private = contract["private_memo"]
+        assert private["schema"] == "codex.hia.canonical-memo.private-state.v1"
+        assert private["performance_qualified"] is False
+        assert private["historical_qualification_transferred"] is False
+        for key, expected_value in {
+            "maximum_key_bytes": 16384, "maximum_entries": 131072,
+            "maximum_retained_key_and_inline_bytes": 50331648,
+            "inline_entry_bytes": 56, "maximum_graph_workspace_prefix": 16777216,
+            "maximum_reserved_workspace_bytes": 74989696, "rust_new_test_methods": 8,
+        }.items():
+            assert type(private[key]) is int and private[key] == expected_value
+        assert (private["graph_magic_ascii"], private["control_magic_ascii"],
+                private["state_magic_ascii"]) == ("HKGCAC01", "HKGMAN01", "HKGMEM01")
+        memo_scope = private["raw_abi_scope"]
+        assert memo_scope["symbols"] == scope["symbols"]
+        assert type(memo_scope["child_cpu_seconds"]) is int and memo_scope["child_cpu_seconds"] == 55
+        assert type(memo_scope["per_symbol_timeout_seconds"]) is int
+        memo_script = ROOT / "hia/tests/memory_projection_canonical_memo_raw.py"
+        track(report, memo_script)
+        assert memo_scope["per_symbol_timeout_seconds"] == 60
+        assert memo_scope["case_groups"] == {
+            "original_cold": 138, "original_warm": 138,
+            "bounded_graph": 24, "key_extent_graph": 10, "concurrent_graph": 32,
+            "initialize": 7, "destroy": 7, "destroy_twice_rejection": 7,
+            "header_rejection": 12, "active_initialize_rejection": 1,
+            "unknown_action_rejection": 1,
+        }
+        memo_total = sum(memo_scope["case_groups"].values())
+        assert memo_total == 377
+        report["memo_symbols"] = []
+        report["memo_native_calls"] = 0
+        for filename, symbol in ((MODULE + ".so", "f0"), ("libcodex_hia_" + MODULE + ".so", "codex_hia_" + MODULE)):
+            path = library / filename
+            memo_report = directory / ("memo-" + symbol + ".json")
+            completed = run_logged([sys.executable, "-I", "-S", "-B", str(memo_script),
+                                    "--repo", str(ROOT), "--library", str(path), "--symbol", symbol,
+                                    "--report", str(memo_report)], directory, "memo-" + symbol, 60)
+            assert completed.returncode == 0, completed.stderr[-4096:]
+            memo = json.loads(memo_report.read_bytes())
+            assert memo["schema"] == "codex.hia.canonical-memo.raw.v1"
+            assert memo["passed"] is True and memo["inputs_unchanged"] is True
+            assert memo["symbol"] == symbol and memo["rust_executed"] is False
+            assert memo["capacity_qualified"] is False
+            for key in ("native_calls", "native_attempts_observed"):
+                assert type(memo[key]) is int and memo[key] == memo_total
+            for key in ("skipped", "retries"):
+                assert type(memo[key]) is int and memo[key] == 0
+            assert memo["case_groups"] == memo_scope["case_groups"]
+            assert type(memo["verified"]) is dict and set(memo["verified"]) == set(memo_scope["case_groups"])
+            assert all(type(number) is int and number == memo_scope["case_groups"][key]
+                       for key, number in memo["verified"].items())
+            checks = memo["checks"]
+            assert type(checks) is list and len(checks) == memo_total
+            assert all(type(row) is dict and type(row.get("context")) is int and 0 <= row["context"] < 7
+                       and type(row.get("returned")) is int and row["returned"] in (64, 0xFFFFFFFF)
+                       and type(row.get("name")) is str and type(row.get("group")) is str for row in checks)
+            assert len({(row["context"], row["name"]) for row in checks}) == memo_total
+            assert dict(Counter(row["group"] for row in checks)) == memo_scope["case_groups"]
+            assert memo["inputs"] == [raw_module.file_identity(p) for p in
+                                      (path, Path(source["path"]), memo_script, raw_script, raw_module.ORACLE_PATH)]
+            assert type(memo["contexts"]) is list and len(memo["contexts"]) == 7
+            for context in memo["contexts"]:
+                for key in ("entries", "retained_bytes", "hits", "misses", "oversized"):
+                    assert type(context[key]) is int and context[key] >= 0
+                assert context["entries"] <= 131072 and context["retained_bytes"] <= 50331648
+                for key in ("complete_keys_sha256", "complete_descriptors_sha256"):
+                    assert type(context[key]) is str and re.fullmatch("[0-9a-f]{64}", context[key])
+            assert memo["contexts"][0]["entries"] == 131072
+            assert memo["contexts"][0]["hits"] > 0 and memo["contexts"][0]["misses"] > 0
+            assert memo["contexts"][0]["oversized"] > 0
+            report["memo_native_calls"] += memo["native_calls"]
+            report["memo_symbols"].append({"symbol": symbol, "report": identity(memo_report),
+                                          "native_calls": memo["native_calls"],
+                                          "stdout": identity(directory / ("memo-" + symbol + ".stdout.log")),
+                                          "stderr": identity(directory / ("memo-" + symbol + ".stderr.log"))})
+        assert report["memo_native_calls"] == 2 * memo_total
+        report["native_calls"] += report["memo_native_calls"]
+        assert report["native_calls"] == 2 * (total + memo_total)
         report["passed"] = True
     except BaseException as error:
         report.update(passed=False, error=f"{type(error).__name__}: {error}")

@@ -25,6 +25,8 @@ use crate::CognitiveStoreError;
 mod decode;
 #[path = "cognitive_kg_canonical_native_encode.rs"]
 mod encode;
+#[path = "cognitive_kg_canonical_memo.rs"]
+mod memo;
 
 fn boundary(message: impl Into<String>) -> CognitiveStoreError {
     CognitiveStoreError::NativeBoundary(message.into())
@@ -178,12 +180,7 @@ pub(super) fn construct(
     edges: &[ProjectionEdge],
 ) -> Result<(Vec<KnowledgeNodeV2>, Vec<KnowledgeEdgeV2>), CognitiveStoreError> {
     let mut packet = encode::encode(nodes, edges)?;
-    let written = codex_utils_hia_native::memory_projection_canonicalize(
-        &packet.source,
-        &mut packet.output,
-        &mut packet.workspace,
-    )
-    .map_err(|error| boundary(format!("canonical projection native ABI: {error}")))?;
+    let written = memo::invoke(&mut packet)?;
     let status = decode::header(&packet.output, written, nodes.len(), edges.len())?;
     if status != 0 {
         return Err(semantic_rejection(&packet.output, status, nodes, edges));
