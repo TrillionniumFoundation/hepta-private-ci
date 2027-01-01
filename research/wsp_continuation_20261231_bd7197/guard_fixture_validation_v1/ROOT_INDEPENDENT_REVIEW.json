@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.guard-fixture-independent-review.v1",
+  "reviewed_at_utc": "2027-01-01 00:11:40 UTC",
+  "reviewer": "root",
+  "review_kind": "source_and_saved_actual_evidence_without_reexecution",
+  "source_tree": "efaaef00d01b4b406d401d3e3886ac7f347cfc43",
+  "files_read_and_git_verified": 19,
+  "bytes": 32805,
+  "source_freeze_sha256": "f1be3b2b22a852e01fdd48ddeda0f36595893ad0eeb0cd531b60a7c6e034d6a0",
+  "result_sha256": "5948960f68d1652481243422952384b187539176ba2cf2fbdfb0e9d3e3039445",
+  "external_exit_code": 0,
+  "mechanism_qualification_pass": true,
+  "checks": {
+    "source_only_loader_reads_bound_canonical_source_and_hashes_bytes": true,
+    "source_only_loader_never_requests_pyc": true,
+    "unknown_registered_namespace_modules_refused": true,
+    "assertions_enabled": true,
+    "preexisting_package_import_refused": true,
+    "toy_outputs_equal_3": true,
+    "toy_bound_source_reads_each_4": true,
+    "default_pyc_denied_read_count": 4,
+    "source_only_denied_read_count": 0,
+    "both_write_attempt_count": 0,
+    "explicit_rng_and_numeric_import_attempt_count": 0,
+    "old_v5_guard_and_science_sources_unchanged": true,
+    "initial_enospc_preparation_failure_preserved": true
+  },
+  "limits": [
+    "The observed four paths belong to this new toy execution; the old v5 paths remain UNKNOWN.",
+    "Python audit hooks and this honest-source fixture are not an OS sandbox or an adversarial-code containment proof.",
+    "No end-to-end original verifier import was replayed; later integration requires its own source/input identity checks.",
+    "The internal 0.018421189999571652-second measurement excludes interpreter startup and is not a performance comparison."
+  ],
+  "old_v5_strict_protocol_status": "FAILED",
+  "original_panel_pass_count": 10,
+  "original_panel_gate_count": 12,
+  "production_adoptions": 0,
+  "new_model_calls": 0,
+  "new_reference_calls": 0,
+  "new_rng_calls": 0,
+  "new_native_calls": 0
+}

@@ -25,3 +25,12 @@ v4保存数据审核的真实成功外层终态已保留，原完整结果包在
 原阶段报告可从 [d371643的README](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d371643423998fd9af535b2d93c2138e2346c016/research/wsp_continuation_20261231_bd7197/README_ZH.md) 阅读；它是历史阶段状态。冻结的科学输入、源码、原结果和失败保持原字，追加稿不重写历史执行。
 
 未创建周期续研任务，没有完成连续20小时研究的声明。执行宿主经历断连后已再次恢复，v5完整归档的独立原字审核通过；最后一次HeptaRuntime连接复核仍失败，完整目标保持开放。
+
+## 后续追加
+
+- [完整策略矩库](global_ndu_planning_v1/moment_bank/)：解析构造(d,f)，直接比较全局NDU；有限合法树和真实核等前提保留。
+- [ReLU构造与仿射head下界](global_ndu_planning_v1/relu_compilation/)及[独立复核](global_ndu_planning_v1/POLICY_MOMENT_AND_RELU_ROOT_REVIEW.json)。
+- [实际纯导入夹具](guard_fixture_validation_v1/)：默认加载4次pyc拒读、仅源加载0次、输出一致；不恢复旧v5未知路径，不重写其失败。
+- [当时CI回退路径核查](ci_route_audit_v1/)和[未执行加载器初稿](guard_loader_draft_v1/)为各自阶段原文。夹具的实际结果在上方独立目录。
+
+Library报告已更新第2版，对应c364cbc快照；本追加的新数学与导入夹具以本分支文件为准。

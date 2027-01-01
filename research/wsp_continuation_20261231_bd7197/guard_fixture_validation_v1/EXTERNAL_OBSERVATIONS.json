@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.guard-loader-metadata-tool-observations.v1",
+  "representation": "NEW_DOCUMENT_WITH_RESERIALIZED_ORIGINAL_TOOL_RETURN_OBJECTS",
+  "preparation_attempt_1": {
+    "chunk_id": "8ea325",
+    "wall_time_seconds": 0.089108811,
+    "exit_code": 1,
+    "original_token_count": 77,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nOSError: [Errno 28] No space left on device\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nOSError: [Errno 28] No space left on device\n"
+  },
+  "space_recovery": {
+    "chunk_id": "e2e28f",
+    "wall_time_seconds": 0.088252951,
+    "exit_code": 0,
+    "original_token_count": 57,
+    "output": "{\"relocated_cache_files\": 31, \"relocated_bytes\": 298300, \"cache_manifest\": \"/tmp/bd7197-v5-redundant-cache-relocation-v1.json\", \"original_v5_binding_mutations\": 0, \"empty_failed_freeze_preserved\": true, \"fixture_dispatches\": 0}\n"
+  },
+  "preparation_attempt_2": {
+    "chunk_id": "772411",
+    "wall_time_seconds": 0.305407206,
+    "exit_code": 0,
+    "original_token_count": 224,
+    "output": "{\"status\": \"FROZEN_NOT_DISPATCHED\", \"freeze_sha256\": \"f1be3b2b22a852e01fdd48ddeda0f36595893ad0eeb0cd531b60a7c6e034d6a0\", \"source_files\": [{\"path\": \"/workspace/scratch/bd719729a748/recovery_2243/guard_fixture_validation_v1/source/frozen_source_loader.py\", \"bytes\": 3674, \"sha256\": \"b8afb5ccd6f0f36e0e496c5447511732105772724d290d7abb19f89bdab44096\", \"git_blob_sha1\": \"010507983a6f0e90ca3716dfa8c3025be6f508ab\"}, {\"path\": \"/workspace/scratch/bd719729a748/recovery_2243/guard_fixture_validation_v1/source/import_mechanism_fixture.py\", \"bytes\": 6745, \"sha256\": \"0013a3f73fd2c1144db8d2d15ed1e8f67ff416435135fd9f4041d439cc68de68\", \"git_blob_sha1\": \"df77ef1529bbcd82411fc6e132b438b6d8040914\"}, {\"path\": \"/workspace/scratch/bd719729a748/recovery_2243/guard_fixture_validation_v1/PREDECLARED_PROTOCOL.json\", \"bytes\": 1881, \"sha256\": \"ec9176b2ce031c1bbe60df228626bc92fa1b8c6dc53004eef009f72ea401ee12\"}]}\n"
+  },
+  "fixture_dispatch_and_terminal": {
+    "chunk_id": "c4e2af",
+    "wall_time_seconds": 0.00107754,
+    "exit_code": 0,
+    "original_token_count": 318,
+    "output": "{\"bootstrap_replays\": 0, \"elapsed_inside_main_seconds\": 0.018421189999571652, \"execution_id\": \"bd7197-guard-loader-metadata-v1-once\", \"explicit_rng_api_calls\": 0, \"fixed_work_directory_retained\": \"/workspace/scratch/bd719729a748/recovery_2243/guard_fixture_validation_v1/toy_cases\", \"forbidden_child_or_network_attempts\": [], \"generator_replays\": 0, \"guard_read_counts_scope\": \"Import-time reads after each toy guard installation; descriptor construction is separate\", \"model_imports\": 0, \"numpy_imports\": 0, \"old_v5_source_modified\": false, \"process_initialization_entropy_not_instrumented\": true, \"readout_checks\": 0, \"reference_calls\": 0, \"rejected_numerical_or_rng_imports\": [], \"results\": [{\"bound_read_attempts\": 4, \"denied_read_paths\": [\"__pycache__/__init__.cpython-312.pyc\", \"__pycache__/verify.cpython-312.pyc\", \"__pycache__/contract.cpython-312.pyc\", \"__pycache__/admission.cpython-312.pyc\"], \"denied_write_paths\": [], \"source_only\": false, \"value\": 3}, {\"bound_read_attempts\": 4, \"denied_read_paths\": [], \"denied_write_paths\": [], \"source_only\": true, \"value\": 3}], \"schema\": \"hepta.import-mechanism-fixture.v2\", \"scope\": \"New toy import mechanism, not historical v5 denied-path reconstruction\", \"status\": \"completed\", \"temporary_random_names_used\": false}\n"
+  },
+  "old_v5_source_modified": false,
+  "no_scientific_retry": true,
+  "tool_wall_time_fields_are_not_total_process_runtime": true
+}

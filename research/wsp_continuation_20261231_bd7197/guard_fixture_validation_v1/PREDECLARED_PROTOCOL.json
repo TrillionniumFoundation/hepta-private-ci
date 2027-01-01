@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.guard-loader-metadata-protocol.v1",
+  "execution_id": "bd7197-guard-loader-metadata-v1-once",
+  "status": "DECLARED_BEFORE_EXECUTION",
+  "old_v5_source_modified": false,
+  "old_v5_strict_status": "failed",
+  "source_loader_git_blob_from_unexecuted_draft": "010507983a6f0e90ca3716dfa8c3025be6f508ab",
+  "source_change_from_unexecuted_fixture": "Remove TemporaryDirectory/randomized names; require an exclusive fixed directory; refuse numerical/model/RNG imports and child processes/network; persist actual metadata result.",
+  "test_cases": [
+    "Standard CPython loader on a new four-module toy package under the read guard",
+    "Frozen source-only loader on a separate new four-module toy package under the same toy read-guard policy"
+  ],
+  "acceptance": [
+    "Both imports return VALUE 3",
+    "Each case reads four bound source files during import",
+    "Default loader records exactly four denied .pyc read attempts",
+    "Source-only loader records zero denied read attempts",
+    "Both have zero denied input writes and no .pyc file",
+    "No NumPy, model, numerical reference, saved-seed replay or RNG API call"
+  ],
+  "unknown_history": "New toy trace cannot recover the four unlogged historical v5 paths",
+  "resource_budget": {
+    "one_cpu": true,
+    "address_space_bytes": 134217728,
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 11,
+    "gnu_timeout_seconds_including_python_import": 20,
+    "kill_grace_seconds": 2
+  },
+  "no_retry": true,
+  "no_numeric_panel_access": true,
+  "fixture_scientific_calls": 0,
+  "work_dir": "/workspace/scratch/bd719729a748/recovery_2243/guard_fixture_validation_v1/toy_cases",
+  "output": "/workspace/scratch/bd719729a748/recovery_2243/guard_fixture_validation_v1/RESULT.json",
+  "evidence_scope": "Metadata import mechanism qualification only; never promotes the old v5 owner or the model candidate"
+}
