@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 34,
+  "sequence": 35,
   "created_ms": 1798810276165,
-  "previous_commit": "5d0c0a0a3e34115c99f1f76e8628cebcac709d9a",
-  "phase": "FINAL_MANIFEST_LIBRARY_RESPONSE",
+  "previous_commit": "8f63f6ca42473bc2a8c19e7e258f4020ce7b9245",
+  "phase": "COMPLETE_GIT_AND_LIBRARY_VOLUMES",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810597796,
+    "last_clock_ms": 1798810602586,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -557,7 +557,7 @@
       "used": 26,
       "bytes": 1718746
     },
-    "complete": false,
+    "complete": true,
     "final_info": {
       "path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
       "size": 1718746,
@@ -571,7 +571,7 @@
         "git_blob": "24502eed6f9687125fa00ae298757aac306f129a",
         "lines": 190
       },
-      "phase": "LIBRARY_RESPONSE_RETAINED",
+      "phase": "COMPLETE",
       "path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/GAMMA95_ZIP_VOLUME_MANIFEST_V1.json",
       "expected_bytes": 5441,
       "attempts": 1,
@@ -592,10 +592,31 @@
           ],
           "expected_sha256": "07c99987070f4a1e0de6dc24ea56f823633e30cf8300d9e9fef8b607461c77db"
         }
-      ]
-    }
+      ],
+      "local_identity": {
+        "authority": {
+          "exit_code": 0,
+          "session_id": null,
+          "observations": [
+            {
+              "chunk_id": "8ee5df",
+              "wall_time_seconds": 0.377048042,
+              "exit_code": 0,
+              "original_token_count": 14,
+              "output": "{\"files\":1,\"read_only\":false,\"xattrs_verified\":true}\n"
+            }
+          ]
+        },
+        "result": {
+          "files": 1,
+          "read_only": false,
+          "xattrs_verified": true
+        }
+      }
+    },
+    "finished_ms": 1798810602586
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810597796
+  "updated_ms": 1798810602586
 }
