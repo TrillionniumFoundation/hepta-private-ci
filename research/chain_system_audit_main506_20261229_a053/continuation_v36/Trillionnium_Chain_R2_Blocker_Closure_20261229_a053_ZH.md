@@ -1,6 +1,6 @@
-# Trillionnium-Chain / Hepta：持续审计更新 V35（候选，供根复核）
+# Trillionnium-Chain / Hepta：持续审计更新 V36
 
-**审计日期：2026-12-29，America/New_York。** 本文为 V35 文档候选，仅在新增私有 Page 保全，尚未替换主 Page/Library 主文件或写入 Git。以下当前结论之后逐字保留 V28 固定历史；31 项编号、能力与闭合条件及旧 evidence 前缀全部保持。来源中的 20261231 等日期按原值保留，不据其计算连续工作时长。
+**审计日期：2026-12-29，America/New_York。** 本版汇总固定源码、保存的历史结果、本轮实际执行、条件证明与未执行候选。当前结论之后逐字保留 V28 固定历史；原 31 项编号、能力、闭合条件与旧 evidence 前缀保持。来源中的 20261231 等日期按原值保留，不据其推算连续工作时长。本轮没有设置周期续研任务，已经发生的执行与后续必要工作分别登记。
 
 ## 1. 当前判断
 
@@ -10,13 +10,19 @@
 
 Hepta **此前已审计固定基线**为 `59dbd4fab62684ea17d7f4590e3ecc58f790c009`。相对 f9fc，这一固定区间的完整变化叶子为 **390 项：377 新增、13 修改、0 删除**；其中核心 27、研究 83、工具 280，ahead 50、behind 0。这里的“完整”指固定版本间的路径和 Git blob 枚举。保存的重点正文为 38 份前后核心源码、45 份研究文档、16 份重点工具源码，共 99 份、976,161 B；不宣称每个变化文件或整个仓库的每一函数已完成语义审阅。[固定来源与完整清单](https://chatgpt.com/library?file_id=libfile_fde3_f-17a2ed1060808191a81aeecacd6b0931_8da960a3c0b48191a74898256d846263&account_id=personal) · [核心精度审阅](https://chatgpt.com/space/page_4f7c9ce6fd048191a957fbe5fed7e3d2)
 
-Hepta 本轮固定主线为 `5062087888e095631bcf48bd84d299dbfef5f3e9`，tree 为 `e45c7ad3e875e8dc666b787170792b11f9b008c1`，相对 59db ahead 139 / behind 0。初始 compare 的 300 文件、100 commits 触及接口上限；固定 tree 完整枚举已补齐 **965 个变化叶子：930 新增、35 修改、0 删除；core 36、research 470、tools 459**，相关 tree 响应 truncated=false。指定核心增量已完成 75 份正文、668,925 B 的审阅，研究重点另分层说明；不宣称 965 份正文都已语义审完。59db 原审阅/资格继续保留，只有明确核对的来源与新候选才绑定 506。[核心审阅](https://chatgpt.com/library?file_id=libfile_fde3_f-3208ef90ed5c819187e506d803a748e5_8da960a3c0b48191a74898256d846263&account_id=personal) · [完整变化清单](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3398b63c793b1a2d56e5fb285c1c57d51bc02f00/research/chain_system_audit_main506_20261229_a053)
+Hepta 第二次固定审计基线为 `5062087888e095631bcf48bd84d299dbfef5f3e9`，tree 为 `e45c7ad3e875e8dc666b787170792b11f9b008c1`，相对 59db ahead 139 / behind 0。初始 compare 的 300 文件、100 commits 触及接口上限；固定 tree 完整枚举已补齐 **965 个变化叶子：930 新增、35 修改、0 删除；core 36、research 470、tools 459**，相关 tree 响应 truncated=false。指定核心增量已完成 75 份正文、668,925 B 的审阅，研究重点另分层说明；不宣称 965 份正文都已语义审完。59db 原审阅/资格继续保留，只有明确核对的来源与新候选才绑定 506。[核心审阅](https://chatgpt.com/library?file_id=libfile_fde3_f-3208ef90ed5c819187e506d803a748e5_8da960a3c0b48191a74898256d846263&account_id=personal) · [完整变化清单](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3398b63c793b1a2d56e5fb285c1c57d51bc02f00/research/chain_system_audit_main506_20261229_a053)
 
-较晚新鲜来源观察显示，**Hepta main 已到 `d6c847e9944d7302d9ac47209a0a94bbf05a760e`**，tree `564720f4a544dbc85c5f768af24ebcf6e4c53f02`，相对 506 ahead 106 / behind 0。根完整比较 56 项根 tree，只有 research/tools 改变；codex-rs tree `443a429225a61ac637260b16b45f29b375b0b4b4` 逐 SHA 相同，其他根项亦同，所以 506 核心审阅与 cold16路径的生产基线仍适用。初始 compare files 达到 300 上限，**本版不把 300 当全量**；根随后完整枚举为 **707 个变化叶子＝702 新增、5 修改、0 删除，research 688 / tools 19**。这补齐路径/blob 范围，不等于 707 正文语义审完。新增上游保存结果见第 10 节，当前 V35 采用根提供的固定观察摘要，尚未独立读回其后续完整增补包；不会将最新 main 写成 506。[最新固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d6c847e9944d7302d9ac47209a0a94bbf05a760e)
+第三固定基线为 Hepta d6c847e9944d7302d9ac47209a0a94bbf05a760e，tree 564720f4a544dbc85c5f768af24ebcf6e4c53f02，相对 506 ahead 106 / behind 0。根完整比较 56 项根 tree，只有 research/tools 改变；codex-rs tree 443a429225a61ac637260b16b45f29b375b0b4b4 逐 SHA 相同。初始 compare 达到 300 文件上限，随后完整树枚举补齐 **707 个变化叶子：702 新增、5 修改、0 删除，research 688 / tools 19**。37 份重点正文共 463,976 B 已单独保存与核对；707 是路径/blob 覆盖，不是每件源码都完成语义审阅。[d6 完整增补与来源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/66d1e01510157e63ed9c08d7fb7b1cbce6f55977/research/chain_system_audit_main506_20261229_a053/d6_incremental)
+
+**第四个已审固定基线为 Hepta a9685740129f2033fb1d9d8764977e6da1605fc0**，tree 12b75d8ab0ac0366ec660c9faec5b40a388b5167，相对 d6 ahead 18 / behind 0。比较接口返回 106 个变化路径，未触及 300 上限：99 新增、7 修改、0 删除；research 105、tools 1。两份完整根 tree 各 56 项、truncated=false，仍只有 research/tools 改变，codex-rs 与 506/d6 相同。本版保存的新增正文、Stage11、预算/时钟、校准和 NDU 独审范围分别列出，不把 106 个路径都称为逐函数审完。该固定 SHA 的两项 push CI 53056692410 / 53056692451 新鲜读回均为 completed/cancelled，不能计为通过。[a968 固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a9685740129f2033fb1d9d8764977e6da1605fc0)
+
+**发布前最新读取固定在 Hepta 0e2f721417fa36c4d312da55ccd79fbf43cc45a3**，tree 4674b062b2e1a4a0b4d79ab4253e514fe46a2346，相对 a968 ahead 3 / behind 0；43 个变化路径为 41 新增、2 修改、0 删除，research 35 / tools 8。完整根 tree 仍各 56 项、truncated=false，仅 research/tools 改变；生产 codex-rs 树仍相同。根取得其中 30 件完整正文并核身份，独审读取有限原生桥另 13 件/80,837 B；正文取得、身份核对和语义审阅的实际范围分别登记。新增旧 PRED 诊断的原执行终态未知、新条件风险 consumer 为 SOURCE_ONLY；桥的 Host 观察与 native 未运行状态分列于 §12.3。这个固定提交是本版的观察截止，不是对后来移动的 main 作持续实时承诺。[0e2 固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0e2f721417fa36c4d312da55ccd79fbf43cc45a3) 该 SHA 的 push CI 53060569684（blocking）与 53060569839（postmerge）最新读回均为 completed/cancelled，未取得新的完整 CI 通过。
 
 typed R0/R1 那一轮发布后研究分支固定在 `a70b3b9ba73f5038a96cbda0cc4691c3942e6361`，tree 为 `8b884f5ade5ee2b993f6ac8fb4f9050262146ace`。typed R0/R1 投影已按原 22 个文件、120,583 B 分七个提交发布；22 份远端正文、Git blob 和最终 ref 全部回读一致。精确 compare 为 22 新增、2,773 新增行、0 删除行、0 既有文件修改，没有改 main、workflow 或 HIA 分支，也未合入 main。此前累计 50 个研究提交、539 新增、1 修改、0 删除的历史记录保持；本次单列这七个提交，不把发布计成新的科学资格。[正式发布](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a70b3b9ba73f5038a96cbda0cc4691c3942e6361) · [完整发布回执](https://chatgpt.com/library?file_id=libfile_fde3_f-d6af73e342d4819180448c43ad2fcf49_8da960a3c0b48191a74898256d846263&account_id=personal)
 
 随后根已完成独立 **documentation/data-only** 发布：研究分支由 a70b3b9 推进 `3398b63c793b1a2d56e5fb285c1c57d51bc02f00`，tree `e33432fb9d1abca4d8cf1ddc74a1a46ce7bd0dd7`。四提交 3256236b、b916a612、277eab5c、3398b63c，9 新文件、255,025 B、1,653 新增行、0 旧文件修改/删除；根逐件完整正文/Git blob及最终 ref 核同。目录含 README、成本推导、来源/BT边界、三个变化 CSV、新五项实际摘要和 manifest。本版独立读回其中 6 份文档/摘要/manifest并核五份受 manifest 覆盖的正文 pins；没有重新读取根已核的三个大 CSV，九文件全回读结论引用根原发布记录。**这是文档与保存值发布，不是新 runtime 补丁、main/HIA 修改、手动 CI、PR 或科学执行。** raw-cap 与 cold/ingest 运行时代码状态仍分别保留。[精确发布目录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3398b63c793b1a2d56e5fb285c1c57d51bc02f00/research/chain_system_audit_main506_20261229_a053)
+
+d6 文档增补已经正式发布：研究分支从 3398b63c 前进到 **66d1e01510157e63ed9c08d7fb7b1cbce6f55977**，tree fd19fb3a3a849a9ca2c1e68f6651aac0b3c367d0。四个顺序提交为 88e1da7、b4d4978、17f0018、66d1e；8 新文件、177,207 B、1,436 新增行，0 既有文件修改/删除。全部 8 份远端正文、Git blob、compare 与最终 ref 已核同。内容包括完整 707 路径清单、有限状态续接证明、Phase4 身份比较及来源范围；没有 runtime 源码变更、main/HIA 变更、PR 或手动 CI。[正式增补目录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/66d1e01510157e63ed9c08d7fb7b1cbce6f55977/research/chain_system_audit_main506_20261229_a053/d6_incremental)
 
 | 能力层 | 已有证据 | 尚未满足的验收 |
 |---|---|---|
@@ -113,11 +119,15 @@ DHT 当前已有最多 **8 queries / 32 peers** 的 IPv4 有界多跳查询、XO
 
 本次 BT 审阅保存 65 份正文、788,898 B，范围为 Chain 660e、Hepta 506 和已发布 a70b3b9 typed profile；未逐函数讨论的部分不称已审。历史同机 composed BT 运行的第二次算术答复错误、efficacy=false、六个同宿主 shard slots 等限制保留；该历史不是当前版本新实验或独立运营者证据。[已公开文档](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3398b63c793b1a2d56e5fb285c1c57d51bc02f00/research/chain_system_audit_main506_20261229_a053/BT_INTEGRATION_SCOPE.md)
 
-### 新 NPZ→TCM 范围映射接口候选
+### NPZ→TCM 范围映射：新 14 项机械资格已经实际通过
 
-根另准备两个新模块与固定 typed 依赖，完整 **8 文件**的恢复 JSON 为 **60,280 B / SHA256 38a541822ba3ac219d732dea88e29040cf8669fbc0c8d67f95a2aac1ec270eae**。mapper 从已固定 NPZ prefix/payload offsets 映射 transport block intersections；fetch seam 只借用调用者的同一原 session，原 reader 的 dtype/finite/LRU/full-materialize 门仍保留。根已读两模块、原 Rust TCM wire 与七文件+manifest；本版只读接口/边界说明，不将来源核对当作资格。[完整 SOURCE_ONLY 候选](https://chatgpt.com/space/page_059f37aac76881918998b61aa3cddc38)
+最初 8 文件 V1、随后 19 文件 V1R1 均完整保留；最终冻结 V1R2 为 **23 件、240,899 B**。它明确 32-byte 身份通常写成 64 hex 字符；跨 dtype 相同内容的 plan 只表示首个物理 occurrence；成功 clear fence 与 return 之间的任意异步中断不能称为原子交付。mapper 按固定 NPZ offsets 求 TCM block intersections，fetch seam 借用调用者同一原 session。[完整冻结原件](https://chatgpt.com/space/page_e960e7f4e9f08191b6f984ec2800a594)
 
-当前仍为 0 compile/import/test/native/Owner/network/Git，Python→Rust session 桥、ordinary Owner/active-use/GC 均未实现或验证。32-byte 身份的准确表述、跨 dtype 内容去重的 plan 语义、异步异常时 fence 的边界正作说明修订；本版保留“候选已有/待审”，不宣称最终等价已验证。单个 chunk 的块/长度/身份验证不能自动证明完整 NPZ、模型用途、真实 wire 总账或独立 retention；B18/B23/B24 的原条件均未关闭。
+运行前新鲜核同 Python、CPU0、空间、全部 23 文件与不存在的唯一输出目录，按原计划 1c9dca6c3303446c8c6659814f983766e66cea062dbe7935e14938a93960d411 **只执行一次**。实际 **14/14**：116 次显式 API＝71 返回＋45 预期拒绝；recording-bridge admission 21＝20＋1，read 86＝84＋2；25 fixture、42 test 事件。worker 3.305460097 s，末端 supervisor 4.210436641 s；父子退出 0、child 已回收、原进程组已消失。原 16/17/20 秒条件及 32 MiB 分账未改。
+
+根独立核对全部调用与分项清单、54 原始文件/2,562,709 B、53 个末端 inventory pin、42 blobs 和 261 次内容引用。首版只读收集器误设调用事件必相邻，遇原重入顺序 94-start→95-start→95-reject→94-return 时失败；原脚本和 exit1 保留，第二版仅修正按唯一 sequence 和嵌套顺序配对，未重跑候选。完整 ZIP **86 members / 164,828 B / SHA256 14010dab83cbf65337b6e73e6812d3c60062d45fe1011f70d09b5ceb5e916b88** 已逐成员读回并存入 Library。[实际说明](https://chatgpt.com/library?file_id=libfile_fde3_f-dcc427f84ef0819195fcc89681d4a03f_8da960a3c0b48191a74898256d846263&account_id=personal) · [完整实际原件](https://chatgpt.com/library?file_id=libfile_fde3_f-265332b3d9dc81918dce584ccdec8432_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+此资格覆盖作者小型 ZIP_STORED/NPY v1、F32/F64、TCM1 的范围/格式/拒绝/预算机械行为。recording session 是模拟，**native_bridge_qualified、async_atomic_return_qualified、ordinary_owner_qualified 均为 false**。没有网络、训练、模型或原旧任务调用；耗时不是速度增益或 TPS。真正 Python→Rust session、普通 Owner、持久 active-use/GC、独立保存者和下一请求采用仍按原 B18/B23/B24/B30/B31 条件验收。
 
 ## 4. 59db 至 506 的普通模型接线与冷恢复边界
 
@@ -247,17 +257,19 @@ PFT 分支的 321,908,995 参数模型仍为 2 次加载、98 次 forward、inde
 
 当前具体热点包括：完整 manifest/索引构造、完整模型 materialize、shared owner 串行部分、历史 ledger snapshot 复制、重复 prefix 验证。已有 snapshot_anchor 草稿可在保持原锁和 writer 语义的前提下避免一处 O(N) 历史复制，但未编译；另一个历史前缀每步 O(mT) 校验会累计至 O(mT²)，应以有界可信状态和可恢复增量验证设计另行证明。
 
-### clock-memory 窗口候选：完整冻结，尚未运行
+### clock-memory 窗口候选：单次实际失败，完整前缀已归档
 
-固定 506 的 Memory.ingest 原中段由 Gene.document 构造 shift/scatter 再重建 rows。新的单一候选仅将该中段改为新 Sample 加旧 rows 的前 S−1 项，保留原 admission、expected_state 检查及最终 Memory.__post_init__。旧源 8,434 B / SHA256 9adca7cf1d78581e0866efcfcc6cf6eba902c705e19bb1ad8c2a1f37c427b54e；候选 7,823 B / d03916c1151522a00de660e21e0457fa0a9988448bde8378ea8b39666dbe5d45；单一差分 1,058 B / 3879988d796c34b8bcce1cfc9f06e3f5b1afb6969287a87e2561eef2d1c19f75。它与上节 8,622 B 的 byte-cap model 候选是不同源码身份，不继承五项实际结果。[27 件完整冻结源码、证明与计划](https://chatgpt.com/space/page_7806aaea6ab08191a053c4e0cec3485e)
+固定 506 的 Memory.ingest 原中段由 Gene.document 构造 shift/scatter 再重建 rows。候选只将这一中段改为新 Sample 加旧 rows 的前 S−1 项，保留 admission、expected_state 和最终 Memory.__post_init__。旧源 8,434 B / 9adca7cf1d78581e0866efcfcc6cf6eba902c705e19bb1ad8c2a1f37c427b54e；候选 7,823 B / d03916c1151522a00de660e21e0457fa0a9988448bde8378ea8b39666dbe5d45；它与已通过五项测试的 8,622 B byte-cap model 是不同源码身份。
 
-等值证明只覆盖已准入的固定精确类型、frozen Sample/tuple 的合同值、规范序列化和后续合法 API。候选复用旧 Sample/values，新旧对象的 Python identity/别名不同；不声称反射、object.__setattr__、覆写、子类、异步中断或分配失败等值。新 rows 是新 tuple，但保留的 Sample 可能共享。最终检查仍线性，不能把整次 ingest 说成 O(1)，更不能把观测历史移位称为权重训练。
+等值证明只覆盖已准入精确类型、frozen Sample/tuple 的合同值、规范序列化及后续合法 API。复用对象的 Python identity/别名不同；反射、覆写、子类、异步中断和分配失败不在证明内。最终检查仍线性，整次 ingest 不能称为 O(1)，历史移位也不是权重训练。
 
-冻结包为 **27 件、237,631 B**，计划 SHA256 5a50ddefae31f8fdb84753930bb9d23b049dd0ca9b54c693543726e81f69b91b。预定 25 fixtures、380 次显式 API 尝试，其中 **62 次 ingest =16 功能+28 拒绝+18 计时**，保留全部 9 对计时；380 另包括 66 Gene.dumps、178 Memory.dumps、16 resize、32 read、16 restore、10 interpolate。构造次数独立列账，不隐藏 warmup；这些全是**未来调用清单，当前实际调用 0**。
+原准备包的计时编号歧义已在唯一执行前明确为 zero-based input index、output pair=index+1；原版本完整保留。实际冻结输入 **27 件、237,715 B**，计划 SHA256 **920d75db30e00d5e46d683c7d73bbd1b7a6c2af43bb27f6c8fc2060290cf1ce0**。预定 380 API/62 ingest/9 timing pairs 没有全部完成。外部命令 exit1、child −14/SIGALRM，最后写后观察 16.237236492 s；已回收且原进程组消失，整体 passed=false。[原准备记录](https://chatgpt.com/space/page_7806aaea6ab08191a053c4e0cec3485e)
 
-根已全文静审输入、spec、acceptance、qualifier、store、supervisor 与 argv，并独立核对全部 27 文件和调用账；尚无执行 intent、导入、语法执行或性能数据。原方案为单 CPU、最大 20 秒、父 AS 64 MiB soft/192 MiB hard（spawn 前），child 192/192 MiB，spawn 后父降为 64/64；CPU 继承上限也分阶段保留。whole-attempt 32 MiB、child 31 MiB 预留；stdout/stderr 64 KiB 是成功后的检查，实际 RLIMIT_FSIZE 为 2 MiB。硬资源终止可能只留前缀，须看父/子退出与末端原件；墙钟监督不构成内核绝对实时调度证明。
+完成后的原件有 **210 条已经保存的 API 返回/异常记录**，202 返回＋8 预期拒绝，baseline/candidate 各 105；其中 ingest 18。记录在 API 返回后写入，因此 210 不是保证精确的全部发起次数。P01–P08 两变体完成，8 个功能配对相等；18 observations 中有 17 个已落盘检查组、270 条检查均为真。**计时 API 0、timing pairs 0、无吞吐增益结论**。N01 的 candidate observation 已存，末端相应检查行尚未落盘；既有有限检查不能把这次整体失败改写为成功。
 
-执行前还有一项计时索引口径待修订：INPUTS 的 global_pair_index 偶数先 baseline，而 qualifier 的输出 pair_number 从 1 开始且 pair 1 先 baseline；应将输入明确为 zero-based index、output pair=index+1，并同步 input/plan/argv/manifest 身份。原 27 件保持不改，尚未派发，调用数与比较意图不变；不得把这份准备期歧义当作已经执行失败或已解决的资格。该 SOURCE_ONLY 候选不关闭 B26。
+根只读收集核同 27 输入、65 原始文件、64 个 POST pin、284 blob 引用。完整 ZIP **99 members / 2,921,016 B / SHA256 ee723e83b5293955663edab4828ce67ee790d101600c578d4812e8afa8bc6395** 已逐成员读回并存 Library；未重跑、加预算、换命名空间或删除前缀。[失败说明](https://chatgpt.com/library?file_id=libfile_fde3_f-5190a6faaac4819188e7a7c1a1f056b2_8da960a3c0b48191a74898256d846263&account_id=personal) · [完整失败原件](https://chatgpt.com/library?file_id=libfile_fde3_f-df13c238d22c8191b6f7660d38808550_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+独立失败审阅指出，重复序列化、完整 blob 读回/核验、每次新增 blob 的目录 metadata 扫描和 fsync 均在观测路径；父级完整 inventory 哈希主要发生在 child 终止后，不能拿它解释先前超时。原件没有阶段 timing，故尚不能认定某一项为主因。后续若研究测量成本，应将 API、捕获、独立 oracle、持久化和父收集分别计量；这份建议没有执行成新实验。[独立只读审阅](https://chatgpt.com/space/page_c8eaa2eae2108191a56c094ef81c98cd)
 
 ## 8. PoN 与总体架构
 
@@ -277,7 +289,7 @@ PFT 分支的 321,908,995 参数模型仍为 2 次加载、98 次 forward、inde
 
 506 上游另保存 controlled-belief Colab 请求 `ca3e874f-25d0-49a4-8e5a-80e85711cd37`：原 receipt 记录 compute_succeeded=true、provider terminal succeeded、state=COLLECTED、resource_released=true。它是独立请求和有限二元 CTMC 资格，不是根代理新增运行，不能解除原 d627 的未知 custody。[原 Colab 回执](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5062087888e095631bcf48bd84d299dbfef5f3e9/research/hcsn_fbsde_review_20261231/colab_validation/RECEIPT.json)
 
-当前基础设施明确分层：先前四次 shim/dispatcher 只读源码请求超时保持原记录；较晚 H 返回 NOT_FOUND/404、error=tunnel_client_not_seen，说明 tunnel-client 超过 300 秒未被看到。本地最新只读入口为 exec-server 502/offline。新增 process/status/远端写入为 0；这不是自动审核拒绝，也不是任何云任务 stop 证据。本版没有重试这些入口。原 Colab d627、P2P V95、B05 V72 的未知身份全部保持；不从不可达、目录缺失或另一运行成功推断其已结束。
+当前基础设施按实际时间顺序登记：先前 shim/dispatcher 只读超时、exec-server 502/offline 原记录保留；本地恢复后执行并完整归档 ingest 原失败，随后曾再次离线。本次重新恢复后已取得 NPZ→TCM 的一轮新机械结果。 NPZ 原件及报告保存 Library 后，执行器又经历 reconnecting→offline；后续新数学资格包未派发。H host_list 最新仍为 NOT_FOUND/404、tunnel_client_not_seen，没有取得新的 Colab/Kaggle allocation。这既不是云任务 stop 证据，也不改变原 d627、P2P V95、B05 V72 的未知身份；不可由不可达、目录缺失或另一运行成功推断原任务结束。
 
 P2P V94 原 47 命令实际退出 0，本地 M20 提交及全部 133 原件已保存；仍无正式 push 成功事实。V95 的 AST 58/58 通过，纯函数 V3 原失败保留，V4 原 launch_unknown 未解决；目录缺失不是“未执行”的证明。B05 V72 原首写未知与 E08/旧 RunStart 自动审查拒绝继续保留，没有重放、换键或改道执行。五个生产资格标志保持 false。
 
@@ -289,7 +301,7 @@ B25 原研究 lane 保留为开放，不删项后宣布原门通过。当前已�
 
 ## 10. 最新 d6 保存结果增补：与 506 和旧未知分开
 
-根已提供固定 d6 的下列来源/结果摘要。本候选先逐项保留计数与限制；其完整增补 Page/发布原件尚待根完成后再附正式引用，**不把本段写成该 agent 已全文重审所有新记录或新增运行**。原 707 路径枚举、源码核对、作者有限资格和普通生产验收分别计量。
+根已将固定 d6 的完整路径清单、重点正文 pins、有限状态续接与 Phase4 比较正式发布到 66d1e015，并完整回读。下表保留各原作者资格的分母与限制；这些保存值没有在本轮重新运行。707 路径枚举、37 份正文、有限数学资格和普通生产验收分别计量。
 
 | 上游保存工作 | 根提供的有限结果 | 不能据此推出 |
 |---|---|---|
@@ -301,7 +313,7 @@ B25 原研究 lane 保留为开放，不删项后宣布原门通过。当前已�
 | multimodal20 / TV24 | 前者 20 calls＝10 return+10 reject；后者 24＝10+14 | 有限作者 profile 不是天然收益/原生完整链 |
 | ordinary two-moment / TV104 | 各 8 个测试的实际通过记录 | 所选入口局部资格不闭合同双仓完整生产链 |
 
-d6 的 push CI runs 53053072492（postmerge-ci）、53053072501（blocking-ci）均为 completed/cancelled；取消不是通过，也不替换 506 的原 CI 记录。上表不得相加为“原生端到端”或独立样本总数；B08、B09、B29 以及其他原 31 条闭合条件保持。根正在准备的新 d6 文档发布尚未完成，不能把它与已完成 3398 的九文档发布混为一项。
+d6 的 push CI runs 53053072492（postmerge-ci）、53053072501（blocking-ci）均为 completed/cancelled；a968 的两项 CI 亦已读回 cancelled。取消不是通过，也不替换 506 或历史 overlay 的原记录。上表不得相加为“原生端到端”或独立样本总数；B08、B09、B29 及其他原 31 条闭合条件保持。d6 的 8 文件正式发布与 3398 的 9 文件发布是两个已完成、分别核验的文档增量。
 
 ### 10.1 Phase4：历史 overlay 资格，不能转记当前 d6
 
@@ -322,6 +334,91 @@ growth 原记录在 64→4096 records 时 reopen 为 4.80925→602.443833 ms，a
 真实 µs authority/纵向 G/E/O 原证据及 CURRENT/floor 适配仍未实现，默认配置 None 拒绝。原 terminal Observer 不能充当纵向 future-window 生产者；原 ms 签名不能乘 1000 后冒充 µs 签名。authority 的准备前后读只检查被观察的变化，与 learning writer 没有共同原子锁，不授予持续租约。返回原 `PreparedSelfEvolutionSelectionV1` 且 DENY_ALL 不变；不完成 Selector admission、active predecessor CAS、FinalUse、采用、模型消费或下一请求收益。
 
 因此，原“普通 Owner 没有该新增 prepare caller”应区分为：**506/d6 当前已发布生产树仍无此新 caller；独立候选已经给出条件式接线源码，但没有真实成功输入或执行资格。** 用户持续推进授权保持；缺真实 µs authority 是实现/来源义务，不是再次要求用户授权。原生产 blocker 与旧 E08/未知执行边界均不改变。
+
+### 10.3 双时间域候选的独立消费边界复核
+
+后续独审保全 54 份原件/924,492 B，并对 41 条消费路径作静态定位；根核同全部封装。4096 是原 acknowledged dataset prefix 的绝对结束位置上限，不是随意滑动的窗口长度。prepare 保留 DENY_ALL，原 Selection admission 本身没有 LedgerWriter 与完整 Dataset receipt；未来实际采用方仍须重核原完整 receipt、current active sources、µs authority、原 baseline 与 CAS。旧 snapshot 或准备前后读取不自动提供持续租约。**这仍是源码与接口复核，0 Rust 编译/测试、0 普通 Owner 成功输入。** [完整独立审阅](https://chatgpt.com/space/page_c5c9896d80148191a083cdf1bfd7d1bd)
+
+## 11. a968 新增研究与生产接线的准确位置
+
+### 11.1 Stage11 与三种 stopping loader
+
+a968 保存的 Stage11 R0 审阅覆盖一个独立 23 文件传输候选，固定基线 b648eab6a6f50d3cd557733480c1595c17cb6bdb。23 个候选 blob 身份相同，19 Rust/Bazel、4 文档；8 个新测试定义中 2 portable、6 受 Linux cfg 约束。当前为 0 编译、0 fmt、0 测试、0 live Owner。局部有序投影须绑定原 global head、原 indices 与 split lineage；不能将它称为任意 predictor、普通默认 registry 或已经运行的完整模型。[Stage11 固定审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9685740129f2033fb1d9d8764977e6da1605fc0/research/cell_system_review_20261231/STAGE11_R0_INDEPENDENT_REVIEW_ZH.md)
+
+当前至少有三个不同研究载荷合同：64-bit binary arbitrary-prior loader 重新构造/求解后完整比对；32-bit arbitrary-prior loader 重建轨道并验证已存 Bellman 行；finite-utility 是独立扩展。后两者不重新 policy solve，但 admission 仍有 JSON、精确算术和完整行核验成本。它们的 schema、wire、容量、state/source/runtime 身份不同，不能静默互换或继承旧资格。统一发现与选择应显式登记原合同，保留冻结 bytes；没有必要为命名统一而再建一套 compiler。[接口与成本核对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9685740129f2033fb1d9d8764977e6da1605fc0/research/cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)
+
+有限观察旧 ZIP 的上游新回读记录确认 1,049,963 B、1,146 members 与其原 Git blob 相等。这补的是原归档身份，不是本轮新增模型执行或原生资格。[上游 ZIP 回读](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9685740129f2033fb1d9d8764977e6da1605fc0/research/hcsn_binary_stopping_field_20261231/finite_observation_qualification/PUBLISHED_ZIP_READBACK.json)
+
+### 11.2 已有真实四模态 Owner，新评分仍需正确接入
+
+新独审保存 4 份完整交付/83,670 B；来源清单 83 条中 60 条为全文语义阅读记录、对应 52 个不同 SHA256，2 条容器解析、1 条指定字段、20 条仅身份核对。两个容器的 31＋32 个成员身份均核同，不把身份检查计为科学案例。根完整读回四件并核 pin；原三份大型历史 QUALIFICATION 的数值仍明确归属于上游记录，未伪称本轮重验。[完整独审](https://chatgpt.com/space/page_aeb8f6882740819190daa6a6443edc45)
+
+原 JointForward→JointOwner.admit_batch→execute_admitted→complete_batch 已有同一 SQLite owner。桥在准入前取得原 adapter quote 并核输入；事务内核成员 frontier、状态、action、唯一性和余额，按 ticket.cost 统一预留；执行后核 observed_cost==quote，再统一提交 snapshots/outbox。原事务不是重新调用 adapter.quote 的边界。失败不退款；提交未知不自动重做；恢复增加 epoch 且不充值。这里支持恢复后的旧句柄 fencing，**不证明能撤销正在执行的模型**，因为 restore 本身拒绝 pending。
+
+新增 capture/require_current 只做前后状态和 quote 一致性观察，没有锁住观察—估值—执行全程；真正 consumer 仍须把估值时的 epoch/revision/state、目录与 quote 绑定到原准入对象，并由原 admission 再核其支持的当前字段和余额；若要求事务内重新取得真实 quote，须另有实现及验证。P256 max-lower 的局部 gap 界依赖每个区间确实包含同状态、同目标、同 continuation 家族真值；合法 digest 不能证明 utility/law 已校准。DENY_ALL、物理费用未知和 storage_admission_proven=false 均保持。
+
+新 MP1 Q32 独立 blob 接受 caller-supplied bounds，没有调用 NDU evaluator；声明路径在固定 a968 返回 404，按不可变 blob 可读，不能称已落入该主树普通调用链。state_id 未被 decide 读取，source/contract digest 与真实 evaluator 输入、输出及 Owner receipt 的对应关系仍缺。原 MP1 硬钉 351232 MAC、两次 refine、四输出 Emit，与自然四模态 H36 WAIT、四轴计量和 initialize/readout/advance/stop 不是同一生命周期。
+
+原持久计划的策略家族是服务前缀后进入不可逆 WAIT 尾段；原 audit_control 按旧 plan 核历史。单改 choice 会破坏历史合同，需版本化选择/审计。新 Decision 单件最多 512 KiB，旧 controller snapshot 4 MiB；36 槽历史不能由单件上限推断可保存。该真实存储与求值费用直接约束 B09/B10/B12/B28/B29。
+
+### 11.3 固定 DAG 与 affine-clock 的数学边界
+
+joint_bounded_dag_v1 求值的是固定完整 P0 的 Chance/ScoreLeaf 图，没有策略 max/argmax 或真实 law producer。固定 law/fee、有界参数及同 paid face 等前提下，值单调包络和 signed gradient 的非负组合作为条件数学成立；一个 Work 对象贯穿叶与 backup，异常及 provisional 保留。新 8 测试定义未执行，旧叶/算术资格不继承；逻辑 work 上界不等于 CPU、墙钟或物理费用。[DAG 方法](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9685740129f2033fb1d9d8764977e6da1605fc0/research/ndu_portfolio_continuation_20261229/joint_bounded_dag_v1/source_v1/METHOD_AND_API_V1_ZH.md)
+
+affine-clock 结果要求有限完全可观察 CTMC、生成元/费用对 action 仿射、紧多面体控制域以及明确的有界/折扣参数条件。相应局部 Hamiltonian 的凸/仿射结构保证至少存在一个最优顶点动作，不意味着所有最优策略都 one-hot；一般多面体顶点本来可能多模态。整个 slot 固定 action 的转移 exp(dQ) 不仿射，不能继承该结论；joint payoff 的协方差风险也不是同一模型。本项没有模型/原生新执行。[完整条件及反例](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9685740129f2033fb1d9d8764977e6da1605fc0/research/ndu_portfolio_continuation_20261229/affine_clock_vertex_v1/AFFINE_CLOCK_VERTEX_COROLLARY_V1_ZH.md)
+
+## 12. 两个新的可审数学结果与原 Owner 契约
+
+### 12.1 预测校准转化为当前分类收益的条件
+
+已有源码分别输出下一观察概率和当前隐状态概率。根重新读取五份固定源码/31,907 B，核同原 9e729709548e47714dac2fb6bd0cd24b0893f2f8 来源；当前状态分类与下一观察 NLL 不能直接互换。若 \(\eta=P(Z=1\mid\mathcal F)\)、\(\hat\eta\) 使用同一可用信息、分类阈值为 1/2，则完整推导给出自然对数下的二元 0–1 风险界：
+
+\[
+R(\hat g)-R(g^*)\le
+\min\{1,\,2E|\eta-\hat\eta|\}
+\le \min\{1,\sqrt{2E\,D_{\rm KL}(\mathrm{Ber}(\eta)\Vert\mathrm{Ber}(\hat\eta))}\}.
+\]
+
+这里的 log-loss 差必须相对于同一真实 posterior 的 Bayes log loss。由下一观察 NLL 推入这个界还需逐信息状态成立的两条共同关系，使用同一已知非零通道系数 \(\gamma\)，才可除以 \(|\gamma|\)；总体平均或异质 mixture 不自动满足该条件。若直接从 forecast 分类而 \(\gamma<0\)，阈值方向必须反转。
+
+新精确反例在相同混合权重 (1/10,9/10)、通道系数 (4/5,2/25) 下，两组当前均值 (4/5,−1/5) 与 (53/100,1/10) 给出相同下一观察概率 328/625，forecast KL=0；当前 posterior 却从 9/20 变为 1143/2000，分类额外风险为 1/10。零 KL 指未揭示当前分量的混合 forecast；全正性指当前 (M,Z) 的四格联合分布。它**没有声称为原初始状态可达轨迹、Q16/F32 实测或新 holdout**。
+
+独立代理已完整读回证明和五份原源码，重新核全部身份并复核上述界与精确反例，未发现必修公式错误，0 模型/panel/训练执行。下一质量协议应同时保留两种 proper score 与逐步共同状态/目标/时钟记录，以完整轨迹或镜像对作独立单元。原 Markov/high-hazard 等失败保留；dense64/renewal 已经尝试过，不能把“加大 bank”描述为尚未试过的修复。[完整证明](https://chatgpt.com/library?file_id=libfile_fde3_f-315730cc124081919f2d59addd6defe5_8da960a3c0b48191a74898256d846263&account_id=personal) · [五份原源码与证明](https://chatgpt.com/library?file_id=libfile_fde3_f-a8c5aba9ae6481918ff6c0f8aabebef2_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+### 12.2 有效符号、真实尝试和费用必须分别继承
+
+a968 的预算/时钟审阅确认已有 Rust AuthBusAuthorityHost，而非一个缺失的 Python budget owner。原 reserve、dispatch fence、Indeterminate 占额、认证 settle、重启与独立 checkpoint 已存在；Bao 也有真实组合。缺口是有限头到**原 attempt—有效符号—原 cursor** 的唯一持久接受关系。Completed 结算可以对应收费失败，不等于获得有效符号；queue=None 也不能补零。[现有原 Owner 合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a9685740129f2033fb1d9d8764977e6da1605fc0/research/cell_system_review_20261231/FINITE_OBSERVATION_OWNER_BUDGET_CLOCK_REVIEW_ZH.md)
+
+新的独立纯函数稿以精确后验 q、剩余有效符号 s、**原任务真实有限尝试政策**的剩余 a 为状态；无该政策即不能把通用 AuthBus unit 随意解释为 a。对完整终态字母表、条件 IID 的固定二元隐藏状态、确定非负模型成本 c_y，有
+
+\[
+q_y=\frac{q\lambda_0(y)}{q\lambda_0(y)+(1-q)\lambda_1(y)},\qquad
+V(q,s,a)=\max\left\{q,1-q,\sum_y m_y[V(q_y,s-I_y,a-1)-c_y]\right\},
+\]
+
+其中只对 \(m_y>0\) 的分支求和；只有 s>0 且 a>0 可观察，否则只能停止；\(I_y=1\) 仅指有已验证有效符号。所有分支 a 严格递减，避免将“成功次数有限”误当“失败重试次数有限”。对非退化 q，失败后 q 不变当且仅当该事件的两个条件似然相等。中间 timeout、未知执行或可晚到删失不属于此完整终态模型。
+
+在原声明域内归纳得到 \(V=\Pi-K\)、\(0\le T\le a\)、\(0\le U\le\min(s,T)\)。原累计 S/A/N/模型成本、AuthBus 余额/保留/period、绝对 D 与时钟域都必须在 rebase 保留；沉没成本不改变无额外绑定约束的未来最优动作，但全程收益仍为 V−已发生成本。重复 rebase 的恒等性质和冷恢复结论都依赖恢复同一完整原状态，不能由公开 dataclass 的格式有效性推出。
+
+交付为 **9 件/108,924 B**，含完整证明、15,262 B 原纯函数、最初 attempt-only 草稿及差分、原接口/10项义务映射。16 件完整原来源/253,375 B 另保留；其中 11 必要 Rust pin 与 a968 索引同，未声称全部 33 路径都逐函数重审。根读完新源码及全部说明，核同 25 个 envelope。当前仍 **SOURCE_ONLY：0 候选导入、0 科学用例、0 Owner/native**；10 项是尚未执行的真实义务，不是 10 项测试通过。独立资格源码另已准备 12 个作者小域场景、穷举 2,204 棵语法策略树/16,360 个叶、104 次直接候选入口与 220 个具名检查；这些全是未执行的固定计划，参考求值用完整路径联合权重，不复用候选 Bellman 递推。执行器再次离线，新包没有派发。[完整条件与契约](https://chatgpt.com/space/page_9103674344a88191bd45cc482ac737a7) · [固定原来源](https://chatgpt.com/space/page_38994d2761788191ae96fa52a1e9ae4d) · [完整 Library 原件](https://chatgpt.com/library?file_id=libfile_fde3_f-fadc636e6134819188065a0050cf1416_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+### 12.3 0e2 增量：真实状态比方案名称更重要
+
+**有限观察原生桥。** 新四个 Python 模块已有完整 head identity、row(k,h)、Q16 与 h≤3 的有限数据适配；H3 返回树为 15 个路径节点、对应 10 个不同 head 行，归一化含总质量 M，h=0 的观察槽为 None。独审完整读了指定 13 件，未发现这四件新源的必修错误。上游 R0 Host 9/9、R1 Host 10/10 分别有观察记录；R1 原始日志随环境重置缺失，仅保留原工具摘要，未重建或重跑。新真实 native/HIA/Core VM/provider 均为 0；夹具中的 mocked UNKNOWN 不是实际作业未知。新 native 计划尚无 materialized_request_protocol，6 次 constructor admission 加最多 1 次 owned 调用是未来上限，不能把“一次 owned”写成总共一次。constructor 之后的 workload 拒绝也不能抹掉已发生的 admission。该桥仍明确没有认证执行来源、当前 Owner、真实观察、物理 deadline 或生产采用。[源与返回核对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/tools/hcsn/finite_observation_native_bridge_20261231/bridge.py) · [Host 与保管状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/research/cell_system_review_20261231/finite_observation_native_bridge/OBSERVED_HOST_VALIDATION_R1.json) · [未执行计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/research/cell_system_review_20261231/finite_observation_native_bridge/NATIVE_PRE_EXECUTION_PLAN_R1.json)
+
+**旧 PRED 诊断。** 冻结协议 119ec91fd7e8a3a50dc43cece1c38540b344933fc785f61ef9ca04eb5d7ffad5 的唯一原调用曾显示 running；同身份后续读取遇断连，恢复时 original session 为 unknown_process_id，原 output/wrapper/prepared 目录缺失。实际 exit、科学调用数、完成行数均为 null；缺目录不能推出未执行、失败或成功。旧 STATUS/PROTOCOL 中的“0 执行”是派发前历史，当前应以 EXECUTION_OBSERVATION_R1/RECOVERY_STATUS_R1 的未知状态为准。根没有重放该调用，也没有重建其所缺输出。512 条/256 镜像对、32,768 原观察步和 180 秒 CPU/240 秒 main 均属原成功目标或上限，不是本次完成值。[原执行观察](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/research/cell_system_review_20261231/pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json) · [只读恢复](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/research/cell_system_review_20261231/pred_old_panel_diagnostic/RECOVERY_STATUS_R1.json)
+
+**保存终端的条件风险。** 新 consumer 只读取原保存字节；当前 imports/executions 为 0。它要求原外层 exit 0、stdout/stderr、完整 23 成员 ZIP、512 行及七个数组相符；未解决的 input pins 为 null，当前无法进入数据消费。根完整读了 26,281 B consumer、旧三件诊断源和对应理论/状态。冻结参考律下，实际分类动作 d 的 0–1 超额风险为 |2q−1|·1[d≠d*]，单坐标 Brier 超额为 (p−q)²，log-loss 超额为 Bernoulli KL。d 必须保留原 plus−minus>0；浮点规范化使它不能被未经核对地替换为 saved plus>1/2。KL 端点无限值保留；400/440 位两式一致性是数值核对，不是严格误差包围。名义参考律不自动等于有限精度生成器或真实任务律；旧镜像对不计新 holdout。原反例及 §12.1 风险界的阈值/信息条件保持。[风险推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/research/cell_system_review_20261231/pred_terminal_conditional_risk/THEORY_ZH.md) · [实际 consumer](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/tools/hcsn/pred_terminal_conditional_risk_20261231/consume.py)
+
+**共享 retrieval writer。** 最新三件交付仍是设计：计划让检索 sink 借用既有 Arc<IntuitionPolicyLearningSink>，保留 standalone/process 双侧互斥，再增加只从原 bootstrap 派生的显式 opt-in；不另开 LedgerWriter。根额外读回 5 个固定生产文件/78,559 B，完整读 sink、bootstrap、native CLI，并核 config 两侧准入和 context append 路径。这五个 blob 与设计所引原基点一致。当前 colocated CLI 的 context_query 仍为 None；retrieval sink 把原错误转 String，core 再变为 RetrievalLearningUnavailable，成功 AppendReceipt 也未交给 context caller。因而同 writer 组合即使完成，也还不能关闭 receipt/unknown 恢复、assignment→run/Decision 显式关联、独立评价及延迟 correction 生产者。这些应在原 owner/原历史查询上完成，不能删除互斥后重开文件或重新派发模型来补事实。[共享设计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/research/cell_system_review_20261231/shared_retrieval_writer/SHARED_RETRIEVAL_WRITER_DESIGN_R0_ZH.md) · [原 sink](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs) · [当前 CLI](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0e2f721417fa36c4d312da55ccd79fbf43cc45a3/codex-rs/hepta-infer-worker-host/src/native_cli_shared_learning.rs)
+
+## 13. 当前推进顺序与验收口径
+
+优先把已有真实能力连成同一普通请求：原有效观察接受关系与预算/时钟恢复；普通 Owner 的真实 µs provenance、Selector 准入与当前状态复核；NPZ→原 Rust session→持久 active-use→普通 loader；NDU 的真实 producer/utility/law 与版本化历史存储；同双仓确认、采用、下一请求、冷重开及结算。每段先固定同一源码、原身份、预期效果和恢复规则，再执行对应的完整测试。局部 Python 通过、条件 Bellman 正确或旧历史 CI 不替代该链。
+
+性能实验分别度量 admission/加载、求值、通信、共识/最终性等待、持久化、恢复、失败和保留修复；记录各阶段 CPU、墙钟、峰值内存、总字节、p50/p95/p99 与成功率。质量实验保留原退化家族，并通过事先固定的新协议评价真实下一请求收益，不能删失败后换门或把复用样本计成新证据。
+
+本版已闭合的是明确有限的原件保全、来源核对、数学条件和 NPZ机械接口子项。原生产共识、自然跨来源收益、独立运营商长期可用性、普通双仓完整循环与标准后量子逐消费者迁移仍开放。B25 原研究边界保持，不执行受限密码分析或困难性研究，也不删除原项后宣称全部闭合。
 
 ## V28 固定历史观察（完整原文；当前状态以上节为准）
 
