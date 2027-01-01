@@ -1,6 +1,7 @@
 # 主线历史合并后的 HCSN 增量核查
 
 日期：2027-01-01（America/New_York）。合并范围基准：`80601ec0b78f20a5d7840229eb6505c131a1ab12`；第 5–7 节分别补查 `4c2c01fd`、`06bd3a6b` 与 `a8db55c0` 的后续结果。
+再后的Gaussian数值合同固定到e4b0a90f，见[独立审阅](GAUSSIAN_PROFILE_REVIEW_ZH.md)；本轮实现与证据的后继状态见[执行更新](INTEGRATION_PROGRESS_ZH.md)。本文模块数仍对应明确的历史截止点。
 
 本轮已发布的 `f27d84da` 随后成为合并提交 `a24e7a2e` 的第二父提交；第一父提交为 `3c2d41d9`，合入另一工作线的 HIA union 历史。
 终点相对 `f27d84da` ahead 2,005，包含历史合并；不能解释成 2,005 次新的研究实验。

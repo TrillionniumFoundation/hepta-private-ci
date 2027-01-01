@@ -7,6 +7,7 @@
 固定主线的全部 199 个一级模块已建立[逐项研究索引](MODULE_AUDIT_INDEX_ZH.md)；后续历史合并与新增至 201 个模块见[合并后核查](POST_MERGE_REVIEW_ZH.md)。两者分别保存阅读深度和版本，不把目录覆盖当作全部证明重验。
 本文只使用本仓固定源码、公开研究和独立数学，不包含其他仓库的未公开研究材料。
 本文不汇报新任务成绩，不把架构提议、数值一致性或 artifact 身份当作已经获得的通用能力。
+后续完整HIA数值步骤、Phase影子子代、Gamma后验和PFT边界修复见[执行更新](INTEGRATION_PROGRESS_ZH.md)，各自绑定固定源码与实际执行。
 
 ## 1. 架构选择及其目标
 
@@ -209,6 +210,7 @@ HIA 作为数值程序与执行合同的基础语言，承载已声明权重、�
 公开 leased stem 已将状态仿射算术交给 HIA，而指数、投影、读出和事务仍有宿主实现。[S1]
 新组件必须逐项披露原生范围，不能用一个 HIA 标量函数调用代表整个模型已经原生化。
 本次四相实验把观测更新的标量算术交给 HIA，最终延迟 forecast 仍调用 Python／NumPy 的 `Model.forecast`；这一分工不等于完整模型原生化。
+后续独立两传感器profile已将完整传播、似然、归一化和forecast编为单次HIA调用，179个不同数值样例与33个ABI／域检查通过；尚未接入Rust owner的HIA调用、Gamma或手机后端。该资格不替换前述任务面板的后端身份。
 
 下一阶段拟议接口为 `initialize`、`observe`、`forecast`、`checkpoint`、`restore` 和受控版本切换；这是接口需求，不是已完成 API。
 每次调用绑定参数布局、权重身份、状态 schema、数值后端、时钟单位、输入编码、角色和代际。
@@ -216,7 +218,7 @@ HIA 作为数值程序与执行合同的基础语言，承载已声明权重、�
 状态恢复应绑定编译器／运行时版本、数值 profile 与实际 kernel；仅有源文件哈希不足以承诺跨平台逐位恢复。
 
 生产接入通过已有 `CellKernelV1`、frontier、checkpoint 与 journal；当前 mixed 枚举中的核必须按具体状态类型重放。[S4]、[S9]
-后续已新增有界两传感器 Phase typed kernel，以完整 p4 checkpoint 接入原 journal；503 项新基线项目测试通过，格式作业结果仍在核对。该切片使用 fixture transport，真实参数 loader、准入、校准和 clone 仍待接线，详见 [Rust 实际结果](RUST_INTEGRATION_RESULT_ZH.md)。
+有界两传感器Phase typed kernel以完整p4 checkpoint接入原journal，原503项基线见[Rust结果](RUST_INTEGRATION_RESULT_ZH.md)。后续新增两个同模型影子子代，完整crate 506项通过，新工作树fix/fmt成功。测试源与格式后源码分开保存。真实参数loader、准入、校准、Phase跨进程、权重分化与切换仍需接线。
 分片加载按实际字节和布局验收；共享核心、增量版本和冷加载需要真实消费者，参数规模声明本身不提供它们。[S8]
 
 原生验收覆盖完整轨迹、同时观测、非法值拒绝、中断恢复、来源错配及独立后端对照。
