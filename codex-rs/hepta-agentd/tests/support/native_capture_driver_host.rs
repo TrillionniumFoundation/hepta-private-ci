@@ -338,6 +338,7 @@ impl ReadyHost {
                 .as_ref()
                 .map(|source| source.objective_digest),
         )?;
+        let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
