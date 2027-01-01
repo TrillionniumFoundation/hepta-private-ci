@@ -57,19 +57,19 @@ impl Memo {
             // Allocation is optional. No native computation has started.
             return Ok(None);
         }
-        workspace.resize(extent, 0);
+        workspace.resize(extent, /*value*/ 0);
         let mut source = [0; 64];
-        put(&mut source, 0, CONTROL_MAGIC);
-        put(&mut source, 8, 1);
-        put(&mut source, 16, base as u64);
-        put(&mut source, 24, max_entries as u64);
-        put(&mut source, 32, retained_bytes as u64);
+        put(&mut source, /*offset*/ 0, CONTROL_MAGIC);
+        put(&mut source, /*offset*/ 8, /*value*/ 1);
+        put(&mut source, /*offset*/ 16, base as u64);
+        put(&mut source, /*offset*/ 24, max_entries as u64);
+        put(&mut source, /*offset*/ 32, retained_bytes as u64);
         let mut output = [0; 64];
         let written = native(&source, &mut output, &mut workspace)?;
         let mut expected = [0; 64];
-        put(&mut expected, 0, 1);
-        put(&mut expected, 8, 1);
-        put(&mut expected, 16, base as u64);
+        put(&mut expected, /*offset*/ 0, /*value*/ 1);
+        put(&mut expected, /*offset*/ 8, /*value*/ 1);
+        put(&mut expected, /*offset*/ 16, base as u64);
         if written != 64 || output != expected {
             return Err(boundary("canonical memo initialization reply differs"));
         }
@@ -80,13 +80,13 @@ impl Memo {
         if packet.workspace.len() > self.base || self.workspace.is_empty() {
             return Err(boundary("canonical memo carrier extent is invalid"));
         }
-        put(&mut packet.source, 0, GRAPH_MAGIC);
-        put(&mut packet.source, 56, self.base as u64);
+        put(&mut packet.source, /*offset*/ 0, GRAPH_MAGIC);
+        put(&mut packet.source, /*offset*/ 56, self.base as u64);
         let result = native(&packet.source, &mut packet.output, &mut self.workspace);
         // Restore the transport's original frame even when the ABI rejects.
         // No successful computation is substituted for that rejection.
-        put(&mut packet.source, 0, 1);
-        put(&mut packet.source, 56, 0);
+        put(&mut packet.source, /*offset*/ 0, /*value*/ 1);
+        put(&mut packet.source, /*offset*/ 56, /*value*/ 0);
         let written = result?;
         let extent = packet.workspace.len();
         packet.workspace.copy_from_slice(&self.workspace[..extent]);
@@ -95,15 +95,15 @@ impl Memo {
 
     fn control(&mut self, action: u64) -> Result<[u8; 64], CognitiveStoreError> {
         let mut source = [0; 64];
-        put(&mut source, 0, CONTROL_MAGIC);
-        put(&mut source, 8, action);
-        put(&mut source, 16, self.base as u64);
+        put(&mut source, /*offset*/ 0, CONTROL_MAGIC);
+        put(&mut source, /*offset*/ 8, action);
+        put(&mut source, /*offset*/ 16, self.base as u64);
         let mut output = [0; 64];
         let written = native(&source, &mut output, &mut self.workspace)?;
         if written != 64
-            || decode::word(&output, 0)? != 1
-            || decode::word(&output, 8)? != action
-            || decode::word(&output, 16)? != self.base as u64
+            || decode::word(&output, /*offset*/ 0)? != 1
+            || decode::word(&output, /*offset*/ 8)? != action
+            || decode::word(&output, /*offset*/ 16)? != self.base as u64
         {
             return Err(boundary("canonical memo lifecycle reply differs"));
         }
@@ -122,11 +122,9 @@ impl Memo {
 
 impl Drop for Memo {
     fn drop(&mut self) {
-        if let Err(error) = self.close() {
-            // Destruction has no caller to receive an error. It never
-            // produces a successful graph or retries through another path.
-            tracing::error!(%error, "canonical HIA memo destruction rejected");
-        }
+        // Explicit close returns its native error. Drop has no result channel;
+        // it still calls HIA once and never publishes a graph or retries.
+        drop(self.close());
     }
 }
 

@@ -112,18 +112,20 @@ fn cold_and_warm_private_state_preserves_complete_results() {
     }
     let warm = memo.control(/*action*/ 3).expect("HIA observation");
     assert_eq!(
-        decode::word(&cold, 24).unwrap(),
-        decode::word(&warm, 24).unwrap()
+        decode::word(&cold, /*offset*/ 24).unwrap(),
+        decode::word(&warm, /*offset*/ 24).unwrap()
     );
     assert_eq!(
-        decode::word(&cold, 40).unwrap(),
-        decode::word(&warm, 40).unwrap()
+        decode::word(&cold, /*offset*/ 40).unwrap(),
+        decode::word(&warm, /*offset*/ 40).unwrap()
     );
     assert_eq!(
-        decode::word(&cold, 56).unwrap(),
-        decode::word(&warm, 56).unwrap()
+        decode::word(&cold, /*offset*/ 56).unwrap(),
+        decode::word(&warm, /*offset*/ 56).unwrap()
     );
-    assert!(decode::word(&warm, 32).unwrap() > decode::word(&cold, 32).unwrap());
+    assert!(
+        decode::word(&warm, /*offset*/ 32).unwrap() > decode::word(&cold, /*offset*/ 32).unwrap()
+    );
     compare_original(&nodes, &edges);
     memo.close().expect("HIA destruction");
 }
@@ -182,8 +184,8 @@ fn full_entry_and_retained_byte_budgets_keep_complete_native_misses() {
             compare_carrier(&mut memo, &nodes, &edges);
         }
         let observed = memo.control(/*action*/ 3).expect("HIA observation");
-        assert!(decode::word(&observed, 24).unwrap() <= entries as u64);
-        assert!(decode::word(&observed, 56).unwrap() <= bytes as u64);
+        assert!(decode::word(&observed, /*offset*/ 24).unwrap() <= entries as u64);
+        assert!(decode::word(&observed, /*offset*/ 56).unwrap() <= bytes as u64);
         memo.close().expect("HIA destruction");
     }
 }
@@ -203,7 +205,7 @@ fn oversized_full_keys_and_payload_tails_are_computed_without_truncation() {
             compare_original(&nodes, &edges);
         }
     }
-    assert!(decode::word(&memo.control(/*action*/ 3).unwrap(), 48).unwrap() > 0);
+    assert!(decode::word(&memo.control(/*action*/ 3).unwrap(), /*offset*/ 48).unwrap() > 0);
     memo.close().expect("HIA destruction");
 }
 
@@ -243,7 +245,7 @@ fn contention_and_poison_use_the_same_stateless_native_calculation() {
     };
     let memo = guard.as_mut().unwrap();
     let stats = memo.control(/*action*/ 3).expect("unchanged private state");
-    assert_eq!(decode::word(&stats, 24).unwrap(), 0);
+    assert_eq!(decode::word(&stats, /*offset*/ 24).unwrap(), 0);
     memo.close().expect("HIA destruction");
 }
 
@@ -256,7 +258,7 @@ fn invalid_native_state_is_an_error_without_successful_fallback() {
     .expect("bounded carrier");
     let (nodes, edges) = projection();
     let base = memo.base;
-    put(&mut memo.workspace, base + 64, 1);
+    put(&mut memo.workspace, base + 64, /*value*/ 1);
     let mut packet = encode::encode(&nodes, &edges).unwrap();
     let original_source = packet.source.clone();
     assert!(matches!(
@@ -265,7 +267,7 @@ fn invalid_native_state_is_an_error_without_successful_fallback() {
     ));
     assert_eq!(packet.source, original_source);
     assert_eq!(packet.output, [0; 64]);
-    put(&mut memo.workspace, base + 64, 0);
+    put(&mut memo.workspace, base + 64, /*value*/ 0);
     compare_carrier(&mut memo, &nodes, &edges);
     memo.close().expect("HIA destruction");
 }

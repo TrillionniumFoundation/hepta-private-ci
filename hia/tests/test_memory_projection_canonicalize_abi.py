@@ -250,6 +250,8 @@ def main():
         memo_script = ROOT / "hia/tests/memory_projection_canonical_memo_raw.py"
         track(report, memo_script)
         assert memo_scope["per_symbol_timeout_seconds"] == 60
+        assert type(memo_scope["case_groups"]) is dict
+        assert all(type(count) is int and count > 0 for count in memo_scope["case_groups"].values())
         assert memo_scope["case_groups"] == {
             "original_cold": 138, "original_warm": 138,
             "bounded_graph": 24, "key_extent_graph": 10, "concurrent_graph": 32,
@@ -277,15 +279,28 @@ def main():
                 assert type(memo[key]) is int and memo[key] == memo_total
             for key in ("skipped", "retries"):
                 assert type(memo[key]) is int and memo[key] == 0
+            assert type(memo["case_groups"]) is dict
+            assert all(type(count) is int and count > 0 for count in memo["case_groups"].values())
             assert memo["case_groups"] == memo_scope["case_groups"]
             assert type(memo["verified"]) is dict and set(memo["verified"]) == set(memo_scope["case_groups"])
             assert all(type(number) is int and number == memo_scope["case_groups"][key]
                        for key, number in memo["verified"].items())
             checks = memo["checks"]
             assert type(checks) is list and len(checks) == memo_total
-            assert all(type(row) is dict and type(row.get("context")) is int and 0 <= row["context"] < 7
-                       and type(row.get("returned")) is int and row["returned"] in (64, 0xFFFFFFFF)
-                       and type(row.get("name")) is str and type(row.get("group")) is str for row in checks)
+            assert all(type(row) is dict and set(row) == {
+                           "name", "context", "group", "returned", "source_bytes", "source_sha256",
+                           "output_sha256", "workspace_bytes", "unchanged_on_rejection", "elapsed_seconds"}
+                       and type(row["context"]) is int and 0 <= row["context"] < 7
+                       and type(row["returned"]) is int and row["returned"] in (64, 0xFFFFFFFF)
+                       and type(row["name"]) is str and type(row["group"]) is str
+                       and type(row["source_bytes"]) is int and row["source_bytes"] >= 64
+                       and type(row["workspace_bytes"]) is int and 0 < row["workspace_bytes"] <= 74989696
+                       and row["unchanged_on_rejection"] is (row["returned"] == 0xFFFFFFFF)
+                       and type(row["elapsed_seconds"]) in (int, float)
+                       and math.isfinite(row["elapsed_seconds"]) and row["elapsed_seconds"] >= 0
+                       and all(type(row[key]) is str and re.fullmatch("[0-9a-f]{64}", row[key])
+                               for key in ("source_sha256", "output_sha256"))
+                       for row in checks)
             assert len({(row["context"], row["name"]) for row in checks}) == memo_total
             assert dict(Counter(row["group"] for row in checks)) == memo_scope["case_groups"]
             assert memo["inputs"] == [raw_module.file_identity(p) for p in
