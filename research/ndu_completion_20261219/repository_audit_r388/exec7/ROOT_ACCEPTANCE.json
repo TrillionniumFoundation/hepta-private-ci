@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.exec7.root-coverage-acceptance.v1",
+  "status": "ACCEPTED_WITH_EXPLICIT_SEMANTIC_ERRATA",
+  "baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "coverage_scope": "Original filtered canonical 3898-file set; not all current repository entries or a moving-main audit.",
+  "accepted_before": 1955,
+  "new_accepted_files": 7,
+  "accepted_after": 1962,
+  "denominator": 3898,
+  "remaining_before": 1943,
+  "remaining_after": 1936,
+  "exact_ordered_all_field_delta": true,
+  "new_source_bytes": 148020,
+  "new_source_lines": 4041,
+  "original_packet": {
+    "bytes": 506254,
+    "sha256": "3724f30e8af78f0eb9e76db5e11976d3f6668435b219e84e6ca47af5a31e60b0"
+  },
+  "original_packet_blob": "198432b5def2dc09b696cff7e1d03e4e2ee21fde",
+  "semantic_correction": {
+    "bytes": 253977,
+    "sha256": "5838972ebfa87f8260aa15fee641101691eefe18cc5bfc33a6aa49f796c8d87e"
+  },
+  "semantic_correction_blob": "bb2e912dc0bb71610140ca0ac8916479ea71b8be",
+  "old_semantic_notes_superseded": true,
+  "peer_full_reread_ledger_validated": true,
+  "peer_original_clauses_rechecked": 58,
+  "root_review": "All seven corrected notes, complete fix patch and test source, main entry and affected human/lib final-output contexts. This root did not independently reread all 4041 production lines.",
+  "remaining_blob": "c5b78c8d7d6b218784073aa2b4561e8bb81fe1bc",
+  "remaining_pin": {
+    "bytes": 331109,
+    "sha256": "6bd00bb752876f0d7abee93d4c5e0216ef700228ddb34f937f4609bff1ff4437"
+  },
+  "removed": [
+    {
+      "path": "codex-rs/exec/src/cli.rs",
+      "sha": "7e2f35e2af406bbe1debd8253ebeb1e41b320d9c",
+      "size": 9810,
+      "cargo_package_root": "codex-rs/exec"
+    },
+    {
+      "path": "codex-rs/exec/src/event_processor_with_human_output.rs",
+      "sha": "e3463d7d1d11b30d2ae5d1f33778ce24b07eab9a",
+      "size": 19866,
+      "cargo_package_root": "codex-rs/exec"
+    },
+    {
+      "path": "codex-rs/exec/src/event_processor_with_jsonl_output.rs",
+      "sha": "e8b1375114339d25c83f13fc1f6b1ac1c5c73ad8",
+      "size": 26428,
+      "cargo_package_root": "codex-rs/exec"
+    },
+    {
+      "path": "codex-rs/exec/src/event_processor.rs",
+      "sha": "4d1da09001261651a550e36cf2ceaf1d6235c83c",
+      "size": 1546,
+      "cargo_package_root": "codex-rs/exec"
+    },
+    {
+      "path": "codex-rs/exec/src/exec_events.rs",
+      "sha": "30df7f176a02c5283405a70fac2d5ef9acdcb66e",
+      "size": 10522,
+      "cargo_package_root": "codex-rs/exec"
+    },
+    {
+      "path": "codex-rs/exec/src/lib.rs",
+      "sha": "f0b573e3eb3729b4e50ab0977a81c7129c702435",
+      "size": 78435,
+      "cargo_package_root": "codex-rs/exec"
+    },
+    {
+      "path": "codex-rs/exec/src/main.rs",
+      "sha": "61eaecdd0a8526c49e798649f3810eec343200e4",
+      "size": 1413,
+      "cargo_package_root": "codex-rs/exec"
+    }
+  ],
+  "source_reachable_P1": "Requested last-message file write can fail while the old successful turn exits zero.",
+  "runtime_incident_observed": false,
+  "Rust_test_fix_fmt_executed": false,
+  "support_or_repeated_credit_added": 0
+}
