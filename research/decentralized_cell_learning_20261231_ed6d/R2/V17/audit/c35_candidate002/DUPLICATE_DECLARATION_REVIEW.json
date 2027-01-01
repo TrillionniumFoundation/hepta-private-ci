@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.pr8935.duplicate-declaration-manual-review.v1",
+  "source_revision": "integration_candidate002",
+  "scanned_rust_files": 59,
+  "scanned_impl_blocks": 132,
+  "scanned_method_declarations": 395,
+  "root_reported_issue": {
+    "file": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+    "same_impl": "CanonicalIntuitionAdmissionV2",
+    "method": "ready",
+    "original_lines": [
+      25,
+      57
+    ],
+    "finding": "Confirmed duplicate inherent method; a definite Rust E0592 blocker if compiled.",
+    "repair": "Only remove the later wildcard-arm implementation; preserve main's original exhaustive match."
+  },
+  "remaining_lexical_candidate": {
+    "file": "codex-rs/hepta-neuron/src/memory_model.rs",
+    "method": "predict_q12",
+    "lines": [
+      166,
+      211
+    ],
+    "classification": "Mutually exclusive cfg(feature = hia-native) and cfg(not(feature = hia-native)); intentional original Rust/native implementations, not a duplicate in one configured crate.",
+    "source_changed": false
+  },
+  "scope": "Lexical same-impl and normalized-inherent-header triage; no macro/cfg expansion/type checking or cross-module completeness. Actual Rust compilation remains necessary.",
+  "rust_builds": 0,
+  "rust_tests": 0,
+  "scientific_runs": 0,
+  "source_changes_after_authoring": 0
+}

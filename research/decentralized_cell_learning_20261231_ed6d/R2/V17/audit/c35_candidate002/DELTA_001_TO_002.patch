@@ -1,0 +1,21 @@
+--- candidate001/codex-rs/hepta-agentd/src/intuition_policy_admission.rs
++++ candidate002/codex-rs/hepta-agentd/src/intuition_policy_admission.rs
+@@ -52,18 +52,6 @@
+ 
+     pub(crate) fn binding_digest(&self) -> Option<Digest32> {
+         self.binding_digest
+-    }
+-
+-    pub(crate) fn ready(
+-        &self,
+-    ) -> Option<(&crate::PreparedAgentdIntelligenceRunV1, &crate::RunReceipt)> {
+-        match &self.outcome {
+-            AgentdIntelligenceAdmittedOutcomeV1::Ready {
+-                prepared,
+-                run_receipt,
+-            } => Some((prepared, run_receipt)),
+-            _ => None,
+-        }
+     }
+ 
+     pub(crate) fn retain_memory_turn_admission(

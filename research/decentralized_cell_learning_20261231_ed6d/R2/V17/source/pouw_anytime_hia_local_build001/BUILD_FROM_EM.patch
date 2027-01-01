@@ -1,0 +1,103 @@
+--- a/upstream/em_build_link001.py
++++ b/build_link001.py
+@@ -1,4 +1,4 @@
+-"""Build/link the frozen original-shard EM integer kernel once; no VM or generated-code calls."""
++"""Build/link the frozen bounded PoUW mixture integer kernel once; no VM or generated-code calls."""
+ import argparse
+ import ctypes
+ import hashlib
+@@ -135,7 +135,7 @@
+     if hashlib.sha256(plan_raw).hexdigest() != args.plan_sha256:
+         raise ValueError("external frozen plan identity differs")
+     plan = json.loads(plan_raw)
+-    if (plan["schema"] != "hepta.hia.em-shard-merge.build-link001.plan.v1"
++    if (plan["schema"] != "hepta.hia.pouw-anytime16.build-link001.plan.v1"
+             or str(args.root) != plan["root"] or str(args.output) != plan["output"]
+             or identity(regular_bytes(Path(__file__))) != plan["driver"]):
+         raise ValueError("fixed invocation or driver differs")
+@@ -147,7 +147,7 @@
+     out = args.output
+     out.mkdir(exist_ok=False)
+     log = []
+-    result = {"schema": "hepta.hia.em-shard-merge.build-link001.result.v1", "status": "STARTED",
++    result = {"schema": "hepta.hia.pouw-anytime16.build-link001.result.v1", "status": "STARTED",
+               "plan_sha256": args.plan_sha256, "started_unix_ns": time.time_ns(),
+               "vm_calls": 0, "native_calls": 0, "dataset_evaluations": 0,
+               "assembly_entry_attempts": 0, "core_verify_entry_attempts": 0,
+@@ -181,6 +181,11 @@
+         os.environ.clear()
+         os.environ.update({"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8",
+                            "PYTHONDONTWRITEBYTECODE": "1"})
++        os.sched_setaffinity(0, {plan["limits"]["single_cpu_id"]})
++        result["affinity"] = sorted(os.sched_getaffinity(0))
++        if result["affinity"] != [plan["limits"]["single_cpu_id"]]:
++            raise RuntimeError("single CPU affinity differs")
++        result["outer_timeout_before"] = tool_check(plan["outer_timeout"])
+         result["linker_before"] = tool_check(plan["linker"])
+         result["python_before"] = tool_check(plan["python"])
+         result["runtime_libraries_before"] = [tool_check(item) for item in plan["runtime_libraries"]]
+@@ -196,30 +201,30 @@
+         from hepta.hia_program import verify_program
+         from hepta.hia_program_native import emit_program_machine, compile_program_machine
+         result["assembly_entry_attempts"] += 1
+-        program = assemble_program((args.root / "em_stats_merge_mstep.hepta").read_bytes(),
+-                                   source_name="em_stats_merge_mstep.hepta")
++        program = assemble_program((args.root / "pouw_anytime16.hepta").read_bytes(),
++                                   source_name="pouw_anytime16.hepta")
+         result["core_verify_entry_attempts"] += 1
+-        core = verify_program(json.loads((args.root / "em_stats_merge_mstep.core.json").read_text()))
++        core = verify_program(json.loads((args.root / "pouw_anytime16.core.json").read_text()))
+         if program.as_dict() != core.as_dict():
+             raise ValueError("assembly and frozen JSON admissions differ")
+         save(out, "ADMISSION.json", {"assembly_and_core_equal": True})
+-        save(out, "EMISSION_INTENT.json", {"foreign_buffer_exports": [["hepta_em_stats_merge_mstep", 512]]})
++        save(out, "EMISSION_INTENT.json", {"foreign_buffer_exports": [["hepta_pouw_anytime16", 512]]})
+         result["explicit_emission_entry_attempts"] += 1
+-        image = emit_program_machine(program, foreign_buffer_exports=(("hepta_em_stats_merge_mstep", 512),))
++        image = emit_program_machine(program, foreign_buffer_exports=(("hepta_pouw_anytime16", 512),))
+         result["emitted_object"] = save_bytes(out, "emitted_object.o", image.object_bytes)
+         save(out, "OBJECT_PUBLICATION_INTENT.json", {"kind": "object", "timeout_seconds": 15})
+         result["object_publication_entry_attempts"] += 1
+         result["object_build"] = compile_program_machine(
+-            image, program=program, output=out / "em_stats_merge_mstep.o", kind="object", timeout_seconds=15)
++            image, program=program, output=out / "pouw_anytime16.o", kind="object", timeout_seconds=15)
+         save(out, "OBJECT_PUBLICATION.json", result["object_build"])
+-        if regular_bytes(out / "em_stats_merge_mstep.o") != image.object_bytes:
++        if regular_bytes(out / "pouw_anytime16.o") != image.object_bytes:
+             raise ValueError("published object differs from this run's emitted bytes")
+         save(out, "SHARED_PUBLICATION_INTENT.json", {"kind": "shared", "timeout_seconds": 15,
+                   "linker": plan["linker"], "parent_death_guard": True,
+                   "expected_gnu_flags": plan["expected_gnu_flags"]})
+         result["shared_publication_entry_attempts"] += 1
+         result["shared_build"] = compile_program_machine(
+-            image, program=program, output=out / "em_stats_merge_mstep.so", kind="shared",
++            image, program=program, output=out / "pouw_anytime16.so", kind="shared",
+             linker=plan["linker"]["resolved"], command_log=log,
+             parent_death_guard=True, timeout_seconds=15)
+         save(out, "SHARED_PUBLICATION.json", result["shared_build"])
+@@ -227,14 +232,15 @@
+                 or result["shared_build"]["flags"] != plan["expected_gnu_flags"]
+                 or len(log) != 2 or any(x["status"] != "completed" or x["returncode"] != 0 for x in log)):
+             raise ValueError("actual original compiler linkage differs from frozen GNU route")
+-        result["object"] = identity(regular_bytes(out / "em_stats_merge_mstep.o"))
+-        result["shared"] = identity(regular_bytes(out / "em_stats_merge_mstep.so"))
++        result["object"] = identity(regular_bytes(out / "pouw_anytime16.o"))
++        result["shared"] = identity(regular_bytes(out / "pouw_anytime16.so"))
+         if (result["object"]["sha256"] != result["object_build"]["artifact_sha256"]
+                 or result["shared"]["sha256"] != result["shared_build"]["artifact_sha256"]):
+             raise ValueError("retained artifact differs from compiler publication receipt")
+         result["compiler_origins"] = require_compiler_origins(compiler)
+         result["source_after"] = source_check(args.root, plan)
+         save(out, "SOURCE_AFTER.json", result["source_after"])
++        result["outer_timeout_after"] = tool_check(plan["outer_timeout"])
+         result["linker_after"] = tool_check(plan["linker"])
+         result["python_after"] = tool_check(plan["python"])
+         result["runtime_libraries_after"] = [tool_check(item) for item in plan["runtime_libraries"]]
+@@ -257,6 +263,7 @@
+             result["error"]["report_unserializable"] = {"type": type(report).__name__, "repr": repr(report)[:4096]}
+         for key, check in (
+                 ("source_after_failure", lambda: source_check(args.root, plan)),
++                ("outer_timeout_after_failure", lambda: tool_check(plan["outer_timeout"])),
+                 ("linker_after_failure", lambda: tool_check(plan["linker"])),
+                 ("python_after_failure", lambda: tool_check(plan["python"])),
+                 ("runtime_libraries_after_failure",

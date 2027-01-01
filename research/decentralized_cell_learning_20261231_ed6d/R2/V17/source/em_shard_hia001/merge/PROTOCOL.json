@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.hia.em-shard-merge.source-protocol.v1",
+  "state": "SOURCE_ONLY_UNEXECUTED",
+  "theory": {
+    "git_blob": "b02d862f5d733a8e234f5405c1cae61047017b57",
+    "sha256": "f491dc8715d5c57589326b1109b6bc527a04021453eaf7017c7973d616214727"
+  },
+  "input_words": [
+    "version",
+    "original_row_count",
+    "old_h_q16",
+    "old_p_q16",
+    "Fq20_0",
+    "Cq20_0",
+    "T_0",
+    "O_0",
+    "Fq20_1",
+    "Cq20_1",
+    "T_1",
+    "O_1",
+    "Fq20_2",
+    "Cq20_2",
+    "T_2",
+    "O_2",
+    "Fq20_3",
+    "Cq20_3",
+    "T_3",
+    "O_3",
+    "Fq20_4",
+    "Cq20_4",
+    "T_4",
+    "O_4",
+    "Fq20_5",
+    "Cq20_5",
+    "T_5",
+    "O_5",
+    "Fq20_6",
+    "Cq20_6",
+    "T_6",
+    "O_6",
+    "Fq20_7",
+    "Cq20_7",
+    "T_7",
+    "O_7"
+  ],
+  "output_words": [
+    "status",
+    "h_q16",
+    "p_q16",
+    "Fq20_sum",
+    "Cq20_sum",
+    "T_sum",
+    "O_sum",
+    "original_positive_T_rows",
+    "original_positive_O_rows",
+    "quantization_error_denominator"
+  ],
+  "input_bytes": 288,
+  "output_bytes": 80,
+  "core_function": "em_stats_merge_mstep",
+  "native_export": "hepta_em_stats_merge_mstep",
+  "foreign_buffer_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+  "export_extent": 512,
+  "allocation_bytes_each": 576,
+  "payload_offset": 16,
+  "max_test_length": 544,
+  "wire_integer": "i64 little endian; explicit bit-preserving u64 load/cast and store",
+  "raw_case_integer": "canonical signed decimal string",
+  "status_priority": [
+    {
+      "status": 10,
+      "check": "version==1"
+    },
+    {
+      "status": 11,
+      "check": "0<=original_row_count<=8"
+    },
+    {
+      "status": 12,
+      "check": "old h/p are valid Q16 box coordinates"
+    },
+    {
+      "status": 13,
+      "check": "complete pass over all 8 slots: 0<=T_i,O_i<=2^20"
+    },
+    {
+      "status": 14,
+      "check": "complete pass over all 8 slots: every inactive slot has Fq=Cq=T=O=0"
+    },
+    {
+      "status": 15,
+      "check": "complete pass over all 8 slots: (O_i==0 and T_i==0) or (O_i>0 and T_i<O_i)"
+    },
+    {
+      "status": 16,
+      "check": "complete pass over all 8 slots: 0<=Fq_i<=Q20*T_i and 0<=Cq_i<=Q20*O_i"
+    },
+    {
+      "status": "20+i",
+      "check": "i=0..7 in order: O_i<=2^20-O_acc before any addition from slot i"
+    },
+    {
+      "status": 1,
+      "check": "valid aggregate with O_sum==0: noop, no candidate output"
+    },
+    {
+      "status": 0,
+      "check": "valid nonempty arithmetic candidate; not an adoption or improvement decision"
+    }
+  ],
+  "wrapper_status": {
+    "40": "input length is not 288",
+    "41": "output length is not 80"
+  },
+  "abi_status_upper_u32": {
+    "0": "entry admitted",
+    "1": "extent",
+    "2": "null",
+    "3": "address wrap",
+    "4": "mutable alias"
+  },
+  "core_status_lower_u32": true,
+  "write_statuses": [
+    0
+  ],
+  "nonzero_status_output_fully_unchanged": true,
+  "pure_nonzero_result": "status followed by nine zero i64",
+  "constants": {
+    "Q20": 1048576,
+    "Q16": 65536,
+    "count_max": 1048576,
+    "error_denominator": 2097152,
+    "h_box_q16": [
+      1024,
+      31744
+    ],
+    "p_box_q16": [
+      33792,
+      64512
+    ]
+  },
+  "m_step": "exact integer nearest positive half-away followed by box projection; T=0 keeps old_h; O=0 is noop",
+  "accumulator_invariants": [
+    "Each accepted prefix has O<=2^20 and T<=O.",
+    "Fq<=Q20*T and Cq<=Q20*O.",
+    "kT,kO count original positive-count input rows, each <=8.",
+    "Inputs must be original once-quantized rows, not aggregated nodes disguised as one new quantization."
+  ],
+  "host_binding_scope": [
+    "Numeric ABI contains no IDs or signatures.",
+    "Before entry a separately trusted host must bind original shard IDs, disjoint whole episodes, operator/model/data/current-parent epoch, reset/init semantics, Q20 rounding and error sources.",
+    "For each original row O-T equals its independently pinned nonempty episode count.",
+    "Common-source mode rejects source model mismatch; asynchronous mode requires a separately checked per-episode staleness bound and fresh parent CAS.",
+    "A caller supplying both an expectation manifest and a row does not thereby prove production provenance."
+  ],
+  "roster": {
+    "numeric": 44,
+    "abi": 8,
+    "relations": 5,
+    "host_contract_cases": 6,
+    "numeric_case_blob": "d86ab5d9c7df7c3394355df42aee99669b42d1eb",
+    "vm_calls_max": 44,
+    "native_calls_max": 52,
+    "independent_numeric_reference_calls_max": 44
+  },
+  "compiler": {
+    "commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+    "root_tree": "fdff72db1a19bb025a975bceb5e6e7366ddf7549",
+    "source_files": 335,
+    "source_bytes": 5080659,
+    "installed_MCP_profile_modified": false
+  },
+  "future_limits": {
+    "science_cpu_soft_seconds": 20,
+    "science_cpu_hard_seconds": 25,
+    "science_wall_seconds": 30,
+    "external_wall_seconds": 45,
+    "cgroup_memory_bytes": 536870912,
+    "address_space_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "single_output_file_bytes": 524288,
+    "total_retained_bytes": 4194304,
+    "vm_steps_per_case": 4096,
+    "vm_call_depth": 4,
+    "vm_heap_bytes": 0,
+    "scientific_dispatches": 1,
+    "automatic_retry": false
+  },
+  "execution_order": [
+    "Separate approved mechanical authoring only, preserving raw author and helper identities.",
+    "Separate approved fixed compiler build/link with no VM/native.",
+    "Separate approved qualification: each VM result durable before its native intent and each native raw return durable.",
+    "All 44 numeric and 8 ABI candidate records sealed before independent reference import.",
+    "All independent reference records retained before acceptance comparisons; record real costs and source/artifact identity before/after.",
+    "Host contract controls are separate metadata checks, never credited as native provenance or live owner adoption."
+  ],
+  "currently_executed": {
+    "source_author": 0,
+    "compiler": 0,
+    "vm": 0,
+    "native": 0,
+    "reference": 0,
+    "posterior_inference": 0,
+    "model_fit": 0,
+    "adoption": 0
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "hepta.decentralized-learning.current-status.v16",
+  "cutoff_utc": "2027-01-01 06:46:21 UTC",
+  "continuous_start_utc": "2026-12-31 13:33:04 UTC",
+  "twenty_hour_point_utc": "2027-01-01 09:33:04 UTC",
+  "completed_twenty_hours": false,
+  "all_blockers_closed": false,
+  "scheduled_continuation_tasks_created": 0,
+  "source_inventory_hepta": {
+    "schema": "hepta.main-7ef.reconstructed-inventory.v1",
+    "base_commit": "e033eec5cf03dbd1328af8dc872928024f7f46a8",
+    "target_commit": "7ef551bb88742cd8bf49d4dc5d80469ddc4505ed",
+    "root_tree": "f906a3de576ead057c077119f5d1c4312a9ad92d",
+    "base_jsonl_bytes": 10598727,
+    "base_jsonl_sha256": "4274336455d3adce4eda56554ebbcd921e7bc4cd6c7e4cb13bf611dc00dfbccb",
+    "raw_increment_git": "ec6bd8d16d45f8951471c3a6697f04043222fe7e",
+    "raw_increment_bytes": 979083,
+    "raw_increment_sha256": "3430a289dab1a89cb92f21d2245ccbbd770ec18714048c5bd27c69a54cbf27db",
+    "ancestor_tree_reads": 19,
+    "entry_count": 53053,
+    "types": {
+      "blob": 45391,
+      "tree": 7662
+    },
+    "tree_paths_including_root": 7663,
+    "unique_trees": 6772,
+    "logical_blob_bytes": 1111163208,
+    "tree_hash_mismatches": 0,
+    "all_path_delta": 77,
+    "blob_path_delta": 59,
+    "added_blobs": 56,
+    "modified_blobs": 3,
+    "removed_blobs": 0,
+    "new_or_modified_blob_bytes": 3053305,
+    "inventory_jsonl_bytes": 10611222,
+    "inventory_jsonl_sha256": "beb894d3256b44611ec7b6f8dc762767687073d0cce0b0cdea86d7e4930e0dfc",
+    "tree_checks_jsonl_bytes": 1804567,
+    "tree_checks_sha256": "079a27340b9e83475ca5da51140180e9cdb4592c1c9a0f0e051e70d73e8ffcc7",
+    "verifier_sha256": "a7d95d8e21b8c69870d04d54def483c44e7a9d7358796b74e3587067caacba39",
+    "qualification": "Complete frozen path/object identity reconstruction, not semantic proof of every source blob.",
+    "science_runs": 0,
+    "ref_mutations": 0
+  },
+  "chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+  "current_report": "Hepta_Decentralized_Learning_Audit_20261231_ZH.md",
+  "historical_v15": {
+    "report": "R2/V16/history/V15_REPORT_ZH.md",
+    "status": "R2/V16/history/V15_CURRENT_STATUS.json"
+  },
+  "actual": {
+    "walsh": {
+      "job": "1a2cfa3f9cf-17916-2f4",
+      "seeds": 4,
+      "checkpoints": 12,
+      "rows": 16384,
+      "checks": 422,
+      "rejections": 8,
+      "scope": "Finite predeclared orthogonal synthetic model; no BP comparison or real network"
+    },
+    "hmm": {
+      "job": "1a2cfc36e93-17916-42c",
+      "actual_actor_steps": 65536,
+      "forecasts": 66560,
+      "models_evaluated": 8,
+      "new_checkpoints": 6,
+      "originals": 96,
+      "original_bytes": 17422623,
+      "direct_vs_bp": "BP better on all five saved metrics in both fixed families. Direct first-family latent losses and accuracy worsen versus original.",
+      "scope": "Original 12-block F32 actor on fixed synthetic families; descriptive, not a natural-task gain or significance claim"
+    },
+    "hmm_reference": {
+      "job": "1a2cfd3dbaf-17916-4b1",
+      "groups": 9,
+      "checks": 1063,
+      "actor_or_fit_reruns": 0
+    },
+    "hia_joint": {
+      "job": "1a2cfb928ab-17916-3dc",
+      "vm": 44,
+      "native_numeric": 44,
+      "native_abi": 8,
+      "reference": 44,
+      "checks": 586,
+      "relations": 5
+    },
+    "hia_hmm": {
+      "job": "1a2cfed1a96-17916-5c9",
+      "vm": 44,
+      "native_numeric": 44,
+      "native_abi": 8,
+      "reference": 44,
+      "checks": 585,
+      "relations": 2
+    },
+    "rust_tests004": {
+      "job": "1a2cfd2eea4-17916-4a9",
+      "passed": 566,
+      "reported_skipped": 6,
+      "binaries": 29,
+      "source_before_after_equal": true,
+      "tested_source_bundle": "0498e36a727ccff4b3e47142fecab199480749ea",
+      "scope": "Tested pre-fix/fmt bytes; not rerun after mechanical changes"
+    },
+    "rust_fix": {
+      "job": "1a2cfe8a554-17916-599",
+      "exit_code": 0,
+      "changed_files": 1,
+      "production_source_changes": 0
+    },
+    "rust_fmt": {
+      "job": "1a2cff30287-17916-5fb",
+      "exit_code": 0,
+      "format_changed_files": 22,
+      "lockfiles_unchanged": true,
+      "final_publication": "First legal Mac POST received403 rate limit, no ref move; preserve failure and original publishing constraints."
+    },
+    "ci37": {
+      "job": "1a2cfee9633-17916-5da",
+      "passed": 37,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "source_before_after_equal": true,
+      "original_resource_caps_unchanged": true,
+      "original_zip_bytes": 2028866,
+      "scope": "Frozen offline contract only; real PR/main merge and platform required gates remain open"
+    },
+    "chain_c32": {
+      "source_passed": 44,
+      "boundary_passed": 242,
+      "metadata": "ORIGINAL_REQUEST_UNKNOWN",
+      "production_publication": "NOT_CLOSED",
+      "pressure_16worker_4seconds": "HOLD_NO_GO"
+    }
+  },
+  "in_progress": {
+    "em": {
+      "source_bundle": "b5d4ac13ba5979c923b5788795e5255ed39753d6",
+      "comparison_revision": "821b46a68a65771ab9863a57aa5f6712923814e0",
+      "source_read_and_peer_review": true,
+      "scientific_execution_authorized": false,
+      "science": 0,
+      "next": "Independent Fraction oracle, exact old inputs/checkpoints, fresh evaluation-only driver and full unique outer"
+    },
+    "hia_saved_replay": {
+      "source_bundle": "3943c75025c22066ea6455afab7ccc6c23837397",
+      "root_approval": "c4840b253beaf231c3e2794484a03aacd3fd2afa",
+      "approved_max_vm": 2,
+      "approved_max_native": 2,
+      "science_state": "NOT_YET_REPORTED_AT_CUTOFF",
+      "fits": 0,
+      "actor_calls": 0
+    },
+    "async_em_theory": "Independent mathematical review requested; no new scientific execution"
+  },
+  "open": [
+    "Natural authorized trajectories and actual original decision/outcome consumption",
+    "Shared semantic encoder and representation epochs",
+    "Same-budget future task gains and retention",
+    "Actual circuit routing, communication and asynchronous history",
+    "NDU real law, paired natural bank, whole-prefix cost and owner",
+    "Chain original metadata resolution and legal publication",
+    "Multioperator availability/discovery/revocation/consumption/settlement",
+    "Teacher-off foundation capability and multigeneration net RSI gain"
+  ],
+  "crypto_scope": "No cryptanalytic work",
+  "source_and_actual_qualification": "Every result retains its own fixed source, originals and cost window. Tests are not summed across unrelated candidates. UNKNOWN and negative results remain.",
+  "newer_main_observed_before_publication": {
+    "sha": "113ce6ccd88c53acb3b031809e3c2e0ff3c735f0",
+    "scope": "Observed only atV16; not substituted for the complete7ef cut."
+  }
+}
