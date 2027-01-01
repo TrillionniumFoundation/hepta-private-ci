@@ -89,6 +89,7 @@ enum Returned {
     WrongRequest,
     CorruptReceipt,
     LostCostAck,
+    NativeErrorAndLostCostAck,
 }
 
 struct Control {
@@ -111,6 +112,10 @@ impl NeuronInferenceControlPort for Control {
             Returned::WrongRequest => receipt.request_digest = d("another-request"),
             Returned::CorruptReceipt => receipt.receipt_digest = d("corrupt-receipt"),
             Returned::LostCostAck => self.lose_cost_ack.store(true, Ordering::SeqCst),
+            Returned::NativeErrorAndLostCostAck => {
+                self.lose_cost_ack.store(true, Ordering::SeqCst);
+                return Err(NeuronModelError::Indeterminate);
+            }
         }
         Ok(receipt)
     }
@@ -137,6 +142,7 @@ fn single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack() {
         Returned::WrongRequest,
         Returned::CorruptReceipt,
         Returned::LostCostAck,
+        Returned::NativeErrorAndLostCostAck,
     ] {
         let fixture = Fixture::new();
         let clock = Arc::new(AtomicU64::new(90));
@@ -198,7 +204,34 @@ fn single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack() {
                     Err(CellExecutionError::CommitUncertain)
                 );
             }
-            Returned::NativeError | Returned::WrongRequest | Returned::CorruptReceipt => {
+            Returned::NativeErrorAndLostCostAck => {
+                let error = result.expect_err("native failure and lost cost acknowledgement");
+                assert_eq!(
+                    error,
+                    CellExecutionError::BackendAndAccounting {
+                        backend: NeuronModelError::Indeterminate,
+                        accounting: Box::new(CellExecutionError::CommitUncertain),
+                    }
+                );
+                assert_eq!(
+                    std::error::Error::source(&error)
+                        .and_then(|source| source.downcast_ref::<NeuronModelError>()),
+                    Some(&NeuronModelError::Indeterminate)
+                );
+                assert_eq!(
+                    journal.pending_inference(&request.scope),
+                    Err(CellExecutionError::CommitUncertain)
+                );
+            }
+            Returned::NativeError => {
+                let error = result.expect_err("native error retains its original variant");
+                assert_eq!(
+                    error,
+                    CellExecutionError::Backend(NeuronModelError::Indeterminate)
+                );
+                assert!(std::error::Error::source(&error).is_none());
+            }
+            Returned::WrongRequest | Returned::CorruptReceipt => {
                 assert!(matches!(result, Err(CellExecutionError::Backend(_))));
             }
         }

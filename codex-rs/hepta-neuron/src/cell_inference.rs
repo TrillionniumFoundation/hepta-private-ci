@@ -121,22 +121,34 @@ pub fn infer_cell_with_clock(
         return Err(CellExecutionError::DeadlineExceeded);
     }
     let result = control.execute_feature_view(&request);
-    owner.record_host_queue_age(
-        &prepared.input.scope,
-        &prepared.input.operation_id,
-        request_digest,
-        host_queue_age_micros,
-    )?;
-    let pending = owner
-        .pending_inference(&prepared.input.scope)?
-        .ok_or(CellExecutionError::InferenceNotAdmitted)?;
-    if pending.operation_id != prepared.input.operation_id
-        || pending.model_request != prepared.model_request
-        || pending.host_queue_age_micros != Some(host_queue_age_micros)
-    {
-        return Err(CellExecutionError::OperationConflict);
-    }
-    let mut receipt_port = ReceiptPort(result.map_err(CellExecutionError::Backend)?);
+    let accounting = owner
+        .record_host_queue_age(
+            &prepared.input.scope,
+            &prepared.input.operation_id,
+            request_digest,
+            host_queue_age_micros,
+        )
+        .and_then(|()| {
+            let pending = owner
+                .pending_inference(&prepared.input.scope)?
+                .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+            if pending.operation_id != prepared.input.operation_id
+                || pending.model_request != prepared.model_request
+                || pending.host_queue_age_micros != Some(host_queue_age_micros)
+            {
+                return Err(CellExecutionError::OperationConflict);
+            }
+            Ok(())
+        });
+    let receipt = match (result, accounting) {
+        (Err(backend), Err(accounting)) => Err(CellExecutionError::BackendAndAccounting {
+            backend,
+            accounting: Box::new(accounting),
+        }),
+        (result, Ok(())) => result.map_err(CellExecutionError::Backend),
+        (Ok(_), Err(accounting)) => Err(accounting),
+    }?;
+    let mut receipt_port = ReceiptPort(receipt);
     let mut output = InferenceControlModelPort::new(&mut receipt_port)
         .execute(&prepared.model_request)
         .map_err(CellExecutionError::Backend)?;
@@ -246,3 +258,7 @@ pub(crate) fn feature_request(request: &NeuronModelRequestV1) -> NeuronFeatureRe
 #[cfg(test)]
 #[path = "cell_inference_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_inference_accounting_tests.rs"]
+mod accounting_tests;

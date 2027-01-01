@@ -353,6 +353,12 @@ pub enum CellExecutionError {
     CapacityExceeded,
     EncodingMismatch,
     Backend(NeuronModelError),
+    /// Native failure plus a later host-queue write or pending-binding failure.
+    /// Both original errors remain available; neither permits another dispatch.
+    BackendAndAccounting {
+        backend: NeuronModelError,
+        accounting: Box<CellExecutionError>,
+    },
     ModelBindingMismatch,
     StateTransitionRejected,
     CommitConflict,
@@ -373,4 +379,12 @@ impl fmt::Display for CellExecutionError {
     }
 }
 
-impl Error for CellExecutionError {}
+impl Error for CellExecutionError {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        if let Self::BackendAndAccounting { backend, .. } = self {
+            Some(backend)
+        } else {
+            None
+        }
+    }
+}

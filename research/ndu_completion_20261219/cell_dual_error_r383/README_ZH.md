@@ -1,0 +1,13 @@
+# Cell 同步前向双错保留
+
+infer_cell_with_clock在native返回错误后，原host queue写入或pending校验的问号会遮蔽native错误。新增BackendAndAccounting保存两个原typed对象，source指向backend，会计错误保留为字段。
+
+原准入、两个时钟采样、queue sample、一次dispatch、pending绑定、成功/单错及费用加总不变。双错仍返回Err并保留pending。实际CellPopulation同步caller原样传播。
+
+回归源码包含真实embedded owner的3×2 pending故障和真实journal/reopen/readback双错。journal注入在inner witness CAS前失败，只覆盖queue frame同步后witness失败及恢复，不扩大为CAS成功但回复丢失。两表共12行，其中7个新增组合。
+
+Root及独立同行已审源；本提交时Rust门未运行。此前ROG app-server构建盘满、监督终止回执缺失另保原日志，不能继承为本修复PASS。后续将独立冻结neuron正常门。
+
+固定研究父本f53四文件最小补丁283行。当前main的CellKernel泛型、require_writable和PartitionFenced不可被研究整文件覆盖。deferred bridge、batch旧优先级与全仓外部enum穷举未由本补丁闭合。
+
+候选完整包f80a28902d058dc780d6458d6ad250a118b766cb，1490916 B / SHA256 7311f83c180f7afcc8a9118576ed5714c2f2bfc708bfa68992a7bf8cb1745313。独审完整包4f21db2eeaef8cf5b467f5b9bcee13427fd29b07，34613 B / 3091cdb011a85d5b928d6e3190facba840722907bee3fe1effbec97617dae248。
