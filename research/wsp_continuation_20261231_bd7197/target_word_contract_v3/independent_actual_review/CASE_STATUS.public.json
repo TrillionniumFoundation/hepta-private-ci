@@ -1,0 +1,436 @@
+{
+  "cases": [
+    {
+      "case_pass": true,
+      "id": "VALID/DIRECT_RIDGE",
+      "kind": "accept_exact_saved_plan"
+    },
+    {
+      "case_pass": true,
+      "id": "VALID/BP_FIXED_BRIER",
+      "kind": "accept_exact_saved_plan"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/swapped_write_digests",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/fixed_digest_without_lf",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/owner_digest_with_lf",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/bool_index",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/bool_old_word",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/bool_new_word",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/float_new_word",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/negative_index",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/index_768",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/negative_word",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/word_2pow32",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/quiet_nan",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/signaling_nan",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/positive_infinity",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/negative_infinity",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/reverse_edits",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/duplicate_edit",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/missing_edit",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/wrong_finite_old_word",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/bool_factor_span",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/bool_factor_shape",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/restore_false",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/production_true",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/caller_numeric_pass_field",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/noncanonical_trailing_lf",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/duplicate_json_key",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/json_nan_constant",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/wrong_candidate_digest",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_missing_field",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_extra_field",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_wrong_artifact_sha",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_wrong_artifact_id",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_wrong_artifact_uri",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_wrong_binding",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_stale_generation",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "IR/head_stale_epoch",
+      "kind": "reject_mutated_ir"
+    },
+    {
+      "case_pass": true,
+      "id": "COUNTER/bool_generation",
+      "kind": "reject_counter_type_or_range"
+    },
+    {
+      "case_pass": true,
+      "id": "COUNTER/bool_epoch",
+      "kind": "reject_counter_type_or_range"
+    },
+    {
+      "case_pass": true,
+      "id": "COUNTER/bool_byte_length",
+      "kind": "reject_counter_type_or_range"
+    },
+    {
+      "case_pass": true,
+      "id": "COUNTER/negative_generation",
+      "kind": "reject_counter_type_or_range"
+    },
+    {
+      "case_pass": true,
+      "id": "COUNTER/negative_epoch",
+      "kind": "reject_counter_type_or_range"
+    },
+    {
+      "case_pass": true,
+      "id": "COUNTER/generation_overflow",
+      "kind": "reject_counter_type_or_range"
+    },
+    {
+      "case_pass": true,
+      "id": "EPOCH/last_two_increments_available",
+      "kind": "synthetic_counter_boundary"
+    },
+    {
+      "case_pass": true,
+      "id": "EPOCH/only_one_increment_available",
+      "kind": "synthetic_counter_boundary"
+    },
+    {
+      "case_pass": true,
+      "id": "EPOCH/no_increment_available",
+      "kind": "synthetic_counter_boundary"
+    },
+    {
+      "case_pass": true,
+      "id": "GENERATION/maximum_signed_generation",
+      "kind": "negative_only_signed_generation_boundary"
+    },
+    {
+      "case_pass": true,
+      "id": "GENERATION/maximum_generation_last_two_epochs",
+      "kind": "negative_only_signed_generation_boundary"
+    },
+    {
+      "case_pass": true,
+      "id": "IDENTITY/alternate_evidence_sha",
+      "kind": "identity_without_authority"
+    },
+    {
+      "case_pass": true,
+      "id": "IDENTITY/alternate_stage_key",
+      "kind": "identity_without_authority"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/lookalike_plan_type",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/selected_non_A_byte",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/child_non_A_byte",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/snapshot_changed",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/selected_truncated",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/bool_span",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/bool_edit_tuple",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "PLAN/wrong_parent_anchor",
+      "kind": "original_plan_or_lowering_rejection"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/positive_zero",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/negative_zero",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/min_positive_subnormal",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/max_finite",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/quiet_nan",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/positive_infinity",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "WORDS/negative_infinity",
+      "kind": "auxiliary_F32_bit_domain_not_a_candidate"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/numeric_pass",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/numeric_fail",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/candidate_retention_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/numeric_before_start_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/numeric_closed_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/numeric_unknown_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/fact_identity_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/stage_unknown",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/stage_rejected",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/staged_missing_head",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/restore_unknown",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/restore_wrong_reply",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/container_restore_retention_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/postcommit_unknown",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/finally_note_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/stage_intent_note_fails",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/stage_nondict_reply",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/stage_unknown_status",
+      "kind": "simulated_saved_reply_control_flow"
+    },
+    {
+      "case_pass": true,
+      "id": "FLOW/stage_malformed_rejection",
+      "kind": "simulated_saved_reply_control_flow"
+    }
+  ],
+  "private_details_omitted": true,
+  "schema": "hepta.target-word.saved-case-status-public.v1",
+  "source_cases": {
+    "bytes": 35913,
+    "path": "actual_once/CASE_RESULTS.private.jsonl",
+    "sha256": "9789431b46eda645ea2144ce9cc03b728a7603569ea78f6f6968345c20c58900"
+  }
+}

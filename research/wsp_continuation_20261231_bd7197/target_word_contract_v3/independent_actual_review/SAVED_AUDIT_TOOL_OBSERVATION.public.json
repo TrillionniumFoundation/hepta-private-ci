@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.component-saved-audit.tool-observation-public-projection.v1",
+  "description": "JSON serialization of the exact returned tool objects; not network wire bytes.",
+  "command": "/usr/bin/timeout --signal=TERM --kill-after=1s 18s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B /dev/shm/bd719729_wsp/component_saved_audit_source_v1/audit_saved_components.py",
+  "initial": {
+    "chunk_id": "1d4745",
+    "wall_time_seconds": 1.001612737,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "82c671",
+    "wall_time_seconds": 0.000021543,
+    "exit_code": 0,
+    "original_token_count": 40,
+    "output": "{\"saved_only_audit_pass\": true, \"IR\": 85, \"Q32_records\": 3444, \"path\": \"/dev/shm/bd719729_wsp/component_saved_actual_reviews_v1\", \"target_suite_replays\": 0}\n"
+  },
+  "target_suites_replayed": 0,
+  "removed_fields": [
+    "initial.session_id"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "observation": {
+    "command": "/usr/bin/timeout --signal=KILL 10s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -B /dev/shm/bd719729_wsp/q32_negative_brier_linear_bound_v1/source/check_once.py --admission-sha256 58cbbe288873176572ea8f94d89413ffa2b59f358f0f4a21703b40e823f74726",
+    "execution_id": "negative-brier-q32-component-bd719729-v1",
+    "external_exit_code": 0,
+    "initial_tool_response": {
+      "chunk_id": "c32881",
+      "original_token_count": 0,
+      "output": "",
+      "wall_time_seconds": 1.001661597
+    },
+    "schema": "hepta.negative-brier-q32.root-external-exit-observation.v1",
+    "scientific_rerun": false,
+    "terminal_tool_response": {
+      "chunk_id": "9ccf0d",
+      "exit_code": 0,
+      "original_token_count": 36,
+      "output": "{\"execution_id\": \"negative-brier-q32-component-bd719729-v1\", \"exit_code\": 0, \"external_exit_still_required\": true, \"q32_steps_completed\": 2359}\n",
+      "wall_time_seconds": 2.2624e-05
+    },
+    "wall_time_interpretation": "Tool call wait durations are preserved separately; neither is an independent measurement of whole-process wall duration."
+  },
+  "original": {
+    "bytes": 1137,
+    "path": "ROOT_EXTERNAL_EXIT_OBSERVATION.json",
+    "sha256": "ae8da85f933dbfe68d26c2fce3944b17bc84c7c5ca2119a00c27f9090a2e7b58"
+  },
+  "projection_semantics": "Only transient tool session handle removed; exact bytes retained privately. Tool wait intervals are not a full-process wall measurement.",
+  "removed_fields": [
+    "initial_tool_response.session_id"
+  ],
+  "schema": "hepta.saved-component.external-observation-public-projection.v1"
+}

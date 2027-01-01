@@ -1,0 +1,33 @@
+{
+  "observation": {
+    "command": "/usr/bin/timeout --signal=TERM --kill-after=1s 12s /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -B /dev/shm/bd719729_wsp/target_word_lowering_contract_v3/source/qualify_offline_once.py --admission-sha256 119df93677ed6d1f4565db822ff744f52d2aaa87097cc859bed6af40466d6d69",
+    "execution_id": "target-word-lowering-contract-bd719729-v3",
+    "external_exit_code": 0,
+    "initial_tool_response": {
+      "chunk_id": "33dff8",
+      "original_token_count": 0,
+      "output": "",
+      "wall_time_seconds": 1.000342427
+    },
+    "schema": "hepta.target-word.root-external-exit-observation.v1",
+    "scientific_rerun": false,
+    "terminal_tool_response": {
+      "chunk_id": "ea6113",
+      "exit_code": 0,
+      "original_token_count": 40,
+      "output": "{\"component_cases_completed\": 85, \"execution_id\": \"target-word-lowering-contract-bd719729-v3\", \"exit_code\": 0, \"external_process_exit_still_required\": true}\n",
+      "wall_time_seconds": 2.4778e-05
+    },
+    "wall_time_interpretation": "Tool call wait durations are preserved separately; neither is presented as an independently measured whole-process wall duration."
+  },
+  "original": {
+    "bytes": 1176,
+    "path": "ROOT_EXTERNAL_EXIT_OBSERVATION.json",
+    "sha256": "94f5036139567394461db9951de2ee4b35c84ae81c5b71124d8f5f6c1f90660d"
+  },
+  "projection_semantics": "Only transient tool session handle removed; exact bytes retained privately. Tool wait intervals are not a full-process wall measurement.",
+  "removed_fields": [
+    "initial_tool_response.session_id"
+  ],
+  "schema": "hepta.saved-component.external-observation-public-projection.v1"
+}

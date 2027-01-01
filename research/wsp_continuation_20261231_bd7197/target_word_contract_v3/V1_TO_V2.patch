@@ -1,0 +1,257 @@
+--- v1/source/always_restore_flow.py
++++ v2/source/always_restore_flow.py
+@@ -25,8 +25,9 @@
+     BaseException. SIGKILL, a hard CPU limit, process death, or an unconfirmed
+     SDK child cannot be repaired by a Python finally: they remain UNKNOWN.
+     """
+-    state = {"schema":"hepta.target-word.always-restore-flow.v1",
++    state = {"schema":"hepta.target-word.always-restore-flow.v2",
+              "stage_attempted":False, "stage_returned":False, "stage_completed":False,
++             "stage_rejection_independently_closed":False,
+              "numeric_entered":False, "numeric_returned":False,
+              "finally_entered":False, "restore_attempts":0,
+              "restore_returned":False, "parent_byte_restore_confirmed":False,
+@@ -40,6 +41,10 @@
+     try:
+         ports.note("STAGE_CALL_INTENT")
+         state["stage_attempted"] = True
++        # Every attempted stage is unconfirmed until the original restoration
++        # and postcommit observations close it. A returned rejection alone is
++        # not a validated native/SQL terminal and never proves zero calls.
++        state["unknown_preserved"] = True
+         reply = ports.stage()
+         state["stage_returned"] = True
+         # Establish the cleanup obligation BEFORE any further validation,
+@@ -88,13 +93,16 @@
+                 ports.observe_original_commit()
+                 state["postcommit_observation_returned"] = True
+                 ports.note("ORIGINAL_RESTORATION_AND_POSTCOMMIT_CONFIRMED")
++                state["unknown_preserved"] = False
+             except BaseException as exc:
+                 state["unknown_preserved"] = True
+                 state["errors"].append({"where":"restore", "type":type(exc).__name__,
+                                         "message":str(exc)[:500]})
+-        elif state["stage_attempted"] and not state["stage_returned"]:
+-            # An exception before a complete stage reply is not proof of zero
+-            # calls or a quiescent native scope. Do not replay or guess an inverse.
++        elif state["stage_attempted"]:
++            # Exceptions, non-dicts, unknown statuses, and all returned
++            # rejections remain unconfirmed here. This component does not
++            # independently close rejection head/SQL/native evidence. Do not
++            # replay, guess an inverse, or infer zero native calls.
+             state["unknown_preserved"] = True
+         try:
+             ports.note("FLOW_FINISHED")
+--- v1/source/offline_cases.py
++++ v2/source/offline_cases.py
+@@ -29,7 +29,8 @@
+  "numeric_before_start_fails","numeric_closed_fails","numeric_unknown_fails",
+  "fact_identity_fails","stage_unknown","stage_rejected","staged_missing_head",
+  "restore_unknown","restore_wrong_reply","container_restore_retention_fails",
+- "postcommit_unknown","finally_note_fails","stage_intent_note_fails")
++ "postcommit_unknown","finally_note_fails","stage_intent_note_fails",
++ "stage_nondict_reply","stage_unknown_status","stage_malformed_rejection")
+ 
+ def cp(x):
+     return json.loads(L.owner_wire(x))
+@@ -242,6 +243,10 @@
+         self.counts["simulated_stage_method_calls"]+=1
+         if self.name=="stage_unknown":raise RuntimeError("SIMULATED_STAGE_RETURN_UNKNOWN")
+         if self.name=="stage_rejected":return {"status":"rejected"}
++        if self.name=="stage_nondict_reply":return ["staged"]
++        if self.name=="stage_unknown_status":return {"status":"unrecognized_stage_result"}
++        if self.name=="stage_malformed_rejection":
++            return {"status":"rejected","code":False,"message":[],"head":None}
+         q=cp(self.f["record"]["stage"])
+         if self.name=="staged_missing_head":q["head"]=None
+         return q
+@@ -282,12 +287,21 @@
+     demand(q["finally_entered"] is True,"FINALLY_MUST_RUN")
+     demand(q["positive_acceptance_calls"]==q["production_adoption_count"]==0,"NO_POSITIVE_BRANCH")
+     no_restore={"numeric_unknown_fails","stage_unknown","stage_rejected",
+-                "staged_missing_head","stage_intent_note_fails"}
++                "staged_missing_head","stage_intent_note_fails",
++                "stage_nondict_reply","stage_unknown_status","stage_malformed_rejection"}
+     demand(q["restore_attempts"]==(0 if name in no_restore else 1),"EXPECTED_RESTORE_ATTEMPTS")
+     demand(q["pass"]==(name in ("numeric_pass","numeric_fail")),"EXPECTED_FLOW_PASS")
+-    unknown={"numeric_unknown_fails","stage_unknown","staged_missing_head",
++    unknown={"numeric_unknown_fails","stage_unknown","stage_rejected",
++      "stage_nondict_reply","stage_unknown_status","stage_malformed_rejection","staged_missing_head",
+       "restore_unknown","restore_wrong_reply","container_restore_retention_fails","postcommit_unknown"}
+     demand(q["unknown_preserved"]==(name in unknown),"UNKNOWN_MUST_NOT_BE_PROMOTED")
++    demand(q["stage_rejection_independently_closed"] is False,
++           "NO_REJECTION_CLOSURE_AUTHORITY_IN_THIS_COMPONENT")
++    if name in ("stage_rejected","stage_nondict_reply","stage_unknown_status",
++                "stage_malformed_rejection"):
++        demand(q["stage_attempted"] and q["stage_returned"]
++          and not q["stage_completed"] and q["restore_attempts"]==0
++          and q["unknown_preserved"],"RETURNED_BUT_UNCONFIRMED_STAGE_IS_UNKNOWN")
+     if name in ("numeric_pass","numeric_fail","finally_note_fails"):
+         demand(q["complete_container_restore_confirmed"] and q["postcommit_observation_returned"],
+                "RESTORE_DOES_NOT_DEPEND_ON_NUMERIC_PASS_OR_NOTE")
+@@ -309,7 +323,7 @@
+     return out
+ 
+ def run_all(raws, catalogue, counts, emit, due):
+-    demand(len(catalogue)==82 and catalogue==case_catalogue(),"EXACT_FROZEN_82_CASES")
++    demand(len(catalogue)==85 and catalogue==case_catalogue(),"EXACT_FROZEN_85_CASES")
+     fixtures=load_fixtures(raws,counts);f=fixtures["DIRECT_RIDGE"]
+     p,h=f["plan"],f["head"];ir=base_ir(f)
+     for entry in catalogue:
+@@ -373,20 +387,20 @@
+         due()
+         emit({"id":entry["id"],"kind":entry["kind"],"case_pass":True,"detail":answer})
+         counts["cases_completed"]+=1
+-    demand(counts["cases_completed"]==82 and counts["lowering_attempts"]==53
++    demand(counts["cases_completed"]==85 and counts["lowering_attempts"]==53
+       and counts["lowering_returns"]==7 and counts["expected_lowering_rejections"]==46
+       and counts["original_FixedPlan_constructor_attempts"]==9
+       and counts["original_FixedPlan_constructor_returns"]==3
+       and counts["expected_original_plan_rejections"]==6
+       and counts["auxiliary_word_domain_cases"]==7
+-      and counts["control_flow_simulation_cases"]==16
+-      and counts["simulated_stage_method_calls"]==15
++      and counts["control_flow_simulation_cases"]==19
++      and counts["simulated_stage_method_calls"]==18
+       and counts["simulated_restore_method_calls"]==11
+       and counts["simulated_postcommit_method_calls"]==8,"COMPLETE_FROZEN_ACCOUNTING")
+     demand(counts["in_memory_u32_stores"]==3072
+       and counts["in_memory_original_containers_restored"]==2
+       and counts["in_memory_injected_failures"]==1,"OFFLINE_REFERENCE_RESTORE_COUNTS")
+-    return {"complete":True,"component_pass":True,"cases":82,"counts":dict(counts),
++    return {"complete":True,"component_pass":True,"cases":85,"counts":dict(counts),
+       "binding_scope":"original raw containers/snapshot + original typed saved heads",
+       "head_fixture_representation":"explicit derived JSON serialization, not original wire transport",
+       "actual_HIA_roundtrip_proved":False,"positive_adoption_authorized":False}
+--- v1/source/qualify_offline_once.py
++++ v2/source/qualify_offline_once.py
+@@ -6,7 +6,7 @@
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent.parent
+ OUT=ROOT/"actual_once"
+-EXECUTION_ID="target-word-lowering-contract-bd719729-v1"
++EXECUTION_ID="target-word-lowering-contract-bd719729-v2"
+ WALL=10.0
+ HARD_WALL=12.0
+ CPU_SOFT=5
+@@ -144,7 +144,9 @@
+       and review["review_pass"] is True and review["source_freeze_sha256"]==sha(freeze_raw)
+       and review["offline_component_execution_admitted"] is True
+       and review["SDK_native_execution_admitted"] is False,"SOURCE_REVIEW_REQUIRED")
+-    need(frozen["schema"]=="hepta.target-word.offline-source-freeze.v1","SOURCE_FREEZE_VERSION")
++    need(frozen["schema"]=="hepta.target-word.offline-source-freeze.v1"
++      and frozen["revision"]==2 and frozen["execution_id"]==EXECUTION_ID,
++      "SOURCE_FREEZE_VERSION_AND_EXECUTION_ID")
+     OUT.mkdir(mode=0o700,exist_ok=False);OUT_READY=True
+     create("INTENT.json",wire({"schema":"hepta.target-word.offline-intent.v1",
+       "execution_id":EXECUTION_ID,"source_freeze_sha256":sha(freeze_raw),
+--- v1/CASE_CATALOGUE.json
++++ v2/CASE_CATALOGUE.json
+@@ -1 +1 @@
+-[{"id":"VALID/DIRECT_RIDGE","kind":"accept_exact_saved_plan"},{"id":"VALID/BP_FIXED_BRIER","kind":"accept_exact_saved_plan"},{"id":"IR/swapped_write_digests","kind":"reject_mutated_ir"},{"id":"IR/fixed_digest_without_lf","kind":"reject_mutated_ir"},{"id":"IR/owner_digest_with_lf","kind":"reject_mutated_ir"},{"id":"IR/bool_index","kind":"reject_mutated_ir"},{"id":"IR/bool_old_word","kind":"reject_mutated_ir"},{"id":"IR/bool_new_word","kind":"reject_mutated_ir"},{"id":"IR/float_new_word","kind":"reject_mutated_ir"},{"id":"IR/negative_index","kind":"reject_mutated_ir"},{"id":"IR/index_768","kind":"reject_mutated_ir"},{"id":"IR/negative_word","kind":"reject_mutated_ir"},{"id":"IR/word_2pow32","kind":"reject_mutated_ir"},{"id":"IR/quiet_nan","kind":"reject_mutated_ir"},{"id":"IR/signaling_nan","kind":"reject_mutated_ir"},{"id":"IR/positive_infinity","kind":"reject_mutated_ir"},{"id":"IR/negative_infinity","kind":"reject_mutated_ir"},{"id":"IR/reverse_edits","kind":"reject_mutated_ir"},{"id":"IR/duplicate_edit","kind":"reject_mutated_ir"},{"id":"IR/missing_edit","kind":"reject_mutated_ir"},{"id":"IR/wrong_finite_old_word","kind":"reject_mutated_ir"},{"id":"IR/bool_factor_span","kind":"reject_mutated_ir"},{"id":"IR/bool_factor_shape","kind":"reject_mutated_ir"},{"id":"IR/restore_false","kind":"reject_mutated_ir"},{"id":"IR/production_true","kind":"reject_mutated_ir"},{"id":"IR/caller_numeric_pass_field","kind":"reject_mutated_ir"},{"id":"IR/noncanonical_trailing_lf","kind":"reject_mutated_ir"},{"id":"IR/duplicate_json_key","kind":"reject_mutated_ir"},{"id":"IR/json_nan_constant","kind":"reject_mutated_ir"},{"id":"IR/wrong_candidate_digest","kind":"reject_mutated_ir"},{"id":"IR/head_missing_field","kind":"reject_mutated_ir"},{"id":"IR/head_extra_field","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_artifact_sha","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_artifact_id","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_artifact_uri","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_binding","kind":"reject_mutated_ir"},{"id":"IR/head_stale_generation","kind":"reject_mutated_ir"},{"id":"IR/head_stale_epoch","kind":"reject_mutated_ir"},{"id":"COUNTER/bool_generation","kind":"reject_counter_type_or_range"},{"id":"COUNTER/bool_epoch","kind":"reject_counter_type_or_range"},{"id":"COUNTER/bool_byte_length","kind":"reject_counter_type_or_range"},{"id":"COUNTER/negative_generation","kind":"reject_counter_type_or_range"},{"id":"COUNTER/negative_epoch","kind":"reject_counter_type_or_range"},{"id":"COUNTER/generation_overflow","kind":"reject_counter_type_or_range"},{"id":"EPOCH/last_two_increments_available","kind":"synthetic_counter_boundary"},{"id":"EPOCH/only_one_increment_available","kind":"synthetic_counter_boundary"},{"id":"EPOCH/no_increment_available","kind":"synthetic_counter_boundary"},{"id":"GENERATION/maximum_signed_generation","kind":"negative_only_signed_generation_boundary"},{"id":"GENERATION/maximum_generation_last_two_epochs","kind":"negative_only_signed_generation_boundary"},{"id":"IDENTITY/alternate_evidence_sha","kind":"identity_without_authority"},{"id":"IDENTITY/alternate_stage_key","kind":"identity_without_authority"},{"id":"PLAN/lookalike_plan_type","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/selected_non_A_byte","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/child_non_A_byte","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/snapshot_changed","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/selected_truncated","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/bool_span","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/bool_edit_tuple","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/wrong_parent_anchor","kind":"original_plan_or_lowering_rejection"},{"id":"WORDS/positive_zero","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/negative_zero","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/min_positive_subnormal","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/max_finite","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/quiet_nan","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/positive_infinity","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/negative_infinity","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"FLOW/numeric_pass","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_fail","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/candidate_retention_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_before_start_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_closed_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_unknown_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/fact_identity_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_unknown","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_rejected","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/staged_missing_head","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/restore_unknown","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/restore_wrong_reply","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/container_restore_retention_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/postcommit_unknown","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/finally_note_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_intent_note_fails","kind":"simulated_saved_reply_control_flow"}]
++[{"id":"VALID/DIRECT_RIDGE","kind":"accept_exact_saved_plan"},{"id":"VALID/BP_FIXED_BRIER","kind":"accept_exact_saved_plan"},{"id":"IR/swapped_write_digests","kind":"reject_mutated_ir"},{"id":"IR/fixed_digest_without_lf","kind":"reject_mutated_ir"},{"id":"IR/owner_digest_with_lf","kind":"reject_mutated_ir"},{"id":"IR/bool_index","kind":"reject_mutated_ir"},{"id":"IR/bool_old_word","kind":"reject_mutated_ir"},{"id":"IR/bool_new_word","kind":"reject_mutated_ir"},{"id":"IR/float_new_word","kind":"reject_mutated_ir"},{"id":"IR/negative_index","kind":"reject_mutated_ir"},{"id":"IR/index_768","kind":"reject_mutated_ir"},{"id":"IR/negative_word","kind":"reject_mutated_ir"},{"id":"IR/word_2pow32","kind":"reject_mutated_ir"},{"id":"IR/quiet_nan","kind":"reject_mutated_ir"},{"id":"IR/signaling_nan","kind":"reject_mutated_ir"},{"id":"IR/positive_infinity","kind":"reject_mutated_ir"},{"id":"IR/negative_infinity","kind":"reject_mutated_ir"},{"id":"IR/reverse_edits","kind":"reject_mutated_ir"},{"id":"IR/duplicate_edit","kind":"reject_mutated_ir"},{"id":"IR/missing_edit","kind":"reject_mutated_ir"},{"id":"IR/wrong_finite_old_word","kind":"reject_mutated_ir"},{"id":"IR/bool_factor_span","kind":"reject_mutated_ir"},{"id":"IR/bool_factor_shape","kind":"reject_mutated_ir"},{"id":"IR/restore_false","kind":"reject_mutated_ir"},{"id":"IR/production_true","kind":"reject_mutated_ir"},{"id":"IR/caller_numeric_pass_field","kind":"reject_mutated_ir"},{"id":"IR/noncanonical_trailing_lf","kind":"reject_mutated_ir"},{"id":"IR/duplicate_json_key","kind":"reject_mutated_ir"},{"id":"IR/json_nan_constant","kind":"reject_mutated_ir"},{"id":"IR/wrong_candidate_digest","kind":"reject_mutated_ir"},{"id":"IR/head_missing_field","kind":"reject_mutated_ir"},{"id":"IR/head_extra_field","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_artifact_sha","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_artifact_id","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_artifact_uri","kind":"reject_mutated_ir"},{"id":"IR/head_wrong_binding","kind":"reject_mutated_ir"},{"id":"IR/head_stale_generation","kind":"reject_mutated_ir"},{"id":"IR/head_stale_epoch","kind":"reject_mutated_ir"},{"id":"COUNTER/bool_generation","kind":"reject_counter_type_or_range"},{"id":"COUNTER/bool_epoch","kind":"reject_counter_type_or_range"},{"id":"COUNTER/bool_byte_length","kind":"reject_counter_type_or_range"},{"id":"COUNTER/negative_generation","kind":"reject_counter_type_or_range"},{"id":"COUNTER/negative_epoch","kind":"reject_counter_type_or_range"},{"id":"COUNTER/generation_overflow","kind":"reject_counter_type_or_range"},{"id":"EPOCH/last_two_increments_available","kind":"synthetic_counter_boundary"},{"id":"EPOCH/only_one_increment_available","kind":"synthetic_counter_boundary"},{"id":"EPOCH/no_increment_available","kind":"synthetic_counter_boundary"},{"id":"GENERATION/maximum_signed_generation","kind":"negative_only_signed_generation_boundary"},{"id":"GENERATION/maximum_generation_last_two_epochs","kind":"negative_only_signed_generation_boundary"},{"id":"IDENTITY/alternate_evidence_sha","kind":"identity_without_authority"},{"id":"IDENTITY/alternate_stage_key","kind":"identity_without_authority"},{"id":"PLAN/lookalike_plan_type","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/selected_non_A_byte","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/child_non_A_byte","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/snapshot_changed","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/selected_truncated","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/bool_span","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/bool_edit_tuple","kind":"original_plan_or_lowering_rejection"},{"id":"PLAN/wrong_parent_anchor","kind":"original_plan_or_lowering_rejection"},{"id":"WORDS/positive_zero","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/negative_zero","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/min_positive_subnormal","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/max_finite","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/quiet_nan","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/positive_infinity","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"WORDS/negative_infinity","kind":"auxiliary_F32_bit_domain_not_a_candidate"},{"id":"FLOW/numeric_pass","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_fail","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/candidate_retention_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_before_start_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_closed_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/numeric_unknown_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/fact_identity_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_unknown","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_rejected","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/staged_missing_head","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/restore_unknown","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/restore_wrong_reply","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/container_restore_retention_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/postcommit_unknown","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/finally_note_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_intent_note_fails","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_nondict_reply","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_unknown_status","kind":"simulated_saved_reply_control_flow"},{"id":"FLOW/stage_malformed_rejection","kind":"simulated_saved_reply_control_flow"}]
+--- v1/README_ZH.md
++++ v2/README_ZH.md
+@@ -1,6 +1,6 @@
+ # Target-word lowering 与 AlwaysRestore：未执行的离线资格包
+ 
+-本目录准备一次有限标准库组件核验。Root 审核后才执行；当前82病例执行数0，SDK/native/SQL/model/forward/gradient/RNG算法调用0。
++本目录准备一次有限标准库组件核验。Root 审核后才执行；当前85病例执行数0，SDK/native/SQL/model/forward/gradient/RNG算法调用0。
+ 
+ 真实原三个9988B adapter、5628B snapshot和268142B旧事务结果已经恢复并核原SHA。两个typedhead是原保存完整对象的明确派生JSON序列化，不是原网络wire字节。七项私有fixture不进Git。
+ 
+@@ -10,8 +10,10 @@
+ 
+ 阅读顺序：PROTOCOL_ZH.md，CASE_CATALOGUE.json，CONTROLLER_INTEGRATION_ZH.md，SOURCE_FREEZE.json，ROOT_REQUEST.template.json。所有模板保持false，来源自审不替代Root独立准入。
+ 
+-history保存原未parse提案、前期metadata失败和旧parse-only回执；前期runtime-key大小断言失败发生于源准备，没有执行任何82病例，已据实际13.36MB解释器调整显式I/O上限。没有删除反例或更改原科学记录。
++history保存原未parse提案、前期metadata失败和旧parse-only回执；前期runtime-key大小断言失败发生于源准备，没有执行旧 82 病例或新 85 病例，已据实际13.36MB解释器调整显式I/O上限。没有删除反例或更改原科学记录。
+ 
+ 预算：成功10s、失败绝对12s、CPU5/6s、AS256MiB、1CPU、显式read≤64MiB、actual_once≤1MiB/8files。Root外层12s TERM/1s KILL须另记录真实exit；任何提前写的TERMINAL0不能覆盖最终exit1。
+ 
+ 交付边界：public源码/描述符可放immutable Git；private_inputs、原工具恢复对象仅私有包/Library。当前Library旧v8仅用于已有输入定位，其25MB包不是本次测试输入，也不纳新执行freeze。
++
++v2 保留 v1 未执行包，并修复 Root 执行前发现的 stage 未确认返回漏标 UNKNOWN；所有 returned rejection 在当前控制器中仍 UNKNOWN，新增非 dict、未知 status、畸形 rejection 三个模拟例。模拟调用变为 18/11/8，不能据拒绝返回推断真实原生调用数为零。
+--- v1/PROTOCOL_ZH.md
++++ v2/PROTOCOL_ZH.md
+@@ -4,7 +4,7 @@
+ 
+ 本包把已保存的 Pocket scorer3 两个固定候选的目标 F32 字，降低为原 Scorer3AOwner.stage 所接受的数据参数，并验证控制流程必走 AlwaysRestore。本次拟执行的是 Python 标准库的独立组件测试，不是原 HIA 事务、SDK、SQL、模型、范数门或 582 次原生核验的重放。
+ 
+-当前只完成输入原字恢复、源编写和 Python AST/代码对象编译。82 个病例、原 FixedPlan 构造、lowering 和模拟流程均尚未执行。Root 审核源码并发出一次独立 admission 后才可运行。失败不自动重试，不改旧失败或旧成功记录；后续重复需要新身份、保留旧终态并另授权。
++当前只完成输入原字恢复、源编写和 Python AST/代码对象编译。85 个病例、原 FixedPlan 构造、lowering 和模拟流程均尚未执行。Root 审核源码并发出一次独立 admission 后才可运行。失败不自动重试，不改旧失败或旧成功记录；后续重复需要新身份、保留旧终态并另授权。
+ 
+ ## 2. 原始输入和派生 fixture
+ 
+@@ -53,7 +53,7 @@
+ 
+ 两 generation 上界病例和三 epoch 边界病例是原完整 head 的明确合成 counter 副本，只测试 lowerer 的范围合同。它们不写 SQLite，不声称实际保存 head 曾处于那些上界。原真实两 head 均是 generation=0、epoch=0。真正未来执行仍由原 owner 对整个 typed head 做 CAS，lowerer 不能代替 SQL。
+ 
+-## 5. 固定 82 病例和真实计数
++## 5. 固定 85 病例和真实计数
+ 
+ CASE_CATALOGUE.json 是唯一顺序：
+ 
+@@ -67,13 +67,13 @@
+ | 仅身份不授权 | 2 | 改 sidecar digest 或尚未执行的 stage key |
+ | 原 FixedPlan/容器拒绝 | 8 | 假类、非 A 字节、snapshot、截断、span、bool 三元组、parent 锚 |
+ | F32 单字域 | 7 | ±0、最小正次正规、最大有限、NaN、±Inf |
+-| 控制流模拟 | 16 | 数值过/拒、retention、未知 stage/数值/恢复、finally 记录失败 |
++| 控制流模拟 | 19 | 数值过/拒、retention、未知/非 dict/畸形 stage、数值/恢复、finally 记录失败 |
+ 
+ 成功应记录原 FixedPlan 构造尝试 9、返回 3、预期原构造器拒绝 6；lowerer 尝试 53、返回 7、预期拒绝 46。原构造器的 bool 编辑索引病例因 Python False==0 的 tuple equality 可以通过原构造器，而新 lowering 的严格 wire/类型合同会拒绝它；不改原类来隐藏这一边界。
+ 
+ 两个有效候选各在私有 bytearray 中先验证全部 old words，再逐目标字写入，比较完整 selected 容器，最后在 finally 中逐 old word 恢复并比较全部 9988 字节。BP 病例故意在写入后抛出固定异常。预期共 3072 次 host u32 store、两次完整容器恢复、一次计划内故障。没有写出新候选参数文件。这不是原生 patch 或原生 inverse。
+ 
+-控制流明确使用 SimulatedPorts 和原保存 reply 的副本：15 次模拟 stage 方法、11 次模拟恢复方法、8 次模拟 postcommit 方法。所有均不是 SDK/native/SQL 调用。成功/拒绝的数值事实都必须恢复；没有传入 accepted=true 的接口。stage 返回前异常、缺完整 staged head 或数值子作用域未关闭时，保留 UNKNOWN，不猜逆向，不自动重放。模拟可验证正常 Python 异常展开下 finally 的结构，不能保证 SIGKILL、CPU 硬杀、进程死亡或未确认原生子进程之后的恢复。
++控制流明确使用 SimulatedPorts 和原保存 reply 的副本：18 次模拟 stage 方法、11 次模拟恢复方法、8 次模拟 postcommit 方法。所有均不是 SDK/native/SQL 调用。成功/拒绝的数值事实都必须恢复；没有传入 accepted=true 的接口。每次 stage 尝试开始即标为 UNKNOWN；只有原 AlwaysRestore、全容器恢复和 postcommit 全部确认后才清除。stage 返回前异常、非 dict、未知 status、包括简化或畸形对象在内的所有 returned rejection、缺完整 staged head 或数值子作用域未关闭时，均保留 UNKNOWN，不猜逆向，不自动重放。原 PagedF32Owner.stage 确有 OwnerRejected→_finish→rejected 路径，但本组件不独立验证该拒绝的完整 head、SQL 与原生终态；因此不能从 returned rejection 推断真实零调用或安全关闭。模拟可验证正常 Python 异常展开下 finally 的结构，不能保证 SIGKILL、CPU 硬杀、进程死亡或未确认原生子进程之后的恢复。
+ 
+ 每例成功后立即写独立 JSONL 行并 fsync。任一非预期异常中止余下病例；已经落盘的前缀保留，未开始部分不冒完成。失败计数分别使用 attempts、returns、completed，不能把单一已完成计数当尝试上界。
+ 
+@@ -83,7 +83,7 @@
+ 
+ | 项目 | 固定上限 |
+ |---|---:|
+-| 成功墙时 | 10 秒，包含输入核验、82 病例、最终文件与 fsync |
++| 成功墙时 | 10 秒，包含输入核验、85 病例、最终文件与 fsync |
+ | 失败保全绝对期限 | 起点后 12 秒，不串联新宽限 |
+ | CPU soft / hard | 5 / 6 秒，单进程 |
+ | CPU affinity | 从实际允许集合取最小一个 CPU |
+@@ -113,4 +113,8 @@
+ 
+ 公开 Git 仅存源码、协议、case catalog、环境/原件 descriptor、审查及安全聚合。三个 adapter、原结果、完整 head、原工具响应/能力 URI 留私有包和 Library。当前已恢复输入是原已有数据，不能由此声称新的模型结果。
+ 
+-即使离线 82 病例以后全部通过，也只证明这份源/环境/有限输入上的 lowering 与控制流组件结果；不会证明原 SDK 任意输入、原生核完整细化、并发 SQL、真实模型质量、NDU、交易资格或生产采用。
++即使离线 85 病例以后全部通过，也只证明这份源/环境/有限输入上的 lowering 与控制流组件结果；不会证明原 SDK 任意输入、原生核完整细化、并发 SQL、真实模型质量、NDU、交易资格或生产采用。
++
++## 9. v2 的精确修订
++
++v1 的 82 病例从未执行，原冻结 e85ba06025a5a402ce1587ddf9f18010d9fe46d6b5b214c9420e4d9f245bcc6f 及全部原件保留。Root 的执行前审查发现 returned-but-unconfirmed stage 未标 UNKNOWN。v2 使用新目录、execution_id、冻结与默认 false 模板；新增三例只扩充控制流拒绝边界。原 FixedPlan、lowerer、真实 owner 源、七份私有 fixture、预算及未来控制器源字节不变。旧 v1 独审仅作为历史观察，不能授权本版本。
+--- v1/CONTROLLER_INTEGRATION_ZH.md
++++ v2/CONTROLLER_INTEGRATION_ZH.md
+@@ -15,7 +15,7 @@
+ 5. 调原 capture_same_original_images 一次。它内部只调用原 norm_report 一次，观察同次三个原 full_effective 返回对象。它首先恢复私有 A、其余因子、base/bias/parent 和 pointer，再允许任何 norm HIA 调用。
+ 6. 若原 CPU gate 为真，使用原 persist_capture、readonly_baseline、run_complete。固定六图像、591104 词、578 页和 4 merge；原整数 reference、两新 lease及原 SQL 追加比较均不变。若 CPU gate 为假，范数核 0 调用，仍走原 AlwaysRestore。
+ 7. sidecar 连接完整 stage_context、当前 epoch/head、全容器 SHA、A SHA、原 snapshot、三个 parent-effective 锚和完整 FixedPlan binding。数值通过/失败只是事实，不给予正向权限。
+-8. finally 中仅在 stage 完整返回且私有恢复与数值子作用域真实关闭时，调用原 decide 的冻结负向 policy，验证完整原始 9988 字节，再调用原 observe_control。若 stage 返回未知、数值 native/lease 关闭未知、逆向未知，保留原 journal/SQL/lease，不在新层猜测清理或自动重试。
++8. finally 中仅在 stage 完整返回且私有恢复与数值子作用域真实关闭时，调用原 decide 的冻结负向 policy，验证完整原始 9988 字节，再调用原 observe_control。若 stage 抛出、返回非 dict/未知 status/任一 rejected（本组件不独立验证拒绝的完整 head/SQL/原生终态）、数值 native/lease 关闭未知、逆向未知，保留原 journal/SQL/lease，不在新层猜测清理或自动重试。
+ 
+ Python finally 不能覆盖硬杀或未知子进程。原失败身份及现场保全必须由未来 outer 提供；这份源码不把 host finally 成功冒原生恢复。
+ 
+@@ -44,7 +44,7 @@
+ | 新实际 lease | 4，参数/控制2 + norm2 |
+ | 新 compiler/VM | 0 仅在全部既有资格仍有效且另经审查时 |
+ 
+-CPU norm 拒绝时后 582 调用为 0；仍需 5 个原参数/控制调用完成负向恢复。故不得只报“额外582”却漏原事务5。离线 SimulatedPorts 的15/11/8是调用普通 Python 方法的病例计数，不与这里的587相加。
++CPU norm 拒绝时后 582 调用为 0；仍需 5 个原参数/控制调用完成负向恢复。故不得只报“额外582”却漏原事务5。离线 SimulatedPorts 的18/11/8是调用普通 Python 方法的病例计数，不与这里的587相加。
+ 
+ 上述是固定调用上界设计，不是执行批准。原 fullnorm 600/608/H610、1CPU/1GiB并不自动覆盖整合后587的成本。未来必须冻结并审查组合 outer 的总 wall/CPU/memory/输出上限，留完整 restore 和两套 lease关闭储备。若要跑两个候选，另决定独立 namespace 与总预算，不能在本提案里默认为1174次许可。
+ 
+@@ -64,3 +64,7 @@
+ - 实际新增控制器源审以及独立执行admission。
+ 
+ 本源码只是最小可审增量；不存在当前已获 native roundtrip 或生产资格的结论。
++
++## v2 未确认返回边界
++
++drive_once 从 stage 尝试之前标记 UNKNOWN，只有原恢复、全容器与 postcommit 都闭合后清除。该编排不把原 owner 的 rejected 状态误当零调用或自动关闭证明。原 stage/decide/CAS/逆向规则不变，existing_owner_controller.py 原字不变。未来若要识别已确认拒绝，须另提供并独审完整拒绝终态验证器；本 v2 不新增该权限。

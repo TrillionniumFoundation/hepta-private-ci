@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.target-word.offline-source-review.v1",
+  "reviewer": "pocket_resume_independent_static_source_only",
+  "review_pass": true,
+  "source_freeze_sha256": "e85ba06025a5a402ce1587ddf9f18010d9fe46d6b5b214c9420e4d9f245bcc6f",
+  "offline_component_execution_admitted": true,
+  "SDK_native_execution_admitted": false,
+  "actual_component_executions": 0,
+  "scope": "Only fixed82-case offline component, conditional on independent Root create-only admission, input/runtime checks and authoritative outer terminal; Root is sole dispatcher.",
+  "source_files": [
+    "source/qualify_offline_once.py",
+    "source/offline_cases.py",
+    "source/always_restore_flow.py",
+    "source/lower_to_existing_stage.py",
+    "source/pocket_scorer3_bytes.py"
+  ],
+  "findings": [
+    "Count partition2+36+6+3+2+2+8+7+16=82; lower attempts53/returns7/expected rejection46; original FixedPlan attempts9/returns3/expected rejection6. Original bool-index equality edge remains disclosed and lowerer rejects canonical false versus0.",
+    "Only four offline task modules load. Existing_owner_controller is not executed and is explicitly import-blocked. All runtime target imports/network/SQL/native/model operations are prohibited; audit is not an adversarial OS sandbox or full loader closure.",
+    "Valid cases check every old word before host bytearray writes, compare whole selected container, then restore whole original container. Planned3072 u32 stores/2restores/1planned failure are host-only, not native.",
+    "16 simulated flows plan15stage/11restore/8postcommit calls. Numeric pass and fail both restore; facts cannot issue acceptance. Staged-head cleanup obligation is recorded before retention/numeric/reporting; unknown stage/restore or unclosed numeric scope is not replayed.",
+    "Strict int-not-bool/canonical wire/finite words/span/non-A bytes/original full identities/digest-with-versus-without-LF/complete typed head/two remaining epochs are enforced. Extra numeric digest is identity only.",
+    "Create-only namespace and O_EXCL output; per-case fsync precedes completed increment. Unexpected failures retain prefixes; all frozen inputs and key runtime files rehash before success.",
+    "Success10s/CPU5soft6hard/256MiB/oneCPU; failure uses remaining budget toSTART+12. Mandatory external12sTERM+1sKILL supplies final bound. No child process is spawned by this component.",
+    "Explicit read64MiB/output1MiB/8regular files are guarded; final cap includes terminal. A saved exit0 field cannot override a later finalization failure or external nonzero exit."
+  ],
+  "limits": [
+    "No private fixture byte/array/word reads by reviewer; only descriptors and source.",
+    "No new tests/import/compile/H/SDK/native/model/RNG execution.",
+    "Selected runtime keys are not complete dynamic dependency closure.",
+    "Future real controller, SQL, norm582, model quality and deployment are not admitted.",
+    "Actual82 records, source/input/runtime checks and authoritative external exit0 remain required."
+  ],
+  "blocking_findings": [],
+  "ref_mutations": 0,
+  "reviewed_files": [
+    {
+      "path": "source/qualify_offline_once.py",
+      "bytes": 13461,
+      "sha256": "0080a7df4408445fe728fcf078482eb2c9e94193626c05fc3498ed71a5f74e82"
+    },
+    {
+      "path": "source/offline_cases.py",
+      "bytes": 22958,
+      "sha256": "0c120c033053d836cb93f18fcf6b03c99e973909d43cdc0d524a1167b2cdcd92"
+    },
+    {
+      "path": "source/always_restore_flow.py",
+      "bytes": 5683,
+      "sha256": "1b89e5595379c879b236e15cdff95538955b6d61487465007d729f29eb496f72"
+    },
+    {
+      "path": "source/lower_to_existing_stage.py",
+      "bytes": 9857,
+      "sha256": "8a4852f79d8d66c9b305f15a1ce8b8591dd8a5d03b740c9ef1b33a945ca225bf"
+    },
+    {
+      "path": "source/pocket_scorer3_bytes.py",
+      "bytes": 13095,
+      "sha256": "a7ab341d5729644d7524a18ac3af7b46bf9a17a4aa579bcd103f58d457ca7a44"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 11492,
+      "sha256": "5e35b4eee80a1fa999c101ac0c3e6e0cce4c6b749014a297617797afb0016cfe"
+    },
+    {
+      "path": "COST_SCOPE.json",
+      "bytes": 1373,
+      "sha256": "cb9101f900e3a68ca1282c635dec00f0d97c627ee23cb994034ea3c9cfb687cd"
+    }
+  ],
+  "original_FixedPlan_source_equal_to_retained_reference": true
+}

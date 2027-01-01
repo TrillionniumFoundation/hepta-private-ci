@@ -1,0 +1,69 @@
+{
+  "FixedPlan_constructed": false,
+  "H_operations": "only fixed-path read_multiple_files and binary_read; no process, SDK, database, lease or scientific execution",
+  "all_adapter_original_bytes": true,
+  "all_private": true,
+  "heads_derived_serialization": true,
+  "input_file_count": 7,
+  "inputs": [
+    {
+      "bytes": 9988,
+      "original_bytes": true,
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-binding-bd719729-20261231-v2/inputs/CHILD.adapter.safetensors",
+      "path": "private_inputs/CHILD.adapter.safetensors",
+      "read_version": "66306:45374284:9988:1798788965116420462:1798788965116420462",
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    {
+      "bytes": 9988,
+      "original_bytes": true,
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-binding-bd719729-20261231-v2/inputs/DIRECT_RIDGE.adapter.safetensors",
+      "path": "private_inputs/DIRECT_RIDGE.adapter.safetensors",
+      "read_version": "66306:45374387:9988:1798788965141407791:1798788965141407791",
+      "sha256": "02c7c02a25a8326ebc491ac0e3d96f202359c561bee89feec25ad152e4132d86"
+    },
+    {
+      "bytes": 9988,
+      "original_bytes": true,
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-binding-bd719729-20261231-v2/inputs/BP_FIXED_BRIER.adapter.safetensors",
+      "path": "private_inputs/BP_FIXED_BRIER.adapter.safetensors",
+      "read_version": "66306:45374388:9988:1798788965142349078:1798788965142349078",
+      "sha256": "9b2b4be00825c0767f614de6eb310839bd8605f10d63eeb6309b119152f40ceb"
+    },
+    {
+      "bytes": 268142,
+      "original_bytes": true,
+      "original_local_path": "/workspace/scratch/bd719729a748/recovery_2243/Pocket_SDK_Transactions_v4.RESULT.private.json",
+      "path": "private_inputs/TRANSACTIONS_RESULT.original.json",
+      "sha256": "558d7b80b45a7e145909885fdd9f3b22783fd17d56234a5f6170552c3287fc41"
+    },
+    {
+      "bytes": 4116,
+      "json_selector": "case_results[selection=DIRECT_RIDGE].stage.parent",
+      "original_bytes": false,
+      "original_result_sha256": "558d7b80b45a7e145909885fdd9f3b22783fd17d56234a5f6170552c3287fc41",
+      "path": "private_inputs/DIRECT_RIDGE.READY_HEAD.derived.json",
+      "serialization": "canonical sorted compact JSON plus one LF from original parsed typed head; no field removed",
+      "sha256": "e1db8ac386e23bff74e9e6f1d768d60d18bc6662c66295efef4477cffd00810f"
+    },
+    {
+      "bytes": 4118,
+      "json_selector": "case_results[selection=BP_FIXED_BRIER].stage.parent",
+      "original_bytes": false,
+      "original_result_sha256": "558d7b80b45a7e145909885fdd9f3b22783fd17d56234a5f6170552c3287fc41",
+      "path": "private_inputs/BP_FIXED_BRIER.READY_HEAD.derived.json",
+      "serialization": "canonical sorted compact JSON plus one LF from original parsed typed head; no field removed",
+      "sha256": "6d815c6a5210bc140e0f74c2edcd03603229c419bd34387ab4af8e148eb3a90e"
+    },
+    {
+      "bytes": 5628,
+      "original_bytes": true,
+      "original_remote_path": "/home/qian-qi/HeptaRuntimeTasks/wsp-scorer3-recovered-inputs-bd7197-v1/payload/snapshot/MANIFEST.json",
+      "path": "private_inputs/SNAPSHOT_MANIFEST.original.json",
+      "sha256": "1616fd793dd7328364d0c854152231712320af3f6299ee05389c7f5a0913d8ac"
+    }
+  ],
+  "schema": "hepta.target-word.offline-fixture-custody.v1",
+  "snapshot_original_bytes": true,
+  "tests_executed": false
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.target-word.preparation-cost-scope.v1",
+  "coverage": "reported_measurements_only",
+  "end_to_end_total_seconds": null,
+  "source_preparation_is_not_component_execution": true,
+  "reported_local_metadata": [
+    {
+      "tool_chunk": "6c067a",
+      "exit_code": 1,
+      "tool_wall_seconds": 0.280570918,
+      "scope": "six AST/compile-only sources then runtime-key size assertion; no output metadata files and no component execution"
+    },
+    {
+      "tool_chunk": "7b68c4",
+      "exit_code": 0,
+      "tool_wall_seconds": 0.006066818,
+      "scope": "source literal counts, actual interpreter stat and metadata output absence"
+    },
+    {
+      "tool_chunk": "4934d9",
+      "exit_code": 0,
+      "tool_wall_seconds": 0.950804841,
+      "scope": "source AST/compile-only plus runtime-key hashes and create-only metadata writes/readback"
+    }
+  ],
+  "unmeasured": [
+    "agent/source preparation and all prior read-only tool time are not completely covered",
+    "H input-recovery end-to-end wall/CPU and network cost not completely instrumented",
+    "future component execution has not occurred",
+    "dynamic loader and interpreter startup physical I/O not comprehensively instrumented"
+  ],
+  "overlapping_intervals_must_not_be_summed": true,
+  "actual_component_test_cases": 0,
+  "actual_SDK_calls": 0,
+  "actual_target_native_calls": 0
+}
