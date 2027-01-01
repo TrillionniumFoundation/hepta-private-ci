@@ -211,7 +211,10 @@ impl TraceReducer {
             let tool_link_item = item.clone();
             self.ensure_call_id_consistency(context.thread_id, &item)?;
             let item_id = if let Some(previous_item_id) = previous_snapshot.get(index) {
-                if self.item_matches(previous_item_id, &item) {
+                if self.item_matches(previous_item_id, &item)
+                    && (matches!(context.mode, ReconcileMode::AppendOnly)
+                        || !item_ids.contains(previous_item_id))
+                {
                     previous_item_id.clone()
                 } else if matches!(context.mode, ReconcileMode::FullSnapshot) {
                     self.find_matching_snapshot_item(&previous_snapshot, &item_ids, &item)
@@ -706,3 +709,7 @@ fn reasoning_encoded_part(body: &ConversationBody) -> Option<(&str, &str)> {
 #[cfg(test)]
 #[path = "conversation_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "conversation_identity_tests.rs"]
+mod identity_tests;

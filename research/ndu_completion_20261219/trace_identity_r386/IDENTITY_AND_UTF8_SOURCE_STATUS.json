@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.trace-source-integration-status.v1",
+  "status": "SOURCE_REVIEWED_RUST_UNRUN",
+  "parent": "3c34a64fa59b3c450c60b6f2e15dba17ab4483a3",
+  "package": {
+    "blob": "69d52be31594173ea0cd66c6640ed03c940695c5",
+    "bytes": 943857,
+    "sha256": "9a3ae52d311a2d2e699e5b744905e3008cbdd350e881981de854cc4e0917b6d7"
+  },
+  "changes": [
+    "FullSnapshot reconciliation cannot reuse an already-consumed previous item id by position.",
+    "The 240-byte JSON summary cutoff retreats to a UTF-8 boundary before String::truncate."
+  ],
+  "regression_definitions": [
+    "full_snapshot_does_not_reuse_a_fallback_id_again_by_position",
+    "json_summary_replay_truncates_at_utf8_boundaries",
+    "json_summary_replay_preserves_ascii_limit_and_short_values"
+  ],
+  "source_guards": [
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation.rs",
+      "before": {
+        "bytes": 26459,
+        "sha256": "06abd64b636be0ce3e0fca1ec808d22aacd21278b83dc8bb0bf68443d959a598"
+      },
+      "after": {
+        "bytes": 26691,
+        "sha256": "01198689dd6d052c651405f358a80193c6dda2fa1532f105f1751d87d5875e41"
+      }
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation_identity_tests.rs",
+      "before": null,
+      "after": {
+        "bytes": 1990,
+        "sha256": "41eac521dc914cddbf2e1c0d951115650ffcb08233af9ae7f118b36b0edf064a"
+      }
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation/normalize.rs",
+      "before": {
+        "bytes": 18159,
+        "sha256": "8a3d04ecbab85a221b269088932ba3fd5ce1ec7a78e62bae95bb1632bc122ade"
+      },
+      "after": {
+        "bytes": 18337,
+        "sha256": "e393deb20a80ccb2ddd1dd0343511d138ab86819cfb41f2a17cf6715666bb1d2"
+      }
+    },
+    {
+      "path": "codex-rs/rollout-trace/src/reducer/conversation/normalize_summary_tests.rs",
+      "before": null,
+      "after": {
+        "bytes": 3477,
+        "sha256": "f5896dbf74c93df16cdf1a2be205257df5d384a6c36edd4b58572b0d14d5c56d"
+      }
+    }
+  ],
+  "validation": {
+    "full_source_and_patch_review": true,
+    "rust_compile_executed": false,
+    "rust_tests_executed": false,
+    "normal_required_order": [
+      "just test",
+      "just fix",
+      "just fmt"
+    ],
+    "remaining_gate": "Run the repository's normal Rust gate on the exact integrated revision in a qualified environment.",
+    "environment": "Local executor went offline after prior read-only inspection found no Rust toolchain; remote HeptaRuntime process APIs were timing out.",
+    "scope": "No compile, test, runtime, model quality, global NDU, or production readiness result is inferred from source integration."
+  }
+}
