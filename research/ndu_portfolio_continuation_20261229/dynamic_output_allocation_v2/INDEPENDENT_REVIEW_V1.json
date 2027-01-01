@@ -1,0 +1,273 @@
+{
+  "schema": "ndu.dynamic-allocation-independent-mathematical-review.v1",
+  "reviewer": "General; independent of ROOT paper author",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "subject": {
+    "git_blob": "6ed67b0be52da33c19c7791b11e1c2b45614d4e5",
+    "bytes": 12858,
+    "sha256": "2a90bd83aeb8b7f1e050ee9ef56e3aa9de28166242b5001c44a0cb5b8cc145e0",
+    "lines": 148
+  },
+  "status": "V1_REQUIRES_TWO_DOMAIN_CLARIFICATIONS",
+  "conclusion": "原正参数profile下的TV/W1、动态误差和一次终值量化公式成立；V1参数声明及数值递推输出闭盒尚需最小补齐。不是原冻结源码或实际结果失败。",
+  "manual_checks": {
+    "total": 32,
+    "conditional_pass": 30,
+    "required": 2
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "kind": "REQUIRED_DOMAIN_CLARIFICATION",
+      "location": "§1 first parameter declaration and h'/domain proof",
+      "issue": "rho-lambda>=1/128与beta范围未单独保证h'下界和C。原精确profile确有lambda>0，正文需明确继承这个前提。",
+      "paper_counterexample": "lambda=-1,rho=0,beta=0满足当前展示的不等式。h(u)=u-logcosh(u),C=1/2。取z=h(-1)=-1-logcosh(1)，有-2<z<-1且g(z)=-1。因logcosh(1)<1，|g(z)-g(0)|=1>C|z|。没有求新根或数值求值。",
+      "minimum_fix": "§1显写lambda>=0（实际原profile为lambda>0），保留rho-lambda及原精确字身份。若只讨论原固定profile，明确泛化常数使用其正lambda条件即可。",
+      "unchanged": "four_contract.py的原PROFILE正lambda和现有实际未受此反例影响。"
+    },
+    {
+      "id": "R2",
+      "kind": "REQUIRED_RECURSIVE_OUTPUT_DOMAIN_CLARIFICATION",
+      "location": "§4 outward point endpoints and parent lower",
+      "issue": "仅l_B<=B(L)、B(U)<=u_B+允许lower低于-4；直接max不能保证下一层所需闭盒。原tree_solver._backup已显式intersect，正文新覆盖算法需同样限定。",
+      "paper_counterexample": "所有子值0、fee0、单分支，精确backup为0。l_B=-5,u_B+=0仍满足展示的向外不等式；第83行得到L=-5，下一层不满足第79行的[-4,0]前提。",
+      "minimum_fix": "先核完整原rhs的像域，再将返回包围交[-4,0]；空交或反序拒绝并保留原件。保存原始端点与交域后实际递推端点，不能靠裁剪非法输入修复失败。",
+      "unchanged": "这是新算法说明的闭包修正，原tree_solver.py行43–48已经执行合法输出交域。"
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "C1",
+      "required": false,
+      "text": "§7已有完整可见状态要求。§4的真实HCSN/随机状态应仅理解为实际可观测的受控充分状态或可实现belief；真实不可见latent不是额外actor输入。"
+    },
+    {
+      "id": "C2",
+      "required": false,
+      "text": "动态Bellman政策类按逐状态合法动作可条件拼接解释。共享DAG需冻结统一后继政策版本；共享神经权重约束的非拼接族不能直接套用。"
+    },
+    {
+      "id": "C3",
+      "required": false,
+      "text": "eta_n表示(B(L)-l_B)+(u_B+-B(U))的同点总数值增宽上界。若分别各用eta，则递推应计2eta；正文采用总增宽解释。"
+    },
+    {
+      "id": "C4",
+      "required": false,
+      "text": "动作费用c为该备份的确定声明费用；若费用本身随机且与后继相关，须放入共同law/状态并重新满足原算子合同。"
+    },
+    {
+      "id": "C5",
+      "required": false,
+      "text": "同深n、共同目标/资源预留/政策域/模型版本是所有简写公式的范围。未知概率、真实成本和自然数据校准不填0。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "M01",
+      "status": "PASS_CONDITIONAL",
+      "location": "§1; four_contract.py PROFILE",
+      "conclusion": "delta=1、原h及sqrt(1+variance)均与原profile一致；未改成标准差或确定均值目标。"
+    },
+    {
+      "id": "M02",
+      "status": "REQUIRED_CLARIFICATION_R1",
+      "location": "§1 lines10–24",
+      "conclusion": "显写lambda>=0（原profile实际lambda>0）；仅rho-lambda下界不足推出当前C。"
+    },
+    {
+      "id": "M03",
+      "status": "PASS_CONDITIONAL",
+      "location": "§1 lines18–21",
+      "conclusion": "风险梯度p_i[1-beta(x_i-m)/sqrt(1+v)]非负，零质量坐标同样成立；beta*M<=1为所用充分条件。"
+    },
+    {
+      "id": "M04",
+      "status": "PASS_CONDITIONAL",
+      "location": "§1 lines18–22",
+      "conclusion": "梯度之和为1，沿盒内线段积分得到sup范数1-Lipschitz；常数保持和单调性给出风险位于[min x,max x]。"
+    },
+    {
+      "id": "M05",
+      "status": "PASS_CONDITIONAL",
+      "location": "§1 lines23–24",
+      "conclusion": "在原正lambda域，h'>=1+rho-lambda>1，逆函数递增且C-Lipschitz；依赖R1显写前提。"
+    },
+    {
+      "id": "M06",
+      "status": "PASS_CONDITIONAL",
+      "location": "§1 lines24–28",
+      "conclusion": "lambda>=0时logcosh4<=4及rho-lambda>=1/128确保完整rhs[-4-1/32,0]在h([-4,0])内；非负费用和上限均必要。"
+    },
+    {
+      "id": "M07",
+      "status": "REQUIRED_CLARIFICATION_R2",
+      "location": "§4 lines79–83; tree_solver.py _backup",
+      "conclusion": "新数值递推须先验证rhs，再把返回包围交[-4,0]并拒绝空交/反序；不能把任意向外低端直接递归。"
+    },
+    {
+      "id": "M08",
+      "status": "PASS_CONDITIONAL",
+      "location": "§2 lines32–35",
+      "conclusion": "TV使用半L1；均值对行律扰动的常数为range(x)<=4。"
+    },
+    {
+      "id": "M09",
+      "status": "PASS_CONDITIONAL",
+      "location": "§2 lines36–37",
+      "conclusion": "沿概率线段v'=sum(q-p)(x-m_t)^2；移动均值项因中心化消失，平方范围<=16。"
+    },
+    {
+      "id": "M10",
+      "status": "PASS_CONDITIONAL",
+      "location": "§2 lines34–38",
+      "conclusion": "sqrt导数<=1/2，风险law误差A=4+8beta成立；这是安全解析常数，不声称最紧。"
+    },
+    {
+      "id": "M11",
+      "status": "PASS_CONDITIONAL",
+      "location": "§2 lines41–43",
+      "conclusion": "同一盒、共同轴、确定费用下，用一次三角分解得C(value_sup+A*TV+fee_abs)。"
+    },
+    {
+      "id": "M12",
+      "status": "PASS_CONDITIONAL",
+      "location": "§2 lines32,39",
+      "conclusion": "保留完整语义轴及零质量项；比较不同支持需共同轴嵌入，不能按名字相近匹配。"
+    },
+    {
+      "id": "M13",
+      "status": "PASS_CONDITIONAL",
+      "location": "§3 lines47–60",
+      "conclusion": "固定全域L_G,L_P,L_c逐层解得K_n=C^n L_G+(A L_P+L_c)sum(C^j)。"
+    },
+    {
+      "id": "M14",
+      "status": "PASS_CONDITIONAL",
+      "location": "§3 lines56–64",
+      "conclusion": "max仅在共同合法政策集合上非扩张；不因逐政策凹就把max政策目标当凹。"
+    },
+    {
+      "id": "M15",
+      "status": "PASS_CONDITIONAL",
+      "location": "§3 lines48; §5 lines103–106",
+      "conclusion": "C^n公式使用所有路径恰n个真实备份和WAIT；不等深或早停变时钟必须另用节点递推。"
+    },
+    {
+      "id": "M16",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines69–72; §7 line141",
+      "conclusion": "控制状态须按§7解释为可见且受控充分状态；不可见HCSN/随机内部量只能进入分析状态或其可实现信念，不赋予actor额外信息。"
+    },
+    {
+      "id": "M17",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines72–76",
+      "conclusion": "有限状态、非空紧动作域及连续p/c使同层备份连续，Weierstrass取得；未证明真实系统满足这些条件。"
+    },
+    {
+      "id": "M18",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines75,79–83",
+      "conclusion": "完整反馈政策需允许逐状态拼接；共享DAG采用同一版本的后继政策表，不能合并不兼容共享参数政策。"
+    },
+    {
+      "id": "M19",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines78–82",
+      "conclusion": "固定子值向量时动作覆盖常数alpha=C(A L_P+L_c)，不额外引入子值对当前动作的导数。"
+    },
+    {
+      "id": "M20",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines79–91",
+      "conclusion": "完成点lower绑定其真实动作与全部后继政策；upper覆盖整个动作目录；非法连续放松只可提供另声明的upper。"
+    },
+    {
+      "id": "M21",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines90–92",
+      "conclusion": "未知单元保留0/父upper，先子后父替换、剪枝upper保留；资源或政策版本改变时不能沿用失效lower。"
+    },
+    {
+      "id": "M22",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines94–97",
+      "conclusion": "D_n<=C D_{n-1}+eta_n+alpha_n r_n；eta应约束同一点两侧总数值增宽，全部单元完成才适用。"
+    },
+    {
+      "id": "M23",
+      "status": "PASS_CONDITIONAL",
+      "location": "§4 lines98–99",
+      "conclusion": "任意精度仅在半径与数值增宽同时趋0的数学条件下；固定P256、表示域、Work和时间帽没有收敛完成保证。"
+    },
+    {
+      "id": "M24",
+      "status": "PASS_CONDITIONAL",
+      "location": "§5 lines103–107",
+      "conclusion": "完整终值只一次floor(TG)/T，差在[0,1/T)；不等价于逐模态或逐slot舍入。"
+    },
+    {
+      "id": "M25",
+      "status": "PASS_CONDITIONAL",
+      "location": "§5 lines104–106",
+      "conclusion": "固定同一w/law/fee/政策逐层单调收缩给J_tick<=J_raw<=J_tick+C^n/T，随机支路亦成立。"
+    },
+    {
+      "id": "M26",
+      "status": "PASS_CONDITIONAL",
+      "location": "§5 lines109–111",
+      "conclusion": "同一完整状态、轴、政策、预算上的统一模型误差递推E_n正确；共同事件必须覆盖自适应选择的全部声明行和版本。"
+    },
+    {
+      "id": "M27",
+      "status": "PASS_CONDITIONAL",
+      "location": "§5 lines113–120",
+      "conclusion": "真实raw upper为u_tick+C^n/T+K_hat*r+E_n，lower为同政策l_tick-E_n；regret通常保留2E_n且tick只加一次。"
+    },
+    {
+      "id": "M28",
+      "status": "PASS_CONDITIONAL",
+      "location": "§6 lines125–129",
+      "conclusion": "耦合路径风险导数系数绝对值<=1+4beta，给law项(1+4beta)K*W1；不要求最优耦合取得。"
+    },
+    {
+      "id": "M29",
+      "status": "PASS_CONDITIONAL",
+      "location": "§6 lines131–135",
+      "conclusion": "相同动作域及统一W1/fee状态常数给K_n递推，动作方向同理；状态依赖动作集与reset等需另证。"
+    },
+    {
+      "id": "M30",
+      "status": "PASS_CONDITIONAL",
+      "location": "§3 lines63–65; §5 line120",
+      "conclusion": "整数余额的Dirac跳变可破坏TV-Lipschitz；访问均值不能替代未来条件律全域误差。"
+    },
+    {
+      "id": "M31",
+      "status": "PASS_CONDITIONAL",
+      "location": "§1 line28; §7 lines139–142",
+      "conclusion": "旧horizon<=4及2478成功商图计数未被提升为新随机图或实际bank/owner能力。"
+    },
+    {
+      "id": "M32",
+      "status": "PASS_CONDITIONAL",
+      "location": "§7 lines144–147",
+      "conclusion": "HIA、自然校准与联合神经训练仍是实现/证据义务；本稿不建立对应实际结果或全参数全局最优。"
+    }
+  ],
+  "source_identity_record": "INDEPENDENT_SOURCE_IDENTITY_V1.json",
+  "read_scope": "Subject and all four literal basis texts in full; no repository-wide semantic audit",
+  "execution": {
+    "candidate": 0,
+    "reference": 0,
+    "numerical_experiment": 0,
+    "python_ast": 0,
+    "imports": 0,
+    "tests": 0,
+    "models": 0,
+    "provider": 0,
+    "git_ref_changes": 0
+  },
+  "preservation": "V1 paper and all four original basis retained byte-exact; no source edits. A later author V2 requires an explicit delta review."
+}
