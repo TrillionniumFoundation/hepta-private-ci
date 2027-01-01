@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.ndu-planner-finite-normal-route-requirements.v1",
+  "status": "SEMANTIC_TEMPLATE_NOT_OFFICIAL_CLI_REQUEST_NOT_DISPATCHABLE",
+  "root_is_sole_dispatcher": true,
+  "provider_preference": "normal Colab route",
+  "account": null,
+  "actual_profile": null,
+  "actual_runtime_ownership": null,
+  "execution_id": "wsp-bd719729-ndu-planner-finite24-v1",
+  "metadata_key": "wsp-bd719729-ndu-planner-finite24-v1-metadata-once",
+  "science_key": "wsp-bd719729-ndu-planner-finite24-v1",
+  "initial_metadata": {
+    "entry": "source/prepare_environment.py",
+    "argument": "SOURCE_FREEZE.json SHA256",
+    "target_calls": 0,
+    "required_independent_outer_wall_s": 10
+  },
+  "finite_execution": {
+    "entry": "source/run_once.py",
+    "arguments": [
+      "ROOT_ADMISSION.json SHA256"
+    ],
+    "python_flags": [
+      "-I",
+      "-B"
+    ],
+    "dedicated_new_process": true,
+    "required_independent_outer_wall_s": 10
+  },
+  "collection": {
+    "on_success_and_failure": true,
+    "raw_paths": [
+      "ROOT/actual_once/**"
+    ],
+    "metadata_paths": [
+      "ROOT/metadata_once/**",
+      "ROOT/ENVIRONMENT.json"
+    ],
+    "external_records": [
+      "original stdout",
+      "original stderr",
+      "request/start/status/authoritative exit",
+      "collected member manifest"
+    ],
+    "require_result_zip": false,
+    "preserve_partial_jsonl_tail": true,
+    "do_not_require_RESULT_for_collection": true
+  },
+  "incompatibility_policy": "If normal route cannot provide the bound independent 10-second process deadline and raw failure collection, do not dispatch or silently widen limits.",
+  "unknown_policy": "No retry, account rotation, reservation/ownership bypass, or reuse of an UNKNOWN execution.",
+  "scientific_execution_admitted": false
+}

@@ -1,0 +1,39 @@
+{
+  "clock_scope": {
+    "cpu": "whole process CPU since creation; not added to wall",
+    "wall": "first module monotonic call; process startup covered externally"
+  },
+  "counts_state": "NO_TARGET_CALLS_YET",
+  "execution_id": "wsp-bd719729-ndu-planner-finite24-v1",
+  "expected_sha256": "b4a4a04d0587f51d879c13f9c34d2c77bd16367a870f33e331279f1a917a6e35",
+  "external_truth": "This process checks a Root-bound plan; authoritative enforcement and exit remain external.",
+  "initial_signal_mask": [],
+  "input_sha256": "fb562c24facd469e4c76372538556862ff86d317dad350968ef7a316a6016552",
+  "limits": {
+    "address_space_bytes": 268435456,
+    "cpu_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "one_cpu_affinity": true,
+    "one_process": true,
+    "output_tree_bytes": 1048576,
+    "record_bytes": 786432,
+    "record_count": 100,
+    "required_independent_outer_wall_seconds": 10,
+    "wall_alarm_trigger_seconds": 8
+  },
+  "production_adoption_admitted": false,
+  "root_admission": {
+    "bytes": 1198,
+    "path": "/dev/shm/bd719729_wsp/ndu_planner_finite24_source_v1_3cfe0b98/source_package/ROOT_ADMISSION.json",
+    "sha256": "472679c90efb07cbe49a355c77378525a2e693fcf10d994e31c80688229b8706"
+  },
+  "schema": "hepta.ndu-planner-finite-intent.v1",
+  "scope": "FINITE_CONDITIONAL_COMPONENT_ONLY",
+  "source_freeze_sha256": "3cfe0b98ff87c4d82ea94cef50b45dd1348a98d6cad4ea52f5753356bb489d38",
+  "unblocked_deadline_signals": [
+    "SIGALRM",
+    "SIGXCPU"
+  ]
+}

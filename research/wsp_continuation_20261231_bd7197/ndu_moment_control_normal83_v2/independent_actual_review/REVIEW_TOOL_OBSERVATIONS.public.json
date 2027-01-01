@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.ndu83.saved-review-tool-observations.v1",
+  "representation": "JSON serialization of saved tool return objects; not network wire bytes",
+  "saved_byte_audit": {
+    "chunk_id": "786464",
+    "wall_time_seconds": 0.220607582,
+    "exit_code": 0,
+    "original_token_count": 118,
+    "output": "{\"saved_audit_pass\": true, \"reports\": [{\"path\": \"SAVED_BYTE_AUDIT.public.json\", \"bytes\": 11344, \"sha256\": \"46eda58e6b413b41c7c719d55628ffbd84f710675f467d84ad7bf138042c8d09\"}, {\"path\": \"RESULT.public.json\", \"bytes\": 11448, \"sha256\": \"243aa8c6e6e5cadedccc8cf036558225a4bfcfbbe422ced5caee46b87bab648b\"}], \"terminal\": {\"path\": \"AUDIT_TERMINAL.public.json\", \"bytes\": 650, \"sha256\": \"da9f4822d040600b9bbd63a29d84c84ff62c1cb2a0bfa83aff94453a93086dcd\"}, \"target_math_calls\": 0}\n"
+  },
+  "display_only_failure": {
+    "chunk_id": "d982ce",
+    "wall_time_seconds": 0.389273979,
+    "exit_code": 1,
+    "original_token_count": 178,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 200, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 258, in iterencode\n    return _iterencode(o, 0)\n           ^^^^^^^^^^^^^^^^^\nTypeError: keys must be str, int, float, bool or None, not tuple\n"
+  },
+  "scope": "Read-only saved-byte audit; no target functions reexecuted"
+}

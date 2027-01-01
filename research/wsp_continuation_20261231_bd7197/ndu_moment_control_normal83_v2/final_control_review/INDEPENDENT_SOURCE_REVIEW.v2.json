@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.ndu83-public90.source-review.v1",
+  "revision": 2,
+  "reviewer": "pocket_resume",
+  "execution_id": "wsp-bd719729-ndu83-public90-tomas-v2",
+  "review_pass": true,
+  "source_review_pass": true,
+  "metadata_preparation_eligible": true,
+  "scientific_execution_admitted": false,
+  "scientific_execution_performed": 0,
+  "root_sole_dispatch": true,
+  "control_source_freeze_sha256": "f2fca3fd168dd5117464950a90c079447c301eb8d147a564c2dbd57b6677a72d",
+  "cloud_entry_template_sha256": "8a59e7f685e8a73a921e5bbeb1de4f14a46c2c43883f3a384e291985632248ef",
+  "normal_cli_chain_sha256": "62dcd491764f42b31f955ccff46af5b1a388993ac3b9ddeeda2ef6d691617f4f",
+  "materializer_sha256": "c6bf50c034f5a7946f0ac78066e1e020ed10c1e37447ace570eeedaad919b32e",
+  "unchanged_original_scientific_freeze_sha256": "37728332b663af6f854fbbc62ff80c67af92128f77c75208e9b67404f15a2614",
+  "unchanged_original_review_sha256": "0e1126134e98db84388109c99f13080b7a89d642d74cbef4b8e1077f9e0668a4",
+  "source_identity": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "bcc41762b829ea6d45790c12d9008582b2e5294b",
+    "freeze_blob": "7c26d8a3ce4e9daebc27527137085c60e156dfb3",
+    "freeze_bytes": 10441,
+    "bound_files": 57,
+    "bound_bytes": 677361
+  },
+  "readback": {
+    "file": "INDEPENDENT_BYTE_READBACK.v2.json",
+    "bytes": 15549,
+    "sha256": "e7e8b7dee627dc664034f7d44c75856fc4246985a00d4b4eaf0472fbffecef61"
+  },
+  "review_scope": "Independent full control-source/protocol review continuing the preserved r1 findings; v2 full diff, actual route branches and all 57 bound file identities verified. Complete-source reversal of only the declared changes restores each r1 control file. Original 24 scientific package files plus review remain byte-identical.",
+  "findings": [
+    {
+      "id": "V2-01",
+      "result": "PASS",
+      "topic": "Colab entry cap",
+      "detail": "Pinned installed adapter Ledger.submit rejects source UTF-8 length above262144. The v24 Colab intent gate agrees. Render, host preflight and cached source reads enforce262144; general router2MiB is not substituted."
+    },
+    {
+      "id": "V2-02",
+      "result": "PASS",
+      "topic": "Bounded compression",
+      "detail": "Materializer bounds full JSON by1MiB and verifies zlib roundtrip. Cloud caps base64, strictly decodes, bounds decompression to1MiB+1, then requires <=1MiB, eof, empty unused_data/unconsumed_tail/flush. Truncation, tail bytes, concatenated members and oversized expansion fail. Original file length/SHA checks remain."
+    },
+    {
+      "id": "V2-03",
+      "result": "PASS",
+      "topic": "Fresh process",
+      "detail": "Pinned actual remote_runner public path starts a new CPython process, then runpy executes user source. Early wrapper main-thread/Python-thread/Linux-task checks precede signal/RLIMIT mutation. This does not authorize notebook-kernel resource modification."
+    },
+    {
+      "id": "V2-04",
+      "result": "PASS",
+      "topic": "Retained route",
+      "detail": "Actual make_plan retains current release for a ledger-verified absent key except matching allowed_provision_keys.22 fixed route descriptors are verified before/after. This is a source-level scope finding, not current account/runtime ownership; no sidecar edit, borrowed key, account rotation or retry is admitted."
+    },
+    {
+      "id": "V2-05",
+      "result": "PASS",
+      "topic": "Lifecycle",
+      "detail": "Reviewed WNOWAIT observation, retained leader PGID cleanup then reap, signal-masked Popen registration, child unmask, final log-size checks and one CLI invocation each remain byte-identical. UNKNOWN/missing terminal never implies safe resubmission."
+    },
+    {
+      "id": "V2-06",
+      "result": "PASS_WITH_LIMIT",
+      "topic": "Resources and wall time",
+      "detail": "ChildCPU45/46 AS256MiB,55s stop-new-work,60s success check and65s CPython alarm remain. Wrapper67s observation/2s cleanup/88s completion and normal90s provider request are layered contracts; no new OS hard-wall proof is supplied. Parent/child CPU and AS bounds are per process, not aggregate."
+    },
+    {
+      "id": "V2-07",
+      "result": "PASS",
+      "topic": "Failure custody",
+      "detail": "After known termination collect entire case tree and actual_once partial records, original stdout/stderr, existing success ZIP and missing-file declarations. No missing originals are recreated. ZIP_STORED<=31MiB plus summary<=1MiB/combined32MiB; over-cap rejects instead of dropping or truncating."
+    },
+    {
+      "id": "V2-08",
+      "result": "PASS_WITH_LIMIT",
+      "topic": "Uncollectable failure",
+      "detail": "Provider kill/environment loss/blocked final fsync before archive may prevent custody. Protocol explicitly withholds completeness; source review cannot guarantee preservation of uncollected bytes."
+    },
+    {
+      "id": "V2-09",
+      "result": "PASS",
+      "topic": "Real release acceptance",
+      "detail": "Chain requires receipts.release key=provision key, phase=released, effects.release.status=confirmed, both owned flags and COLLECTED, plus actual compute success/full custody. It does not require nonexistent outcome.resource_released. CLI exit0 or COLLECTED alone is insufficient."
+    },
+    {
+      "id": "V2-10",
+      "result": "PASS",
+      "topic": "Distinct authority",
+      "detail": "Control review is bound at materializer/cloud/host. Root supplies exact original science and normal transport admissions. Final authority-bearing render must pass actual cap and actual metadata, then the real normal plan/ownership gates. Template render evidence is not execution admission."
+    }
+  ],
+  "remaining_actual_prerequisites": [
+    "Root's actual authority-bearing metadata/rendered source identity and size",
+    "Current pinned normal route unchanged and normal plan authentication/readiness/profile",
+    "Task-owned actual runtime/kernel and immutable request identity",
+    "Actual terminal, complete raw artifacts and confirmed owned release",
+    "Independent saved-result review"
+  ],
+  "review_activity": {
+    "bound_files_verified": 57,
+    "complete_control_reversal_checks": 3,
+    "original_descriptors_unchanged": 25,
+    "task_imports": 0,
+    "AST_or_compile": 0,
+    "mathematical_calls": 0,
+    "H_process": 0,
+    "CLI_or_provider_calls": 0,
+    "model_or_RNG": 0,
+    "SDK_VM_native": 0,
+    "Git_ref_changes": 0
+  },
+  "prior_r1": {
+    "tree": "17aecf99b3b2b5786eb9376ced2fd6e2b64491fd",
+    "blob": "2a32d5c3e2aa7cb3458be0cf9d447c706ef00ca7",
+    "sha256": "cff72da89ef11c63f6eb46c63c290d8e4c516f148635afdf73e53a0dc008b88d",
+    "status": "PRESERVED_NEGATIVE_SOURCE_FINDINGS_NEVER_DISPATCHED"
+  },
+  "conclusion": "PASS for this immutable control revision and normal metadata preparation only. Actual execution admission remains Root's separate exact document; no mathematical or current resource result is claimed.",
+  "clarifications": [
+    "The scope note calls the installed cap location Ledger.validate_source; the actual inspected method is Ledger.submit. Its inequality is unchanged; this is a documentation-location correction.",
+    "Producer static check reports false-authority rendered154124B. I did not rerun rendering; the final authority-bearing render must be checked independently.",
+    "Kaggle source notes do not authorize fallback; this frozen route is Colab/tomas.",
+    "R1 negative findings remain preserved; old control sources were not retroactively approved or dispatched."
+  ],
+  "planned_science_counts_not_executed": {
+    "cases": 83,
+    "records": 1180,
+    "original_attempts": 73,
+    "original_returns": 61,
+    "original_expected_rejections": 12,
+    "interval_attempts": 29,
+    "interval_returns": 28,
+    "interval_expected_rejections": 1,
+    "centers": 1024,
+    "F_identity_comparisons": 4096,
+    "Bellman_action_values": 4096,
+    "independent_exp_series": 16,
+    "series_terms": 2048,
+    "comb_values": 65,
+    "binomial_recurrence_values": 65
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.ndu-planner-finite-source-review.v1",
+  "review_pass": true,
+  "finite_component_source_eligible": true,
+  "source_freeze_sha256": "3cfe0b98ff87c4d82ea94cef50b45dd1348a98d6cad4ea52f5753356bb489d38",
+  "fixed_inputs_sha256": "fb562c24facd469e4c76372538556862ff86d317dad350968ef7a316a6016552",
+  "expected_outcomes_sha256": "b4a4a04d0587f51d879c13f9c34d2c77bd16367a870f33e331279f1a917a6e35",
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "status": "INDEPENDENT_SOURCE_AND_PREDECLARED_EXPECTATION_REVIEW_PASS_ACTUAL_EXECUTION_PENDING",
+  "reviewer": "hia_resume",
+  "author": "shadow_resume",
+  "execution_id": "wsp-bd719729-ndu-planner-finite24-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "927536f680d45181f1cc23f69b590d13214902b3",
+  "review_scope": "Complete four Python source texts, fixed input/expected JSON and analytic derivations, final protocol/limits/admission templates and complete immutable source manifest; source-only.",
+  "bindings": {
+    "source_freeze": {
+      "path": "SOURCE_FREEZE.json",
+      "blob": "cde72da4bcb0afdd195a25d29956f056fd73b6f3",
+      "bytes": 5768,
+      "sha256": "3cfe0b98ff87c4d82ea94cef50b45dd1348a98d6cad4ea52f5753356bb489d38"
+    },
+    "preservation_manifest": {
+      "path": "MANIFEST.json",
+      "blob": "b9efe50bad1b1bf25c4bc3d69a06c3195e831a50",
+      "bytes": 6508,
+      "sha256": "3cafc2a8647eb55c50421c51945b6bd2bcaed16da4531d531f0569d75e1121cb"
+    },
+    "runner": {
+      "path": "source/run_once.py",
+      "blob": "63eb7ab2ad9d6c008b2c25082df234b8f83836c0",
+      "bytes": 23517,
+      "sha256": "1adbc7c6c9dda600c25c834bdc123c58dcd40ea985f3d86720726439935c8306"
+    },
+    "metadata": {
+      "path": "source/prepare_environment.py",
+      "blob": "27e4f4b4ce2dc77b09015b1449d00372c9cb70db",
+      "bytes": 8670,
+      "sha256": "d2efe97ea03029ea614bdf9e9db319abe27dd3836170999df02d78452f287d54"
+    },
+    "fixture_checks": {
+      "path": "source/fixture_checks.py",
+      "blob": "a93c785b384d9466a4e52458ec14d969f39b4ccf",
+      "bytes": 12616,
+      "sha256": "f6b42baa850f2c09ffda074d9eee43040f250a741b80d267ff8f4fd2d35c42c4"
+    },
+    "original_interface": {
+      "path": "source/planner_bounds.py",
+      "blob": "2a4cfff802ca58d6a0dbe00b429ebc6ace1b1ddd",
+      "bytes": 18020,
+      "sha256": "7caeb8b0cecaef93890ec169b6b091857a37571826dac7e1e6980288f81c772d"
+    },
+    "original_math_review": {
+      "blob": "438d8b476ee5fb9ea77a8bc1bb8ee70fd81660dc",
+      "bytes": 7659,
+      "sha256": "388b88bedd732397593e1225b419f902481a5d1464d330724ffd8c3eabd4d7f5"
+    },
+    "revised_math_proof": {
+      "blob": "bbc5c5529ebc2d8d7213f7ebdd779cd2c445bbf4",
+      "bytes": 26332,
+      "sha256": "6389fdb0af7b7ea771656b89b0456c8af8bb9fe9a1f7db07586ab0cd9bc3b6cb"
+    }
+  },
+  "closure": {
+    "manifest_listed_files_verified": 27,
+    "manifest_listed_bytes": 348520,
+    "total_files_including_manifest": 28,
+    "total_bytes_including_manifest": 355028,
+    "frozen_members_verified": 25,
+    "frozen_member_bytes": 335810,
+    "method": "All listed Git content bytes were read and rehashed. JSON metadata was parsed to compare the list and fixture structure. No Python source or target definition was parsed, imported, compiled or executed by this reviewer.",
+    "original_interface_byte_identity": true,
+    "expected_file_is_predeclared_not_observed": true
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "status": "PASS",
+      "subject": "Finite call and record accounting",
+      "evidence": "fixture_checks.PLANNED/FUNCTION_COUNTS/CASE_IDS and run_fixed",
+      "conclusion": "B01-B04, W01-W04, U01-U07, G01-G05 and A01-A04 comprise 24 cases. Only G01 has two calls. The planned 4 Bellman + 2 ratio + 17 evaluate_bounds + 2 apriori calls total 25, with 19 returns and 6 expected ValueErrors. Counts distinguish boundary start, function return/error and fsynced record."
+    },
+    {
+      "id": "F02",
+      "status": "PASS",
+      "subject": "Independent expected values and negative cases",
+      "evidence": "FIXED_INPUTS.json, EXPECTED_OUTCOMES.json, ANALYTIC_EXPECTATIONS_ZH.md",
+      "conclusion": "The exact expected fields and error messages are stored before any target run. They are not computed from the target result. Manual source/analytic checking agrees with the listed fixed cases, including B02=11/32, restricted point upper=-1/8, gamma global upper 17/8 versus 25/8, and A04=27/64."
+    },
+    {
+      "id": "F03",
+      "status": "PASS",
+      "subject": "UNKNOWN and objective scope",
+      "evidence": "planner_bounds.evaluate_bounds and U01-U07/W04",
+      "conclusion": "A missing cover, required residual, uniform payoff error, candidate error or joint premise is not silently replaced by zero. SUPPORT_ONLY remains a separate true upper bound. A support upper and independently feasible lower can close a posteriori gap without proving an unknown dual cover or uniform approximation error. Mixed scope is rejected."
+    },
+    {
+      "id": "F04",
+      "status": "PASS",
+      "subject": "Relaxation direction and stopping versus editing",
+      "evidence": "G01-G05/A01-A03",
+      "conclusion": "The protected upper may subtract a relaxation lower bound, never a relaxation upper bound. An independent protected upper does not replace the full-feedback upper. Negative gap is an inconsistency. A gain exactly equal to the margin is not strict; optimality closure and strict improvement remain separate judgments."
+    },
+    {
+      "id": "F05",
+      "status": "PASS",
+      "subject": "Small fixed input and rational width",
+      "evidence": "COMPONENT_LIMITS.json, fixture_checks.shape/validate_inputs, analytic section 4",
+      "conclusion": "The frozen JSON has 2580 value nodes, 487 rational objects, depth 10 and at most two hex digits per component. Each call is bounded to two cells, two candidates and four total residual entries where applicable. The stated conservative 64 magnitude-bit argument applies only to these fixed expressions and inputs. Returned peak is checked and reported; internal Fraction peak remains explicitly unobserved. No claim is made for the general 256-bit/4096-item interface domain."
+    },
+    {
+      "id": "F06",
+      "status": "PASS",
+      "subject": "Permissions cannot be created by arithmetic",
+      "evidence": "fixture_checks.run_fixed and all interface return paths",
+      "conclusion": "All 19 successful returns preserve production_adoption_admitted=false. The 14 successful evaluate_bounds calls add three false-field checks, giving 61 authority comparisons in total. Source identities are not evidence of real payoff, joint statistical premises or production adoption."
+    },
+    {
+      "id": "F07",
+      "status": "PASS",
+      "subject": "Exact fixed outcome checks",
+      "evidence": "fixture_checks.same/lookup/run_fixed",
+      "conclusion": "Canonical JSON equality distinguishes booleans from integers. The checker has 97 fixed field assertions and one G01 cross-call equality. It preserves the full returned result and verifies that each input's canonical digest is unchanged; expected rejection type and message must match exactly. An unexpected result stops the suite."
+    },
+    {
+      "id": "F08",
+      "status": "PASS",
+      "subject": "One new process and pre-call gates",
+      "evidence": "run_once module prefix/admission/main and protocol",
+      "conclusion": "The entry is designed for a dedicated new Linux CPython process with -I -B and optimize=0. Limits and direct-exit deadline handlers are installed before fixture/target loading. A Root-bound source review, environment and independently reviewed external limit are required before create-only actual_once and any planner call. Existing output blocks replay."
+    },
+    {
+      "id": "F09",
+      "status": "PASS_WITH_EXTERNAL_GATE",
+      "subject": "Time and memory limits",
+      "evidence": "run_once prefix/deadline/cpu_seconds and EXTERNAL_LIMIT_BINDING",
+      "conclusion": "The fixed worker has 8 seconds from its first monotonic observation, an 8-second Python signal trigger, CPU soft/hard 5/6 seconds from process creation, AS 256 MiB, FSIZE 1 MiB, no core dump and one-CPU affinity. Success rechecks time and CPU after final directory fsync. The independent 10-second process-creation-through-exit limit is mandatory and is not established by this source review. Runtime/provider actual enforcement and authoritative exit remain pending."
+    },
+    {
+      "id": "F10",
+      "status": "PASS",
+      "subject": "Metadata remains separate",
+      "evidence": "source/prepare_environment.py",
+      "conclusion": "Metadata hashes fixed source bytes, records the nominal and resolved interpreter and 19 stdlib module identities, binds selected CPU and writes ENVIRONMENT plus metadata result create-only. It does not load the planner/checker or execute cases. It may load ordinary stdlib and native support. It requires its own fresh-process 10-second external limit and real exit zero."
+    },
+    {
+      "id": "F11",
+      "status": "PASS_WITH_LIMITATION",
+      "subject": "Runtime identity scope",
+      "evidence": "runtime_observation/verify_environment and metadata.observe",
+      "conclusion": "The science entry compares the full recorded runtime identity and exact listed key paths/hashes before and after the fixed calls. The binding is explicitly limited to the interpreter and listed module files, not a complete OS, libc, dynamic loader or import dependency closure. A normal cloud route must actually supply the same bound identities; no profile or account is authorized by this review."
+    },
+    {
+      "id": "F12",
+      "status": "PASS",
+      "subject": "Output durability and truthful failure",
+      "evidence": "emit/write_new/inventory/main/failure",
+      "conclusion": "Each record is fsynced; successful accounting is 100 records. The success inventory includes the later manifest and terminal and requires exactly five files. The manifest binds INTENT, RECORDS and RESULT while external collection binds the manifest and terminal. TERMINAL stays pending external exit. An earlier success-looking document cannot override a later nonzero exit."
+    },
+    {
+      "id": "F13",
+      "status": "PASS_WITH_LIMITATION",
+      "subject": "Failure prefixes and collection",
+      "evidence": "direct-exit signal handlers, failure(), raw-directory collection protocol",
+      "conclusion": "Signal/OS termination may leave only a raw JSONL prefix and no FAILURE or RESULT. The external route must collect the entire actual_once directory, original stdout/stderr and authoritative request/start/status/exit on either outcome. A partial final line must be kept unchanged. Ordinary failure counts are completed/durable lower bounds; failed cases are not resumed or retried."
+    },
+    {
+      "id": "F14",
+      "status": "PASS_WITH_LIMITATION",
+      "subject": "Filesystem audit and file identity",
+      "evidence": "file_hash/verify_source_freeze/load_definitions/install_limited_audit",
+      "conclusion": "Source bytes are fully checked before and after, each explicit read checks a bounded regular descriptor's identity across that read, and the limited audit denies prohibited imports/process/network actions and non-output writes after installation. This is not an OS sandbox or a proof against arbitrary concurrent replacement of files between separate opens. Execution must retain the Root-staged immutable source namespace with no concurrent writer; the review does not promote pre/post checks into atomic custody."
+    },
+    {
+      "id": "F15",
+      "status": "PASS",
+      "subject": "No hidden numerical workload",
+      "evidence": "all four complete Python sources",
+      "conclusion": "The original planner is definitions plus exact Fraction arithmetic; the checker imports only hashlib/json. There is no model, RNG, sampling, gradient, solver, H, SDK, HIA VM/native or subprocess invocation. Planned explicit compile/exec counts are two, for the frozen definition modules. Entry/stdlib loading and CPython's own machine-code runtime are outside that narrow compile/native counter."
+    },
+    {
+      "id": "F16",
+      "status": "PASS",
+      "subject": "Lease and rollback scope",
+      "evidence": "Complete fixed component source",
+      "conclusion": "This finite component never creates, acquires or invokes an SDK lease, edits a checkpoint, opens a store or mutates a policy. There is no borrowed artifact to restore. Its only created state is its fresh metadata/output namespace; failures preserve that namespace for collection. The false AlwaysRestore_changed field is not a claim that a new production rollback test occurred."
+    }
+  ],
+  "planned_counts": {
+    "cases": 24,
+    "api_calls": 25,
+    "functions": {
+      "bellman_policy_loss": 4,
+      "ratio": 2,
+      "evaluate_bounds": 17,
+      "apriori_regret_bound": 2
+    },
+    "returns": 19,
+    "expected_value_errors": 6,
+    "explicit_field_assertions": 97,
+    "relations": 1,
+    "authority_checks": 61,
+    "success_jsonl_records": 100,
+    "explicit_definition_compile": 2,
+    "explicit_definition_exec": 2
+  },
+  "remaining_actual_gates": [
+    "Materialize the exact source set in a new Root-owned namespace; retain this review and original false templates.",
+    "Run and preserve the separate metadata phase with a real independently bounded fresh CPython process; inspect actual runtime descriptors and authoritative exit.",
+    "Bind the real normal provider/owned runtime or separately reviewed local outer contract; exactly 10 seconds must cover target process creation through exit.",
+    "Bind unconditional raw success/failure directory plus stdout/stderr collection within the actual provider artifact budget; do not rely on RESULT or a success ZIP.",
+    "Root alone creates actual EXTERNAL_LIMIT_BINDING and ROOT_ADMISSION bytes after those checks, then permits one fixed component execution.",
+    "Require authoritative external exit zero, whole raw collection and saved-artifact review before reporting actual component success."
+  ],
+  "reviewer_performed": {
+    "text_and_JSON_metadata_review": true,
+    "existing_Git_bytes_rehashed": true,
+    "Python_AST_parse": 0,
+    "Python_compile": 0,
+    "target_import": 0,
+    "fixed_case_or_Fraction_API_calls": 0,
+    "model_forward_training": 0,
+    "RNG": 0,
+    "H_process_or_CLI": 0,
+    "SDK_VM_HIA_native": 0,
+    "ref_updates": 0
+  },
+  "not_claimed": [
+    "No finite case has been executed by this review.",
+    "No actual environment, normal route, account readiness, owner runtime or independent deadline has been qualified here.",
+    "No general refinement or exhaustive proof of every accepted planner input.",
+    "No actual financial payoff, statistical premise, checkpoint improvement or production permission."
+  ]
+}

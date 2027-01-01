@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.stage-a-remaining-projection.protocol.v2",
+  "execution_id": "wsp-bd719729-stage-a-remaining-projection-once-v2",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "scientific_execution_admitted": false,
+  "resources": {
+    "cpu_count": 1,
+    "address_space_bytes": 536870912,
+    "cpu_soft_seconds": 40,
+    "cpu_hard_seconds": 42,
+    "work_seconds_from_entry": 40,
+    "success_seconds_from_entry": 48,
+    "python_alarm_seconds_from_entry": 49,
+    "external_timeout_seconds": 55,
+    "external_kill_after_seconds": 1,
+    "outer_provider_limit_seconds": 60
+  },
+  "scope": {
+    "new_continuous_projection_calls": 2,
+    "new_independent_original_row_slacks": 740,
+    "new_lexicographic_dual_checks": 2,
+    "new_saved_rational_decodes": 2220,
+    "saved_protected_role_metadata_records": 708,
+    "fixture_reexecutions": 0,
+    "feature_q_F32_NPY_NPZ_decodes": 0,
+    "margin_recomputations": 0,
+    "alpha_zero_interval_recomputations": 0,
+    "actual_weight_proposals": 0,
+    "actual_F32_rounding": 0,
+    "checkpoint_writes": 0,
+    "model_score_filter_consumer_RNG_newsample_calls": 0,
+    "external_optimizer_calls": 0
+  },
+  "prior": {
+    "original_stage_a_archive": {
+      "path": "/dev/shm/bd719729_wsp/stage_a_projection_failed_v1_custody/original_stage_a/TWO_PARAMETER_STAGE_A_COMPLETE.private.zip",
+      "bytes": 748086,
+      "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+    },
+    "failed_v1_archive": {
+      "path": "/dev/shm/bd719729_wsp/StageA_Projection_Failed_v1_Complete.private.zip",
+      "bytes": 838699,
+      "sha256": "6a77e678b0504aba0296d989b7303fd9e4dd2359308337a61843a76f91fcf705"
+    },
+    "external_observation": {
+      "path": "/dev/shm/bd719729_wsp/root_projection_v1_external_observation.json",
+      "bytes": 918,
+      "sha256": "8229eb9e4c68330b0fd95f1dc9759bd7a6e754f0570a2895d56264ce0b804387"
+    },
+    "v1_execution_remains_failed": true,
+    "v1_actual_projection_calls_completed": 1,
+    "v1_projection_result_files_durable": 0,
+    "v1_fixed_fixtures_passed": 42,
+    "v1_independent_halfspaces_reconstructed": 740,
+    "v1_independent_full_margins": 708,
+    "v1_partial_Fraction_operations_upper_count": "UNKNOWN",
+    "old_stage_a_outer_chain_exit3_preserved": true,
+    "original_full_family_anchor_feasible": true,
+    "alpha_zero_empty_not_full_family_infeasible": true
+  },
+  "order": [
+    "Verify new source/runtime/review/Root admission and all3 input bytes; only a fresh /dev/shm output namespace with at least64MiB free is accepted.",
+    "Create durable intent before5 task modules are compiled/loaded.",
+    "Hash/CRC the original30-member archive and79-member failed custody package; check prior42 saved fixtures,708 margin/740 halfspace successful audit, external exit1 and the two original0B outputs without recomputing them.",
+    "Decode only740 saved halfspaces to exact rational coefficients and708 original role metadata records. No TRAIN gzip, NPY/NPZ arrays, q/features/labels or model are decoded.",
+    "Run unchanged project_lexicographic exactly once per hcsn/ewma; independently check all370 original slacks and active-row dual proof of min-alpha/min-gamma; persist each result.",
+    "Bind final source/input hashes and complete private output archive, including any incomplete raw files on failure. Root keeps the true external exit; no automatic retry."
+  ],
+  "bounds": {
+    "input_rational_bits": 4096,
+    "input_decimal_chars": 1250,
+    "output_rational_bits": 262144,
+    "FM_pairs_each_max": 34225,
+    "FM_projected_each_max": 34595,
+    "independent_active_pair_checks_each_max": 34225,
+    "max_raw_files": 96,
+    "max_package_files": 128,
+    "per_file_bytes": 4194304,
+    "total_uncompressed_bytes": 16777216,
+    "zip_bytes_less_than": 4128768
+  },
+  "physical_accounting": {
+    "new_actual_projection_calls": 2,
+    "cumulative_v1_plus_v2_actual_projection_calls_if_completed": 3,
+    "HCSN_repeat_reason": "v1 computation returned but ENOSPC left0B report; it cannot be recovered from a summary.",
+    "old_durable_fixture_work_not_repeated": true,
+    "FM_pair_rows_new_upper_bound": 68450,
+    "independent_active_pair_candidates_new_upper_bound": 68450,
+    "task_modules": 5,
+    "byte_only_archive_members": 109,
+    "scalar_Fraction_operations_not_exhaustively_counted": true
+  },
+  "source_inheritance": {
+    "unchanged": [
+      "bounded_io.py",
+      "saved_stage_a_audit.py",
+      "exact_affine_planner.py",
+      "planner_checks.py"
+    ],
+    "new": [
+      "resume_inputs.py"
+    ],
+    "owner_adaptation": "new identity/scope; add3-input binding and dev-shm/free-space gate; replace old fixture+feature calls by verified saved-evidence loader; preserve all raw files in failure package; resources and external timeout unchanged."
+  },
+  "output_contract": {
+    "per_projection_schema": "hepta.two-parameter-stage-a.continuous-projection.v1",
+    "new_execution_id_bound_by_manifest": true,
+    "objective": "continuous lexicographic alpha then gamma; no Brier/NDU/quality evaluation",
+    "actual_F32_feasibility_pending": true,
+    "original_constraints_and_parent_budget_not_changed": true
+  },
+  "dispatch": {
+    "root_only": true,
+    "actual_owner_review_and_external_exit_required": true,
+    "route": "local bounded CPU under previously verified GNU timeout55s TERM+1s KILL, envelope60s",
+    "source_and_runtime_actual_binding_checked_at_entry": true,
+    "CPython_alarm_not_OS_watchdog": true,
+    "normal_cloud_execution_claimed": false,
+    "production": false,
+    "retry": false
+  }
+}

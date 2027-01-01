@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.quantized-anchor.fixed18-owner-source-review.v1",
+  "review_pass": true,
+  "owner_source_eligible": true,
+  "metadata_source_eligible": true,
+  "source_freeze_sha256": "1aaf668fc05eaf18fb23e62dd470ca139a61ff63013ad0d9a6bad1b71bf1a0d4",
+  "original_fixture_freeze_sha256": "f1d34b1412615345286ad98b6197e0c2013ba8c495b68d112d7587394b1ff190",
+  "fixed_cases_sha256": "345b6c717592bc30b3d3cb11ffda4e5840d2f1b2f878e9f0a4049699f3b11366",
+  "fixture_module_sha256": "ea22f2b733f8195b51846e626fe2e8bd00d5a615cba5fa62a8ac6bc26eeddbba",
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "reviewer": "/root/shadow_resume",
+  "review_scope": "INDEPENDENT_STATIC_CONTROL_SOURCE_AND_BYTE_IDENTITY_REVIEW",
+  "execution_id": "wsp-bd719729-quantized-anchor-fixed18-local-v1",
+  "source_root": "/dev/shm/bd719729_wsp/quantized_anchor_fixed18_local_v1",
+  "bindings": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_tree": "6f661def0a103c8b80a1f90ede623f685425a658",
+    "source_freeze": {
+      "path": "SOURCE_FREEZE.json",
+      "blob": "d2b53ab503b58e35e7a0fa77f43ca62d63e06b25",
+      "bytes": 5188,
+      "sha256": "1aaf668fc05eaf18fb23e62dd470ca139a61ff63013ad0d9a6bad1b71bf1a0d4"
+    },
+    "source_manifest": {
+      "path": "MANIFEST.json",
+      "blob": "167f35907d8b42dafb2ff1194f165cf02d65b80e",
+      "bytes": 7164,
+      "sha256": "c2bb858d5851ea38cd5b55508d0097ab1faf46b914f6bb256c67b0ccb1b880d9"
+    },
+    "worker": {
+      "path": "source/run_once.py",
+      "blob": "85b1c2665bcaafc1fe571779896fd18250a1d238",
+      "bytes": 29353,
+      "sha256": "044efdf329917d21ec3e604e9059136855dd5391bb74ad968f597b5a87213ed2"
+    },
+    "metadata": {
+      "path": "source/prepare_environment.py",
+      "blob": "ce0cfa97e343f664c20be968a7dba76dd9400aa5",
+      "bytes": 8902,
+      "sha256": "d090c9caeec3b5e07ed9417ce68642deb581f93c986824c3374916d725df0064"
+    },
+    "protocol": {
+      "path": "PROTOCOL_ZH.md",
+      "blob": "d9d3ee88599685cd5ab81104bb100271a18ae6da",
+      "bytes": 6274,
+      "sha256": "61c8e1999b71ae50c616c82fb060cc07e79321c7eb06825ac5899a571de82fc1"
+    },
+    "inherited_math_review": {
+      "path": "upstream/review/INDEPENDENT_SOURCE_REVIEW.json",
+      "blob": "ce3e0069c7fefc0456ed3816929c0c57323c4838",
+      "bytes": 5538,
+      "sha256": "9874eca3bdaefee57a2a446283e4a7a2e3300baeda68b33e30c01e89261fdd27"
+    },
+    "actual_environment": null,
+    "actual_external_limit": null,
+    "root_admission": null
+  },
+  "performed": {
+    "full_new_worker_and_metadata_text_read": true,
+    "protocol_templates_bindings_and_producer_observation_text_read": true,
+    "git_raw_blobs_independently_read_back": 27,
+    "git_raw_bytes_verified": 153088,
+    "original_upstream_members_byte_identical": 14,
+    "locally_verified_frozen_members": 24,
+    "locally_verified_frozen_bytes": 130969,
+    "local_byte_check_tool_chunk": "330ecf",
+    "local_byte_check_exit_code": 0,
+    "inherited_function_text_comparisons": 21,
+    "inherited_function_text_equal": 21,
+    "comparison_method": "Source-text segment comparison with exact recorded segment byte lengths and SHA256; not AST equivalence claimed by this reviewer.",
+    "target_python_parse": 0,
+    "target_python_compile": 0,
+    "target_python_import": 0,
+    "fixture_builder_calls": 0,
+    "fixture_entry_calls": 0,
+    "target_numerical_calls": 0,
+    "h_calls": 0,
+    "cli_science_calls": 0,
+    "sdk_vm_hia_native_calls": 0,
+    "git_ref_mutations": 0
+  },
+  "findings": [
+    {
+      "id": "A18-01",
+      "status": "PASS",
+      "area": "fixed original source and input closure",
+      "evidence": "24 descriptors and original fixture freeze are checked before execution. All 27 delivered Git blobs were independently byte-read and matched. The 14 upstream members are unchanged. Only one SHA argv is accepted; no case selector or algorithm override."
+    },
+    {
+      "id": "A18-02",
+      "status": "PASS",
+      "area": "original module identity",
+      "evidence": "The three consumed definition sources are length/SHA checked immediately before compile/exec, loaded under original names into new ModuleType objects, and fixed __file__/sys.modules identities and imported affine function identities are checked before and after the single fixture entry. Existing same-name modules reject; no sys.path injection is used."
+    },
+    {
+      "id": "A18-03",
+      "status": "PASS",
+      "area": "single process lifecycle",
+      "evidence": "Before admission/file processing, the entry installs SIGALRM os._exit(124), SIGXCPU os._exit(152), CPU soft5/hard6, AS256MiB, FSIZE1MiB, CORE0, explicitly unblocks deadline signals, and starts the 8-second trigger. The target creates no child process. Actual 10-second process-creation-through-exit enforcement remains a Root-owned external binding."
+    },
+    {
+      "id": "A18-04",
+      "status": "PASS",
+      "area": "resource measurements and limits",
+      "evidence": "A single CPU is chosen from current affinity and enforced. CPU success checks are prefix measurements below5; OS hard limit is6. Wall measurements begin at the entry monotonic sample, while CPU starts at process creation. They have distinct origins and must not be summed. AS is not a cgroup physical-memory observation. All post-terminal work remains covered by the direct trigger and required outer."
+    },
+    {
+      "id": "A18-05",
+      "status": "PASS",
+      "area": "bounded create-only output and failures",
+      "evidence": "actual_once is create-only; INTENT precedes target module loading. RECORDS is O_EXCL0600, <=1MiB, each line<=64KiB and fsynced. Other files<=64KiB; final inventory after terminal is <=2MiB. A successful tree has five fixed files; ordinary failure can add FAILURE. Raw partial JSONL and logs must be collected regardless of RESULT/ZIP existence. Signal/OS termination may leave no FAILURE and does not imply zero target calls."
+    },
+    {
+      "id": "A18-06",
+      "status": "PASS",
+      "area": "metadata-only separation",
+      "evidence": "prepare_environment reads/hashes source, nominal/resolved interpreter and19 stdlib identities and records CPU availability. It does not import the three target modules or construct cases. Nominal sys.executable is kept distinct from the resolved regular executable used for O_NOFOLLOW byte checks. Actual ENVIRONMENT and its authoritative successful metadata exit are pending."
+    },
+    {
+      "id": "A18-07",
+      "status": "PASS",
+      "area": "counts and failure lower bounds",
+      "evidence": "The original execute_fixed_cases is invoked once and constructs its cases internally once. Successful gates require18 records,13 checked returns,5 expected rejects,7 direct RN returns,6 path returns,10 returned path records,96 returned path RN calls,22 returned decoded checks and <=3193 comparisons. Static RN attempts104/returns103 and decoded25 including rejection paths remain separately labeled. Definition compile/exec each3 has separate started/completed accounting. Failure counters are prefixes or unknown, not inferred complete counts."
+    },
+    {
+      "id": "A18-08",
+      "status": "PASS",
+      "area": "end-of-process qualification",
+      "evidence": "RESULT and TERMINAL explicitly await external exit. Any later failure supersedes them. The manifest binds earlier artifacts and discloses self/late-terminal exclusion; actual outer custody must bind all final bytes and authoritative exit0. Collection includes metadata_once, ENVIRONMENT and all actual_once raw files on both outcomes."
+    }
+  ],
+  "no_blocking_findings": true,
+  "nonblocking_scope_notes": [
+    "This review verifies source logic and bytes. It is not an observation of runtime quotas, filesystem capacity, actual metadata success, a scientific run, or an OS sandbox.",
+    "The producer separately reports two new control AST/compile-only checks. This reviewer did not repeat those checks or import any reviewed target source.",
+    "Listed interpreter/stdlib keys are a bounded key set, not the complete OS, libc, loader, or every implicit dependency.",
+    "Source before/after hashes are not atomic protection against malicious concurrent mutation; the task source directory must have no concurrent writer.",
+    "The <5 CPU success check is a prefix gate. CPU hard6 and the actual10-second external exit are the terminal bounds; a prefix value alone is not whole-process cost.",
+    "A complete raw-output collector is required even when a direct signal exit prevents FAILURE, ARTIFACT_MANIFEST, or TERMINAL from being written.",
+    "The original upstream mathematical review and18 hand cases retain their original component-only scope: no actual F64 consumer, full adapter write/rollback, checkpoint quality, financial NDU or adoption conclusion."
+  ],
+  "remaining_root_owned_gates": [
+    "Run the fixed metadata entry in one fresh process under an independently enforced10-second outer; preserve its authoritative exit and all raw prefixes.",
+    "Bind actual ENVIRONMENT bytes, the regular resolved interpreter identity, chosen CPU and live runtime keys; do not reuse an unobserved or failed metadata file as success.",
+    "Supply a byte-bound EXTERNAL_LIMIT_BINDING with actual implementation/evidence covering process creation through exit and complete stdout/stderr/raw-directory collection.",
+    "Create-only ROOT_ADMISSION must bind this review, source freeze, actual environment and external binding; its component permission is a separate Root decision.",
+    "Permit one fixed fixture entry only, no automatic retry, then require actual outer exit0 plus all final artifacts before claiming component success."
+  ],
+  "source_review_result": "PASS_SOURCE_ONLY_ACTUAL_ENVIRONMENT_AND_EXECUTION_PENDING"
+}

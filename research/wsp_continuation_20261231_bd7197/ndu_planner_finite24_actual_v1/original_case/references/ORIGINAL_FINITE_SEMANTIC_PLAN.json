@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.ndu-planner-finite-check-plan.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTION_ADMISSION",
+  "target_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "path": "source/planner_bounds.py",
+    "blob": "2a4cfff802ca58d6a0dbe00b429ebc6ace1b1ddd",
+    "bytes": 18020,
+    "sha256": "7caeb8b0cecaef93890ec169b6b091857a37571826dac7e1e6980288f81c772d"
+  },
+  "purpose": "Finite exact arithmetic, unknown propagation, scope and direction checks only; no true payoff/Bellman/statistical premise issuance.",
+  "execution_authority": "Root after a separately frozen executable fixture/owner, independent review, actual environment and create-only admission.",
+  "observations": {
+    "source_parse_calls": 0,
+    "source_import_calls": 0,
+    "numerical_calls": 0,
+    "H_calls": 0,
+    "SDK_VM_native_calls": 0
+  },
+  "future_limits": {
+    "processes": 1,
+    "wall_trigger_s": 8,
+    "required_independent_outer_wall_s": 10,
+    "cpu_soft_hard_s": [
+      5,
+      6
+    ],
+    "address_space_max_bytes": 268435456,
+    "threads": 1,
+    "network": false,
+    "models": false,
+    "RNG": false,
+    "max_output_bytes": 1048576
+  },
+  "future_lifecycle": "A future finite runner must bind an independent 10s outer limit, preserve raw failure prefixes, fsync create-only files, and record authoritative external exit. This source module has no owner or executable request.",
+  "rational_transport": "Canonical reduced signed numerator/positive denominator hex; never convert mathematical integers through float/JavaScript Number.",
+  "case_manifest_mode": "24 fixed semantic specifications; executable request fixtures not yet instantiated. They must be frozen before a separately authorized single run.",
+  "cases": [
+    {
+      "id": "B01",
+      "operation": "bellman_policy_loss",
+      "premise": "T=0; terminal residual=1/8; Q_errors and argmax_losses empty",
+      "expected": "conditional_loss_upper=1/4"
+    },
+    {
+      "id": "B02",
+      "operation": "bellman_policy_loss",
+      "premise": "T=3; residuals=[1/16,1/32,0,1/32], Q_errors=[1/64,0,1/64], argmax_losses=[0,1/32,0]",
+      "expected": "conditional_loss_upper=11/32"
+    },
+    {
+      "id": "B03",
+      "operation": "bellman_policy_loss",
+      "premise": "One required residual or Q error null",
+      "expected": "conditional_loss_upper=null; no replacement by zero"
+    },
+    {
+      "id": "B04",
+      "operation": "bellman_policy_loss",
+      "premise": "Residual list lacks T+1 terminal-inclusive shape",
+      "expected": "reject BELLMAN_LOSS_HORIZON"
+    },
+    {
+      "id": "W01",
+      "operation": "wire",
+      "premise": "bool supplied as rational object or component",
+      "expected": "reject before arithmetic"
+    },
+    {
+      "id": "W02",
+      "operation": "wire",
+      "premise": "2/4 supplied without reduction, or uppercase/noncanonical hex",
+      "expected": "reject rather than silently canonicalize"
+    },
+    {
+      "id": "W03",
+      "operation": "kappa",
+      "premise": "beta=Delta=1; kappa_upper=7/5",
+      "expected": "reject because 49/25<2"
+    },
+    {
+      "id": "W04",
+      "operation": "scope",
+      "premise": "One cell/candidate/error has another scope_binding",
+      "expected": "reject MIXED_OBJECTIVE_OR_POLICY_SCOPE"
+    },
+    {
+      "id": "U01",
+      "operation": "coverage",
+      "premise": "Coverage UNKNOWN; actual candidate lower reaches valid true support U",
+      "expected": "dual upper remains null; SUPPORT_ONLY can close gap without filling coverage"
+    },
+    {
+      "id": "U02",
+      "operation": "complete maximum",
+      "premise": "One declared cell has unknown required Bellman error",
+      "expected": "proxy full global upper=null, not max over remaining known cells"
+    },
+    {
+      "id": "U03",
+      "operation": "model transfer",
+      "premise": "Valid proxy upper but both uniform model errors null",
+      "expected": "both transfer uppers=null; independently valid SUPPORT_ONLY remains U"
+    },
+    {
+      "id": "U04",
+      "operation": "candidate",
+      "premise": "Specified child payoff error null",
+      "expected": "child true bounds and gain comparison null"
+    },
+    {
+      "id": "U05",
+      "operation": "joint event",
+      "premise": "joint_guarantee UNKNOWN though arithmetic values finite",
+      "expected": "conditional stop and gain null"
+    },
+    {
+      "id": "U06",
+      "operation": "apriori_regret_bound",
+      "premise": "One implementation loss chi_i=null",
+      "expected": "conditional_full_feedback_regret_upper=null"
+    },
+    {
+      "id": "U07",
+      "operation": "realizability",
+      "premise": "gamma upper unknown; valid full upper and feasible candidate lower otherwise available",
+      "expected": "a-posteriori bracket usable; gamma upper stays null"
+    },
+    {
+      "id": "G01",
+      "operation": "relaxation direction",
+      "premise": "Increase valid gamma upper with gamma lower and other bounds fixed",
+      "expected": "protected point upper cannot decrease merely from this change"
+    },
+    {
+      "id": "G02",
+      "operation": "relaxation lower",
+      "premise": "theta=(1/2,1/2), full deterministic-return class {0,1}, protected class {0}; u_full=7/8, gamma_lower=gamma_upper=1",
+      "expected": "protected point upper=-1/8, since F_0=-1/8; do not confuse with J_0=0"
+    },
+    {
+      "id": "G03",
+      "operation": "relaxation order",
+      "premise": "gamma_lower>gamma_upper",
+      "expected": "reject RELAXATION_BOUND_ORDER"
+    },
+    {
+      "id": "G04",
+      "operation": "class distinction",
+      "premise": "Direct protected point upper smaller than full upper",
+      "expected": "only protected upper decreases; full target not relabelled"
+    },
+    {
+      "id": "G05",
+      "operation": "bound inconsistency",
+      "premise": "Supplied feasible candidate lower exceeds claimed global upper and support U",
+      "expected": "BOUNDS_INCONSISTENT; no clipping negative gap"
+    },
+    {
+      "id": "A01",
+      "operation": "strict gain",
+      "premise": "child lower-parent upper equals gain_margin",
+      "expected": "strict_gain_sufficient_conditional=false"
+    },
+    {
+      "id": "A02",
+      "operation": "gain without global stop",
+      "premise": "True support [0,2]; parent constant0, child constant1, full class includes constant2; no dual cover, exact candidate bounds, epsilon_opt=0,gain_margin=0",
+      "expected": "gain true, support-only gap1 open"
+    },
+    {
+      "id": "A03",
+      "operation": "stop without edit",
+      "premise": "True support [0,1]; parent and child both constant1 with distinct identities and exact bounds",
+      "expected": "gap0 closed; strict gain0 fails"
+    },
+    {
+      "id": "A04",
+      "operation": "apriori_regret_bound",
+      "premise": "beta=Delta=1,kappa_upper=3/2; grid=[1/8,1/16],inner=[1/16,1/8],implementation=[1/32,1/16],epsilon_full=1/16,epsilon_selected=1/32,evaluation=[1/64,1/128]",
+      "expected": "conditional_full_feedback_regret_upper=27/64"
+    }
+  ],
+  "analytic_counterexamples": {
+    "count": 8,
+    "ids": [
+      "G",
+      "B",
+      "R",
+      "S",
+      "C",
+      "P",
+      "W",
+      "A"
+    ],
+    "source": "THEOREM_AND_STOPPING_RULE_ZH.md section10",
+    "status": "analytical only; no checkpoint attainability or actual empirical claims"
+  },
+  "acceptance": "Future component pass verifies only stated finite arithmetic/scope behaviors; it does not establish financial NDU improvement, full Bellman semantics or native integration.",
+  "required_before_future_execution": [
+    "Executable fixture bytes and expected records",
+    "Independent review",
+    "Environment and resource binding",
+    "Root admission",
+    "Raw failure-prefix collection",
+    "No automatic retry"
+  ],
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false
+}

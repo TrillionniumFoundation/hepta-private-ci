@@ -1,0 +1,362 @@
+{
+  "schema": "hepta.scalar-affine-ndu.hand-oracles.v1",
+  "status": "SOURCE_ONLY_EXPECTATIONS_NOT_OBSERVED",
+  "symbols": {
+    "s": "2^-23",
+    "m": "2^-149",
+    "M": "(2^24-1)*2^104",
+    "default_m0": "0",
+    "default_beta": "1",
+    "default_delta": "1"
+  },
+  "case_count": 20,
+  "cases": [
+    {
+      "id": "S01",
+      "kind": "maximize",
+      "moments": {
+        "m1": "1",
+        "v0": "1",
+        "c": "0",
+        "v1": "0"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "expected_word": "7f7fffff",
+      "reason": "linear increasing"
+    },
+    {
+      "id": "S02",
+      "kind": "maximize",
+      "moments": {
+        "m1": "-1",
+        "v0": "1",
+        "c": "0",
+        "v1": "0"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "expected_word": "00000000",
+      "reason": "linear decreasing"
+    },
+    {
+      "id": "S03",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "1",
+        "c": "0",
+        "v1": "0"
+      },
+      "interval": [
+        "3f800001",
+        "3f800002"
+      ],
+      "expected_word": "3f800001",
+      "tie": true,
+      "reason": "constant; LOWEST_WORD"
+    },
+    {
+      "id": "S04",
+      "kind": "maximize",
+      "moments": {
+        "m1": "3/5",
+        "v0": "0",
+        "c": "0",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "continuous_peak": "3/4",
+      "expected_word": "3f400000",
+      "objective_at_peak": "1/5"
+    },
+    {
+      "id": "S05",
+      "kind": "maximize",
+      "moments": {
+        "m1": "4/5",
+        "v0": "0",
+        "c": "0",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "continuous_peak": "4/3",
+      "candidate_words": [
+        "3faaaaaa",
+        "3faaaaab"
+      ],
+      "expected_word": "3faaaaab",
+      "exact_positive_radical_test": "s^3*(400+119*s)/625 > 0"
+    },
+    {
+      "id": "S06",
+      "kind": "maximize",
+      "moments": {
+        "m1": "-3/5",
+        "v0": "1",
+        "c": "-1",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "continuous_peak": "1/4",
+      "expected_word": "3e800000",
+      "objective_at_peak": "-2/5",
+      "reason": "negative m1/h branch and negative D recursion"
+    },
+    {
+      "id": "S07",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "(1+3*s/2)^2",
+        "c": "-(1+3*s/2)",
+        "v1": "1"
+      },
+      "interval": [
+        "3f800001",
+        "3f800002"
+      ],
+      "expected_word": "3f800001",
+      "tie": true,
+      "reason": "symmetric tie chooses odd LOWER word"
+    },
+    {
+      "id": "S08",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "2^-300",
+        "c": "-2^-150",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "00000001"
+      ],
+      "expected_word": "00000000",
+      "tie": true,
+      "reason": "symmetric +0/minsub midpoint"
+    },
+    {
+      "id": "S09",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "(M-2^103)^2",
+        "c": "-(M-2^103)",
+        "v1": "1"
+      },
+      "interval": [
+        "7f7ffffe",
+        "7f7fffff"
+      ],
+      "expected_word": "7f7ffffe",
+      "tie": true,
+      "reason": "symmetric final finite pair"
+    },
+    {
+      "id": "S10",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "0",
+        "c": "0",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "00000001"
+      ],
+      "expected_word": "00000000",
+      "tie": false,
+      "reason": "zero derivative at left endpoint"
+    },
+    {
+      "id": "S11",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "(M+1)^2",
+        "c": "-(M+1)",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "continuous_peak": "M+1",
+      "expected_word": "7f7fffff",
+      "tie": false,
+      "reason": "increasing through MAX"
+    },
+    {
+      "id": "S12",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "0",
+        "c": "0",
+        "v1": "1"
+      },
+      "interval": [
+        "7f7fffff",
+        "7f7fffff"
+      ],
+      "expected_word": "7f7fffff",
+      "tie": false,
+      "reason": "singleton interval"
+    },
+    {
+      "id": "S13",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "(1+s/3)^2",
+        "c": "-(1+s/3)",
+        "v1": "1"
+      },
+      "interval": [
+        "3f800000",
+        "3f800001"
+      ],
+      "expected_word": "3f800000",
+      "tie": false,
+      "reason": "D=0, unequal scales"
+    },
+    {
+      "id": "S14",
+      "kind": "maximize",
+      "moments": {
+        "m1": "12/5",
+        "v0": "0",
+        "c": "0",
+        "v1": "1",
+        "beta": "2",
+        "delta": "4"
+      },
+      "interval": [
+        "00000000",
+        "7f7fffff"
+      ],
+      "continuous_peak": "3/2",
+      "expected_word": "3fc00000",
+      "objective_at_peak": "8/5",
+      "reason": "nonunit beta/Delta"
+    },
+    {
+      "id": "E01",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "1",
+        "c": "2",
+        "v1": "1"
+      },
+      "interval": [
+        "00000000",
+        "00000001"
+      ],
+      "expected_error": "POSITIVE_SEMIDEFINITE_AFFINE_COVARIANCE"
+    },
+    {
+      "id": "E02",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "0",
+        "c": "0",
+        "v1": "1",
+        "beta": "0"
+      },
+      "interval": [
+        "00000000",
+        "00000001"
+      ],
+      "expected_error": "POSITIVE_NDU_PARAMETERS"
+    },
+    {
+      "id": "E03",
+      "kind": "maximize",
+      "moments": {
+        "m1": "0",
+        "v0": "0",
+        "c": "0",
+        "v1": "1"
+      },
+      "interval": [
+        "00000002",
+        "00000001"
+      ],
+      "expected_error": "NONEMPTY_NONNEGATIVE_FINITE_WORD_INTERVAL"
+    },
+    {
+      "id": "R01",
+      "kind": "radical_difference_sign",
+      "inputs": [
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_sign": 1,
+      "expression": "1+sqrt(1)-sqrt(1)=1",
+      "branch": "D>0,K>=0"
+    },
+    {
+      "id": "R02",
+      "kind": "radical_difference_sign",
+      "inputs": [
+        "1",
+        "1",
+        "9"
+      ],
+      "expected_sign": -1,
+      "expression": "1+sqrt(1)-sqrt(9)=-1",
+      "branch": "D>0,K<0,negative"
+    },
+    {
+      "id": "R03",
+      "kind": "radical_difference_sign",
+      "inputs": [
+        "1",
+        "1",
+        "4"
+      ],
+      "expected_sign": 0,
+      "expression": "1+sqrt(1)-sqrt(4)=0",
+      "branch": "D>0,K<0,tie"
+    }
+  ],
+  "static_counts_not_observations": {
+    "maximizer_attempts": 17,
+    "maximizer_returns": 14,
+    "maximizer_expected_rejects": 3,
+    "direct_radical_attempts": 3,
+    "direct_radical_returns": 3,
+    "total_attempts": 20,
+    "total_returns": 17,
+    "total_expected_rejects": 3,
+    "interior_return_cases": 8,
+    "interior_adjacent_intervals_with_no_bisection": 4,
+    "full_word_interior_cases": 4,
+    "total_bisection_comparisons_upper_bound": 124,
+    "total_reported_derivative_calls_upper_bound": 143,
+    "total_reported_F32_decodes_upper_bound": 173,
+    "reported_objective_comparisons": 8
+  },
+  "actual_observations": null,
+  "authenticated_actual_payoff_law": false,
+  "scientific_execution_admitted": false
+}

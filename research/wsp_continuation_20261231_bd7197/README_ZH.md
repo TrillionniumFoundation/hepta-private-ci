@@ -1,4 +1,15 @@
-# Hepta Weight-Space Programming 连续研究
+# Weight-Space Programming：当前入口
+
+当前增量 **R28**：83 项正常 Colab 与独审完成、24 项规划界与18项F32锚点组件实际通过，真实两个二维投影完成。新增12维硬约束规划和混合律NDU推导继续审查。以 [CURRENT_RESULTS_20270101_ZH.md](CURRENT_RESULTS_20270101_ZH.md) 和 [CURRENT_EVIDENCE_STATUS.json](CURRENT_EVIDENCE_STATUS.json) 为当前口径，原失败及历史快照保留。
+
+- [83 项实际及独审](ndu_moment_control_normal83_v2/independent_actual_review/REVIEW_ZH.md)
+- [真实两组投影](stage_a_remaining_projection_v2/README_ACTUAL_ZH.md)
+- [18 项实际 F32 回退](quantized_anchor_fixed18_v1/actual/README_ZH.md)
+- [24 项保存件与完整源](ndu_planner_finite24_actual_v1/MANIFEST.json)
+- [12 维保护规划](primary12_protected_planner_v1/README_ZH.md)
+- [最新仓库与论文](latest_research_update_r28/REVIEW_ZH.md)
+
+## 既有证据索引
 
 更新：2027-01-01 17:18 America/New_York（22:18 UTC）；精确快照见机器状态。本目录保留实际 checkpoint、证明、源码、固定实验、失败与当前范围。
 

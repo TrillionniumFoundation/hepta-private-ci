@@ -1,0 +1,128 @@
+--- r1/source/cloud_entry.template.py
++++ v2/source/cloud_entry.template.py
+@@ -1,7 +1,10 @@
+ """Normal PUBLIC_ML90 wrapper. One unchanged 83-case child; raw custody on known failure."""
+ import time
+ START=time.monotonic()
+-import os,sys,signal,resource
++import os,sys,signal,resource,threading
++if (threading.current_thread() is not threading.main_thread() or threading.active_count()!=1
++        or set(os.listdir('/proc/self/task'))!={str(os.getpid())}):
++    raise RuntimeError('FRESH_SINGLE_THREAD_USER_PROCESS_REQUIRED_BEFORE_RESOURCE_SETUP')
+ HARD=START+88.0
+ def deadline_signal(signum,frame):
+     if time.monotonic()>=HARD:
+@@ -20,9 +23,9 @@
+ lower(resource.RLIMIT_CORE,0,0)
+ signal.setitimer(signal.ITIMER_REAL,max(.001,HARD-time.monotonic()))
+ sys.dont_write_bytecode=True
+-import base64,hashlib,json,stat,subprocess,traceback,zipfile
++import base64,hashlib,json,stat,subprocess,traceback,zipfile,zlib
+ from pathlib import Path
+-RUN="wsp-bd719729-ndu83-public90-tomas-v1"
++RUN="wsp-bd719729-ndu83-public90-tomas-v2"
+ INNER="wsp-bd719729-ndu-moment-control-finite-v2"
+ PAYLOAD_B64="__PUBLIC83_PAYLOAD_B64__"
+ CASE=Path.cwd()/"NDU83_CASE"
+@@ -83,8 +86,14 @@
+         return b
+     finally:os.close(fd)
+ def payload():
+-    need(len(PAYLOAD_B64)<=2<<20,"PUBLIC_PAYLOAD_CAP")
+-    p=unique(base64.b64decode(PAYLOAD_B64,validate=True))
++    need(len(PAYLOAD_B64)<=262144,"PUBLIC_PAYLOAD_CAP")
++    compressed=base64.b64decode(PAYLOAD_B64,validate=True)
++    decoder=zlib.decompressobj()
++    raw=decoder.decompress(compressed,(1<<20)+1)
++    need(len(raw)<=1<<20 and decoder.eof and not decoder.unused_data and
++         not decoder.unconsumed_tail,"ONE_COMPLETE_BOUNDED_PUBLIC_ZLIB_STREAM")
++    need(decoder.flush()==b"","NO_UNCONSUMED_DECOMPRESSION_OUTPUT")
++    p=unique(raw)
+     need(set(p)=={"schema","execution_id","files","scientific_admission","transport_admission",
+                  "control_review","template_sha256","control_freeze_sha256"} and
+          p["schema"]=="hepta.ndu83-public90.cloud-payload.v1" and p["execution_id"]==RUN,"PAYLOAD_SCOPE")
+
+--- r1/source/normal_cli_chain.py
++++ v2/source/normal_cli_chain.py
+@@ -21,15 +21,15 @@
+ sys.dont_write_bytecode = True
+ import hashlib, io, json, re, stat, subprocess, zipfile
+ from pathlib import Path
+-RUN = "wsp-bd719729-ndu83-public90-tomas-v1"
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/wsp-ndu83-public90-bd719729-v1")
++RUN = "wsp-bd719729-ndu83-public90-tomas-v2"
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/wsp-ndu83-public90-bd719729-v2")
+ OUT = ROOT/"normal_cli_once"
+ CLI = "/home/qian-qi/.local/bin/hepta-compute"
+ CACHE = Path("/home/qian-qi/.local/state/hepta-compute/jobs")
+ LOG_LIMIT = 1 << 20
+ ARTIFACTS = ["NDU83_RAW_CUSTODY.zip","NDU83_TRANSPORT_SUMMARY.json"]
+ PROFILE = {"schema":"hepta-colab-resource-v2","name":"public-ml-600s-work1g-art32m-v1","limits":{"max_wall_seconds":600,"max_artifact_bytes":33554432,"max_output_bytes":8388608,"max_work_file_bytes":1073741824},"sha256":"ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"}
+-ROUTE = {"wrapper":{"path":"/home/qian-qi/.local/bin/hepta-compute","bytes":470,"sha256":"26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"},"bootstrap":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py","bytes":4618,"sha256":"da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"},"hepta_compute_base.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_base.py","bytes":144607,"sha256":"63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f"},"hepta_compute_adoption.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_adoption.py","bytes":27808,"sha256":"577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d"},"runtime-files.json":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/runtime-files.json","bytes":2488,"sha256":"21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"},"resource_profiles.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/resource_profiles.py","bytes":14926,"sha256":"c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"}}
++ROUTE = {"wrapper":{"path":"/home/qian-qi/.local/bin/hepta-compute","bytes":470,"sha256":"26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"},"bootstrap":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py","bytes":4618,"sha256":"da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"},"hepta_compute_base.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_base.py","bytes":144607,"sha256":"63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f"},"hepta_compute_adoption.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_adoption.py","bytes":27808,"sha256":"577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d"},"runtime-files.json":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/runtime-files.json","bytes":2488,"sha256":"21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"},"resource_profiles.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/resource_profiles.py","bytes":14926,"sha256":"c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"},"colab_account_front":{"path":"/home/qian-qi/.local/bin/hepta-colab-account","bytes":1033,"sha256":"a8992a1de86a90fd5d19f1eb78f6113a23044b92d30fbaf61851ba132cba75eb"},"artifact_scoped_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-artifact-bytes-h8-282018-v2/scoped_artifact_dispatcher.py","bytes":12776,"sha256":"f8f013fa98293961d15dc20fbd9793f8b1dce0922a4bf621b1ebfc7746466a85"},"cpu600_r14_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-family-pon1098-r14-v1/scoped_cpu600_dispatcher.py","bytes":13271,"sha256":"a1c2bbda8bfd1cb78d8d4edb56aef3da4da006bd3b6a5850dc3cd49a56249a4d"},"retained_science_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-science-dispatch-daaea271-v1/release_dispatcher.py","bytes":37996,"sha256":"daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"},"cpu600_unit_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-family-pon1098-unit01-v1/scoped_cpu600_dispatcher.py","bytes":13271,"sha256":"31a292fb1001741fcec9a6cc539470958ed1d78ce4a1881ef004c4280fa76b91"},"cpu600_family_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-family-r381-v5/scoped_cpu600_dispatcher.py","bytes":13258,"sha256":"f90a3ffc453eceda1a9d6b40d7b7e38e0a99a1263d48a9a31e3da68565a2a822"},"strict_science_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-strict-dispatch-v3/science_dispatcher.py","bytes":9009,"sha256":"44265d1b1e9b71fde299a8da6a5f89fcf0c3b6241b7ae7c6568354f7d74bce04"},"prechild_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-metadata-prechild-a5fbb143-v1/prechild_dispatcher.py","bytes":8439,"sha256":"b83f593f534dec2873871cdc57b60e344c1536bc8ab004eef46d2b83029c379d"},"wire_science_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-wire-dispatch-v2/science_dispatcher.py","bytes":8755,"sha256":"5f70b04f3a5f496878cff28299e7c777e5c10323fad2341075526ebfc3f648fe"},"connection_dispatcher_r2":{"path":"/home/qian-qi/.hepta-colab-releases/fixed-connection-observation-wire-r2/connection_dispatcher.py","bytes":3565,"sha256":"75e2cc98905811e23f57eba258225ca90126a3449c85160fd4d85b47017c55aa"},"connection_dispatcher_r1":{"path":"/home/qian-qi/.hepta-colab-releases/fixed-connection-observation-wire-r1/connection_dispatcher.py","bytes":3452,"sha256":"b12132742000592ea6c440621db9e98208dcb1dcbdfaff986e727046c9cce407"},"normal_remote_runner":{"path":"/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/remote_runner.py","bytes":42920,"sha256":"2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3"},"normal_colab_adapter":{"path":"/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/hepta_colab.py","bytes":66082,"sha256":"491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756"},"normal_colab_account_launcher":{"path":"/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/account_launcher.py","bytes":10561,"sha256":"6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b"},"colab_release_map":{"path":"/home/qian-qi/.config/hepta-colab/release-map.json","bytes":33181,"sha256":"16a018d9d102060a60e89f18d3b68315778d1d86cca9d40d9bee7176b0cab9d9"},"colab_scoped_new_science_map":{"path":"/home/qian-qi/.config/hepta-colab/scoped-new-science.json","bytes":37242,"sha256":"6a12af020a6abbcc2380cfc33fd1c0c4137db5fccdae0ba1c7194ddc9236c967"}}
+ COUNTS = {"cli_popen_attempts":0,"cli_popen_created":0,"cli_reaped":0,"cli_terminal_observed":0,
+  "group_cleanup_attempts":0,"group_cleanup_completed":0,"plan_attempts":0,"execute_attempts":0,
+  "inspect_attempts":0,"collect_attempts":0,"local_83_imports":0,"local_math_cases":0,
+@@ -142,7 +142,7 @@
+     need(config["metadata_result"]["path"]==str(ROOT/"METADATA_RESULT.json")
+          and config["cloud_entry"]["path"]==str(ROOT/"cloud_entry.py"),"Actual metadata paths")
+     meta=unique(read(ROOT/"METADATA_RESULT.json",256<<10,config["metadata_result"],True))
+-    source_raw=read(ROOT/"cloud_entry.py",2<<20,config["cloud_entry"],True)
++    source_raw=read(ROOT/"cloud_entry.py",262144,config["cloud_entry"],True)
+     need(meta.get("schema")=="hepta.ndu83-public90.metadata-result.v1"
+          and meta.get("status")=="metadata_completed" and meta.get("execution_id")==RUN
+          and meta.get("all_staged_readback_exact") is True and meta.get("math_cases_executed")==0
+@@ -159,7 +159,7 @@
+        "colab_resource_contract":PROFILE}
+     return meta,intent,routes
+ def verify_unchanged(config,routes):
+-    read(ROOT/"cloud_entry.py",2<<20,config["cloud_entry"],True)
++    read(ROOT/"cloud_entry.py",262144,config["cloud_entry"],True)
+     read(ROOT/"METADATA_RESULT.json",256<<10,config["metadata_result"],True)
+     need(route_identity()==routes,"Normal route bytes changed")
+     for name,key in (("CONTROL_SOURCE_FREEZE.json","control_source_freeze_sha256"),
+@@ -195,7 +195,7 @@
+     source=Path(r["source"])
+     need(source.name=="source.py" and source.parent.parent==CACHE and
+          re.fullmatch("[0-9a-f]{64}",source.parent.name),"Normal source cache")
+-    read(source,2<<20,config["cloud_entry"],True)
++    read(source,262144,config["cloud_entry"],True)
+     need(r.get("private_input_manifest") is None,"Pure public source, no private input route")
+     return r
+ def release_confirmed(r):
+
+--- r1/source/materialize_and_render_once.py
++++ v2/source/materialize_and_render_once.py
+@@ -11,14 +11,14 @@
+ lower(resource.RLIMIT_CPU,10,12);lower(resource.RLIMIT_AS,256<<20,256<<20)
+ lower(resource.RLIMIT_FSIZE,4<<20,4<<20);lower(resource.RLIMIT_CORE,0,0)
+ signal.setitimer(signal.ITIMER_REAL,max(.001,T0+25-time.monotonic()))
+-import ast,base64,hashlib,json,stat
++import ast,base64,hashlib,json,stat,zlib
+ from pathlib import Path
+-RUN="wsp-bd719729-ndu83-public90-tomas-v1"
+-ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/wsp-ndu83-public90-bd719729-v1")
++RUN="wsp-bd719729-ndu83-public90-tomas-v2"
++ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/wsp-ndu83-public90-bd719729-v2")
+ ORIGINAL_FREEZE_SHA="37728332b663af6f854fbbc62ff80c67af92128f77c75208e9b67404f15a2614"
+ ORIGINAL_REVIEW_SHA="0e1126134e98db84388109c99f13080b7a89d642d74cbef4b8e1077f9e0668a4"
+ FIXTURES_SHA="1aa5be79fe4afbef4524f892a6b0e60c7d36139af0d0c8f6825fbd4aa2290d4f"
+-ROUTE={"wrapper":{"path":"/home/qian-qi/.local/bin/hepta-compute","bytes":470,"sha256":"26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"},"bootstrap":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py","bytes":4618,"sha256":"da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"},"hepta_compute_base.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_base.py","bytes":144607,"sha256":"63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f"},"hepta_compute_adoption.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_adoption.py","bytes":27808,"sha256":"577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d"},"runtime-files.json":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/runtime-files.json","bytes":2488,"sha256":"21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"},"resource_profiles.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/resource_profiles.py","bytes":14926,"sha256":"c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"}}
++ROUTE={"wrapper":{"path":"/home/qian-qi/.local/bin/hepta-compute","bytes":470,"sha256":"26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"},"bootstrap":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py","bytes":4618,"sha256":"da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"},"hepta_compute_base.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_base.py","bytes":144607,"sha256":"63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f"},"hepta_compute_adoption.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_adoption.py","bytes":27808,"sha256":"577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d"},"runtime-files.json":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/runtime-files.json","bytes":2488,"sha256":"21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"},"resource_profiles.py":{"path":"/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/resource_profiles.py","bytes":14926,"sha256":"c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"},"colab_account_front":{"path":"/home/qian-qi/.local/bin/hepta-colab-account","bytes":1033,"sha256":"a8992a1de86a90fd5d19f1eb78f6113a23044b92d30fbaf61851ba132cba75eb"},"artifact_scoped_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-artifact-bytes-h8-282018-v2/scoped_artifact_dispatcher.py","bytes":12776,"sha256":"f8f013fa98293961d15dc20fbd9793f8b1dce0922a4bf621b1ebfc7746466a85"},"cpu600_r14_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-family-pon1098-r14-v1/scoped_cpu600_dispatcher.py","bytes":13271,"sha256":"a1c2bbda8bfd1cb78d8d4edb56aef3da4da006bd3b6a5850dc3cd49a56249a4d"},"retained_science_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-science-dispatch-daaea271-v1/release_dispatcher.py","bytes":37996,"sha256":"daaea271e589e639b8cd914773429e1733fac7aa3b5d243b93fab7ca21b7606e"},"cpu600_unit_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-family-pon1098-unit01-v1/scoped_cpu600_dispatcher.py","bytes":13271,"sha256":"31a292fb1001741fcec9a6cc539470958ed1d78ce4a1881ef004c4280fa76b91"},"cpu600_family_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-family-r381-v5/scoped_cpu600_dispatcher.py","bytes":13258,"sha256":"f90a3ffc453eceda1a9d6b40d7b7e38e0a99a1263d48a9a31e3da68565a2a822"},"strict_science_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-strict-dispatch-v3/science_dispatcher.py","bytes":9009,"sha256":"44265d1b1e9b71fde299a8da6a5f89fcf0c3b6241b7ae7c6568354f7d74bce04"},"prechild_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-metadata-prechild-a5fbb143-v1/prechild_dispatcher.py","bytes":8439,"sha256":"b83f593f534dec2873871cdc57b60e344c1536bc8ab004eef46d2b83029c379d"},"wire_science_dispatcher":{"path":"/home/qian-qi/.hepta-colab-releases/scoped-cpu600-wire-dispatch-v2/science_dispatcher.py","bytes":8755,"sha256":"5f70b04f3a5f496878cff28299e7c777e5c10323fad2341075526ebfc3f648fe"},"connection_dispatcher_r2":{"path":"/home/qian-qi/.hepta-colab-releases/fixed-connection-observation-wire-r2/connection_dispatcher.py","bytes":3565,"sha256":"75e2cc98905811e23f57eba258225ca90126a3449c85160fd4d85b47017c55aa"},"connection_dispatcher_r1":{"path":"/home/qian-qi/.hepta-colab-releases/fixed-connection-observation-wire-r1/connection_dispatcher.py","bytes":3452,"sha256":"b12132742000592ea6c440621db9e98208dcb1dcbdfaff986e727046c9cce407"},"normal_remote_runner":{"path":"/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/remote_runner.py","bytes":42920,"sha256":"2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3"},"normal_colab_adapter":{"path":"/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/hepta_colab.py","bytes":66082,"sha256":"491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756"},"normal_colab_account_launcher":{"path":"/home/qian-qi/.hepta-colab-releases/current-contract-base-282018-v24-r2/account_launcher.py","bytes":10561,"sha256":"6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b"},"colab_release_map":{"path":"/home/qian-qi/.config/hepta-colab/release-map.json","bytes":33181,"sha256":"16a018d9d102060a60e89f18d3b68315778d1d86cca9d40d9bee7176b0cab9d9"},"colab_scoped_new_science_map":{"path":"/home/qian-qi/.config/hepta-colab/scoped-new-science.json","bytes":37242,"sha256":"6a12af020a6abbcc2380cfc33fd1c0c4137db5fccdae0ba1c7194ddc9236c967"}}
+ def need(ok,msg):
+  if not ok:raise ValueError(msg)
+ def desc(b):return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+@@ -129,8 +129,11 @@
+       "template_sha256":desc(template)["sha256"],"control_freeze_sha256":p["source_freeze_sha256"]}
+   token=b"__PUBLIC83_PAYLOAD_B64__"
+   need(template.count(token)==1,"ONE_RENDER_SLOT")
+-  rendered=template.replace(token,base64.b64encode(wire(cp)))
+-  need(0<len(rendered)<=2<<20,"NORMAL_PUBLIC_SOURCE_MAX2M")
++  raw_payload=wire(cp);need(len(raw_payload)<=1<<20,"BOUNDED_PUBLIC_UNCOMPRESSED_PAYLOAD")
++  compressed=zlib.compress(raw_payload,9)
++  need(zlib.decompress(compressed)==raw_payload,"COMPRESSED_TRANSPORT_ROUNDTRIP")
++  rendered=template.replace(token,base64.b64encode(compressed))
++  need(0<len(rendered)<=262144,"NORMAL_ADAPTER_PUBLIC_SOURCE_MAX256K")
+   for path,b in list(files.items())+[("cloud_entry.py",rendered)]:
+    if path.endswith(".py"):
+     ast.parse(b,filename=path);counts["AST_parse"]+=1

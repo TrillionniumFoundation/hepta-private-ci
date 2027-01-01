@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ndu-planner-finite.local-outer-contract.v1",
+  "execution_id": "wsp-bd719729-ndu-planner-finite24-v1",
+  "source_root": "/dev/shm/bd719729_wsp/ndu_planner_finite24_source_v1_3cfe0b98/source_package",
+  "route": "local-executor-new-CPython",
+  "reason": "Short exact finite component verification alongside normal HeptaRuntime Colab83; separately reviewed local outer contract allowed by source protocol",
+  "timeout": {
+    "path": "/usr/bin/timeout",
+    "bytes": 47984,
+    "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1",
+    "version": "GNUcoreutils9.7",
+    "signal": "KILL",
+    "seconds": 10
+  },
+  "metadata_argv": [
+    "/usr/bin/timeout",
+    "--signal=KILL",
+    "10s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/dev/shm/bd719729_wsp/ndu_planner_finite24_source_v1_3cfe0b98/source_package/source/prepare_environment.py",
+    "3cfe0b98ff87c4d82ea94cef50b45dd1348a98d6cad4ea52f5753356bb489d38"
+  ],
+  "science_argv_template": [
+    "/usr/bin/timeout",
+    "--signal=KILL",
+    "10s",
+    "SAME_METADATA_NOMINAL_PYTHON",
+    "-I",
+    "-B",
+    "/dev/shm/bd719729_wsp/ndu_planner_finite24_source_v1_3cfe0b98/source_package/source/run_once.py",
+    "ROOT_ACTUAL_ADMISSION_SHA256"
+  ],
+  "worker_limits": {
+    "cpu_soft": 5,
+    "cpu_hard": 6,
+    "address_space_bytes": 268435456,
+    "alarm_seconds": 8,
+    "success_seconds": 8
+  },
+  "collection": "Unconditional complete metadata_once/actual_once and actual stdout/stderr/tool return objects. No success-ZIP dependency; original prefixes and external nonzero retained.",
+  "production": false,
+  "automatic_retry": false,
+  "cloud_execution_claimed": false,
+  "actual_scientific_dispatch_performed": false
+}

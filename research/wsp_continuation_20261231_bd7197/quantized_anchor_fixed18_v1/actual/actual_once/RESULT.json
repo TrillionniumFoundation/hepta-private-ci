@@ -1,0 +1,96 @@
+{
+  "SDK_VM_HIA_native_model_forward_gradient_RNG_calls": 0,
+  "actual_F64_consumer_checked": false,
+  "authoritative_external_exit_zero_required": true,
+  "candidate_materializations": 0,
+  "cpu_seconds_from_process_start_prefix": 0.211232332,
+  "execution_id": "wsp-bd719729-quantized-anchor-fixed18-local-v1",
+  "explicit_io_prefix": {
+    "explicit_read_bytes": 46750076,
+    "explicit_write_bytes": 47313,
+    "scope": "this runner's explicit byte helpers only; import internals excluded"
+  },
+  "fixed_cases_sha256": "345b6c717592bc30b3d3cb11ffda4e5840d2f1b2f878e9f0a4049699f3b11366",
+  "fixture_counts": {
+    "case_records_persisted": 18,
+    "cases_completed": 18,
+    "cases_started": 18,
+    "expected_rejections": 5,
+    "returned": 13
+  },
+  "fixture_entry_boundary": {
+    "entry_attempts": 1,
+    "entry_completed": 1,
+    "last_emitted_counts": {
+      "case_records_persisted": 17,
+      "cases_completed": 18,
+      "cases_started": 18,
+      "expected_rejections": 5,
+      "returned": 13
+    }
+  },
+  "listed_runtime_key_count": 20,
+  "module_bindings": [
+    {
+      "bytes": 9505,
+      "module": "exact_affine_planner",
+      "path": "/dev/shm/bd719729_wsp/quantized_anchor_fixed18_local_v1/upstream/reviewed_originals/source/exact_affine_planner.py",
+      "sha256": "102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e"
+    },
+    {
+      "bytes": 6733,
+      "module": "quantized_anchor_path",
+      "path": "/dev/shm/bd719729_wsp/quantized_anchor_fixed18_local_v1/upstream/reviewed_originals/source/quantized_anchor_path.py",
+      "sha256": "e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431"
+    },
+    {
+      "bytes": 12885,
+      "module": "fixed_anchor_cases",
+      "path": "/dev/shm/bd719729_wsp/quantized_anchor_fixed18_local_v1/upstream/fixture_source/fixed_anchor_cases.py",
+      "sha256": "ea22f2b733f8195b51846e626fe2e8bd00d5a615cba5fa62a8ac6bc26eeddbba"
+    }
+  ],
+  "not_instrumented": [
+    "All decoder calls",
+    "Fraction internal operations and peak integer width"
+  ],
+  "observed_returned_object_counts": {
+    "binary_search_comparisons_from_returned_objects": 3193,
+    "case_records": 18,
+    "checked_returns": 13,
+    "direct_round_returns": 7,
+    "expected_rejections": 5,
+    "path_returns": 6,
+    "returned_path_candidate_records": 10,
+    "returned_path_decoded_checks": 22,
+    "returned_path_nearest_calls": 96
+  },
+  "original_fixture_freeze_sha256": "f1d34b1412615345286ad98b6197e0c2013ba8c495b68d112d7587394b1ff190",
+  "production_adoption_admitted": false,
+  "quality_improvement_claimed": false,
+  "records": {
+    "bytes": 45899,
+    "path": "RECORDS.jsonl",
+    "sha256": "2143af7b687b5467a82537408d54ae498e813c6b649dbf44234a5c95e4953f07"
+  },
+  "runtime_binding_scope": "listed interpreter/module files; not a complete OS/libc dependency closure",
+  "schema": "hepta.quantized-anchor.fixed18-owner-result.v1",
+  "source_and_listed_runtime_key_bytes_unchanged": true,
+  "source_file_count": 24,
+  "source_freeze_sha256": "1aaf668fc05eaf18fb23e62dd470ca139a61ff63013ad0d9a6bad1b71bf1a0d4",
+  "source_load_counts": {
+    "compile_completed": 3,
+    "compile_started": 3,
+    "exec_completed": 3,
+    "exec_started": 3
+  },
+  "source_load_scope": "Explicit compile/exec of three frozen definition modules; entry/stdlib loading excluded.",
+  "static_only_counts": {
+    "decoded_checks_including_two_rejected_paths": 25,
+    "nearest_attempts_including_direct": 104,
+    "nearest_returns_including_direct": 103,
+    "scope": "Derived from fixed source paths; rejected-path internal calls are not separately instrumented."
+  },
+  "status": "FIXED_18_CASES_COMPLETED_PENDING_EXTERNAL_EXIT",
+  "wall_seconds_from_first_monotonic_prefix": 0.1402589959980105
+}

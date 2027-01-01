@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.ndu83-public90.independent-control-findings.v1",
+  "created_at_utc": "2027-01-01 22:07:14 UTC",
+  "source_tree": "a902516b2e2c4d15c801234c06213b9a01dac4cc",
+  "control_source_freeze_sha256": "460a395717d9b98e451b41b0ca1f38d7f006c278f4878448bd9e914e8ef40c7e",
+  "status": "CONTROL_SOURCE_SCOPE_PASSED_WITH_TRANSPORT_ADMISSION_PENDING",
+  "review_pass": false,
+  "control_lifecycle_and_custody_scope_pass": true,
+  "metadata_execution_admitted": false,
+  "scientific_execution_admitted": false,
+  "not_a_final_source_review": true,
+  "complete_reviewed_new_python_files": 3,
+  "source_bindings": [
+    {
+      "path": "source/cloud_entry.template.py",
+      "blob": "0a92f57077c09089397153f053a472513be70286",
+      "bytes": 22215,
+      "sha256": "f0f0b40dc35eb9dc283ef9a677e44c6ae49a89e7dc7b3f84b44678b3cff3aec1",
+      "read_scope": "COMPLETE_TEXT"
+    },
+    {
+      "path": "source/materialize_and_render_once.py",
+      "blob": "9ada65a5f06b03466cc2f3e34a01a70568bf7a38",
+      "bytes": 13377,
+      "sha256": "790c9ac1cfc19dc5f7ccbea503eae7aff49cb9b58da2cb86c2594e53d6689d98",
+      "read_scope": "COMPLETE_TEXT"
+    },
+    {
+      "path": "source/normal_cli_chain.py",
+      "blob": "14aad7a2a811e2b870d45e12d7e0a267de9afd1b",
+      "bytes": 29085,
+      "sha256": "f08e5edbc2acb4c9b395bd70dcc2189a14388c6034dc1f8cd65f62dd736d8a83",
+      "read_scope": "COMPLETE_TEXT"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "blob": "14f3d305cdf1e45ba0267ba2a988fe6c3e9674e3",
+      "bytes": 7921,
+      "sha256": "c6a965758e57f7565194523fc1a12eb00c97c23c8880d54e17df7a3f2ef83ce4",
+      "read_scope": "COMPLETE_TEXT"
+    },
+    {
+      "path": "CONTROL_SOURCE_FREEZE.json",
+      "blob": "1cc1738264c7bd08b2128bffbd6cfb9a40aa1fa0",
+      "bytes": 10712,
+      "sha256": "460a395717d9b98e451b41b0ca1f38d7f006c278f4878448bd9e914e8ef40c7e",
+      "read_scope": "COMPLETE_TEXT"
+    },
+    {
+      "path": "COLLECTOR_CONTRACT.json",
+      "blob": "39307e70d4828b86d0b7a8a9e742ee62d7ab7925",
+      "bytes": 1455,
+      "sha256": "b6097d9a09c20c3cbf1a7f67838b6d7dfe586249d0b23450da21c41fc2ac1405",
+      "read_scope": "COMPLETE_TEXT"
+    },
+    {
+      "path": "route_reference/hepta_compute_base.py.source.txt",
+      "blob": "ec78af931218877be94cad23dfe62d6d4b09f9c2",
+      "bytes": 144607,
+      "sha256": "63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f",
+      "read_scope": "FULL_BYTES_RECEIVED; SCOPED_READ_OF_MAIN_PARSER_COLLECT_INSPECT_FINISH_COLLECTION_AND_RELEASE"
+    },
+    {
+      "path": "route_reference/hepta_compute_adoption.py.source.txt",
+      "blob": "84e1356a890c1178541cbd1ec5cc9fe95b8e6e78",
+      "bytes": 27808,
+      "sha256": "577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d",
+      "read_scope": "FULL_BYTES_RECEIVED; SCOPED_READ_OF_MAIN_PARSER_COLLECT_INSPECT_FINISH_COLLECTION_AND_RELEASE"
+    }
+  ],
+  "checks": [
+    {
+      "id": "single_scientific_child",
+      "pass": true,
+      "scope": "cloud_entry creates exactly one original run_once child, forbids prior namespace, writes reviewed original scientific files byte-for-byte and does not import the scientific task into the transport parent."
+    },
+    {
+      "id": "spawn_signal_window",
+      "pass": true,
+      "scope": "New cloud and host wrappers block deadline signals across Popen and handle registration, then restore the original mask; child preexec restores the original unblocked mask."
+    },
+    {
+      "id": "leader_retained_cleanup",
+      "pass": true,
+      "scope": "First terminal observation uses WNOWAIT; both wrappers signal the owned process group before directly reaping their leader. No Popen.poll/wait reaps the leader first."
+    },
+    {
+      "id": "time_bound_semantics",
+      "pass": true,
+      "scope": "Cloud child first observed exit must be before min(spawn+67,entry+75); cleanup is bounded by two seconds and the entry deadline. Cloud success after final artifact fsync must precede 88 seconds. These Python checks require the separately bound actual 90-second provider watchdog; they are not independent OS guarantees."
+    },
+    {
+      "id": "final_logs_and_source_identity",
+      "pass": true,
+      "scope": "Both wrappers check stdout/stderr size again after process-group cleanup, fsync logs, retain source identities before/after and require actual child exit0 for scientific acceptance."
+    },
+    {
+      "id": "partial_evidence",
+      "pass": true,
+      "scope": "Cloud custody includes all present source/authority/raw-case files and a complete index, including prefixes where original RESULT/PACKING/archive are absent. It never reconstructs missing scientific output. A kill before packing does not guarantee a complete returned artifact, which remains a failed/unknown custody condition."
+    },
+    {
+      "id": "artifact_limits",
+      "pass": true,
+      "scope": "ZIP_STORED raw custody is bounded at31MiB, summary at1MiB, combined at32MiB; member count, file sizes, regular files, CRC, complete member SHA and source postchecks are checked. File caps may cause a truthful failure; they are not truncation."
+    },
+    {
+      "id": "normal_cli_identity_and_no_retry",
+      "pass": true,
+      "scope": "Host performs at most one plan/execute/inspect/collect invocation each, pins provider/account/request/intent/source/configuration and route files, and requires a plan-to-execute gap at most5seconds. Unknown effects are recorded without retry or account rotation."
+    },
+    {
+      "id": "ordinary_release_fields",
+      "pass": true,
+      "scope": "release_confirmed checks COLLECTED plus receipts.release.key matching provision_key, phase released, owned_runtime/owned_kernel true and effects.release.status confirmed. Fixed v24 finish_collection sets COLLECTED without outcome.resource_released; the wrapper no longer relies on that nonexistent field."
+    },
+    {
+      "id": "separate_acceptance_levels",
+      "pass": true,
+      "scope": "Successful host CLI exit, provider success, raw custody, owned resource release and independent83-case arithmetic review remain distinct. This source review does not supply actual observations or numerical results."
+    }
+  ],
+  "pending": [
+    {
+      "id": "installed_submit_size_limit",
+      "blocking": true,
+      "scope": "The reviewed renderer and route preflight accept source up to2MiB. That is not proof that the currently installed lower-level public Colab submit API accepts the rendered source. HIA reported same-version public Ledger.submit at262144B and an uncompressed current rendering lower bound349351B; these two numbers were reported by HIA, not re-executed or independently measured in this review. Root must bind the actual installed submit contract before normal execution. If it is262144B, this rendering must be replaced by a separately frozen legitimate bounded transport encoding, with original scientific bytes unchanged."
+    },
+    {
+      "id": "installed_remote_process_boundary",
+      "blocking": true,
+      "scope": "The44-item control freeze binds router/bootstrap/adoption/resource-profile source but does not establish the actual installed Colab remote runner and ledger versions. Root must verify that the source starts in a fresh owned process with the documented provider wall/custody boundary. Public source from a repository is insufficient to claim installed identity."
+    },
+    {
+      "id": "final_metadata_authority",
+      "blocking": true,
+      "scope": "Actual materialization, environment/source before-and-after metadata, final Root admission and authoritative external terminal are not present in this source-only review. All execution-admission fields here arefalse."
+    }
+  ],
+  "inheritance": {
+    "original_science_freeze_sha256": "37728332b663af6f854fbbc62ff80c67af92128f77c75208e9b67404f15a2614",
+    "prior_science_source_review_sha256": "0e1126134e98db84388109c99f13080b7a89d642d74cbef4b8e1077f9e0668a4",
+    "original83_science_unchanged_claim": "New wrappers embed byte-identified original files and check hashes; this review did not rerun original arithmetic or replace the prior mathematical source review.",
+    "full49_files_independently_read": false,
+    "full44_binding_closure_independently_rehashed": false
+  },
+  "work_performed": {
+    "Git_blob_source_reads": true,
+    "source_metadata_hashes": true,
+    "Python_AST_parse": 0,
+    "Python_compile": 0,
+    "task_imports": 0,
+    "math_cases": 0,
+    "Fraction_evaluations": 0,
+    "scientific_array_reads": 0,
+    "forward": 0,
+    "fit": 0,
+    "RNG": 0,
+    "H_process_calls": 0,
+    "provider_calls": 0,
+    "Git_ref_changes": 0
+  },
+  "limits": [
+    "No reviewer execution permission; this file deliberately does not use the final authority schema.",
+    "No actual success or release claim, and no certification of the unbound currently installed lower-level provider components.",
+    "A subsequent transport-only revision requires an exact diff and a new freeze; this finding does not apply automatically to changed bytes."
+  ]
+}

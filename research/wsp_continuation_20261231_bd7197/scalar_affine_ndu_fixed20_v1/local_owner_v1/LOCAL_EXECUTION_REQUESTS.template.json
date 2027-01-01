@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.scalar-affine-ndu.fixed20-local-request-templates.v1",
+  "dispatchable": false,
+  "source_root": "/dev/shm/bd719729_wsp/scalar_affine_ndu_fixed20_local_v1",
+  "sole_dispatcher": "Root",
+  "fresh_process_required": true,
+  "nominal_python": null,
+  "metadata": {
+    "argv": [
+      "<ACTUALLY_BOUND_NOMINAL_PYTHON>",
+      "-I",
+      "-B",
+      "/dev/shm/bd719729_wsp/scalar_affine_ndu_fixed20_local_v1/source/prepare_environment.py",
+      "<SOURCE_FREEZE_SHA256>"
+    ],
+    "target_calls": 0,
+    "independent_outer_seconds": 10
+  },
+  "component": {
+    "argv": [
+      "<SAME_NOMINAL_PYTHON>",
+      "-I",
+      "-B",
+      "/dev/shm/bd719729_wsp/scalar_affine_ndu_fixed20_local_v1/source/run_once.py",
+      "<ACTUAL_ROOT_ADMISSION_SHA256>"
+    ],
+    "component_calls": 1,
+    "direct_API_attempts": 20,
+    "independent_outer_seconds": 10,
+    "maximizer_attempts": 17,
+    "maximizer_returns": 14,
+    "expected_rejections": 3,
+    "direct_radical_calls": 3
+  },
+  "limits": {
+    "internal_wall_trigger_seconds": 8,
+    "cpu_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "AS_bytes": 268435456,
+    "affinity_count": 1,
+    "output_tree_bytes": 2097152
+  },
+  "external_collector": {
+    "required_on_both_outcomes": true,
+    "raw_paths": [
+      "/dev/shm/bd719729_wsp/scalar_affine_ndu_fixed20_local_v1/metadata_once/**",
+      "/dev/shm/bd719729_wsp/scalar_affine_ndu_fixed20_local_v1/ENVIRONMENT.json",
+      "/dev/shm/bd719729_wsp/scalar_affine_ndu_fixed20_local_v1/actual_once/**"
+    ],
+    "stdout_stderr_bytes_each": 16384,
+    "authoritative_exit_required": true
+  },
+  "actual_outer_implementation": null,
+  "actual_runtime": null,
+  "automatic_retry": false
+}

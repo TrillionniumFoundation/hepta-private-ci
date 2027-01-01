@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.ndu-planner-finite24.actual-independent-review.v1",
+  "review_pass": true,
+  "reviewer": "/root/hia_resume",
+  "original_execution_id": "wsp-bd719729-ndu-planner-finite24-v1",
+  "scope": "Saved original bytes, complete JSONL order, frozen hand expectations, external exit, and custody; no target computation replay.",
+  "bindings": {
+    "original_source_tree": "927536f680d45181f1cc23f69b590d13214902b3",
+    "original_source_freeze": {
+      "bytes": 5768,
+      "sha256": "3cfe0b98ff87c4d82ea94cef50b45dd1348a98d6cad4ea52f5753356bb489d38"
+    },
+    "original_result": {
+      "bytes": 3460,
+      "sha256": "e6a20d75d6da6c96eb7745d2d873d1ad53283a829ae2c771d5d69e36833c67d7"
+    },
+    "original_records": {
+      "bytes": 57708,
+      "sha256": "61d410e2fe68271ae94b51d7a8ff0bf62823d2b4bb3f4878cd75349d911a5423"
+    },
+    "original_external_observation": {
+      "bytes": 515,
+      "sha256": "35e2f414cc8533e3ae4ac526771bce20740bd0b795ccad5eb224166d17f0140f"
+    },
+    "source_review": {
+      "bytes": 14893,
+      "sha256": "b589a85a37b7a134d6f486c5b2c9a27cd977b08ccf6f7c4bfde5438fafb39920"
+    },
+    "saved_only_auditor_v2": {
+      "bytes": 21755,
+      "sha256": "d036b2084a79a659ec838128516acedb2757a0761d75bf85a73de3da5b93463f"
+    },
+    "saved_only_audit_freeze": {
+      "bytes": 8907,
+      "sha256": "c4f801b933759a5b90f9aab807833f4d23976b4aaabfcd7ba5b25ec68b356af3"
+    },
+    "saved_only_audit_result": {
+      "bytes": 33193,
+      "sha256": "c5b499374523891c02de0b059e0fa5570d549b530e95f2b05c4b1e93229c932b"
+    }
+  },
+  "verified": {
+    "full_original_task_files": 44,
+    "original_task_bytes": 452754,
+    "original_source_freeze_files": 25,
+    "original_manifest_files_excluding_itself": 27,
+    "complete_record_sequence_1_through_100": true,
+    "cases_passed": 24,
+    "API_call_records": 25,
+    "returned_records": 19,
+    "expected_ValueError_records": 6,
+    "explicitly_predeclared_return_fields_compared": 97,
+    "saved_output_cross_call_relations": 1,
+    "false_authority_flags_checked": 61,
+    "function_call_records": {
+      "bellman_policy_loss": 4,
+      "ratio": 2,
+      "evaluate_bounds": 17,
+      "apriori_regret_bound": 2
+    },
+    "argument_digest_matches_frozen_input_for_every_call": true,
+    "strict_JSON_type_and_value_equality": true,
+    "record_kind_and_case_call_order_exact": true,
+    "original_artifact_manifest_3_members_and_terminal_2_descriptors": true,
+    "original_metadata_environment_admission_review_outer_chain": true,
+    "stdout_receipt_JSON_and_complete_5_file_inventory": true,
+    "original_stderr_files_empty": true,
+    "current_20_runtime_key_files_hash_match_saved_metadata": true,
+    "complete_originals_second_read_and_stat_unchanged": true
+  },
+  "actual_execution_evidence": {
+    "metadata_original_exec_chunk": "2a2d79",
+    "metadata_exit_code": 0,
+    "science_original_exec_chunk": "3bfcac",
+    "science_exit_code": 0,
+    "science_outer_tool_wall_seconds": 0.148827582,
+    "science_internal_wall_final_prefix_seconds": 0.14767608900001505,
+    "science_process_CPU_prefix_seconds": 0.183016598,
+    "times_not_additive": true,
+    "outer_contract": "Root-bound independent GNU timeout --signal=KILL 10s around a fresh isolated CPython process.",
+    "internal_limits": {
+      "success_and_alarm_seconds": 8,
+      "CPU_soft_hard_seconds": [
+        5,
+        6
+      ],
+      "address_space_bytes": 268435456
+    },
+    "original_tool_object_origin": "Root-retained original exec result objects; the observation is their JSON serialization, not original wire bytes.",
+    "internal_terminal_pending_external_exit_string_preserved": true,
+    "original_predispatch_outer_contract_false_flag_preserved": true
+  },
+  "saved_only_audit_execution": {
+    "v1": {
+      "source_sha256": "470036061a6689cc894df019bb685054f53dede1c815ab99d8e9ed30f778c520",
+      "source_freeze_sha256": "bf6e2378ba1d9ec8cdf77cf1404fd73a172f610abd765804c43b51ef3b900490",
+      "chunk": "651a99",
+      "exit_code": 1,
+      "cause": "Auditor incorrectly assumed redirected stdout files were empty because tool output was empty. It stopped before fixture record comparisons.",
+      "original_files_preserved": true
+    },
+    "v2": {
+      "chunk": "89e05a",
+      "exit_code": 0,
+      "outer_tool_wall_seconds": 0.412213213,
+      "auditor_wall_prefix_seconds": 0.24584011799743166,
+      "auditor_CPU_prefix_seconds": 0.243047497,
+      "exact_patch": "Parse and bind the two original stdout JSON receipts and complete output inventory; only stderr remains required empty.",
+      "target_API_replays": 0,
+      "target_import_compile_exec": 0
+    }
+  },
+  "evidence_limits": [
+    "The audit compares saved return fields to predeclared hand expectations; it does not independently rerun planner algebra or reconstruct new mathematical outputs.",
+    "The finite program's explicit definition compile/exec count is two; this excludes entry execution and CPython/stdlib loading. The audit performs none of those target loads.",
+    "No measured internal Fraction operation count or internal bit peak is available. The 64-bit intermediate statement remains an analytic bound; returned saved components have producer-reported peak seven.",
+    "Runtime readback verifies the current 20 listed files only. Historical source/runtime pre/post identity is the original program's saved claim; no complete OS/libc dependency closure or live cgroup observation is asserted.",
+    "The tested interfaces are conditional bound calculators. Uniform approximation premises, actual financial payoff, model quality, global NDU optimality, and production permission are not established.",
+    "Normal-route wording in the inherited external-binding key does not turn this actual local GNU-timeout execution into a cloud run."
+  ],
+  "new_model_forward_gradient_rng_H_SDK_VM_HIA_native_calls": 0,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false
+}
+

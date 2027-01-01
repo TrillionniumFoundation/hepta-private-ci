@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ndu-planner-finite-source-history.v1",
+  "original_math_source_tree": "05b198be024533c22ec6bdb0b35a7f08ea33f13e",
+  "original_math_source_freeze_sha256": "5ae0523f9560459eeacd2ec6b00211d4f36c5abc270e988df3f36eadfefb69c7",
+  "original_interface": {
+    "blob": "2a4cfff802ca58d6a0dbe00b429ebc6ace1b1ddd",
+    "bytes": 18020,
+    "sha256": "7caeb8b0cecaef93890ec169b6b091857a37571826dac7e1e6980288f81c772d"
+  },
+  "original_proof": {
+    "blob": "a97e48eec6d8d0aa7ed08efc1416042e5265a0d8",
+    "bytes": 26121,
+    "sha256": "49d142922ad3e93e4b246a982e9f88b899d1e829049161df78f0818aa43b7d1c"
+  },
+  "revised_proof": {
+    "blob": "bbc5c5529ebc2d8d7213f7ebdd779cd2c445bbf4",
+    "bytes": 26332,
+    "sha256": "6389fdb0af7b7ea771656b89b0456c8af8bb9fe9a1f7db07586ab0cd9bc3b6cb"
+  },
+  "proof_delta": {
+    "old_text": "**轨迹耦合路线。** 在相同环境随机性、完整支付与费用下比较 pi 与 pi_w。若匹配历史时两策略相同，且条件于此前未分歧，第 t 步分歧概率≤p_t，则\np_div≤1−Π_t(1−p_t)≤Σ_t p_t。",
+    "new_text": "**轨迹耦合路线。** 在相同环境随机性、完整支付与费用下比较 pi 与 pi_w。若匹配历史时两策略相同，且条件于此前未分歧，第 t 步分歧概率的一个非负上界为 pbar_t，先定义 p_t=min(1,pbar_t)∈[0,1]，再取乘积。于是\np_div≤1−Π_t(1−p_t)≤Σ_t p_t。\n非负性必须先成立；不能把任意粗上界直接放入乘积。若原上界已经属于 [0,1]，此截断不改变它。",
+    "reason": "Conditional probability upper bounds must be clipped to [0,1] before product survival bound.",
+    "numerical_calls": 0,
+    "original_preserved": true
+  },
+  "independent_math_review": {
+    "blob": "438d8b476ee5fb9ea77a8bc1bb8ee70fd81660dc",
+    "sha256": "388b88bedd732397593e1225b419f902481a5d1464d330724ffd8c3eabd4d7f5"
+  },
+  "target_module_unchanged": true,
+  "original_19_file_package_unchanged": true,
+  "current_package_case_results": null,
+  "numerical_execution_count": 0
+}

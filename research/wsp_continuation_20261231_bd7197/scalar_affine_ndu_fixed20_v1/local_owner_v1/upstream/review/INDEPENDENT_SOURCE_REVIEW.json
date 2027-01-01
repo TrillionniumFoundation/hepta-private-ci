@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.scalar-affine-ndu.independent-source-review.v1",
+  "reviewer": "/root/shadow_resume",
+  "review_pass": true,
+  "review_scope": "Static mathematics of R2 and exact scalar finite-word planner, with unexecuted hand-fixed oracle sources.",
+  "original_source_tree": "1e078c813645ebc4dc30f15922aa2ae5dd48b3b6",
+  "bindings": [
+    {
+      "path": "source/scalar_affine_ndu.py",
+      "blob": "ae8e85d6ae1e0e740f7b85aff7ef9c39a05ad432",
+      "bytes": 5561,
+      "sha256": "c7804180426bc2648fce37000ecf2dc43bb1c451d2678659d31516c86446e6ce"
+    },
+    {
+      "path": "source/exact_affine_planner.py",
+      "blob": "5f9f222788922cf8634d35c2d08cb8fcf924fd09",
+      "bytes": 9505,
+      "sha256": "102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e"
+    },
+    {
+      "path": "THEOREM_ZH.md",
+      "blob": "de60e52606c7a19df3b432937491418d677dab14",
+      "bytes": 7926,
+      "sha256": "be6c8f4253a317f782d3e33a819984734f057f2cc4bb2abd1ae3571af1313f86"
+    }
+  ],
+  "source_raw_readback": {
+    "files": 3,
+    "all_equal": true
+  },
+  "proof_findings": [
+    "With a complete affine payoff and fixed scenario probabilities, mean is affine and the augmented centered-return norm is convex, hence J is concave. A finite SOCP claim requires a finitely SOC-representable protection set, as R2 now explicitly states.",
+    "The rational arrow LMI is equivalent by the Schur complement; s=0 is excluded by the off-diagonal constant 1. It avoids treating irrational square-root coefficients as exact rationals.",
+    "The positive-definite unconstrained formula and q below/equal/above beta^2 Delta cases are correct. Semidefinite extension relies on genuine covariance structure, including b in range(Sigma), and does not authenticate arbitrary empirical matrices.",
+    "In the scalar domain, PSD gives variance>=0 and v1=0 forces c=0. For v1>0, J''=-beta*(v1+(v1*v0-c^2)/Delta)/(1+variance/Delta)^(3/2)<0.",
+    "Derivative comparison handles signs before squaring. The m1<0,h<0 branch correctly negates the squared comparison; no extraneous root is accepted.",
+    "Endpoint signs or the two neighbors of the first nonpositive-derivative F32 word contain every discrete maximizer. Nonuniform spacing does not invalidate strict concavity/monotonicity.",
+    "radical_difference_sign implements sign(D+sqrt(s1)-sqrt(s2)) exactly: swap-and-negate for negative D, compare scales for zero D, use K>=0 directly and square only when K<0.",
+    "All objective ties use LOWEST_WORD. This is deliberately different from nearest-even word parity. Constant objectives and interior symmetric ties are both handled.",
+    "Full nonnegative finite word range includes canonical +0, subnormal and MAX, but excludes negative-zero encoding and nonfinite words; empty/reversed intervals reject.",
+    "The physical half-word z and complete-payoff coefficient A must be bound in the same units. Any effective coefficient factor of two belongs to that external law derivation, not an inferred implementation convention."
+  ],
+  "source_findings": [
+    "Original exact_affine_planner dependency is byte-identical to the reviewed quantized-anchor dependency.",
+    "Counts describe internal analytic sign/word comparisons, not model, autodiff or optimizer calls. General per-run bounds are derivative<=33, bisection<=31, objective difference<=1, F32 decodes<=36.",
+    "law_checked validates rational type/bit size, positive beta/Delta and scalar covariance PSD; it does not establish that supplied moments belong to the actual controlled payoff.",
+    "Nonempty word interval is supplied by the caller and remains unauthenticated in the returned result. Source does not derive it from the original parent/guards or write model bytes.",
+    "Mutable law dictionaries and import resolution require a fixed-input outer binding. This pure module is not an adversarial concurrency/OS boundary.",
+    "Input4096bit does not itself bound all intermediate Fraction costs. The future finite runner needs independent environment/resource/collection gates."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "id": "EMPTY_INTERVAL_REJECTION",
+      "detail": "R2's infeasibility wording is implemented here as ValueError(NONEMPTY_NONNEGATIVE_FINITE_WORD_INTERVAL) for lo>hi, not an infeasibility result object. This is a valid fail-closed interface; fixture E03 fixes the actual behavior."
+    }
+  ],
+  "oracle_preparation": {
+    "cases": 20,
+    "expected_returns": 17,
+    "expected_rejections": 3,
+    "all_expected_values_hand_derived": true,
+    "actual_results": null,
+    "source_parse_import_execution": 0
+  },
+  "scientific_execution_admitted": false,
+  "complete_payoff_law_authenticated": false,
+  "protected_word_interval_authenticated": false,
+  "whole_network_optimality_claimed": false,
+  "production_adoption_admitted": false,
+  "H_SDK_native_model_solver_RNG_calls": 0,
+  "git_refs_changed": 0
+}
