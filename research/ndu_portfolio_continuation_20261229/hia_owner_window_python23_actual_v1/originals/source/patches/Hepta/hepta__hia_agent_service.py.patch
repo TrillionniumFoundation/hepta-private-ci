@@ -1,0 +1,144 @@
+--- a/hepta/hia_agent_service.py
++++ b/hepta/hia_agent_service.py
+@@ -324,7 +324,13 @@
+                 or self._module_object_only() or self._checked_execution()) and self._installation_identity() != self.identities:
+             reject("E_HIA_IMPLEMENTATION_STALE", "installed selected producer changed before retained replay")
+ 
+-    def __init__(self, state_root, *, artifact_roots=()):
++    def __init__(self, state_root, *, artifact_roots=(), evaluation_window=None, evaluation_progress=None):
++        self._evaluation_window, self._evaluation_progress = evaluation_window, evaluation_progress
++        if evaluation_window is not None or evaluation_progress is not None:
++            from .hia_evaluation_window import EvaluationWindow
++            from .hia_evaluation_progress import Progress
++            if type(evaluation_window) is not EvaluationWindow or type(evaluation_progress) is not Progress:
++                reject("E_HIA_EVALUATION_CLOCK", "paired internal evaluation owners required")
+         from .hia_linux_owned_scope import selected_linux_owned_execution, require_existing_namespace
+         self.linux_owned = selected_linux_owned_execution()
+         if self.linux_owned is not None:
+@@ -3420,14 +3426,37 @@
+             "net_optimization_benefit_proved": False,
+             "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown"}
+ 
++    def _evaluation_call(self, stage, function, *args, **kwargs):
++        from .hia_evaluation_window import bounded_call
++        return bounded_call(self._evaluation_window, self._evaluation_progress,
++                            stage, function, *args, **kwargs)
++
++    def _evaluation_batch(self, stage, case_ids, entry_warmup, entry_repetitions, function, *args, **kwargs):
++        from .hia_evaluation_window import bounded_batch
++        return bounded_batch(self._evaluation_window, self._evaluation_progress,
++            stage, case_ids, entry_warmup, entry_repetitions, function, *args, **kwargs)
++
++    def _evaluation_artifact(self, stage, function):
++        from .hia_evaluation_window import bounded_artifact
++        return bounded_artifact(self._evaluation_window, self._evaluation_progress, stage, function)
++
+     def _hia_evaluate(self, args):
++        return self._evaluation_call(0, self._hia_evaluate_in_window, args)
++
++    def _hia_evaluate_in_window(self, args):
+         self._reject_hosted_execution()
++        if self._evaluation_window is not None and self._checked_execution():
++            reject("E_HIA_EXECUTION_PROFILE", "evaluation window v1 does not replace selected execution owners", "execution")
+         if self._scalar_delivery() and not self._selfhost_execution():
+             reject("E_HIA_EXECUTION_PROFILE", "this selfhost scalar shared delivery profile does not enable evaluation", "execution")
+         from .hia_agent_runner import run_native_batch, run_reference_batch
+         from .hia_agent_buffers import validate_cases
+         started = time.monotonic_ns()
+         context = self._context(args["context"])
++        context_row = self.store.db.execute("SELECT created_ns FROM contexts WHERE id=?", (args["context"]["id"],)).fetchone()
++        context_deadline = int(context_row["created_ns"]) + context["budget"]["max_total_wall_ms"] * 1_000_000
++        if self._evaluation_window is not None:
++            self._evaluation_window.bind_context(context_deadline)
+         baseline_bytes, baseline_meta, baseline_program = self._native(args["baseline_artifact"], args["context"])
+         candidate_bytes, candidate_meta, candidate_program = self._native(args["candidate_artifact"], args["context"])
+         built = self._build_receipt(args["build_receipt"], args["context"], args["candidate_artifact"])
+@@ -3451,15 +3480,15 @@
+         observations, normal, trapping = [], [], []
+         correct, complete, budget_exceeded = True, True, False
+         reference_started = time.monotonic_ns()
+-        context_row = self.store.db.execute("SELECT created_ns FROM contexts WHERE id=?", (args["context"]["id"],)).fetchone()
+-        context_deadline = int(context_row["created_ns"]) + context["budget"]["max_total_wall_ms"] * 1_000_000
+ 
+         def remaining_total_ms():
+             return max(0, (context_deadline - time.time_ns()) // 1_000_000)
+ 
+         references = {}
+         for label, program in (("baseline", baseline_program), ("candidate", candidate_program)):
+-            reference = run_reference_batch(program, workload["cases"], timeout_ms=remaining_total_ms(),
++            reference = self._evaluation_batch(1 if label == "baseline" else 2,
++                tuple(range(len(workload["cases"]))), 0, 1,
++                run_reference_batch, program, workload["cases"], timeout_ms=remaining_total_ms(),
+                 memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
+                 foreign_buffer_exports=exports, _temporary_root=self.store.root)
+             references[label] = reference
+@@ -3512,17 +3541,22 @@
+             if not complete:
+                 continue
+ 
+-            def run(cases, warmup, repetitions):
++            def run(cases, warmup, repetitions, case_ids):
+                 runner = self._run_selfhost_execution if execution_inputs else run_native_batch
+                 selected = {"execution_inputs": execution_inputs[label]} if execution_inputs else {}
+-                return budget_claim.run(runner, data, metadata["signatures"], cases,
+-                    now=time.monotonic_ns(), total_ms=remaining_total_ms(),
+-                    warmup=int(warmup), repetitions=int(repetitions),
+-                    memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
+-                    _temporary_root=self.store.root, **selected)
++                def invoke(**limits):
++                    # Read the existing budget clock after progress I/O, not
++                    # before it. Logging must not renew native remaining time.
++                    return budget_claim.run(runner, data, metadata["signatures"], cases,
++                        now=time.monotonic_ns(), total_ms=remaining_total_ms(),
++                        warmup=int(warmup), repetitions=int(repetitions),
++                        memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
++                        _temporary_root=self.store.root, **selected, **limits)
++                return self._evaluation_batch(3 if label == "baseline" else 4,
++                    case_ids, int(warmup), int(repetitions), invoke)
+ 
+             if normal:
+-                outcome = run([case for _, case in normal], workload["warmup_iterations"], workload["repetitions"])
++                outcome = run([case for _, case in normal], workload["warmup_iterations"], workload["repetitions"], tuple(i for i, _ in normal))
+                 runs[label]["normal"] = outcome
+                 if outcome["status"] != "returned":
+                     if outcome["status"] != "unproved":
+@@ -3540,7 +3574,7 @@
+                     if observed["mismatch"] or value != case["expected"]:
+                         correct = False
+             for index, case in trapping:
+-                outcome = run([case], 0, 1)
++                outcome = run([case], 0, 1, (index,))
+                 runs[label]["traps"].append({"index": index, **outcome})
+                 observations[index][label + "_native"] = {"status": outcome["status"], "returncode": outcome["returncode"]}
+                 if "buffers" in case["expected"]:
+@@ -3579,7 +3613,7 @@
+             outcome = "regressed"
+         else:
+             outcome = "unchanged"
+-        measurements = self.store.json({"schema": "hepta.hia.agent.measurements.v1", "context": args["context"],
++        measurements = self._evaluation_artifact(5, lambda: self.store.json({"schema": "hepta.hia.agent.measurements.v1", "context": args["context"],
+             "workload": context["workload"], "objective": context["objective"],
+             "baseline_artifact": args["baseline_artifact"], "candidate_artifact": args["candidate_artifact"],
+             "metric": objective["metric"], "baseline_value": str(before), "candidate_value": str(after),
+@@ -3589,17 +3623,17 @@
+             "native_correctness_scope": "frozen workload return/trap behavior and all external snapshot bytes; VM first-trap/resource observations recorded separately",
+             "universal_equivalence_or_native_refinement_proved": False,
+             "measurement_scope": "same host and immutable workload, baseline then candidate; call latency includes ctypes FFI overhead; snapshot reset/hash outside call timing is included in subprocess wall cost",
+-            "outcome": outcome, "planned_workload_complete": complete, **execution_fields}, "measurements")
++            "outcome": outcome, "planned_workload_complete": complete, **execution_fields}, "measurements"))
+         costs = self._cost_ledger(context, time.monotonic_ns() - started, native_ns)
+-        ledger = self.store.json(costs, "cost-ledger")
+-        receipt = self.store.json({"schema": "hepta.hia.agent.evaluation.v1", "context": args["context"],
++        ledger = self._evaluation_artifact(6, lambda: self.store.json(costs, "cost-ledger"))
++        receipt = self._evaluation_artifact(7, lambda: self.store.json({"schema": "hepta.hia.agent.evaluation.v1", "context": args["context"],
+             "installation": self.identities, "baseline_artifact": args["baseline_artifact"],
+             "candidate_artifact": args["candidate_artifact"], "baseline_core_sha256": baseline_program.sha256,
+             "candidate_core_sha256": candidate_program.sha256, "build_receipt": args["build_receipt"],
+             "verification_receipts": args["verification_receipts"], "report_complete": True,
+             "planned_workload_complete": complete, "termination_confirmed": True, "outcome": outcome,
+             "measurements": measurements, "full_cost_ledger": ledger,
+-            "net_optimization_benefit_proved": False, "adopted": False, **execution_fields}, "evaluation-receipt")
++            "net_optimization_benefit_proved": False, "adopted": False, **execution_fields}, "evaluation-receipt"))
+         return {"baseline_artifact": args["baseline_artifact"], "candidate_artifact": args["candidate_artifact"],
+             "evaluation_receipt": receipt, "report_complete": True, "planned_workload_complete": complete,
+             "termination_confirmed": True, "outcome": outcome, "measurements": measurements,

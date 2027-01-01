@@ -1,0 +1,22 @@
+--- a/hepta/hia_agent_runner.py
++++ b/hepta/hia_agent_runner.py
+@@ -120,6 +120,10 @@
+     deadline = started + timeout_ms * 1_000_000
+     if _deadline_ns is not None:
+         deadline = min(deadline, _deadline_ns)
++        if time.monotonic_ns() >= deadline:
++            return {"status": "budget_exceeded", "termination_confirmed": True,
++                    "started": False, "wall_ns": str(time.monotonic_ns() - started),
++                    "returncode": None, "report": None}
+     from .hia_agent_selfhost_execution import ExecutionResultRejected
+     execution = _execution_module(_mode)
+     if _mode == "native" or execution is not None:
+@@ -132,7 +136,7 @@
+     if capture_buffers and len(cases) != 1:
+         reject("E_HIA_BUFFER_CAPTURE", "buffer capture requires one owned synchronous invocation")
+     artifact_hash = sha256(artifact_bytes).hexdigest()
+-    with inherited_progress(_progress) as progress_wire, tempfile.TemporaryDirectory(
++    with inherited_progress(_progress, deadline) as progress_wire, tempfile.TemporaryDirectory(
+             prefix="hia-agent-run-", dir=_execution_temporary_root(_temporary_root)) as directory:
+         artifact = Path(directory) / "program.so"
+         with artifact.open("xb") as stream:

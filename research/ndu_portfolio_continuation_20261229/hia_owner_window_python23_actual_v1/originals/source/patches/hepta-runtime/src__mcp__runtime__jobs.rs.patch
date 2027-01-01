@@ -1,0 +1,49 @@
+--- a/src/mcp/runtime/jobs.rs
++++ b/src/mcp/runtime/jobs.rs
+@@ -3034,6 +3034,38 @@
+         os.fchdir(_hepta_directory_pins[-1])
+     return owner
+ 
++# BEGIN HIA EVALUATION OWNER BOUND V1
++def hia_evaluation_owner_bound(req, env, selected_deadline):
++    # This runs on the execution host in the original supervisor, before
++    # Popen. It does not move the ordinary owner timer below, or grant time.
++    name = "HEPTA_HIA_EVALUATION_DEADLINE_V1"
++    if "--hia-evaluate-window-v1" not in req.get("args", []):
++        return
++    env.pop(name, None)
++    if selected_deadline is not None or req.get("platform", "linux") != "linux":
++        raise ValueError("evaluation window v1 does not replace a selected Worker owner")
++    clock = time.get_clock_info("monotonic")
++    if (clock.implementation != "clock_gettime(CLOCK_MONOTONIC)"
++            or not clock.monotonic or clock.adjustable):
++        raise ValueError("same-kernel Linux monotonic clock is required")
++    timeout = req.get("timeout_seconds")
++    if type(timeout) is not int or not 1 <= timeout <= 3600:
++        raise ValueError("finite original evaluation timeout is required")
++    before = time.monotonic_ns()
++    upper = before + timeout * 1000000000
++    if type(before) is not int or not 0 <= before < upper <= (1 << 63) - 1:
++        raise ValueError("original monotonic clock is outside the bounded domain")
++    # The ordinary owner's float monotonic+timeout is sampled after Popen
++    # and reader startup. One millisecond also dominates its <2 us rounding
++    # error over this domain. This cap is conservative, not that timer's ID.
++    env[name] = json.dumps({
++        "schema": "hepta.hia.evaluate-owner-bound.v1",
++        "clock": "linux-clock-monotonic-ns",
++        "deadline_ns": upper - 1000000,
++        "job_id": req["job_id"], "parent_pid": os.getpid(),
++    }, sort_keys=True, separators=(",", ":"))
++# END HIA EVALUATION OWNER BOUND V1
++
+ cwd_owner = None
+ selected_worker = None
+ selected_worker_deadline = None
+@@ -3088,6 +3120,7 @@
+     # physical exec boundary after persistence has consumed that deadline.
+     if selected_worker_deadline is not None and time.monotonic() >= selected_worker_deadline:
+         raise TimeoutError("original selected Worker deadline expired before exec")
++    hia_evaluation_owner_bound(req, env, selected_worker_deadline)
+     child = subprocess.Popen(
+         [selected_worker.executable if selected_worker is not None else req["executable"], *req.get("args", [])],
+         cwd=None,

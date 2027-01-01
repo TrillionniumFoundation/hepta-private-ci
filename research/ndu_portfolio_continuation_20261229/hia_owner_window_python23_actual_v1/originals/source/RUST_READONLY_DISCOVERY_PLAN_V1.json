@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.hia.owner-window.rust-readonly-discovery.v1",
+  "status": "SOURCE_ONLY_NO_DISCOVERY_RUN",
+  "authority": "Runtime performs only the reviewed read-only metadata discovery; no toolchain install, crate build, tests, HIA invocation or ref modification.",
+  "host": "rog",
+  "current_full_source_commit": "9af04654e504c6b8a7887eff1b2e27c5378aa547",
+  "source_patch_generation": "269b676720546557d7b53a97d447358fe6a85ae47e784d973e4a003b7256ce5c",
+  "path_binding": {
+    "rustup": "Resolve only an administrator-trusted existing absolute PATH entry. Apply original check_command_search_path rules; no empty/relative entry or path inside candidate source. Bind canonical target file bytes/SHA/owner/mode before version calls.",
+    "nextest": "Resolve cargo-nextest by the same rules and bind its complete canonical target before direct --version. Do not use cargo to install or discover plugins by executing them.",
+    "repo": "Only a checkout/object-store root already identified by configured workspace or existing receipt. Do not guess a path, recursively scan HOME, or access controller registry. Missing location is one explicit required binding input.",
+    "qualification_path_fence": "80fae61363c317640902e0ef0c2dfe230aaa53b1",
+    "host_admin_and_executable_trust_not_proved_by_hashes": true
+  },
+  "steps": [
+    {
+      "id": "toolchains",
+      "argv": [
+        "BOUND_RUSTUP",
+        "toolchain",
+        "list",
+        "-v"
+      ],
+      "guard": "rustup absolute binary identity bound"
+    },
+    {
+      "id": "which_rustc",
+      "argv": [
+        "BOUND_RUSTUP",
+        "which",
+        "--toolchain",
+        "1.95.0",
+        "rustc"
+      ],
+      "guard": "prior complete list contains installed exact 1.95.0 target; otherwise stop absent without install"
+    },
+    {
+      "id": "which_cargo",
+      "argv": [
+        "BOUND_RUSTUP",
+        "which",
+        "--toolchain",
+        "1.95.0",
+        "cargo"
+      ],
+      "guard": "same installed toolchain; no rustup update or download"
+    },
+    {
+      "id": "rustc_version",
+      "argv": [
+        "BOUND_RETURNED_RUSTC",
+        "-Vv"
+      ],
+      "guard": "returned path is inside observed installed toolchain root; complete file identity bound"
+    },
+    {
+      "id": "cargo_version",
+      "argv": [
+        "BOUND_RETURNED_CARGO",
+        "-V"
+      ],
+      "guard": "same root and complete file identity bound"
+    },
+    {
+      "id": "nextest_version",
+      "argv": [
+        "BOUND_CARGO_NEXTEST",
+        "--version"
+      ],
+      "guard": "complete direct cargo-nextest file identity bound"
+    },
+    {
+      "id": "source_object",
+      "argv": [
+        "BOUND_GIT",
+        "--no-optional-locks",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "BOUND_CONFIGURED_REPOSITORY",
+        "cat-file",
+        "-t",
+        "9af04654e504c6b8a7887eff1b2e27c5378aa547"
+      ],
+      "guard": "Git executable and supplied configured repository root bound; no replacement refs used"
+    },
+    {
+      "id": "source_root_entries",
+      "argv": [
+        "BOUND_GIT",
+        "--no-optional-locks",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "BOUND_CONFIGURED_REPOSITORY",
+        "ls-tree",
+        "-z",
+        "9af04654e504c6b8a7887eff1b2e27c5378aa547",
+        "--",
+        "Cargo.toml",
+        "Cargo.lock",
+        "build.rs",
+        "src",
+        "vendor"
+      ],
+      "guard": "prior source object is a commit; this is root metadata only, not whole source qualification"
+    }
+  ],
+  "source_read_environment": {
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null"
+  },
+  "actual_resources_to_observe": [
+    "current permitted CPU affinity",
+    "/proc/self/cgroup numeric path",
+    "same self cgroup cpu.max, memory.max, memory.current, memory.events",
+    "statvfs of configured source/object-store and proposed task-owned output parent",
+    "current RLIMIT_AS/CPU/FSIZE",
+    "compiler/linker and cargo configuration provenance needed for build owner"
+  ],
+  "no_environment_values_publicly_dumped": true,
+  "limits": {
+    "common_original_metadata_seconds": 60,
+    "maximum_command_attempts": 8,
+    "each_command_seconds": 10,
+    "each_command_must_fit_remaining_common_deadline": true,
+    "each_stdout_stderr_bytes": 524288,
+    "file_identity_single_bytes": 67108864,
+    "identity_files_maximum": 5,
+    "identity_bytes_total": 335544320,
+    "no_retries": true
+  },
+  "interpretation": "Complete raw command responses and first failures remain in the original owner receipt. Version/hash metadata is not a build PASS. A missing executable/object may be supplied later by an explicitly bound data/setup step; it is not a permanent blocker. No unbound actual command is authorized by placeholder text.",
+  "next_binding_required": [
+    "full fixed Runtime source snapshot plus exact four Runtime changed/new sources",
+    "1.95.0 rustfmt and clippy component availability",
+    "0.9.137 nextest absolute executable",
+    "locked dependency/vendor availability",
+    "one shared nonrenewed build/test deadline, bounded logs/artifacts and actual memory/CPU/disk owner",
+    "only four exact new test IDs per feature mode"
+  ],
+  "old_START_and_CLOSURE_constants": "unchanged",
+  "current_executions": 0
+}

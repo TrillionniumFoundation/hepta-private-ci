@@ -1,0 +1,60 @@
+--- a/hepta/hia_evaluation_progress.py
++++ b/hepta/hia_evaluation_progress.py
+@@ -106,7 +106,7 @@
+         # Unused reservations after traps/errors are deliberately not refunded.
+         start = self._take(2 * count, 2 * count * ENTRY_BYTES)
+         self._record(["HIAE1_batch", start, stage, list(ids), warmup, repetitions, deadline_ns])
+-        return Batch(self.fd, start, stage, ids, warmup, repetitions, deadline_ns)
++        return Batch(self, start, stage, ids, warmup, repetitions, deadline_ns)
+ 
+     def artifact(self, stage, ref):
+         if (type(ref) is not dict or set(ref) != {"id", "sha256", "uri"}
+@@ -125,16 +125,20 @@
+ class Batch:
+     """An internal one-use reservation, not an externally supplied capability."""
+ 
+-    def __init__(self, fd, start, stage, ids, warmup, repetitions, deadline):
+-        self.fd, self.start, self.stage = fd, start, stage
++    def __init__(self, owner, start, stage, ids, warmup, repetitions, deadline):
++        self.owner = owner
++        self.fd, self.start, self.stage = owner.fd, start, stage
+         self.ids, self.warmup, self.repetitions = ids, warmup, repetitions
+         self.deadline, self.claimed = deadline, False
+ 
+     @contextmanager
+-    def inherited(self):
++    def inherited(self, deadline_ns=None):
+         if self.claimed:
+             raise AgentRejected("E_HIA_EVALUATION_PROGRESS", "batch reservation cannot be reused", retry_action="stop")
+         self.claimed = True
++        if deadline_ns is not None:
++            self.deadline = min(self.deadline, _uint(deadline_ns, MAX_NS))
++        self.owner._record(["HIAE1_cap", self.start, self.stage, self.deadline])
+         descriptor = os.dup(self.fd)
+         primary = None
+         try:
+@@ -157,11 +161,11 @@
+ 
+ 
+ @contextmanager
+-def inherited_progress(reservation):
++def inherited_progress(reservation, deadline_ns=None):
+     if reservation is None:
+         yield None
+     elif type(reservation) is Batch:
+-        with reservation.inherited() as value:
++        with reservation.inherited(deadline_ns) as value:
+             yield value
+     else:
+         raise AgentRejected("E_HIA_EVALUATION_PROGRESS", "internal batch reservation required", retry_action="stop")
+@@ -205,6 +209,10 @@
+             raise TimeoutError("original entry deadline expired")
+         self.pending = (case, iteration)
+         _write(self.fd, _entry_raw(self.start + 2 * ordinal, self.stage, 3, self.ids[case], iteration))
++        # Progress I/O also consumes this cap. The retained intent remains
++        # unresolved if no time remains to enter after writing it.
++        if time.monotonic_ns() >= self.deadline:
++            raise TimeoutError("original entry deadline expired after intent write")
+ 
+     def returned(self):
+         if self.pending is None:

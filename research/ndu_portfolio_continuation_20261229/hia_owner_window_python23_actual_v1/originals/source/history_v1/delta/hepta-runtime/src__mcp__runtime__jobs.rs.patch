@@ -1,0 +1,13 @@
+--- a/src/mcp/runtime/jobs.rs
++++ b/src/mcp/runtime/jobs.rs
+@@ -3039,9 +3039,9 @@
+     # This runs on the execution host in the original supervisor, before
+     # Popen. It does not move the ordinary owner timer below, or grant time.
+     name = "HEPTA_HIA_EVALUATION_DEADLINE_V1"
+-    env.pop(name, None)
+     if "--hia-evaluate-window-v1" not in req.get("args", []):
+         return
++    env.pop(name, None)
+     if selected_deadline is not None or req.get("platform", "linux") != "linux":
+         raise ValueError("evaluation window v1 does not replace a selected Worker owner")
+     clock = time.get_clock_info("monotonic")
