@@ -138,7 +138,10 @@ impl OllamaClient {
             .await
             .map_err(io::Error::other)?;
         if !resp.status().is_success() {
-            return Ok(Vec::new());
+            return Err(io::Error::other(format!(
+                "Failed to fetch models: {}",
+                resp.status()
+            )));
         }
         let val = resp.json::<JsonValue>().await.map_err(io::Error::other)?;
         let names = val
@@ -625,3 +628,7 @@ mod tests {
         assert_eq!(OLLAMA_CONNECTION_ERROR, err.to_string());
     }
 }
+
+#[cfg(test)]
+#[path = "model_inventory_tests.rs"]
+mod model_inventory_tests;
