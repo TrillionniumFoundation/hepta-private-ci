@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.gamma-history-control.ordinary-binding.v1",
+  "status": "FROZEN_SOURCE_PLAN_NOT_RUN",
+  "mode": "FILE_MAIN",
+  "file": "tests/test_gamma_history_control.py",
+  "class": "GammaHistoryTests",
+  "method_count": 6,
+  "methods": [
+    "test_complete_history_control_and_independent_reference",
+    "test_frozen_weights_and_canonical_path_rejections",
+    "test_invalid_work_never_calls_snapshot",
+    "test_local_return_survives_atomic_late_deadline",
+    "test_reference_rejects_unknown_policy_before_count_terms",
+    "test_zero_budget_and_persistent_deadline"
+  ],
+  "expected_unittest_marker": "Ran 6 tests",
+  "import_roots": [
+    "science_repo",
+    "tests"
+  ],
+  "environment_variables": {
+    "GAMMA_HISTORY_ORDINARY_OUT": "fresh existing canonical empty output directory; Runtime binds actual absolute path"
+  },
+  "required_source_files": "all 35 active source/test/weights files in SOURCE_FREEZE; inherited eleven are byte-exact",
+  "source_run_order": "Original full candidate -> all original candidate files + seal -> independent reference -> reference originals + seal -> read-only relations. Other ordinary methods are bounded input/retention checks.",
+  "clocks": {
+    "candidate_per_complete_call_seconds": 300,
+    "reference_per_complete_call_seconds": 300,
+    "reader_seconds": 60,
+    "ordinary_process_phase_seconds": 720,
+    "cleanup_seconds": 30,
+    "outer_seconds": 780,
+    "cooperative_and_outer_deadlines_both_required": true,
+    "cannot_claim_guaranteed_completion": true
+  },
+  "resources": {
+    "one_process": true,
+    "isolated_numeric_thread": true,
+    "cpu_cores_upper": 1,
+    "cpu_time_limit_seconds": 0,
+    "address_space_limit_bytes": 2147483648,
+    "cpu_zero_meaning": "No separate CPU-time timer; finite wall deadlines still apply. It is not zero CPU cost.",
+    "ordinary_files_max": 19,
+    "ordinary_total_bytes_max": 134217728,
+    "single_file_max": 33554432,
+    "source_input_bytes_cap": 4194304,
+    "source_expanded_bytes_cap": 8388608
+  },
+  "planned_counts": {
+    "candidate_public": 7,
+    "candidate_complete_numeric": 1,
+    "candidate_admission_refusals": 6,
+    "reference_public": 2,
+    "reference_complete_numeric": 1,
+    "reference_pre_count_refusal": 1,
+    "synthetic_capture_boundary": 1,
+    "original_Gamma_states": 91,
+    "candidate_backups": 182,
+    "reference_backups": 218,
+    "old_optimize": 0,
+    "training": 0,
+    "provider_inside_science": 0
+  },
+  "semantic_assertions": [
+    "Every 91*100 original retained coefficient encloses its independent exact value.",
+    "Full evidence, D/C and conditioned tail survive every complete history.",
+    "All 182 Q enclosures and all 36 observation-policy lower relations are checked.",
+    "Same sensor/outcome first-duration continuation invariant; rhs fee difference, not equal nonlinear Q difference.",
+    "Unadmitted foreign or oversized-map Work never has snapshot invoked.",
+    "Synthetic local-return/late-deadline prefix, original exception/tb and Work snapshot are retained."
+  ],
+  "no_added_tests_or_retry": true,
+  "no_precision_or_cap_retry": true,
+  "normal_files": "OUTPUT_LIMITS_V1.json",
+  "platform_binding_pending": [
+    "Actual Python/NumPy package/binary identities and imported original source paths",
+    "Concrete supervisor/module identities, source pre/post versions, exact input words",
+    "Enforced ordinary/cleanup/outer deadlines, output byte/file caps, actual exit and complete receipt"
+  ],
+  "acceptance": "Only ROOT independent source acceptance plus Runtime concrete RUN can authorize one actual invocation; this metadata is not such an authorization.",
+  "author_executions": {
+    "AST": 0,
+    "import": 0,
+    "model": 0,
+    "candidate": 0,
+    "reference": 0,
+    "tests": 0,
+    "provider": 0,
+    "refs": 0
+  },
+  "unittest_failure_semantics": {
+    "failfast": false,
+    "complete_candidate_unexpected_failure": "The complete method exits before reference import; later ordinary input/retention methods still run. The reference-input method refuses before import when the candidate seal is absent.",
+    "complete_reference_unexpected_failure": "No reader or repeated full reference. Later ordinary guards still run; the separately predeclared invalid-policy reference entry may run, but rejects before any count term/h/model call.",
+    "relation_failure_or_inconclusive": "The complete method fails; later bounded guards may run. No precision or cap retry.",
+    "outcome": "Only the authoritative six-method unittest outcome and full original receipts determine actual success; planned normal counts never fill failed branches."
+  }
+}
