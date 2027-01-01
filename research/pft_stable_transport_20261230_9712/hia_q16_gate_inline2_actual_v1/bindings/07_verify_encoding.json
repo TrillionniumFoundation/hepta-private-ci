@@ -1,0 +1,510 @@
+{
+  "schema": "pft.q16-inline2.binding-checkpoint.v1",
+  "status": "verify_encoding:VALIDATED",
+  "first_context_call_ms": 1798783679834,
+  "client_deadline_ms": 1798783979834,
+  "creation_attempted": 1,
+  "unique_mutation_attempted": 7,
+  "tool_calls_attempted": 20,
+  "tool_calls_returned": 20,
+  "steps": [
+    {
+      "step": "core_artifact",
+      "tool": "hia_artifact",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-core-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": "{\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":23},\"op\":\"const\",\"out\":[{\"name\":\"exponent_shift\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"exponent_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"exponent\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388607},\"op\":\"const\",\"out\":[{\"name\":\"fraction_mask\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"fraction_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"fraction\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388608},\"op\":\"const\",\"out\":[{\"name\":\"hidden_bit\",\"type\":\"u32\"}]},{\"args\":[\"fraction\",\"hidden_bit\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"significand\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":134},\"op\":\"const\",\"out\":[{\"name\":\"integer_exponent\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"needs_right\",\"type\":\"bool\"}]},{\"args\":[\"needs_right\",\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"minimum_exponent\",\"type\":\"u32\"}]},{\"args\":[\"integer_exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"right_distance\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":25},\"op\":\"const\",\"out\":[{\"name\":\"right_cap\",\"type\":\"u32\"}]},{\"args\":[\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"short_right\",\"type\":\"bool\"}]},{\"args\":[\"short_right\",\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_shift\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"quotient\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u32\"}]},{\"args\":[\"one\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"divisor\",\"type\":\"u32\"}]},{\"args\":[\"divisor\",\"one\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"remainder_mask\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"remainder_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"remainder\",\"type\":\"u32\"}]},{\"args\":[\"remainder\",\"remainder\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"twice_remainder\",\"type\":\"u32\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"above_half\",\"type\":\"bool\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"at_half\",\"type\":\"bool\"}]},{\"args\":[\"quotient\",\"one\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"quotient_low_bit\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"quotient_low_bit\",\"zero\"],\"attrs\":{},\"op\":\"compare.ne\",\"out\":[{\"name\":\"odd_quotient\",\"type\":\"bool\"}]},{\"args\":[\"at_half\",\"odd_quotient\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"odd_tie\",\"type\":\"bool\"}]},{\"args\":[\"above_half\",\"odd_tie\"],\"attrs\":{},\"op\":\"bool.or\",\"out\":[{\"name\":\"round_up\",\"type\":\"bool\"}]},{\"args\":[\"round_up\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"increment\",\"type\":\"u32\"}]},{\"args\":[\"quotient\",\"increment\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"rounded_quotient\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"left_shift\",\"type\":\"u32\"}]},{\"args\":[\"rounded_quotient\",\"left_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"rounded_magnitude\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"rounded_magnitude\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"q16_bounded_magnitude\",\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":2147483647},\"op\":\"const\",\"out\":[{\"name\":\"magnitude_mask\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"magnitude_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"magnitude\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1132462080},\"op\":\"const\",\"out\":[{\"name\":\"bound_word\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"bound_word\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"in_domain\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"magnitude\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bounded_magnitude\",\"type\":\"u32\"}]},{\"args\":[\"bounded_magnitude\"],\"attrs\":{\"function\":\"q16_bounded_magnitude\"},\"op\":\"call\",\"out\":[{\"name\":\"positive_q16\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":2147483648},\"op\":\"const\",\"out\":[{\"name\":\"sign_and_error\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"sign_and_error\"],\"attrs\":{},\"op\":\"compare.ge\",\"out\":[{\"name\":\"negative\",\"type\":\"bool\"}]},{\"args\":[\"zero\",\"positive_q16\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"negative_q16\",\"type\":\"u32\"}]},{\"args\":[\"negative\",\"negative_q16\",\"positive_q16\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"signed_q16\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"signed_q16\",\"sign_and_error\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"answer\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"answer\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"f32_q16_rne_bits\",\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"entry_one\",\"type\":\"usize\"}]},{\"args\":[\"entry_index\",\"entry_one\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"entry_pair\",\"type\":\"usize\"}]},{\"args\":[],\"attrs\":{\"value\":3},\"op\":\"const\",\"out\":[{\"name\":\"entry_three\",\"type\":\"usize\"}]},{\"args\":[\"entry_pair\",\"entry_three\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"entry_offset\",\"type\":\"usize\"}]},{\"args\":[\"entry_view\",\"entry_offset\"],\"attrs\":{},\"op\":\"buffer.load.u64.le\",\"out\":[{\"name\":\"entry_word\",\"type\":\"u64\"}]},{\"args\":[\"entry_index\",\"entry_one\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"entry_parity\",\"type\":\"usize\"}]},{\"args\":[],\"attrs\":{\"value\":5},\"op\":\"const\",\"out\":[{\"name\":\"entry_five\",\"type\":\"usize\"}]},{\"args\":[\"entry_parity\",\"entry_five\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"entry_shift_usize\",\"type\":\"usize\"}]},{\"args\":[\"entry_shift_usize\"],\"attrs\":{\"mode\":\"wrap\"},\"op\":\"int.cast\",\"out\":[{\"name\":\"entry_shift\",\"type\":\"u64\"}]},{\"args\":[\"entry_word\",\"entry_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"entry_selected\",\"type\":\"u64\"}]},{\"args\":[\"entry_selected\"],\"attrs\":{\"mode\":\"wrap\"},\"op\":\"int.cast\",\"out\":[{\"name\":\"entry_raw\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"entry_view\",\"type\":\"readbuf\"},{\"name\":\"entry_index\",\"type\":\"usize\"}],\"term\":{\"op\":\"ret\",\"values\":[\"entry_raw\"]}}],\"effects\":[\"read\",\"trap\"],\"entry\":\"entry\",\"name\":\"load_f32_word_le\",\"params\":[{\"name\":\"entry_view\",\"type\":\"readbuf\"},{\"name\":\"entry_index\",\"type\":\"usize\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[\"entry_query\"],\"attrs\":{},\"op\":\"buffer.len\",\"out\":[{\"name\":\"entry_length\",\"type\":\"usize\"}]},{\"args\":[],\"attrs\":{\"value\":512},\"op\":\"const\",\"out\":[{\"name\":\"entry_required\",\"type\":\"usize\"}]},{\"args\":[\"entry_length\",\"entry_required\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"entry_ok\",\"type\":\"bool\"}]}],\"params\":[{\"name\":\"entry_query\",\"type\":\"readbuf\"},{\"name\":\"entry_body\",\"type\":\"readbuf\"}],\"term\":{\"cond\":\"entry_ok\",\"else\":{\"args\":[],\"target\":\"invalid_query_empty\"},\"op\":\"branch\",\"then\":{\"args\":[\"entry_query\",\"entry_body\"],\"target\":\"body_size\"}}},{\"id\":\"body_size\",\"ops\":[{\"args\":[\"body_size_body\"],\"attrs\":{},\"op\":\"buffer.len\",\"out\":[{\"name\":\"body_size_length\",\"type\":\"usize\"}]},{\"args\":[],\"attrs\":{\"value\":12384},\"op\":\"const\",\"out\":[{\"name\":\"body_size_required\",\"type\":\"usize\"}]},{\"args\":[\"body_size_length\",\"body_size_required\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"body_size_ok\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"body_size_zero\",\"type\":\"usize\"}]}],\"params\":[{\"name\":\"body_size_query\",\"type\":\"readbuf\"},{\"name\":\"body_size_body\",\"type\":\"readbuf\"}],\"term\":{\"cond\":\"body_size_ok\",\"else\":{\"args\":[],\"target\":\"invalid_body\"},\"op\":\"branch\",\"then\":{\"args\":[\"body_size_query\",\"body_size_body\",\"body_size_zero\"],\"target\":\"body_header\"}}},{\"id\":\"body_header\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":1548},\"op\":\"const\",\"out\":[{\"name\":\"body_header_count\",\"type\":\"usize\"}]},{\"args\":[\"body_header_index\",\"body_header_count\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"body_header_more\",\"type\":\"bool\"}]}],\"params\":[{\"name\":\"body_header_query\",\"type\":\"readbuf\"},{\"name\":\"body_header_body\",\"type\":\"readbuf\"},{\"name\":\"body_header_index\",\"type\":\"usize\"}],\"term\":{\"cond\":\"body_header_more\",\"else\":{\"args\":[\"body_header_query\",\"body_header_body\"],\"target\":\"allocate\"},\"op\":\"branch\",\"then\":{\"args\":[\"body_header_query\",\"body_header_body\",\"body_header_index\"],\"target\":\"body_word\"}}},{\"id\":\"body_word\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":8},\"op\":\"const\",\"out\":[{\"name\":\"body_word_eight\",\"type\":\"usize\"}]},{\"args\":[\"body_word_index\",\"body_word_eight\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"body_word_offset\",\"type\":\"usize\"}]},{\"args\":[\"body_word_body\",\"body_word_offset\"],\"attrs\":{},\"op\":\"buffer.load.u64.le\",\"out\":[{\"name\":\"body_word_value\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":1536},\"op\":\"const\",\"out\":[{\"name\":\"body_word_centers\",\"type\":\"usize\"}]},{\"args\":[\"body_word_index\",\"body_word_centers\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"body_word_is_center\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":33554432},\"op\":\"const\",\"out\":[{\"name\":\"body_word_center_cap\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":30},\"op\":\"const\",\"out\":[{\"name\":\"body_word_radius_shift\",\"type\":\"u64\"}]},{\"args\":[\"body_word_center_cap\",\"body_word_radius_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"body_word_radius_cap\",\"type\":\"u64\"}]},{\"args\":[\"body_word_is_center\",\"body_word_center_cap\",\"body_word_radius_cap\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"body_word_cap\",\"type\":\"u64\"}]},{\"args\":[\"body_word_value\",\"body_word_cap\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"body_word_valid\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"body_word_one\",\"type\":\"usize\"}]},{\"args\":[\"body_word_index\",\"body_word_one\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"body_word_next\",\"type\":\"usize\"}]}],\"params\":[{\"name\":\"body_word_query\",\"type\":\"readbuf\"},{\"name\":\"body_word_body\",\"type\":\"readbuf\"},{\"name\":\"body_word_index\",\"type\":\"usize\"}],\"term\":{\"cond\":\"body_word_valid\",\"else\":{\"args\":[],\"target\":\"invalid_body\"},\"op\":\"branch\",\"then\":{\"args\":[\"body_word_query\",\"body_word_body\",\"body_word_next\"],\"target\":\"body_header\"}}},{\"id\":\"allocate\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":1024},\"op\":\"const\",\"out\":[{\"name\":\"allocate_size\",\"type\":\"usize\"}]},{\"args\":[\"allocate_size\"],\"attrs\":{},\"op\":\"buffer.try_new\",\"out\":[{\"name\":\"allocate_owner\",\"type\":\"buffer\"},{\"name\":\"allocate_ok\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"allocate_zero\",\"type\":\"usize\"}]}],\"params\":[{\"name\":\"allocate_query\",\"type\":\"readbuf\"},{\"name\":\"allocate_body\",\"type\":\"readbuf\"}],\"term\":{\"cond\":\"allocate_ok\",\"else\":{\"args\":[\"allocate_owner\"],\"target\":\"allocation_failed\"},\"op\":\"branch\",\"then\":{\"args\":[\"allocate_query\",\"allocate_body\",\"allocate_owner\",\"allocate_zero\"],\"target\":\"quant_header\"}}},{\"id\":\"quant_header\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":128},\"op\":\"const\",\"out\":[{\"name\":\"quant_header_count\",\"type\":\"usize\"}]},{\"args\":[\"quant_header_index\",\"quant_header_count\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"quant_header_more\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"quant_header_zero\",\"type\":\"usize\"}]}],\"params\":[{\"name\":\"quant_header_query\",\"type\":\"readbuf\"},{\"name\":\"quant_header_body\",\"type\":\"readbuf\"},{\"name\":\"quant_header_owner\",\"type\":\"buffer\"},{\"name\":\"quant_header_index\",\"type\":\"usize\"}],\"term\":{\"cond\":\"quant_header_more\",\"else\":{\"args\":[\"quant_header_body\",\"quant_header_owner\",\"quant_header_zero\"],\"target\":\"center_header\"},\"op\":\"branch\",\"then\":{\"args\":[\"quant_header_query\",\"quant_header_body\",\"quant_header_owner\",\"quant_header_index\"],\"target\":\"quant_word\"}}},{\"id\":\"quant_word\",\"ops\":[{\"args\":[\"quant_word_query\",\"quant_word_index\"],\"attrs\":{\"function\":\"load_f32_word_le\"},\"op\":\"call\",\"out\":[{\"name\":\"quant_word_raw\",\"type\":\"u32\"}]},{\"args\":[\"quant_word_raw\"],\"attrs\":{\"function\":\"f32_q16_rne_bits\"},\"op\":\"call\",\"out\":[{\"name\":\"quant_word_signed_word\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":2147483648},\"op\":\"const\",\"out\":[{\"name\":\"quant_word_sentinel\",\"type\":\"u32\"}]},{\"args\":[\"quant_word_signed_word\",\"quant_word_sentinel\"],\"attrs\":{},\"op\":\"compare.ne\",\"out\":[{\"name\":\"quant_word_valid\",\"type\":\"bool\"}]}],\"params\":[{\"name\":\"quant_word_query\",\"type\":\"readbuf\"},{\"name\":\"quant_word_body\",\"type\":\"readbuf\"},{\"name\":\"quant_word_owner\",\"type\":\"buffer\"},{\"name\":\"quant_word_index\",\"type\":\"usize\"}],\"term\":{\"cond\":\"quant_word_valid\",\"else\":{\"args\":[\"quant_word_owner\"],\"target\":\"invalid_query_owned\"},\"op\":\"branch\",\"then\":{\"args\":[\"quant_word_query\",\"quant_word_body\",\"quant_word_owner\",\"quant_word_index\",\"quant_word_signed_word\"],\"target\":\"quant_store\"}}},{\"id\":\"quant_store\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":16777216},\"op\":\"const\",\"out\":[{\"name\":\"quant_store_bias\",\"type\":\"u32\"}]},{\"args\":[\"quant_store_signed_word\",\"quant_store_bias\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"quant_store_biased32\",\"type\":\"u32\"}]},{\"args\":[\"quant_store_biased32\"],\"attrs\":{\"mode\":\"checked\"},\"op\":\"int.cast\",\"out\":[{\"name\":\"quant_store_biased64\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":8},\"op\":\"const\",\"out\":[{\"name\":\"quant_store_eight\",\"type\":\"usize\"}]},{\"args\":[\"quant_store_index\",\"quant_store_eight\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"quant_store_offset\",\"type\":\"usize\"}]},{\"args\":[\"quant_store_owner\"],\"attrs\":{},\"op\":\"borrow.mut\",\"out\":[{\"name\":\"quant_store_view\",\"type\":\"mutbuf\"}]},{\"args\":[\"quant_store_view\",\"quant_store_offset\",\"quant_store_biased64\"],\"attrs\":{},\"op\":\"buffer.store.u64.le\",\"out\":[]},{\"args\":[\"quant_store_view\"],\"attrs\":{},\"op\":\"loan.end\",\"out\":[]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"quant_store_one\",\"type\":\"usize\"}]},{\"args\":[\"quant_store_index\",\"quant_store_one\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"quant_store_next\",\"type\":\"usize\"}]}],\"params\":[{\"name\":\"quant_store_query\",\"type\":\"readbuf\"},{\"name\":\"quant_store_body\",\"type\":\"readbuf\"},{\"name\":\"quant_store_owner\",\"type\":\"buffer\"},{\"name\":\"quant_store_index\",\"type\":\"usize\"},{\"name\":\"quant_store_signed_word\",\"type\":\"u32\"}],\"term\":{\"args\":[\"quant_store_query\",\"quant_store_body\",\"quant_store_owner\",\"quant_store_next\"],\"op\":\"jump\",\"target\":\"quant_header\"}},{\"id\":\"center_header\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":12},\"op\":\"const\",\"out\":[{\"name\":\"center_header_count\",\"type\":\"usize\"}]},{\"args\":[\"center_header_center\",\"center_header_count\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"center_header_more\",\"type\":\"bool\"}]}],\"params\":[{\"name\":\"center_header_body\",\"type\":\"readbuf\"},{\"name\":\"center_header_owner\",\"type\":\"buffer\"},{\"name\":\"center_header_center\",\"type\":\"usize\"}],\"term\":{\"cond\":\"center_header_more\",\"else\":{\"args\":[\"center_header_owner\"],\"target\":\"miss\"},\"op\":\"branch\",\"then\":{\"args\":[\"center_header_body\",\"center_header_owner\",\"center_header_center\"],\"target\":\"start_ball\"}}},{\"id\":\"start_ball\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":12288},\"op\":\"const\",\"out\":[{\"name\":\"start_ball_radius_base\",\"type\":\"usize\"}]},{\"args\":[],\"attrs\":{\"value\":8},\"op\":\"const\",\"out\":[{\"name\":\"start_ball_eight\",\"type\":\"usize\"}]},{\"args\":[\"start_ball_center\",\"start_ball_eight\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"start_ball_relative\",\"type\":\"usize\"}]},{\"args\":[\"start_ball_radius_base\",\"start_ball_relative\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"start_ball_offset\",\"type\":\"usize\"}]},{\"args\":[\"start_ball_body\",\"start_ball_offset\"],\"attrs\":{},\"op\":\"buffer.load.u64.le\",\"out\":[{\"name\":\"start_ball_radius\",\"type\":\"u64\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"start_ball_zero\",\"type\":\"usize\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"start_ball_sum_zero\",\"type\":\"u64\"}]}],\"params\":[{\"name\":\"start_ball_body\",\"type\":\"readbuf\"},{\"name\":\"start_ball_owner\",\"type\":\"buffer\"},{\"name\":\"start_ball_center\",\"type\":\"usize\"}],\"term\":{\"args\":[\"start_ball_body\",\"start_ball_owner\",\"start_ball_center\",\"start_ball_zero\",\"start_ball_sum_zero\",\"start_ball_radius\"],\"op\":\"jump\",\"target\":\"distance_header\"}},{\"id\":\"distance_header\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":128},\"op\":\"const\",\"out\":[{\"name\":\"distance_header_count\",\"type\":\"usize\"}]},{\"args\":[\"distance_header_index\",\"distance_header_count\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"distance_header_more\",\"type\":\"bool\"}]}],\"params\":[{\"name\":\"distance_header_body\",\"type\":\"readbuf\"},{\"name\":\"distance_header_owner\",\"type\":\"buffer\"},{\"name\":\"distance_header_center\",\"type\":\"usize\"},{\"name\":\"distance_header_index\",\"type\":\"usize\"},{\"name\":\"distance_header_sum\",\"type\":\"u64\"},{\"name\":\"distance_header_radius\",\"type\":\"u64\"}],\"term\":{\"cond\":\"distance_header_more\",\"else\":{\"args\":[\"distance_header_owner\"],\"target\":\"hit\"},\"op\":\"branch\",\"then\":{\"args\":[\"distance_header_body\",\"distance_header_owner\",\"distance_header_center\",\"distance_header_index\",\"distance_header_sum\",\"distance_header_radius\"],\"target\":\"distance_word\"}}},{\"id\":\"distance_word\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":8},\"op\":\"const\",\"out\":[{\"name\":\"distance_word_eight\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_index\",\"distance_word_eight\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"distance_word_query_offset\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_owner\"],\"attrs\":{},\"op\":\"borrow.read\",\"out\":[{\"name\":\"distance_word_view\",\"type\":\"readbuf\"}]},{\"args\":[\"distance_word_view\",\"distance_word_query_offset\"],\"attrs\":{},\"op\":\"buffer.load.u64.le\",\"out\":[{\"name\":\"distance_word_query_value\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_view\"],\"attrs\":{},\"op\":\"loan.end\",\"out\":[]},{\"args\":[],\"attrs\":{\"value\":128},\"op\":\"const\",\"out\":[{\"name\":\"distance_word_width\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_center\",\"distance_word_width\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"distance_word_row_start\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_row_start\",\"distance_word_index\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"distance_word_element\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_element\",\"distance_word_eight\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"distance_word_body_offset\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_body\",\"distance_word_body_offset\"],\"attrs\":{},\"op\":\"buffer.load.u64.le\",\"out\":[{\"name\":\"distance_word_center_value\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_query_value\",\"distance_word_center_value\"],\"attrs\":{},\"op\":\"compare.ge\",\"out\":[{\"name\":\"distance_word_query_ge\",\"type\":\"bool\"}]},{\"args\":[\"distance_word_query_ge\",\"distance_word_query_value\",\"distance_word_center_value\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"distance_word_high\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_query_ge\",\"distance_word_center_value\",\"distance_word_query_value\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"distance_word_low\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_high\",\"distance_word_low\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"distance_word_difference\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_difference\",\"distance_word_difference\"],\"attrs\":{},\"op\":\"int.mul.wrap\",\"out\":[{\"name\":\"distance_word_square\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_sum\",\"distance_word_square\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"distance_word_new_sum\",\"type\":\"u64\"}]},{\"args\":[\"distance_word_new_sum\",\"distance_word_radius\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"distance_word_outside\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"distance_word_one\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_index\",\"distance_word_one\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"distance_word_next_index\",\"type\":\"usize\"}]},{\"args\":[\"distance_word_center\",\"distance_word_one\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"distance_word_next_center\",\"type\":\"usize\"}]}],\"params\":[{\"name\":\"distance_word_body\",\"type\":\"readbuf\"},{\"name\":\"distance_word_owner\",\"type\":\"buffer\"},{\"name\":\"distance_word_center\",\"type\":\"usize\"},{\"name\":\"distance_word_index\",\"type\":\"usize\"},{\"name\":\"distance_word_sum\",\"type\":\"u64\"},{\"name\":\"distance_word_radius\",\"type\":\"u64\"}],\"term\":{\"cond\":\"distance_word_outside\",\"else\":{\"args\":[\"distance_word_body\",\"distance_word_owner\",\"distance_word_center\",\"distance_word_next_index\",\"distance_word_new_sum\",\"distance_word_radius\"],\"target\":\"distance_header\"},\"op\":\"branch\",\"then\":{\"args\":[\"distance_word_body\",\"distance_word_owner\",\"distance_word_next_center\"],\"target\":\"center_header\"}}},{\"id\":\"hit\",\"ops\":[{\"args\":[\"hit_owner\"],\"attrs\":{},\"op\":\"owner.drop\",\"out\":[]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"hit_result\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"hit_owner\",\"type\":\"buffer\"}],\"term\":{\"op\":\"ret\",\"values\":[\"hit_result\"]}},{\"id\":\"miss\",\"ops\":[{\"args\":[\"miss_owner\"],\"attrs\":{},\"op\":\"owner.drop\",\"out\":[]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"miss_result\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"miss_owner\",\"type\":\"buffer\"}],\"term\":{\"op\":\"ret\",\"values\":[\"miss_result\"]}},{\"id\":\"invalid_query_owned\",\"ops\":[{\"args\":[\"invalid_query_owned_owner\"],\"attrs\":{},\"op\":\"owner.drop\",\"out\":[]},{\"args\":[],\"attrs\":{\"value\":2},\"op\":\"const\",\"out\":[{\"name\":\"invalid_query_owned_result\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"invalid_query_owned_owner\",\"type\":\"buffer\"}],\"term\":{\"op\":\"ret\",\"values\":[\"invalid_query_owned_result\"]}},{\"id\":\"invalid_query_empty\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":2},\"op\":\"const\",\"out\":[{\"name\":\"invalid_query_empty_result\",\"type\":\"u32\"}]}],\"params\":[],\"term\":{\"op\":\"ret\",\"values\":[\"invalid_query_empty_result\"]}},{\"id\":\"invalid_body\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":3},\"op\":\"const\",\"out\":[{\"name\":\"invalid_body_result\",\"type\":\"u32\"}]}],\"params\":[],\"term\":{\"op\":\"ret\",\"values\":[\"invalid_body_result\"]}},{\"id\":\"allocation_failed\",\"ops\":[{\"args\":[\"allocation_failed_owner\"],\"attrs\":{},\"op\":\"owner.drop\",\"out\":[]},{\"args\":[],\"attrs\":{\"value\":4},\"op\":\"const\",\"out\":[{\"name\":\"allocation_failed_result\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"allocation_failed_owner\",\"type\":\"buffer\"}],\"term\":{\"op\":\"ret\",\"values\":[\"allocation_failed_result\"]}}],\"effects\":[\"alloc\",\"read\",\"write\",\"trap\"],\"entry\":\"entry\",\"name\":\"q16_distance_gate12x128\",\"params\":[{\"name\":\"entry_query\",\"type\":\"readbuf\"},{\"name\":\"entry_body\",\"type\":\"readbuf\"}],\"returns\":[\"u32\"]}],\"module\":\"pft971240_q16_distance_gate12x128_v1\",\"schema\":\"hepta.hia.program.v9\"}\n"
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "step": "workload_artifact",
+      "tool": "hia_artifact",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-workload-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": "{\"schema\":\"hepta.hia.agent.workload.v2\",\"foreign_buffer_exports\":[{\"function\":\"q16_distance_gate12x128\",\"max_buffer_bytes\":12384}],\"cases\":[{\"function\":\"q16_distance_gate12x128\",\"arguments\":[{\"bytes_hex\":\"000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3\"},{\"bytes_hex\":\"000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000000000000000800000000000000080000000000000008000\"}],\"expected\":{\"status\":\"returned\",\"values\":[1],\"buffers\":[{\"argument\":0,\"kind\":\"readbuf\",\"byte_length\":512,\"sha256\":\"b471e551043a9c4959eca89b49b971986858cdfa2a812be99433fa88be4c79b1\"},{\"argument\":1,\"kind\":\"readbuf\",\"byte_length\":12384,\"sha256\":\"4d2dff439dd0955ab827a65754e66321191bc652dda40fc1a3de751d50129a45\"}]}},{\"function\":\"q16_distance_gate12x128\",\"arguments\":[{\"bytes_hex\":\"000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3000000c3\"},{\"bytes_hex\":\"000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000000080010000000000008001000000000000800100000000ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00ffffffffffff7f00\"}],\"expected\":{\"status\":\"returned\",\"values\":[0],\"buffers\":[{\"argument\":0,\"kind\":\"readbuf\",\"byte_length\":512,\"sha256\":\"b471e551043a9c4959eca89b49b971986858cdfa2a812be99433fa88be4c79b1\"},{\"argument\":1,\"kind\":\"readbuf\",\"byte_length\":12384,\"sha256\":\"2759d1296a34612038b6da70ee2578c09befc57b8adffd957ebe44e0133b96a4\"}]}}],\"warmup_iterations\":0,\"repetitions\":1}\n"
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "step": "context",
+      "tool": "hia_context",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-context",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+        },
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+        },
+        "baseline_program": {
+          "id": "a-a5927921dd94471eb895447c87b13cf3",
+          "sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+          "uri": "hia://artifacts/1ce653166c8e4bd083d5b2fe14a485c0"
+        },
+        "workload": {
+          "id": "a-1323e7259d6644f68a483e11172e3297",
+          "sha256": "ea01d9652495fda0342b2aad82ac799e95573f79aaf61997e29ee9429ac744dc",
+          "uri": "hia://artifacts/c6f0db70d91e4789bf16c941ce8c56c2"
+        },
+        "objective": {
+          "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+          "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+          "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+        },
+        "budget": {
+          "max_candidates": 1,
+          "max_model_tokens": 0,
+          "max_total_wall_ms": 300000,
+          "max_native_wall_ms": 10000,
+          "max_memory_bytes": "268435456",
+          "cost_policy": {
+            "id": "a-e5c1da9592b043f0beebf2ce00357920",
+            "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+            "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+          }
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "step": "candidate",
+      "tool": "hia_candidate",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-candidate",
+        "context": {
+          "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+          "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+        },
+        "change": {
+          "kind": "import",
+          "format": "core-json",
+          "source": {
+            "id": "a-a5927921dd94471eb895447c87b13cf3",
+            "sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+            "uri": "hia://artifacts/1ce653166c8e4bd083d5b2fe14a485c0"
+          }
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "step": "verify_core",
+      "tool": "hia_verify",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-verify-core",
+        "context": {
+          "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+          "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+        },
+        "candidate": {
+          "id": "a-89492c1824794846b44cdde41b054502",
+          "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+          "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "step": "emit",
+      "tool": "hia_emit",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-emit",
+        "context": {
+          "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+          "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+        },
+        "candidate": {
+          "id": "a-89492c1824794846b44cdde41b054502",
+          "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+          "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+        },
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+        },
+        "output_kind": "shared",
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+          }
+        },
+        "verification_receipts": [
+          {
+            "id": "a-3f5b2d95d3a94cfbbf126c74b52db1c7",
+            "sha256": "d143baba862754ad9c01084f007fdeabb83a1f6ee98376e664cd67fa5b2064c4",
+            "uri": "hia://artifacts/49cf57f30b3846baa94f4637f51301f0"
+          }
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "step": "verify_encoding",
+      "tool": "hia_verify",
+      "attempted": true,
+      "validated": true,
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-gate-inline2-v1-verify-encoding",
+        "context": {
+          "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+          "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+        },
+        "candidate": {
+          "id": "a-89492c1824794846b44cdde41b054502",
+          "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+          "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": {
+            "id": "hia-backend-v1",
+            "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+          },
+          "native_artifact": {
+            "id": "a-2e4e15f77f1d4265bfa80468ed954655",
+            "sha256": "1a9706de94e4cff87d61a9d3041d68c7acbd25ea744a8d174476017e7a696556",
+            "uri": "hia://artifacts/1fa5cbfc73c74cc6b8422dc7852b163b"
+          },
+          "build_receipt": {
+            "id": "a-4fdad85e4e7b40a99ec967b604189ffd",
+            "sha256": "931e3d14a18008e0750bcc7f4f13848c4c4dd1ac7623e4e92e4671a699c9f068",
+            "uri": "hia://artifacts/956ff0d387aa40de83d9858f66b5cfe3"
+          }
+        },
+        "claims": [
+          "encoding_check"
+        ]
+      },
+      "status": "completed"
+    }
+  ],
+  "issued_refs": [
+    {
+      "path": "steps/core_artifact/result/artifact",
+      "id": "a-a5927921dd94471eb895447c87b13cf3",
+      "sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+      "uri": "hia://artifacts/1ce653166c8e4bd083d5b2fe14a485c0"
+    },
+    {
+      "path": "steps/workload_artifact/result/artifact",
+      "id": "a-1323e7259d6644f68a483e11172e3297",
+      "sha256": "ea01d9652495fda0342b2aad82ac799e95573f79aaf61997e29ee9429ac744dc",
+      "uri": "hia://artifacts/c6f0db70d91e4789bf16c941ce8c56c2"
+    },
+    {
+      "path": "steps/context/result/compiler_profile",
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    {
+      "path": "steps/context/result/context",
+      "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+      "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+    },
+    {
+      "path": "steps/context/result/manifest",
+      "id": "a-b4b88767598e451abb60c27cd6df8de5",
+      "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf",
+      "uri": "hia://artifacts/3355c8170ba0476cbc6188862257c511"
+    },
+    {
+      "path": "steps/context/result/target_profile",
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    {
+      "path": "steps/candidate/result/candidate",
+      "id": "a-89492c1824794846b44cdde41b054502",
+      "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+      "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+    },
+    {
+      "path": "steps/candidate/result/diagnostics",
+      "id": "a-8007f2224bbc49e7b8b7a4f338f2a179",
+      "sha256": "7100091fa208e787fc5ad3e0a451ebf434209eef44234963f42bd88c6906848f",
+      "uri": "hia://artifacts/891fa9f780394dc68b23a40db181366e"
+    },
+    {
+      "path": "steps/verify_core/result/candidate",
+      "id": "a-89492c1824794846b44cdde41b054502",
+      "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+      "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/assumptions_artifact",
+      "id": "a-4b9369a2e1174d7188cefcafe2d26334",
+      "sha256": "13f1d5b60d07411c34867db02f7fcec6729d1c864321081f7182dbae56a15f22",
+      "uri": "hia://artifacts/bf6a671859604fbba35ba3fac214eb86"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/evidence_artifact",
+      "id": "a-6b327728f8d246b4a6708fe81815cf1f",
+      "sha256": "c42466c8105e3fbeeff955efc9c443aaabf50d9e3015ad5a0534799363852060",
+      "uri": "hia://artifacts/a90126f1b7314ccf84b2f91b9a3e1b0e"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/profile",
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/subject/candidate",
+      "id": "a-89492c1824794846b44cdde41b054502",
+      "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+      "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/subject/context",
+      "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+      "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/subject/target_profile",
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    {
+      "path": "steps/verify_core/result/checks/0/validator",
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    {
+      "path": "steps/verify_core/result/verification_receipt",
+      "id": "a-3f5b2d95d3a94cfbbf126c74b52db1c7",
+      "sha256": "d143baba862754ad9c01084f007fdeabb83a1f6ee98376e664cd67fa5b2064c4",
+      "uri": "hia://artifacts/49cf57f30b3846baa94f4637f51301f0"
+    },
+    {
+      "path": "steps/emit/result/backend_profile",
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    {
+      "path": "steps/emit/result/build_receipt",
+      "id": "a-4fdad85e4e7b40a99ec967b604189ffd",
+      "sha256": "931e3d14a18008e0750bcc7f4f13848c4c4dd1ac7623e4e92e4671a699c9f068",
+      "uri": "hia://artifacts/956ff0d387aa40de83d9858f66b5cfe3"
+    },
+    {
+      "path": "steps/emit/result/candidate",
+      "id": "a-89492c1824794846b44cdde41b054502",
+      "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+      "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+    },
+    {
+      "path": "steps/emit/result/native_artifact",
+      "id": "a-2e4e15f77f1d4265bfa80468ed954655",
+      "sha256": "1a9706de94e4cff87d61a9d3041d68c7acbd25ea744a8d174476017e7a696556",
+      "uri": "hia://artifacts/1fa5cbfc73c74cc6b8422dc7852b163b"
+    },
+    {
+      "path": "steps/emit/result/target_profile",
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    {
+      "path": "steps/verify_encoding/result/candidate",
+      "id": "a-89492c1824794846b44cdde41b054502",
+      "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+      "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/assumptions_artifact",
+      "id": "a-4e714803dec348f3b3da8c1625a3fe3d",
+      "sha256": "388ba60275d0fca4d3484aa425c830cad67876daaf1cd3b267c2893038036772",
+      "uri": "hia://artifacts/c779bcd1b4374d95a081a0141e516ca7"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/evidence_artifact",
+      "id": "a-089a23f12ec84c698402de36bef1a708",
+      "sha256": "4777cdc12b6f48faa67373595a12a507edc826880ec5fab6b24a352857480643",
+      "uri": "hia://artifacts/173b1767b82c454eb14cdd999dcdc214"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/profile",
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/subject/backend_profile",
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/subject/build_receipt",
+      "id": "a-4fdad85e4e7b40a99ec967b604189ffd",
+      "sha256": "931e3d14a18008e0750bcc7f4f13848c4c4dd1ac7623e4e92e4671a699c9f068",
+      "uri": "hia://artifacts/956ff0d387aa40de83d9858f66b5cfe3"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/subject/candidate",
+      "id": "a-89492c1824794846b44cdde41b054502",
+      "sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+      "uri": "hia://artifacts/673bc4d9101e4baa8799701fe524836f"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/subject/context",
+      "id": "ctx-dd528d6013b84aefa0a1f7b5d9fdbac5",
+      "sha256": "4c6f36ef2f5712a0d3df40a7438835139eeecccfb8e34258decfd65e189166bf"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/subject/native_artifact",
+      "id": "a-2e4e15f77f1d4265bfa80468ed954655",
+      "sha256": "1a9706de94e4cff87d61a9d3041d68c7acbd25ea744a8d174476017e7a696556",
+      "uri": "hia://artifacts/1fa5cbfc73c74cc6b8422dc7852b163b"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/subject/target_profile",
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    {
+      "path": "steps/verify_encoding/result/checks/0/validator",
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    {
+      "path": "steps/verify_encoding/result/subject/backend_profile",
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    {
+      "path": "steps/verify_encoding/result/subject/build_receipt",
+      "id": "a-4fdad85e4e7b40a99ec967b604189ffd",
+      "sha256": "931e3d14a18008e0750bcc7f4f13848c4c4dd1ac7623e4e92e4671a699c9f068",
+      "uri": "hia://artifacts/956ff0d387aa40de83d9858f66b5cfe3"
+    },
+    {
+      "path": "steps/verify_encoding/result/subject/native_artifact",
+      "id": "a-2e4e15f77f1d4265bfa80468ed954655",
+      "sha256": "1a9706de94e4cff87d61a9d3041d68c7acbd25ea744a8d174476017e7a696556",
+      "uri": "hia://artifacts/1fa5cbfc73c74cc6b8422dc7852b163b"
+    },
+    {
+      "path": "steps/verify_encoding/result/verification_receipt",
+      "id": "a-5489fb1b84f14c4e9da107729d8ab2e6",
+      "sha256": "66a68c29076d4dcfbce83b8ccb469bdf11a6a4b7f0c1dc12287771673ff498f0",
+      "uri": "hia://artifacts/c6222d2db9be4312afe37a8d41f39b54"
+    }
+  ],
+  "original_operations": [
+    {
+      "host": "x230",
+      "job_id": "1a2cfdbc1bf-17916-512",
+      "report_artifact": null,
+      "request_sha256": "d0d13297258209898314f5ede1449165e934c1226f042809643d7ebbcb5101e5"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfdc3f3b-17916-51a",
+      "report_artifact": null,
+      "request_sha256": "d305d91c073cfb51929fcf19a53d3c43b8cc73fd7dec8259d2226f088b9a6c70"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfdcf0eb-17916-522",
+      "report_artifact": null,
+      "request_sha256": "0c6e1fb84d2e25c506de21ecd4dd4b4427a080a2ce7b75aa522f11d4886c7458"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfdd3ccc-17916-526",
+      "report_artifact": null,
+      "request_sha256": "9c6472cac24f0c55dab222dce145aafa14c3bfda4a019ad25001383b6445dfd3"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfdd5f57-17916-528",
+      "report_artifact": null,
+      "request_sha256": "c63be847f0e12126b2d07746e17603c36934956d1de631afd4477266a844b319"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfdd7a8c-17916-529",
+      "report_artifact": null,
+      "request_sha256": "0a9cb49e0a72b62818d7df084d41a3b45bb2e353f08e985f0be1c3ac3ec4869f"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfdda853-17916-52f",
+      "report_artifact": null,
+      "request_sha256": "08b50d0441352e5077ed6756e1acb22b465759001a4e80087ad85b07585294e8"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfddbe45-17916-531",
+      "report_artifact": null,
+      "request_sha256": "16e9200ddd41b03ccc9f7fe9255815c7e157b444858c2af85aa2c0fd4dd155d7"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfddd3cf-17916-533",
+      "report_artifact": null,
+      "request_sha256": "052ffbc35b1b75b8e5014da0eee0408e6e8d53ba51f15123f82cfdb78ed2f1bf"
+    },
+    {
+      "host": "x230",
+      "job_id": "1a2cfde65ad-17916-53c",
+      "report_artifact": null,
+      "request_sha256": "8adabd57efbf44c88da7bb3db15bf8b74daaa7a923b9864215e2fb8388f73e43"
+    }
+  ],
+  "error": null,
+  "state_digest_sha256": "6a52adab80fba8e1a6b31256d271ff830b32236527e0b4452ff5e99ac59682c1",
+  "complete_raw_state_private": true,
+  "global_ledger_included": false
+}

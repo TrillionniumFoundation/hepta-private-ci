@@ -1,10 +1,10 @@
-# 当前研究状态：真实Cell门控通过；追加几何已执行，连续场证明与HIA索引推进
+# 当前研究状态：原门控完整保全，HIA布尔门已执行，12份局部补丁与版本扩展推进
 
 ## 最新结论
 
 [Append-only几何的唯一实际资格](../append_only_cell_geometry_qualification_v1/actual_v1/ACTUAL_RESULTS_V1_ZH.md)完成24次API调用，10次正常返回、14次指定拒绝，321断言及139项Root后验核查通过。10592次主要操作；单科学子进程CPU0.048199秒、RSS21016KiB。全部是明示合成控制，0模型/旧query/生产CAS，不能升级为活动模型采纳。
 
-[原冻结Cell门控的真实完整模型实验](../cell_gated_native88_actual_v1/ACTUAL_RESULTS_V1_ZH.md)已完成并正常COLLECTED/释放资源：88/88前向、1136输入位置，六科学门全部通过，12目标单位margin、64完整父词表逐位保持、4条真实递归EOS及76字段父恢复。Root已存记录193项核查通过；原ZIP在ROG完整收取，Git全字节分块搬运仍单列推进。新12-Cell闭式候选和6528B精确因子编码也已完成构造，尚需其自己的native验证。
+[原冻结Cell门控的真实完整模型实验](../cell_gated_native88_actual_v1/ACTUAL_RESULTS_V1_ZH.md)已完成并正常COLLECTED/释放资源：88/88前向、1136输入位置，六科学门全部通过，12目标单位margin、64完整父词表逐位保持、4条真实递归EOS及76字段父恢复。Root已存记录193项核查通过；[原ZIP完整保全](../cell_gated_native88_actual_v1/BYTE_RETENTION_COMPLETION_V1_ZH.md)已完成：18991111B全文SHA一致，17成员和4个完整NPZ保存，三个连续原始段可重组。初次缓存丢失和第二次同版本读取共37982222B单列，0新科学或collect。二进制创建身份已核，不冒称独立Git二进制GET。新12-Cell闭式候选和6528B精确因子编码也已完成构造，尚需其自己的native验证。
 
 原冻结的HeptaRuntime Colab新64实验已完整完成并正常COLLECTED、释放资源。128/128真实前向、1792个输入位置全部验证，完整父参数恢复；科学终态completed_negative：严格三行分数保护0/64，argmax保持63/64，共同门0/64。原候选、文本、阈值及源码未变。每样本最大三行变化约0.632至10.996，明显超过1/5000。
 
@@ -141,4 +141,8 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 
 [新索引Core](../hia_indexed_cell_gate_prepared_v1/THEORY_AND_ABI_V1_ZH.md)返回0父、1..12具体Cell、13非法query父fallback、14非法body拒绝、15分配失败拒绝，已通过[完整独立静态审阅](../hia_indexed_cell_gate_static_peer_v1/STATIC_REVIEW_V1_ZH.md)。它有4函数/21块/137注册op，尚未获得新模块的VM/native通过，不能沿用旧布尔gate成功当作执行证据。
 
-[原未改布尔完整gate的两例inline资格](../hia_q16_gate_inline2_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)已完成正常8阶段链，服务原measurements中4VM+4native均返回预期[1]/[0]、buffer不变，完整retained与二进制保全仍在推进。它验证−128/+128与获准R=2^55边界，不是140条真实数据或全输入机器证明。140原数据的capture根路径仍未获得，不猜路径、不改profile。
+[原未改布尔完整gate的两例inline资格](../hia_q16_gate_inline2_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)已完成正常8阶段链，[完整实际与保全](../hia_q16_gate_inline2_actual_v1/RESULTS_REPORT_V1_ZH.md)中4VM+4native均返回预期[1]/[0]、buffer不变；冻结retained checker唯一执行62/62通过，14 artifacts完整取得，object9472B与ELF18120B、可逆Base64全文回读完成。Root另核已存记录和树身份85项。全局账本仅留私人Library，公开费用只含本context/精确request_id的10行。它验证−128/+128与获准R=2^55边界，不是140条真实数据或全输入机器证明。140原数据的capture根路径仍未获得，不猜路径、不改profile。
+
+## 原件交付增量
+
+本次追加原门控native88完整archive及HIA inline2实际39文件，完整树/已存输出/manifest的Root检查见[交付后验核对](../completion_receipt_review_v1/ROOT_POSTCHECK_V1.json)。原科学失败、旧过期context及早期进度快照保持原样；归档恢复、运行、分析和发表分别记录，不累计重叠wall。12patch自己的模型结果与索引Core的真实VM/native仍待其独立执行。

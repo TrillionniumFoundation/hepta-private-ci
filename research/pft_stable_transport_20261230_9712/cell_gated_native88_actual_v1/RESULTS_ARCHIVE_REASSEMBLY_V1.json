@@ -1,0 +1,31 @@
+{
+  "schema": "pft.original-zip.raw-parts.v1",
+  "archive_bytes": 18991111,
+  "archive_sha256": "ae711e51a158675db12dcdba3ff419f3e1fac007a0619bab95cb55702ad8b986",
+  "parts": [
+    {
+      "path": "zip_segments/RESULTS_ARCHIVE.zip.part00",
+      "offset": 0,
+      "bytes": 8388608,
+      "sha256": "184c640570e4e05fe279df901979a3cf2191cbdc7332939718e5b37eaafa21f5",
+      "git_blob": "7a1c4d36f8410a3f433afb388063871790cc1c1b"
+    },
+    {
+      "path": "zip_segments/RESULTS_ARCHIVE.zip.part01",
+      "offset": 8388608,
+      "bytes": 8388608,
+      "sha256": "145eff3aa6ac977361e5bccba7a6440ab386d218198425973a36209f840a17c4",
+      "git_blob": "b3e7c17c5f63ee0962dfa7bbc1411a4cc7eca68c"
+    },
+    {
+      "path": "zip_segments/RESULTS_ARCHIVE.zip.part02",
+      "offset": 16777216,
+      "bytes": 2213895,
+      "sha256": "dd2927ac4f47c17aab42e60421bb86713a37df281818dd485fa11fd06ec8c189",
+      "git_blob": "d53f7e1f7a3320598e2e7ad1efc72254bd23ec90"
+    }
+  ],
+  "instructions": "Concatenate the three raw binary part files in offset order, with no separators. The result is exactly the original RESULTS_ARCHIVE.zip.",
+  "single_zip_blob_created": false,
+  "all_parts_are_original_unmodified_bytes": true
+}

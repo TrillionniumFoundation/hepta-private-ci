@@ -1,0 +1,871 @@
+{
+  "schema": "pft.q16.gate-inline2.retained-checks.v1",
+  "status": "FIXED_INLINE2_FUNCTIONAL_OBSERVATIONS_VERIFIED",
+  "checks": [
+    {
+      "name": "chain_terminal",
+      "passed": true
+    },
+    {
+      "name": "pinned_request_and_workload",
+      "passed": true
+    },
+    {
+      "name": "fixed_workload",
+      "passed": true
+    },
+    {
+      "name": "core_verification_receipt:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "encoding_verification_receipt:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "core:receipt",
+      "passed": true
+    },
+    {
+      "name": "core_assumptions:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "core_evidence:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "core:assumptions",
+      "passed": true
+    },
+    {
+      "name": "core:evidence_binding",
+      "passed": true
+    },
+    {
+      "name": "core:canonical",
+      "passed": true
+    },
+    {
+      "name": "encoding:receipt",
+      "passed": true
+    },
+    {
+      "name": "encoding_assumptions:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "encoding_evidence:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "encoding:assumptions",
+      "passed": true
+    },
+    {
+      "name": "encoding:evidence_binding",
+      "passed": true
+    },
+    {
+      "name": "encoding:complete_native_rederivation",
+      "passed": true
+    },
+    {
+      "name": "build_receipt:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "both_build_object_identities",
+      "passed": true
+    },
+    {
+      "name": "evaluation_receipt:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "measurements:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "full_cost_ledger:whole_sha",
+      "passed": true
+    },
+    {
+      "name": "evaluation:bindings",
+      "passed": true
+    },
+    {
+      "name": "measurements:bindings",
+      "passed": true
+    },
+    {
+      "name": "combined_rows",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference_terminal",
+      "passed": true
+    },
+    {
+      "name": "baseline:native_terminal",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:counts",
+      "passed": true
+    },
+    {
+      "name": "baseline:VM_only",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:0",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:combined:0",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:owned_cleanup:0",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:1",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:combined:1",
+      "passed": true
+    },
+    {
+      "name": "baseline:reference:owned_cleanup:1",
+      "passed": true
+    },
+    {
+      "name": "baseline:native:counts",
+      "passed": true
+    },
+    {
+      "name": "baseline:measured_calls",
+      "passed": true
+    },
+    {
+      "name": "baseline:native:0",
+      "passed": true
+    },
+    {
+      "name": "baseline:native:combined:0",
+      "passed": true
+    },
+    {
+      "name": "baseline:native:1",
+      "passed": true
+    },
+    {
+      "name": "baseline:native:combined:1",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference_terminal",
+      "passed": true
+    },
+    {
+      "name": "candidate:native_terminal",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:counts",
+      "passed": true
+    },
+    {
+      "name": "candidate:VM_only",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:0",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:combined:0",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:owned_cleanup:0",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:1",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:combined:1",
+      "passed": true
+    },
+    {
+      "name": "candidate:reference:owned_cleanup:1",
+      "passed": true
+    },
+    {
+      "name": "candidate:native:counts",
+      "passed": true
+    },
+    {
+      "name": "candidate:measured_calls",
+      "passed": true
+    },
+    {
+      "name": "candidate:native:0",
+      "passed": true
+    },
+    {
+      "name": "candidate:native:combined:0",
+      "passed": true
+    },
+    {
+      "name": "candidate:native:1",
+      "passed": true
+    },
+    {
+      "name": "candidate:native:combined:1",
+      "passed": true
+    },
+    {
+      "name": "input:0",
+      "passed": true
+    },
+    {
+      "name": "VM_resource_observables:0",
+      "passed": true
+    },
+    {
+      "name": "input:1",
+      "passed": true
+    },
+    {
+      "name": "VM_resource_observables:1",
+      "passed": true
+    },
+    {
+      "name": "complete_4_4",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "reference_batches": 2,
+    "reference_calls": 4,
+    "native_batches": 2,
+    "native_calls": 4
+  },
+  "finite_only": true,
+  "universal_machine_refinement": false,
+  "optimization_speedup_claim": false,
+  "server_cpu_seconds": null,
+  "server_peak_rss_bytes": null,
+  "encoding_rebuild": {
+    "artifact_bytes": 18120,
+    "artifact_sha256": "1a9706de94e4cff87d61a9d3041d68c7acbd25ea744a8d174476017e7a696556",
+    "binary_inventory": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "f32_q16_rne_bits",
+        "q16_bounded_magnitude",
+        "q16_distance_gate12x128"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "abort",
+        "calloc",
+        "free"
+      ]
+    },
+    "build_host": {
+      "byteorder": "little",
+      "long_bits": 64,
+      "machine": "x86_64",
+      "pointer_bits": 64,
+      "size_t_bits": 64,
+      "system": "Linux"
+    },
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": true,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "--version"
+        ],
+        "process_guard": {
+          "capture_argv": [
+            "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+            "-B",
+            "-E",
+            "-s",
+            "-m",
+            "hepta.hia_agent_exec",
+            "47328",
+            "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "--version"
+          ],
+          "module": "hepta.hia_agent_exec",
+          "profile": "linux-pdeathsig-sigkill-exec-v1",
+          "role": "set parent-death SIGKILL then exec the recorded tool argv in the same PID",
+          "sha256": "05ff21ed82659d6830450e1d000dbbd7f72f5baf65b5d3b0725638fcb864b93b"
+        },
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "474e55206c642028474e552042696e7574696c7320666f72205562756e74752920322e34320a436f70797269676874202843292032303234204672656520536f66747761726520466f756e646174696f6e2c20496e632e0a546869732070726f6772616d206973206672656520736f6674776172653b20796f75206d61792072656469737472696275746520697420756e64657220746865207465726d73206f660a74686520474e552047656e6572616c205075626c6963204c6963656e73652076657273696f6e2033206f722028617420796f7572206f7074696f6e292061206c617465722076657273696f6e2e0a546869732070726f6772616d20686173206162736f6c7574656c79206e6f2077617272616e74792e0a",
+        "stdout_total_bytes": 281
+      },
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both",
+          "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-_090l_5p/.hia-direct-9_la63ja/program.o",
+          "-lc",
+          "-o",
+          "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-_090l_5p/.hia-direct-9_la63ja/program.so"
+        ],
+        "process_guard": {
+          "capture_argv": [
+            "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+            "-B",
+            "-E",
+            "-s",
+            "-m",
+            "hepta.hia_agent_exec",
+            "47328",
+            "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "-m",
+            "elf_x86_64",
+            "-shared",
+            "-z",
+            "defs",
+            "-z",
+            "noexecstack",
+            "-z",
+            "relro",
+            "-z",
+            "now",
+            "--build-id=none",
+            "--hash-style=both",
+            "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-_090l_5p/.hia-direct-9_la63ja/program.o",
+            "-lc",
+            "-o",
+            "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-_090l_5p/.hia-direct-9_la63ja/program.so"
+          ],
+          "module": "hepta.hia_agent_exec",
+          "profile": "linux-pdeathsig-sigkill-exec-v1",
+          "role": "set parent-death SIGKILL then exec the recorded tool argv in the same PID",
+          "sha256": "05ff21ed82659d6830450e1d000dbbd7f72f5baf65b5d3b0725638fcb864b93b"
+        },
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "",
+        "stdout_total_bytes": 0
+      }
+    ],
+    "core_sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+    "exports": [
+      "f32_q16_rne_bits",
+      "q16_bounded_magnitude",
+      "q16_distance_gate12x128"
+    ],
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "flags": [
+      "-m",
+      "elf_x86_64",
+      "-shared",
+      "-z",
+      "defs",
+      "-z",
+      "noexecstack",
+      "-z",
+      "relro",
+      "-z",
+      "now",
+      "--build-id=none",
+      "--hash-style=both"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "q16_distance_gate12x128",
+        12384
+      ]
+    ],
+    "function_frames": {
+      "f32_q16_rne_bits": 176,
+      "load_f32_word_le": 192,
+      "q16_bounded_magnitude": 320,
+      "q16_distance_gate12x128": 1392
+    },
+    "implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "implicit_profitability_optimizer_used": false,
+    "input_sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+    "kind": "shared",
+    "machine_plan_sha256": null,
+    "machine_text_bytes": 8095,
+    "machine_text_sha256": "d54e27a2928aea6a636eccb2472fc47d9911ebbcd8d0e1212c919240a6741986",
+    "object_artifact": {
+      "id": "a-4fe41a69c10a4e139249fbbdbd7ad407",
+      "sha256": "09be9b19ac6ff180d4d793e7dab9e27dd74cb2262767bf5cbfeb20b4570f12fe",
+      "uri": "hia://artifacts/8515845832d44069b52ab3514cf4b5c6"
+    },
+    "object_sha256": "09be9b19ac6ff180d4d793e7dab9e27dd74cb2262767bf5cbfeb20b4570f12fe",
+    "ok": true,
+    "parent_death_guarded_linker": true,
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+      "foreign caller supplies live, correctly sized allocations for the synchronous call",
+      "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+      "numeric guards do not prove allocation provenance or pointer liveness"
+    ],
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "supported_core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8",
+      "hepta.hia.program.v9"
+    ],
+    "supported_opcodes": [
+      "bit.and",
+      "bit.not",
+      "bit.or",
+      "bit.xor",
+      "bool.and",
+      "bool.not",
+      "bool.or",
+      "borrow.mut",
+      "borrow.read",
+      "buffer.copy",
+      "buffer.copy_range",
+      "buffer.fill",
+      "buffer.fill_range",
+      "buffer.len",
+      "buffer.load",
+      "buffer.load.u64.be",
+      "buffer.load.u64.le",
+      "buffer.move_within",
+      "buffer.new",
+      "buffer.store",
+      "buffer.store.u64.be",
+      "buffer.store.u64.le",
+      "buffer.swap",
+      "buffer.try_new",
+      "call",
+      "chain.empty",
+      "chain.head_mut",
+      "chain.head_read",
+      "chain.is_empty",
+      "chain.pop",
+      "chain.try_push",
+      "compare.eq",
+      "compare.ge",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.checked",
+      "int.add.wrap",
+      "int.cast",
+      "int.div.checked",
+      "int.mul.checked",
+      "int.mul.wrap",
+      "int.neg.checked",
+      "int.rem.checked",
+      "int.shl.checked",
+      "int.shr.checked",
+      "int.sub.checked",
+      "int.sub.wrap",
+      "loan.end",
+      "owner.drop",
+      "owner.move",
+      "select"
+    ],
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain": {
+      "default_target": "elf_x86_64 (explicit emulation)",
+      "mode": "gnu-ld",
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "role": "link_generated_object_only",
+      "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426",
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+    }
+  },
+  "first_build": {
+    "artifact_bytes": 18120,
+    "artifact_sha256": "1a9706de94e4cff87d61a9d3041d68c7acbd25ea744a8d174476017e7a696556",
+    "binary_inventory": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "f32_q16_rne_bits",
+        "q16_bounded_magnitude",
+        "q16_distance_gate12x128"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "abort",
+        "calloc",
+        "free"
+      ]
+    },
+    "build_host": {
+      "byteorder": "little",
+      "long_bits": 64,
+      "machine": "x86_64",
+      "pointer_bits": 64,
+      "size_t_bits": 64,
+      "system": "Linux"
+    },
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": true,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "--version"
+        ],
+        "process_guard": {
+          "capture_argv": [
+            "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+            "-B",
+            "-E",
+            "-s",
+            "-m",
+            "hepta.hia_agent_exec",
+            "47223",
+            "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "--version"
+          ],
+          "module": "hepta.hia_agent_exec",
+          "profile": "linux-pdeathsig-sigkill-exec-v1",
+          "role": "set parent-death SIGKILL then exec the recorded tool argv in the same PID",
+          "sha256": "05ff21ed82659d6830450e1d000dbbd7f72f5baf65b5d3b0725638fcb864b93b"
+        },
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "474e55206c642028474e552042696e7574696c7320666f72205562756e74752920322e34320a436f70797269676874202843292032303234204672656520536f66747761726520466f756e646174696f6e2c20496e632e0a546869732070726f6772616d206973206672656520736f6674776172653b20796f75206d61792072656469737472696275746520697420756e64657220746865207465726d73206f660a74686520474e552047656e6572616c205075626c6963204c6963656e73652076657273696f6e2033206f722028617420796f7572206f7074696f6e292061206c617465722076657273696f6e2e0a546869732070726f6772616d20686173206162736f6c7574656c79206e6f2077617272616e74792e0a",
+        "stdout_total_bytes": 281
+      },
+      {
+        "argv": [
+          "/usr/bin/x86_64-linux-gnu-ld.bfd",
+          "-m",
+          "elf_x86_64",
+          "-shared",
+          "-z",
+          "defs",
+          "-z",
+          "noexecstack",
+          "-z",
+          "relro",
+          "-z",
+          "now",
+          "--build-id=none",
+          "--hash-style=both",
+          "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-yrdg5zl9/.hia-direct-qke_8d1r/program.o",
+          "-lc",
+          "-o",
+          "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-yrdg5zl9/.hia-direct-qke_8d1r/program.so"
+        ],
+        "process_guard": {
+          "capture_argv": [
+            "/home/qian/hepta-hia-release-e8e4620c-270d-r3/venv/bin/python3",
+            "-B",
+            "-E",
+            "-s",
+            "-m",
+            "hepta.hia_agent_exec",
+            "47223",
+            "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "-m",
+            "elf_x86_64",
+            "-shared",
+            "-z",
+            "defs",
+            "-z",
+            "noexecstack",
+            "-z",
+            "relro",
+            "-z",
+            "now",
+            "--build-id=none",
+            "--hash-style=both",
+            "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-yrdg5zl9/.hia-direct-qke_8d1r/program.o",
+            "-lc",
+            "-o",
+            "/home/qian/hepta-hia-faa85-v4-c81-r1/worker-state-mac/build-yrdg5zl9/.hia-direct-qke_8d1r/program.so"
+          ],
+          "module": "hepta.hia_agent_exec",
+          "profile": "linux-pdeathsig-sigkill-exec-v1",
+          "role": "set parent-death SIGKILL then exec the recorded tool argv in the same PID",
+          "sha256": "05ff21ed82659d6830450e1d000dbbd7f72f5baf65b5d3b0725638fcb864b93b"
+        },
+        "returncode": 0,
+        "status": "completed",
+        "stderr_complete": true,
+        "stderr_hex": "",
+        "stderr_total_bytes": 0,
+        "stdout_complete": true,
+        "stdout_hex": "",
+        "stdout_total_bytes": 0
+      }
+    ],
+    "core_sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+    "exports": [
+      "f32_q16_rne_bits",
+      "q16_bounded_magnitude",
+      "q16_distance_gate12x128"
+    ],
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "flags": [
+      "-m",
+      "elf_x86_64",
+      "-shared",
+      "-z",
+      "defs",
+      "-z",
+      "noexecstack",
+      "-z",
+      "relro",
+      "-z",
+      "now",
+      "--build-id=none",
+      "--hash-style=both"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "q16_distance_gate12x128",
+        12384
+      ]
+    ],
+    "function_frames": {
+      "f32_q16_rne_bits": 176,
+      "load_f32_word_le": 192,
+      "q16_bounded_magnitude": 320,
+      "q16_distance_gate12x128": 1392
+    },
+    "implementation_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "implicit_profitability_optimizer_used": false,
+    "input_sha256": "064d00e820a4826b6c948a63d5c2ada9569b315e0e606169767ec6a4675c0772",
+    "kind": "shared",
+    "machine_plan_sha256": null,
+    "machine_text_bytes": 8095,
+    "machine_text_sha256": "d54e27a2928aea6a636eccb2472fc47d9911ebbcd8d0e1212c919240a6741986",
+    "object_artifact": {
+      "id": "a-4fe41a69c10a4e139249fbbdbd7ad407",
+      "sha256": "09be9b19ac6ff180d4d793e7dab9e27dd74cb2262767bf5cbfeb20b4570f12fe",
+      "uri": "hia://artifacts/8515845832d44069b52ab3514cf4b5c6"
+    },
+    "object_sha256": "09be9b19ac6ff180d4d793e7dab9e27dd74cb2262767bf5cbfeb20b4570f12fe",
+    "ok": true,
+    "parent_death_guarded_linker": true,
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+      "foreign caller supplies live, correctly sized allocations for the synchronous call",
+      "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+      "numeric guards do not prove allocation provenance or pointer liveness"
+    ],
+    "schema": "hepta.hia.program.direct-native.v1",
+    "status": "native_emitted_not_executed",
+    "supported_core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8",
+      "hepta.hia.program.v9"
+    ],
+    "supported_opcodes": [
+      "bit.and",
+      "bit.not",
+      "bit.or",
+      "bit.xor",
+      "bool.and",
+      "bool.not",
+      "bool.or",
+      "borrow.mut",
+      "borrow.read",
+      "buffer.copy",
+      "buffer.copy_range",
+      "buffer.fill",
+      "buffer.fill_range",
+      "buffer.len",
+      "buffer.load",
+      "buffer.load.u64.be",
+      "buffer.load.u64.le",
+      "buffer.move_within",
+      "buffer.new",
+      "buffer.store",
+      "buffer.store.u64.be",
+      "buffer.store.u64.le",
+      "buffer.swap",
+      "buffer.try_new",
+      "call",
+      "chain.empty",
+      "chain.head_mut",
+      "chain.head_read",
+      "chain.is_empty",
+      "chain.pop",
+      "chain.try_push",
+      "compare.eq",
+      "compare.ge",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.checked",
+      "int.add.wrap",
+      "int.cast",
+      "int.div.checked",
+      "int.mul.checked",
+      "int.mul.wrap",
+      "int.neg.checked",
+      "int.rem.checked",
+      "int.shl.checked",
+      "int.shr.checked",
+      "int.sub.checked",
+      "int.sub.wrap",
+      "loan.end",
+      "owner.drop",
+      "owner.move",
+      "select"
+    ],
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain": {
+      "default_target": "elf_x86_64 (explicit emulation)",
+      "mode": "gnu-ld",
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "role": "link_generated_object_only",
+      "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426",
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+    }
+  },
+  "private_cost_ledger": {
+    "artifact": {
+      "id": "a-e0f9d07210d34a599c854a0e2671979a",
+      "sha256": "fb3e911213dcf31e3c902848933b5eab030836766e62f091c3b1b25598dde5e1",
+      "uri": "hia://artifacts/922cdcf2aacf4f3898c7244bb945946f"
+    },
+    "whole_sha_verified": true,
+    "schema": "hepta.hia.agent.cost-ledger.v1",
+    "top_level_keys": [
+      "adoption_wall_ns",
+      "context",
+      "context_tool_wall_ns_before_evaluation",
+      "entries",
+      "entries_truncated",
+      "evaluation_wall_ns_through_report",
+      "external_cost_source",
+      "external_costs",
+      "external_costs_complete",
+      "failed_attempts_retained",
+      "full_search_cost_complete",
+      "future_execution_count",
+      "native_child_wall_ns",
+      "net_optimization_benefit_proved",
+      "schema",
+      "scope",
+      "unattributed_discovery_artifact_read_wall_ns"
+    ],
+    "full_raw_publication_allowed": false,
+    "experiment_attribution_pending": true
+  },
+  "cost_scope": "Full returned ledger SHA checked through private data provider; exact experiment attribution and complete custody remain separately reviewed. Null CPU/RSS is not zero.",
+  "binary_artifact_custody_requirement": "Before full delivery, separately retain and SHA-check both object and final ELF; this JSON checker does not decode ELF or prove its semantics."
+}

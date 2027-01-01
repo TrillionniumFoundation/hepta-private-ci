@@ -1,0 +1,93 @@
+{
+  "schema": "pft.q16-inline2.dispatch-intent.v1",
+  "state": "READY_NOT_YET_DISPATCHED",
+  "prepared_tree": "288097cabc587885cc7005abc9df715e2b5b5eba",
+  "root_admission_blob": "d797e3e8468155c042dc9fbba650df244b33ec19",
+  "root_admission_sha256": "b59db372c7dbbfab82ef8a8515ab5018407125854b800d1fafc21bd530479e6b",
+  "request_namespace": "pft971240-q16-gate-inline2-v1",
+  "state_key": "q16_gate_inline2_v1_actual_state",
+  "prior_new_state_exists": false,
+  "root_authorized_normal_chain_once": true,
+  "restoration": {
+    "schema": "pft.q16-inline2.restore.v1",
+    "tree": "288097cabc587885cc7005abc9df715e2b5b5eba",
+    "checks": [
+      {
+        "name": "Q16_DISTANCE_GATE12X128.core.json",
+        "blob": "f94f1e1f4b7de6e1201bf1a757aea96db80853a6",
+        "bytes": 22277,
+        "sha256": "66a7f83192865b82df680ba29b99af0e3f1356e008eb1ab938cda8ca279a7291",
+        "passed": true
+      },
+      {
+        "name": "WORKLOAD_INLINE2_V1.json",
+        "blob": "8b48903aa1f8d504084eeef2189fb5972f5f2038",
+        "bytes": 52562,
+        "sha256": "ea01d9652495fda0342b2aad82ac799e95573f79aaf61997e29ee9429ac744dc",
+        "passed": true
+      },
+      {
+        "name": "LITERAL_ORACLE_INLINE2_V1.json",
+        "blob": "1f142bdb838fb6589fb55efdd7094077fec9499d",
+        "bytes": 1835,
+        "sha256": "cb3374dbd38855b4decbdd2bd62956ea8771ee67f99e1c84973ed97cc41dc1d8",
+        "passed": true
+      },
+      {
+        "name": "OBJECTIVE_FINITE_OBSERVATION_V1.json",
+        "blob": "4230c3693ee637caf40d0b4496e4ce00b64b2066",
+        "bytes": 237,
+        "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+        "passed": true
+      },
+      {
+        "name": "COST_POLICY_V1.json",
+        "blob": "5d99c49a905f963e2c2d549e35f672a4f5059446",
+        "bytes": 226,
+        "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+        "passed": true
+      },
+      {
+        "name": "REQUEST_SEQUENCE_INLINE2_V1.json",
+        "blob": "666687a3897c0cdb567b29f378c660f1a9e19192",
+        "bytes": 14436,
+        "sha256": "fe777da31d6d57ca5f4048d67a4829ae7e3ece83b9d9dcdc97035c4ce1181ef2",
+        "passed": true
+      },
+      {
+        "name": "RUN_GATE_INLINE2_V1.js",
+        "blob": "565aec3ad29912f34021430b907a420aa24e778c",
+        "bytes": 22434,
+        "sha256": "5924dafe7272476c2d274db7e4d9a04761cc823cedf39c18821858bbe0876158",
+        "passed": true
+      },
+      {
+        "name": "CHECK_RETAINED_INLINE2_V1.js",
+        "blob": "83c1a2a5d0ba6445a5a842cfd9e4d15999533174",
+        "bytes": 12433,
+        "sha256": "990699832779a62ef1e23d45da420a45fcb2b0db811e046f03688972951ca417",
+        "passed": true
+      },
+      {
+        "name": "SOURCE_FREEZE_V1.json",
+        "blob": "d678a4db97a169d0988e8b4de3aa75d6dacdacaf",
+        "bytes": 4187,
+        "sha256": "60dc29c072a5537b7a7ebb466226b73e9a15d12ec094f04eb5cb0e3ea0ed9506",
+        "passed": true
+      },
+      {
+        "name": "EXECUTION_PROTOCOL_V1_ZH.md",
+        "blob": "a4cb359182dfeb6add58291dd51420be0dd27d24",
+        "bytes": 9121,
+        "sha256": "0f772d898beac5464069033780538eae9e7ae6130df5fa9abef1827148287a71",
+        "passed": true
+      }
+    ],
+    "source_only": true,
+    "old_literal_rebuilt": false,
+    "new_actual_dispatched": false,
+    "prior_new_state_present": false
+  },
+  "observer": "Original frozen coordinator runs unchanged. After each validated phase, asynchronous immutable Git binding-only checkpoints preserve issued refs; all raw receipts remain in private session state until content audit. Git observation does not call HIA or change profiles/inputs. Whole observer CPU/RSS unknown.",
+  "old_contexts_or_jobs_replayed": false
+}
