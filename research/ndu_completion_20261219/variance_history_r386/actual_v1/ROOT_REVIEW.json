@@ -1,0 +1,283 @@
+{
+  "schema": "hepta.variance-history.fixed20.root-actual-review.v1",
+  "actual_pin": {
+    "bytes": 432915,
+    "sha256": "25da62b75490aa267ccc4e4469ab8a68774bbb0c9b2d42c514fa15280ed9bbfe"
+  },
+  "fixed_freeze": {
+    "bytes": 7643,
+    "sha256": "bf0960ed213aebb6b023730ad7a52acf1b9b74f63f999536db6ed25de0473753"
+  },
+  "source_commit": "413c2e2fae7bbda95f3dcabd340d4ac541854f8c",
+  "one_child_launched": true,
+  "child_exit_code": 0,
+  "complete_transport": true,
+  "stdout": {
+    "bytes": 225,
+    "complete_after_terminal": true,
+    "sha256": "38fbcd6ddaacc60d1c14c23a4f8fd69ac186d6089bf782cddb860f7fc6136df5"
+  },
+  "stderr": {
+    "bytes": 0,
+    "complete_after_terminal": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": 2163,
+  "source_files_unchanged": 15,
+  "interpreter_whole_pin_unchanged": true,
+  "standard_library_closure_pinned": false,
+  "elapsed_compute_ns": "122716149",
+  "rows": [
+    {
+      "id": "P01",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "15",
+        "256"
+      ],
+      "net_gain_lower": [
+        "15",
+        "256"
+      ],
+      "net_gain_upper": [
+        "138546988573779",
+        "2251799813685248"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P02",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "0",
+        "1"
+      ],
+      "net_gain_lower": [
+        "0",
+        "1"
+      ],
+      "net_gain_upper": [
+        "6605593240659",
+        "140737488355328"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P03",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "1",
+        "16"
+      ],
+      "net_gain_lower": [
+        "1",
+        "16"
+      ],
+      "net_gain_upper": [
+        "1",
+        "16"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P04",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "0",
+        "1"
+      ],
+      "net_gain_lower": [
+        "0",
+        "1"
+      ],
+      "net_gain_upper": [
+        "0",
+        "1"
+      ],
+      "policy": "F"
+    },
+    {
+      "id": "P05",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "29",
+        "2048"
+      ],
+      "net_gain_lower": [
+        "29",
+        "2048"
+      ],
+      "net_gain_upper": [
+        "11",
+        "64"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P06",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "0",
+        "1"
+      ],
+      "net_gain_lower": [
+        "0",
+        "1"
+      ],
+      "net_gain_upper": [
+        "0",
+        "1"
+      ],
+      "policy": "F"
+    },
+    {
+      "id": "P07",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "15",
+        "256"
+      ],
+      "net_gain_lower": [
+        "15",
+        "512"
+      ],
+      "net_gain_upper": [
+        "138546988573779",
+        "4503599627370496"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P08",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "15",
+        "256"
+      ],
+      "net_gain_lower": [
+        "-1",
+        "512"
+      ],
+      "net_gain_upper": [
+        "-2190499781549",
+        "4503599627370496"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P09",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "15",
+        "256"
+      ],
+      "net_gain_lower": [
+        "15",
+        "256"
+      ],
+      "net_gain_upper": [
+        "17317576049917",
+        "281474976710656"
+      ],
+      "policy": "CONT"
+    },
+    {
+      "id": "P10",
+      "status": "COMPLETE",
+      "gain_lower": [
+        "1",
+        "2"
+      ],
+      "net_gain_lower": [
+        "1",
+        "2"
+      ],
+      "net_gain_upper": [
+        "1",
+        "2"
+      ],
+      "policy": "WAIT"
+    },
+    {
+      "id": "R01",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "global monotone payoff span exceeded"
+      }
+    },
+    {
+      "id": "R02",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "delta must be positive"
+      }
+    },
+    {
+      "id": "R03",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "affine H slope must be positive"
+      }
+    },
+    {
+      "id": "R04",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "beta must be nonnegative"
+      }
+    },
+    {
+      "id": "R05",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "probability box has no unit-mass law"
+      }
+    },
+    {
+      "id": "R06",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "declared continuation payoff outside global box"
+      }
+    },
+    {
+      "id": "R07",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "action image outside declared domain"
+      }
+    },
+    {
+      "id": "R08",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "full history child identity mismatch"
+      }
+    },
+    {
+      "id": "R09",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "baseline action missing"
+      }
+    },
+    {
+      "id": "R10",
+      "status": "EXPECTED_REFUSAL",
+      "error": {
+        "class": "ValueError",
+        "message": "integer square-root precision in 0..128"
+      }
+    }
+  ],
+  "scope": "Finite declared synthetic history laws, variance F, affine H only; no R381 nonlinear-H, real encoder/decoder, learned law, real-cost, HIA execution or full-neural optimum claim."
+}
