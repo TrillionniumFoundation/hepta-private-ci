@@ -1,0 +1,138 @@
+{
+  "analysis_or_old_experiments_executed": 0,
+  "mathematical_modules_imported_or_executed": 0,
+  "runtime_modules": [
+    {
+      "bytes": 4622,
+      "from_imports": [
+        "dataclasses",
+        "fractions"
+      ],
+      "lines": 126,
+      "path": "source/dyadic_interval.py",
+      "sha256": "bd8c4364d8d93e30180b8a9a65cc5d9f9daf4efc3d191b250851b10cbdffb706"
+    },
+    {
+      "bytes": 11467,
+      "from_imports": [
+        "dataclasses",
+        "fractions",
+        "dyadic_interval"
+      ],
+      "lines": 286,
+      "path": "source/strict_h.py",
+      "sha256": "ccedf731f9b60505d5938231c158d269dd93218197cc7a09096c875ae5a98add"
+    },
+    {
+      "bytes": 12798,
+      "from_imports": [
+        "fractions",
+        "strict_h",
+        "dyadic_interval"
+      ],
+      "lines": 283,
+      "path": "source/strict_negative_h.py",
+      "sha256": "4e305e4149bf4178a049c3fae482330cabe7ebf80607168d90ce150f4998921e"
+    },
+    {
+      "bytes": 17719,
+      "from_imports": [
+        "dataclasses",
+        "fractions",
+        "dyadic_interval",
+        "strict_h",
+        "strict_negative_h"
+      ],
+      "lines": 390,
+      "path": "source/r381_general_h_bridge.py",
+      "sha256": "4f16459b695253ea9212027792815b2aaec2120e96d6fc6832a6461d73f607e1"
+    },
+    {
+      "bytes": 7309,
+      "from_imports": [
+        "dataclasses",
+        "fractions",
+        "math"
+      ],
+      "lines": 246,
+      "path": "source/variance_history_types.py",
+      "sha256": "24bc2ab572ce67d6dec2e3b047431b0c5706c515f9cedf0715dc32850e6cd97f"
+    },
+    {
+      "bytes": 3294,
+      "from_imports": [
+        "dataclasses",
+        "fractions",
+        "variance_history_types",
+        "r381_general_h_bridge"
+      ],
+      "lines": 102,
+      "path": "source/nonlinear_history_types.py",
+      "sha256": "56cf4456a89aafc8a6028d49736ddba70613167d90671bd23631bbeacb4201d7"
+    },
+    {
+      "bytes": 6128,
+      "from_imports": [
+        "fractions",
+        "variance_history_types",
+        "r381_general_h_bridge",
+        "nonlinear_history_types"
+      ],
+      "lines": 135,
+      "path": "source/nonlinear_history_h.py",
+      "sha256": "f4e4e118b555d79ca6b8cfa4a474c9cd87977432979bc2265b60c588839a5d70"
+    },
+    {
+      "bytes": 10995,
+      "from_imports": [
+        "variance_history_types",
+        "nonlinear_history_types"
+      ],
+      "lines": 194,
+      "path": "source/nonlinear_history_admission.py",
+      "sha256": "d0e54af867dde7cee986df473e465bee610dbd148e0f59ece0826289da62dfba"
+    },
+    {
+      "bytes": 3043,
+      "from_imports": [
+        "variance_history_types"
+      ],
+      "lines": 58,
+      "path": "source/nonlinear_history_risk.py",
+      "sha256": "11c0fae31c0a7c25c181355498f581b277dfd048d7913fc851bca866c44ca119"
+    },
+    {
+      "bytes": 10698,
+      "from_imports": [
+        "variance_history_types",
+        "nonlinear_history_types",
+        "nonlinear_history_admission",
+        "nonlinear_history_h",
+        "nonlinear_history_risk"
+      ],
+      "lines": 195,
+      "path": "source/nonlinear_history_kernel.py",
+      "sha256": "e72728cb75d2e54e346943c097644555d7e10f4c6f303789827a399782acf046"
+    },
+    {
+      "bytes": 7084,
+      "from_imports": [
+        "dataclasses",
+        "fractions",
+        "variance_history_types",
+        "r381_general_h_bridge",
+        "nonlinear_history_types"
+      ],
+      "lines": 142,
+      "path": "source/nonlinear_history_cases.py",
+      "sha256": "3fe7701c6f311201cc9f112f3aa567240fcaf2cb14dcebc75601b80b77a560da"
+    }
+  ],
+  "schema": "r386-nonlinear-history-root-source-only-review-v1",
+  "scope": "Root full source and C0-C9 proof read; explicit per-true-model finite-history monotonicity, signed fee difference, full-action domain certification and outward RHS compression reviewed. No empirical or full original generator claim.",
+  "source_packet": {
+    "bytes": 163323,
+    "sha256": "6b06839e80e12822cb8ee0488df17bc745c7daa22a334ddbece7e35a50020644"
+  },
+  "status": "PASS_SOURCE_REVIEW_AND_AST"
+}

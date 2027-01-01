@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.variance-history.nonlinear-H.contract.v1",
+  "status": "SOURCE_ONLY",
+  "family": "VARIANCE_F_DELTA_DECLARED_LOGCOSH_H",
+  "entry": "nonlinear_history_kernel.analyze(problem, fresh_journal)",
+  "input_types": {
+    "problem": "NonlinearProblem",
+    "profile": "NonlinearProfile",
+    "setup": "NonlinearSetup or None",
+    "events_histories": "unchanged Band/Action/Outcome/History from variance_history_types"
+  },
+  "old_affine_admission_used": false,
+  "old_affine_profile_admitted": false,
+  "old_affine_source_changed": false,
+  "old_general_H_source_changed": false,
+  "model_contract": [
+    "same frozen real model for baseline and candidate",
+    "full observable action-observation history, one parent, budget join",
+    "complete conditional joint support including zero-probability possibilities",
+    "nonnegative costs, discount in [0,1], probability intervals with total mass one",
+    "all continue-action payoff boxes and their interpolations in declared global span D; beta*D<=1",
+    "all continue actions certified within explicit H root domains before policy selection",
+    "same utility, clock, costs, conditional laws and continuation epoch for a compared action",
+    "same common deterministic setup invoice and common rate in each paired comparison"
+  ],
+  "H": {
+    "function": "a*u+b*logcosh(u)",
+    "strict_global_slope": "a>|b|",
+    "targets": [
+      "SOURCE_COEFFICIENT_REAL_LIFT",
+      "PROFILE_PARAMETER_REAL_LIFT",
+      "DECLARED_RATIONAL_A_B"
+    ],
+    "original_H_match_is_not_full_R381_admission": true,
+    "global_domain_limit": 1048576,
+    "domain_gate": "strict point intervals at both declared node endpoints contain outward coarse RHS",
+    "domain_gate_is_conservative": true,
+    "inverse_refusal_after_admission_possible": "independent original precision/work/domain-certification gates remain mandatory"
+  },
+  "RHS": {
+    "input_hard_bit_cap": 512,
+    "history_work_bit_cap": 8192,
+    "grid_bits": [
+      32,
+      256
+    ],
+    "coarse_force_compression": true,
+    "actual_compress_only_if_over_512": true,
+    "retained": [
+      "exact input endpoints",
+      "compressed endpoints",
+      "both nonnegative outward endpoint errors",
+      "applied flag"
+    ],
+    "each_error": "<2**(-grid_bits) when applied",
+    "old_H_cap_not_relaxed": true
+  },
+  "gains": {
+    "density_lower": "1-beta*D",
+    "positive_child_transport": "density_lower/M_node * min_{p in box,sum p=1} sum p_i*discount_i.lo*G_child",
+    "stop": "direct original clock; no H",
+    "no_positive_margin_fallback": "exact baseline action with local margin zero only under the same-operator cost contract",
+    "setup_difference": "common invoice/rate cancel before inverse difference; d_lo=G_root-Ehi and d_hi=Unew-Lold-Elo",
+    "signed_lower": "d/M if d>=0 else d/m",
+    "signed_upper": "d/m if d>=0 else d/M",
+    "candidate_only_state_dependent_unmodeled_fees_supported": false
+  },
+  "limits": {
+    "histories": 32,
+    "actions_per_history": 4,
+    "outcomes_per_action": 4,
+    "horizon": 4,
+    "input_bits": 256,
+    "checked_arithmetic_operations": 200000,
+    "working_integer_bits": 8192,
+    "public_H_calls_per_analyze": 256,
+    "H_grid_operations_per_analyze": 256000000,
+    "whole_H_call_bound_from_shape": 228
+  },
+  "fixed_menu": {
+    "normal": 8,
+    "exact_refusals": 8,
+    "analyze_entries": 16,
+    "analyze_returns": 8,
+    "H_public_entries_expected": 44,
+    "H_public_returns_expected": 44,
+    "external_H_points": 24,
+    "public_inverses": 20,
+    "exact_inverse_paths": 7,
+    "nonlinear_inverse_paths": 13,
+    "internal_H_points_upper": 709,
+    "midpoint_upper": 659,
+    "risk_isqrt_expected": 4,
+    "RHS_compression_records_expected": 32,
+    "actual": false
+  },
+  "retention": {
+    "caller_owned_fresh_journal": true,
+    "nested_H_journals_complete": true,
+    "per_step_payoffs_and_square_bands_retained_on_completion": true,
+    "first_error_preserved": true,
+    "H_returned_means_underlying_H_returned_even_if_outer_accounting_later_fails": true,
+    "OS_kill_durability_guaranteed": false
+  },
+  "conservative_interpretation": [
+    "per-true-model envelope, not rectangular equality",
+    "moment extrema may lose dependence",
+    "overlapping value intervals do not prove absence of improvement",
+    "ordinary full-generator/score/encoder/kernel/FP admission remains false",
+    "no original machine-H or waveform-MSE claim",
+    "no global NN or true-policy optimum claim"
+  ],
+  "qualification_status": "RECIPES_AND_INDEPENDENT_SPEC_ONLY; qualifier/owner/runtime request not authorized by this package",
+  "ordinary_refs_changed": false,
+  "candidate_executed": false,
+  "AST_import_compilation": false,
+  "model_provider_calls": 0
+}
