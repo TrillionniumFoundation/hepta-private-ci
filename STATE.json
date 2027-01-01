@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 9,
+  "sequence": 10,
   "created_ms": 1798810276165,
-  "previous_commit": "c16301a742b67062b4ba4d57e5b75e47d5c41d54",
-  "phase": "SCIENCE_LOG_PREFIX_OBSERVED",
+  "previous_commit": "49ea14c58d1df201cc38f69c5ff91e59e439a061",
+  "phase": "SCIENCE_PREFIX_CLASSIFIED",
   "science": {
     "reserved": true,
     "job": {
@@ -78,12 +78,42 @@
       "stderr": 0,
       "stdout_eof": true,
       "stderr_eof": true
+    },
+    "stdout": {
+      "bytes": 1318,
+      "sha256": "463bfb3efc6e3bfdc9bee103fbd835e2ad58eb3060ad79aa0b530d909191cfae",
+      "git_blob": "09754484e7318c3b1c3781f4c33f9de08f17d9af",
+      "lines": 1
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "lines": 1
+    },
+    "complete_tree_quiescent": true,
+    "archive": {
+      "all_members_crc_and_sha256_verified": true,
+      "archive_bytes": 1718746,
+      "archive_path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
+      "archive_sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844",
+      "external_transfer_requires_same_version_and_complete_sha256": true,
+      "full_zip_retained_on_original_host": true,
+      "members": 131,
+      "original_bytes": 9921368
+    },
+    "scientific_status": {
+      "passed": true,
+      "scientific_status": "PASS_ORIGINAL_SIX",
+      "source_planned_counts_remain_planned": true,
+      "all_route_start_attempts": 1,
+      "automatic_retries": 0
     }
   },
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810383608,
+    "last_clock_ms": 1798810389075,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -177,5 +207,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810383608
+  "updated_ms": 1798810389075
 }
