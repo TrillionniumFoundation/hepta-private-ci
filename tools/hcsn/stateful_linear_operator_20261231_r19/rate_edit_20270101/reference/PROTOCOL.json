@@ -1,0 +1,102 @@
+{
+  "version": "matched-control-rate-sensitivity-independent-v1",
+  "status": "frozen_before_first_numerical_execution",
+  "rate_api": "independent_rate_reference.run_rate_reference(case)",
+  "sensitivity_api": "independent_rate_reference.run_sensitivity_reference(case)",
+  "rate_cases": {
+    "file": "RATE_CASES.json",
+    "sha256": "f61c07e4e98ee957452afec2bca663f37d93d13ef0c5d3c1ca516cacf2bd4684",
+    "count": 13
+  },
+  "sensitivity_cases": {
+    "file": "SENSITIVITY_CASES.json",
+    "sha256": "7098afd921894be917aa2f982c669a2b65211a7d4bde393d5dfb69ac08824844",
+    "count": 8,
+    "source": "unchanged cases from survival_tail_extension_v1/CASES.json"
+  },
+  "reference_working_precision_digits": 100,
+  "ordinary_gate": {
+    "tolerance": 2e-10,
+    "formula": "abs(actual-reference)/(1+abs(reference)) <= tolerance"
+  },
+  "rate_gates": {
+    "absolute_ideal_parameter_tolerance": 2e-10,
+    "absolute_parameter_fields": [
+      "ideal_ratio",
+      "ideal_kappa"
+    ],
+    "absolute_actual_written_mean_tolerance": 2e-10,
+    "actual_writeback_semantics": "independently evaluate the actual candidate binary64 kappa; an ideal formula alone is not attainment",
+    "rare_case_ids": [
+      "rate_rare_survival_target_025",
+      "rate_rare_survival_target_075"
+    ],
+    "rare_probability_fields": [
+      "p",
+      "s"
+    ],
+    "rare_relative_tolerance": 1e-08,
+    "rare_absolute_floor": 1e-110,
+    "expected_complete_bounds": {
+      "rate_exact_support_endpoint": 2
+    },
+    "true_max_count_all_cases": 1,
+    "nonnegative_energy": true,
+    "initial_state_unchanged": true,
+    "current_refractory_control_zero": true
+  },
+  "sensitivity_gates": {
+    "parameter_order": [
+      "hit_cost",
+      "temperature"
+    ],
+    "nonzero_derivative_fields": [
+      "gradient.hit_cost",
+      "gradient.temperature",
+      "hessian[0][0]",
+      "hessian[0][1]",
+      "hessian[1][0]",
+      "hessian[1][1]"
+    ],
+    "nonzero_relative_tolerance": 1e-06,
+    "nonzero_absolute_floor": 1e-110,
+    "formula": "ordinary gate AND abs(actual-reference) <= relative_tolerance*abs(reference)+absolute_floor for each nonstructural-zero derivative",
+    "structural_zeros": {
+      "matrix_beta_zero_kappa_zero": [
+        "gradient.temperature",
+        "hessian[0][1]",
+        "hessian[1][0]",
+        "hessian[1][1]"
+      ],
+      "age_exact_exit": [
+        "gradient.hit_cost",
+        "gradient.temperature",
+        "hessian[0][0]",
+        "hessian[0][1]",
+        "hessian[1][0]",
+        "hessian[1][1]"
+      ]
+    },
+    "candidate_structural_zero_absolute_tolerance": 0.0,
+    "reference_structural_zero_noise_tolerance": 1e-70,
+    "variance_method": "complete centered sum, not second_moment-mean**2",
+    "reference_hessian_method": "all four entries from mp.diff, with two independent mixed differentiation orders"
+  },
+  "limits_per_reference_call": {
+    "max_terms": 64,
+    "max_complete_log_weight_span": 512,
+    "max_kernel_calls": 1000000,
+    "on_exhaustion": "raise; no truncation"
+  },
+  "independence": {
+    "candidate_source_read": false,
+    "candidate_imported": false,
+    "r19_imported": false,
+    "analytic_hessian_used_for_reference": false,
+    "numerical_kernel": "direct mpmath CDF and survival"
+  },
+  "scope": "fixed known passive model; nondegenerate single-event target edits; given-input cost sensitivities; no native owner or rolling constraint guarantee",
+  "base32_and34_protocols_modified": false,
+  "failure_policy": "preserve complete frozen source/cases/environment and every raw failure; no gate relaxation after observing results",
+  "preparation_checks": "AST, JSON and byte identities only; no model/reference/candidate numerical execution"
+}
