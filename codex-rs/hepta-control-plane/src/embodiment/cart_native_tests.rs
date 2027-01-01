@@ -26,7 +26,10 @@ fn fixture(mode: CartControlMode) -> (CartSimulatorV1, CartCommandV1) {
 
 #[test]
 fn terminal_digest_failure_leaves_all_plant_state_unchanged() {
-    for mode in [CartControlMode::TrackOrigin, CartControlMode::EmergencyBrake] {
+    for mode in [
+        CartControlMode::TrackOrigin,
+        CartControlMode::EmergencyBrake,
+    ] {
         let (mut plant, command) = fixture(mode);
         let before = (plant.observe(), plant.profile, plant.stop_latched);
         let mut encoded = None;
@@ -35,19 +38,16 @@ fn terminal_digest_failure_leaves_all_plant_state_unchanged() {
             Err(CartError::NativeBoundary)
         });
         assert_eq!(result, Err(CartError::NativeBoundary));
-        assert_eq!(
-            encoded.map(|sample| sample.tick),
-            Some(before.0.tick + 1),
-        );
-        assert_eq!(
-            (plant.observe(), plant.profile, plant.stop_latched),
-            before,
-        );
+        assert_eq!(encoded.map(|sample| sample.tick), Some(before.0.tick + 1),);
+        assert_eq!((plant.observe(), plant.profile, plant.stop_latched), before,);
         let (terminal, digest) =
             advance_with_digest(&mut plant, command).expect("retry before any commit");
         assert_eq!(terminal, plant.observe());
         assert_eq!(terminal.tick, before.0.tick + 1);
-        assert_eq!(digest, observation_digest(terminal).expect("terminal digest"));
+        assert_eq!(
+            digest,
+            observation_digest(terminal).expect("terminal digest")
+        );
         assert_eq!(plant.stop_latched, mode == CartControlMode::EmergencyBrake);
     }
 }

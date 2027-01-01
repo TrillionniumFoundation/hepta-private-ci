@@ -78,7 +78,6 @@ pub use publication_history::ArtifactPublicationHistoryBindingV1;
 pub use publication_history::ArtifactPublicationHistoryV1;
 pub use publication_history::MAX_PUBLICATION_HISTORY_BYTES_V1;
 
-
 #[path = "owner_manifest_provenance.rs"]
 mod manifest_provenance;
 

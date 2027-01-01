@@ -164,7 +164,10 @@ impl Fixture {
             |path, now| {
                 let (writer, signing) = owners::learning_for_objective(path, mode, now, objective)
                     .expect("fixture objective owner");
-                (Arc::new(IntuitionPolicyLearningSink::new(writer)), Signing(signing))
+                (
+                    Arc::new(IntuitionPolicyLearningSink::new(writer)),
+                    Signing(signing),
+                )
             },
             |path, now| (artifact_owner(path, now), ()),
             configure,

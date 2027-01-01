@@ -128,11 +128,7 @@ pub(crate) fn open_directory(path: &Path) -> std::io::Result<File> {
     }
 }
 
-pub fn learning(
-    path: &Path,
-    mode: WitnessMode,
-    now: u64,
-) -> TestResult<(LedgerWriter, Signing)> {
+pub fn learning(path: &Path, mode: WitnessMode, now: u64) -> TestResult<(LedgerWriter, Signing)> {
     learning_with_binding(path, mode, now, digest("native-ledger-binding"))
 }
 

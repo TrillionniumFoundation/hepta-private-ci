@@ -381,7 +381,7 @@ pub(crate) mod training;
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
 
-#[path = "shared_terminal_runtime_credit_tests.rs"]
+#[path = "shared_terminal_runtime_credit_conservation_tests.rs"]
 mod credit;
 
 #[path = "native_terminal_capture_tests.rs"]

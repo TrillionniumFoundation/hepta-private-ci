@@ -334,7 +334,9 @@ impl ReadyHost {
         let (writer, signing, prior) = open(
             &canonical.join("learning"),
             now,
-            objective_source.as_ref().map(|source| source.objective_digest),
+            objective_source
+                .as_ref()
+                .map(|source| source.objective_digest),
         )?;
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
@@ -536,12 +538,8 @@ impl ReadyHost {
                 "actual Agentd readiness exceeded 10s: {error}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}"
             )
         })??;
-        let (authorizer, issuer) = effect::start(
-            &canonical.join("effect"),
-            agent.clone().to_string(),
-            claims,
-        )
-        .await?;
+        let (authorizer, issuer) =
+            effect::start(&canonical.join("effect"), agent.clone().to_string(), claims).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,

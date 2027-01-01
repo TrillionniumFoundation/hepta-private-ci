@@ -92,6 +92,7 @@ async fn migration_16_owner(
     // read-only handle or a bypass in ordinary store opening.
     let store = CognitiveStore {
         pool,
+        commit_gate: CognitiveCommitGate::default(),
         owner_agent_id: owner.clone(),
         path: owner_layout.cognitive_root().join(COGNITIVE_DB_FILENAME),
         _open_guard: None,

@@ -26,13 +26,13 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
-#[path = "shared_terminal_lattice_runtime.rs"]
-mod lattice;
 #[path = "shared_terminal_runtime_credit.rs"]
 mod credit;
 #[cfg(test)]
 #[path = "shared_terminal_runtime_credit_tests.rs"]
 mod credit_tests;
+#[path = "shared_terminal_lattice_runtime.rs"]
+mod lattice;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -341,33 +341,26 @@ impl SharedTerminalRuntimeOwnerV1 {
                         publication.receipt().clone(),
                     ))
                 }
-                SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => {
-                    Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                        receipt.publication,
-                    ))
-                }
-                SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(
-                    receipt,
-                ) => receipt.map(|receipt| {
-                    SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                        receipt.publication,
-                    )
-                }),
-                SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
+                SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => Some(
+                    SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(receipt.publication),
+                ),
+                SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(receipt) => {
                     receipt.map(|receipt| {
-                        SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
+                        SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                            receipt.publication,
+                        )
                     })
                 }
-                SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(
-                    value,
-                ) => match *value {
-                    CanonicalProviderOutputRecoveryV1::Historical {
-                        receipt, ..
-                    } => Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(
-                        *receipt,
-                    )),
-                    _ => None,
-                },
+                SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => receipt
+                    .map(|receipt| SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)),
+                SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(value) => {
+                    match *value {
+                        CanonicalProviderOutputRecoveryV1::Historical { receipt, .. } => {
+                            Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt))
+                        }
+                        _ => None,
+                    }
+                }
                 SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
                 | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
                 | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)

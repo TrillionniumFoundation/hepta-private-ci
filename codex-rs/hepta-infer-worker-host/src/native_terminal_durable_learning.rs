@@ -330,7 +330,10 @@ async fn capture_prepared(
     if let Err(error) = prepared.require_current_native(control, request_id) {
         return stored(&record, &error.to_string());
     }
-    let commit = learning.recovery.runtime.call(prepared.commit_request(signed));
+    let commit = learning
+        .recovery
+        .runtime
+        .call(prepared.commit_request(signed));
     let reply = tokio::select! {
         biased;
         _ = cancellation.cancelled() => return stored(&record, "append reply cancelled; query exact history"),

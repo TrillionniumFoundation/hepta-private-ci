@@ -140,7 +140,9 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         native = "//codex-rs/fake:fake-integration-test-bin"
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
-        unix_capacity = "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin"
+        unix_capacity = (
+            "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin"
+        )
         matrix_crypto = "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-crypto-migration-qualification-test"
         matrix_synapse = (
             "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-synapse-qualification-test"
@@ -156,7 +158,11 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         for runner_os, flags, integration in (
             ("Windows", [], [native]),
             ("Windows", ["--windows-cross-compile"], [cross]),
-            ("Linux", [], [native, unix_process, unix_capacity, matrix_crypto, matrix_synapse]),
+            (
+                "Linux",
+                [],
+                [native, unix_process, unix_capacity, matrix_crypto, matrix_synapse],
+            ),
             ("macOS", [], [native, unix_process, unix_capacity]),
         ):
             with self.subTest(runner_os=runner_os, flags=flags):

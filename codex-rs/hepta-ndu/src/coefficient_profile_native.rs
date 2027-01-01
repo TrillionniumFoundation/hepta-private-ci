@@ -103,7 +103,14 @@ fn decode<'a>(
     {
         return Err(boundary);
     }
-    for (offset, expected) in [(0, 1), (16, SOURCE_BYTES as u64), (32, 0), (40, 0), (48, 0), (56, 0)] {
+    for (offset, expected) in [
+        (0, 1),
+        (16, SOURCE_BYTES as u64),
+        (32, 0),
+        (40, 0),
+        (48, 0),
+        (56, 0),
+    ] {
         if word(output, offset, ByteOrder::Little)? != expected {
             return Err(boundary);
         }

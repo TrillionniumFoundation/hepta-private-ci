@@ -214,26 +214,6 @@ impl SessionV1 {
             .collect())
     }
 
-    /// Complete read-only menu using the same public cost and eligibility APIs as choose.
-    pub(crate) fn ready_menu_v1(&self) -> Result<[OwnerMenuEntryV1; 5], PortfolioError> {
-        let eligible = self.eligible_actions()?;
-        Ok([
-            ActionV1::Emit,
-            ActionV1::Refine(ModalityV1::Text),
-            ActionV1::Refine(ModalityV1::Audio),
-            ActionV1::Refine(ModalityV1::Image),
-            ActionV1::Refine(ModalityV1::Video),
-        ]
-        .map(|action| {
-            let cost_macs = self.action_cost(action);
-            OwnerMenuEntryV1 {
-                action,
-                cost_macs,
-                eligible: eligible.contains(&(action, cost_macs)),
-            }
-        }))
-    }
-
     fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
         if self.state.phase == PhaseV1::Sealed {
             return Err(PortfolioError::Sealed);

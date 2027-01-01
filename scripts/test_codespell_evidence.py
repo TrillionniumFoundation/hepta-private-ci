@@ -43,13 +43,14 @@ class EvidenceCheckTests(unittest.TestCase):
         )
         self.assertEqual(files[path], "789c61b8f0a142c6522d0e791a9fd11e906856c4")
         finding = (path, 85, "with" + "ing", "within")
-        single = Counter({key: count for key, count in expected.items() if key[0] == path})
+        single = Counter(
+            {key: count for key, count in expected.items() if key[0] == path}
+        )
         self.assertEqual(sum(single.values()), 1)
         gate.verify_findings([finding], single)
         for altered in ([], [finding, finding], [(path, 86, finding[2], finding[3])]):
             with self.subTest(altered=altered), self.assertRaises(ValueError):
                 gate.verify_findings(altered, single)
-
 
     def test_retired_diagnostics_do_not_authorize_live_scanner_output(self):
         data = Path(__file__).with_name("codespell_evidence_ledger.json").read_bytes()
@@ -508,6 +509,507 @@ class CurrentScanReviewTests(unittest.TestCase):
                 warning["blob"] = "0" * 40
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.load_changed(value)
+
+
+class CurrentScanSupplementTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_SUPPLEMENT_PATH).name)
+            .read_bytes()
+        )
+
+    def base(self):
+        data = (
+            Path(__file__).with_name(Path(gate.CURRENT_REVIEW_PATH).name).read_bytes()
+        )
+        return gate.load_current_review(data, gate.CURRENT_REVIEW_DIGEST)
+
+    def load_changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_current_supplement(data, hashlib.sha256(data).hexdigest())
+
+    def test_separate_scopes_and_shared_configuration_remain_exact(self):
+        base = self.base()
+        supplement = gate.load_current_supplement(
+            self.data(), gate.CURRENT_SUPPLEMENT_DIGEST
+        )
+        self.assertEqual(sum(base[1].values()), 132)
+        self.assertEqual(sum(base[2].values()), 3)
+        self.assertEqual(len({path for path, _, _ in supplement[1]}), 126)
+        self.assertEqual(sum(supplement[1].values()), 538)
+        self.assertEqual(sum(supplement[2].values()), 13)
+        files, expected, warnings = gate.combine_current_reviews(base, supplement)
+        self.assertEqual(len({path for path, _, _ in expected}), 157)
+        self.assertEqual(sum(expected.values()), 670)
+        self.assertEqual(sum(warnings.values()), 16)
+        self.assertEqual(len(files), 173)
+        for path in gate.CURRENT_CONFIG_PATHS:
+            self.assertEqual(files[path], base[0][path])
+            self.assertEqual(files[path], supplement[0][path])
+
+    def test_changed_supplement_bytes_fail_the_sealed_digest(self):
+        with self.assertRaisesRegex(ValueError, "current scan supplement changed"):
+            gate.load_current_supplement(
+                self.data() + b" ", gate.CURRENT_SUPPLEMENT_DIGEST
+            )
+
+    def test_source_base_review_scanner_and_review_reasons_are_required(self):
+        for change in ("source", "base", "state", "scanner", "note", "basis", "config"):
+            value = json.loads(self.data())
+            if change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "base":
+                value["base_review_sha256"] = "0" * 64
+            elif change == "state":
+                value["review_state"] = "proposal"
+            elif change == "scanner":
+                value["scanner_version"] = "0.0.0"
+            elif change == "note":
+                value["entries"][0]["review_note"] = " "
+            elif change == "basis":
+                value["entries"][0]["review_basis"] = "ignore all future findings"
+            else:
+                del value["configuration"][".codespell-exclude-lines"]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_new_file_diagnostic_and_warning_scopes_are_not_extensible(self):
+        for change in (
+            "missing file",
+            "extra file",
+            "missing finding",
+            "extra finding",
+            "duplicate finding",
+            "missing warning",
+            "extra warning",
+        ):
+            value = json.loads(self.data())
+            if change == "missing file":
+                value["entries"].pop()
+            elif change == "extra file":
+                value["entries"].append(
+                    dict(value["entries"][0], path="additional.txt")
+                )
+            elif change == "missing finding":
+                next(row for row in value["entries"] if len(row["diagnostics"]) > 1)[
+                    "diagnostics"
+                ].pop()
+            elif change == "extra finding":
+                value["entries"][0]["diagnostics"][0]["count"] += 1
+            elif change == "duplicate finding":
+                value["entries"][0]["diagnostics"].append(
+                    dict(value["entries"][0]["diagnostics"][0])
+                )
+            elif change == "missing warning":
+                value["existing_encoding_warnings"].pop()
+            else:
+                value["existing_encoding_warnings"].append(
+                    dict(value["existing_encoding_warnings"][0], path="additional.bin")
+                )
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_overlap_and_different_configuration_cannot_widen_the_base_review(self):
+        base = self.base()
+        for change in ("file", "warning", "config"):
+            value = json.loads(self.data())
+            if change == "file":
+                value["entries"][0]["path"] = next(iter(base[1]))[0]
+            elif change == "warning":
+                value["existing_encoding_warnings"][-1]["path"] = next(iter(base[2]))
+            else:
+                value["configuration"][".codespellignore"] = "0" * 40
+            supplement = self.load_changed(value)
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, "overlap or use different"),
+            ):
+                gate.combine_current_reviews(base, supplement)
+
+    def test_binary_diagnostics_and_warning_only_files_require_exact_identity(self):
+        for change in (
+            "binary identity",
+            "warning count",
+            "duplicate warning",
+            "line",
+            "count",
+            "digest",
+        ):
+            value = json.loads(self.data())
+            warnings = value["existing_encoding_warnings"]
+            if change == "binary identity":
+                diagnostic_paths = {row["path"] for row in value["entries"]}
+                next(row for row in warnings if row["path"] in diagnostic_paths)[
+                    "blob"
+                ] = "0" * 40
+            elif change == "warning count":
+                warnings[-1]["count"] = 2
+            elif change == "duplicate warning":
+                warnings[-1] = dict(warnings[-2])
+            else:
+                key = "diagnostic_sha256" if change == "digest" else change
+                value["entries"][0]["diagnostics"][0][key] = (
+                    "invalid" if change == "digest" else True
+                )
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_reviewed_context_does_not_authorize_other_coordinates_or_extra_copies(
+        self,
+    ):
+        _, expected, _ = gate.load_current_supplement(
+            self.data(), gate.CURRENT_SUPPLEMENT_DIGEST
+        )
+        findings = [
+            (
+                "research/cell_system_review_20261231/pred_continuous_prior/gaussian_node_r0/F64_ROUNDOFF_THEORY_R1_ZH.md",
+                171,
+                "B" + "U",
+                "BY, BE, BUT, BUG, BUN, BUD, BUY, BUM",
+            ),
+            (
+                "tools/hcsn/phase_type_stem_20270101/BENCHMARK_PROTOCOL.md",
+                56,
+                "re" + "tuned",
+                "returned",
+            ),
+            *[
+                (
+                    "tools/hcsn/exact_integer_projection_20261231/qualify.py",
+                    line,
+                    "o" + "t",
+                    "to, of, or, not, it",
+                )
+                for line in (74, 75)
+            ],
+        ]
+        paths = {row[0] for row in findings}
+        selected = Counter(
+            {key: count for key, count in expected.items() if key[0] in paths}
+        )
+        gate.verify_findings(findings, selected)
+        for changed in (
+            findings[:-1],
+            findings + [findings[0]],
+            findings[:-1] + [(findings[-1][0], 76, *findings[-1][2:])],
+            findings[:-1] + [("other.py", *findings[-1][1:])],
+            findings[:-1] + [(*findings[-1][:2], "wrong", "correct")],
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                gate.verify_findings(changed, selected)
+
+
+class CurrentIntegrationReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name("codespell_integration_scan_review.json")
+            .read_bytes()
+        )
+
+    def load_changed(self, value):
+        raw = json.dumps(value).encode()
+        return gate.load_integration_review(raw, hashlib.sha256(raw).hexdigest())
+
+    def earlier(self):
+        root = Path(__file__).parent
+        base = gate.load_current_review(
+            (root / "codespell_current_scan_review.json").read_bytes(),
+            gate.CURRENT_REVIEW_DIGEST,
+        )
+        supplement = gate.load_current_supplement(
+            (root / "codespell_current_scan_supplement.json").read_bytes(),
+            gate.CURRENT_SUPPLEMENT_DIGEST,
+        )
+        return base, supplement
+
+    def test_integration_scope_preserves_both_prior_partitions(self):
+        base, supplement = self.earlier()
+        integration = gate.load_integration_review(
+            self.data(), gate.CURRENT_INTEGRATION_DIGEST
+        )
+        self.assertEqual(sum(base[1].values()), 132)
+        self.assertEqual(sum(supplement[1].values()), 538)
+        self.assertEqual(len({path for path, _, _ in integration[1]}), 18)
+        self.assertEqual(sum(integration[1].values()), 65)
+        self.assertFalse(integration[2])
+        combined = gate.combine_current_reviews(
+            gate.combine_current_reviews(base, supplement), integration
+        )
+        self.assertEqual(sum(combined[1].values()), 735)
+        self.assertEqual(sum(combined[2].values()), 16)
+        for changed in ("missing file", "extra finding", "warning"):
+            value = json.loads(self.data())
+            if changed == "missing file":
+                value["entries"].pop()
+            elif changed == "extra finding":
+                value["entries"][0]["diagnostics"][0]["count"] += 1
+            else:
+                value["existing_encoding_warnings"].append(
+                    {
+                        "path": "extra.bin",
+                        "blob": "1" * 40,
+                        "count": 1,
+                        "from_encoding": "utf-8",
+                        "to_encoding": "iso-8859-1",
+                    }
+                )
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                self.load_changed(value)
+
+    def test_integration_requires_exact_source_and_both_prior_review_digests(self):
+        with self.assertRaisesRegex(ValueError, "integration scan review changed"):
+            gate.load_integration_review(
+                self.data() + b" ", gate.CURRENT_INTEGRATION_DIGEST
+            )
+        for key in ("source_commit", "base_review_sha256", "base_supplement_sha256"):
+            value = json.loads(self.data())
+            value[key] = "0" * len(value[key])
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.load_changed(value)
+        value = json.loads(self.data())
+        value["entries"][0]["review_note"] = " "
+        with self.assertRaises(ValueError):
+            self.load_changed(value)
+
+    def test_integration_cannot_overlap_either_prior_partition_or_change_config(self):
+        base, supplement = self.earlier()
+        earlier = gate.combine_current_reviews(base, supplement)
+        for changed in ("base", "supplement", "config"):
+            value = json.loads(self.data())
+            if changed == "config":
+                value["configuration"][".codespellignore"] = "0" * 40
+            else:
+                prior = base if changed == "base" else supplement
+                value["entries"][0]["path"] = next(iter(prior[1]))[0]
+            integration = self.load_changed(value)
+            with (
+                self.subTest(changed=changed),
+                self.assertRaisesRegex(ValueError, "overlap or use different"),
+            ):
+                gate.combine_current_reviews(earlier, integration)
+
+    def test_integration_finding_does_not_authorize_other_coordinates_or_copies(self):
+        _, expected, _ = gate.load_integration_review(
+            self.data(), gate.CURRENT_INTEGRATION_DIGEST
+        )
+        path = (
+            "research/chain_hepta_adoption_20261228/signal_baseline/"
+            "held_harth/CROSSED.md"
+        )
+        token = bytes((72, 65, 82, 84, 72)).decode("ascii")
+        finding = (path, 1, token, "HEARTH")
+        selected = Counter(
+            {
+                key: count
+                for key, count in expected.items()
+                if key[0] == path and key[1] == 1
+            }
+        )
+        self.assertEqual(sum(selected.values()), 1)
+        gate.verify_findings([finding], selected)
+        for altered in (
+            [],
+            [finding, finding],
+            [(path, 2, *finding[2:])],
+            [("another.md", *finding[1:])],
+            [(*finding[:2], "wrong", "correct")],
+        ):
+            with self.subTest(altered=altered), self.assertRaises(ValueError):
+                gate.verify_findings(altered, selected)
+
+
+class HistoricalReplayTests(unittest.TestCase):
+    @staticmethod
+    def blob(data):
+        return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+    def fixture(self, root):
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        path = "notes/live.md"
+        old = b"Original reviewed text.\n"
+        current = b"Current reviewed text.\n"
+        old_blob = self.blob(old)
+        source = f"{gate.HISTORICAL_REPLAY_PREFIX}/{old_blob}/live.md.bin"
+        for name, data in ((path, current), (source, old)):
+            file = root / name
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(data)
+        subprocess.run(["git", "add", "--", path, source], cwd=root, check=True)
+        files = {path: old_blob}
+        overrides = {path: {"source": source, "current_blob": self.blob(current)}}
+        return path, source, old, current, files, overrides
+
+    def test_original_ledger_and_both_source_generations_remain_bound(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            sources, bindings = gate.historical_replay_plan(files, overrides)
+            self.assertEqual(sources, {path: source})
+            self.assertEqual(files, {path: self.blob(old)})
+            self.assertEqual(
+                bindings, {path: self.blob(current), source: self.blob(old)}
+            )
+            gate.verify_files(root, bindings)
+
+    def test_staged_and_unstaged_changes_to_either_generation_fail(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            _, bindings = gate.historical_replay_plan(files, overrides)
+            for name, original in ((path, current), (source, old)):
+                with self.subTest(path=name):
+                    (root / name).write_bytes(original + b"changed\n")
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    subprocess.run(["git", "add", "--", name], cwd=root, check=True)
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    (root / name).write_bytes(original)
+                    subprocess.run(["git", "add", "--", name], cwd=root, check=True)
+                    gate.verify_files(root, bindings)
+
+    def test_missing_or_symbolic_sources_do_not_replace_preserved_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            _, bindings = gate.historical_replay_plan(files, overrides)
+            for name, original in ((path, current), (source, old)):
+                with self.subTest(path=name):
+                    file = root / name
+                    file.unlink()
+                    with self.assertRaises((OSError, ValueError)):
+                        gate.verify_files(root, bindings)
+                    target = root / "substitute.txt"
+                    target.write_bytes(original)
+                    file.symlink_to(target)
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    file.unlink()
+                    file.write_bytes(original)
+                    gate.verify_files(root, bindings)
+
+    def test_replay_uses_original_paths_and_binary_bytes_without_editing_live_files(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            binary = b"\xff\x00\x81\n"
+            (root / "binary.dat").write_bytes(binary)
+            files["binary.dat"] = self.blob(binary)
+            sources, _ = gate.historical_replay_plan(files, overrides)
+            destination = root / "isolated"
+            gate.materialize_historical_replay(root, destination, files, sources)
+            self.assertEqual((destination / path).read_bytes(), old)
+            self.assertEqual((destination / "binary.dat").read_bytes(), binary)
+            self.assertEqual((root / path).read_bytes(), current)
+            self.assertEqual((root / source).read_bytes(), old)
+            self.assertFalse((destination / source).exists())
+
+    def test_source_mutation_after_identity_check_is_rejected_during_copy(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            sources, bindings = gate.historical_replay_plan(files, overrides)
+            gate.verify_files(root, bindings)
+            (root / source).write_bytes(old + b"changed\n")
+            with self.assertRaisesRegex(ValueError, "source bytes changed"):
+                gate.materialize_historical_replay(
+                    root, root / "isolated", files, sources
+                )
+
+    def test_mapping_rejects_escapes_unknown_fields_and_unreviewed_identities(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            bad_entries = [
+                {"source": "../outside", "current_blob": self.blob(current)},
+                {"source": path, "current_blob": self.blob(current)},
+                {"source": source + ".other", "current_blob": self.blob(current)},
+                {"source": source, "current_blob": self.blob(old)},
+                {"source": source, "current_blob": "not-an-object"},
+                {"source": source, "current_blob": self.blob(current), "skip": True},
+            ]
+            for entry in bad_entries:
+                with self.subTest(entry=entry), self.assertRaises(ValueError):
+                    gate.historical_replay_plan(files, {path: entry})
+            with self.assertRaisesRegex(ValueError, "outside the reviewed ledger"):
+                gate.historical_replay_plan(files, {"unreviewed.md": overrides[path]})
+            other = "another/live.md"
+            with self.assertRaisesRegex(ValueError, "must not alias"):
+                gate.historical_replay_plan(
+                    {**files, other: self.blob(old)},
+                    {**overrides, other: dict(overrides[path])},
+                )
+
+    def test_materialization_requires_complete_mapping_and_new_destination(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, source, old, current, files, overrides = self.fixture(root)
+            sources, _ = gate.historical_replay_plan(files, overrides)
+            with self.assertRaisesRegex(ValueError, "cover every reviewed input once"):
+                gate.materialize_historical_replay(root, root / "missing", files, {})
+            destination = root / "existing"
+            destination.mkdir()
+            marker = destination / "preserved.txt"
+            marker.write_text("preserved\n")
+            with self.assertRaisesRegex(ValueError, "new and independent"):
+                gate.materialize_historical_replay(root, destination, files, sources)
+            self.assertEqual(marker.read_text(), "preserved\n")
+
+    def test_archive_bytes_survive_automatic_line_ending_conversion(self):
+        attributes = Path(__file__).resolve().parents[1] / ".gitattributes"
+        sources = [entry["source"] for entry in gate.HISTORICAL_REPLAY.values()]
+        self.assertEqual(len(sources), len(set(sources)))
+        for source in sources:
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp).resolve()
+                subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+                subprocess.run(
+                    ["git", "config", "core.autocrlf", "true"], cwd=root, check=True
+                )
+                (root / ".gitattributes").write_bytes(attributes.read_bytes())
+                target = root / source
+                target.parent.mkdir(parents=True)
+                original = b"Preserved fixture\nSecond line\n"
+                target.write_bytes(original)
+                subprocess.run(["git", "add", "--", source], cwd=root, check=True)
+                target.unlink()
+                subprocess.run(
+                    ["git", "checkout-index", "--", source], cwd=root, check=True
+                )
+                self.assertEqual(target.read_bytes(), original)
+                self.assertEqual(gate.actual_blob(root, source), self.blob(original))
+
+    def test_current_review_accepts_retained_paths_and_rejects_old_coordinates(self):
+        data = (
+            Path(__file__).with_name("codespell_current_scan_review.json").read_bytes()
+        )
+        _, expected, _ = gate.load_current_review(data, gate.CURRENT_REVIEW_DIGEST)
+        prefix = (
+            "research/ndu_portfolio_continuation_20261229/"
+            "uniformization41_actual_v3/originals/science_source/"
+        )
+        selected = Counter(
+            {key: count for key, count in expected.items() if key[0].startswith(prefix)}
+        )
+        # These are the actual 2.4.3 diagnostics from the retained source bytes.
+        findings = [
+            (prefix + suffix, 72, "n" + "D", "and, 2nd")
+            for suffix in (
+                "candidate/METHOD_AND_BOUNDS_V1_ZH.md",
+                "reference/basis/CANDIDATE_METHOD_AND_BOUNDS_V1_ZH.md",
+            )
+        ]
+        gate.verify_findings(findings, selected)
+        old_coordinates = [
+            (path.replace("/originals/", "/"), line, token, suggestion)
+            for path, line, token, suggestion in findings
+        ]
+        with self.assertRaises(ValueError):
+            gate.verify_findings(old_coordinates, selected)
 
 
 if __name__ == "__main__":

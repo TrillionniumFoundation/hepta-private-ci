@@ -421,6 +421,7 @@ pub(super) fn qualify(
         dataset,
         snapshot,
         signing,
+        selection_id,
     )
 }
 
@@ -452,6 +453,7 @@ pub(super) fn qualify_published_payload(
         dataset,
         snapshot,
         signing,
+        id("recipient-independent-selection"),
     )
 }
 
@@ -463,6 +465,7 @@ fn qualify_artifact(
     dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
     signing: &super::owners::Signing,
+    selection_id: StableId,
 ) -> (
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,

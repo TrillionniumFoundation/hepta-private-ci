@@ -36,8 +36,8 @@ use crate::AgentdIdentity;
 use crate::AgentdIntelligenceMemoryInputsV1;
 use crate::AgentdIntelligenceMemoryInputsV2;
 use crate::AgentdIntelligenceOwnerInputsV1;
-use crate::intelligence_product::AgentdIntelligenceOwnerInputsV2;
 use crate::AgentdSignedEvaluationV1;
+use crate::intelligence_product::AgentdIntelligenceOwnerInputsV2;
 
 #[path = "intelligence_ingress_authoritative.rs"]
 mod authoritative;
