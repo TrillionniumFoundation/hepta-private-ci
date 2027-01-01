@@ -1,0 +1,19 @@
+{
+  "schema": "r386-root-restore-source-and-prerequisite-join-v1",
+  "status": "READY_FOR_EXACT_ONCE_RESTORE",
+  "checks": {
+    "original_restore_source": true,
+    "source_in_argv": true,
+    "source_in_stdin": true,
+    "config_in_argv": true,
+    "only_actual_prepare_pin_filled": true,
+    "prior_readonly_root_join": true,
+    "fresh_task_owned_destination": true
+  },
+  "request": {
+    "bytes": 42654,
+    "sha256": "bf809cd7c05e920e3ab3bb7e756b4a554ace67ddf9da9ecbaffa7dd7232cf6e6"
+  },
+  "key": "ndu-patch-cancellation-6b737-282018-r384-home-v8-restore-v1",
+  "scope": "Create-only task-owned pair from exact previously admitted archive; no build/test/old source mutation; preserve all terminal and archive observations."
+}
