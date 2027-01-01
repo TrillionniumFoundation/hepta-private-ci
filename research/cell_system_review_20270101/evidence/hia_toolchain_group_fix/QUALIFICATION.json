@@ -1,0 +1,311 @@
+{
+  "schema": "hepta.e6465.hia-ci-fix-qualification.v1",
+  "reference_commit": "2b83b3c2e45cca8835f81e4e4788ac985c7ed937",
+  "latest_preimages_commit": "b30cb88bbd565e4e2dde58d08331a04b0d078ff1",
+  "changed_files": 15,
+  "packet": {
+    "bytes": 811613,
+    "sha256": "ba79b711d60e04aeb2ed6ed15335c4d767e07f4746a24e0a54a4e3d7e3e271de",
+    "git_blob": "3e67bf612bb0b50ed624a46378fa981bcaf57c2a"
+  },
+  "gzip": {
+    "bytes": 157991,
+    "sha256": "f5abc50b2b0c2ada664275c11c3a691c97b2edbea7aafbbc189251625cdc12fc",
+    "git_blob": "da0fdb1a456834dfada1dbda611e17c7c19b1df2"
+  },
+  "patch": {
+    "bytes": 53327,
+    "sha256": "a002287b671282c6bfd6eea60ca9737fbda533b20f398ce797c0556c55943c6d",
+    "git_blob": "f2fece05583ecdbaccd48f73f330f55b01808610"
+  },
+  "tests": [
+    {
+      "label": "candidate_matrix",
+      "tests": 57,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 157,
+        "sha256": "eea85343cb8a14b3258924871277a1af0e8286d220f183a8413f49d3470b47a0",
+        "git_blob": "3ac34b346699ed6516e896543b7128dc59f7f599"
+      },
+      "original_result": "evidence/gate_final/RESULTS.json"
+    },
+    {
+      "label": "candidate_local_roles",
+      "tests": 18,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 117,
+        "sha256": "567836d22fa069ed98ea85a1cdcffb3dc36251dd87ab892185e8c6de70a10d6b",
+        "git_blob": "d4914cc8f2528037543ce0b804ae55c162ff6195"
+      },
+      "original_result": "evidence/gate_final/RESULTS.json"
+    },
+    {
+      "label": "candidate_local_selection",
+      "tests": 19,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 118,
+        "sha256": "2d9cda1f175b9d7f88ad1e7b877e17af7d6bda03024f8ddfde1a88dddd36a33e",
+        "git_blob": "a2f73df10eeacfe59cb52aedab033ab16deb3489"
+      },
+      "original_result": "evidence/gate_final/RESULTS.json"
+    },
+    {
+      "label": "candidate_provenance",
+      "tests": 25,
+      "exit_code": 0,
+      "stderr": {
+        "bytes": 125,
+        "sha256": "e82de897297f69f57d69a4ed034a1d300d48749b3405fea26117021bd68afbd3",
+        "git_blob": "c31634a907c50b1d676bc55459c2ef9a04019648"
+      },
+      "original_result": "evidence/gate_final_provenance_complete/RESULTS.json"
+    }
+  ],
+  "total_candidate_tests": 119,
+  "baseline_provenance": {
+    "tests": 25,
+    "errors": 1,
+    "expected_failure": "HIA build-script dependency closure differs from current source"
+  },
+  "actual_rustc_records": [
+    {
+      "record": "evidence/gate_final_provenance_complete/baseline_provenance_rustc/01/RECORD.json",
+      "returncode": 0,
+      "command": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "execpolicy/build.rs",
+        "--edition=2024",
+        "--crate-name",
+        "build_script_build",
+        "--emit=dep-info,link",
+        "-o",
+        "/home/qian-qi/work/hepta-ndu-local-build-e6465/evidence/gate_final_provenance_complete/tmp/tmp8km972mm/target/debug/build/execpolicy-fixture/build_script_build-current"
+      ],
+      "wanted": 12,
+      "actual": 12,
+      "missing": [],
+      "extra": [],
+      "binary": {
+        "bytes": 6318080,
+        "sha256": "1d220642c990da924a22baad8c43f5f5ca0c5dfa233b9c16bd57f8fef0462cef"
+      },
+      "dep_info": {
+        "bytes": 2019,
+        "sha256": "bd165e2a8b9092ac9978a52333dd73bf5ccde85c95b86b85c4d8d0420e698a2b"
+      }
+    },
+    {
+      "record": "evidence/gate_final_provenance_complete/baseline_provenance_rustc/02/RECORD.json",
+      "returncode": 0,
+      "command": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "utils/hia-native/build.rs",
+        "--edition=2024",
+        "--crate-name",
+        "build_script_build",
+        "--emit=dep-info,link",
+        "-o",
+        "/home/qian-qi/work/hepta-ndu-local-build-e6465/evidence/gate_final_provenance_complete/tmp/tmp8x5a9d7d/target/debug/build/hia-native-current/build_script_build-current"
+      ],
+      "wanted": 18,
+      "actual": 16,
+      "missing": [
+        "hia/cargo_owned_build.rs",
+        "hia/cargo_owned_object.rs"
+      ],
+      "extra": [],
+      "binary": {
+        "bytes": 6670712,
+        "sha256": "c3acedfa2bb77b8e5d742591e0c856b66546ff86d04203c8acbfd6b02cd029a2"
+      },
+      "dep_info": {
+        "bytes": 3007,
+        "sha256": "3c144f37774a7fd9595ebfc31637f8bafe8c8685658c009062c4c00ecb9b6ea9"
+      }
+    },
+    {
+      "record": "evidence/gate_final_provenance_complete/candidate_provenance_rustc/01/RECORD.json",
+      "returncode": 0,
+      "command": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "execpolicy/build.rs",
+        "--edition=2024",
+        "--crate-name",
+        "build_script_build",
+        "--emit=dep-info,link",
+        "-o",
+        "/home/qian-qi/work/hepta-ndu-local-build-e6465/evidence/gate_final_provenance_complete/tmp/tmpmgi56jw8/target/debug/build/execpolicy-fixture/build_script_build-current"
+      ],
+      "wanted": 12,
+      "actual": 12,
+      "missing": [],
+      "extra": [],
+      "binary": {
+        "bytes": 6318080,
+        "sha256": "1d220642c990da924a22baad8c43f5f5ca0c5dfa233b9c16bd57f8fef0462cef"
+      },
+      "dep_info": {
+        "bytes": 2019,
+        "sha256": "a6440f78e02c406a1b17b8cce75b9deda09560cc97c140b3dc0508899fa9d9b3"
+      }
+    },
+    {
+      "record": "evidence/gate_final_provenance_complete/candidate_provenance_rustc/02/RECORD.json",
+      "returncode": 0,
+      "command": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "utils/hia-native/build.rs",
+        "--edition=2024",
+        "--crate-name",
+        "build_script_build",
+        "--emit=dep-info,link",
+        "-o",
+        "/home/qian-qi/work/hepta-ndu-local-build-e6465/evidence/gate_final_provenance_complete/tmp/tmpckgox9sj/target/debug/build/hia-native-default/build_script_build-default"
+      ],
+      "wanted": 18,
+      "actual": 18,
+      "missing": [],
+      "extra": [],
+      "binary": {
+        "bytes": 6670712,
+        "sha256": "ae54822ea296c1984b83b77bfd539c53dc50e40dc989d99c2d1d022f54d096ae"
+      },
+      "dep_info": {
+        "bytes": 3318,
+        "sha256": "1f9cbdab9fda07b29a05620020d0aad27dad58d645e8a8375c7a6f595164aa42"
+      }
+    },
+    {
+      "record": "evidence/gate_final_provenance_complete/candidate_provenance_rustc/03/RECORD.json",
+      "returncode": 0,
+      "command": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "utils/hia-native/build.rs",
+        "--edition=2024",
+        "--crate-name",
+        "build_script_build",
+        "--emit=dep-info,link",
+        "-o",
+        "/home/qian-qi/work/hepta-ndu-local-build-e6465/evidence/gate_final_provenance_complete/tmp/tmpckgox9sj/target/debug/build/hia-native-local/build_script_build-local",
+        "--cfg",
+        "feature=\"gaussian-pairwise-frame\""
+      ],
+      "wanted": 18,
+      "actual": 18,
+      "missing": [],
+      "extra": [],
+      "binary": {
+        "bytes": 7025256,
+        "sha256": "e8761deef72b9b1dcc501f84a872330b810afc1ffe34aecf0181aee872cb4b24"
+      },
+      "dep_info": {
+        "bytes": 3310,
+        "sha256": "f283415a8ac4204a92c9d21d41b50356d4e57911dda0a88adca79724e080e072"
+      }
+    }
+  ],
+  "candidate_bridge_modes": 2,
+  "candidate_bridge_input_count": 18,
+  "old_bridge_input_count": 16,
+  "strict_sources_unchanged": [
+    {
+      "path": "hia/target_provenance.py",
+      "bytes": 30686,
+      "sha256": "233d9ccdcd5364a94004a5a7c8da1f22e34b314ba2567e1ccd36672d5749c039",
+      "git_blob": "b91f13e275c120e6731acce997d251f32f06f8ba"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18654,
+      "sha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b",
+      "git_blob": "3dd73ee702936c4ef8802aaf782bfd034b20940a"
+    },
+    {
+      "path": "hia/cargo_native_producer.rs",
+      "bytes": 63454,
+      "sha256": "e4ab9faccf203572c01af0ad2b934c8d775d54438959f6d45e42701ead339d9b",
+      "git_blob": "a4ba7f5606c5ac3770e02162ef9b8a4aae8088fb"
+    },
+    {
+      "path": "hia/cargo_native_source_batches.rs",
+      "bytes": 13300,
+      "sha256": "3c2e5e33d43ff4316e2d6b73ebd99d5fdd690a5ec8c60f3c4610f70e307fd631",
+      "git_blob": "5ddedd9b0239d2060919190ae9e80bc280bb4b00"
+    },
+    {
+      "path": "hia/native_source_producer.py",
+      "bytes": 14593,
+      "sha256": "9079ac1a89cf7af4536af76e538527ac101a04dd72c48f12648ee6f530cd4d4d",
+      "git_blob": "2cffc55bbe6f29bf63202ae1e296bcc76fecb943"
+    },
+    {
+      "path": "hia/native_source_batches.py",
+      "bytes": 25162,
+      "sha256": "2243679275fd75b8deac23979d6b3062aede8b14f1bfab53630fbefe99b6d9bd",
+      "git_blob": "3783b82b9e1c694f32df1ec96647288c187a01c7"
+    },
+    {
+      "path": "hia/native_archive_backend.py",
+      "bytes": 14260,
+      "sha256": "4dcfdcc6eca4ab387195d785c6476d7c161f215ff270fffd9c481e1d2a40e609",
+      "git_blob": "d210e8c980e8cc758c63628c2e8f7aba93fff8fd"
+    },
+    {
+      "path": "hia/cargo_native_archive.rs",
+      "bytes": 26056,
+      "sha256": "d629bc56ef0d0f298657ed4e33884cd43b7bd14a0930d1e0b4b8f56ff28550e5",
+      "git_blob": "9f17f473f08149e06eadd1fdc906ef018d19f6a5"
+    },
+    {
+      "path": "hia/native_elf_naming_backend.py",
+      "bytes": 14908,
+      "sha256": "c3ce48d830d0d8e4adaea374d7d891015c3ca93701d8f85b4e5760e7e5738823",
+      "git_blob": "46ea6320d7590e2addd5c6eac56b7083db3e6b27"
+    },
+    {
+      "path": "hia/cargo_native_elf_naming.rs",
+      "bytes": 19408,
+      "sha256": "3f8e135a039c57c3ee553a9ddf1be5645a819e91e4542b46e53a0fe5c9c7e1cb",
+      "git_blob": "e74a054e6715878c54125d4f1ac9abcf627d5e0c"
+    },
+    {
+      "path": "hia/native_elf_shared_backend.py",
+      "bytes": 17413,
+      "sha256": "edf41843ccb1e731575f174b365063cb60375be2cdb9e4711ba0300994dabd80",
+      "git_blob": "99348987086fe67be7699804dc90679362b20b08"
+    },
+    {
+      "path": "hia/cargo_native_elf_shared.rs",
+      "bytes": 35528,
+      "sha256": "3d5639a01c6051d8256639741a1c19d8bfedb72b2dfe392f749e917cc1174ced",
+      "git_blob": "5912c8395489a977e79e94cc16b29030377bc129"
+    },
+    {
+      "path": "hia/owned_allocator_backend.py",
+      "bytes": 8642,
+      "sha256": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab",
+      "git_blob": "8e0fb4387f125154170a6af1b4d877d7b755422c"
+    },
+    {
+      "path": ".github/workflows/hia-ndu-bridge.yml",
+      "bytes": 15270,
+      "sha256": "8091822d68435279de14c3280ce7e565afc6a7ab27defe5a28a2903a08e231b0",
+      "git_blob": "6f897bb7f128c5a9fdb754d92b077b9778a525b1"
+    }
+  ],
+  "main_module_order_sha256": "a091705344fa84980a5929a6a7a1fe1583bfc3f861c363bce22b6a9be6c1913c",
+  "source_counts": {
+    "source_reference": 1572,
+    "candidate_final": 1574
+  },
+  "cli_selection_scope": "actual parser/profile/source selection; injected stop at first compiler Git read; no native build",
+  "native_build_executed": false,
+  "cargo_owner_gate_executed": false,
+  "mixed_native_feature_groups_qualified": false,
+  "cargo_lock_resolved_or_changed": false,
+  "candidate_15_files_unchanged_after_tests": true,
+  "history_unknown_fmt_launch_preserved": true
+}

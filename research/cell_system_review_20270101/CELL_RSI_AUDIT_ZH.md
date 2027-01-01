@@ -257,7 +257,9 @@ R6 的 516 项与本轮旧源 Linux 的 518 项不能相加：前者全部包含
 
 Artifact reader 的实际修复在每次 CURRENT 磁盘读取后重新采样时钟，再按原 signer、withdrawal 和时序合同判断；最后一次 I/O 后到期和时钟回退均纳入原回归。包容到期边界保持原 `now > expires_at`。进一步的 [共同快照条件引理与反例](evidence/current_read_semantics/CURRENT_READ_AND_ADOPTION_SEMANTICS_ZH.md) 给出 17,926 个完整有限调度，说明等值双轮读取可在不复用、原子绑定版本的前提下保证共同中间快照，却不能保证后来 use 时仍有效。独立组合计数复核不增加独立样本数；这些调度也不是学习 episode 或生产失败率。生产协调器继续复用原 acquire／issuer await／FinalUse／before-compute／WAL，而非用新布尔变量代替原 authority。
 
-最新 GitHub HIA required CI 曾在原 NDU 默认构建的 allocator profile 和默认 build-script dependency closure 上失败。六文件角色矩阵检查通过不等于整项工作流通过；正在将 Gaussian 独立 local numeric toolchain 与原默认模块锁分开，并让副作用受 feature 控制、依赖闭包保持完整。修复只在实际脚本与对应新 CI 的终态回执取得后计作闭合。
+HIA 构建修复已分两笔发布为 `8470ef8931a6b1ddcb008c66e817e274aee8b8fb` 与 `5f08d93eba89db69bad8633d6b4dce906f03db34`，15 个源码文件的远端内容与 Git blob 全部回读一致。默认工具链保留完整 190 模块及原顺序，Gaussian 独立于显式 local numeric 锁；两组继续分别验证原 compiler／target、profile、源码和 artifact 身份。原 validation matrix 57 项、local role 18 项、实际 CLI 选择 19 项、target provenance 25 项，共 **119 项通过**；真实 rustc 编译中默认与 Gaussian feature 的 build-script 各有完整 18 项依赖，旧源仍复现原 16／18 的闭包错误。原失败和缺 fixture 的中间尝试均保留。[修复审查与原始资格](evidence/hia_toolchain_group_fix/README_ZH.md)
+
+这项资格覆盖选择规则、拒绝路径和真实 build-script 依赖，尚未覆盖完整 190 模块 native 重建、全部 Cargo owner 或混合 feature 消费。CLI 选择测试在第一次 compiler Git 读取处注入停止，不是 native 编译成功。现有 `CODEX_HIA_NATIVE_LIB_DIR` 单根不能同时满足两份锁，混合启用仍须拒绝；后续若需要同时消费，应显式绑定分别资格化的 artifact 根。绑定新提交的原 HIA 工作流／原编译命令仍需独立终态，不能沿用旧提交的 CI 或把这 119 项等同于整个发布门通过。
 
 ## 固定源码与历史证据索引
 
