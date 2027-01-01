@@ -350,6 +350,7 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
         if requests.is_empty() || requests.len() > 32 {
             return Err(Error::RequestCapacity);
         }
+        super::shared_v2::validate_batch_partition_v2(requests)?;
         let next_batch_calls = self
             .batch_calls
             .checked_add(1)
@@ -531,6 +532,7 @@ mod tests {
     use super::super::WorkerRequest;
     use super::super::canonical_neuron_feature_payload_digest;
     use super::*;
+    use crate::tests::FixtureValue as _;
 
     fn manifest() -> ModelManifest {
         ModelManifest {
@@ -563,7 +565,7 @@ mod tests {
     fn manifest_for(candidates: &[GatedHeadCandidateV2]) -> ModelManifest {
         let mut selected = manifest();
         selected.weights_digest =
-            GatedHeadCpuDriverV2::catalog_digest_for(candidates).expect("catalog digest");
+            GatedHeadCpuDriverV2::catalog_digest_for(candidates).fixture_value("catalog digest");
         selected
     }
 
@@ -596,14 +598,20 @@ mod tests {
 
     #[test]
     fn q24_rounding_is_ties_to_even_in_both_directions() {
-        assert_eq!(q24_round_checked(i128::from(Q24) / 2).expect("round"), 0);
         assert_eq!(
-            q24_round_checked(i128::from(Q24) * 3 / 2).expect("round"),
+            q24_round_checked(i128::from(Q24) / 2).fixture_value("round"),
+            0
+        );
+        assert_eq!(
+            q24_round_checked(i128::from(Q24) * 3 / 2).fixture_value("round"),
             2
         );
-        assert_eq!(q24_round_checked(-i128::from(Q24) / 2).expect("round"), 0);
         assert_eq!(
-            q24_round_checked(-i128::from(Q24) * 3 / 2).expect("round"),
+            q24_round_checked(-i128::from(Q24) / 2).fixture_value("round"),
+            0
+        );
+        assert_eq!(
+            q24_round_checked(-i128::from(Q24) * 3 / 2).fixture_value("round"),
             -2
         );
     }
@@ -614,9 +622,9 @@ mod tests {
         let mut hb_candidate = head("cell.b");
         hb_candidate.gate_q24 = vec![Q24 * 2, Q24];
         let selected = manifest_for(&[ha_candidate.clone(), hb_candidate.clone()]);
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
-        let ha = driver.register_head(ha_candidate).expect("head a");
-        let hb = driver.register_head(hb_candidate).expect("head b");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
+        let ha = driver.register_head(ha_candidate).fixture_value("head a");
+        let hb = driver.register_head(hb_candidate).fixture_value("head b");
         assert_ne!(ha, hb);
         assert_eq!(driver.parameter_bytes(), 16 * 8);
         let grant = ResourceGrant {
@@ -630,9 +638,9 @@ mod tests {
             maximum_memory_bytes: 1024,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.heads".into(), 3, grant, driver).expect("worker");
-        worker.load_model(1, selected.clone()).expect("load");
+        let mut worker = InferenceWorker::new(1, "worker.heads".into(), 3, grant, driver)
+            .fixture_value("worker");
+        worker.load_model(1, selected.clone()).fixture_value("load");
         let rows = worker
             .run_neuron_features_batch(
                 100,
@@ -642,7 +650,7 @@ mod tests {
                     feature("req.b", hb, selected.weights_digest),
                 ],
             )
-            .expect("run actual cpu head");
+            .fixture_value("run actual cpu head");
         assert_eq!(rows.len(), 2);
         assert_eq!(rows[0].drive_q24, vec![Q24 / 2]);
         assert_eq!(rows[0].prediction_q24, vec![-Q24 / 4]);
@@ -654,9 +662,9 @@ mod tests {
     #[test]
     fn failed_or_empty_legacy_batch_never_counts_as_completed_physical_work() {
         let selected = manifest_for(&[head("cell.a")]);
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
-        let selected_head = driver.register_head(head("cell.a")).expect("head");
-        let handle = driver.load(&selected).expect("model");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
+        let selected_head = driver.register_head(head("cell.a")).fixture_value("head");
+        let handle = driver.load(&selected).fixture_value("model");
         let valid = feature("request.ok", selected_head, selected.weights_digest.clone());
         let mut late_invalid = valid.clone();
         late_invalid.authorization.request_id = "request.late-invalid".to_string();
@@ -679,7 +687,7 @@ mod tests {
         assert_eq!(
             driver
                 .run_neuron_features_batch(&handle, &[valid])
-                .expect("valid bounded physical batch")
+                .fixture_value("valid bounded physical batch")
                 .len(),
             1
         );
@@ -694,19 +702,19 @@ mod tests {
         use codex_hepta_types::StableId;
         use std::sync::Arc;
 
-        let id = |x: &str| StableId::new(x.to_string()).expect("identity");
+        let id = |x: &str| StableId::new(x.to_string()).fixture_value("identity");
         let encoder = Digest32::of_bytes(b"frozen encoder");
         let mut candidate = head("cell.a");
         candidate.encoder_digest = encoder.to_string();
         let selected = manifest_for(&[candidate.clone()]);
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
-        let digest = driver.register_head(candidate).expect("head");
-        let handle = driver.load(&selected).expect("loaded");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
+        let digest = driver.register_head(candidate).fixture_value("head");
+        let handle = driver.load(&selected).fixture_value("loaded");
         let identity = SharedFeatureIdentityV2 {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.decision"),
             scope_id: id("scope.decision"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(1).fixture_value("generation"),
             authority_epoch: 1,
             encoder_digest: encoder,
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -716,10 +724,10 @@ mod tests {
             source_frontier_digest: Digest32::of_bytes(b"frontier"),
             input_digest: Digest32::of_bytes(b"state plus ordered options"),
         };
-        let mut cache = SharedFeatureCacheV2::new(2, 256).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 256).fixture_value("cache");
         let snapshot = cache
             .insert(1, identity, 1000, Arc::from([Q24 / 2, Q24 / 4]))
-            .expect("feature");
+            .fixture_value("feature");
         let valid = SharedNeuronFeatureRequestV2 {
             authorization: WorkerRequest {
                 request_id: "request.a".into(),
@@ -753,6 +761,10 @@ mod tests {
             Err(Error::RequestCapacity)
         ));
         assert!(matches!(
+            driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), valid.clone()]),
+            Err(Error::FeatureContract)
+        ));
+        assert!(matches!(
             driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), late_invalid]),
             Err(Error::FeatureOutputMismatch)
         ));
@@ -760,7 +772,7 @@ mod tests {
         assert_eq!(
             driver
                 .run_shared_neuron_features_batch_v2(&handle, &[valid])
-                .expect("complete physical reference batch")
+                .fixture_value("complete physical reference batch")
                 .len(),
             1
         );
@@ -770,13 +782,13 @@ mod tests {
     #[test]
     fn rejects_excess_capacity_and_stale_head_before_returning_output() {
         let selected = manifest_for(&[head("cell.a")]);
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
         let mut invalid = head("cell.invalid");
         invalid.gate_q24.push(Q24);
         assert_eq!(driver.register_head(invalid), Err(Error::FeatureLimit));
-        let digest = driver.register_head(head("cell.a")).expect("head");
+        let digest = driver.register_head(head("cell.a")).fixture_value("head");
         let mut unauthorized = feature("r", "f".repeat(64), selected.weights_digest.clone());
-        let handle = driver.load(&selected).expect("load");
+        let handle = driver.load(&selected).fixture_value("load");
         assert_eq!(
             driver.run_neuron_features(&handle, &unauthorized),
             Err(Error::ModelNotLoaded)
@@ -793,9 +805,11 @@ mod tests {
     fn gated_driver_rejects_insufficient_resident_budget_before_sealing() {
         let candidate = head("cell.a");
         let selected = manifest_for(std::slice::from_ref(&candidate));
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
-        driver.register_head(candidate).expect("catalogued head");
-        let bytes = u64::try_from(driver.tensor_bytes).expect("resident bytes");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
+        driver
+            .register_head(candidate)
+            .fixture_value("catalogued head");
+        let bytes = u64::try_from(driver.tensor_bytes).fixture_value("resident bytes");
         assert!(bytes > 0);
         assert_eq!(
             driver.load_with_budget(&selected, bytes - 1),
@@ -805,15 +819,17 @@ mod tests {
         assert!(!driver.sealed);
         let handle = driver
             .load_with_budget(&selected, bytes)
-            .expect("exact budget");
+            .fixture_value("exact budget");
         assert_eq!(handle.observed_memory_bytes, bytes);
     }
 
     #[test]
     fn a_manifest_without_the_actual_head_catalog_is_not_loadable() {
         let wrong = manifest();
-        let mut driver = GatedHeadCpuDriverV2::new(wrong.clone()).expect("driver");
-        driver.register_head(head("cell.a")).expect("register");
+        let mut driver = GatedHeadCpuDriverV2::new(wrong.clone()).fixture_value("driver");
+        driver
+            .register_head(head("cell.a"))
+            .fixture_value("register");
         assert_eq!(driver.load(&wrong), Err(Error::ModelMismatch));
     }
 
@@ -824,7 +840,7 @@ mod tests {
         use codex_hepta_types::Generation;
         use codex_hepta_types::StableId;
 
-        let id = |value: &str| StableId::new(value.to_string()).expect("stable id");
+        let id = |value: &str| StableId::new(value.to_string()).fixture_value("stable id");
         let mut first = head("cell.a");
         let encoder = Digest32::of_bytes(b"encoder");
         first.encoder_digest = encoder.to_string();
@@ -836,15 +852,15 @@ mod tests {
         selected.preprocessor_digest = Digest32::of_bytes(b"preprocessor").to_string();
         selected.quantization_digest = Digest32::of_bytes(b"quantization").to_string();
 
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
-        let h_first = driver.register_head(first.clone()).expect("head a");
-        let h_second = driver.register_head(second.clone()).expect("head b");
-        let mut cache = SharedFeatureCacheV2::new(2, 512).expect("cache");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
+        let h_first = driver.register_head(first.clone()).fixture_value("head a");
+        let h_second = driver.register_head(second.clone()).fixture_value("head b");
+        let mut cache = SharedFeatureCacheV2::new(2, 512).fixture_value("cache");
         let identity = SharedFeatureIdentityV2 {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.prediction"),
             scope_id: id("scope.prediction"),
-            generation: Generation::new(3).expect("generation"),
+            generation: Generation::new(3).fixture_value("generation"),
             authority_epoch: 2,
             encoder_digest: encoder,
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -856,7 +872,7 @@ mod tests {
         };
         let snapshot = cache
             .insert(1, identity, 1000, std::sync::Arc::from([Q24 / 2, -Q24 / 4]))
-            .expect("snapshot");
+            .fixture_value("snapshot");
 
         let mk = |cell: &str, token: &str, head_digest: String| {
             let mut request = SharedNeuronFeatureRequestV2 {
@@ -881,8 +897,8 @@ mod tests {
                 weights_digest: selected.weights_digest.clone(),
                 expected_output_width: 1,
             };
-            let digest =
-                super::super::canonical_shared_neuron_payload_digest_v3(&request).expect("payload");
+            let digest = super::super::canonical_shared_neuron_payload_digest_v3(&request)
+                .fixture_value("payload");
             request.authorization.payload_digest = digest.clone();
             request.authorization.lease_payload_digest = digest;
             request
@@ -894,14 +910,15 @@ mod tests {
         // Both reservations are individually valid but the two Cells'
         // minimum output Vec allocations would exceed this grant. The Worker
         // must reject the *whole* cohort before dispatching any CPU work.
-        let mut bounded_driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("bounded");
+        let mut bounded_driver =
+            GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("bounded");
         bounded_driver
             .register_head(first.clone())
-            .expect("bounded head a");
+            .fixture_value("bounded head a");
         bounded_driver
             .register_head(second.clone())
-            .expect("bounded head b");
-        let resident = u64::try_from(bounded_driver.parameter_bytes()).expect("resident");
+            .fixture_value("bounded head b");
+        let resident = u64::try_from(bounded_driver.parameter_bytes()).fixture_value("resident");
         let bounded_grant = ResourceGrant {
             grant_id: "grant.bounded".into(),
             authority_epoch: 2,
@@ -915,10 +932,10 @@ mod tests {
         };
         let mut bounded_worker =
             InferenceWorker::new(1, "worker.bounded".into(), 3, bounded_grant, bounded_driver)
-                .expect("bounded worker");
+                .fixture_value("bounded worker");
         bounded_worker
             .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
-            .expect("bounded model load");
+            .fixture_value("bounded model load");
         assert_eq!(
             bounded_worker.run_shared_neuron_features_batch_v2(
                 100,
@@ -932,11 +949,14 @@ mod tests {
         // The two Cells share one immutable source Arc, but each gated
         // intermediate is separate. Duplicating the source fits the initial
         // floor here but must fail the full cohort budget before publication.
-        let mut memory_driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("memory driver");
-        memory_driver.register_head(first).expect("memory head a");
+        let mut memory_driver =
+            GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("memory driver");
+        memory_driver
+            .register_head(first)
+            .fixture_value("memory head a");
         memory_driver
             .register_head(second.clone())
-            .expect("memory head b");
+            .fixture_value("memory head b");
         let memory_grant = ResourceGrant {
             grant_id: "grant.shared-memory".into(),
             authority_epoch: 2,
@@ -956,10 +976,10 @@ mod tests {
             memory_grant,
             memory_driver,
         )
-        .expect("memory worker");
+        .fixture_value("memory worker");
         memory_worker
             .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
-            .expect("memory model load");
+            .fixture_value("memory model load");
         let mut duplicated = b.clone();
         let mut duplicate_snapshot = (*duplicated.snapshot).clone();
         duplicate_snapshot.features_q24 =
@@ -976,7 +996,7 @@ mod tests {
                     "model.gated",
                     vec![a.clone(), b.clone()],
                 )
-                .expect("shared Arc and separate gated scratch within budget")
+                .fixture_value("shared Arc and separate gated scratch within budget")
                 .len(),
             2
         );
@@ -1013,15 +1033,15 @@ mod tests {
             maximum_memory_bytes: 4096,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.reference".into(), 3, grant, driver).expect("worker");
+        let mut worker = InferenceWorker::new(1, "worker.reference".into(), 3, grant, driver)
+            .fixture_value("worker");
         worker
             .load_model_for_batch(1, selected, Digest32::of_bytes(b"normalizer"))
-            .expect("load");
+            .fixture_value("load");
         let mut aliased = b.clone();
         aliased.authorization.reservation_id = a.authorization.reservation_id.clone();
         let alias_digest = super::super::canonical_shared_neuron_payload_digest_v3(&aliased)
-            .expect("alias digest");
+            .fixture_value("alias digest");
         aliased.authorization.payload_digest = alias_digest.clone();
         aliased.authorization.lease_payload_digest = alias_digest;
         assert!(matches!(
@@ -1038,11 +1058,11 @@ mod tests {
         for (generation, authority_epoch) in [(4, 2), (3, 3)] {
             let mut mismatched = b.clone();
             let mut snapshot = (*mismatched.snapshot).clone();
-            snapshot.identity.generation = Generation::new(generation).expect("generation");
+            snapshot.identity.generation = Generation::new(generation).fixture_value("generation");
             snapshot.identity.authority_epoch = authority_epoch;
             mismatched.snapshot = std::sync::Arc::new(snapshot);
             let payload = super::super::canonical_shared_neuron_payload_digest_v3(&mismatched)
-                .expect("mismatched snapshot payload");
+                .fixture_value("mismatched snapshot payload");
             mismatched.authorization.payload_digest = payload.clone();
             mismatched.authorization.lease_payload_digest = payload;
             assert_eq!(
@@ -1067,7 +1087,7 @@ mod tests {
             }
             mixed.snapshot = std::sync::Arc::new(isolated_snapshot);
             let mixed_digest = super::super::canonical_shared_neuron_payload_digest_v3(&mixed)
-                .expect("fresh mixed-partition payload");
+                .fixture_value("fresh mixed-partition payload");
             mixed.authorization.payload_digest = mixed_digest.clone();
             mixed.authorization.lease_payload_digest = mixed_digest;
             assert_eq!(
@@ -1087,7 +1107,7 @@ mod tests {
         forged_snapshot.content_digest = Digest32::of_bytes(b"forged-feature-content");
         forged.snapshot = std::sync::Arc::new(forged_snapshot);
         let forged_payload = super::super::canonical_shared_neuron_payload_digest_v3(&forged)
-            .expect("forged payload binding");
+            .fixture_value("forged payload binding");
         forged.authorization.payload_digest = forged_payload.clone();
         forged.authorization.lease_payload_digest = forged_payload;
         assert_eq!(
@@ -1100,7 +1120,7 @@ mod tests {
 
         let results = worker
             .run_shared_neuron_features_batch_v2(100, "model.gated", vec![a.clone(), b.clone()])
-            .expect("batched references");
+            .fixture_value("batched references");
         assert_eq!(results.len(), 2);
         assert_eq!(results[0].drive_q24, vec![Q24 / 2]);
         assert_eq!(results[1].drive_q24, vec![Q24]);
@@ -1122,7 +1142,7 @@ mod tests {
         let mut wrong_head = b;
         wrong_head.head_digest = a.head_digest.clone();
         let payload = super::super::canonical_shared_neuron_payload_digest_v3(&wrong_head)
-            .expect("rebind wrong head");
+            .fixture_value("rebind wrong head");
         wrong_head.authorization.payload_digest = payload.clone();
         wrong_head.authorization.lease_payload_digest = payload;
         assert_eq!(
@@ -1152,10 +1172,10 @@ mod tests {
         let a = head("cell.a");
         let b = head("cell.b");
         let selected = manifest_for(&[a.clone(), b.clone()]);
-        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
-        let ha = driver.register_head(a).expect("a");
-        driver.register_head(b).expect("b");
-        let handle = driver.load(&selected).expect("load");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).fixture_value("driver");
+        let ha = driver.register_head(a).fixture_value("a");
+        driver.register_head(b).fixture_value("b");
+        let handle = driver.load(&selected).fixture_value("load");
         let mismatch = driver.compute_parts(
             &ha,
             "a".repeat(64).as_str(),
@@ -1176,14 +1196,15 @@ mod tests {
         use codex_hepta_types::Generation;
         use codex_hepta_types::StableId;
 
-        let id = |name: &str| StableId::new(name).expect("stable identity");
+        let id = |name: &str| StableId::new(name).fixture_value("stable identity");
         for cells in [64_usize, 256, 1_024, MAX_REGISTERED_HEADS] {
             let encoder = Digest32::of_bytes(b"synthetic-encoder");
             let mut candidates = Vec::with_capacity(cells);
             for index in 0..cells {
                 let mut candidate = head(&format!("cell.{index:04}"));
                 candidate.encoder_digest = encoder.to_string();
-                candidate.gate_q24[0] = Q24 + i64::try_from(index).expect("bounded index") * 1_024;
+                candidate.gate_q24[0] =
+                    Q24 + i64::try_from(index).fixture_value("bounded index") * 1_024;
                 candidates.push(candidate);
             }
             let mut manifest = manifest_for(&candidates);
@@ -1195,13 +1216,13 @@ mod tests {
             manifest.preprocessor_digest = preprocessor.to_string();
             manifest.quantization_digest = quantization.to_string();
             let registration_started = Instant::now();
-            let mut driver = GatedHeadCpuDriverV2::new(manifest.clone()).expect("driver");
+            let mut driver = GatedHeadCpuDriverV2::new(manifest.clone()).fixture_value("driver");
             let head_digests: Vec<_> = candidates
                 .into_iter()
                 .map(|candidate| {
                     driver
                         .register_head(candidate)
-                        .expect("register selected head")
+                        .fixture_value("register selected head")
                 })
                 .collect();
             let registration_time = registration_started.elapsed();
@@ -1227,15 +1248,15 @@ mod tests {
                 semantic_digest: "1".repeat(64),
             };
             let mut worker = InferenceWorker::new(1, "worker.scale".into(), 3, grant, driver)
-                .expect("reference worker");
+                .fixture_value("reference worker");
             worker
                 .load_model_for_batch(1, manifest.clone(), normalizer)
-                .expect("exact catalog");
+                .fixture_value("exact catalog");
             let identity = SharedFeatureIdentityV2 {
                 principal_id: id("principal.synthetic"),
                 purpose_id: id("purpose.prediction"),
                 scope_id: id("scope.prediction"),
-                generation: Generation::new(3).expect("generation"),
+                generation: Generation::new(3).fixture_value("generation"),
                 authority_epoch: 2,
                 encoder_digest: encoder,
                 tokenizer_digest: tokenizer,
@@ -1245,10 +1266,10 @@ mod tests {
                 source_frontier_digest: Digest32::of_bytes(b"source-frontier"),
                 input_digest: Digest32::of_bytes(b"synthetic feature input"),
             };
-            let mut cache = SharedFeatureCacheV2::new(1, 256).expect("feature cache");
+            let mut cache = SharedFeatureCacheV2::new(1, 256).fixture_value("feature cache");
             let snapshot = cache
                 .insert(1, identity, 100_000, Arc::from([Q24 / 2, -Q24 / 4]))
-                .expect("one physical feature pair");
+                .fixture_value("one physical feature pair");
             let mut latency_us = Vec::with_capacity(cells / 32);
             for (batch_index, batch) in head_digests.chunks_exact(32).enumerate() {
                 let offset = batch_index * 32;
@@ -1281,7 +1302,7 @@ mod tests {
                         };
                         let digest =
                             super::super::canonical_shared_neuron_payload_digest_v3(&request)
-                                .expect("canonical scoped payload");
+                                .fixture_value("canonical scoped payload");
                         request.authorization.payload_digest = digest.clone();
                         request.authorization.lease_payload_digest = digest;
                         request
@@ -1290,7 +1311,7 @@ mod tests {
                 let start = Instant::now();
                 let receipts = worker
                     .run_shared_neuron_features_batch_v2(100, "model.gated", requests)
-                    .expect("reference driver batch");
+                    .fixture_value("reference driver batch");
                 latency_us.push(start.elapsed().as_micros());
                 assert_eq!(receipts.len(), batch.len());
                 for (row, receipt) in receipts.into_iter().enumerate() {
@@ -1299,7 +1320,7 @@ mod tests {
                     assert_eq!(receipt.head_digest, batch[row]);
                     assert_eq!(
                         receipt.drive_q24,
-                        vec![Q24 / 2 + i64::try_from(index).expect("bounded index") * 512]
+                        vec![Q24 / 2 + i64::try_from(index).fixture_value("bounded index") * 512]
                     );
                     assert_eq!(receipt.prediction_q24, vec![-Q24 / 4]);
                     assert!(!receipt.authority.grants_any());
@@ -1346,8 +1367,8 @@ mod tests {
             Err(Error::ModelAlreadyLoaded)
         );
         let selected = manifest_for(std::slice::from_ref(&first));
-        let mut driver = GatedHeadCpuDriverV2::new(selected).expect("driver");
-        driver.register_head(first).expect("first");
+        let mut driver = GatedHeadCpuDriverV2::new(selected).fixture_value("driver");
+        driver.register_head(first).fixture_value("first");
         assert_eq!(driver.register_head(second), Err(Error::ModelAlreadyLoaded));
     }
 

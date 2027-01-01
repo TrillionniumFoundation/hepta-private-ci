@@ -22,14 +22,14 @@ use crate::MatrixTransportError;
 use crate::content::ROOM_MESSAGE_EVENT_TYPE;
 use crate::content::outbound_message_content;
 
-// Retain the existing session persistence, durable sync and error classifiers
-// byte-for-byte. This module and its Client type cannot escape the facade.
+// Session persistence, durable sync and error classifiers remain private.
+// This module and its Client type cannot escape the facade.
 mod implementation {
-    include!("sdk_implementation.rs");
-
     pub(super) fn classify_send_error(error: &MatrixSdkTransportError) -> MatrixTransportError {
         classify_sdk_send_error(error)
     }
+
+    include!("sdk_implementation.rs");
 }
 
 pub use implementation::MatrixSdkError;

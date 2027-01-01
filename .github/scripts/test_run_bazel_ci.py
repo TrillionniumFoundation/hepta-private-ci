@@ -141,18 +141,22 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
         unix_capacity = "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin"
+        matrix_crypto = "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-crypto-migration-qualification-test"
+        matrix_synapse = (
+            "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-synapse-qualification-test"
+        )
         query_output = self.root / "clippy-query.txt"
         query_output.write_text(
             f"{unit}\n{retrieval}\n{gnu_owner}\n{other_package}\n"
             f"{arg0}\n{arg0_gnu_owner}\n{arg0_other_package}\n"
-            f"{native}\n{cross}\n{unix_process}\n{unix_capacity}\n",
+            f"{native}\n{cross}\n{unix_process}\n{unix_capacity}\n{matrix_crypto}\n{matrix_synapse}\n",
             encoding="utf-8",
         )
         script = SCRIPTS.parents[1] / "scripts/list-bazel-clippy-targets.sh"
         for runner_os, flags, integration in (
             ("Windows", [], [native]),
             ("Windows", ["--windows-cross-compile"], [cross]),
-            ("Linux", [], [native, unix_process, unix_capacity]),
+            ("Linux", [], [native, unix_process, unix_capacity, matrix_crypto, matrix_synapse]),
             ("macOS", [], [native, unix_process, unix_capacity]),
         ):
             with self.subTest(runner_os=runner_os, flags=flags):
@@ -508,6 +512,30 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                     Path(pattern_file).exists(),
                     "failed Bazel must release its target file",
                 )
+
+    def test_native_windows_preserves_explicit_host_platform(self) -> None:
+        platform = "//:custom_windows_host"
+        for override in (
+            (f"--host_platform={platform}",),
+            ("--host_platform", platform),
+        ):
+            with self.subTest(override=override):
+                self.log.unlink(missing_ok=True)
+                result, calls = self.run_wrapper(
+                    "--windows-msvc-host-platform",
+                    "--",
+                    "build",
+                    *override,
+                    "--",
+                    "//fake:target",
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                args = calls[0]
+                offset = args.index(override[0])
+                self.assertEqual(args[offset : offset + len(override)], list(override))
+                self.assertNotIn("--host_platform=//:local_windows_msvc", args)
+                self.assertEqual(args[args.index("--") + 1 :], ["//fake:target"])
 
     def test_native_windows_forwards_required_msvc_environment(self) -> None:
         result, calls = self.run_wrapper(

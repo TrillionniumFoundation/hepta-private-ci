@@ -16,7 +16,7 @@ use crate::SharedTerminalRuntimeRequestV1 as Request;
 
 #[path = "native_terminal_capture_test_support.rs"]
 mod support;
-use support::Capture;
+pub(crate) use support::Capture;
 
 #[tokio::test]
 async fn native_capture_preserves_censored_usefulness_and_distinct_generations() {

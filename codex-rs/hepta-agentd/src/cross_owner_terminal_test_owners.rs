@@ -91,6 +91,7 @@ pub(super) fn learning(
     path: &Path,
     now: u64,
     unit: u64,
+    objective_digest: Digest32,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
     std::fs::create_dir(path).expect("ledger directory");
     let keys = [
@@ -121,7 +122,7 @@ pub(super) fn learning(
         .collect();
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("native-scope"),
-        objective_digest: digest("native-objective"),
+        objective_digest,
         authority_epoch: 7,
         signers: principals
             .iter()
@@ -328,16 +329,19 @@ pub(super) fn artifact_owner(path: &Path, now: u64) -> LearningArtifactOwnerServ
     .expect("artifact owner")
 }
 
-pub(super) fn decision(name: &str) -> ProductionDecisionV2 {
-    let candidates = vec![id("read"), id("abstain")];
+pub(super) fn decision(
+    name: &str,
+    context: &super::fixture::ObservationContext,
+) -> ProductionDecisionV2 {
+    let candidates = vec![context.read_action.clone(), id("abstain")];
     ProductionDecisionV2 {
         record_id: id(&format!("{name}.decision")),
         episode_id: id(&format!("{name}.episode")),
-        run_snapshot_digest: digest("native-run-snapshot"),
-        objective_digest: digest("native-objective"),
+        run_snapshot_digest: context.run_snapshot_digest,
+        objective_digest: context.objective_digest,
         policy_digest: digest("native-policy"),
         candidate_ids: candidates.clone(),
-        selected_candidate_id: id("read"),
+        selected_candidate_id: context.read_action.clone(),
         selected_propensity: ProbabilityQ32::ONE,
         completeness: CandidateSetCompletenessReceiptV1 {
             set_id: id(&format!("{name}.candidate-set")),

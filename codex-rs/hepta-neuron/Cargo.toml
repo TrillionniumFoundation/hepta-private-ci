@@ -42,12 +42,22 @@ required-features = ["memory-cell-qualification"]
 [lints]
 workspace = true
 
+[[example]]
+name = "cell_head_artifact_readback_v1"
+test = true
+
 [dependencies]
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
+hmac = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+sha2 = { workspace = true }
+
+[target.'cfg(unix)'.dev-dependencies]
+libc = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }
+tempfile = { workspace = true }

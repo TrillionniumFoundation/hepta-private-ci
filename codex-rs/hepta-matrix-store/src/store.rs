@@ -137,6 +137,7 @@ impl MatrixDurableStore {
         }
         create_private_directory(&root)?;
         let path = root.join(MATRIX_DB_FILENAME);
+        validate_database_paths(&path)?;
         let sqlite_home =
             AbsolutePathBuf::try_from(root).map_err(|_| MatrixDurableError::Invalid)?;
         let pool = SqliteConfig::from_sqlite_home(sqlite_home)
@@ -1660,6 +1661,21 @@ impl MatrixDurableStore {
                     ) OR (
                      state = 'in_flight' AND lease_until_ms <= ?
                     )
+                   )
+               AND NOT EXISTS (
+                    SELECT 1
+                    FROM outbox_txns AS current_txn
+                    JOIN outbox_txns AS root_txn
+                      ON root_txn.logical_outbox_id = current_txn.logical_outbox_id
+                     AND root_txn.revision = (
+                         SELECT MIN(candidate.revision) FROM outbox_txns AS candidate
+                         WHERE candidate.logical_outbox_id = current_txn.logical_outbox_id
+                     )
+                    JOIN outbox_messages AS root_message
+                      ON root_message.outbox_id = root_txn.outbox_id
+                    WHERE current_txn.txn_id = outbox.stable_txn_id
+                      AND current_txn.revision != root_txn.revision
+                      AND root_message.state IN ('pending', 'in_flight', 'retry_scheduled')
                    )
              ORDER BY next_attempt_at_ms, outbox_id LIMIT ?",
         )
@@ -4215,7 +4231,7 @@ fn validate_stored_identity(value: &str) -> Result<(), MatrixDurableError> {
 }
 
 fn validate_sync_token(value: &str) -> Result<(), MatrixDurableError> {
-    if !(1..=4096).contains(&value.len()) || !value.bytes().all(|byte| byte.is_ascii_graphic()) {
+    if !sync_v2_tombstone::valid_sync_token(value) {
         return Err(MatrixDurableError::Invalid);
     }
     Ok(())
@@ -4241,7 +4257,30 @@ fn unavailable(_error: impl std::fmt::Display) -> MatrixDurableError {
 }
 
 fn create_private_directory(path: &Path) -> Result<(), MatrixDurableError> {
-    fs::create_dir_all(path).map_err(unavailable)?;
+    if !path.is_absolute() {
+        return Err(MatrixDurableError::Invalid);
+    }
+    let directories = path
+        .ancestors()
+        .take_while(|ancestor| ancestor.is_absolute())
+        .collect::<Vec<_>>();
+    for directory in directories.into_iter().rev() {
+        let metadata = match fs::symlink_metadata(directory) {
+            Ok(metadata) => metadata,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                match fs::create_dir(directory) {
+                    Ok(()) => {}
+                    Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                    Err(error) => return Err(unavailable(error)),
+                }
+                fs::symlink_metadata(directory).map_err(unavailable)?
+            }
+            Err(error) => return Err(unavailable(error)),
+        };
+        if !metadata.is_dir() || is_reparse_point(&metadata) {
+            return Err(MatrixDurableError::Invalid);
+        }
+    }
     let canonical = path.canonicalize().map_err(unavailable)?;
     #[cfg(not(windows))]
     if canonical != path {
@@ -4259,6 +4298,43 @@ fn create_private_directory(path: &Path) -> Result<(), MatrixDurableError> {
     Ok(())
 }
 
+fn validate_database_paths(path: &Path) -> Result<(), MatrixDurableError> {
+    let name = path.file_name().ok_or(MatrixDurableError::Invalid)?;
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        let mut filename = name.to_os_string();
+        filename.push(suffix);
+        let metadata = match fs::symlink_metadata(path.with_file_name(filename)) {
+            Ok(metadata) => metadata,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(unavailable(error)),
+        };
+        if !metadata.is_file() || is_reparse_point(&metadata) {
+            return Err(MatrixDurableError::AccessDenied);
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            if metadata.nlink() != 1 {
+                return Err(MatrixDurableError::AccessDenied);
+            }
+        }
+    }
+    Ok(())
+}
+
+fn is_reparse_point(_metadata: &fs::Metadata) -> bool {
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        _metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+    }
+    #[cfg(not(windows))]
+    {
+        false
+    }
+}
+
 fn protect_database_file(_path: &Path) -> Result<(), MatrixDurableError> {
     #[cfg(unix)]
     {
@@ -4270,15 +4346,12 @@ fn protect_database_file(_path: &Path) -> Result<(), MatrixDurableError> {
 
 #[cfg(windows)]
 fn windows_owner_path_matches(canonical: &Path, requested: &Path) -> std::io::Result<bool> {
-    use std::os::windows::fs::MetadataExt;
-
     if !same_windows_owner_path_spelling(canonical, requested) {
         return Ok(false);
     }
 
-    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
     for ancestor in requested.ancestors().take_while(|path| path.is_absolute()) {
-        if fs::symlink_metadata(ancestor)?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+        if is_reparse_point(&fs::symlink_metadata(ancestor)?) {
             return Ok(false);
         }
     }

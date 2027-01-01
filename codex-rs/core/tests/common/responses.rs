@@ -35,7 +35,7 @@ use wiremock::http::HeaderValue;
 use wiremock::matchers::method;
 use wiremock::matchers::path_regex;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct ResponseMock {
     requests: Arc<Mutex<Vec<ResponsesRequest>>>,
 }
@@ -1790,4 +1790,28 @@ fn validate_request_body_invariants(request: &wiremock::Request) {
             "Tool search output is missing for call id: {cid}",
         );
     }
+}
+
+/// Generate SSE from each captured request, retaining the standard matchers and call count.
+pub async fn mount_generated_sse<F>(server: &MockServer, expected: u64, reply: F) -> ResponseMock
+where
+    F: Fn(&ResponsesRequest) -> String + Send + Sync + 'static,
+{
+    struct Generated<F>(F);
+    impl<F> Respond for Generated<F>
+    where
+        F: Fn(&ResponsesRequest) -> String + Send + Sync + 'static,
+    {
+        fn respond(&self, request: &wiremock::Request) -> ResponseTemplate {
+            sse_response((self.0)(&ResponsesRequest(request.clone())))
+        }
+    }
+
+    let (mock, captured) = base_mock();
+    mock.respond_with(Generated(reply))
+        .up_to_n_times(expected)
+        .expect(expected)
+        .mount(server)
+        .await;
+    captured
 }

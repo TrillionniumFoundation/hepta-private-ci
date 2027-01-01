@@ -196,8 +196,6 @@ jobs:
 
       - name: Set up Rust toolchain for Cargo smoke
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
-        with:
-          toolchain: "1.96.0"
 
       - name: Pin installed Cargo binary
         shell: bash
@@ -352,6 +350,8 @@ jobs:
           cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
+          else
+            cargo_args+=(--no-default-features)
           fi
 
           (
@@ -397,9 +397,16 @@ jobs:
       GIT_CONFIG_KEY_0: core.longpaths
       GIT_CONFIG_VALUE_0: "true"
     steps:
-      - name: Enable Git long paths before checkout
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
         shell: pwsh
-        run: git config --global core.longpaths true
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
@@ -430,7 +437,6 @@ jobs:
       - name: Set up Codex Rust toolchain for Cargo smoke
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
-          toolchain: "1.96.0"
           targets: ${{ matrix.target }}
 
       - name: Install rusty_v8 Rust toolchain

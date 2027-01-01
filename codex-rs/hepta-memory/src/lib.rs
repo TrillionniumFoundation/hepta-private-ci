@@ -24,6 +24,7 @@ mod cognitive_retrieval_adapter;
 mod cognitive_revision_native;
 mod cognitive_runtime;
 mod cognitive_store;
+mod compact_capacity;
 mod compact_persistence;
 mod framing;
 mod h7_feedback;
@@ -97,8 +98,10 @@ mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
 
+pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
+pub use shared_experience::SharedExperienceReadbackV1;
 pub use shared_experience::SharedExperienceUseV1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;

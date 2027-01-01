@@ -353,7 +353,7 @@ E_0\le\|\widehat G-G\|_\infty+\sum_{t=0}^{H-1}\epsilon_t.
 ## 7. 一手文献支持的范围
 
 [Merton，Journal of Economic Theory，1971](https://www.sfu.ca/~kkasa/Merton_71.pdf)
-提供连续时间消费与投资控制的经典结构；[Duffie–Epstein，Econometrica，1992](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)
+提供连续时间消费与投资控制的经典结构；[Duffie–Epstein，Econometrica，1992](https://people.bu.edu/lepstein/files-research/SDU1992.pdf) <!-- codespell:ignore bu -->
 给出随机微分递归效用的理论基础。本文的生成状态、输出义务和计算资源需要按本任务另行定义。
 
 [Adjoint Matching，ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/852f50969a9e523ec41d26f2f68bd456-Abstract-Conference.html)

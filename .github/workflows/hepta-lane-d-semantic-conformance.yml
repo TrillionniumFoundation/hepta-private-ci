@@ -75,10 +75,10 @@ jobs:
       GIT_CONFIG_KEY_0: core.longpaths
       GIT_CONFIG_VALUE_0: "true"
     steps:
-      - name: Enable Git long paths before checkout
+      - name: Enable Git long paths before checkout (Windows)
         if: runner.os == 'Windows'
-        shell: bash
-        working-directory: ${{ github.workspace }}
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
         run: git config --global core.longpaths true
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd

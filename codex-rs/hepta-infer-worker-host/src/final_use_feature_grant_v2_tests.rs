@@ -9,7 +9,7 @@ use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
 fn plan() -> issuer::Result<NeuronFeaturePlanV2> {
-    let id = |s| StableId::new(s);
+    let id = StableId::new;
     let d = |s: &str| Digest32::of_bytes(s.as_bytes());
     let generation = Generation::new(/*value*/ 1)?;
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis();
@@ -69,16 +69,30 @@ fn complete_proposal_roundtrips_and_every_field_is_bound() -> issuer::Result<()>
     assert_eq!(rebuilt.request(), original.request());
     assert_eq!(rebuilt.runtime(), original.runtime());
     let value = serde_json::to_value(&request)?;
-    for name in value["proposal"].as_object().expect("proposal").keys() {
+    for name in value["proposal"]
+        .as_object()
+        .ok_or("proposal must be an object")?
+        .keys()
+    {
         let mut changed = value.clone();
         let field = &mut changed["proposal"][name];
         match field {
             serde_json::Value::String(s) => s.push_str(".changed"),
             serde_json::Value::Number(n) => {
-                *field = serde_json::json!(n.as_u64().expect("integer") + 1)
+                *field = serde_json::json!(
+                    n.as_u64()
+                        .ok_or("proposal number must be an unsigned integer")?
+                        + 1
+                );
             }
             serde_json::Value::Array(a) => {
-                a[0] = serde_json::json!(a[0].as_i64().expect("integer") + 1)
+                let first = a.first_mut().ok_or("proposal array must not be empty")?;
+                *first = serde_json::json!(
+                    first
+                        .as_i64()
+                        .ok_or("proposal feature must be a signed integer")?
+                        + 1
+                );
             }
             _ => return Err("unexpected proposal field".into()),
         }

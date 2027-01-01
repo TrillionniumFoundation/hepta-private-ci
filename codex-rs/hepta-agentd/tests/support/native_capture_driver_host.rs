@@ -18,6 +18,7 @@ use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_infer_worker_host::native_app_server::*;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerRecord;
+use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_memory::*;
 use codex_hepta_paths::HeptaFleetRoot;
@@ -52,7 +53,7 @@ pub(super) struct ObjectivePublication {
     pub chain_digest: codex_hepta_types::Digest32,
 }
 
-pub(super) struct DriverHost {
+pub struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
@@ -135,6 +136,102 @@ impl DriverHost {
         context_actions: bool,
         objective_entry: ObjectiveEntry,
     ) -> TestResult<Self> {
+        Box::pin(ReadyHost::launch_profile(
+            base_url,
+            LaunchProfile {
+                retrieval_enabled,
+                evaluated,
+                context_actions,
+                objective_entry,
+                claims: if retrieval_enabled { 3 } else { 2 },
+            },
+            |path, now, objective| {
+                let (writer, signing) = match objective {
+                    Some(objective) => owners::learning_with_objective(
+                        path,
+                        owners::WitnessMode::Writable,
+                        now,
+                        digest("native-ledger-binding"),
+                        objective,
+                    )?,
+                    None => owners::learning(path, owners::WitnessMode::Writable, now)?,
+                };
+                Ok((writer, signing, None))
+            },
+        ))
+        .await?
+        .admit_first()
+        .await
+    }
+}
+
+struct LaunchProfile {
+    retrieval_enabled: bool,
+    evaluated: Option<EvaluatedRankerFactory>,
+    context_actions: bool,
+    objective_entry: ObjectiveEntry,
+    claims: u8,
+}
+
+// Read-only reconciliation can start the original owner without a fresh Decision.
+pub(super) struct ReadyHost {
+    root: tempfile::TempDir,
+    identity: AgentdIdentity,
+    pub handle: SharedTerminalRuntimeHandleV1,
+    pub signing: Arc<Signing>,
+    pub policy: Sha256Digest,
+    replay_source: Arc<CognitiveStore>,
+    replay_source_use: Option<SharedExperienceUseV1>,
+    objective_owner: Option<Arc<super::objective_owner::ObjectiveOwner>>,
+    pub driver: AppServerModelDriver,
+    evaluated_ranker: Option<Arc<PinnedCognitiveRanker>>,
+    learned_context_order: Vec<CognitiveContextItem>,
+    initial_recall_order: Vec<CognitiveContextItem>,
+    ranker_payload_digest: Option<codex_hepta_types::Digest32>,
+    retained_retrieval_context: Option<RetrievalExecutionContextV1>,
+    registry: FleetRegistry,
+    retrieval_enabled: bool,
+    context_actions: bool,
+    pub runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
+    pub issuer: tokio::task::JoinHandle<TestResult<()>>,
+}
+
+impl ReadyHost {
+    pub async fn launch(
+        base_url: &str,
+        claims: u8,
+        open: impl FnOnce(&Path, u64) -> TestResult<(LedgerWriter, Signing, Option<Sha256Digest>)>,
+    ) -> TestResult<Self> {
+        Self::launch_profile(
+            base_url,
+            LaunchProfile {
+                retrieval_enabled: false,
+                evaluated: None,
+                context_actions: false,
+                objective_entry: ObjectiveEntry::ExistingFixture,
+                claims,
+            },
+            |path, now, _| open(path, now),
+        )
+        .await
+    }
+
+    async fn launch_profile(
+        base_url: &str,
+        profile: LaunchProfile,
+        open: impl FnOnce(
+            &Path,
+            u64,
+            Option<codex_hepta_types::Digest32>,
+        ) -> TestResult<(LedgerWriter, Signing, Option<Sha256Digest>)>,
+    ) -> TestResult<Self> {
+        let LaunchProfile {
+            retrieval_enabled,
+            evaluated,
+            context_actions,
+            objective_entry,
+            claims,
+        } = profile;
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -234,22 +331,11 @@ impl DriverHost {
                 super::objective_source::ObjectiveSource::new(now)?,
             )),
         };
-        let (writer, signing) = if let Some(source) = &objective_source {
-            owners::learning_with_objective(
-                &canonical.join("learning"),
-                owners::WitnessMode::Writable,
-                now,
-                digest("native-ledger-binding"),
-                source.objective_digest,
-            )?
-        } else {
-            owners::learning(
-                &canonical.join("learning"),
-                owners::WitnessMode::Writable,
-                now,
-            )?
-        };
-        let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
+        let (writer, signing, prior) = open(
+            &canonical.join("learning"),
+            now,
+            objective_source.as_ref().map(|source| source.objective_digest),
+        )?;
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
@@ -372,8 +458,13 @@ impl DriverHost {
         } else {
             config
         };
-        let replay_source_use = seed_replay(&source, &consumer).await?;
-        let policy = replay_source_use.policy_id().clone();
+        let (policy, replay_source_use) = match prior {
+            Some(policy) => (policy, None),
+            None => {
+                let retained = seed_replay(&source, &consumer).await?;
+                (retained.policy_id().clone(), Some(retained))
+            }
+        };
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
         } else if codex_utils_cargo_bin::runfiles_available() {
@@ -448,7 +539,7 @@ impl DriverHost {
         let (authorizer, issuer) = effect::start(
             &canonical.join("effect"),
             agent.clone().to_string(),
-            if retrieval_enabled { 3 } else { 2 },
+            claims,
         )
         .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
@@ -459,6 +550,59 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
+        Ok(Self {
+            root,
+            identity,
+            handle,
+            signing,
+            policy,
+            replay_source: source,
+            replay_source_use,
+            objective_owner,
+            driver,
+            evaluated_ranker,
+            learned_context_order,
+            initial_recall_order,
+            ranker_payload_digest,
+            retained_retrieval_context,
+            registry,
+            retrieval_enabled,
+            context_actions,
+            runtime,
+            issuer,
+        })
+    }
+
+    pub async fn admit_first(self) -> TestResult<DriverHost> {
+        let Self {
+            root,
+            identity,
+            handle,
+            signing,
+            policy,
+            replay_source: source,
+            replay_source_use,
+            objective_owner,
+            driver,
+            evaluated_ranker,
+            learned_context_order,
+            initial_recall_order,
+            ranker_payload_digest,
+            retained_retrieval_context,
+            registry,
+            retrieval_enabled,
+            context_actions,
+            runtime,
+            issuer,
+        } = self;
+        // A historical-only owner intentionally has no fresh replay authority.
+        let replay_source_use = replay_source_use
+            .ok_or("a new capture Decision requires the original live replay source use")?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            identity.agent_id.clone(),
+            identity.spawn_generation,
+        )?;
         let mut objective_publication = None;
         let (original, intelligence) = if let Some(owner) = &objective_owner {
             use codex_hepta_types::Digest32;
@@ -554,7 +698,7 @@ impl DriverHost {
             )
             .await?
         };
-        Ok(Self {
+        Ok(DriverHost {
             root,
             identity,
             handle,
@@ -578,7 +722,9 @@ impl DriverHost {
             issuer,
         })
     }
+}
 
+impl DriverHost {
     pub async fn admit_next(&mut self) -> TestResult<()> {
         self.admit_named("capture-recovery").await
     }

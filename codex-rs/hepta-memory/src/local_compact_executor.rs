@@ -39,6 +39,7 @@ use crate::LocalLeaseOutboxError;
 use crate::RehydrationPlan;
 use crate::RehydrationStatus;
 use crate::checkpoint_digest;
+use crate::compact_capacity::CompactAppendBudget;
 
 #[path = "local_compact_fixed_columns.rs"]
 mod fixed_columns;
@@ -47,7 +48,7 @@ pub const LOCAL_COMPACT_EXECUTOR_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_COMPACT_EXECUTOR_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_COMPACT_EXECUTOR_EXTERNAL_EFFECTS: bool = false;
 pub const LOCAL_COMPACT_EXECUTOR_KG_WRITE_AUTHORITY: bool = false;
-const MAX_JOURNAL_EVENTS: usize = 4_096;
+pub(crate) const MAX_JOURNAL_EVENTS: usize = 4_096;
 
 #[derive(Debug, Error)]
 pub enum LocalCompactExecutorError {
@@ -469,8 +470,10 @@ impl LocalCompactExecutor {
                 }
             }
             let mut journal = self.load_journal(transaction.transaction()).await?;
+            let budget = CompactAppendBudget::capture(&journal)?;
             let before = journal.entries().len();
             let result = mutation(&mut journal).map_err(Into::<LocalCompactExecutorError>::into)?;
+            budget.validate_after(&journal)?;
             for entry in &journal.entries()[before..] {
                 self.insert_event(transaction.transaction(), entry).await?;
             }

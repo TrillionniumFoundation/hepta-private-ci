@@ -273,7 +273,11 @@ async fn read_evidence(
     {
         return Err(E::Corrupt("shared Replay source content bounds".into()));
     }
-    let bytes = memory_bytes as u64 + sizes.iter().map(|n| n.unwrap_or(0) as u64).sum::<u64>();
+    let bytes = memory_bytes as u64
+        + sizes
+            .iter()
+            .map(|n| n.unwrap_or(/*default*/ 0) as u64)
+            .sum::<u64>();
     *remaining = remaining
         .checked_sub(bytes)
         .ok_or_else(|| E::Invalid("shared Replay content budget".into()))?;

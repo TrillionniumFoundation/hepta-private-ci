@@ -21,7 +21,6 @@ use codex_hepta_intelligence::PlasticityAnchorCommitterV1;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::DurableLedgerError;
-use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_plasticity::DurableRegistryAnchorV1;
 use codex_hepta_plasticity::GeneratedParameterCandidateSetV3;
 use codex_hepta_plasticity::GeneratorCoverageReceiptV1;
@@ -33,6 +32,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::AgentdPlasticityProposalContextV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalErrorV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
@@ -670,15 +670,18 @@ pub fn resolve_agentd_plasticity_admission_v1(
 /// transplanted across artifact/ledger changes.
 pub fn propose_agentd_plasticity_v1(
     request: ParameterPlasticityProductRequestV1,
-    artifacts: &ArtifactRegistry,
-    ledger: &DurableLedger,
-    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
-    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
-    verifier: &LearningEvidenceVerifierV1,
-    writer: &mut AnchoredPlasticityWriterV1,
-    anchor_store: &mut AgentdPlasticityAnchorStoreV1,
+    context: AgentdPlasticityProposalContextV1<'_>,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    let AgentdPlasticityProposalContextV1 {
+        artifacts,
+        ledger,
+        owner_evidence_resolver,
+        owner_evidence_policy,
+        verifier,
+        writer,
+        anchor_store,
+    } = context;
     propose_agentd_plasticity_from_snapshot_v1(
         request,
         artifacts,

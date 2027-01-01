@@ -353,10 +353,10 @@ impl AgentRunCoordinator {
             if record.phase != RunPhase::Admitted {
                 return Err(AgentRunError::InvalidTransition);
             }
+            advance_revision(record)?;
             record.context_digest = Some(attachment.context_digest);
             record.compilation_receipt_digest = Some(attachment.compilation_receipt_digest);
             record.phase = RunPhase::ContextAttached;
-            advance_revision(record)?;
             Ok(receipt(record, /*idempotent*/ false))
         }
     }
@@ -390,8 +390,8 @@ impl AgentRunCoordinator {
             if record.phase != RunPhase::ContextAttached {
                 return Err(AgentRunError::ContextRequired);
             }
-            record.phase = RunPhase::Dispatched;
             advance_revision(record)?;
+            record.phase = RunPhase::Dispatched;
             Ok(receipt(record, /*idempotent*/ false))
         }
     }
@@ -430,16 +430,17 @@ impl AgentRunCoordinator {
 
             let disposition = match record.phase {
                 RunPhase::Admitted | RunPhase::ContextAttached => {
+                    advance_revision(record)?;
                     record.phase = RunPhase::Cancelled;
                     record.cancel_reason = Some(reason.to_string());
-                    advance_revision(record)?;
                     CancellationDisposition::CancelledBeforeDispatch
                 }
                 RunPhase::Dispatched => {
+                    let deadline = cancel_ack_deadline(now_ms)?;
+                    advance_revision(record)?;
                     record.phase = RunPhase::Cancelling;
                     record.cancel_reason = Some(reason.to_string());
-                    record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                    advance_revision(record)?;
+                    record.cancel_ack_deadline_ms = Some(deadline);
                     CancellationDisposition::CancellingAfterDispatch
                 }
                 RunPhase::Cancelling => {
@@ -507,9 +508,9 @@ impl AgentRunCoordinator {
             } else if phase != RunPhase::Indeterminate {
                 return Err(AgentRunError::TerminalObservationRequired);
             }
+            advance_revision(record)?;
             record.phase = phase;
             record.cancel_ack_deadline_ms = None;
-            advance_revision(record)?;
             Ok(receipt(record, /*idempotent*/ false))
         }
     }
@@ -605,15 +606,16 @@ impl AgentRunCoordinator {
                 }
                 match record.phase {
                     RunPhase::Admitted | RunPhase::ContextAttached => {
+                        advance_revision(record)?;
                         record.phase = RunPhase::Cancelled;
                         record.cancel_reason = Some(reason.to_string());
-                        advance_revision(record)?;
                     }
                     RunPhase::Dispatched => {
+                        let deadline = cancel_ack_deadline(now_ms)?;
+                        advance_revision(record)?;
                         record.phase = RunPhase::Cancelling;
                         record.cancel_reason = Some(reason.to_string());
-                        record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                        advance_revision(record)?;
+                        record.cancel_ack_deadline_ms = Some(deadline);
                     }
                     RunPhase::Cancelling
                     | RunPhase::Cancelled
@@ -635,12 +637,12 @@ impl AgentRunCoordinator {
             #[cfg(not(feature = "hia-native"))]
             let record_changed =
                 if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
+                    advance_revision(record)?;
                     record.phase = RunPhase::Indeterminate;
                     record.cancel_ack_deadline_ms = None;
                     if record.cancel_reason.is_none() {
                         record.cancel_reason = Some(reason.to_string());
                     }
-                    advance_revision(record)?;
                     true
                 } else {
                     false
@@ -822,9 +824,9 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
             .cancel_ack_deadline_ms
             .is_some_and(|deadline| deadline <= now_ms)
     {
+        advance_revision(record)?;
         record.phase = RunPhase::Indeterminate;
         record.cancel_ack_deadline_ms = None;
-        advance_revision(record)?;
         return Ok(true);
     }
     if record.snapshot.deadline_ms > now_ms {
@@ -832,16 +834,17 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
     }
     match record.phase {
         RunPhase::Admitted | RunPhase::ContextAttached => {
+            advance_revision(record)?;
             record.phase = RunPhase::Cancelled;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            advance_revision(record)?;
             Ok(true)
         }
         RunPhase::Dispatched => {
+            let deadline = cancel_ack_deadline(now_ms)?;
+            advance_revision(record)?;
             record.phase = RunPhase::Cancelling;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-            advance_revision(record)?;
+            record.cancel_ack_deadline_ms = Some(deadline);
             Ok(true)
         }
         RunPhase::Cancelling

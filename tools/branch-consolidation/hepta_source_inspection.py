@@ -27,6 +27,7 @@ class SourceIndex:
     """Cache tree identities across branch tips; never follow filesystem symlinks."""
 
     def __init__(self, root: Path):
+        self.root = root
         self.process = subprocess.Popen(
             ["git", "-C", str(root), "cat-file", "--batch"],
             stdin=subprocess.PIPE,
@@ -37,6 +38,9 @@ class SourceIndex:
         self.commits = {}
         self.protected = {}
         self.manifests = {}
+        self.hia_history = {}
+        self.changed_history = {}
+        self.dependency_guards = {}
 
     def __enter__(self):
         return self
@@ -116,6 +120,63 @@ class SourceIndex:
             self.protected[tree] = tuple(sorted(paths))
         return self.protected[tree]
 
+    def hia_reason(self, commit: str, baseline: str | None = None) -> str | None:
+        """Distinguish inherited HIA only against an explicitly validated baseline."""
+        source_has_hia = bool(self.hia_paths(self.tree(commit)))
+        if baseline is None:
+            return "hia_source_tree" if source_has_hia else None
+        if not isinstance(baseline, str) or re.fullmatch(r"[0-9a-f]{40}", baseline) is None:
+            raise SourceInspectionError("HIA history requires an immutable baseline SHA")
+        key = (baseline, commit)
+        if key not in self.hia_history:
+            def git(*args: str, accepted=(0,)):
+                result = subprocess.run(
+                    ["git", "-C", str(self.root), *args], capture_output=True, text=True,
+                    encoding="utf-8", errors="surrogateescape", timeout=300,
+                )
+                if result.returncode not in accepted:
+                    raise SourceInspectionError("Cannot determine HIA preservation history")
+                return result
+
+            if git("merge-base", "--is-ancestor", commit, baseline, accepted=(0, 1)).returncode == 0:
+                # A post-merge baseline cannot establish the branch's original scope.
+                reason = "hia_source_tree" if source_has_hia else None
+            else:
+                bases = git("merge-base", "--all", baseline, commit, accepted=(0, 1))
+                if len(bases.stdout.splitlines()) != 1:
+                    reason = "hia_scope_unproven"
+                else:
+                    changed_paths = git(
+                        "log", "--format=", "--no-ext-diff", "--no-textconv", "--no-renames",
+                        "--diff-merges=first-parent", "--root", "--ignore-submodules=none",
+                        "--name-only", "-z", f"{baseline}..{commit}", "--",
+                    ).stdout.split("\0")
+                    self.changed_history[key] = tuple(path for path in changed_paths if path)
+                    reason = "hia_source_changes" if any(
+                        "hia" in path.casefold() or path.casefold().endswith((".hepta", ".hia"))
+                        for path in changed_paths
+                    ) else None
+            self.hia_history[key] = reason
+        return self.hia_history[key]
+
+    def dependency_changes(self, commit: str, baseline: str, paths: tuple[str, ...]) -> bool:
+        """Do not excuse branch-authored dependency work merely because main retains it."""
+        self.hia_reason(commit, baseline)
+        if paths not in self.dependency_guards:
+            ancestors = set()
+            for path in paths:
+                parts = path.split("/")
+                ancestors.update("/".join(parts[:length]) for length in range(1, len(parts) + 1))
+            self.dependency_guards[paths] = (frozenset(paths), ancestors)
+        exact, ancestors = self.dependency_guards[paths]
+        for changed in self.changed_history.get((baseline, commit), ()):
+            if changed in ancestors:
+                return True
+            parts = changed.split("/")
+            if any("/".join(parts[:length]) in exact for length in range(1, len(parts))):
+                return True
+        return False
+
     def dependency_paths(self, commits) -> set[str]:
         """Collect migration consumers and build inputs above actual native sources."""
         paths = set()
@@ -144,6 +205,7 @@ class SourceIndex:
                     _, body = self.read(oid, limit=2 * 1024 * 1024)
                     self.manifests[oid] = self._dependencies(json.loads(body))
                 declared = self.manifests[oid]
+                paths.add(manifest_path)
                 paths.update(declared)
                 for source in declared:
                     for parent in PurePosixPath(source).parents:
@@ -196,6 +258,7 @@ def preservation_reason(
     root: Path, name: str, sha: str, preserved: set[str], *,
     source_index: SourceIndex | None = None, main: str | None = None,
     protected_paths: tuple[str, ...] = (),
+    baseline: str | None = None,
 ) -> str | None:
     """Preserve HIA sources at any depth and differing declared dependency inputs."""
     if name in preserved:
@@ -207,15 +270,19 @@ def preservation_reason(
             return preservation_reason(
                 root, name, sha, preserved, source_index=index,
                 main=main, protected_paths=protected_paths,
+                baseline=baseline,
             )
     tree = source_index.tree(sha)
-    if source_index.hia_paths(tree):
-        return "hia_source_tree"
+    hia_reason = source_index.hia_reason(sha, baseline)
+    if hia_reason:
+        return hia_reason
     if protected_paths:
         if main is None:
             raise SourceInspectionError("Dependency protection requires an immutable main")
-        baseline = source_index.tree(main)
-        if any(source_index.lookup(tree, path) != source_index.lookup(baseline, path)
+        if baseline is not None and source_index.dependency_changes(sha, baseline, protected_paths):
+            return "hia_dependency_changes"
+        main_tree = source_index.tree(main)
+        if any(source_index.lookup(tree, path) != source_index.lookup(main_tree, path)
                for path in protected_paths):
             return "hia_dependency_delta"
     return None

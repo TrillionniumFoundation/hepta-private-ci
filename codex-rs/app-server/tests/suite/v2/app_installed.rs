@@ -27,7 +27,7 @@ use pretty_assertions::assert_eq;
 use rmcp::handler::server::ServerHandler;
 use rmcp::model::ListToolsResult;
 use rmcp::model::ServerCapabilities;
-use rmcp::model::ServerInfo;
+use rmcp::model::ServerConfig;
 use rmcp::model::Tool;
 use rmcp::transport::StreamableHttpServerConfig;
 use rmcp::transport::StreamableHttpService;
@@ -168,6 +168,7 @@ async fn installed_apps_failed_force_refresh_retains_previous_snapshot() -> Resu
     let mut app_server = start_app_server(codex_home.path()).await?;
 
     let committed = send_installed_request(&mut app_server, /*force_refresh*/ true).await?;
+    fixture.set_tools(vec![connector_tool("updated", "Updated Tool Name")?]);
     fixture.fail_next_list_tools();
     let request_id = app_server
         .send_apps_installed_request(AppsInstalledParams {
@@ -185,6 +186,24 @@ async fn installed_apps_failed_force_refresh_retains_previous_snapshot() -> Resu
     let retained = send_installed_request(&mut app_server, /*force_refresh*/ false).await?;
     assert_eq!(retained, committed);
     assert_eq!(fixture.list_tools_calls(), 2);
+
+    let recovered = send_installed_request(&mut app_server, /*force_refresh*/ true).await?;
+    assert_eq!(
+        recovered,
+        AppsInstalledResponse {
+            apps: vec![InstalledApp {
+                id: "updated".to_string(),
+                runtime_name: Some("Updated Tool Name".to_string()),
+                enabled: true,
+                callable: true,
+            }],
+        }
+    );
+    assert_eq!(fixture.list_tools_calls(), 3);
+    let cached = send_installed_request(&mut app_server, /*force_refresh*/ false).await?;
+    assert_eq!(cached, recovered);
+    assert_eq!(fixture.list_tools_calls(), 3);
+    assert_eq!(fixture.directory_calls(), 0);
     Ok(())
 }
 
@@ -247,8 +266,8 @@ struct InstalledAppsMcpServer {
 }
 
 impl ServerHandler for InstalledAppsMcpServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     fn list_tools(

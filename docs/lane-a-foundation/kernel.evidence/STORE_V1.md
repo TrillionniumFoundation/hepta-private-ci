@@ -16,6 +16,9 @@ ordered and checksum-bound:
 9. `0009_authbus_replay.sql`
 10. `0010_authbus_outbox.sql`
 11. `0011_qualification_evidence.sql`
+12. `0012_authbus_recovery.sql`
+13. `0018_authbus_time_floor.sql`
+14. `0019_seed_authbus_time_floor.sql`
 
 Unknown, missing, incomplete, failed or checksum-mismatched migration rows cause
 store open to **fail closed**. They are never treated as an empty, current or
@@ -36,6 +39,11 @@ authenticated principal/key epoch/signing-key digest, role, canonical payload
 and envelope digests, AuthBus message/sequence/expiry, observation/expiry and
 correction/revocation lineage. Corrections and revocations append facts; they do
 not rewrite or delete predecessors.
+
+Migrations `0018` and `0019` persist the monotonic AuthBus observation floor
+and seed it from retained owner observations during upgrade. Delivery deadlines
+and signed expirations are excluded from that seed; they are not clock
+observations.
 
 `open` performs SQLite quick-check, migration-ledger verification, schema
 manifest checks, canonical qualification-row reconstruction/digest verification,

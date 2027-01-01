@@ -11,8 +11,9 @@ use codex_hepta_memory::MemoryVerification;
 use codex_hepta_memory::SourceDraft;
 use codex_hepta_paths::HeptaFleetRoot;
 
+use super::RevalidationRequest;
 use super::read;
-use super::revalidate;
+use super::revalidate_with_retrieval_context as revalidate;
 
 #[path = "cognitive_context_budget_tests.rs"]
 mod budget;
@@ -82,13 +83,17 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
     assert_eq!(context.items[0].content, "verified lemon orchard");
     let current = revalidate(
         &store,
-        &owner,
-        &context.snapshot_digest,
-        &context.read_digest,
-        context.omitted_records,
-        &context.items,
-        context.plan.as_ref(),
-        None,
+        RevalidationRequest {
+            owner: &owner,
+            snapshot_digest: &context.snapshot_digest,
+            read_digest: &context.read_digest,
+            omitted_records: context.omitted_records,
+            items: &context.items,
+            plan: context.plan.as_ref(),
+            ranker: None,
+            body_generation: 1,
+            current_retrieval: None,
+        },
     )
     .await
     .unwrap();
@@ -103,13 +108,17 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
     assert!(
         revalidate(
             &store,
-            &owner,
-            &context.snapshot_digest,
-            &context.read_digest,
-            context.omitted_records,
-            &context.items,
-            Some(&tampered_plan),
-            None,
+            RevalidationRequest {
+                owner: &owner,
+                snapshot_digest: &context.snapshot_digest,
+                read_digest: &context.read_digest,
+                omitted_records: context.omitted_records,
+                items: &context.items,
+                plan: Some(&tampered_plan),
+                ranker: None,
+                body_generation: 1,
+                current_retrieval: None,
+            },
         )
         .await
         .is_err(),
@@ -118,13 +127,17 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
     assert!(
         revalidate(
             &store,
-            &owner,
-            &context.snapshot_digest,
-            &"11".repeat(32),
-            context.omitted_records,
-            &context.items,
-            context.plan.as_ref(),
-            None,
+            RevalidationRequest {
+                owner: &owner,
+                snapshot_digest: &context.snapshot_digest,
+                read_digest: &"11".repeat(32),
+                omitted_records: context.omitted_records,
+                items: &context.items,
+                plan: context.plan.as_ref(),
+                ranker: None,
+                body_generation: 1,
+                current_retrieval: None,
+            },
         )
         .await
         .is_err(),
@@ -147,13 +160,17 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
     assert!(
         revalidate(
             &store,
-            &owner,
-            &context.snapshot_digest,
-            &context.read_digest,
-            context.omitted_records,
-            &context.items,
-            context.plan.as_ref(),
-            None,
+            RevalidationRequest {
+                owner: &owner,
+                snapshot_digest: &context.snapshot_digest,
+                read_digest: &context.read_digest,
+                omitted_records: context.omitted_records,
+                items: &context.items,
+                plan: context.plan.as_ref(),
+                ranker: None,
+                body_generation: 1,
+                current_retrieval: None,
+            },
         )
         .await
         .is_err(),
@@ -247,13 +264,17 @@ async fn final_use_binds_complete_owner_cut_not_only_memory_snapshot() {
     assert!(
         revalidate(
             &store,
-            &owner,
-            &context.snapshot_digest,
-            &context.read_digest,
-            context.omitted_records,
-            &context.items,
-            context.plan.as_ref(),
-            None,
+            RevalidationRequest {
+                owner: &owner,
+                snapshot_digest: &context.snapshot_digest,
+                read_digest: &context.read_digest,
+                omitted_records: context.omitted_records,
+                items: &context.items,
+                plan: context.plan.as_ref(),
+                ranker: None,
+                body_generation: 1,
+                current_retrieval: None,
+            },
         )
         .await
         .is_err(),

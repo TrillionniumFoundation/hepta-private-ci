@@ -1,4 +1,5 @@
 use std::fs::File;
+use std::io::Read;
 use std::path::Path;
 use std::path::PathBuf;
 use std::process::Command;
@@ -1036,6 +1037,10 @@ fn read_sha_file(sha_path: &Path) -> Option<String> {
         .filter(|sha| !sha.is_empty())
 }
 
+const MAX_CURATED_ZIP_ENTRIES: usize = 10_000;
+const MAX_CURATED_ZIP_ENTRY_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_CURATED_ZIP_EXPANDED_BYTES: u64 = 512 * 1024 * 1024;
+
 fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String> {
     // A private staging path must not redirect extraction through a symlink.
     if let Ok(metadata) = std::fs::symlink_metadata(destination)
@@ -1058,6 +1063,30 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
         .map_err(|err| format!("failed to open curated plugins zip archive: {err}"))?;
     if archive.has_duplicate_names() {
         return Err("curated plugins zip archive contains duplicate entry names".to_string());
+    }
+
+    if archive.len() > MAX_CURATED_ZIP_ENTRIES {
+        return Err("curated plugins zip archive exceeds entry limit".to_string());
+    }
+    // Check every declared file size before opening a decoder or writing any
+    // entry. The copy below independently bounds actual expansion per file.
+    let mut total_uncompressed_bytes = 0_u64;
+    for index in 0..archive.len() {
+        let entry = archive
+            .by_index_data(index)
+            .map_err(|err| format!("failed to read curated plugins zip entry: {err}"))?;
+        if entry.is_dir() {
+            continue;
+        }
+        let declared_size = entry.size();
+        total_uncompressed_bytes = total_uncompressed_bytes
+            .checked_add(declared_size)
+            .ok_or_else(|| "curated plugins zip archive size overflow".to_string())?;
+        if declared_size > MAX_CURATED_ZIP_ENTRY_BYTES
+            || total_uncompressed_bytes > MAX_CURATED_ZIP_EXPANDED_BYTES
+        {
+            return Err("curated plugins zip archive exceeds expanded size limit".to_string());
+        }
     }
 
     for index in 0..archive.len() {
@@ -1165,12 +1194,17 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                 output_path.display()
             )
         })?;
-        std::io::copy(&mut entry, &mut output).map_err(|err| {
-            format!(
-                "failed to write curated plugins file {}: {err}",
-                output_path.display()
-            )
-        })?;
+        let declared_size = entry.size();
+        let copied = std::io::copy(&mut (&mut entry).take(declared_size + 1), &mut output)
+            .map_err(|err| {
+                format!(
+                    "failed to write curated plugins file {}: {err}",
+                    output_path.display()
+                )
+            })?;
+        if copied != declared_size {
+            return Err("curated plugins zip entry expanded length mismatch".to_string());
+        }
         apply_zip_permissions(unix_mode, &output, &output_path)?;
     }
 

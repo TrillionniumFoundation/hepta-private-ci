@@ -32,6 +32,9 @@ mod modality_portfolio;
 mod modality_portfolio_f32;
 mod modality_portfolio_protocol;
 mod model;
+mod output_portfolio;
+mod output_portfolio_digest;
+mod output_portfolio_types;
 mod owner;
 #[cfg(feature = "hia-native")]
 mod pareto_native;
@@ -209,6 +212,17 @@ pub use model::ScalarizationProfile;
 pub use model::SubjectClass;
 pub use model::UtilityContribution;
 pub use model::UtilityProfile;
+pub use output_portfolio::output_efficient_frontier_v1;
+pub use output_portfolio::select_output_portfolio_v1;
+pub use output_portfolio_types::OutputPortfolioAllocationV1;
+pub use output_portfolio_types::OutputPortfolioBudgetV1;
+pub use output_portfolio_types::OutputPortfolioCandidateV1;
+pub use output_portfolio_types::OutputPortfolioContextV1;
+pub use output_portfolio_types::OutputPortfolioDispositionV1;
+pub use output_portfolio_types::OutputPortfolioFrontierPointV1;
+pub use output_portfolio_types::OutputPortfolioSelectionReceiptV1;
+pub use output_portfolio_types::OutputProtocolV1;
+pub use output_portfolio_types::SemanticRiskEstimateV1;
 // Fixed-profile MP1 research owner; these exports do not install a dispatcher.
 pub use modality_portfolio::ActionV1 as Mp1ActionV1;
 pub use modality_portfolio::ActionValueV1 as Mp1ActionValueV1;

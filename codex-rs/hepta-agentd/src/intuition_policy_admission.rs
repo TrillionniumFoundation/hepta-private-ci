@@ -102,7 +102,7 @@ pub(crate) fn finish_canonical_admission(
             memory_turn: None,
         }),
         Err(source) => Err(AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-            receipt,
+            receipt: Box::new(receipt),
             source: Box::new(source),
         }
         .into()),

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
 from hepta_source_inspection import (
@@ -19,16 +20,22 @@ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REMOTE_URL = f"https://github.com/{REPOSITORY}.git"
 SCHEMA = "hepta.branch-retirement.v1"
 MAX_REMOTE_HEADS = 20_000
+DEFAULT_LONG_GIT_TIMEOUT_SECONDS = 7_200
 
 
 class RefSafetyError(RuntimeError):
     """The requested ref operation cannot be proved safe."""
 
 
-def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+def git(
+    root: Path, *args: str, check: bool = True, input_text: str | None = None,
+    env: dict[str, str] | None = None,
+    timeout_seconds: int = 300,
+) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
         ["git", "-C", str(root), *args], capture_output=True, text=True,
-        encoding="utf-8", errors="surrogateescape", timeout=300,
+        encoding="utf-8", errors="surrogateescape", timeout=timeout_seconds,
+        input=input_text, env=env,
     )
     if check and result.returncode:
         raise RefSafetyError(f"git {args[0]} failed: {result.stderr[-4000:]}")
@@ -41,6 +48,22 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def validated_remote_url(root: Path, *, expected_url: str | None = None) -> str:
+    """Bind every expanded read/write destination to the selected repository."""
+    fetch_urls = git(root, "remote", "get-url", "--all", "origin").stdout.splitlines()
+    push_urls = git(root, "remote", "get-url", "--push", "--all", "origin").stdout.splitlines()
+    allowed = {REMOTE_URL}
+    if REMOTE_URL.startswith("https://github.com/"):
+        allowed.add(REMOTE_URL.removesuffix(".git"))
+    if len(fetch_urls) != 1 or len(push_urls) != 1 or any(
+        url not in allowed for url in fetch_urls + push_urls
+    ):
+        raise RefSafetyError("Origin requires one read URL and one push URL for the selected repository")
+    if expected_url is not None and fetch_urls[0] != expected_url:
+        raise RefSafetyError("Remote changed after planning")
+    return fetch_urls[0]
 
 
 def ancestor(root: Path, older: str, newer: str) -> bool:
@@ -62,6 +85,18 @@ def remote_heads(root: Path, *, require_main: bool = True) -> dict[str, str]:
     return result
 
 
+def validate_preservation_baseline(root: Path, baseline: str | None, main: str) -> None:
+    """Only an exact commit on main's first-parent history can define inherited HIA."""
+    if baseline is None:
+        return
+    if not isinstance(baseline, str) or len(baseline) != 40 or any(
+        character not in "0123456789abcdef" for character in baseline
+    ):
+        raise RefSafetyError("Preservation baseline must be a full lowercase commit SHA")
+    if baseline not in git(root, "rev-list", "--first-parent", main).stdout.splitlines():
+        raise RefSafetyError("Preservation baseline must be on main's first-parent history")
+
+
 def remote_default(root: Path) -> str:
     for line in git(root, "ls-remote", "--symref", "origin", "HEAD").stdout.splitlines():
         if line.startswith("ref: refs/heads/") and line.endswith("\tHEAD"):
@@ -69,18 +104,95 @@ def remote_default(root: Path) -> str:
     raise RefSafetyError("Cannot identify the live remote default branch")
 
 
-def fetch_heads(root: Path) -> None:
-    git(root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
+def fetch_heads(
+    root: Path, *, long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+) -> None:
+    git(
+        root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*",
+        timeout_seconds=long_git_timeout_seconds,
+    )
+
+
+def verify_independent_backup(
+    root: Path, bundle: Path, heads: dict[str, str], *,
+    long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
+    """Prove frozen refs and their complete object graph restore without the source."""
+    roots = "\n".join(sorted(set(heads.values()))) + "\n"
+    source_env = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
+    source_objects = set(git(
+        root, "rev-list", "--objects", "--no-object-names", "--stdin",
+        input_text=roots, env=source_env,
+        timeout_seconds=long_git_timeout_seconds,
+    ).stdout.splitlines())
+    isolated_env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    isolated_env.update({
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+        "GIT_ALLOW_PROTOCOL": "file", "GIT_TERMINAL_PROMPT": "0",
+    })
+    with tempfile.TemporaryDirectory(prefix="independent-restore-", dir=bundle.parent) as temporary:
+        restored = Path(temporary)
+        git(restored, "init", "--bare", "--template=", env=isolated_env)
+        git(
+            restored, "-c", "fetch.fsckObjects=true", "fetch", "--no-tags",
+            "--no-write-fetch-head", str(bundle.resolve()), "+refs/*:refs/*", env=isolated_env,
+            timeout_seconds=long_git_timeout_seconds,
+        )
+        if any((restored / "objects" / "info" / name).exists()
+               for name in ("alternates", "http-alternates")):
+            raise RefSafetyError("Independent backup restore contains object alternates")
+        if list((restored / "objects" / "pack").glob("*.promisor")) or (
+            git(restored, "rev-parse", "--is-shallow-repository", env=isolated_env).stdout.strip() != "false"
+        ):
+            raise RefSafetyError("Independent backup restore is partial or shallow")
+        restored_refs = dict(
+            line.split(" ", 1) for line in git(
+                restored, "for-each-ref", "--format=%(refname) %(objectname)", env=isolated_env,
+            ).stdout.splitlines()
+        )
+        if any(restored_refs.get(f"refs/remotes/origin/{name}") != sha for name, sha in heads.items()):
+            raise RefSafetyError("Independent backup restore does not match every frozen head")
+        git(restored, "update-ref", "--no-deref", "HEAD", heads["main"], env=isolated_env)
+        git(
+            restored, "fsck", "--full", "--strict", "--no-reflogs", env=isolated_env,
+            timeout_seconds=long_git_timeout_seconds,
+        )
+        restored_objects = set(git(
+            restored, "rev-list", "--objects", "--no-object-names", "--stdin",
+            input_text=roots, env=isolated_env,
+            timeout_seconds=long_git_timeout_seconds,
+        ).stdout.splitlines())
+        if restored_objects != source_objects:
+            raise RefSafetyError("Independent backup restore has a different reachable object graph")
+    return {
+        "schema": "hepta.branch-backup-restoration.v1", "independent": True,
+        "frozenHeadCount": len(heads),
+        "frozenHeadsSha256": hashlib.sha256(
+            json.dumps(heads, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+        "reachableObjectCount": len(source_objects),
+        "reachableObjectsSha256": hashlib.sha256(
+            ("\n".join(sorted(source_objects)) + "\n").encode("ascii")
+        ).hexdigest(),
+    }
 
 
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
     preserve_paths: tuple[str, ...] = (),
+    preservation_baseline: str | None = None,
+    skip_unmerged_previews: bool = False,
+    long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
+    remote_url = validated_remote_url(root)
+    if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise RefSafetyError("Full backup requires complete history; shallow repositories are refused")
     output.mkdir(parents=True, exist_ok=False)
-    fetch_heads(root)
+    fetch_heads(root, long_git_timeout_seconds=long_git_timeout_seconds)
     heads = remote_heads(root)
     default = remote_default(root)
+    validate_preservation_baseline(root, preservation_baseline, heads["main"])
     preserved = set(preserve_branches)
     pull_requests = observe_pull_requests(REPOSITORY)
     pr_references = pull_request_references(pull_requests, REPOSITORY)
@@ -102,6 +214,7 @@ def plan_retirement(
             keep = preservation_reason(
                 root, name, sha, preserved, source_index=index,
                 main=heads["main"], protected_paths=protected_paths,
+                baseline=preservation_baseline,
             )
             row: dict[str, Any] = {
                 "branch": name, "sha": sha,
@@ -117,7 +230,9 @@ def plan_retirement(
                 if bases.returncode not in (0, 1):
                     raise RefSafetyError("Cannot compute merge bases")
                 row["mergeBases"] = bases.stdout.splitlines()
-                if len(row["mergeBases"]) == 1:
+                if skip_unmerged_previews:
+                    row["unmergedPreviewStatus"] = "skipped_by_request"
+                elif len(row["mergeBases"]) == 1:
                     row["changedPaths"] = git(
                         root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
                     ).stdout.split("\0")[:-1]
@@ -130,8 +245,14 @@ def plan_retirement(
     if remote_heads(root) != heads or remote_default(root) != default:
         raise RefSafetyError("Remote changed before backup; no cleanup authorized")
     bundle = output / "all-branches.bundle"
-    git(root, "bundle", "create", str(bundle.resolve()), "--all")
-    git(root, "bundle", "verify", str(bundle.resolve()))
+    git(
+        root, "bundle", "create", str(bundle.resolve()), "--all",
+        timeout_seconds=long_git_timeout_seconds,
+    )
+    git(
+        root, "bundle", "verify", str(bundle.resolve()),
+        timeout_seconds=long_git_timeout_seconds,
+    )
     bundled = {}
     for line in git(root, "bundle", "list-heads", str(bundle.resolve())).stdout.splitlines():
         sha, ref = line.split(" ", 1)
@@ -139,13 +260,20 @@ def plan_retirement(
     for name, sha in heads.items():
         if bundled.get(f"refs/remotes/origin/{name}") != sha:
             raise RefSafetyError("Backup does not contain every frozen branch")
+    backup_verification = verify_independent_backup(
+        root, bundle, heads, long_git_timeout_seconds=long_git_timeout_seconds,
+    )
     plan = {
         "schema": SCHEMA, "repository": REPOSITORY,
-        "remoteUrl": git(root, "remote", "get-url", "origin").stdout.strip(),
+        "remoteUrl": remote_url,
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "aliases": alias_groups(rows), "openPullRequests": pull_requests,
         "preserveBranches": sorted(preserved), "preservePaths": list(protected_paths),
+        "preservationBaseline": preservation_baseline,
+        "skipUnmergedPreviews": skip_unmerged_previews,
+        "longGitTimeoutSeconds": long_git_timeout_seconds,
         "bundleSha256": sha256(bundle), "backupVerified": True,
+        "backupVerification": backup_verification,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
         "sourceChangesMade": False, "branchesDeleted": [],
     }
@@ -174,7 +302,7 @@ def verify_post_push_main(
 
 def restore_original_heads(
     root: Path, deletions: list[tuple[str, str]], before: dict[str, str] | None,
-    receipt: dict[str, Any],
+    receipt: dict[str, Any], *, expected_remote_url: str,
 ) -> dict[str, str] | None:
     """Recover absent original refs without replacing any concurrently recreated ref."""
     attempts: list[dict[str, Any]] = []
@@ -189,6 +317,7 @@ def restore_original_heads(
             )
             continue
         try:
+            validated_remote_url(root, expected_url=expected_remote_url)
             result = git(
                 root, "push", "--porcelain", f"--force-with-lease=refs/heads/{name}:",
                 "origin", f"{sha}:refs/heads/{name}", check=False,
@@ -224,7 +353,10 @@ def restore_original_heads(
     return after
 
 
-def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dict[str, Any]:
+def apply_retirement(
+    root: Path, output: Path, expected_plan_sha256: str, *,
+    long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
     path = output / "plan.json"
     if sha256(path) != expected_plan_sha256:
         raise RefSafetyError("Plan digest mismatch")
@@ -234,16 +366,33 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         raise RefSafetyError("Wrong plan schema or repository")
     if not plan.get("backupVerified") or sha256(bundle) != plan["bundleSha256"]:
         raise RefSafetyError("Backup missing or changed")
-    if git(root, "remote", "get-url", "origin").stdout.strip() != plan["remoteUrl"]:
-        raise RefSafetyError("Remote changed after planning")
-    git(root, "bundle", "verify", str(bundle.resolve()))
-    fetch_heads(root)
+    verification = plan.get("backupVerification", {})
+    frozen_heads = {row["branch"]: row["sha"] for row in plan["branches"]}
+    frozen_digest = hashlib.sha256(
+        json.dumps(frozen_heads, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if not isinstance(verification, dict) or (
+        verification.get("schema") != "hepta.branch-backup-restoration.v1"
+        or verification.get("independent") is not True
+        or verification.get("frozenHeadCount") != len(frozen_heads)
+        or verification.get("frozenHeadsSha256") != frozen_digest
+    ):
+        raise RefSafetyError("Independent backup restoration proof is absent or does not match the plan")
+    validated_remote_url(root, expected_url=plan["remoteUrl"])
+    git(
+        root, "bundle", "verify", str(bundle.resolve()),
+        timeout_seconds=long_git_timeout_seconds,
+    )
+    fetch_heads(root, long_git_timeout_seconds=long_git_timeout_seconds)
     current = remote_heads(root)
     default = remote_default(root)
     pr_references = pull_request_references(observe_pull_requests(REPOSITORY), REPOSITORY)
     preserved = set(plan.get("preserveBranches", []))
     if not ancestor(root, plan["main"], current["main"]):
         raise RefSafetyError("Main history was replaced; abort all deletions")
+    preservation_baseline = plan.get("preservationBaseline")
+    validate_preservation_baseline(root, preservation_baseline, plan["main"])
+    validate_preservation_baseline(root, preservation_baseline, current["main"])
     deletions = []
     skipped = []
     with SourceIndex(root) as index:
@@ -258,6 +407,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
             elif preservation_reason(
                 root, name, sha, preserved, source_index=index,
                 main=current["main"], protected_paths=protected_paths,
+                baseline=preservation_baseline,
             ):
                 skipped.append({"branch": name, "reason": "preserved_branch"})
             elif name in pr_references:
@@ -273,6 +423,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     receipt: dict[str, Any] = {
         "schema": "hepta.branch-retirement-receipt.v1", "planSha256": expected_plan_sha256,
         "main": current["main"], "defaultBranch": default,
+        "longGitTimeoutSeconds": long_git_timeout_seconds,
         "requestedDeletions": [name for name, _ in deletions], "skipped": skipped,
         "branchesDeleted": [], "sourceChangesMade": False, "singleMainRefVerified": False,
     }
@@ -283,14 +434,18 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         args = ["push", "--atomic", "--porcelain"]
         args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
         args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
+        receipt["pushAttempted"] = False
         try:
+            validated_remote_url(root, expected_url=plan["remoteUrl"])
+            receipt["pushAttempted"] = True
             result = git(root, *args, check=False)
             receipt["pushExitCode"] = result.returncode
             receipt["pushOutput"] = result.stdout + result.stderr
             if result.returncode:
                 receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
         except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
-            receipt["error"] = f"Deletion push outcome could not be confirmed: {error}"
+            state = "outcome could not be confirmed" if receipt["pushAttempted"] else "was not sent"
+            receipt["error"] = f"Deletion push {state}: {error}"
         after = None
         try:
             after = remote_heads(root, require_main=False)
@@ -308,7 +463,9 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
                 "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
                 "refPrefix": "refs/remotes/origin/",
             }
-            after = restore_original_heads(root, deletions, after, receipt)
+            after = restore_original_heads(
+                root, deletions, after, receipt, expected_remote_url=plan["remoteUrl"],
+            )
             if receipt["branchesUnrestored"]:
                 receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
     else:
@@ -334,6 +491,13 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     return receipt
 
 
+def positive_timeout_seconds(value: str) -> int:
+    seconds = int(value)
+    if seconds <= 0:
+        raise argparse.ArgumentTypeError("Timeout must be a positive number of seconds")
+    return seconds
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["inventory", "plan", "apply"])
@@ -341,8 +505,28 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-plan-sha256")
     parser.add_argument(
+        "--long-git-timeout-seconds", type=positive_timeout_seconds,
+        default=DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
+        help=(
+            "Per-command timeout for full fetch, bundle creation/verification, independent "
+            "restore, strict fsck and object enumeration (default: %(default)s seconds); "
+            "expiry still aborts the operation"
+        ),
+    )
+    parser.add_argument(
         "--preserve-branch", action="append", default=[],
-        help="Additional exact branch to preserve; HIA names and source trees are always preserved",
+        help="Additional exact branch to preserve; HIA names are always preserved",
+    )
+    parser.add_argument(
+        "--preservation-baseline",
+        help=(
+            "Exact pre-merge main SHA used to distinguish inherited HIA files from branch "
+            "changes; omit to conservatively preserve every tree containing HIA"
+        ),
+    )
+    parser.add_argument(
+        "--skip-unmerged-previews", action="store_true",
+        help="When planning, skip unmerged path diffs and merge-tree previews; retain all safety checks",
     )
     parser.add_argument(
         "--preserve-path", action="append", default=[],
@@ -353,6 +537,10 @@ def main() -> int:
     parser.add_argument("--module-sources", type=Path)
     parser.add_argument("--default-branch")
     args = parser.parse_args()
+    if args.action != "plan" and args.skip_unmerged_previews:
+        raise RefSafetyError("--skip-unmerged-previews is only valid when planning")
+    if args.action != "plan" and args.preservation_baseline is not None:
+        raise RefSafetyError("--preservation-baseline must be frozen when creating the plan")
     if args.action == "inventory":
         from hepta_source_inventory import inventory_sources, read_heads
 
@@ -380,12 +568,14 @@ def main() -> int:
         return 0
     if args.heads_file or args.pull_requests_file or args.module_sources or args.default_branch:
         raise RefSafetyError("Frozen source inputs belong to the read-only inventory action")
-    if git(args.root, "remote", "get-url", "origin").stdout.strip() not in (REMOTE_URL, REMOTE_URL.removesuffix(".git")):
-        raise RefSafetyError("CLI is restricted to the user-selected repository")
+    validated_remote_url(args.root)
     if args.action == "plan":
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
             preserve_paths=tuple(args.preserve_path),
+            preservation_baseline=args.preservation_baseline,
+            skip_unmerged_previews=args.skip_unmerged_previews,
+            long_git_timeout_seconds=args.long_git_timeout_seconds,
         )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))
         if os.environ.get("GITHUB_OUTPUT"):
@@ -396,7 +586,10 @@ def main() -> int:
             raise RefSafetyError("An independently retained plan digest is required")
         if args.preserve_branch or args.preserve_path:
             raise RefSafetyError("Additional preservation rules must be frozen when creating the plan")
-        result = apply_retirement(args.root, args.output, args.expected_plan_sha256)
+        result = apply_retirement(
+            args.root, args.output, args.expected_plan_sha256,
+            long_git_timeout_seconds=args.long_git_timeout_seconds,
+        )
         print(json.dumps(result))
     return 0
 

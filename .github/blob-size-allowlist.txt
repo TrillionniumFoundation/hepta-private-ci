@@ -273,6 +273,10 @@ tools/hcsn/hia_q30_boundary_20261222/results/TRACE.csv.gz
 # 1,091,277 bytes; SHA256 31b88db4b6c66f2f304f3d69036839df6ef37e9e39052904e3ff53e21aa294ad
 hia/tests/fixtures/intuition_request_admission/original-request-vectors.jsonl.gz
 
+# Immutable PRED-1 failed attempt and exact recovery evidence.
+# SHA256 08322f8fe581f84e7e6ea31f705c5c8554610930a5f531e15294de14e331219e
+qualification/pred1/evidence/pred1_evidence.tar.xz
+
 # Intentional immutable HCSN original evidence: all outputs and failed attempts.
 # Exact-path exceptions preserve the existing 512000-byte default policy.
 # SHA256 25d414b09849be93d70095cdbd250622b50f226ab75549aa85e15f999f87e880
@@ -308,3 +312,8 @@ hia/tests/fixtures/timestamp_format/inputs.tsv
 # 5,935,735 bytes; Git blob dfe44274cf1d066e753a4b2e1f3919aeab652725
 # SHA256 e33dad0bd14d3f4579f8ead18533809aa16d62b3efa06c6f737da6f48f76de3f
 hia/tests/fixtures/original_sha2_dependency_custody.tar.gz
+
+# Complete upstream signature-verification fixture, required by pq_auth tests.
+# Retain all 210 original cases and the unchanged default blob-size limit.
+# SHA256 1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034
+codex-rs/third_party/trnm-crypto-primitives-0.1.0-878b8f9/tests/fixtures/wycheproof/mldsa_65_verify_test.json

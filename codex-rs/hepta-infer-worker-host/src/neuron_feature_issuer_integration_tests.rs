@@ -11,16 +11,16 @@ fn open_worker(authorizer: &UnixFinalUseAuthorizer, fixture: &Fixture) -> Neuron
         .create(true)
         .truncate(false)
         .open(fixture.root.path().join("metrics"))
-        .expect("metrics file");
+        .fixture_value("metrics file");
     authorizer
         .new_neuron_feature_worker(
             id("worker"),
             generation(),
             d("scope"),
             NeuronMetricsGroupCommitWriterV1::open(file, d("scope"), generation())
-                .expect("metrics owner"),
+                .fixture_value("metrics owner"),
         )
-        .expect("existing worker constructor")
+        .fixture_value("existing worker constructor")
 }
 
 #[tokio::test]

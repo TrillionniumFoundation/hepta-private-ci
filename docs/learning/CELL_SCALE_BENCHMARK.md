@@ -6,28 +6,44 @@ This is the executable qualification contract for the six cell scales in
 ```bash
 python3 qa/meta-network-scale/scale_matrix.py plan
 python3 qa/meta-network-scale/scale_matrix.py validate result.json
+python3 qa/meta-network-scale/scale_matrix.py validate-matrix matrix.json
 python3 -m unittest qa/meta-network-scale/test_scale_matrix.py
 ```
 
-The validator checks that a result manifest includes all comparison arms, future
-window and negative-transfer evidence, lesion/ablation, crash/reopen, stale
-generation rejection, rollback and resource metrics. It does not calculate
+The single-result validator checks the evidence, metrics and digest shape for
+one size/arm. The matrix validator additionally requires exactly 36 records
+(one per size and comparison arm), rejects duplicates, and enforces one
+source commit, source tree and target-host cohort across comparisons.
+The matrix also rejects one measurement or metering receipt reused for distinct
+size/arm pairs. The single-result validator requires all 15 benchmark metrics,
+monotonic p50/p95/p99 percentiles and integral byte/event counts. These are
+record-consistency checks, not target-host authentication.
+Both paths check future-window and negative-transfer evidence, lesion/ablation,
+crash/reopen, stale-generation rejection, rollback and resource metrics. It does not calculate
 utility, prove a scaling law, or admit a production topology.
+
+Each result also carries immutable provenance (`source_commit`, `source_tree`,
+target-host and runtime digests), one receipt digest for every required evidence
+item, and a digest for the metric record. The validator checks only the digest
+shape; the exact-head workflow and approved target host must independently
+authenticate and retain those receipts. A shape-valid record is still only a
+fixture until those independent checks establish its observation provenance;
+the manifest authority remains `qualification_only`.
 
 ## P4 lifecycle mapping
 
-| Required step | Existing owner to exercise | Failure disposition |
-| --- | --- | --- |
-| candidate | `hepta-plasticity::TopologyProposalV2` | reject proposal |
-| independent evaluation | `TopologyProposalV2.evaluator_id` plus evaluation digest | reject self-evaluation |
-| selector | external selector/acceptance boundary | no signed snapshot |
-| signed successor snapshot | `DurableTopologyProposalRegistryV1` | preserve predecessor |
-| state migration | `WriterHandoffPlanV1` and runtime migration owner | reconcile then rollback |
-| old writer fence | supervisor writer-handoff journal | never allow dual writer |
-| route cutover | `hepta-runtime::topology_execution` | rollback predecessor |
-| canary | `StructuralCanaryControllerV1` | abort or quarantine |
-| rollback rehearsal | canary rollback witness | quarantine if witness fails |
-| production admission | external operator/release boundary | no automatic admission |
+| Required step             | Existing owner to exercise                               | Failure disposition         |
+| ------------------------- | -------------------------------------------------------- | --------------------------- |
+| candidate                 | `hepta-plasticity::TopologyProposalV2`                   | reject proposal             |
+| independent evaluation    | `TopologyProposalV2.evaluator_id` plus evaluation digest | reject self-evaluation      |
+| selector                  | external selector/acceptance boundary                    | no signed snapshot          |
+| signed successor snapshot | `DurableTopologyProposalRegistryV1`                      | preserve predecessor        |
+| state migration           | `WriterHandoffPlanV1` and runtime migration owner        | reconcile then rollback     |
+| old writer fence          | supervisor writer-handoff journal                        | never allow dual writer     |
+| route cutover             | `hepta-runtime::topology_execution`                      | rollback predecessor        |
+| canary                    | `StructuralCanaryControllerV1`                           | abort or quarantine         |
+| rollback rehearsal        | canary rollback witness                                  | quarantine if witness fails |
+| production admission      | external operator/release boundary                       | no automatic admission      |
 
 The fault matrix in `hepta-plasticity::topology_fault_scenarios_v1` covers
 split, merge, rewire and retire at every step. The external scale harness uses

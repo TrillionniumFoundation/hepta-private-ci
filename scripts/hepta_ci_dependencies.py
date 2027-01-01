@@ -693,7 +693,12 @@ def plan(
 
 def execution_shard(selected: dict, index: int, count: int) -> dict:
     """Partition exact Cargo owners without narrowing a full-workspace fallback."""
-    if not 1 <= count <= 4 or not 0 <= index < count:
+    if (
+        type(index) is not int
+        or type(count) is not int
+        or not 1 <= count <= 4
+        or not 0 <= index < count
+    ):
         raise ValueError("expected 1-4 shards and a zero-based index")
     packages = selected["packages"]
     if packages != sorted(set(packages)):
@@ -721,12 +726,20 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # Native Hepta CI resolves the verified ptrcomp_sandbox_release V8 pair.
+    # Keep this wrapper feature aligned without changing the selected packages.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -742,6 +755,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",
@@ -816,12 +830,64 @@ def main() -> None:
     if command is not None:
         environment = None
         if binary_plan:
+            preparation_failed = False
             try:
                 artifacts = runtime.build_binaries(
                     args.root / WORKSPACE, binary_plan, args.record_output
                 )
+            except (OSError, subprocess.SubprocessError) as error:
+                preparation_failed = True
+                print(
+                    json.dumps(
+                        {
+                            "kind": "runtime_binary_preparation",
+                            "tested_sha": args.tested,
+                            "status": "failed",
+                            "error_type": type(error).__name__,
+                            "error": str(error),
+                            "exit_code": 2,
+                        },
+                        sort_keys=True,
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
+                raise SystemExit(2) from error
+            except BaseException as error:
+                preparation_failed = not isinstance(
+                    error, SystemExit
+                ) or error.code not in (None, 0)
+                raise
             finally:
-                git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                try:
+                    git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                except (OSError, subprocess.SubprocessError) as error:
+                    source_exit = (
+                        error.returncode
+                        if isinstance(error, subprocess.CalledProcessError)
+                        else 2
+                    )
+                    print(
+                        json.dumps(
+                            {
+                                "kind": "runtime_binary_source_check",
+                                "tested_sha": args.tested,
+                                "status": "failed",
+                                "source_unchanged": False if source_exit == 1 else None,
+                                "error_type": type(error).__name__,
+                                "preparation_failed": preparation_failed,
+                            },
+                            sort_keys=True,
+                        ),
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    # Stop the suite, while preserving an earlier preparation
+                    # failure instead of replacing it with this secondary check.
+                    if not preparation_failed:
+                        raise SystemExit(
+                            source_exit if source_exit >= 0 else 128 - source_exit
+                        ) from error
             payload["runtime_binary_artifacts"] = artifacts
             git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
             text = json.dumps(payload, sort_keys=True) + "\n"

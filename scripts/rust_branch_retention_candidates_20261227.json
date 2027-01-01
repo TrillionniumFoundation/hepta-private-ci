@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.branch-retention-input.v1",
+  "ref_prefix": "refs/remotes/origin/",
+  "main_ref": "refs/remotes/origin/main",
+  "protected_branches": [],
+  "candidates": [
+    {
+      "kind": "historical_same_tree",
+      "ref": "refs/remotes/origin/codex/intelligence-control-product-closure-20260926",
+      "head": "d8c68a0bbabd8b8d58460fd03c1bb16e3595aafe",
+      "witness": "35ab322ff0d14b3f060fd3ece04b350309eb8dba",
+      "expected_tree": "666000f81a65752bcb582ad538bd7be827f104ca"
+    },
+    {
+      "kind": "historical_same_tree",
+      "ref": "refs/remotes/origin/fix/pr-1450-cargo-lock",
+      "head": "b4a2850bc1f81d68ed66a80f99be71411ecf344f",
+      "witness": "f7c0c2c16ab79e09f018febeca11cfe74633d972",
+      "expected_tree": "3388b894e13e5c1e35a8a4115b16ccb1154d257e"
+    },
+    {
+      "kind": "historical_same_tree",
+      "ref": "refs/remotes/origin/integration/rust-consolidation-ordinary-non-rust-history-20261212-5876",
+      "head": "3d4a3669e76230d6be75bb39fd146ef283ef65d0",
+      "witness": "7333edf3e441b040ddddf26eb10d4cfd29a43996",
+      "expected_tree": "dfe7380266d0f13952089dae1e4d29013a06a095"
+    },
+    {
+      "kind": "endpoint_postimages",
+      "ref": "refs/remotes/origin/integration/rust-consolidation-operations-exact-clock-20261212-5876",
+      "head": "97d47722caf9ed33c72436994ecdbf6edc8554ef",
+      "expected_merge_base": "1af59318fc3c669be66c29d2186db2fe52c96752"
+    }
+  ]
+}

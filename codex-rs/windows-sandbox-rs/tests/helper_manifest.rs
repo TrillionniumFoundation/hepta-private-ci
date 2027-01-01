@@ -4,6 +4,7 @@ use anyhow::Context;
 use anyhow::Result;
 use std::io;
 use std::os::windows::ffi::OsStrExt;
+use std::path::Path;
 use windows_sys::Win32::Foundation::FreeLibrary;
 use windows_sys::Win32::System::LibraryLoader::FindResourceW;
 use windows_sys::Win32::System::LibraryLoader::LOAD_LIBRARY_AS_DATAFILE;
@@ -15,9 +16,26 @@ use windows_sys::Win32::System::LibraryLoader::SizeofResource;
 use windows_sys::Win32::UI::WindowsAndMessaging::CREATEPROCESS_MANIFEST_RESOURCE_ID;
 use windows_sys::Win32::UI::WindowsAndMessaging::RT_MANIFEST;
 
+const MAX_RUNFILES_MANIFEST_BYTES: u64 = 32 * 1024 * 1024;
+
+fn validate_runfiles_manifest(manifest_path: &Path) -> Result<()> {
+    let metadata = std::fs::metadata(manifest_path)
+        .with_context(|| format!("read Bazel runfiles manifest {}", manifest_path.display()))?;
+    anyhow::ensure!(
+        metadata.is_file() && metadata.len() <= MAX_RUNFILES_MANIFEST_BYTES,
+        "runfiles manifest is missing, nonregular or exceeds its bound"
+    );
+    Ok(())
+}
+
 /// The setup executable must expose an asInvoker manifest through the Windows resource API.
 #[test]
 fn setup_helper_embeds_as_invoker_manifest() -> Result<()> {
+    if codex_utils_cargo_bin::runfiles_available() {
+        let manifest_path = std::env::var_os("RUNFILES_MANIFEST_FILE")
+            .context("Bazel setup helper requires RUNFILES_MANIFEST_FILE")?;
+        validate_runfiles_manifest(Path::new(&manifest_path))?;
+    }
     let setup_executable = codex_utils_cargo_bin::cargo_bin("codex-windows-sandbox-setup")
         .context("locate the Windows sandbox setup executable")?;
     std::fs::metadata(&setup_executable)
@@ -75,5 +93,51 @@ fn setup_helper_embeds_as_invoker_manifest() -> Result<()> {
         return Err(io::Error::last_os_error()).context("unload setup helper resource module");
     }
 
+    Ok(())
+}
+
+#[test]
+fn runfiles_manifest_admission_accepts_small_and_exact_bound_regular_files() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let manifest_path = directory.path().join("MANIFEST");
+    std::fs::write(
+        &manifest_path,
+        "_main/setup.exe C:/sandbox tools/setup.exe\n",
+    )?;
+    validate_runfiles_manifest(&manifest_path)?;
+
+    std::fs::OpenOptions::new()
+        .write(true)
+        .open(&manifest_path)?
+        .set_len(MAX_RUNFILES_MANIFEST_BYTES)?;
+    validate_runfiles_manifest(&manifest_path)?;
+    Ok(())
+}
+
+#[test]
+fn runfiles_manifest_admission_rejects_a_file_larger_than_the_bound() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    let manifest_path = directory.path().join("MANIFEST");
+    std::fs::File::create(&manifest_path)?.set_len(MAX_RUNFILES_MANIFEST_BYTES + 1)?;
+
+    let error = validate_runfiles_manifest(&manifest_path)
+        .expect_err("an oversized manifest must fail before canonical parsing");
+    assert_eq!(
+        error.to_string(),
+        "runfiles manifest is missing, nonregular or exceeds its bound"
+    );
+    Ok(())
+}
+
+#[test]
+fn runfiles_manifest_admission_rejects_a_directory() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+
+    let error = validate_runfiles_manifest(directory.path())
+        .expect_err("a nonregular manifest must fail before canonical parsing");
+    assert_eq!(
+        error.to_string(),
+        "runfiles manifest is missing, nonregular or exceeds its bound"
+    );
     Ok(())
 }

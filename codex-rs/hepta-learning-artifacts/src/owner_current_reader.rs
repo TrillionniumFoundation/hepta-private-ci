@@ -20,6 +20,7 @@ use crate::read_registry_snapshot;
 use super::ArtifactOwnerHostError;
 use super::ArtifactOwnerTrustV1;
 use super::ArtifactOwnerVerifierV1;
+use super::LearningArtifactOwnerHost;
 use super::MAX_HEAD_RECORDS;
 use super::MAX_SMALL_RECORD_BYTES;
 use super::SignedCurrentArtifactHeadV1;
@@ -123,7 +124,8 @@ impl ArtifactOwnerCurrentReaderV1 {
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         let store = self.store_reader();
         for _ in 0..2 {
-            let (view, before) = store.current_registry_view(now)?;
+            let (view, before) =
+                store.current_registry_view_with_scope(now, ReceiptScope::IndependentReader)?;
             let after = store.discover_current_head(now)?;
             if after.as_ref() == Some(&before) {
                 return Ok(view);
@@ -131,6 +133,13 @@ impl ArtifactOwnerCurrentReaderV1 {
         }
         Err(ArtifactOwnerHostError::CurrentHeadConflict)
     }
+}
+
+// The upgraded writer reads revocation receipts only through its retained owner
+// fence. Independent readers retain their separate, read-only CURRENT contract.
+enum ReceiptScope<'a> {
+    LiveOwner(&'a LearningArtifactOwnerHost),
+    IndependentReader,
 }
 
 pub(super) struct ArtifactOwnerStoreReader<'a> {
@@ -143,6 +152,7 @@ impl ArtifactOwnerStoreReader<'_> {
     fn current_registry_receipt(
         &self,
         current: &VerifiedCurrentArtifactHeadV1,
+        scope: ReceiptScope<'_>,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         let mut matched: Option<RegistrySnapshotReceipt> = None;
         for entry in fs::read_dir(self.root.join("transactions"))? {
@@ -183,6 +193,25 @@ impl ArtifactOwnerStoreReader<'_> {
                 None => matched = Some(registry_receipt),
             }
         }
+        let revocation_receipt = match scope {
+            ReceiptScope::LiveOwner(owner) => {
+                if owner.root.as_path() != self.root
+                    || owner.trust_digest() != self.verifier.trust_digest()
+                {
+                    return Err(ArtifactOwnerHostError::CurrentHeadContext);
+                }
+                owner.revocation_registry_receipt(current)?
+            }
+            ReceiptScope::IndependentReader => {
+                super::revocation_records::registry_receipt(self.root, current)?
+            }
+        };
+        if let Some(receipt) = revocation_receipt {
+            if matched.is_some_and(|existing| existing != receipt) {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
+            }
+            matched = Some(receipt);
+        }
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
@@ -196,6 +225,18 @@ impl ArtifactOwnerStoreReader<'_> {
     pub(super) fn current_registry_view(
         &self,
         now: u64,
+        owner: &LearningArtifactOwnerHost,
+    ) -> Result<
+        (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
+        ArtifactOwnerHostError,
+    > {
+        self.current_registry_view_with_scope(now, ReceiptScope::LiveOwner(owner))
+    }
+
+    fn current_registry_view_with_scope(
+        &self,
+        now: u64,
+        scope: ReceiptScope<'_>,
     ) -> Result<
         (VerifiedCurrentRegistryViewV1, VerifiedCurrentArtifactHeadV1),
         ArtifactOwnerHostError,
@@ -203,7 +244,7 @@ impl ArtifactOwnerStoreReader<'_> {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let receipt = self.current_registry_receipt(&current)?;
+        let receipt = self.current_registry_receipt(&current, scope)?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -226,11 +267,20 @@ impl ArtifactOwnerStoreReader<'_> {
     pub(super) fn recover_current_registry(
         &self,
         now: u64,
+        owner: &LearningArtifactOwnerHost,
     ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
         let Some(current) = self.discover_current_head(now)? else {
             return Ok(ArtifactRegistry::new());
         };
-        let receipt = self.current_registry_receipt(&current)?;
+        self.recover_registry_at_verified_head(&current, owner)
+    }
+
+    pub(super) fn recover_registry_at_verified_head(
+        &self,
+        current: &VerifiedCurrentArtifactHeadV1,
+        owner: &LearningArtifactOwnerHost,
+    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
+        let receipt = self.current_registry_receipt(current, ReceiptScope::LiveOwner(owner))?;
         let registry = read_registry_snapshot(
             open_owner_file(&self.registry_snapshot_path(receipt))?,
             receipt,
@@ -256,6 +306,31 @@ impl ArtifactOwnerStoreReader<'_> {
         &self,
         now: u64,
     ) -> Result<Option<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
+        Ok(self.discover_head_chain(now)?.pop())
+    }
+
+    /// Resolve a historical snapshot only inside the complete, presently valid
+    /// CURRENT chain. The independently retained floor applies to this lookup
+    /// too; a signed but detached head is never sufficient recovery authority.
+    pub(super) fn verified_registry_head(
+        &self,
+        head_digest: Digest32,
+        now: u64,
+    ) -> Result<VerifiedCurrentArtifactHeadV1, ArtifactOwnerHostError> {
+        let chain = self.discover_head_chain(now)?;
+        if let Some(anchor) = self.required_current_head {
+            self.enforce_required_current_head(anchor, chain.last())?;
+        }
+        chain
+            .into_iter()
+            .find(|head| head.signed.witness.head_digest == head_digest)
+            .ok_or(ArtifactOwnerHostError::CurrentHeadContext)
+    }
+
+    fn discover_head_chain(
+        &self,
+        now: u64,
+    ) -> Result<Vec<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
         let mut records = Vec::new();
         for entry in fs::read_dir(self.root.join("heads"))? {
             if records.len() >= MAX_HEAD_RECORDS {
@@ -275,7 +350,7 @@ impl ArtifactOwnerStoreReader<'_> {
             )?)?);
         }
         if records.is_empty() {
-            return Ok(None);
+            return Ok(Vec::new());
         }
 
         let mut by_predecessor: BTreeMap<Digest32, Vec<SignedCurrentArtifactHeadV1>> =
@@ -290,7 +365,7 @@ impl ArtifactOwnerStoreReader<'_> {
         let mut minimum_generation = self.verifier.trust.minimum_registry_generation;
         let mut minimum_epoch = self.verifier.trust.minimum_authority_epoch;
         let mut consumed = 0usize;
-        let mut latest = None;
+        let mut chain = Vec::new();
         while let Some(candidates) = by_predecessor.remove(&predecessor) {
             if candidates.len() != 1 {
                 return Err(ArtifactOwnerHostError::CurrentHeadFork);
@@ -319,7 +394,7 @@ impl ArtifactOwnerStoreReader<'_> {
                 .map_err(|_| ArtifactOwnerHostError::CurrentHeadContext)?;
             minimum_epoch = candidate.witness.authority_epoch;
             consumed += 1;
-            latest = Some(verified);
+            chain.push(verified);
         }
         if by_predecessor.values().any(|values| !values.is_empty()) {
             return Err(ArtifactOwnerHostError::CurrentHeadFork);
@@ -327,7 +402,9 @@ impl ArtifactOwnerStoreReader<'_> {
         if consumed == 0 {
             return Err(ArtifactOwnerHostError::CurrentHeadContext);
         }
-        let latest = latest.ok_or(ArtifactOwnerHostError::InternalInvariant)?;
+        let latest = chain
+            .last()
+            .ok_or(ArtifactOwnerHostError::InternalInvariant)?;
         let signer = self
             .verifier
             .head_signers
@@ -344,7 +421,7 @@ impl ArtifactOwnerStoreReader<'_> {
         if now > latest.signed.witness.expires_at {
             return Err(ArtifactOwnerHostError::CurrentHeadExpired);
         }
-        Ok(Some(latest))
+        Ok(chain)
     }
 
     pub(super) fn signed_head_record_path(&self, signed: &SignedCurrentArtifactHeadV1) -> PathBuf {
