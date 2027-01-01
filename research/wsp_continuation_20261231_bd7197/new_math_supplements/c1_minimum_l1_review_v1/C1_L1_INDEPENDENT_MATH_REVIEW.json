@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.c1-coherent-f32-head-l1-independent-review.v1",
+  "review_pass": true,
+  "scope": "CONDITIONAL_REAL_VALUE_L1_OPTIMALITY_OVER_COHERENT_F32_HEADS",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "git_blob": "2faf0cc35eb4980a36851236fed9b9301118c175",
+    "git_tree": "d7b6e8061f11ee88dc15165e4228352ca99a2969",
+    "bytes": 4697,
+    "sha256": "c73f3b765056b81a4c0d675ae74f9f2c10b0fd3158181d475b550d2f686d9fdd"
+  },
+  "required_hypotheses": [
+    "Binary32 finite representable values with gradual subnormals; ceil_F32 is mathematical upward rounding to that set.",
+    "Parent d0 is finite F32 in [-1,0] and shared0 equals 2*d0 exactly as a real value.",
+    "Parent f0 is finite F32; other fixed constants are already correct.",
+    "Candidates have finite F32 d,f,shared with d in [-1,0], d*d<=f<=-d, shared=2*d.",
+    "Distance is the unweighted exact real sum of absolute coefficient changes; signed zeros are identified numerically.",
+    "The two state copies are independent in this theorem; no extra cross-state or task-value constraints are asserted."
+  ],
+  "conclusion": {
+    "f_only_projection_is_global_real_L1_minimum": true,
+    "unique_numerical_optimum": true,
+    "signed_zero_word_uniqueness_claimed": false,
+    "unconditional_over_all_finite_parent_inputs": false,
+    "word_budget_optimality": false,
+    "RMS_budget_optimality": false,
+    "NDU_optimality": false,
+    "old_101_execution_requalified": false
+  },
+  "lemmas": [
+    {
+      "id": "EXACT_FULL_MATRIX_COST",
+      "pass": true,
+      "statement": "With x=-d and shared0=2*d0, the variable-coordinate distance is exactly 3*|x-x0|+|f-f0|.",
+      "verification": "The shared-coordinate difference equals 2*|d-d0|. Doubling finite d in [-1,0] is exactly representable in binary32, including the subnormal-to-normal transition. Fixed constants contribute zero numerical distance."
+    },
+    {
+      "id": "MONOTONE_PREDECESSOR_GAPS",
+      "pass": true,
+      "statement": "For positive finite binary32 values t<=1, g(t)=t-pred_F32(t) is nondecreasing.",
+      "verification": "For 0<t<=2^-126, g(t)=2^-149. For 2^e<t<=2^(e+1) in the normal range, g(t)=2^(e-23). At a normal power t=2^e with e>-126, its predecessor gap is 2^(e-24), inherited from the lower binade; the larger spacing begins at the successor. Hence there is no downward gap at a power boundary."
+    },
+    {
+      "id": "UPWARD_SQUARE_ERROR_STRICT_BOUND",
+      "pass": true,
+      "statement": "For adjacent 0<=x<y<=1 in the binary32 value set and delta=y-x, epsilon(y)=ceil_F32(y^2)-y^2 satisfies 0<=epsilon(y)<delta.",
+      "verification": "Set c=ceil_F32(y^2). Because y is representable and y^2<=y, c<=y. If y^2 is representable, epsilon=0. Otherwise pred(c)<y^2<c, so epsilon<c-pred(c)=g(c)<=g(y)=delta. This single predecessor-gap argument covers all normal power boundaries, subnormals and y=1; no enumeration or tie assumption is required."
+    },
+    {
+      "id": "STRICT_DISCRETE_LIPSCHITZ",
+      "pass": true,
+      "statement": "For adjacent x<y, 0<=L(y)-L(x)<3*(y-x). For every distinct pair in the finite value set the same strict bound holds.",
+      "verification": "Monotonicity gives the lower bound. Using epsilon(x)>=0 and x+y<2 gives L(y)-L(x)<(x+y+1)*(y-x)<3*(y-x). A finite adjacent chain preserves strictness after summation; no infinite-limit argument is used."
+    },
+    {
+      "id": "EXACT_F32_INTERVAL_PROJECTION",
+      "pass": true,
+      "statement": "For fixed x, the minimum over feasible F32 f equals dist(f0,[L(x),x]).",
+      "verification": "Both endpoints are F32 and 0<=L(x)<=x. If finite F32 f0 is inside the interval it is itself available. Otherwise its unique closest feasible value is the appropriate representable endpoint. Signed-zero encodings are equivalent only in numerical distance."
+    },
+    {
+      "id": "STRICT_GLOBAL_L1_MINIMUM",
+      "pass": true,
+      "statement": "For x!=x0, 3*|x-x0|+D(x)>D(x0).",
+      "verification": "The Hausdorff distance between the two closed intervals equals the maximum of their endpoint differences, which is strictly less than 3*|x-x0|. Distance from the fixed point f0 is 1-Lipschitz in Hausdorff distance. Thus moving x cannot repay its full three-coordinate L1 cost. At x=x0 the closest f is numerically unique. Summing the two independent state objectives preserves global optimality."
+    },
+    {
+      "id": "INCOHERENT_PARENT_COUNTEREXAMPLE",
+      "pass": true,
+      "statement": "The parent (d0,f0,shared0)=(0,1,-2) excludes an unconditional minimum-L1 label.",
+      "verification": "The f-only consistency repair (0,0,0) has real L1 cost 3, whereas the valid coherent candidate (-1,1,-2) has cost 1. The source explicitly excludes this parent from its optimality premise."
+    }
+  ],
+  "review_method": "Exact Git source read and symbolic proof/quantifier verification only. No target execution or float enumeration.",
+  "reviewer_new_calls": {
+    "native": 0,
+    "target": 0,
+    "model": 0,
+    "consumer": 0,
+    "optimizer": 0,
+    "candidate_generation": 0,
+    "float_enumeration": 0,
+    "labels": 0,
+    "RNG": 0,
+    "scientific_script_execution": 0
+  },
+  "source_changes": 0,
+  "existing_101_freeze_changes": 0,
+  "production_or_order_authority": false,
+  "git_ref_updates": 0,
+  "notes": [
+    "The source's boundary case split is valid; the monotone predecessor-gap lemma makes the upward-rounding interval unambiguous and is a shorter uniform justification.",
+    "The strict inequalities are statements in exact real arithmetic over binary32 values, not rounded computations of x+y or the L1 norm.",
+    "No implementation, word-count, RMS, task-law or NDU certificate is added. The conditional label must check coherent parent shared columns before use."
+  ]
+}

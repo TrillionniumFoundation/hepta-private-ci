@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.wsp.global-ndu-policy-mixing-independent-review.v1",
+  "reviewer": "/root/pocket_resume",
+  "review_kind": "INDEPENDENT_SYMBOLIC_PROOF_AND_SCOPE_REVIEW",
+  "review_pass": true,
+  "source": {
+    "path": "/workspace/scratch/bd719729a748/recovery_2243/new_math_supplements/global_ndu_policy_mixing_v1/GLOBAL_NDU_POLICY_MIXING_ZH.md",
+    "bytes": 6634,
+    "sha256": "860f4828966f03978c6a30fb67d629ae4d56821239be99fe3c46924ae1c7bb13",
+    "bundled_path": "GLOBAL_NDU_POLICY_MIXING_ZH.md"
+  },
+  "claims": [
+    {
+      "id": "domain",
+      "verdict": "PASS",
+      "statement": "D={(m,q):q>=m^2} is convex; F is C2 on the open convex epigraph q>m^2-Delta containing D.",
+      "assumptions": [
+        "Delta>0",
+        "Finite m and q"
+      ],
+      "argument": "Use the epigraph of m^2. Positive radicand on the open epigraph supplies derivatives around the feasible boundary."
+    },
+    {
+      "id": "derivatives",
+      "verdict": "PASS",
+      "statement": "F_m=1+beta*m/s; F_q=-beta/(2*s); F_mm=beta*(Delta+q)/(Delta*s^3), F_mq=-beta*m/(2*Delta*s^3), F_qq=beta/(4*Delta*s^3).",
+      "argument": "Differentiate s=sqrt(1+(q-m^2)/Delta). The displayed Hessian is beta/(4*Delta*s^3) times [[4*Delta+4*q,-2*m],[-2*m,1]]."
+    },
+    {
+      "id": "strict_convexity",
+      "verdict": "PASS",
+      "statement": "beta>0 makes the Hessian positive definite; beta=0 gives affine F=m.",
+      "argument": "The bracket matrix has positive leading entry and determinant 4*(Delta+q-m^2)=4*Delta*s^2>0. Integrating the positive quadratic form on a nonzero feasible segment proves strict convexity, including boundary endpoints.",
+      "not_claimed": [
+        "Convexity in (m,v) coordinates",
+        "Convexity of U=g^{-1}(F)"
+      ]
+    },
+    {
+      "id": "ex_ante_mixture",
+      "verdict": "PASS",
+      "statement": "F(sum(lambda_i*m_i),sum(lambda_i*q_i)) <= sum(lambda_i*F_i) <= max_i F_i.",
+      "assumptions": [
+        "Same initial information, environment, reward, cost and reset law",
+        "Index sampled independently before extra environment information",
+        "Each selected member is realizable and included in the comparison set"
+      ],
+      "argument": "Conditioning on the independent index gives linear first/second raw moments; Jensen applies. For beta>0, distinct positive-weight moment pairs make the first inequality strict.",
+      "not_claimed": [
+        "Strictness for distinct laws sharing both moments",
+        "A bound on neural parameter interpolation",
+        "A refusal of genuine state-contingent policies"
+      ]
+    },
+    {
+      "id": "randomized_policy_decomposition",
+      "verdict": "PASS_UNDER_STATED_FINITE_POLICY_LAW",
+      "statement": "A finite-horizon, finite-action/finite-observation randomized full-history strategy has a finite mixture representation over legal deterministic full-history behavior maps.",
+      "assumptions": [
+        "Fixed initial information",
+        "Finite-valued complete allowed observation history",
+        "Perfect recall",
+        "Private random tape independent of environmental exogenous randomness and not directly observed by it",
+        "Seed-fixed strategies remain legal under the same feasibility/resource/cost contract"
+      ],
+      "argument": "Fix the entire random tape, including choices at unvisited histories. The algorithm induces a deterministic map on the finite decision-history set. Partition tapes by the finitely many behavior maps. Independence preserves the conditional environment law, so each class gives the corresponding deterministic policy return law.",
+      "cost_scope_clarification": "The fixed reward/cost law must be determined by the admitted state/action/history execution contract. If private-RNG-dependent compute overhead itself enters G, deterministic realization must preserve that cost or the policy/law must be enriched before asserting a finite behavior-map quotient. Continuous reward feedback used by the controller also counts as observation and requires rechecking the finite-observation assumption.",
+      "not_claimed": [
+        "Stationary Markov sufficiency",
+        "Sufficiency within a restricted NN/edit radius",
+        "General games or shared/environment-visible randomization",
+        "Continuous-observation or infinite-horizon attainment"
+      ]
+    },
+    {
+      "id": "deterministic_optimum",
+      "verdict": "PASS",
+      "statement": "An exhaustive finite library of all legal deterministic full-history strategies attains F at least as high as every admitted randomized history strategy.",
+      "argument": "Apply the mixture inequality to the finite decomposition. A small nonexhaustive library only yields its own member optimum; this proves no global optimum for Pocket or an unrestricted POMDP."
+    },
+    {
+      "id": "error_bounds",
+      "verdict": "PASS",
+      "statement": "New lower bound exceeding old upper bound proves real improvement; eta-approximate estimated maximization and uniform epsilon error imply library regret <=eta+2*epsilon.",
+      "argument": "F_new>=Fhat_new-epsilon_new>Fhat_old+epsilon_old>=F_old. For regret, sandwich true best/selected values around estimates and apply the eta selection condition.",
+      "required_error_scope": [
+        "Same causal law, initial information, reward/cost/reset and feasible policy set",
+        "Dynamics/model uncertainty where applicable, not only roundoff"
+      ],
+      "not_claimed": "Unrepresented policy coverage error is zero."
+    },
+    {
+      "id": "fixed_policy_head",
+      "verdict": "PASS_GOAL_SCOPED",
+      "statement": "If the full action/resource/reset law is unchanged and the estimate has no decision path, true G and F remain unchanged.",
+      "allowed_distinct_goals": [
+        "Reduce value-estimation error",
+        "Restore feasible moment encoding",
+        "Improve categorical Brier under its own consumer"
+      ],
+      "not_claimed": "An estimate edit that changes a registered selector leaves the policy fixed."
+    },
+    {
+      "id": "ndu_inverse",
+      "verdict": "PASS",
+      "statement": "For g(U)=1.02*U+0.005*log(cosh(U)), g'(U)>=1.015>0, so the defined inverse preserves policy ranking.",
+      "argument": "tanh(U) lies in (-1,1). The inverse error is bounded by F-error/1.015; convexity of U and identical numerical error bounds do not follow."
+    }
+  ],
+  "acceptance_scope": "Pure mathematics of the specified raw-moment objective and declared policy/return-law class. No new dataset, numerical implementation, weight edit or production action is qualified.",
+  "required_boundary_labels": [
+    "FINITE_FULL_HISTORY_POLICY_CLASS",
+    "SEEDWISE_FEASIBILITY",
+    "SAME_RETURN_LAW_AND_COSTS",
+    "EX_ANTE_INDEPENDENT_MIXTURE",
+    "NOT_NEURAL_WEIGHT_INTERPOLATION",
+    "VALUE_ESTIMATE_VS_TRUE_POLICY_RETURN"
+  ],
+  "execution": {
+    "new_return_samples": 0,
+    "new_policy_enumerations": 0,
+    "new_numeric_target_calls": 0,
+    "new_float_traversals": 0,
+    "new_matrix_solves": 0,
+    "new_model_forwards": 0,
+    "new_consumer_calls": 0,
+    "new_optimizer_calls": 0,
+    "new_private_label_reads": 0,
+    "source_read_only": true,
+    "existing_hmm_or_q29_or_c1_freezes_changed": false,
+    "production_admission": false
+  }
+}

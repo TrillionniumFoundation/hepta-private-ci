@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.wsp.fixed-joint-law-portfolio-independent-review.v1",
+  "reviewer": "/root/pocket_resume",
+  "review_kind": "SYMBOLIC_DERIVATION_AND_QUANTIFIER_REVIEW",
+  "review_pass": true,
+  "source": {
+    "path": "/workspace/scratch/bd719729a748/recovery_2243/new_math_supplements/global_ndu_portfolio_v1/GLOBAL_NDU_FIXED_LAW_PORTFOLIO_ZH.md",
+    "bytes": 4603,
+    "sha256": "7c05eed7403c0effd0c5a765273ac0351bd84426dcd4ea0c68711d1d31c5588e",
+    "bundled_path": "GLOBAL_NDU_FIXED_LAW_PORTFOLIO_ZH.md"
+  },
+  "claims": [
+    {
+      "id": "fixed_joint_law",
+      "verdict": "PASS_SCOPE_REQUIRED",
+      "statement": "For a fixed conditional joint law of X and deterministic pre-realization w with actual G=w^T X, m=mu^T w and variance=w^T Sigma w.",
+      "scope": [
+        "Fixed full conditional joint law and initial information",
+        "No weight-dependent environment/stopping/observation law or undisclosed path cost",
+        "Actual linear payoff-combination weights"
+      ],
+      "not_claimed": "Arbitrary neural parameters have this return map."
+    },
+    {
+      "id": "norm_and_concavity",
+      "verdict": "PASS",
+      "statement": "F=mu^T w+beta*Delta-beta*sqrt(Delta)*||(sqrt(Delta),Sigma^(1/2)w)|| is concave for beta>=0 and Sigma PSD.",
+      "argument": "The norm composed with an affine map is convex. A nonpositive multiple plus an affine function is concave. Continuous F attains a maximum on nonempty compact W; convex W gives a convex optimization problem."
+    },
+    {
+      "id": "hessian",
+      "verdict": "PASS",
+      "statement": "H=-beta*Sigma/s+beta*(Sigma*w)*(Sigma*w)^T/(Delta*s^3); z^T H z<=-beta*(z^T Sigma z)/s^3<=0.",
+      "argument": "PSD Cauchy-Schwarz bounds (z^T Sigma w)^2 by (z^T Sigma z)*(w^T Sigma w); substitute s^2=1+(w^T Sigma w)/Delta.",
+      "strictness": "beta>0 and positive quadratic form on every nonzero feasible difference direction give strict concavity and at most one maximizer. The preceding compact-domain condition gives attainment; strict concavity alone does not imply existence on a noncompact set."
+    },
+    {
+      "id": "socp",
+      "verdict": "PASS_WITH_REPRESENTABILITY",
+      "statement": "The norm epigraph gives the stated conic objective, an SOCP when W is linearly/SOC representable.",
+      "beta_zero": "The w objective is linear and t need not be tight or unique.",
+      "beta_positive": "An attained optimum has tight t because its coefficient is strictly negative.",
+      "not_claimed": [
+        "Every convex set has a finite SOC representation",
+        "Estimated or PSD-repaired Sigma equals the true law",
+        "Exact algebra supplies a numerical solver certificate"
+      ]
+    },
+    {
+      "id": "deterministic_convex_cost",
+      "verdict": "PASS",
+      "statement": "For deterministic c(w) identical on all future paths, G_net=w^T X-c(w) shifts mean by -c(w) without changing variance, so F_net=F-c(w). Convex c preserves concavity.",
+      "socp_condition": "The epigraph of c also needs SOC representation.",
+      "scope": "Attainment with extended-valued/boundary costs requires corresponding feasibility/closedness/upper-semicontinuity. Random/path-dependent cost needs its variance and covariance; subtracting only its expectation is not this theorem."
+    },
+    {
+      "id": "pd_unconstrained_subcritical",
+      "verdict": "PASS",
+      "statement": "Sigma PD, W=R^K, beta>0 and A=mu^T Sigma^-1 mu<beta^2*Delta give unique w*=Sigma^-1 mu/sqrt(beta^2-A/Delta).",
+      "argument": "Stationarity gives w=(s/beta)Sigma^-1 mu and s^2*(1-A/(beta^2*Delta))=1. Positive denominator and strict concavity yield the unique global optimum. The radial envelope has negative asymptotic slope in sqrt(v).",
+      "A_zero": "A=0 with Sigma PD implies mu=0, so w=0 is unique optimum F=0. It cannot equal the positive threshold beta^2*Delta."
+    },
+    {
+      "id": "pd_unconstrained_critical",
+      "verdict": "PASS",
+      "statement": "At A=beta^2*Delta, supremum beta*Delta is not attained at any finite w.",
+      "argument": "For finite v, the envelope equals beta*Delta+beta*sqrt(Delta)*(sqrt(v)-sqrt(Delta+v))<beta*Delta. Nonnegative multiples of Sigma^-1 mu tend to the limit. A>0 here guarantees that ray exists."
+    },
+    {
+      "id": "pd_unconstrained_supercritical",
+      "verdict": "PASS",
+      "statement": "A>beta^2*Delta gives F(t*Sigma^-1 mu) -> +infinity.",
+      "argument": "Asymptotic coefficient A-beta*sqrt(Delta)*sqrt(A)=sqrt(A)*(sqrt(A)-beta*sqrt(Delta)) is positive.",
+      "scope": "Original full-space, uncosted branch; no leverage bound or added coercive cost."
+    },
+    {
+      "id": "singular_nullspace",
+      "verdict": "PASS_UNCONSTRAINED_SCOPE",
+      "statement": "Sigma*z=0 and mu^T z!=0 make the uncosted objective unbounded along the appropriate sign of z on the full space, or a feasible set containing that unbounded ray.",
+      "argument": "Variance is unchanged while mean grows linearly.",
+      "not_claimed": [
+        "Unboundedness on a bounded set",
+        "Unboundedness after arbitrary coercive cost",
+        "Every singular Sigma is unbounded"
+      ]
+    },
+    {
+      "id": "mixture_vs_simultaneous",
+      "verdict": "PASS",
+      "statement": "The anticorrelated two-channel example has zero same-path payoff for weights(1/2,1/2), whereas either standalone channel or independent lottery has variance1; beta>0 gives strict improvement.",
+      "argument": "The joint cross covariance is necessary; marginal mean/variance heads cannot reconstruct it.",
+      "not_claimed": [
+        "Real Call/Put has this law",
+        "Neural interpolation realizes the portfolio",
+        "A monotone NDU inverse preserves concavity rather than only ranking"
+      ]
+    }
+  ],
+  "acceptance_scope": "Specified true fixed joint payoff law and actual deterministic linear-combination controls. Pocket financial return/position map remains unbound.",
+  "execution": {
+    "source_read_only": true,
+    "new_private_inputs": 0,
+    "new_matrix_decompositions": 0,
+    "new_solver_calls": 0,
+    "new_target_calls": 0,
+    "new_floating_traversals": 0,
+    "new_samples": 0,
+    "new_model_forwards": 0,
+    "new_head_calls": 0,
+    "new_gradients": 0,
+    "new_native_calls": 0,
+    "new_parameters": 0,
+    "production_admission": false
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.posterior-ray-reference-independent-source-review.v1",
+  "review_kind": "Independent static source and mathematical review; no helper import, compile or execution",
+  "review_pass": true,
+  "helper_sha256": "4583b45a3a7c856880ff6abf2af8634ad8badaf08273b40ba11e1957f52d4f88",
+  "unit_driver_sha256": "ac151932aac3b16af27eb498b75f056480d67fd0c7839c359f5dfe0af56c87be",
+  "proof_sha256": "96bf72c2382041deb11ee9c1d322395b5fec06bd8ccf9a7d206c5d2b420c66c0",
+  "bindings": [
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/ray_interval.py",
+      "bytes": 6236,
+      "sha256": "4583b45a3a7c856880ff6abf2af8634ad8badaf08273b40ba11e1957f52d4f88"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/PROOF_AND_SCOPE_ZH.md",
+      "bytes": 3432,
+      "sha256": "96bf72c2382041deb11ee9c1d322395b5fec06bd8ccf9a7d206c5d2b420c66c0"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/test_ray_interval_once.py",
+      "bytes": 6585,
+      "sha256": "ac151932aac3b16af27eb498b75f056480d67fd0c7839c359f5dfe0af56c87be"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/positive_belief_residual/joint_positive_v1/joint_positive.py",
+      "bytes": 16168,
+      "sha256": "0ca073a23a949c22668949a1618a23003142a6bb714c949498d7c6182de347ad"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/positive_belief_residual/joint_positive_v1/posterior_guard.py",
+      "bytes": 5385,
+      "sha256": "4ffbc05df2e4cce7a350ba621ca1617214dfad37a6978bac0944b8f11187f54f"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/positive_belief_residual/joint_positive_v1/SOURCE_FREEZE.json",
+      "bytes": 1451,
+      "sha256": "51213c4efc30f1b6c186977646ebbba17405434fd32396014d46f8c7ffe96f3f"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/positive_belief_residual/joint_positive_v1/recovery_v1/SOURCE_FREEZE.json",
+      "bytes": 1176,
+      "sha256": "3b83c86f878f60e7b32ee8cba2bdeafae87652247970c578013034b54ab15bb8"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/contract.py",
+      "bytes": 9909,
+      "sha256": "351152703c89f5717cb44c02b0c3e3331918baae0fca2132a016319d9042bbe0"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/admission.py",
+      "bytes": 10881,
+      "sha256": "8cd4dc223fdc80552e4a317d4eeddec5577a19210ed5d5a1393453ce1b3cb419"
+    }
+  ],
+  "static_checks": {
+    "original_guard_identity": "Read the original 5385-byte posterior_guard.py and 9909-byte validation contract.py; no imported target modules.",
+    "original_error_constant": "Original d=48 gives count=2*d+3=99, gamma=99/(2^53-99), and underflow=(4*d+4)*2^-1074=196*2^-1074, identical to helper GAMMA and TINY.",
+    "halfspace": "For q_plus,q_minus>0 and a>=0, exact score=c+a*(q_plus-q_minus), magnitude=A+a*(q_plus+q_minus). Original signed lower >= margin is exactly (s*d-GAMMA*m)*a >= margin+GAMMA*A+TINY-s*c. Positive/negative/zero slopes are handled with correct inequality directions.",
+    "cost": "Conditional on exact row centering, frozen zero parent q pair, fixed remaining 46 columns, and positive frozen RMS scales, the original parent-relative two-output RMS-weighted L1 metric is fixed_cost+(rms46+rms47)*a. It is not raw Frobenius norm or absolute candidate-weight L1.",
+    "original_margin": "The adapter must supply original required margins, not the 1.1*mu LP construction buffer and not recomputed or relaxed margins.",
+    "original_pass": "Computed from the original a0 against all supplied affine protection bounds and the budget. This is deliberately narrower than original_guard.accepted, whose additional observed binary64 enclosure is not evaluated.",
+    "numeric_parent_invariant": "If all source/candidate/row identities are exact and the original stored candidate meets the original numerical bounds and budget, its own finite F32 half word lies in the interval. EMPTY with original_pass=true would violate the helper invariant; original_pass=false must not rewrite the historical qualification.",
+    "f32_decode": "Exact uint32 validation rejects bool, negative words, infinity, NaN and negative nonzero values; negative zero alone is accepted and canonically represented by positive zero for returned endpoints. Normal/subnormal exponents and maximum finite value are correct.",
+    "grid_search": "Nonnegative finite binary32 words 0..0x7f7fffff have strictly increasing real values. first_word searches minimum word with 2*f32(word)>=L; last_word searches maximum with <=U. Thresholds below zero, above maximum, subnormal gaps and nonrepresentable singleton intervals are handled correctly.",
+    "endpoint_semantics": "Output endpoints are inward-rounded exact grid values. Real empty and grid empty outcomes concern only the declared ray. A singleton containing a0 can leave no nontrivial edit even though NONEMPTY_F32_RAY is true.",
+    "signed_zero_semantics": "Numerical +0/-0 identification does not imply identical stored bytes. Future materialization/rollback must separately preserve all original words; no bit-identical no-op claim is made.",
+    "posterior_mass": "No exact sum<=1 requirement is added to floating posterior pairs; the helper uses their exact stored positive dyadics.",
+    "arithmetic_consumer": "The real consumer is two F64 dot products followed by row1-row0. Exact affine score geometry is not a claim that a fused difference-dot is bit-identical. Eventual actual original guard and actual consumer checks remain separate.",
+    "row_scope": "The generic helper accepts an explicitly bounded count up to 4096. A future real-data adapter must bind exactly 354 protected IDs per representation, original signs/margins, all 48 RMS values, unchanged other words, zero parent pair, original feature bounds and original budget=4.",
+    "pure_unit_cases": "Read all 34 fixed cases: 17 IEEE decode/exact endpoint cases against struct binary32 decoding promoted exactly to F64; six invalid words; four threshold edges; seven interval cases including positive and negative inward rounding, zero-slope conflict/vacuity and the exact real singleton a=1/3 with no F32 grid point.",
+    "test_budget": "Driver sets CPU=5s/AS=128MiB/core=0, an eight-second timer based on process-start monotonic time, no optimized assertions, and creates unit_once only once. Root's planned external timeout10s plus kill-after2s is required to bound startup and terminal failure paths.",
+    "test_terminal": "UNIT_RESULT status=passed alone is insufficient: require actual process exit0, reported case_count34, unchanged helper hash, and complete durable receipt. The driver checks final elapsed<8 after fsync; a late terminal failure must remain failed/unknown even if an earlier JSON status was passed.",
+    "immutable_scope": "Helper has no data/model/solver access. Unit driver imports only this exact helper and standard library and uses no frozen 354/1536 rows, candidates or RNG. No source mutation performed by this review."
+  },
+  "blocking_findings": [],
+  "execution_admission": {
+    "admitted": true,
+    "scope": "One root-owned bounded run of this exact 34-case synthetic reference-unit driver only",
+    "helper_argument_sha256": "4583b45a3a7c856880ff6abf2af8634ad8badaf08273b40ba11e1957f52d4f88",
+    "unit_source_sha256": "ac151932aac3b16af27eb498b75f056480d67fd0c7839c359f5dfe0af56c87be",
+    "output_directory": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/unit_once",
+    "no_automatic_retry_if_unknown": true,
+    "limits": {
+      "cpu_seconds": 5,
+      "address_space_bytes": 134217728,
+      "internal_wall_seconds": 8,
+      "required_external_timeout_seconds": 10,
+      "external_kill_grace_seconds": 2
+    },
+    "original_training_rows_analysis_admitted": false,
+    "exposed_panel_analysis_admitted": false,
+    "actual_candidate_materialization_admitted": false,
+    "original_guard_or_head_execution_admitted": false,
+    "native_or_core_execution_admitted": false,
+    "unseen_sample_generation_admitted": false
+  },
+  "actual_work_this_review": {
+    "source_reads_only": true,
+    "helper_imports": 0,
+    "helper_compiles": 0,
+    "helper_calls": 0,
+    "unit_executions": 0,
+    "training_rows_decoded": 0,
+    "panel_rows_decoded": 0,
+    "model_calls": 0,
+    "head_calls": 0,
+    "native_calls": 0,
+    "optimizer_steps": 0,
+    "new_candidates": 0,
+    "production_adoptions": 0
+  },
+  "remaining_gates": [
+    "Read and bind exact original 354-row constraints and frozen training features; current review has only source identities and pinned historical input hashes.",
+    "Restore or locate missing original training-input bytes without regeneration before any real interval computation.",
+    "Freeze a separate exact-data adapter and bounded diagnostic protocol; preserve original qualification and failed/unknown execution records.",
+    "If a real ray contains useful stored values, exposed 1536-row analysis is development only; all original gates and independent new frozen confirmation are still required."
+  ]
+}

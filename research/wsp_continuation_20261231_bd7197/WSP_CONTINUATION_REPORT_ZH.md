@@ -14,7 +14,7 @@
 
 已有历史失败及 UNKNOWN 任务保持原状态；新执行另行冻结、审查并记录。生产模型采纳为 0、真实交易为 0。本任务尚未达到用户要求的“连续 20 小时且全部 blocker 闭合”；没有创建周期续研任务或以长实验时长替代研究。
 
-本轮最新实际原件：[Pocket4 consumer 聚合与独审](pocket4/fixed_consumer_v3/README_ZH.md)、[HIA Q29 完整实际与独审](moment_bank_hia_native_v1/actual_complete_v1/README_ZH.md)。
+本轮最新实际原件：[Pocket4 consumer聚合与独审](pocket4/fixed_consumer_v3/README_ZH.md)、[HIA Q29完整实际与独审](moment_bank_hia_native_v1/actual_complete_v1/README_ZH.md)、[C=1原生矩检查/投影/恢复](moment_guard_c1_native_v1/ACTUAL_REPORT_ZH.md)。六模块参数连接、下一次direct/BP协议与scorer3解析接口见[新增对接](pocket4/SIX_MODULE_MAP_AND_NEXT_COMPARISON_ZH.md)。
 
 ## 模型身份与 Pocket4
 
@@ -176,6 +176,25 @@ v4真实外层exit0仍在，完整原包在临时目录缺失后尚未恢复。�
 实际3076次C.score全部返回，6152个row-dot等价工作；两个target的parent字节、地址和探针输出恢复。无新Core、完整forward、拟合、梯度或native调用。high-hazard从180到202的改善与其他族退化全部保留。独立算术补充将同一1536行的正margin迁移到声明的ideal q，保守下界仍大于5.3964e−7。
 
 它说明当前表示可表达这一局部动作，没有证明q等于真实环境posterior，也没有修改内部First-Passage/Reset或验证Continuation Q。[原控制源码与协议](recovered_original_artifacts/high_hazard_readout/)
+
+### high-hazard 修复方向的原预算解析筛选
+
+下一步先固定现有合格的2×48字段，只允许最后一对联合后验列作中心对称改变。令其F32半字为x、有效系数a=2x≥a0，其他参数不动。每条原保守数值保护可写成g_i a≥b_i，原RMS加权L1预算是C_fixed+r a≤4。若从相同原输入验证a0全部合格，则连续可行集恰为
+
+$
+[a_0,a_0+\delta_{\max}],\quad
+\delta_{\max}=\min\left\{
+\frac{4-C_{\mathrm{fixed}}-ra_0}{r},
+a_{\max}-a_0,
+\min_{i:g_i<0}\frac{g_i a_0-b_i}{-g_i}
+\right\}.
+$
+
+g_i=s_i(q_plus−q_minus)−Γ(q_plus+q_minus)，Γ=99/(2^53−99)；常数项保留原两点积误差包络与次正规容差，不能假设posterior和在浮点下恰好等于1。r>0时增加a严格消耗预算。存在正实数余量仍不保证下一个F32半字可行，必须用确切相邻字间隔比较。
+
+新Fraction参考helper已通过独立源审，并实际完成唯一一次34个合成边界用例（IEEE解码、次正规/极值、向内端点及实数非空但F32空集），外部exit0；保存输出独审通过，未重跑。原七份训练输入已从Library v8既有完整包核SHA找回。[参考、原件与独审](high_hazard_ray_interval_v1/reference_and_unit_v1/DELIVERY_MANIFEST.json)、[余量等价证明](high_hazard_ray_interval_v1/START_SLACK_EQUIVALENCE_ZH.md)。
+
+真实两组354条约束的interval runner正在准备源/输入/环境绑定；当前尚未科学派发，没有新候选、1536标签选择或新head结果。若新构造把既有合格a0排除，首先报告来源/实现不一致，不能称为“该方向无解”。区间只处理原保护与预算，不证明high-hazard收益改善；已暴露面板不能充当新终验。
 
 ### 强基线与状态消融
 
@@ -418,9 +437,65 @@ Reset 的额外支付另计。若聚合跳跃 A=M+B 满足 d⟨M⟩≤Vdt、|dB|
 
 新增证明和独审已给出可执行的参数规则。对同一策略的有界剩余收益 G∈[-C,0]，条件矩必须满足 d²≤f≤-Cd。即便 d 和 f 分别正确舍入到 F32，也可能产生负方差：确定收益−1/10 的独立舍入给 f−d²=−9395241/2^54。固定序列化 d，将 f 投影到 [ceilF32(d²),-Cd]，并从同一 d 精确生成第二行的 2d，可无梯度恢复矩可行性。该投影固定 d 时逐坐标改变量最小；实际两行 L1 编辑量为 3||δd||1+||δf||1。
 
-对 C=2^k、0≤k≤63，已推导包括次正规数的统一量化界，以及全局 F、固定策略库 regret 和候选接受下界。条件独立、真实状态矩和误差来源仍是必要前提；修好辅助矩并不自动改变被执行策略的真实收益。原生实现正在单独准备，数学通过不等于新内核已执行。[负域证明及独审](new_math_supplements/f32_moment_projection_v1/)
+对 C=2^k、0≤k≤63，已推导包括次正规数的统一量化界，以及全局 F、固定策略库 regret 和候选接受下界。条件独立、真实状态矩和误差来源仍是必要前提；修好辅助矩并不自动改变被执行策略的真实收益。C=1、两个状态的HIA原生实现随后已实际完成101次调用与独审；一般C/形状仍是声明域内数学结果。[负域证明及独审](new_math_supplements/f32_moment_projection_v1/)
 
 有符号收益扩展把 F 对均值的误差系数改为 1+βM。若 Call/Put 可同时组成仓位，必须保存交叉矩 E[G_cG_p|Z]；两个边际矩头不足。PSD 也不足以证明有界联合 law 可行。v2 明确条件于同一已实现信息、组合权重确定，并使用覆盖全部组合收益的界；保留 v1 的量词缺口。[有符号与联合矩 v2](new_math_supplements/signed_joint_moments_v2/SIGNED_RETURN_JOINT_MOMENT_NDU_ZH.md)、[独审](new_math_supplements/signed_joint_moments_v2/INDEPENDENT_REVIEW.json)
+
+### 同策略矩的动力学一致性：不能只修可行域
+
+矩域d²≤f≤-Cd只检查一组数可能具有某个有界law，不能证明这些数属于当前策略。固定有限充分状态、0≤γ<1，令P为继续概率的次随机矩阵，a_i=E[R|i]、b_i=E[R²|i]、S_ij=E[R 1_{continue,J=j}|i]。同一策略必须满足
+
+$
+d=a+\gamma Pd,\qquad f=b+2\gamma Sd+\gamma^2Pf.
+$
+
+交叉项S通常不能写成diag(a)P；奖励与下一状态相关时，这种替代会给出错误二阶矩。若||P||∞≤κ≤1、|R|≤B，近似头两项残差不超过e_d、e_f，则
+
+$
+\|\widehat d-d\|_\infty\le\frac{e_d}{1-\gamma\kappa},\quad
+\|\widehat f-f\|_\infty\le
+\frac{e_f+2\gamma B\kappa\,e_d/(1-\gamma\kappa)}
+{1-\gamma^2\kappa}.
+$
+
+这些界要求同一已绑定law、策略和足够状态。全局读出先聚合原始矩，再计算NDU，不能平均逐状态NDU；已有累计收益时还需联合(p,s,t)。若头对参数仿射，满足范围条件的线性残差可由伪逆得到最小Euclidean修复；一般LoRA双线性因子不自动继承此解。[耦合矩v2](new_math_supplements/coupled_moment_residual_v2/COUPLED_BELLMAN_MOMENT_REPAIR_ZH.md)、[独审](new_math_supplements/fixed_policy_moment_dynamics_review_v2/COUPLED_MOMENT_DYNAMICS_V2_INDEPENDENT_REVIEW.json)。
+
+### 价值估计修复与真实策略改善
+
+固定完整初始联合law（隐状态、累计收益/费用、初始观测和必要历史）、信息/随机化核、环境与奖励费用law后，保持完整动作、资源和reset决策分布不变，则真实G的分布不变。未进入决策路径的价值头改得更自洽，可以减少估计误差，却不能使该固定策略真实NDU升高；若改头改变选择器，须评价新策略law。
+
+Agent须先区分估计精度、矩可行性、分类Brier和策略收益，再判断参数是否影响目标。把独立头改成全零并不能通过真实动力学残差；固定策略真实矩也因线性块系统可逆而唯一。[固定策略不变性](new_math_supplements/fixed_policy_value_invariance_v1/FIXED_POLICY_VALUE_HEAD_INVARIANCE_ZH.md)。
+
+C=1且parent共享项本来就是2d的有限F32域，保持d、仅把f夹到向上包围的平方区间，还具有完整矩阵实数L1最小性；证明利用相邻F32平方取整间隙，不扩展到不一致parent。原生101个上下文不全满足该前提。[最小L1证明](new_math_supplements/c1_minimum_l1_v1/C1_COHERENT_F32_MINIMUM_MATRIX_L1_ZH.md)、[独审](new_math_supplements/c1_minimum_l1_review_v1/C1_L1_INDEPENDENT_MATH_REVIEW.json)。
+
+### NDU全局规划：抽签与同时组合有不同解法
+
+对原始矩m=E[G]、q=E[G²]，
+
+$
+F(m,q)=m-\beta\Delta\left(\sqrt{1+(q-m^2)/\Delta}-1\right)
+$
+
+在q≥m²上为凸，β>0时严格凸。事前独立抽签、同初始信息和费用law的可行策略，其混合F不超过成员最高F。因此，有限时域、有限完整观测/动作历史且固定私有随机种子后仍合法的完整策略库，可在确定性完整历史策略上取最大。这不证明固定Markov小库已覆盖所有POMDP，也不适用于神经权重插值。
+
+随机数相关计算费用若计入G，固定种子或按行为合并须保留该费用；连续收益反馈也算观测，不能沿用未满足的有限观测假设。[证明](new_math_supplements/global_ndu_policy_mixing_v1/GLOBAL_NDU_POLICY_MIXING_ZH.md)、[独审](new_math_supplements/global_ndu_policy_mixing_review_v1/INDEPENDENT_POLICY_MIXING_REVIEW.json)。
+
+若实际控制是同路径的线性组合G_w=wᵀX，固定联合law给出均值μ与协方差Σ，则
+
+$
+F(w)=\mu^\top w+\beta\Delta-
+\beta\sqrt\Delta\left\|\begin{pmatrix}\sqrt\Delta\\\Sigma^{1/2}w\end{pmatrix}\right\|_2
+$
+
+对w凹。紧凸域上最大值存在，域与路径无关凸费用有相应锥表示时可归约为SOCP。两个边际Call/Put矩头不够，还需联合交叉矩。Σ正定、无约束无额外费用时，设A=μᵀΣ⁻¹μ，A<β²Δ的有限解为Σ⁻¹μ/√(β²−A/Δ)；临界时上确界不取得，超临界或存在无风险非零均值方向时可能无界。仓位、杠杆和费用不能省略。[组合推导](new_math_supplements/global_ndu_portfolio_v1/GLOBAL_NDU_FIXED_LAW_PORTFOLIO_ZH.md)、[独审](new_math_supplements/global_ndu_portfolio_review_v1/INDEPENDENT_PORTFOLIO_REVIEW.json)。
+
+上述w是实际收益映射中的组合权重，不等于任意神经参数。[误差迁移稿](new_math_supplements/global_ndu_portfolio_v2/GLOBAL_NDU_PORTFOLIO_ERROR_TRANSFER_ZH.md)给出PSD矩误差、数值求解差与可行F32组合实现误差的合并公式；[v2独审](new_math_supplements/global_ndu_portfolio_error_review_v2/INDEPENDENT_ERROR_TRANSFER_REVIEW.v2.json)已通过；保留v1费用取得性缺口及修正，真实最优差使用上确界，参数距离界另要求最优取得。没有新估计、矩阵求解、组合候选或Pocket收益结果。
+
+### 固定消费者下Brier仍有独立可优化空间
+
+固定q=a+wp的强收缩消费者，argmax不可达不意味着Brier不变。给定条件标签分布η，其理想最优q是η在可达集合上的Euclidean投影；固定样本与共享神经参数还会收紧集合。校准w很小可能反映训练相关性弱，不能直接定为缺陷。[Brier几何与目标区分](new_math_supplements/fixed_consumer_brier_v1/BRIER_GEOMETRY_AND_WSP_GOALS_ZH.md)、[独审](new_math_supplements/fixed_consumer_brier_review_v1/BRIER_INDEPENDENT_MATH_REVIEW.json)。
+
+Pocket新增五臂direct/BP静态协议及scorer3-only路线：原F32基线残差锚定的logit ridge、原parent预算球、固定其余层、原嵌套F32实现与完整ACT重算。这是无梯度监督代理拟合，与Brier-BP使用相同最终评价，不声称训练目标或计算工作相同。当前新拟合与候选为0，未暴露成熟selection/final仍须获得。[六模块与下一比较](pocket4/SIX_MODULE_MAP_AND_NEXT_COMPARISON_ZH.md)。
 
 ## 最新文献与实际复现范围
 
@@ -466,7 +541,7 @@ posterior 联合 shadow 的浮点 head 使用 NumPy，该实验的 HIA 原生部
 [子系统设计](WSP_SYSTEM_DESIGN_ZH.md)、[原生接线](WSP_NATIVE_COMPONENT_INTEGRATION_ZH.md)、[Runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)。
 
 
-当前新的 C=1、两状态 F32 矩 guard 仍在源码资格阶段。正常 Colab 的只读检查已完成，qiqian 有1个未显式绑定的现存 runtime，ready=false；全账户只读检查原任务已启动，但后续 status/read 报 Internal error，终态 UNKNOWN。未借用该现存 runtime，未重放状态不明请求，新 guard 的科学派发为0。[当前资源观察](runtime_capabilities_refresh/NORMAL_CLOUD_READINESS.json)。这不抹去此前正常 Colab HMM 完成及释放 runtime 的实际记录。
+新的C=1、两状态F32矩guard已完成一次实际HIA原生执行与独立保存输出审查：101调用/返回、53候选/106坐标核验、20次恢复、0宿主应急恢复，外部exit0。完整377文件已存Runtime固定提交9869ecf；[实际报告与身份](moment_guard_c1_native_v1/ACTUAL_REPORT_ZH.md)给出构建、内存与计账范围。正常Colab的qiqian只读检查仍为现存runtime需显式绑定、ready=false；全账户检查终态UNKNOWN，未重放。小核本地执行不改变643MB私有checkpoint云输入限制，也不抹去此前正常Colab HMM完成与释放的记录。
 
 ## 仓内相关主线的最新核对
 
@@ -505,7 +580,7 @@ C1 的共享 writer/历史读取组合 23 个选中测试通过；CLI 两项通�
 
 ## 当前接受状态与剩余工作
 
-执行宿主和 HeptaRuntime 已恢复。Pocket4 的 170 次完整前向、原生联合 shadow、V8 矩库及正常 Colab CPU Python 矩库均已有真实执行结果。Colab 子进程 exit 0，provider succeeded，产物已正常 collect，拥有的 runtime 已 released。旧 UNKNOWN 作业没有重跑。
+执行宿主曾恢复并完成下述实验，现再次offline；HeptaRuntime配置和pocket4/rog认证健康读已重新成功，具体资源与路径须分别绑定。Pocket4 的 170 次完整前向、原生联合 shadow、V8 矩库及正常 Colab CPU Python 矩库均已有真实执行结果。Colab 子进程 exit 0，provider succeeded，产物已正常 collect，拥有的 runtime 已 released。旧 UNKNOWN 作业没有重跑。
 
 继续闭合的工作：真实状态充分性及收益/动作/费用身份；Pocket4 固定 consumer 下的可表达能力与新数据验证；两个 high-hazard 门；真实 Call/Put/Continue；全局规划到受预算约束真实权重的映射；真实任务的 HIA 状态/法则消费；installed owner、并发及崩溃恢复。公共合成任务的正常 Colab 路线已实际可用，私有大 checkpoint 的云输入合同、Kaggle owner/版本仍须独立验证。
 
@@ -518,9 +593,9 @@ C1 的共享 writer/历史读取组合 23 个选中测试通过；CLI 两项通�
 ## 交付和证据
 
 - [hepta-private-ci PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：真实重建对照、posterior、电路映射、全局规划、数学推导及本报告。
-- [hepta-runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生事务实际结果，已推提交23bc28d514c31ee49eb3f88a90a069bc15c789f7。
-- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交b939d5139a3b5c8c34b765a19d71f6abc019b6ba。
+- [hepta-runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生事务实际结果，已推提交9869ecf1361c42d997e8cad50432c2345b08cdc7。
+- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交381beab97740cf4edcec774c554b03438f711fa2。
 - [完整目录清单](ARTIFACT_MANIFEST.json)保留每个文件的字节数、SHA-256及Git blob身份，排除自身哈希。
-- Library私有证据包第7版为25,098,494字节、561成员，SHA-256 fa9d37df5530869e3025bf4da1cbf2656cee0ecb7585d40d3f6855e6713ce312；保留原558成员，并新增115成员的HIA Q29完整实际包及54成员的Pocket4固定consumer独审包。其后增量以研究分支及对应独立记录为准。旧 A14/A15/portable 原文件的重新包装遇到控制面错误，Pocket 提交状态 UNKNOWN、ROG 未派；不能声称这些缺失旧归档已恢复，详见[保全状态](pocket4/old_archive_preservation_v1/PRESERVATION_STATUS_PROJECTION.json)。
+- Library已确认私有证据包第8版为25,474,060字节、596成员，SHA-256 4fc0a380dd5b412881a780cf57b7bf818c826a3c3cad46b4aa5e3f715c19baaa，保留此前561成员原字。新增C=1完整包、六模块/r3/scorer3与本次数学已保存在Git；下一Library增量尚待宿主恢复与归档完成，不把待保存写成已保存。旧 A14/A15/portable 原文件的重新包装遇到控制面错误，Pocket 提交状态 UNKNOWN、ROG 未派；不能声称这些缺失旧归档已恢复，详见[保全状态](pocket4/old_archive_preservation_v1/PRESERVATION_STATUS_PROJECTION.json)。
 
 仓库当前均为public，只提交研究源码、合成实验及经筛选的聚合证据。Pocket4原checkpoint、私有行情逐行材料及凭据未上传公共Git。生产参数未采用任何候选，共享main未合并或强推。

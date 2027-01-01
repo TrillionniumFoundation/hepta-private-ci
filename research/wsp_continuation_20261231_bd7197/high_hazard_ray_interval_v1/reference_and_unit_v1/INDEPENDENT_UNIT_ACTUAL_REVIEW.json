@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.posterior-ray-unit-independent-actual-review.v1",
+  "review_pass": true,
+  "review_scope": "Read preserved output records, exact file hashes and names/counts only; no unit/helper/reference function rerun.",
+  "bindings": [
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/unit_once/UNIT_RESULT.json",
+      "bytes": 3234,
+      "sha256": "dd9953c8ce97ffb3c0976b27b90ae05c495d3a2efc4a4c80908c949ca04ff1f1"
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/UNIT_EXTERNAL_OBSERVATION.json",
+      "bytes": 950,
+      "sha256": "7b4361933e91d1afe306eae1ed6e3a7ef71d1790d66ff87b9fb59e1156213d28"
+    }
+  ],
+  "source_review": {
+    "path": "/workspace/scratch/bd719729a748/recovery_2243/high_hazard_ray_interval_v1/INDEPENDENT_SOURCE_REVIEW.json",
+    "bytes": 9647,
+    "sha256": "c654e4e5662cf1be0d45f89d99d6b5ea66a5880e4253dcd6f3186ed1f2f031ba"
+  },
+  "helper_sha256": "4583b45a3a7c856880ff6abf2af8634ad8badaf08273b40ba11e1957f52d4f88",
+  "exact_declared_case_names_in_order": [
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_0",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_2147483648",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_8388607",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_8388608",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_8388609",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_436207616",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_536870911",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_536870912",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1053609165",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1056964608",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1056964609",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1065353215",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1065353216",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1065353217",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_1073741824",
+    "IEEE_DECODE_AND_EXACT_ENDPOINT_2139095039",
+    "REJECT_WORD_True",
+    "REJECT_WORD_-1",
+    "REJECT_WORD_4294967296",
+    "REJECT_WORD_2147483649",
+    "REJECT_WORD_2139095040",
+    "REJECT_WORD_2143289344",
+    "NEGATIVE_THRESHOLD",
+    "EXACT_MAXIMUM_EFFECTIVE_COEFFICIENT",
+    "ABOVE_MAXIMUM_BY_EXACT_ONE",
+    "BELOW_SMALLEST_POSITIVE_EFFECTIVE_COEFFICIENT",
+    "NO_PROTECTION_ROWS",
+    "BUDGET_BELOW_ORIGINAL_COEFFICIENT",
+    "POSITIVE_SLOPE_ROUND_INWARD",
+    "NEGATIVE_SLOPE_ROUND_INWARD",
+    "ZERO_SLOPE_CONFLICT",
+    "ZERO_SLOPE_VACUOUS",
+    "NONEMPTY_REAL_INTERVAL_WITH_NO_F32_VALUE"
+  ],
+  "declared_groups": {
+    "IEEE_decode_and_exact_endpoints": 17,
+    "rejected_words": 6,
+    "threshold_edges": 4,
+    "linear_and_grid_intervals": 7
+  },
+  "observed": {
+    "status": "passed",
+    "case_count": 34,
+    "all_recorded_cases_pass": true,
+    "external_tool_chunk": "c12133",
+    "external_tool_exit": 0,
+    "external_tool_wall_seconds": 0.131902844,
+    "body_elapsed_before_receipt_fsync_seconds": 0.08100613499846077,
+    "elapsed_including_receipt_fsync_seconds": 0.08866730199952144,
+    "Bash_time_real_seconds": 0.15,
+    "source_bound_to_reviewed_helper": true
+  },
+  "interpretation": "The single bounded synthetic helper unit test completed. It supports implementation boundary checks, not an actual 354-row feasible interval, candidate quality, new high-hazard repair, or completeness of all possible F32 test cases.",
+  "unit_original_zero_counts": {
+    "real_data_reads": 0,
+    "new_candidates": 0,
+    "model_calls": 0,
+    "head_calls": 0,
+    "native_calls": 0,
+    "optimizer_steps": 0,
+    "RNG_calls": 0,
+    "production_adoptions": 0
+  },
+  "reviewer_additional_executions": {
+    "helper_calls": 0,
+    "unit_runs": 0,
+    "reference_numeric_tests": 0,
+    "head_calls": 0,
+    "model_calls": 0,
+    "native_calls": 0
+  },
+  "new_real_input_analysis_admitted": false,
+  "note": "The external observation is a serialized original tool result, not a fabricated physical transcript. The original source review's initial missing extracted input observation remains unchanged; the later separately hashed recovery receipt closes availability only."
+}
