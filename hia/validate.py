@@ -42,6 +42,7 @@ import core_runtime_workspace as core_workspace
 import artifact_fixture_policy
 import exec_server_version_support
 from consumer_manifest import select_consumers
+from local_numeric_manifest import local_numeric_entries
 from python_consumer_manifest import python_consumer
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
@@ -100,6 +101,8 @@ def manifest(repo):
     require(modules and len(modules) == len(set(modules)), "empty or duplicate module inventory")
     require(len(rows) == len(modules) and {r["module"] for r in rows} == set(modules),
             "joint roles and locked modules differ")
+    local_numeric = local_numeric_entries(repo, lock, roles)
+    local_names = {item["module"] for item in local_numeric}
     platform_rows, platform_sources = platform_entries(repo, lock, roles)
     platform_names = [row["module"] for row in platform_rows]
     rows = [*rows, *platform_rows]
@@ -123,7 +126,8 @@ def manifest(repo):
         sites = row["production_link_sites"]
         require(len(sites) == len(set(sites)), f"duplicate link sites: {name}")
         require((row["role"] == "current_opt_in_production" and bool(sites))
-                or (row["role"] == "retained_oracle_only" and not sites),
+                or (row["role"] == "retained_oracle_only" and not sites)
+                or (name in local_names and not sites),
                 f"unknown or inconsistent role: {name}")
         oracle_sites = row.get("oracle_link_sites", [])
         require(isinstance(oracle_sites, list) and
@@ -143,6 +147,8 @@ def manifest(repo):
             sources.update(python_sources)
             continue
         require("consumer_runtime" not in row, f"unknown consumer runtime: {name}")
+        if name in local_names:
+            continue
         cargo_rows.append(row)
         for site in [*sites, *oracle_sites]:
             build = (repo / site).resolve(strict=True)
@@ -164,6 +170,7 @@ def manifest(repo):
                                "modules": sorted(linked)}
     require(actual == expected and owners, "manifest and actual native link sites differ")
     return {"lock": lock, "owners": select_consumers(repo, cargo_rows, owners),
+            "local_numeric_qualifications": local_numeric,
             "python_owners": python_owners,
             "link_owners": [owners[p] for p in sorted(owners)],
             "domain_abi_modules": domain_abi,

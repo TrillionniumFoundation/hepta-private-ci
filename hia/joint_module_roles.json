@@ -6321,6 +6321,71 @@
       "authored_from_revision": "33b63dd09444742fa2329df2c0ab58c54d8f0bc5",
       "historical_qualification_transferred": false,
       "performance_qualified": false
+    },
+    {
+      "module": "neuron_phase_belief",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_phase_belief.hepta",
+      "source_revision": "6818e92703035d5cb909d28b62938142499fd0f6",
+      "source_git_blob": "e6094b9d7f16dfe103a17a98dace3824f279a52d",
+      "source_sha256": "beac222d8b231031ab7fc416cda47fe6de993db3242737e38e7f34f5ae155676",
+      "historical_qualification_transferred": false,
+      "role": "current_opt_in_production",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing hia-native feature connects the PhaseBelief HiaP32B3 numeric backend through its admitted static archive. The host retains integer clock, definition and checkpoint bindings; one 200-byte request returns a checked 72-byte numerical reply. Numeric or transport refusal remains a StateTransitionRejected error without fallback. Source inventory does not transfer native execution or owner qualification.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-phase-belief"
+        }
+      ]
+    },
+    {
+      "module": "gaussian_pairwise_frame",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/gaussian_pairwise_frame.hepta",
+      "source_revision": "6818e92703035d5cb909d28b62938142499fd0f6",
+      "source_git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
+      "source_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+      "historical_qualification_transferred": false,
+      "role": "local_numeric_qualification",
+      "production_link_sites": [],
+      "consumer_packages": [],
+      "production_entry": "No production owner is selected by this inventory. The separate gaussian-pairwise-native feature exposes local full-state numerical execution and deterministic replay; it does not establish a current Cell, authenticate history, commit a checkpoint, or issue an external dispatch permit.",
+      "qualification_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "qualification_consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "feature": "gaussian-pairwise-native",
+          "link_feature": "gaussian-pairwise-frame"
+        }
+      ],
+      "qualification_link_helper": "gaussian_owned::link_owned_native",
+      "qualification_sources": {
+        "codex-rs/hepta-neuron/Cargo.toml": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8",
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs": "b541f50da6c204e1cfb3433c45e7a5f8d6bc9d046f58c9a617be4c540e8982b0",
+        "codex-rs/hepta-neuron/src/gaussian_pairwise_native.rs": "3b4ad9eb54b02b03ca5d5d405969eaeb60001879cfd47965658cd3040baebbb6",
+        "codex-rs/hepta-neuron/src/lib.rs": "5cc3ffff2d69ebfd3f62a74263f1b2543a353992f471ff41f600cb5d466bcf67",
+        "codex-rs/utils/hia-native/Cargo.toml": "94b5e2d3045316813481fe9d4c915600aa65f795b7fb7510e21769d849b5999e",
+        "codex-rs/utils/hia-native/build.rs": "8238f3b6f76e8d98ddc07461b2ab0c1c0902b1e27d79111c205417fd018059cd",
+        "codex-rs/utils/hia-native/src/gaussian_pairwise_frame.rs": "103e94f317c4aefa8d4318135d11eb39644a6d157405d68e22a5838dd16415f4",
+        "codex-rs/utils/hia-native/src/lib.rs": "3187f930212a5512d6f7d8141bc57976b919103ea6473ab97686ae0377ef08d4",
+        "hia/build.py": "266879e42fdbfa4bab18fdb4805680e5b3f9faefb3f49b2a23b074bc9bf225fc",
+        "hia/cargo_build.rs": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b",
+        "hia/cargo_owned_build.rs": "e672b826587b2e61eddfd6a903809fb09cb7a36be3d04455e16b1bd7fcb769bb",
+        "hia/cargo_owned_object.rs": "5a9ff8718832c976f124daf6ca34affd29fd581a1e800bad11d63db3bc073be9",
+        "hia/owned_allocator_backend.py": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab"
+      }
     }
   ],
   "platform_components": [
