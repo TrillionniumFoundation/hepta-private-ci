@@ -1,0 +1,96 @@
+{
+  "schema": "pft.frozen-right-inverse.chord-reachability.theory-source-status.v1",
+  "theory": {
+    "path": "FROZEN_RIGHT_INVERSE_CHORD_REACHABILITY_V1_ZH.md",
+    "bytes": 17584,
+    "sha256": "06e0c7c5d79cc24bc6ef4b4f4f700b188afad7a7658bb65e2e627ad3dfbce743"
+  },
+  "scope": "C1 fixed finite-dimensional endpoint map; Jacobian Lipschitz on a parameter ball; frozen approximate right inverse; conditional local existence and uniqueness in theta0+R B_r, not the whole parameter space.",
+  "sufficient_conditions": [
+    "beta*r<=d",
+    "eta+delta*r+alpha*r^2/2<=r",
+    "q=delta+alpha*r<1",
+    "alpha=L*beta^2, delta<1"
+  ],
+  "boundary_branches": [
+    "alpha>0 with 2*alpha*eta<(1-delta)^2 and beta*r_minus<=d",
+    "alpha=0 handled without division by alpha",
+    "eta=0 and singleton radius handled explicitly",
+    "m>=1 implies beta>0 under delta<1"
+  ],
+  "noisy_contract": {
+    "enhanced_self_map": "eta+delta*r+alpha*r^2/2+epsilon<=r",
+    "asymptotic_coordinate_band": "epsilon/(1-q)",
+    "scope": "uniform absolute update error at queried points; not variance-only or an assumed native-kernel error"
+  },
+  "stale_contract": {
+    "update": "y[n+1]=T(y[n-d_n])+xi_n",
+    "delay": "0<=d_n<=min(D,n), full coherent vector",
+    "noise_free_bound": "q^ceil(n/(D+1))*e0",
+    "noisy_bound": "c+q^ceil(n/(D+1))*(e0-c)_+, c=epsilon/(1-q)",
+    "excluded": [
+      "mixed-component versions",
+      "current point plus stale residual",
+      "unbounded delays without a separate theorem"
+    ]
+  },
+  "counterexamples": [
+    "Noisy ceil substitution fails from e0 below the error band",
+    "Mixed components can leave the ball despite a whole-vector contraction",
+    "Current plus stale residual can diverge",
+    "Nonlinear frozen-subspace solution need not minimize the full-space norm"
+  ],
+  "primary_sources": [
+    {
+      "author": "C. T. Kelley",
+      "title": "Iterative Methods for Linear and Nonlinear Equations; Chapter 5: Newton's Method",
+      "year": 1995,
+      "pages": "71-94",
+      "doi": "10.1137/1.9781611970944.ch5",
+      "url": "https://epubs.siam.org/doi/10.1137/1.9781611970944.ch5",
+      "read_scope": "Publisher bibliographic page and public Section 5.1 preview; not the complete chapter",
+      "purpose": "Established nonlinear-iteration background only",
+      "pdf_binary_sha256": null
+    },
+    {
+      "author": "C. T. Kelley",
+      "title": "Numerical methods for nonlinear equations",
+      "year": 2018,
+      "journal": "Acta Numerica",
+      "volume": 27,
+      "pages": "207-287",
+      "doi": "10.1017/S0962492917000113",
+      "url": "https://www.cambridge.org/core/journals/acta-numerica/article/abs/numerical-methods-for-nonlinear-equations/B9E91D8ABB02ECC16B8715CAD263EA06",
+      "read_scope": "Publisher metadata and abstract; not paid full text",
+      "purpose": "Established fixed-point/nonlinear-equation background only",
+      "pdf_binary_sha256": null
+    }
+  ],
+  "proof_method": "Self-contained integral remainder bounds, contraction/Cauchy proof, scalar quadratic analysis, deterministic error recurrences and hand-derived counterexamples. No claim that cited previews contain all new contract details.",
+  "independent_symbolic_spot_check": {
+    "agent": "interval_verify",
+    "scope": [
+      "delayed noisy bound",
+      "counterexample to unrestricted ceil substitution",
+      "tighter branch when initial error is below the band"
+    ],
+    "finding": "Confirmed in a symbolic message; no tools or numerical execution by reviewer for this check",
+    "limitation": "Not a full final-text review"
+  },
+  "execution": {
+    "machine_numerical_runs": 0,
+    "simulations": 0,
+    "models": 0,
+    "arrays": 0,
+    "solver_runs": 0,
+    "qualifications": 0,
+    "source_import_or_ast": 0,
+    "H_calls": 0,
+    "CI_runs": 0,
+    "source_modifications": 0,
+    "commits": 0,
+    "ref_updates": 0
+  },
+  "symbolic_hand_examples": "Included in the proof; none executed as code.",
+  "storage": "Unreferenced repository research tree; parent owns commit/ref publication."
+}

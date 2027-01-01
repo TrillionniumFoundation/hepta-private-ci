@@ -67,3 +67,30 @@ belief与给定event jet的实际结果已完成并推送。HeptaRuntime主机�
 [diffusion_reset_value_gradient_v1](../diffusion_reset_value_gradient_v1/DIFFUSION_RESET_VALUE_AND_GRADIENT_V1_ZH.md)给出常系数 Brownian 上阈值首达、严格内点reset、无限期折现的完整价值与参数梯度。正根 k 满足 sigma² k²/2 + mu k = rho，价值 V(x)=ell/rho+kappa exp(k(x-h))/(1-exp(k(r-h)))。证明处理永不触发、非爆炸、有符号成本、有界PDE解唯一性和移动边界链。固定rho下不同mu/sigma可有完全相同的价值族，不能把正向解唯一偷换成未知law唯一。Root及独立全文数学审阅通过；未做扩散模拟，没有把ODE的1/gamma路径盐跃套到Brownian样本路径。
 
 完整实际结果、逐项误差和费用见 [ACTUAL_RESULTS_V2_ZH.md](../actual_retention_v1/ACTUAL_RESULTS_V2_ZH.md)，23份原文件身份见 [ACTUAL_RESULTS_INDEX_V2.json](../actual_retention_v1/ACTUAL_RESULTS_INDEX_V2.json)。下一步推进存储候选的native logits/greedy/EOS、同版本分块合并协议及新的留出任务；已完成数学求解保留原产物，不重复执行。
+
+## 双折现识别与非线性端点：新增的两个正面条件结论
+
+[双折现全文](../brownian_two_discount_identification_v1/TWO_DISCOUNT_IDENTIFICATION_V1_ZH.md)及[独立终审](../brownian_two_discount_static_peer_v1/BROWNIAN_TWO_DISCOUNT_FINAL_STATIC_PEER_V1_ZH.md)已完成。对共同常系数 Brownian law、已知几何/成本、两份无条件期望观测，价值先通过严格单调映射取得两个正根。记 \(0<\rho_1<\rho_2\)，共同正方差模型存在且唯一当且仅当
+\[
+1<k_2/k_1<\rho_2/\rho_1.
+\]
+此时
+\[
+v=\frac{2(\rho_2/k_2-\rho_1/k_1)}{k_2-k_1},\qquad
+\mu=\frac{(\rho_1/k_1)k_2-(\rho_2/k_2)k_1}{k_2-k_1}.
+\]
+全文给出显式根括界、精确有限扰动恒等式、保守参数盒、近折现率病态与已知加性漂移干预。条件于命中而舍弃未命中质量，可以抹去漂移符号；该反例已明确证明。这个结果识别已知形式中的两个常数，依赖规定的无条件观测，不扩展为任意未知参数场或有限LLM输出的历史权重识别。
+
+[冻结右逆的非线性端点全文](../nonlinear_chord_reachability_v1/FROZEN_RIGHT_INVERSE_CHORD_REACHABILITY_V1_ZH.md)及[独立终审](../nonlinear_chord_reachability_static_peer_v1/NONLINEAR_CHORD_FULL_STATIC_PEER_V1_ZH.md)也已完成。给定固定 \(C^1\) 端点映射、参数球内已验证的Jacobian Lipschitz界 \(L\)、冻结近似右逆 \(R\)，设 \(\beta=\|R\|,\delta=\|J_0R-I\|<1,\alpha=L\beta^2,\eta=\|b\|\)。若
+\[
+\beta r\le d,\qquad \eta+\delta r+\alpha r^2/2\le r,\qquad q=\delta+\alpha r<1,
+\]
+则冻结像集 \(\theta_0+R B_r\) 内存在唯一目标端点，chord迭代以 \(q\) 收敛；首步残差不超过 \(\delta\eta+\alpha\eta^2/2\)。全空间参数唯一性、全空间非线性最小范数均不由此推出，文中有精确反例。
+
+对于同版本完整旧向量的覆盖式更新，延迟至多 \(D\)、绝对oracle误差至多 \(\varepsilon\)，还需增强自映射加上 \(\varepsilon\)。正确通用误差界为
+\[
+e_n\le c+q^{\lceil n/(D+1)\rceil}(e_0-c)_+,\qquad c=\varepsilon/(1-q).
+\]
+混合历史分量或“当前点加旧残差”有失效反例，因此Cell实现必须绑定完整版本，不能仅用每个分量的时间戳代替共同状态。上述证明仍需实际取得导数界、右逆、完整oracle/存储误差，并计入构造和每次forward费用。
+
+[原生接线的已读源码与资源缺口](../joint76_native_readiness_v1/NATIVE_READONLY_DISCOVERY_V1_ZH.md)固定11份旧实际源。最小新候选验证上限为88次forward、680个token positions，teacher12、旧保护32、新曝光保护32及4条真实greedy含EOS；候选直接读取本轮1536 B，不重新求解、取整、分词或重跑旧父forward。旧完整结果包不含checkpoint。当前还需固定模型、合格执行环境及新32父基线原F32值；准备接口不计为原生验收通过。

@@ -1,0 +1,68 @@
+{
+  "schema": "pft.brownian-reset.two-discount-identification.theory-source-status.v1",
+  "scope": "Two unknown constants mu and v=sigma^2>0; exact unconditional infinite-horizon reset values; known geometry, nonzero known event cost and known running cost. Not general parameter-field identification.",
+  "theory": {
+    "path": "TWO_DISCOUNT_IDENTIFICATION_V1_ZH.md",
+    "bytes": 17258,
+    "sha256": "1d55c7e44b854f5aa98dfc2bac02487939172ca81c24de8feb30aa1acd74cdb8"
+  },
+  "source_reads": [
+    {
+      "tree": "3b64dcfc55ab519a45b08d9780fc1a825996b9bf",
+      "path": "diffusion_reset_value_gradient_v1/DIFFUSION_RESET_VALUE_AND_GRADIENT_V1_ZH.md",
+      "blob": "2519b1c673da4e42c1d78ef7ad92f41e7697406f",
+      "bytes": 12310,
+      "sha256": "c5fd187e645b3a1a2adb30d82461f96f0a277a79ab8da2b44a2b6b7deba55dc0",
+      "scope": "complete self-contained theory"
+    },
+    {
+      "tree": "3b64dcfc55ab519a45b08d9780fc1a825996b9bf",
+      "path": "diffusion_reset_value_gradient_v1/SOURCE_STATUS_V1.json",
+      "blob": "26d5eaa9e18940d913ae34f97d35cf4d3e9c20a8",
+      "bytes": 3554,
+      "sha256": "29a964a143aa83225668b381ce0143cecf2b1836fde586a95ecdf420a5f1822d",
+      "scope": "complete metadata"
+    }
+  ],
+  "prior_full_peer_tree": "f3b2f8c3cd46d84df8f80504f859c359d4271c76",
+  "primary_sources_newly_read_for_this_extension": [],
+  "source_method": "Self-contained algebra, differentiation, limits, mean-value theorem and exact finite perturbation identities.",
+  "independent_symbolic_spot_check": {
+    "agent": "interval_verify",
+    "scope": [
+      "A derivative and limits",
+      "mu/v inverse formulas",
+      "strict ratio admissibility",
+      "negative sign in local k-to-parameter differential",
+      "known geometry and nonzero known cost requirements"
+    ],
+    "finding": "No specific error in checked formulas.",
+    "limitation": "Symbolic message only; not full final-text review of finite interval bounds, controls or conditional-hitting caveat."
+  },
+  "contracts": [
+    "0<rho1<rho2; a=h-x>0; b=h-r>0; known kappa!=0",
+    "Each z=(V-ell/rho)/kappa must be positive",
+    "Common positive variance iff 1<k2/k1<rho2/rho1",
+    "Generic value inversion is a monotone scalar root; x=r is a log special case",
+    "Unconditional first-hit Laplace inverse is -log(q)/a",
+    "Conditional-on-hit data are not interchangeable",
+    "Near-coincident discounts are ill-conditioned",
+    "Known drift interventions require a shared baseline law"
+  ],
+  "execution": {
+    "random_simulations": 0,
+    "numerical_evaluations": 0,
+    "rootfinding_runs": 0,
+    "arrays": 0,
+    "models": 0,
+    "solvers": 0,
+    "tests_or_qualifications": 0,
+    "code_import_or_ast": 0,
+    "H_calls": 0,
+    "CI_runs": 0,
+    "original_source_changes": 0,
+    "commits": 0,
+    "ref_updates": 0
+  },
+  "storage": "repository research artifact; unreferenced Git tree; parent owns commit/ref publication"
+}
