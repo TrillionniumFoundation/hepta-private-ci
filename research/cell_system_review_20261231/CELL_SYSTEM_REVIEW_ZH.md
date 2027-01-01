@@ -363,3 +363,16 @@ MEM→ACT连接方面，N2b.2原journal准备核心先处理新生命周期代�
 这些结果继续支持共同干细胞协议、多种kernel语义和七个功能族。差异应落在状态表示、学习规则与成本上，由原owner生命期及采用协议组合。决定性工作仍是任务完整消费闭环，以及改进器对未来多代改进的可归因收益。
 
 [验证第69—72节](VALIDATION.md)、[长流原报告](pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md)、[HIA编译](pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md)、[五库实际结果](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)。
+
+
+## 17. HIA 计数实现已从编译推进到固定面板数值执行
+
+原count数值资格现已通过：8个正例和16个拒绝例，48个CoreVM案例、48次native调用，两批均消费固定Core/ELF。正例包含真实63→64转移及超过2^53的整数；独立BigInt参考给出期望完整缓冲摘要。最大1,280,618步保持原10M预算，原失败与编译阶段记录仍保留。完整保存测量又经root只读复核，实际返回帧全文与真实宿主消费仍在下一层。
+
+这一进展关闭的是明确数值内核在固定输入上的执行问题。先验积分、可见观察来源、owner状态、下一版本采用及任务净收益各有不同输入与完成条件；计数核不能替它们产生证据。PRED可在整数计数、连续联合质量与Gaussian节点表示之间比较，保持同一观察过滤与任务预算，不靠新增family获得名义能力。
+
+新主线[phase-type stem架构](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8a71409833de700492cef0db8b4669639560c5b6/research/hcsn/20270101_phase_type_stem/ARCHITECTURE_ZH.md)也支持同一方向：连续时钟与有限隐相位承载时间belief，facts/program保留明确离散语义，typed role与原owner承载分化和采用。root已读该架构全文；该目录的其他实际成绩须按各自原记录另审，不合并为本轮新增成绩。四相模型属于PRED内部专化，无需为它另增一个Cell功能族。
+
+因此，优先推进共同生命期合同下的数值核和真实消费接线；架构保留多种状态与更新语义。系统目标仍由完整任务闭环和改进器多代未来收益检验，不能以局部数值通过宣布RSI或全面超越。
+
+[验证第73节](VALIDATION.md)、[HIA数值原报告](pred_count_kernel/COUNT_NUMERIC_RESULT_R0_ZH.md)、[root原件复核](pred_count_kernel/COUNT_NUMERIC_ROOT_RAW_REVIEW_R0.json)。

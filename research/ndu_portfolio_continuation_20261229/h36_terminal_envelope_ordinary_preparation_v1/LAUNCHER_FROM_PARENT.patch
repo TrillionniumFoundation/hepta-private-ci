@@ -1,0 +1,34 @@
+--- a/RUN_ORDINARY_TESTS.py
++++ b/RUN_ORDINARY_TESTS.py
+@@ -121,11 +121,11 @@
+                 row = identity(path)
+                 row["path"] = prefix + "/" + path.relative_to(root).as_posix()
+                 entries.append(row)
+-    if len(entries) > 143 or sum(row["bytes"] for row in entries) > 4 << 20:
++    if len(entries) > 289 or sum(row["bytes"] for row in entries) > 8 << 20:
+         raise ValueError("ARCHIVE_INCLUSIVE_CAP")
+     manifest = raw({"originals": entries, "all_sources_retained": True,
+                     "new_application_calls_by_archive": 0})
+-    if sum(row["bytes"] for row in entries) + len(manifest) > 4 << 20:
++    if sum(row["bytes"] for row in entries) + len(manifest) > 8 << 20:
+         raise ValueError("ARCHIVE_FINAL_EXPANDED_CAP")
+     put(host / "ARCHIVE_MANIFEST.json", manifest)
+     archive = host / "ORDINARY_TEST_ORIGINALS.zip"
+@@ -145,7 +145,7 @@
+         close_object(z, failure, "archive_writer_close")
+     if failure.primary is not None:
+         raise failure.primary.with_traceback(failure.tb)
+-    zip_bytes = read(archive, 2 << 20)
++    zip_bytes = read(archive, 4 << 20)
+     expected = {row["path"]: row for row in entries}
+     expected["ARCHIVE_MANIFEST.json"] = {
+         "bytes": len(manifest), "sha256": hashlib.sha256(manifest).hexdigest()}
+@@ -217,7 +217,7 @@
+     os.sched_setaffinity(0, {run["cpu"]})
+     resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
+     resource.setrlimit(resource.RLIMIT_CPU, (20, 20))
+-    resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
++    resource.setrlimit(resource.RLIMIT_FSIZE, (8 << 20, 8 << 20))
+     spec = importlib.util.spec_from_file_location("retained_supervisor",
+                                                   source / "completion_supervisor.py")
+     sup = importlib.util.module_from_spec(spec)

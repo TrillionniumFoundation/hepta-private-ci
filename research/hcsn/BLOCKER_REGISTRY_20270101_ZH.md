@@ -1,0 +1,65 @@
+# HCSN 当前 blocker 台账与已闭合范围
+
+本表以 main `8a71409833de700492cef0db8b4669639560c5b6` 的实际读取和本轮已保存执行证据为底稿；R19 云端收集与释放另按原回执确认。机器版为 [BLOCKER_REGISTRY_20270101.json](BLOCKER_REGISTRY_20270101.json)。台账统一导航与适用范围，不是运行时 dispatcher，也不宣称所有长期目标已完成。
+
+## 覆盖范围分层
+
+上一轮报告清点了组织 **37 仓**，公私明细保留在原审计证据中；本轮没有重新扫描全部仓库。上一轮 main 的 **273 个 HCSN/FBSDE/rollover 命名 refs** 完成了相对 b648 基线的全路径/blob 差量；它们不是全部分支，也不表示全部证明均已语义审阅，见[原范围记录](PUBLIC_MAIN_SCOPE_MANIFEST.json)。
+
+本轮[固定 main 增量快照](audit_snapshot_8774_7ef/README_ZH.md)覆盖 **8774→7ef**：294 提交，两端 42016/45391 路径，全树变化3393（3375新增、18修改、无删除）。57份原文精确保留，其中10份源代码完整语义阅读、33份报告/理论全文阅读；其他文件按结构化结果、身份核对或仅留存分别记录。12份Rust变化的全文diff另行读过，没有把目录扫描写成全部1057份HCSN Python或所有证明均已审。
+
+当前台账在该固定快照之后合并新状态。后续成功不会回写快照里的历史0、失败或UNKNOWN。精确读取时的 commit/blob 见 [CONSOLIDATION_READ_RECEIPTS_20270101.json](CONSOLIDATION_READ_RECEIPTS_20270101.json)。
+
+## 已完成的具体工作包
+
+| 工作包 | 实际完成 | 范围界限 |
+| --- | --- | --- |
+| [R19 v4](../../tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_REFERENCE_ZH.md) | 本地726项、独立复验20项；保留活动/年龄密度及确定年龄原子 | 常数物理时钟和固定面板；不是全参数误差或一般控制 |
+| [R19 v3](../../tools/hcsn/stateful_linear_operator_20261231_r19/transient_results/colab_v3/README.md) / [v4 Colab](../../tools/hcsn/stateful_linear_operator_20261231_r19/transient_results/colab_v4/README.md) | v3原724项、v4原726项均实际通过、完整回取并确认原自有资源释放；v4原724记录与v3逐项相等，新增2拒绝通过 | 两个独立冻结身份；独审20项不重复计入云端726；不关闭旧任意先验UNKNOWN |
+| [phase弱误差补件](../../tools/hcsn/stateful_linear_operator_20261231_r19/refractory_phase_reference/README_ZH.md) | 540平滑查询、108全概率传播、12独立环参照、18释放反例、20拒绝 | 有限活动模型与明确读出域；不替换确定年龄 |
+| [Source02固定多观测](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md) | 原managed V8实际3头27行117Q、729参考系统、14拒绝、1579事件 | 5内点/2通道/3目标，候选策略求解0；不是通用编译器 |
+| [连续先验长流](../cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md) | 真实Colab的20结构流、140精确检查点、452440比较，完整保存状态独立复核 | 不等于全部观察串、随机任务样本或原PRED采用门 |
+| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 官方parse/Core/emit/encoding实际通过，生成38720字节ELF | CoreVM/native仍0；下一数值/原始帧门独立 |
+| [任意先验恢复对照](../hcsn_arbitrary_prior_20261231/concurrent_comparison/REPLAY_RESULT_20270101.json) | 16共同案例、122状态、32条件吸收链；109内点按原预算拒绝 | 不关闭旧Colab UNKNOWN，不合并不同wire/profile |
+| [并发四相位belief原实验](20270101_phase_type_stem/evidence/README.md) | 同一6000条任务分别走Python及HIA；原生标量调用3022782，最大状态差约2.89e−15 | 一份6000条已知合成律面板，不是12000独立样本；完整循环时长不是单kernel性能 |
+
+R19 v4 保留了v1失败及v3独审反例。修复是明确拒绝未支持的 subnormal D/s 和退出前舍入为h的年龄，没有提前释放或放宽原精度门。v3、v4的Colab科学wall分别约1.140秒、1.489秒；版本、来源和原结果分别保存，不用于推断普遍性能增益。
+
+phase补件证明，固定有限活动生成元且读出属于Dom(A²)时，弱误差不超过 hT‖A²f‖∞/(2m)，非网格年龄正投影另加 h²‖A²f‖∞/(8m²)。但出口时间TV对所有有限m恒为1，在T=h读取活动指示的误差下界趋于1/2。确定物理等待不能由相同均值、质量守恒或有限面板代替；连续扩散推广仍附正则条件和独立空间离散误差。
+
+Source02原FROZEN继续写not executed，表示冻结时点；新增实际终态记录本轮执行。729个稠密求解全部在参考端，H/M候选直接填写并检查完整Bellman。改变费用/终止效用是在不同目标下演示缓存准入，不是同目标能力提升。
+
+通用多观测第二阶段正在并行实现有预算的有理编译器和完全独立策略穷举oracle；本截面尚无新科学执行，B1保持开放。
+
+并发四相位的[v2边界修复](20270101_phase_type_stem/evidence/boundary_v2_RESULTS.json)已发布并通过13测试；[新种子确认协议](../../tools/hcsn/phase_type_stem_20270101/CONFIRMATION_PROTOCOL_V2.md)已冻结并完成新的6000条确认轨迹，原始分数与身份见[确认结果](20270101_phase_type_stem/evidence/confirmation_v2_results.json)。本轮只读复核原结果，没有重跑；新增3021018次HIA调用，最大误差3.44e−15。两批合计12000条独立episode，重放不重复计样本。
+
+## 剩余 blocker 与可验收下一步
+
+| ID | 当前状态与缺口 | 退出证据 |
+| --- | --- | --- |
+| B1 | 固定多观测已过；通用构造开放 | 任意合法通道律/先验/包络的有界构造，小域全策略独立对照，完整Q/后继及拒绝 |
+| B2 | 常时钟参考已过；严格误差、投影与受控时钟组合开放 | 完整年龄和参数切换合同、向外误差、半群/边界及投影验证 |
+| B3 | 真实观察接纳尚缺原owner同链 | operation/attempt/decoder/head/state/费用/pending/绝对D；收费失败、UNKNOWN、丢ACK、重开及rebase |
+| B4 | 已构建；计数核原生数值与完整帧未过 | t0/普通/t63→64及拒绝，原缓冲区全回读和真实owner关闭 |
+| B5 | 数学参考扩大；原任务采用未过 | 新确认集、原任务/保持门、同信息同真实成本；旧512 UNKNOWN保持 |
+| B6 | 原57源组合门实际失败 | 797项中779过18失败；54必需项40过14失败；两个capture未启动。新修复使用独立完整封套，不过滤失败 |
+| B7 | HCSN物理事件与NDU共享资源合同未闭合 | 完整状态、真正WAIT、同目标费用、joint risk与原owner前沿；P256窄接缝独立资格 |
+| B8 | 多停止profile的成本/冷恢复不可互换 | 保持原wire，分别量构造/准入/运行；实际新进程恢复与source/runtime/owner绑定 |
+| B9 | 旧任意先验v3仍UNKNOWN | 恢复原provisioning journal/绑定，取得原科学产物与自有资源释放证据；新任务成功不覆盖 |
+| B10 | **固定v4云端门已闭合** | 726项、五输入核源、实际终态、回取及原资源释放均已确认；全域误差仍属B2 |
+| B11 | 真实应用与foundation采用未证明 | 观察/encoder校准、强基线、未暴露保持、多源任务、真实消费/回滚 |
+| B12 | v2边界13测试及新6000轨迹确认已过；后端和owner待验 | 固定环境/外部kernel身份并接入原生产owner；两批已知律确认不替代真实任务 |
+
+B6仅描述冻结57源候选，不声称当前整个main已被同样测试或构建失败，详见[实际门](../cell_system_review_20261231/canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)。
+
+旧arbitrary-prior v3编排命令exit0只说明返回状态JSON成功。router仍RECONCILIATION_REQUIRED，allocate effect unknown，最新观察为PROVISIONING_REQUEST_NOT_FOUND；科学执行与释放未确认。不得因新云任务成功或当前出现会话将它标绿。
+
+## 并发成果与安全整理
+
+并发[四相位belief专化](../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)的隐藏标签服从Erlang-2驻留，它与确定不应期phase近似、Source02静态隐藏态停止是三个不同模型。它已有真实任务/native标量算术证据，不能继续只称source-only；同时[独立审阅](../../tools/hcsn/phase_type_stem_20270101/INDEPENDENT_REVIEW.md)记录了固定v1的边界问题。这里只全文读取其理论、协议、结果说明与独审，不声称重跑原6000面板或逐行审阅全部native实现。
+
+本次归并状态与来源，不改冻结副本、源哈希、schema、wire、runtime身份和失败原件。Source02复用原件后执行，R19在既有目录增加实现，phase补件只提供误差合同。相同blob清单不是可删除清单，也不是可回收物理磁盘量；公开报告不混入私人仓库内容、账户或运行端点。
+
+## FBSDE建模决定
+
+保留首达、reset、确定不应期年龄、完整分布和物理费用基座；在具体观察/动作/目标合同内研究可解控制/FBSDE。相同任务已经达到Bellman最优值时，换写方程不增加最优值；phase反例也说明可解有限维替代可能改变原问题。当前结果不支持整体替换HCSN或宣称全方位收益，详见[FBSDE审查](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md)。

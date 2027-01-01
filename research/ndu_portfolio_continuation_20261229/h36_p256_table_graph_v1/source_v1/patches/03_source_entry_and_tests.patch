@@ -1,0 +1,498 @@
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/sources.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/sources.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/sources.py
+@@ -0,0 +1,62 @@
++"""Exact inherited active-source closure and the explicit new table scope."""
++import json
++from pathlib import Path
++from h36_p256_fixed_family_v1.selection import need, digest, encode, sha
++from h36_p256_full_graph_v1 import sources as initial, admission
++from .grid import INITIAL_GRAPH_GENERATION
++from .contract import PUBLIC_N
++
++INITIAL_PACKET = "f81fa6baca4288e7707be115bb09089b935d0cda"
++SOURCE_FILES = ("__init__.py", "contract.py", "grid.py", "h1_nodes.py",
++    "meter.py", "numeric.py", "policy_records.py", "producer.py",
++    "query.py", "records.py", "sources.py")
++
++
++def verify(expected, m):
++    from h36_is_quality_replay_v1.quality_basis import _read
++    digest(expected)
++    passes = m.p.setdefault("table_source_passes", [])
++    need(len(passes) < 2, "TWO_TABLE_SOURCE_PASSES")
++    record = dict(files=[], raw=None, initial_raw=None, basis_raw=None, returned=False)
++    passes.append(record)
++    m.step("source_bytes", len(SOURCE_FILES)*65536, lambda: None)
++    for name in SOURCE_FILES:
++        def read():
++            raw = _read(Path(__file__).with_name(name))
++            row = dict(path=name, bytes=len(raw), sha256=sha(raw))
++            record["files"].append(row)
++            return row
++        m.step("source_file", 4, read)
++    old_raw, basis_raw = initial.verify(INITIAL_GRAPH_GENERATION, m)
++    record["initial_raw"], record["basis_raw"] = old_raw, basis_raw
++    need(sum(row["bytes"] for row in record["files"]) <= 1048576,
++         "FINITE_NEW_SOURCE_BYTES")
++    raw = encode(dict(schema="hepta.h36-is-table-graph-source.v1",
++        files=record["files"], initial_generation=INITIAL_GRAPH_GENERATION,
++        initial_complete_packet=INITIAL_PACKET, public_grid_n=PUBLIC_N), 65536)
++    record["raw"] = raw
++    need(sha(raw) == expected, "EXACT_TABLE_SOURCE_GENERATION")
++    m.work.check()
++    record["returned"] = True
++    return raw, old_raw, basis_raw
++
++
++def scope(view, snapshot, quality, generation, grid, m):
++    base = admission.scope(view, snapshot, quality, INITIAL_GRAPH_GENERATION, m)
++    base_digest = m.p["scope_digest"]
++    m.p["initial_scope_raw"], m.p["initial_scope_digest"] = base, base_digest
++    def record():
++        raw = encode(dict(schema="hepta.h36-is-table-graph-scope.v1",
++            original_scope=json.loads(base), original_scope_digest=base_digest,
++            initial_complete_packet=INITIAL_PACKET,
++            initial_generation=INITIAL_GRAPH_GENERATION,
++            source_generation=generation, table_digest=grid.digest,
++            original_h1_calls_digest=grid.calls_digest, grid_n=grid.n,
++            table_method="same nonlinear h inverse, full original h1 node intervals",
++            numerical_table_fees_are_physical_owner_charges=False,
++            query_encoding="signed big-endian 33-byte lo then 33-byte hi; P256",
++            purpose="OFFLINE_REPLAY_SUPERVISION_ONLY",
++            execution_permission="DENY_ALL"), 131072)
++        m.p["scope_raw"], m.p["scope_digest"] = raw, sha(raw)
++        return raw
++    return m.step("table_scope", 2*131072, record)
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/producer.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/producer.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/producer.py
+@@ -0,0 +1,167 @@
++"""One read-only complete graph with the real owner, original h1 and same Work."""
++from finite_census_interval_v2 import interval_fixed as f
++from h36_p256_fixed_family_v1.owner_observation import capture, require_current
++from h36_p256_fixed_family_v1.graph_input import read_inputs
++from h36_p256_fixed_family_v1.selection import read_snapshot, need, encode, sha
++from h36_p256_fixed_family_v1.numerics import _counters, _counter_gate
++from h36_p256_fixed_family_v1.common import begin
++from h36_p256_full_graph_v1 import admission, policy
++from h36_p256_full_graph_v1.records import pair
++from .contract import TableGraphEvidence, PUBLIC_N
++from .meter import Meter
++from . import grid, numeric, policy_records, records, sources
++
++
++def _current(nodes, values, ids, view, table, m):
++    node = nodes[ids[tuple(view["progress"])]]
++    if view["tail_mode"]:
++        row = numeric.query_row(node, view["slot"], m, purpose="current_tail")
++        action = numeric.tail(node, view["slot"], m.p["tables"], table, m)
++        row["waits"] = 36-view["slot"]
++        numeric.close_row(row, m)
++        raw, version = policy.version(node, (action,), 0, m.p["scope_digest"],
++                                      m, slot=view["slot"])
++        value, actions = action.value, (action,)
++    else:
++        result = values[node.index]
++        raw, version = result.policy_raw, result.policy_version
++        value, actions = result.value, result.actions
++    need([a.label for a in actions] == [a["action"] for a in view["legal_actions"]],
++         "CURRENT_COMPLETE_LEGAL_ACTIONS")
++    width_limit = 1+36*(table.eta+table.error+3)
++    need(table.n == PUBLIC_N and value.hi-value.lo <= width_limit
++         and 1000*(value.hi-value.lo) < f.SCALE, "ACTUAL_N32_GRAPH_GAP_BOUND")
++    m.p["current_policy_version_raw"] = raw
++    m.p["current_value"], m.p["current_actions"], m.p["current_policy_version"] = (
++        value, actions, version)
++    m.p["whole_graph_raw_width_limit"] = width_limit
++    return value, actions
++
++
++def evaluate_graph(controller, *, expected_source_generation, work, trace):
++    m = Meter(work, trace, (controller, expected_source_generation))
++    p = trace
++    p.update(originals=[], original_bytes=0, pending_original=None,
++             input_trace={}, capture_before={}, capture_after={})
++    try:
++        m.step("retention_metadata", 4096, lambda: None)
++        admission.profile(m)
++        p["library_before"] = _counters()
++        _counter_gate(p["library_before"])
++        before, initial_before, basis_before = sources.verify(expected_source_generation, m)
++        records.retain(p, "source_before.json", before, 65536)
++        records.retain(p, "initial_before.json", initial_before, 65536)
++        records.retain(p, "basis_before.json", basis_before, 65536)
++        snapshot = m.step("owner_capture", 2*1024*1024, lambda: capture(
++            controller, work=work, trace=p["capture_before"]))
++        view = m.step("snapshot", 64, lambda: read_snapshot(snapshot))
++        p["snapshot"], p["view"] = snapshot, view
++        records.retain(p, "snapshot.json", snapshot.raw, 65536)
++        owner_before = encode(p["capture_before"]["owner_before"], 524288)
++        records.retain(p, "owner_before.json", owner_before, 524288)
++        begin(work, p["input_trace"], (controller, view))
++        graph, ids, unused_plan, quality, originals = read_inputs(
++            controller, view, work, p["input_trace"])
++        for name, maximum in (("graph", 524288), ("plan", 2097152),
++            ("quality", 131072), ("objective", 65536), ("setup", 32768),
++            ("history", 655360)):
++            records.retain(p, name+(".tsv" if name in ("graph", "plan") else ".json"),
++                           originals[name], maximum)
++        raw_nodes, ids = admission.freeze(graph, ids, originals, m)
++        nodes = admission.convert(raw_nodes, m)
++        p["nodes"], p["ids"] = nodes, ids
++        table = grid.build_grid(PUBLIC_N, expected_source_generation, m)
++        records.retain(p, "original_h1_calls.json", p["grid_build"]["calls_raw"], 262144)
++        records.retain(p, "inverse_table.json", table.raw, 65536)
++        scope_raw = sources.scope(view, snapshot, quality, expected_source_generation, table, m)
++        records.retain(p, "scope.json", scope_raw, 131072)
++        values = numeric.sweep(nodes, p["scope_digest"], table, m)
++        value, actions = m.step("current", 64, lambda: _current(
++            nodes, values, ids, view, table, m))
++        records.retain(p, "current_policy_version.json",
++                       p["current_policy_version_raw"], policy.MAX_POLICY_ROW)
++        policy_raw = policy_records.whole_policy(values, p["scope_digest"], m)
++        records.retain(p, "full_policy.json", policy_raw, policy.MAX_POLICY_BYTES)
++        path, path_raw = policy.current_path(
++            nodes, values, ids, view, quality.digest, snapshot.digest, m)
++        records.retain(p, "current_path.json", path_raw, policy.MAX_PATH_BYTES)
++        records.numeric_originals(nodes, values, m)
++        records.query_originals(m)
++        after, initial_after, basis_after = sources.verify(expected_source_generation, m)
++        records.retain(p, "source_after.json", after, 65536)
++        records.retain(p, "initial_after.json", initial_after, 65536)
++        records.retain(p, "basis_after.json", basis_after, 65536)
++        m.step("source_check", 8, lambda: need(
++            before == after and initial_before == initial_after and basis_before == basis_after,
++            "SOURCE_CHANGED"))
++        m.step("owner_capture", 2*1024*1024, lambda: require_current(
++            controller, snapshot, work=work, trace=p["capture_after"]))
++        observed = p["capture_after"]["capture"]
++        owner_after = encode(observed["owner_after"], 524288)
++        records.retain(p, "owner_after.json", owner_after, 524288)
++        def owner_check():
++            need(owner_before == owner_after
++                 and controller.quality.raw == originals["quality"]
++                 and controller.objective_raw == originals["objective"]
++                 and controller.input_raw == originals["graph"]
++                 and controller.joint.control["plan_tsv"].encode("ascii") == originals["plan"],
++                 "OWNER_OR_INPUT_CHANGED")
++        m.step("owner_check", 64, owner_check)
++        def counters():
++            p["library_after"] = _counters()
++            _counter_gate(p["library_after"])
++            calls = p["grid_build"]["calls"]
++            need(len(calls) == PUBLIC_N+1
++                 and all(r["local_returned"] and r["outer_completed"]
++                         and r["primary"] is None and r["delta"] is not None for r in calls),
++                 "COMPLETE_H1_COUNTER_HISTORY")
++            expected = {key:value+sum(r["delta"][key] for r in calls)
++                        for key, value in p["library_before"].items()}
++            p["expected_library_after"] = expected
++            need(p["library_after"] == expected, "NO_UNDECLARED_NUMERICAL_CALLS")
++        m.step("counter_check", 4096, counters)
++        listing = records.manifest(m)
++        def summary():
++            raw = encode(dict(schema="hepta.h36-is-table-graph-result.v1",
++                scope_digest=p["scope_digest"], source_generation=expected_source_generation,
++                table_digest=table.digest, grid_n=table.n,
++                original_h1_calls_digest=table.calls_digest,
++                current_node=ids[tuple(view["progress"])], actual_slot=view["slot"],
++                tail_mode=view["tail_mode"], bound=pair(value),
++                declared_graph_policy_gap=value.hi-value.lo, denominator_bits=f.BITS,
++                whole_graph_raw_width_limit=p["whole_graph_raw_width_limit"],
++                conditional_declared_graph_gap_upper="1/1000",
++                lower_policy_version=p["current_policy_version"],
++                full_policy_sha256=p["whole_policy_digest"], current_path_sha256=sha(path_raw),
++                originals=listing, nodes_completed=p["nodes_completed"],
++                service_actions=p["service_actions"], tail_entries=p["tail_actions"],
++                original_tree_attempts=p["grid_build"]["solve_attempts"],
++                original_tree_returns=p["grid_build"]["solve_returns"],
++                interval_query_attempts=p["query_attempts"],
++                interval_query_local_returns=p["query_returns"],
++                library_before=p["library_before"], library_after=p["library_after"],
++                old_plan_endpoints_used=False, dispatch_calls=0, external_native_calls=0,
++                model_calls=0, actual_owner_policy_feasibility_proved=False,
++                true_policy_regret=None, execution_permission="DENY_ALL",
++                storage_admission_proven=False,
++                work_snapshot_stage="inside record_bytes before its final check",
++                work_before=p["work_before"], work_after=work.snapshot(),
++                operation_attempts=p["operation_attempts"],
++                operation_returns=p["operation_returns"]), 262144)
++            records.retain(p, "result.json", raw, 262144)
++            return raw
++        m.step("record_bytes", 262144, summary)
++        def finish():
++            need(len(p["originals"]) == records.MAX_ORIGINAL_FILES,
++                 "COMPLETE_ORIGINAL_COLLECTION")
++            out = TableGraphEvidence(snapshot, expected_source_generation,
++                table.digest, table.n, value, actions, path, p["whole_policy_digest"],
++                tuple(p["originals"]), work.snapshot())
++            p["provisional"] = out
++            return out
++        out = m.step("finish", 128, finish)
++        p["returned"] = True
++        return out
++    except BaseException as error:
++        m.failed(error)
++        raise
+diff --git a/tests/test_table_graph.py b/tests/test_table_graph.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_table_graph.py
+@@ -0,0 +1,254 @@
++"""Eight ordinary methods. One paid N1 fixture; no public owner/model entry."""
++import json
++import unittest
++from dataclasses import asdict, replace
++from time import monotonic_ns
++
++from finite_census_interval_v2 import interval_fixed as f
++from four_modal_joint_v1 import four_contract as old
++from h36_p256_fixed_family_v1.inherited_work import Work, BudgetStop, OptimizationDeadline
++from h36_p256_full_graph_v1 import admission, policy
++from h36_p256_full_graph_v1.contract import Edge, Node
++from h36_p256_table_graph_v1 import grid, query, numeric, policy_records, records
++from h36_p256_table_graph_v1.meter import Meter
++
++
++def fresh(work=None, p=None):
++    p = {} if p is None else p
++    work = Work(3000000, monotonic_ns()+15000000000) if work is None else work
++    return Meter(work, p, ())
++
++
++def diamond(m):
++    progress = ((32, 1, 1, 0), (32, 2, 1, 0),
++                (32, 1, 2, 0), (32, 2, 2, 0))
++    links = ((("image.readout", 1), ("speech.readout", 2)),
++             (("speech.readout", 3),), (("image.readout", 3),), ())
++    nodes = tuple(Node(i, sum(p), p, 0 if i == 3 else -4*old.SCALE,
++        old.slot_fee(p, "wait"), tuple(Edge(label, child, old.slot_fee(p, label))
++                                    for label, child in links[i]))
++                  for i, p in enumerate(progress))
++    admission.gate_ticks(nodes, m)
++    return admission.convert(nodes, m)
++
++
++def observe(label, m):
++    pending = m.p.get("query_pending")
++    local = None if pending is None else dict(
++        rhs=asdict(pending["rhs"]) if type(pending["rhs"]) is f.Interval else None,
++        endpoints=pending["endpoints"],
++        value=asdict(pending["value"]) if pending["value"] is not None else None,
++        local_returned=pending["local_returned"],
++        outer_completed=pending["outer_completed"])
++    values = m.p.get("numeric_provisional")
++    saved = dict(label=label, work=m.work.snapshot(), query_pending=local,
++        queries=[[v.lo, v.hi] for v in m.p["query_values"]],
++        provisional=None if values is None else [
++            dict(node=v.index, bound=[v.value.lo, v.value.hi],
++                 policy_raw=v.policy_raw.decode("ascii")) for v in values],
++        originals=[dict(name=name, raw_hex=raw.hex())
++                   for name, raw in m.p.get("originals", [])],
++        primary_type=None if m.p["primary"] is None else type(m.p["primary"]).__name__)
++    print("TABLE_ORDINARY_ORIGINAL "+json.dumps(saved, sort_keys=True, separators=(",", ":")),
++          flush=True)
++
++
++class StopAfter(Work):
++    def __init__(self, p, stage):
++        super().__init__(3000000, monotonic_ns()+15000000000)
++        self.p, self.stage = p, stage
++        self.marker = OptimizationDeadline("ordinary table late checkpoint")
++
++    def check(self):
++        super().check()
++        last = self.p.get("last_operation") or {}
++        ready = (self.p.get("numeric_provisional") is not None if self.stage == "graph"
++                 else last.get("kind") == "table_query" and last.get("returned") is True)
++        if ready:
++            self.expired = True
++            raise self.marker
++
++
++class SharedTableTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        work = Work(3000000, monotonic_ns()+15000000000)
++        work.take("earlier.offline.audit", 19)
++        cls.fixture = fresh(work)
++        admission.profile(cls.fixture)
++        try:
++            cls.table = grid.build_grid(1, "1"*64, cls.fixture)
++        finally:
++            build = cls.fixture.p.get("grid_build", {})
++            calls = []
++            for row in build.get("calls", []):
++                calls.append(dict(grid_index=row["grid_index"], rhs_raw=row["rhs_raw"],
++                    input=None if row["input"] is None else asdict(row["input"]),
++                    solution=None if row["solution"] is None else asdict(row["solution"]),
++                    before=row["before"], after=row["after"], delta=row["delta"],
++                    local_returned=row["local_returned"], outer_completed=row["outer_completed"],
++                    primary=None if row["primary"] is None else dict(
++                        type=type(row["primary"]).__name__, text=str(row["primary"])),
++                    secondary=[dict(type=type(e).__name__, text=str(e)) for e, _ in row["secondary"]]))
++            print("TABLE_N1_H1_ORIGINALS "+json.dumps(dict(calls=calls,
++                calls_raw_hex=None if build.get("calls_raw") is None else build["calls_raw"].hex(),
++                table=None if build.get("provisional") is None else
++                    json.loads(build["provisional"].raw),
++                work=cls.fixture.work.snapshot()), sort_keys=True, separators=(",", ":")),
++                flush=True)
++
++    def attach(self, m):
++        m.p["grid"], m.p["scope_digest"] = self.table, "2"*64
++        return m
++
++    def test_original_h1_nodes_are_retained_and_charged(self):
++        build = self.fixture.p["grid_build"]
++        self.assertEqual((build["solve_attempts"], build["solve_returns"]), (2, 2))
++        self.assertEqual(self.fixture.work.by_kind["h36_p256.original_tree_slot"], 2*200064)
++        self.assertEqual(self.fixture.work.by_kind["h36_p256.slot_record"], 2*256)
++        self.assertEqual(self.fixture.work.by_kind["earlier.offline.audit"], 19)
++        self.assertEqual(len(json.loads(build["calls_raw"])["calls"]), 2)
++        for row in build["calls"]:
++            self.assertIsNone(row["primary"])
++            self.assertTrue(row["local_returned"] and row["outer_completed"])
++            self.assertEqual(row["solution"].policy, (0, None))
++            self.assertEqual(row["delta"]["tree.solves"], 1)
++            self.assertEqual(row["delta"]["tree.risk_point_calls"], 2)
++            self.assertLessEqual(len(row["raw"]), 6144)
++
++    def test_exact_endpoints_and_both_shift_remainders(self):
++        m = self.attach(fresh())
++        left = query.enclose(f.point(-129*f.SCALE//32), self.table, m)
++        right = query.enclose(f.ZERO, self.table, m)
++        self.assertEqual(left.lo, self.table.lower[0])
++        self.assertGreaterEqual(left.hi, self.table.upper[0])
++        self.assertEqual(right.lo, self.table.lower[-1])
++        self.assertEqual(right.hi, 0)
++        k = self.table.shift
++        for z, expected in ((0, (0, False)), (129 << k, (1, False)),
++            ((129 << k)+1, (1, True)), (1 << k, (0, True)), ((1 << k)-1, (0, True))):
++            self.assertEqual(query.divide129(z, k), expected)
++        observe("endpoints-and-two-remainders", m)
++
++    def test_real_tail_slots_and_zero_remaining(self):
++        m = self.attach(fresh())
++        admission.profile(m)
++        t = numeric.affine.tables(m)
++        node = Node(0, 0, (0, 0, 0, 0), -old.SCALE, 0, (),
++                    f.point(-f.SCALE), f.ZERO)
++        short = numeric.tail(node, 34, t, self.table, m)
++        self.assertEqual((short.wait_slots, len(m.p["query_values"])), (2, 2))
++        self.assertGreater(short.value.lo, node.terminal.lo)
++        done = numeric.tail(node, 36, t, self.table, m)
++        self.assertIs(done.value, node.terminal)
++        self.assertEqual(len(m.p["query_values"]), 2)
++        with self.assertRaises(ValueError):
++            numeric.tail(node, True, t, self.table, m)
++        observe("real-two-waits-and-zero-remaining", m)
++
++    def test_shared_dag_policy_and_complete_query_originals(self):
++        m = self.attach(fresh())
++        admission.profile(m)
++        nodes = diamond(m)
++        values = numeric.sweep(nodes, "2"*64, self.table, m)
++        self.assertEqual((m.p["nodes_completed"], m.p["service_actions"],
++                          m.p["tail_actions"], len(m.p["query_values"])), (4, 4, 3, 8))
++        self.assertEqual(values[1].actions[0].child_version, values[3].policy_version)
++        self.assertEqual(values[2].actions[0].child_version, values[3].policy_version)
++        for value in values:
++            if value.selected is not None:
++                chosen = max(range(len(value.actions)), key=lambda i:value.actions[i].value.lo)
++                self.assertEqual(value.selected, chosen)
++                self.assertEqual(value.value.lo, value.actions[chosen].value.lo)
++        m.p.update(originals=[], original_bytes=0, pending_original=None)
++        m.step("retention_metadata", 4096, lambda: None)
++        records.numeric_originals(nodes, values, m)
++        records.query_originals(m)
++        saved = dict(m.p["originals"])
++        binary = saved["query_bounds.bin"]
++        actual = [(int.from_bytes(binary[i:i+33], "big", signed=True),
++                   int.from_bytes(binary[i+33:i+66], "big", signed=True))
++                  for i in range(0, len(binary), 66)]
++        self.assertEqual(actual, [(v.lo, v.hi) for v in m.p["query_values"]])
++        self.assertEqual(json.loads(saved["query_index.json"])["pair_count"], 8)
++        self.assertTrue(all(row["complete"] for row in m.p["query_indices"]))
++        self.assertEqual(len(records.manifest(m)), 4)
++        observe("shared-dag-and-complete-raw-queries", m)
++
++    def test_current_complete_lower_path(self):
++        m = self.attach(fresh())
++        admission.profile(m)
++        nodes = diamond(m)
++        values = numeric.sweep(nodes, "2"*64, self.table, m)
++        raw = policy_records.whole_policy(values, "2"*64, m)
++        self.assertEqual(len(raw), m.p["whole_policy_size"])
++        ids = {n.progress:n.index for n in nodes}
++        view = dict(slot=34, progress=list(nodes[0].progress), tail_mode=False,
++                    run={"objective":"3"*64})
++        path, path_raw = policy.current_path(nodes, values, ids, view, "4"*64, "5"*64, m)
++        self.assertEqual(len(path.steps), 2)
++        self.assertEqual(path.steps[0].action, values[0].actions[values[0].selected].label)
++        self.assertEqual(path.steps[-1].after, nodes[3].progress)
++        self.assertEqual(path.plan_digest, m.p["whole_policy_digest"])
++        self.assertEqual(json.loads(path_raw)["policy"]["steps"][0]["slot"], 34)
++        observe("complete-child-policy-path", m)
++
++    def test_rejections_preserve_charges_and_no_clipped_rhs(self):
++        rejected = (True, f.Interval(-129*f.SCALE//32-1, 0),
++                    f.Interval(0, 1), f.Interval(-(1 << 4095), 0))
++        for rhs in rejected:
++            m = self.attach(fresh())
++            before = m.work.units
++            with self.assertRaises(ValueError):
++                query.enclose(rhs, self.table, m)
++            self.assertGreater(m.work.units, before)
++            self.assertEqual(m.p["query_values"], [])
++            self.assertFalse(m.p["query_pending"]["local_returned"])
++        for n in (True, 3, 64):
++            m = fresh()
++            with self.assertRaises(ValueError):
++                grid.build_grid(n, "1"*64, m)
++            self.assertEqual(m.p["grid_build"]["calls"], [])
++            self.assertEqual(m.p["grid_build"]["solve_attempts"], 0)
++        with self.assertRaises(ValueError):
++            query.divide129(1 << 517, self.table.shift)
++        p = {}
++        w = Work(0, monotonic_ns()+15000000000)
++        with self.assertRaises(BudgetStop) as caught:
++            fresh(w, p)
++        self.assertIs(p["primary"], caught.exception)
++        self.assertEqual(w.units, 0)
++        self.assertGreater(w.attempted_units, 0)
++
++    def test_query_late_check_retains_rhs_and_local_value(self):
++        p = {}
++        w = StopAfter(p, "query")
++        m = self.attach(fresh(w, p))
++        rhs = f.point(-f.SCALE)
++        with self.assertRaises(OptimizationDeadline) as caught:
++            query.enclose(rhs, self.table, m)
++        self.assertIs(caught.exception, w.marker)
++        self.assertIs(p["primary"], w.marker)
++        self.assertIs(p["query_pending"]["rhs"], rhs)
++        self.assertTrue(p["query_pending"]["local_returned"])
++        self.assertFalse(p["query_pending"]["outer_completed"])
++        self.assertEqual(p["query_values"], [p["query_pending"]["value"]])
++        self.assertEqual((p["query_attempts"], p["query_returns"]), (1, 1))
++        self.assertTrue(p["last_operation"]["returned"])
++        observe("late-query-local-return", m)
++
++    def test_graph_late_check_retains_full_provisional(self):
++        p = {}
++        w = StopAfter(p, "graph")
++        m = self.attach(fresh(w, p))
++        nodes = diamond(m)
++        with self.assertRaises(OptimizationDeadline) as caught:
++            numeric.sweep(nodes, "2"*64, self.table, m)
++        self.assertIs(caught.exception, w.marker)
++        self.assertIs(p["primary"], w.marker)
++        self.assertEqual(p["nodes_completed"], 4)
++        self.assertEqual(len(p["numeric_provisional"]), 4)
++        self.assertEqual(len(p["query_values"]), 8)
++        self.assertTrue(all(v.policy_raw for v in p["numeric_provisional"]))
++        self.assertFalse(p["numeric_returned"])
++        observe("late-full-dag-provisional", m)

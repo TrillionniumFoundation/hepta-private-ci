@@ -1,0 +1,280 @@
+{
+  "schema": "hepta.h36-table-graph-source-work-retention.v1",
+  "status": "SOURCE_DERIVATION_NOT_EXECUTION",
+  "work": {
+    "original_limit": 100000000,
+    "additional_upper": 93353062,
+    "fresh_margin": 6646938,
+    "earlier_units_retained": true,
+    "absolute_deadline_unchanged": true,
+    "rows": {
+      "inherited.entry": 65536,
+      "inherited.basis50source": 8388804,
+      "inherited.capture": 4194304,
+      "inherited.capture_inner": 22,
+      "inherited.snapshot": 64,
+      "inherited.read_inputs": 3662069,
+      "inherited.profile": 16,
+      "inherited.freeze": 808384,
+      "inherited.raw_gate": 284096,
+      "inherited.scope": 131072,
+      "inherited.convert": 122224,
+      "inherited.affine_tables": 2922,
+      "inherited.path": 35089,
+      "inherited.source_owner_check": 72,
+      "inherited.result": 262144,
+      "inherited.finish": 128,
+      "inherited.observe": 164,
+      "initial9_source_two_passes": 1179720,
+      "original_affine_sweep": 3128638,
+      "original_current": 1172,
+      "h1_nodes": 6610560,
+      "h1_inputs": 2112,
+      "h1_record_encoding": 202752,
+      "h1_record_join_and_identity": 524288,
+      "grid_derivation": 8192,
+      "inverse_table_encoding_identity": 131072,
+      "interval_queries": 5868544,
+      "query_rhs_subtraction": 275088,
+      "affine_table_intersections": 20520,
+      "query_index_events": 79328,
+      "whole_policy_known_bytes": 3338624,
+      "node_encoding": 11418624,
+      "chunk_length_checks": 17848,
+      "chunk_known_bytes": 11436974,
+      "affine_tables_record": 65536,
+      "query_binary_serialization": 6235328,
+      "query_index_serialization": 65536,
+      "retain_and_manifest_metadata": 8192,
+      "originals_hash_known_bytes": 23069184,
+      "separate_counter_audit": 4096,
+      "new11_source_two_passes": 1441880,
+      "new_scope_encoding_identity": 262144
+    }
+  },
+  "meter_steps": {
+    "base_initial_graph_steps": 101704,
+    "deltas": {
+      "interval_queries_and_rhs": 91696,
+      "intersections_with_original_affine": 10260,
+      "query_index_rows": 2479,
+      "h1_inputs_records_and_grid_stages": 70,
+      "retention_metadata": 1,
+      "new_source_two_passes": 24,
+      "nested_new_scope": 1,
+      "whole_policy_length_stage": 1,
+      "chunk_length_stages": 31,
+      "query_originals": 2,
+      "manifest_length_stage": 1,
+      "separate_counter_audit": 1
+    },
+    "total": 206271,
+    "hard_cap": 260000,
+    "unmetered_original_work_take_calls_still_in_total_budget": true
+  },
+  "original_structure": {
+    "nodes": 2478,
+    "service_edges": 7844,
+    "terminal_nodes": 63,
+    "tail_nodes": 2415,
+    "tail_wait_queries": 37968,
+    "graph_interval_queries": 45812,
+    "current_tail_extra_upper": 36,
+    "interval_queries_cap": 45848,
+    "endpoint_interpolations_per_query": 2,
+    "public_grid_n": 32,
+    "h1_attempt_cap": 33,
+    "no_retries": true
+  },
+  "capacity": {
+    "intended_files": 56,
+    "file_hard_cap": 56,
+    "total_hard_cap": 33554432,
+    "single_caps_sum": 23331328,
+    "rows": [
+      {
+        "kind": "source_before_after",
+        "count": 6,
+        "per_item": 65536,
+        "bytes": 393216
+      },
+      {
+        "kind": "snapshot",
+        "count": 1,
+        "per_item": 65536,
+        "bytes": 65536
+      },
+      {
+        "kind": "owner_before_after",
+        "count": 2,
+        "per_item": 524288,
+        "bytes": 1048576
+      },
+      {
+        "kind": "graph",
+        "count": 1,
+        "per_item": 524288,
+        "bytes": 524288
+      },
+      {
+        "kind": "plan",
+        "count": 1,
+        "per_item": 2097152,
+        "bytes": 2097152
+      },
+      {
+        "kind": "quality",
+        "count": 1,
+        "per_item": 131072,
+        "bytes": 131072
+      },
+      {
+        "kind": "objective",
+        "count": 1,
+        "per_item": 65536,
+        "bytes": 65536
+      },
+      {
+        "kind": "setup",
+        "count": 1,
+        "per_item": 32768,
+        "bytes": 32768
+      },
+      {
+        "kind": "history",
+        "count": 1,
+        "per_item": 655360,
+        "bytes": 655360
+      },
+      {
+        "kind": "scope",
+        "count": 1,
+        "per_item": 131072,
+        "bytes": 131072
+      },
+      {
+        "kind": "current_policy_version",
+        "count": 1,
+        "per_item": 512,
+        "bytes": 512
+      },
+      {
+        "kind": "full_policy",
+        "count": 1,
+        "per_item": 2097152,
+        "bytes": 2097152
+      },
+      {
+        "kind": "current_path",
+        "count": 1,
+        "per_item": 32768,
+        "bytes": 32768
+      },
+      {
+        "kind": "node_chunks",
+        "count": 31,
+        "per_item": 393216,
+        "bytes": 12189696
+      },
+      {
+        "kind": "affine_tables",
+        "count": 1,
+        "per_item": 65536,
+        "bytes": 65536
+      },
+      {
+        "kind": "h1_calls",
+        "count": 1,
+        "per_item": 262144,
+        "bytes": 262144
+      },
+      {
+        "kind": "inverse_table",
+        "count": 1,
+        "per_item": 65536,
+        "bytes": 65536
+      },
+      {
+        "kind": "query_bounds",
+        "count": 1,
+        "per_item": 3145728,
+        "bytes": 3145728
+      },
+      {
+        "kind": "query_index",
+        "count": 1,
+        "per_item": 65536,
+        "bytes": 65536
+      },
+      {
+        "kind": "result",
+        "count": 1,
+        "per_item": 262144,
+        "bytes": 262144
+      }
+    ],
+    "h1_record_derived_upper": 5213,
+    "h1_record_hard_cap": 6144,
+    "node_record_derived_upper": 4531,
+    "node_record_hard_cap": 4608,
+    "chunk_actual_total_upper": 11436974,
+    "query_binary_actual_bytes_upper": 3025968,
+    "query_index_derived_upper": 61114,
+    "query_index_hard_cap": 65536,
+    "policy_actual_bytes_upper": 1510720
+  },
+  "design_delta": {
+    "old_design_packet": "c3a71df2103fb8b414a70043700eb9b696c362fa",
+    "old_work_upper": 93711630,
+    "new_work_upper": 93353062,
+    "rows": {
+      "eleven_sources_instead_of_reserved_twelve": -131080,
+      "explicit_chunk_header_metadata": 7936,
+      "known_query_binary_length_instead_of_3MiB_cap": -239520,
+      "explicit_final_counter_audit": 4096
+    },
+    "old_node_derived_bytes": 4476,
+    "corrected_node_derived_bytes": 4531,
+    "capacity_and_hard_work_limits_unchanged": true
+  },
+  "source_groups": {
+    "table_thin_layer": 408,
+    "graph_and_raw_records": 298,
+    "entry_and_tests": 483
+  },
+  "ordinary": {
+    "method_count": 8,
+    "fixture_grid_n": 1,
+    "planned_original_h1_solves": 2,
+    "planned_grid_entry_rejections": 3,
+    "planned_query_attempts": 33,
+    "planned_query_local_returns": 29,
+    "planned_query_outer_returns": 28,
+    "planned_sweep_calls": 3,
+    "planned_sweep_returns": 2,
+    "planned_sweep_final_deadline_rejections": 1,
+    "planned_zero_budget_rejections": 1,
+    "planned_bad_tail_type_rejections": 1,
+    "work_instances": 15,
+    "positive_limit_instances": 14,
+    "per_positive_instance_limit": 3000000,
+    "aggregate_configured_limit": 42000000,
+    "stdout_success_bound": 409600,
+    "public_evaluate_graph_calls": 0,
+    "real_owner_calls": 0,
+    "models": 0,
+    "explicit_shift129_helper_returns": 5,
+    "explicit_shift129_helper_rejections": 1,
+    "full_h1_aggregate_bytes_retained_in_stdout": true
+  },
+  "execution": {
+    "ast": 0,
+    "imports": 0,
+    "fixture_instantiations": 0,
+    "solver": 0,
+    "tests": 0,
+    "provider": 0,
+    "refs": 0
+  },
+  "scope": "Logical reservations and returned original bytes only; not elapsed time, CPU instructions, heap, external archive or real owner budgets."
+}

@@ -1,0 +1,406 @@
+diff --git a/science_repo/h36_weight_terminal_v1/point_binding.py b/science_repo/h36_weight_terminal_v1/point_binding.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/h36_weight_terminal_v1/point_binding.py
+@@ -0,0 +1,157 @@
++"""One full arithmetic H36 policy point; no controller or owner is called."""
++from four_modal_joint_v1 import four_contract as old
++from h36_p256_full_graph_v1 import numeric
++from h36_p256_full_graph_v1.policy import version
++from .binding import admit_weights
++from .common import Meter, S, T, canonical, digest, ceildiv, need
++from .contract import PointEvidence, MAX_POINTS, _issue, require_family
++from .terminals import terminal_masks, compile_terminals
++
++
++def _pair(value):
++    return [value.lo, value.hi]
++
++
++def _numeric_document(nodes, values, scope, m):
++    rows = []
++    m.p["numeric_record_prefix"] = rows
++    for node, value in zip(nodes, values):
++        actions = [[a.label, a.child, a.fee_ticks, _pair(a.fee),
++                    _pair(a.raw_lower), _pair(a.raw_upper), _pair(a.value),
++                    a.child_version, a.wait_slots] for a in value.actions]
++        rows.append([node.index, _pair(value.value), value.selected,
++                     value.policy_raw.decode("ascii"), value.policy_version, actions])
++    tables = m.p["tables"]
++    table = lambda source: [[_pair(power), _pair(total)] for power, total in source]
++    return dict(schema="hepta.h36-weight-numeric-point.v1", point_digest=scope,
++        rows=rows, minus=table(tables.minus), plus=table(tables.plus),
++        raw_action_intervals_preserved=True, execution_permission="DENY_ALL")
++
++
++def _path(family, nodes, values, m):
++    binding = family.binding
++    p, tail = binding.progress, binding.tail_mode
++    rows = []
++    m.p["complete_path_prefix"] = rows
++    for slot in range(binding.slot, 36):
++        def one():
++            nonlocal p, tail
++            node = nodes[family.ids[p]]
++            value = values[node.index]
++            label = "wait" if tail else value.actions[value.selected].label
++            if label == "TAIL":
++                label = "wait"
++            legal = old.ndu_legal_actions(slot, p, old.FULL_PHYSICAL_COST, tail)
++            choices = [after for action, after in legal if action == label]
++            need(len(choices) == 1, "COMPLETE_DECLARED_POLICY_LEGALITY")
++            after = choices[0]
++            if label == "wait":
++                fee = node.wait_ticks
++            else:
++                action = value.actions[value.selected]
++                need(action.child == family.ids[after]
++                     and action.child_version == values[action.child].policy_version,
++                     "MATCHED_COMPLETE_CHILD_POLICY")
++                fee = action.fee_ticks
++            row = (slot, p, label, after, fee, old.NEXT_COST[label])
++            rows.append(row)
++            p, tail = after, label == "wait"
++            return row
++        m.step("path_slot", 2048, one)
++    need(len(rows) == 36-binding.slot, "ALL_REMAINING_REAL_SLOTS")
++    return tuple(rows), nodes[family.ids[p]].terminal_ticks
++
++
++def evaluate_point(family, weights, *, expected_family_digest, work, trace):
++    m = Meter(work, trace, (family, weights, expected_family_digest))
++    try:
++        def check():
++            require_family(family, work)
++            digest(expected_family_digest)
++            need(family.digest == expected_family_digest, "EXPECTED_FAMILY")
++            need(family.journal.point_attempts < MAX_POINTS, "POINT_ATTEMPT_CAP")
++            family.journal.point_attempts += 1
++            return family.journal.point_attempts
++        number = m.step("family_check", 128, check)
++        prefix = "point."+str(number)+"."
++        m.p["point_attempt_number"] = number
++        before = work._before()
++        integers, denominator = m.step("weights", 512, lambda:
++            admit_weights(family.binding, weights, m))
++        masks = terminal_masks(family, integers, denominator, m)
++        nodes, ticks = compile_terminals(family, masks, m)
++        terminal = dict(schema="hepta.h36-weight-terminal-point.v1",
++            family_digest=family.digest, binding_digest=family.binding.digest,
++            evidence_kind=family.binding.evidence_kind, point_attempt=number,
++            weights=[[w.numerator, w.denominator] for w in weights],
++            common_denominator=denominator, integer_weights=integers,
++            masks=masks, ordered_terminal_ticks=ticks,
++            raw_rule="(base_terminal_ticks*mask_den-mask_extra_num)/(T*mask_den)",
++            tick_rule="base_terminal_ticks-ceil(mask_extra_num/mask_den)",
++            raw_and_tick_box=[-4, 0], ticks_per_unit=T,
++            model="same fixed original deterministic successful service graph",
++            source_generation_is_external_claim=True,
++            actual_owner_admission=None, physical_bank_cost=None)
++        terminal_raw, point_digest = family.journal.record(
++            prefix+"terminal.json", terminal, 262144, m)
++        values = numeric.sweep(nodes, point_digest, m)
++        index = family.ids[family.binding.progress]
++        def current():
++            if family.binding.tail_mode:
++                action = numeric.tail(nodes[index], family.binding.slot, m.p["tables"], m)
++                raw, key = version(nodes[index], (action,), 0, point_digest,
++                                   m, slot=family.binding.slot)
++                return action.value, raw, key
++            value = values[index]
++            return value.value, value.policy_raw, value.policy_version
++        tick_value, current_raw, current_version = m.step("current", 64, current)
++        path, terminal_ticks = _path(family, nodes, values, m)
++        remaining = 36-family.binding.slot
++        cn_hi = m.p["tables"].minus[remaining][0].hi
++        need(0 <= cn_hi <= S, "OUTWARD_CONTRACTION_POWER")
++        raw_upper = min(0, tick_value.hi + ceildiv(cn_hi, T))
++        need(tick_value.lo <= raw_upper <= 0, "ORDERED_RAW_POINT_INTERVAL")
++        numeric_raw, numeric_digest = family.journal.build_record(
++            prefix+"numeric.json", lambda: _numeric_document(
++                nodes, values, point_digest, m), 12 << 20, m)
++        def result_document():
++            return dict(schema="hepta.h36-weight-point-result.v1",
++                family_digest=family.digest, point_digest=point_digest,
++                numeric_digest=numeric_digest, binding_digest=family.binding.digest,
++                weights=[[w.numerator, w.denominator] for w in weights],
++                tick_value=_pair(tick_value), raw_lower_units=tick_value.lo,
++                raw_upper_units=raw_upper, cn_upper_units=cn_hi,
++                denominator_bits=256, terminal_rounding_denominator=T,
++                current_node=index, actual_slot=family.binding.slot,
++                current_policy_raw=current_raw.decode("ascii"),
++                current_policy_digest=current_version, complete_path=path,
++                final_terminal_ticks=terminal_ticks, all_nodes=len(values),
++                service_actions=m.p["service_actions"], tail_actions=m.p["tail_actions"],
++                entry_units_before=trace["entry_units_before"],
++                work_before=trace["work_before"], work_after=work.snapshot(),
++                work_snapshot_stage="inside result encoding before hash/final return",
++                originals_before_result=family.journal.snapshot(),
++                source_authenticity=None, actual_owner_admission=None,
++                physical_bank_cost=None, natural_calibration_error=None,
++                execution_permission="DENY_ALL")
++        result_raw, unused_key = family.journal.build_record(
++            prefix+"result.json", result_document, 262144, m)
++        def finish():
++            need(work._before() == before, "NO_UNDECLARED_ORIGINAL_NUMERIC_CALLS")
++            out = _issue(PointEvidence, family=family, point_digest=point_digest,
++                weights=weights, common_denominator=denominator,
++                integer_weights=integers, tick_value=tick_value,
++                cn_upper_units=cn_hi, raw_upper_units=raw_upper,
++                complete_policy=tuple((v.index, v.selected, v.policy_raw,
++                                       v.policy_version) for v in values),
++                current_path=path, terminal_record=terminal_raw,
++                numeric_record=numeric_raw, result_record=result_raw,
++                originals=family.journal.snapshot(), work_snapshot=work.snapshot())
++            trace["provisional"] = out
++            return out
++        out = m.step("point_return", 32768, finish)
++        trace["returned"] = True
++        return out
++    except BaseException as error:
++        m.failed(error)
++        raise
+diff --git a/science_repo/h36_weight_terminal_v1/cover_state.py b/science_repo/h36_weight_terminal_v1/cover_state.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/h36_weight_terminal_v1/cover_state.py
+@@ -0,0 +1,225 @@
++"""Finite closed-box coverage with same-point policies and no supplied oracle values."""
++from fractions import Fraction
++from math import gcd
++
++from .binding import admit_weights
++from .common import Meter, S, T, bounded_int, ceildiv, digest, integer, need
++from .contract import (Cell, CoverState, MAX_CELLS, MAX_COVER_EVENTS,
++                       _issue, require_family, require_cover, require_point)
++from .point_binding import evaluate_point
++
++
++def _event(family, state, m):
++    require_family(family, m.work)
++    log = family.journal
++    need(log.cover_head is state, "CURRENT_IN_MEMORY_COVER_VERSION")
++    need(log.cover_events < MAX_COVER_EVENTS, "COVER_EVENT_CAP")
++    log.cover_events += 1
++    m.p["cover_event"] = log.cover_events
++    return log.cover_events
++
++
++def _cell(state, index):
++    integer(index, 0, 2*MAX_CELLS, "CELL_ID")
++    matches = [cell for cell in state.cells if cell.index == index]
++    need(len(matches) == 1 and matches[0].status not in ("pruned", "empty"), "OPEN_CELL")
++    return matches[0]
++
++
++
++def _empty_certificate(bounds):
++    sums = []
++    for side in (0, 1):
++        numerator, denominator = 0, 1
++        for pair in bounds:
++            x = pair[side]
++            a = numerator*x.denominator+x.numerator*denominator
++            b = denominator*x.denominator
++            bounded_int(a, 4096, "SIMPLEX_SUM_NUMERATOR")
++            bounded_int(b, 4096, "SIMPLEX_SUM_DENOMINATOR")
++            divisor = gcd(a, b)
++            numerator, denominator = a//divisor, b//divisor
++        sums.append((numerator, denominator))
++    if sums[0][0] > sums[0][1]:
++        return ("sum_lower_gt_one", *sums[0])
++    if sums[1][0] < sums[1][1]:
++        return ("sum_upper_lt_one", *sums[1])
++    return None
++
++
++def _radius(bounds, weights, m):
++    numerator, denominator = 0, 1
++    m.p["radius_prefix"] = []
++    for (lo, hi), w in zip(bounds, weights):
++        def one():
++            nonlocal numerator, denominator
++            left = (abs(lo.numerator*w.denominator-w.numerator*lo.denominator),
++                    lo.denominator*w.denominator)
++            right = (abs(hi.numerator*w.denominator-w.numerator*hi.denominator),
++                     hi.denominator*w.denominator)
++            n, d = left if left[0]*right[1] >= right[0]*left[1] else right
++            new_n, new_d = numerator*d+n*denominator, denominator*d
++            bounded_int(new_n, 4096, "RADIUS_RAW_NUMERATOR")
++            bounded_int(new_d, 4096, "RADIUS_RAW_DENOMINATOR")
++            divisor = gcd(new_n, new_d)
++            numerator, denominator = new_n//divisor, new_d//divisor
++            m.p["radius_prefix"].append((numerator, denominator))
++            return numerator, denominator
++        m.step("radius_row", 128, one)
++    if numerator > 2*denominator:
++        return 2, 1
++    return numerator, denominator
++
++
++def _upper(cell, point, m):
++    n, d = _radius(cell.bounds, point.weights, m)
++    def bound():
++        numerator = point.cn_upper_units*(7*T*n+10*d)
++        denominator = 10*T*d
++        bounded_int(numerator, 4096, "COVER_MULTIPLICATION")
++        bounded_int(denominator, 4096, "COVER_DENOMINATOR")
++        upper = min(0, point.tick_value.hi+ceildiv(numerator, denominator))
++        return min(cell.upper_units, upper)
++    return m.step("coverage_bound", 256, bound)
++
++
++def _commit(family, cells, parents, points, event, previous, m):
++    need(1 <= len(cells) <= MAX_CELLS and len(parents) < MAX_CELLS,
++         "FINITE_COVER_SHAPE")
++    best = None if not points else max(range(len(points)),
++                                      key=lambda i: points[i].tick_value.lo)
++    lower = None if best is None else points[best].tick_value.lo
++    active = tuple(cell for cell in cells if cell.status != "empty")
++    need(bool(active), "NONEMPTY_COVERED_SIMPLEX")
++    upper = max(cell.upper_units for cell in active)
++    need(-4*S <= upper <= 0 and (lower is None or lower <= upper),
++         "ORDERED_COMPLETE_COVER")
++    gap = None if lower is None else upper-lower
++    def document():
++        return dict(schema="hepta.h36-weight-cover.v1", family_digest=family.digest,
++            binding_digest=family.binding.digest, event=event,
++            previous_state_sha256=None if previous is None else previous.digest,
++            cells=[[c.index, c.status, c.upper_units,
++                    [[[x.numerator, x.denominator] for x in pair]
++                     for pair in c.bounds], c.empty_certificate] for c in cells],
++            archived_parents=[[c.index, c.upper_units, origin] for c, origin in parents],
++            points=[[p.point_digest, p.tick_value.lo, p.raw_upper_units] for p in points],
++            selected_point=best, lower_units=lower, upper_units=upper, gap_units=gap,
++            denominator_bits=256, includes_pruned_and_unprocessed_uppers=True,
++            excluded_empty_cells_have_exact_sum_certificate=True,
++            source_authenticity=None, actual_owner_admission=None,
++            scope="one fixed raw family, original success graph, fee and paid face",
++            execution_permission="DENY_ALL")
++    raw, key = family.journal.build_record("cover."+str(event)+".json",
++                                           document, 163840, m)
++    def finish():
++        value = _issue(CoverState, family=family, cells=tuple(cells),
++            parents=tuple(parents), points=tuple(points), best_point=best,
++            events=event, record=raw, digest=key)
++        m.p["provisional"] = value
++        m.p["work_after_return"] = m.work.snapshot()
++        return value
++    result = m.step("cover_return", 4096, finish)
++    family.journal.cover_head = result
++    m.p["returned"] = True
++    return result
++
++
++def new_cover(family, *, expected_family_digest, work, trace):
++    m = Meter(work, trace, (family, expected_family_digest))
++    try:
++        def check():
++            require_family(family, work)
++            digest(expected_family_digest)
++            need(family.digest == expected_family_digest, "EXPECTED_FAMILY")
++            return _event(family, None, m)
++        event = m.step("cover_check", 256, check)
++        def initial():
++            paid = family.binding.paid
++            epsilon = family.binding.epsilon
++            high = 1-(sum(paid)-1)*epsilon
++            bounds = tuple((epsilon, high) if active else (Fraction(0), Fraction(0))
++                           for active in paid)
++            need(_empty_certificate(bounds) is None, "INITIAL_SIMPLEX_FEASIBILITY")
++            return Cell(0, bounds, 0, "unprocessed")
++        cell = m.step("cover_start", 1024, initial)
++        return _commit(family, (cell,), (), (), event, None, m)
++    except BaseException as error:
++        m.failed(error)
++        raise
++
++
++def sample_cell(state, index, weights, *, work, trace):
++    m = Meter(work, trace, (state, index, weights))
++    try:
++        require_cover(state, work)
++        event = m.step("cover_check", 256, lambda: _event(state.family, state, m))
++        cell = _cell(state, index)
++        m.step("weights", 512, lambda: admit_weights(state.family.binding, weights, m))
++        need(all(lo <= w <= hi for (lo, hi), w in zip(cell.bounds, weights)),
++             "REPRESENTATIVE_INSIDE_CELL")
++        local = {}
++        trace["point_trace"] = local
++        point = evaluate_point(state.family, weights,
++            expected_family_digest=state.family.digest, work=work, trace=local)
++        trace["point_returned_before_cover_commit"] = point
++        work.check()
++        require_point(point, state.family)
++        upper = _upper(cell, point, m)
++        updated = Cell(cell.index, cell.bounds, upper, "sampled")
++        cells = tuple(updated if c.index == index else c for c in state.cells)
++        return _commit(state.family, cells, state.parents, state.points+(point,),
++                       event, state, m)
++    except BaseException as error:
++        m.failed(error)
++        raise
++
++
++def split_cell(state, index, coordinate, cut, *, work, trace):
++    m = Meter(work, trace, (state, index, coordinate, cut))
++    try:
++        require_cover(state, work)
++        event = m.step("cover_check", 256, lambda: _event(state.family, state, m))
++        cell = _cell(state, index)
++        integer(coordinate, 0, len(cell.bounds)-1, "SPLIT_COORDINATE")
++        need(type(cut) is Fraction, "EXACT_SPLIT")
++        bounded_int(cut.numerator, 512, "SPLIT_NUMERATOR")
++        bounded_int(cut.denominator, 512, "SPLIT_DENOMINATOR")
++        lo, hi = cell.bounds[coordinate]
++        need(lo < cut < hi and len(state.cells) < MAX_CELLS, "INTERIOR_SPLIT")
++        def children():
++            first = max([c.index for c in state.cells]
++                        + [c.index for c, _ in state.parents])+1
++            left, right = list(cell.bounds), list(cell.bounds)
++            left[coordinate], right[coordinate] = (lo, cut), (cut, hi)
++            def child(i, box):
++                proof = _empty_certificate(box)
++                return Cell(i, tuple(box), cell.upper_units,
++                            "empty" if proof else "unprocessed", proof)
++            pair = (child(first, left), child(first+1, right))
++            trace["provisional_children"] = pair
++            return pair
++        pair = m.step("cover_split", 1024, children)
++        cells = tuple(c for c in state.cells if c.index != index)+pair
++        parents = state.parents+((cell, state.digest),)
++        return _commit(state.family, cells, parents, state.points, event, state, m)
++    except BaseException as error:
++        m.failed(error)
++        raise
++
++
++def prune_cell(state, index, *, work, trace):
++    m = Meter(work, trace, (state, index))
++    try:
++        require_cover(state, work)
++        event = m.step("cover_check", 256, lambda: _event(state.family, state, m))
++        cell = _cell(state, index)
++        need(state.best_point is not None
++             and cell.upper_units <= state.points[state.best_point].tick_value.lo,
++             "PROVED_PRUNING_ONLY")
++        changed = Cell(cell.index, cell.bounds, cell.upper_units, "pruned")
++        cells = tuple(changed if c.index == index else c for c in state.cells)
++        return _commit(state.family, cells, state.parents, state.points, event, state, m)
++    except BaseException as error:
++        m.failed(error)
++        raise
+diff --git a/science_repo/h36_weight_terminal_v1/__init__.py b/science_repo/h36_weight_terminal_v1/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/h36_weight_terminal_v1/__init__.py
+@@ -0,0 +1,9 @@
++"""Arithmetic on explicitly supplied I/S records; no owner or dispatch capability."""
++from .family import prepare_recorded_family
++from .point_binding import evaluate_point
++from .cover_state import new_cover, sample_cell, split_cell, prune_cell
++from .contract import PreparedFamily, PointEvidence, CoverState
++
++__all__ = ("prepare_recorded_family", "evaluate_point", "new_cover",
++           "sample_cell", "split_cell", "prune_cell", "PreparedFamily",
++           "PointEvidence", "CoverState")

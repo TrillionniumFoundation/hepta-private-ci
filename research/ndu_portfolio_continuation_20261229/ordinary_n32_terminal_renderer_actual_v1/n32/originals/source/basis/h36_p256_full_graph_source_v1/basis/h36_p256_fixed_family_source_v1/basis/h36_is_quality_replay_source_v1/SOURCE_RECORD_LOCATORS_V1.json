@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.h36-is-historical-record-locators.v1",
+  "state": "HISTORICAL_PUBLIC_METADATA_ONLY_NOT_FRESH_OWNER_READ",
+  "source_blob": "7ca1e3d831ac591484ab963acafffa8af211f726",
+  "run_receipt_blob": "97d4e57c732b6453f43fa3902cc4a810592bc3dc",
+  "run_id": "normal",
+  "capture_slots_order_image_then_speech": [
+    4,
+    2
+  ],
+  "registry_generation": "80253c5d35051bb642a59e68211d1eabb8ddd22d41dc7e16589809fdc42423aa",
+  "source_objective": "e28e36319f3cee6f43f0e3c06081cd7e342cc0f3a07f85cca350673bcea0754c",
+  "resource_digest": "4e4b40c2e682d0c3341e968561c153354746017df29c5583da015d8b5505b523",
+  "native_identity": {
+    "binary_bytes": 23773000,
+    "binary_sha256": "cd732feaf4d8dc832e2da074b73c6af3ab1149eabea8a23882e2dfc8e47768c4",
+    "native_seal_sha256": "49326d6edfd23be9915b2754c20758fb11ddad8140af41446f75a1167168fbea",
+    "qualification_sha256": "0fbf97580dee967cf070f3ee1c27850df2e3333be8ef8f115c470638d7fa16cb",
+    "source_freeze_sha256": "c83f28b583e166c15c06148aa7141050a07e82b9ff9772068b3ca66c985acddf"
+  },
+  "rows": [
+    {
+      "kind": "image",
+      "slot": 4,
+      "controller_record_pointer": "controller.slots[4].physical_records[0]",
+      "controller_record": {
+        "action": "readout",
+        "emission_digest": "aed9e12da8a892a0cea125156a22815da6368247664ff53760146587fc51c342",
+        "observed_cost": {
+          "dense_macs": 58368,
+          "events": 0,
+          "neural_calls": 1,
+          "output_bytes": 3136
+        },
+        "operation_id": "four-ndu-slot-04:image",
+        "outcome": "stopped",
+        "process_id": "image",
+        "quoted_cost": {
+          "dense_macs": 58368,
+          "events": 0,
+          "neural_calls": 1,
+          "output_bytes": 3136
+        },
+        "state_digest": "37bf17e1e7972ab0810608fd1930ab1dafedeba82a466aa76062f32267ea782a"
+      },
+      "owner_operation_pointer": "owner.operations[13]",
+      "owner_operation": {
+        "operation_id": "four-ndu-slot-04:image",
+        "outcome": "stopped",
+        "process_id": "image",
+        "result_digest": "37bf17e1e7972ab0810608fd1930ab1dafedeba82a466aa76062f32267ea782a",
+        "run_id": "normal",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 58368,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 3136
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "image",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "b5485b95b6c48d61cfb1117696b67fdf94306378868902ea0526aa0e02cd3419"
+          },
+          "operation_id": "four-ndu-slot-04:image"
+        }
+      }
+    },
+    {
+      "kind": "speech",
+      "slot": 2,
+      "controller_record_pointer": "controller.slots[2].physical_records[0]",
+      "controller_record": {
+        "action": "readout",
+        "emission_digest": "8af6e1c4c1a080fa697134f90473793a45814d02be19b6232d4713bd79d73dba",
+        "observed_cost": {
+          "dense_macs": 270336,
+          "events": 0,
+          "neural_calls": 1,
+          "output_bytes": 16384
+        },
+        "operation_id": "four-ndu-slot-02:speech",
+        "outcome": "stopped",
+        "process_id": "speech",
+        "quoted_cost": {
+          "dense_macs": 270336,
+          "events": 0,
+          "neural_calls": 1,
+          "output_bytes": 16384
+        },
+        "state_digest": "247ddbfbe8d997d006974e34417d92d971f3a8954beda8aa4ca74715bc1f3766"
+      },
+      "owner_operation_pointer": "owner.operations[9]",
+      "owner_operation": {
+        "operation_id": "four-ndu-slot-02:speech",
+        "outcome": "stopped",
+        "process_id": "speech",
+        "result_digest": "247ddbfbe8d997d006974e34417d92d971f3a8954beda8aa4ca74715bc1f3766",
+        "run_id": "normal",
+        "ticket": {
+          "action": "readout",
+          "cost": {
+            "dense_macs": 270336,
+            "events": 0,
+            "neural_calls": 1,
+            "output_bytes": 16384
+          },
+          "frontier": {
+            "epoch": 0,
+            "process_id": "speech",
+            "revision": 2,
+            "run_id": "normal",
+            "state_digest": "56d0865c0fe96db75e7ed429abd5218fae6624b61702e08f0f88388bdd611867"
+          },
+          "operation_id": "four-ndu-slot-02:speech"
+        }
+      }
+    }
+  ],
+  "historical_storage": {
+    "maximum_bytes": 67108864,
+    "physical_database_size_is_not_retained_payload_bytes": true,
+    "retained_bytes": 1023495,
+    "snapshot_bytes": 975589,
+    "unacknowledged_emission_bytes": 47906
+  },
+  "current_outbox_retention_unknown": true,
+  "private_paths_and_current_owner_binding_to_be_supplied_by_runtime": true,
+  "new_source_or_model_execution": 0
+}

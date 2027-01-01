@@ -254,3 +254,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [Rust 57源R1](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)实际五库797项：779 PASS、18 FAIL；54必现用例全部出现一次，40 PASS、14 FAIL。另有2项原ignored测量，capture未开始。最小修订正在处理配置/运行阶段、V2摘要输入和旧路径fixture。
 
 [条件误差推导R1](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_THEORY_R1_ZH.md)保留共同归一化因子，并补齐独审指出的额外摘要乘法下溢余量；[精确不等式](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_INEQUALITIES_R1.json)实际通过。详见[验证第69—72节](VALIDATION.md)。
+
+
+## 当前增量：HIA count 的实际数值面板通过
+
+[HIA count 数值 R0](pred_count_kernel/COUNT_NUMERIC_RESULT_R0_ZH.md)已取得原 outer0：24 个固定案例（8 正例、16 拒绝例），两次机器码发射，48 次 CoreVM 案例和48次 native 调用。两组角色消费同一固定 Core/ELF，不能当作两份独立实现；期望输出来自先前冻结的独立 BigInt 组合数参考。正例最多1,280,618步，保持原10M门；两批native进程合计约0.273秒。
+
+完整6,607,290B原始测量由 root 另行只读核对：72份输入缓冲、288份输出摘要记录、逐例返回码与步数全部匹配；未重跑内核。原接口提供输出摘要，本门没有取得实际返回帧完整字节，owner/采用/模型任务调用仍为0。下一项是原 owned invocation 的完整帧保管与真实宿主消费。详见[独立原件复核](pred_count_kernel/COUNT_NUMERIC_ROOT_RAW_REVIEW_R0.json)及[验证第73节](VALIDATION.md)。
+
+并发主线新增的[phase-type stem架构](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8a71409833de700492cef0db8b4669639560c5b6/research/hcsn/20270101_phase_type_stem/ARCHITECTURE_ZH.md)也已纳入架构审阅：四相 belief 是连续核的一项专化，事实、程序与owner状态仍保持各自合同。本段审阅的是架构全文，未将该目录其他执行记录计为本轮新测试。

@@ -1,0 +1,139 @@
+--- preview/science_repo/h36_weight_terminal_v1/contract.py
++++ final/science_repo/h36_weight_terminal_v1/contract.py
+@@ -38,66 +38,70 @@
+-    journal: object
+-    _token: object
+-
+-    def __init__(self, *args, **kwargs):
+-        raise TypeError("use prepare_recorded_family; no owner authority is implied")
+-
+-
+-@dataclass(frozen=True, init=False)
+-class PointEvidence:
+-    family: PreparedFamily
+-    point_digest: str
+-    weights: tuple
+-    common_denominator: int
+-    integer_weights: tuple
+-    tick_value: object
+-    cn_upper_units: int
+-    raw_upper_units: int
+-    complete_policy: tuple
+-    current_path: tuple
+-    terminal_record: bytes
+-    numeric_record: bytes
+-    result_record: bytes
+-    originals: tuple
+-    work_snapshot: dict
+-    _token: object
+-
+-    def __init__(self, *args, **kwargs):
+-        raise TypeError("point evidence is produced by evaluate_point only")
+-
+-
+-@dataclass(frozen=True)
+-class Cell:
+-    index: int
+-    bounds: tuple
+-    upper_units: int
+-    status: str
+-
+-
+-@dataclass(frozen=True, init=False)
+-class CoverState:
+-    family: PreparedFamily
+-    cells: tuple
+-    parents: tuple
+-    points: tuple
+-    best_point: object
+-    events: int
+-    record: bytes
+-    digest: str
+-    _token: object
+-
+-    def __init__(self, *args, **kwargs):
+-        raise TypeError("use new_cover and its version-preserving operations")
+-
+-
+-def _issue(kind, **fields):
+-    """Private construction after validation, not a security/authentication token."""
+-    value = object.__new__(kind)
+-    for name, item in fields.items():
+-        object.__setattr__(value, name, item)
+-    object.__setattr__(value, "_token", _TOKEN)
+-    return value
+-
+-
+-def require_family(value, work):
+-    need(type(value) is PreparedFamily and value._token is _TOKEN
+-         and value.work is work and value.journal.work is work, "LOCAL_FAMILY_AND_WORK")
++    work_binding: tuple
++    journal: object
++    _token: object
++
++    def __init__(self, *args, **kwargs):
++        raise TypeError("use prepare_recorded_family; no owner authority is implied")
++
++
++@dataclass(frozen=True, init=False)
++class PointEvidence:
++    family: PreparedFamily
++    point_digest: str
++    weights: tuple
++    common_denominator: int
++    integer_weights: tuple
++    tick_value: object
++    cn_upper_units: int
++    raw_upper_units: int
++    complete_policy: tuple
++    current_path: tuple
++    terminal_record: bytes
++    numeric_record: bytes
++    result_record: bytes
++    originals: tuple
++    work_snapshot: dict
++    _token: object
++
++    def __init__(self, *args, **kwargs):
++        raise TypeError("point evidence is produced by evaluate_point only")
++
++
++@dataclass(frozen=True)
++class Cell:
++    index: int
++    bounds: tuple
++    upper_units: int
++    status: str
++    empty_certificate: object = None
++
++
++@dataclass(frozen=True, init=False)
++class CoverState:
++    family: PreparedFamily
++    cells: tuple
++    parents: tuple
++    points: tuple
++    best_point: object
++    events: int
++    record: bytes
++    digest: str
++    _token: object
++
++    def __init__(self, *args, **kwargs):
++        raise TypeError("use new_cover and its version-preserving operations")
++
++
++def _issue(kind, **fields):
++    """Private construction after validation, not a security/authentication token."""
++    value = object.__new__(kind)
++    for name, item in fields.items():
++        object.__setattr__(value, name, item)
++    object.__setattr__(value, "_token", _TOKEN)
++    return value
++
++
++def require_family(value, work):
++    need(type(value) is PreparedFamily and value._token is _TOKEN
++         and value.work is work and value.journal.work is work, "LOCAL_FAMILY_AND_WORK")
++    need(value.work_binding == (work.limit, work.deadline_ns, work.started_ns),
++         "FROZEN_WORK_LIMIT_AND_DEADLINE")

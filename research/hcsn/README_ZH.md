@@ -1,6 +1,12 @@
 # HCSN 统一研究入口
 
-审计基线为 b648eab6a6f50d3cd557733480c1595c17cb6bdb，日期 2026-12-31。以下按可复用能力组织已有来源，历史快照保留自己的模型、源码身份与结果。
+本入口按可复用能力组织来源，历史快照保留自己的模型、源码身份与结果。最初b648基线、273命名分支与185模块清单继续保留；后续[8774→7ef固定增量审计](audit_snapshot_8774_7ef/README_ZH.md)和[当前blocker台账](BLOCKER_REGISTRY_20270101_ZH.md)分别记录范围，不能把树清点当作全部源码或证明的语义审阅。
+
+## 当前状态入口
+
+[机器台账](BLOCKER_REGISTRY_20270101.json)统一记录已闭合工作包、剩余接口、真实失败与UNKNOWN。R19 v4本地726项、独审20项通过；v3原724项和v4原726项Colab资格均已实际回取并确认原自有资源释放。phase弱误差/释放反例补件和Source02原managed V8固定域资格也已执行并发布，不继承为通用编译器或真实任务收益。
+
+并发主干已保留连续先验T64长结构流Colab结果、Core v9计数核实际构建、57源Rust组合门真实失败，以及四相位belief同一6000条任务的Python/HIA两条实际路径。旧arbitrary-prior v3仍为RECONCILIATION_REQUIRED/unknown，新任务成功不覆盖旧请求。精确读取时的main和blob见[读取回执](CONSOLIDATION_READ_RECEIPTS_20270101.json)。
 
 ## 2027-01-01 补充：直接赋权的相位 belief 与干细胞组合架构
 
@@ -23,6 +29,12 @@
 | [时钟形状、五矩字段](../../tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/results_colab/RESULTS_ZH.md) | 原 Colab 13/13 检查、18/18 字段；不等于语义任务资格 |
 | [状态时钟首达变换](../../tools/hcsn/state_clock_transform_20261231_r17/JOINT_TRANSFORM_ZH.md) | 特殊函数表示与数值求值分开 |
 | [活动/年龄 resolvent](../../tools/hcsn/stateful_resolvent_20261231_r18/NUMERICAL_REFERENCE_ZH.md) | 本轮正核参考、大距离修复、独立 BVP 与 Colab |
+| [确定时刻完整状态R19](../../tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_REFERENCE_ZH.md) | v4本地726项、独审20项；v3/v4 Colab分别724/726项及释放；严格全域误差仍开放 |
+| [确定年龄/phase误差](../../tools/hcsn/stateful_linear_operator_20261231_r19/refractory_phase_reference/README_ZH.md) | 明确读出域弱界、540查询及释放反例；随机等待不等于确定h |
+| [固定多观测H/M](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md) | 原源码3头27行117Q、729独立dense参考；候选策略求解0 |
+| [连续先验长流](../cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md) | Colab20结构流/452440比较；保存状态独立复核，不继承任务或native资格 |
+| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 官方parse/Core/emit/encoding通过；VM/native数值和全帧下一门独立 |
+| [四相位belief原实验](20270101_phase_type_stem/evidence/README.md) | 同一6000任务的Python/HIA路径，原生标量3022782次；边界与后端合同独立保留 |
 | [任意有理先验停止](../hcsn_arbitrary_prior_20261231/IMPLEMENTATION_AND_RESULTS_ZH.md) | 复用 main 规范求解器；16 案例/122 状态交叉一致；参考仅归档 |
 | [可控连续观测速率](../hcsn_fbsde_review_20261231/CONTINUOUS_BELIEF_THEORY_ZH.md) | 真实物理费用下最优速率与停止；28 CTMC 求解及 Colab |
 | [regime belief](../hcsn_rsi_continuation_20261231/regime_panel/README_ZH.md) | 新族改善，旧 Markov 保持和整体采用门未通过 |
@@ -46,7 +58,7 @@
 
 [CONSOLIDATION_ZH.md](CONSOLIDATION_ZH.md)记录实际整合。Newton 42 文件已并入 main；任意先验复用并行 main 已有实现，独立参考仅归档，避免增加第二套活跃 compiler。冻结副本与失败原件按身份保留。
 
-## 计算与发布状态
+## 上一轮计算与发布快照（历史记录）
 
 R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回取并释放。第四个任意先验参考请求在 PLANNED 后因 Hepta 隧道断连，执行与释放未确认，见[云端状态](../hcsn_arbitrary_prior_20261231/CLOUD_STATUS_ZH.md)。
 
@@ -71,7 +83,7 @@ R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回
 
 [有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)复用规范 binary_stopping_field 依赖，新增保存的 (k,h) 三角形和保额度重基；唯一实际CPU资格6,328项通过，53头/536行，原三步同预算值保持413/512。完整1,146原件和实际终态随[源码/证明](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)保存。
 
-这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)目前为另一理论方向；本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
+这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道理论](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)与[Source02固定域实际资格](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md)是另一能力轴；固定5内点/2通道/3目标已执行，不等于通用多通道编译器。本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
 
 ## 明确选择停止场的研究 profile
 
