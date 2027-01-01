@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.stored-gzip-crosscheck.root-acceptance.v1",
+  "status": "PASS_FINITE_CODEC_CHECKS",
+  "job_id": "1a2d014b4e4-17916-838",
+  "actual_counts": {
+    "PASS": 11,
+    "EXPECTED_INCOMPLETE_PREFIX": 2,
+    "EXPECTED_TYPE_REFUSAL": 1
+  },
+  "source": {
+    "bridge_native_io": {
+      "bytes": 8347,
+      "sha256": "6707b57e00e1bbd5838298f9d062f4d29f127fc5c0d57631affbccd97013abd9"
+    },
+    "bridge_native_stream": {
+      "bytes": 9767,
+      "sha256": "5664e78188bab81ba8857e8df2d2a9d51fe174a201b89b261bfcf94cb917dd48"
+    }
+  },
+  "checker": {
+    "bytes": 10917,
+    "sha256": "171b82710b16b47be78184ba8d46ed0a70375393f6066e0c08f29962da7e60b8"
+  },
+  "result": {
+    "bytes": 1519,
+    "sha256": "7b6cc8d0939bea6e121cdce6fdac2d07c525b465b2740d5d1500b04392dca37f"
+  },
+  "trace": {
+    "bytes": 17163,
+    "sha256": "766b4869d4292dec9896b69e2ce4941e758497f2226d3dbed41876471f3d5fb1"
+  },
+  "normal_exit_code": 0,
+  "stdout_complete_and_durable": true,
+  "stderr_bytes": 0,
+  "full_result_and_trace_read": true,
+  "boundary_cases": [
+    {
+      "name": "bytes_07",
+      "logical": {
+        "bytes": 4193960,
+        "sha256": "94c4e8e2da0eb2442ce82b48db7486d6456f289bebf7e9c975f231f183f68fb0"
+      },
+      "physical": {
+        "bytes": 4194303,
+        "sha256": "ad79dfd36f48266ed7e3a59fffa3dae20b4aa914bf385efcef18a4edb5d49216"
+      },
+      "parts": 1
+    },
+    {
+      "name": "bytes_08",
+      "logical": {
+        "bytes": 4193961,
+        "sha256": "2df6863e7566cf1c243733530df15f72884708edb2f6983ddd34246a77ec6b83"
+      },
+      "physical": {
+        "bytes": 4194304,
+        "sha256": "92dc1a5abcb4f0e4cc422e591b1b5b63f297308446e72de4f73ab551214bcac0"
+      },
+      "parts": 1
+    },
+    {
+      "name": "bytes_09",
+      "logical": {
+        "bytes": 4193962,
+        "sha256": "a8a3cee795a48e40f3b53dbfcf7479c03a8c83577978cfd5b846e1ccb37e7065"
+      },
+      "physical": {
+        "bytes": 4194305,
+        "sha256": "2b20233b1bd98a5300ac30f31219c6bf0d0fb7823c9cff732b5d445f1ac3fde1"
+      },
+      "parts": 2
+    }
+  ],
+  "mathematical_trajectory_calls": 0,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "uniform_mathematical_correctness_claimed": false
+}
