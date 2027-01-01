@@ -38,10 +38,14 @@ use super::calibration_fixture::CanonicalCalibrationFixture;
 use super::generation_authority::ClassificationFixture;
 use super::generation_fixture::GenerationFixture;
 
+#[path = "objective_memory_canonical_prompt_preparation.rs"]
+mod prompt_preparation;
+
 pub(super) struct GenerationState {
     pub(super) resource: Arc<GenerationFixture>,
     pub(super) generation: OnceLock<HostedGenerationSelectionObservationV1>,
     pub(super) calibration: Mutex<Option<CanonicalCalibrationFixture>>,
+    prompt_assets: OnceLock<crate::prompt_runtime::PreparedCanonicalPromptFixture>,
     training_record: OnceLock<RunStartRecordV1>,
     training_actions: OnceLock<Vec<StableId>>,
     pub(super) classification: Mutex<Option<ClassificationFixture>>,
@@ -59,6 +63,7 @@ impl GenerationState {
             resource,
             generation: OnceLock::new(),
             calibration: Mutex::new(None),
+            prompt_assets: OnceLock::new(),
             training_record: OnceLock::new(),
             training_actions: OnceLock::new(),
             classification: Mutex::new(None),
@@ -93,6 +98,7 @@ impl GenerationState {
         super::policy(selected.require_same_selection(&read))?;
         assert!(self.generation.set(read).is_ok());
         self.prepare_historical_calibration(test).await?;
+        self.prepare_historical_prompt(test).await?;
         Ok(())
     }
 
@@ -356,6 +362,11 @@ impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
         invocation.inputs.objective_profile = objective.profile().clone();
         invocation.inputs.objective_context = objective.context().clone();
         let resource = &self.generation.resource;
+        let prompt_assets = self
+            .generation
+            .prompt_assets
+            .get()
+            .ok_or_else(|| invalid("original fixed Prompt preparation absent"))?;
         // This is the original real engine, with a separate explicit Prompt
         // compilation lifetime. It is closed before the physical Core attempt.
         let tokenizer = GenerationTokenizerArtifactV1::prepare_for_attempt(
@@ -366,7 +377,7 @@ impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
         )
         .map_err(invalid)?;
         assert_eq!(tokenizer.identity().map_err(invalid)?, resource.identity);
-        let prompt = crate::prompt_runtime::canonical_memory_prompt_fixture(
+        let prompt = prompt_assets.compile_current(
             &state.prompt_pipeline_owner(),
             objective,
             &invocation.request,
@@ -378,7 +389,9 @@ impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
                 .unwrap_or(resource.profile.maximum_context_tokens),
             &tokenizer,
         );
-        tokenizer.close().map_err(invalid)?;
+        let closed = tokenizer.close();
+        let prompt = prompt.map_err(invalid)?;
+        closed.map_err(invalid)?;
         let scope = prompt.compilation().compiled.receipt().scope_digest();
         let domain = prompt
             .compilation()

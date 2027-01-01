@@ -1515,6 +1515,10 @@ mod canonical_memory_fixture;
 #[cfg(test)]
 pub(crate) use canonical_memory_fixture::CANONICAL_PROMPT_TEXT;
 #[cfg(test)]
+pub(crate) use canonical_memory_fixture::PreparedCanonicalPromptFixture;
+#[cfg(test)]
 pub(crate) use canonical_memory_fixture::advance_canonical_prompt_fixture;
 #[cfg(test)]
 pub(crate) use canonical_memory_fixture::canonical_memory_prompt_fixture;
+#[cfg(test)]
+pub(crate) use canonical_memory_fixture::prepare_canonical_memory_prompt_fixture;

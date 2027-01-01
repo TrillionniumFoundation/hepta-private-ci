@@ -63,18 +63,35 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-#[cfg(test)]
-pub(crate) fn canonical_memory_prompt_fixture(
-    pipeline: &Arc<AgentdPromptPipelineOwner>,
-    objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
-    request: &CanonicalIntelligenceRunRequestV1,
+/// Fixed qualification assets, without a current Objective or compiled Context.
+/// Retains the original review owner; current compilation still remeasures bytes.
+pub(crate) struct PreparedCanonicalPromptFixture {
+    incarnation: std::sync::Weak<()>,
+    registry: PromptRegistryCurrentV1,
     profile: ContextModelProfileV2,
-    token_budget: u64,
+    tuple: PromptModelTupleV2,
+    realizations: Vec<PromptRealizationBindingV2>,
+    prepared_at_unix_ms: u64,
+    valid_until_unix_ms: u64,
+    _authority: FinalUseAuthority,
+    _temporary: tempfile::TempDir,
+}
+
+pub(crate) fn prepare_canonical_memory_prompt_fixture(
+    pipeline: &Arc<AgentdPromptPipelineOwner>,
+    profile: ContextModelProfileV2,
     tokenizer: &impl ExactTokenizerV2,
-) -> AgentdCurrentPromptContextV1 {
+) -> Result<PreparedCanonicalPromptFixture, AgentdPromptPipelineError> {
+    profile
+        .validate()
+        .map_err(|error| AgentdPromptPipelineError::CandidateSource(format!("{error:?}")))?;
+    if tokenizer.tokenizer_digest() != profile.tokenizer_digest {
+        return Err(AgentdPromptPipelineError::CandidateSource(
+            "fixed Prompt preparation tokenizer differs from its profile".to_owned(),
+        ));
+    }
     let temporary = tempfile::tempdir().expect("original fixture review authority");
     let authority_root = temporary.path().join("prompt-authority");
-    let objective_digest = request.snapshot.objective_digest();
     let signing_key = SigningKey::from_bytes(&[61; 32]);
     let authority = FinalUseAuthority::open_state_dir(
         &authority_root,
@@ -91,6 +108,7 @@ pub(crate) fn canonical_memory_prompt_fixture(
         .duration_since(UNIX_EPOCH)
         .unwrap_or_else(|error| panic!("clock: {error}"))
         .as_millis() as u64;
+    let valid_until_unix_ms = wall_now.checked_add(30_000).expect("bounded fixture clock");
     let tuple = PromptModelTupleV2 {
         model_id: id("model:agentd-product"),
         model_version: "2026-09-20".to_owned(),
@@ -132,7 +150,7 @@ pub(crate) fn canonical_memory_prompt_fixture(
             nonce: [62 + (index as u8) * 2; 32],
             binding: admission_binding,
             not_before_unix_ms: wall_now.saturating_sub(1_000),
-            expires_at_unix_ms: wall_now + 30_000,
+            expires_at_unix_ms: valid_until_unix_ms,
         };
         let signed_admission = SignedFinalUseGrant {
             signature: signing_key
@@ -209,7 +227,7 @@ pub(crate) fn canonical_memory_prompt_fixture(
                 nonce: [63 + (index as u8) * 2; 32],
                 binding: realization_binding,
                 not_before_unix_ms: wall_now.saturating_sub(1_000),
-                expires_at_unix_ms: wall_now + 30_000,
+                expires_at_unix_ms: valid_until_unix_ms,
             };
             let signed_realization = SignedFinalUseGrant {
                 signature: signing_key
@@ -237,9 +255,27 @@ pub(crate) fn canonical_memory_prompt_fixture(
         realizations.push(realization);
     }
 
-    // The canonical runner revalidates against SystemTime. Its fixture must
-    // enumerate, expire, exercise, and compile on that same clock.
-    let logical_now = wall_now;
+    Ok(PreparedCanonicalPromptFixture {
+        incarnation: Arc::downgrade(&pipeline.incarnation),
+        registry: pipeline.current_registry()?,
+        profile,
+        tuple,
+        realizations,
+        prepared_at_unix_ms: wall_now,
+        valid_until_unix_ms,
+        _authority: authority,
+        _temporary: temporary,
+    })
+}
+
+fn current_portfolio(
+    prepared: &PreparedCanonicalPromptFixture,
+    pipeline: &Arc<AgentdPromptPipelineOwner>,
+    objective_digest: Digest32,
+    logical_now: u64,
+) -> SelectedPromptPortfolioV1 {
+    let tuple = prepared.tuple.clone();
+    let realizations = prepared.realizations.clone();
     let candidates = pipeline
         .enumerate_candidates(PromptEnumerationRequestV1 {
             set_id: id("enumeration:agentd-product"),
@@ -264,7 +300,7 @@ pub(crate) fn canonical_memory_prompt_fixture(
             .collect::<Vec<_>>(),
         realizations
     );
-    let portfolio = SelectedPromptPortfolioV1 {
+    SelectedPromptPortfolioV1 {
         receipt: PromptPortfolioReceiptV1 {
             portfolio_id: id("portfolio:agentd-product"),
             candidate_set_digest: candidates.receipt.receipt_digest,
@@ -278,7 +314,7 @@ pub(crate) fn canonical_memory_prompt_fixture(
                 .iter()
                 .try_fold(0_u32, |total, value| total.checked_add(value.token_cost))
                 .expect("bounded complete original portfolio"),
-            valid_until_unix_ms: logical_now + 30_000,
+            valid_until_unix_ms: prepared.valid_until_unix_ms,
             receipt_digest: digest("portfolio-receipt"),
             authority: AuthorityPosture::DENY_ALL,
         },
@@ -292,36 +328,113 @@ pub(crate) fn canonical_memory_prompt_fixture(
         graph_generation_digest: digest("graph-generation"),
         selection_method: PromptSelectionMethodV1::GreedyPrerequisiteBundleV1,
         optimality: PromptOptimalityDisclosureV1::HeuristicNoCertificate,
-    };
-    let exercise_request = PromptExerciseRequestV1 {
-        decision_boundary: PromptDecisionBoundaryV1::BeforeModelOrToolDispatch,
-        current_state_digest: portfolio.state_digest,
-        generation_vector_digest: portfolio.generation_vector_digest,
-        model_tuple: tuple.clone(),
-        now_unix_ms: logical_now,
-        wait_value_q32: FixedQ32::ZERO,
-        policy_digest: digest("exercise-policy"),
-    };
+    }
+}
 
-    let compilation_request = codex_hepta_intelligence::PromptRegistryCompilationRequestV2 {
-        compilation_id: id("canonical-memory-prompt-compilation"),
-        serialization_id: id("canonical-memory-prompt-serialization"),
-        attachment_id: id("canonical-memory-prompt-attachment"),
-        registry_model_tuple: tuple,
-        context_model_profile: profile,
-        now_unix_ms: logical_now,
-        token_budget,
-        truncation_policy_digest: digest("qualification.no-truncation"),
-    };
-    objective
-        .compile_current_prompt_text_for_canonical(
+impl PreparedCanonicalPromptFixture {
+    fn require_current(
+        &self,
+        pipeline: &Arc<AgentdPromptPipelineOwner>,
+        profile: &ContextModelProfileV2,
+        tokenizer: &impl ExactTokenizerV2,
+        now_unix_ms: u64,
+    ) -> Result<(), AgentdPromptPipelineError> {
+        if self.incarnation.strong_count() == 0
+            || !std::sync::Weak::ptr_eq(&self.incarnation, &Arc::downgrade(&pipeline.incarnation))
+            || &self.profile != profile
+            || tokenizer.tokenizer_digest() != self.profile.tokenizer_digest
+            || now_unix_ms < self.prepared_at_unix_ms
+            || now_unix_ms >= self.valid_until_unix_ms
+            || pipeline.current_registry()? != self.registry
+        {
+            return Err(AgentdPromptPipelineError::CandidateSource(
+                "fixed Prompt preparation owner, profile, clock or registry changed".to_owned(),
+            ));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn compile_current(
+        &self,
+        pipeline: &Arc<AgentdPromptPipelineOwner>,
+        objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
+        request: &CanonicalIntelligenceRunRequestV1,
+        profile: ContextModelProfileV2,
+        token_budget: u64,
+        tokenizer: &impl ExactTokenizerV2,
+    ) -> Result<AgentdCurrentPromptContextV1, AgentdPromptPipelineError> {
+        let logical_now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_else(|error| panic!("clock: {error}"))
+            .as_millis() as u64;
+        self.require_current(pipeline, &profile, tokenizer, logical_now)?;
+        let portfolio = current_portfolio(
+            self,
+            pipeline,
+            request.snapshot.objective_digest(),
+            logical_now,
+        );
+        let tuple = self.tuple.clone();
+        let exercise_request = PromptExerciseRequestV1 {
+            decision_boundary: PromptDecisionBoundaryV1::BeforeModelOrToolDispatch,
+            current_state_digest: portfolio.state_digest,
+            generation_vector_digest: portfolio.generation_vector_digest,
+            model_tuple: tuple.clone(),
+            now_unix_ms: logical_now,
+            wait_value_q32: FixedQ32::ZERO,
+            policy_digest: digest("exercise-policy"),
+        };
+
+        let compilation_request = codex_hepta_intelligence::PromptRegistryCompilationRequestV2 {
+            compilation_id: id("canonical-memory-prompt-compilation"),
+            serialization_id: id("canonical-memory-prompt-serialization"),
+            attachment_id: id("canonical-memory-prompt-attachment"),
+            registry_model_tuple: tuple,
+            context_model_profile: profile,
+            now_unix_ms: logical_now,
+            token_budget,
+            truncation_policy_digest: digest("qualification.no-truncation"),
+        };
+        let compiled = objective.compile_current_prompt_text_for_canonical(
             request,
             &portfolio,
             &exercise_request,
             compilation_request,
+            tokenizer,
+        )?;
+        let after = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_else(|error| panic!("clock: {error}"))
+            .as_millis() as u64;
+        self.require_current(pipeline, &self.profile, tokenizer, after)?;
+        Ok(compiled)
+    }
+}
+
+#[cfg(test)]
+pub(crate) fn canonical_memory_prompt_fixture(
+    pipeline: &Arc<AgentdPromptPipelineOwner>,
+    objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
+    request: &CanonicalIntelligenceRunRequestV1,
+    profile: ContextModelProfileV2,
+    token_budget: u64,
+    tokenizer: &impl ExactTokenizerV2,
+) -> AgentdCurrentPromptContextV1 {
+    let prepared = prepare_canonical_memory_prompt_fixture(pipeline, profile.clone(), tokenizer)
+        .expect("original fixed Prompt qualification");
+    prepared
+        .compile_current(
+            pipeline,
+            objective,
+            request,
+            profile,
+            token_budget,
             tokenizer,
         )
         .expect(
             "actual original signed publication and Prompt writer compile explicit text profile",
         )
 }
+
+#[path = "prompt_runtime_memory_preparation_tests.rs"]
+mod preparation_tests;
