@@ -25,7 +25,7 @@ class MatrixTests(unittest.TestCase):
         self.repo = self.root / "repo"
         self.repo.mkdir()
         self.data = {"lock": {"revision": "a" * 40}, "domain_abi_modules": [],
-                     "platform_components": [], "platform_count": 0, "link_owners": [],
+                     "platform_components": [], "platform_count": 0, "link_owners": [], "python_owners": [],
                      "owners": [{"package": "codex-utils-string", "modules": ["unified_diff"]}]}
         for relative in ("hia/toolchain.json", "hia/joint_module_roles.json", "hia/validate.py",
                          "hia/validation_matrix.py", "hia/consumer_manifest.py",

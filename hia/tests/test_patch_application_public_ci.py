@@ -259,7 +259,7 @@ class PublicScopeTests(unittest.TestCase):
     def test_actual_caller_parser_and_critical_dependencies_are_connected(self):
         with tempfile.TemporaryDirectory(prefix="application-public-routing-") as temporary:
             root = Path(temporary)
-            data = {"lock": {"revision": "a" * 40, "modules": ["patch_application"]}, "owners": [], "link_owners": [],
+            data = {"lock": {"revision": "a" * 40, "modules": ["patch_application"]}, "owners": [], "link_owners": [], "python_owners": [],
                     "domain_abi_modules": ["patch_application"], "platform_count": 0, "platform_components": []}
             real_stage = validate.Run.stage
             for failure in (None, "dispatch-original", "native-build", "policy-admission", application.ABI_STAGE, "reused-target"):

@@ -84,7 +84,7 @@ class ApplicationAbiTests(unittest.TestCase):
             application.admit_abi(self.repo, self.native, self.path)
 
     def test_validator_command_uses_the_original_raw_parser(self):
-        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [], "python_owners": [],
                 "domain_abi_modules": ["patch_application"], "platform_count": 0, "platform_components": []}
         captured = []
         def stage(run, name, command=None, **options):
