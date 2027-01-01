@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.full-matrix-runtime.contract.SOURCE_ONLY.v1",
+  "status": "SOURCE_ONLY_UNRUN",
+  "source": {
+    "blob": "d64172e8bf75b708d04190825efc4e7a7d57cbc2",
+    "bytes": 21269,
+    "sha256": "c5ffdc2a4b23cab31b500fa166c708c531d950c1eaf3286adfdeb6874e566c3f",
+    "lines": 404
+  },
+  "dependency": {
+    "filename": "joint_moment_state.py",
+    "bytes": 11423,
+    "sha256": "1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db",
+    "unchanged": true
+  },
+  "imports_reused": [
+    "Work",
+    "Evaluation",
+    "DifferenceBound",
+    "MAX_DIMENSION",
+    "MAX_ATOMS",
+    "MAX_TOTAL_COUNT"
+  ],
+  "new_types": {
+    "FullAtom": [
+      "count",
+      "exposure",
+      "fee"
+    ],
+    "FullMoments": [
+      "component_gamma",
+      "total_gamma",
+      "fee_max",
+      "m",
+      "A_upper",
+      "b",
+      "c0",
+      "d0"
+    ]
+  },
+  "functions": [
+    "reduce_atoms(atoms,component_gamma,total_gamma,fee_max,journal)",
+    "evaluate(moments,values,journal)",
+    "difference_bound(left,right,value_box,beta,journal)"
+  ],
+  "caps": {
+    "dimension": 8,
+    "atoms": 64,
+    "total_count": 1000000,
+    "Fraction_bits": 256,
+    "checked_operations_per_call": 8192,
+    "component_total_fee_support": "[0,4]",
+    "continuation": "[-4,4]",
+    "beta": "[0,4]"
+  },
+  "normal_operation_bounds": {
+    "validate_d8": 146,
+    "reduce_N64_d8": 7634,
+    "evaluate_d8": 320,
+    "difference_d8": 464,
+    "scope": "Work.op counts only; no guarantee of bitwidth acceptance or elapsed time"
+  },
+  "failure_evidence": {
+    "input_index_before_fallible": true,
+    "accepted_witness_live": true,
+    "accumulator_live_before_first_operation": true,
+    "current_new_value_cleared_before_attempt": true,
+    "prepared_result_before_return": true,
+    "outer_entered_returned_still_required": true,
+    "durable_prefix_requires_separate_owner": true
+  },
+  "direct_moment_semantics": "necessary support validation and conditional arithmetic only; neither PSD nor complete realizability nor physical admission inferred",
+  "zero_count_atoms_validated": true,
+  "off_diagonal_multiplier": 2,
+  "negative_variance": "REFUSE; never clamp",
+  "original_candidates_modified": false,
+  "prior_fullA_math_schema_modified": false,
+  "actual": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "AST_calls": 0,
+    "H_calls": 0,
+    "provider_calls": 0,
+    "model_calls": 0,
+    "ordinary_Git_refs_changed": false
+  }
+}
