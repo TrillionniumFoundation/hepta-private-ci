@@ -1,0 +1,1464 @@
+{
+  "schema": "pft.indexed12-saved-cost-summary.v1",
+  "basis": {
+    "original_metadata_aggregation_file": "SAVED_COST_DECOMPOSITION_V1.json",
+    "bytes": 27567,
+    "sha256": "1a8a38f90401d8689821c9ede18bb23daf8a9bbdf5069694078ca4817784fd59",
+    "local_read_completed_before_environment_offline": true,
+    "original_aggregation_now_not_replaced": true
+  },
+  "native": {
+    "count": 88,
+    "wall_ns_sum": 15246473263,
+    "wall_ns_min": 116723894,
+    "wall_ns_max": 284353658,
+    "ctypes_ns_sum": 2654778,
+    "ctypes_ns_min": 26249,
+    "ctypes_ns_max": 59040,
+    "individual_wait4_CPU_RSS": null,
+    "raw_original_streams": null
+  },
+  "groups": {
+    "field": {
+      "count": 88,
+      "input_prepare_seconds": 0.022789551000187203,
+      "model_forward_seconds": 32.750007005000384,
+      "forward_seconds": 48.88771931899976,
+      "worker_wall_seconds": 50.372549667000044,
+      "worker_cpu_seconds": 20.980111928
+    },
+    "parent_counterfactual": {
+      "count": 64,
+      "input_prepare_seconds": 0.01696779600024456,
+      "model_forward_seconds": 6.383871473999989,
+      "forward_seconds": 17.897541640000384,
+      "worker_wall_seconds": 18.717419262000135,
+      "worker_cpu_seconds": 11.53663055800001
+    }
+  },
+  "last_probe_engine_cumulative": {
+    "gate_attempted": 88,
+    "gate_returned": 88,
+    "logical_row_copy_bytes": 233472,
+    "restore_field_attempted": 11552,
+    "restore_field_returned": 11552,
+    "restore_logical_bytes": 8553168896,
+    "row_copy_attempted": 152,
+    "row_copy_returned": 152,
+    "state_fields_hashed": 34732,
+    "state_observation_attempted": 457,
+    "state_observation_validated": 457,
+    "state_raw_bytes_hashed": 25715777536
+  },
+  "native_runner_identities": [
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 1,
+      "query": {
+        "bytes": 512,
+        "sha256": "9b3bff096b92827bf2b8cd64e56aec50d525dca1c3b6312ce03e68e514f5583a"
+      },
+      "route": 1,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "c82717b7939d29ced53f6893dc7e6a2fa22128308f75f8fc1e850d4bb2ab0573"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 2,
+      "query": {
+        "bytes": 512,
+        "sha256": "e304d7478fda3ae16edb63938c970ca987a9c76c04a787540399f4c0c041b223"
+      },
+      "route": 2,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "d45dff1deb9dcbab6c74c8d50645cb7f781283f62345fe3f63fba9d66ce2ccfe"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 3,
+      "query": {
+        "bytes": 512,
+        "sha256": "55851ca5908aaf0db6e7c39dc76c6c9b0f9fbb852c0157d083e8a24e5a5f4a54"
+      },
+      "route": 3,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "33dffabfb4bbf3210a3f77f30eec70fbbd479a15fc23972f102a2ba9f47831d7"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 4,
+      "query": {
+        "bytes": 512,
+        "sha256": "0e09ac73cf38436b99666ead0ece9d53dcfa07a8bc60ada47302db4d9749e780"
+      },
+      "route": 4,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "b5247379288bb7eb3da9589403953f64a3b49257891843f1051c26e1a43a15a1"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 5,
+      "query": {
+        "bytes": 512,
+        "sha256": "3b87fb91ec616c87891771976711357fcdf20761580e7891600213e5f223f5eb"
+      },
+      "route": 5,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "6654447e88813755abbcb59c22a76d88b53dd514738295ab9abfdaea6b6e85b1"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 6,
+      "query": {
+        "bytes": 512,
+        "sha256": "22017773d64de39ca56f9e91263c1394da91e2ecfcb251b2fc2aa97eda5d7bc0"
+      },
+      "route": 6,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "8c32bf029efba1db6441ac2a535a4bf258bc82678af859bb1d9907c5993a9519"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 7,
+      "query": {
+        "bytes": 512,
+        "sha256": "c347efeb47bed64f025593fddc1c2ba8efd408e6fcc99cb26ab510abd32f8792"
+      },
+      "route": 7,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "d60c576d7a195013b9b868691aa79c88ccbcf085887c731f394abe1dddb060a9"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 8,
+      "query": {
+        "bytes": 512,
+        "sha256": "53c7adf78a96fd1ccb60de843eebaf50b367388c614ae484224f0823c90143c8"
+      },
+      "route": 8,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "73150c5ba584657a4f15f8743d2db4b5181f5fff222ba32a5ff77a381c6c56dd"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 9,
+      "query": {
+        "bytes": 512,
+        "sha256": "6b2eb09063cd4381fd5f91a7d9bfd1ed769f61a00144fd4692ef74480e4a14a0"
+      },
+      "route": 9,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "2a7a291d288f8d938a3f4641f3f130d094148a93450bd6cfeb41d52dcf45838b"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 10,
+      "query": {
+        "bytes": 512,
+        "sha256": "e82e4aee4b13ce941883fc44cd8c0a2321057cd9ff95d090d1bb03120e31bab8"
+      },
+      "route": 10,
+      "runner_json": {
+        "bytes": 1335,
+        "sha256": "04e95fb5883a13cf7d0807422c2e56a501553fcb0c3882efe8a0a6e0e8b4c5e2"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 11,
+      "query": {
+        "bytes": 512,
+        "sha256": "e069204e8d274f8473e901a8ddf2422be86678b1124938427d3858b7054b775e"
+      },
+      "route": 11,
+      "runner_json": {
+        "bytes": 1335,
+        "sha256": "8b7006e4e97417de51259a26f85f78c6504fb02c77835b123942096ae46542c5"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 12,
+      "query": {
+        "bytes": 512,
+        "sha256": "08574a9ab580cd8918219412232348fa18f4ee02cbb3f9fd5d389e77a60cae4a"
+      },
+      "route": 12,
+      "runner_json": {
+        "bytes": 1335,
+        "sha256": "bf5412d37aaf466cff2cc12337442e33ca7b7d54ccdb9cbdbea4676e244fd241"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 13,
+      "query": {
+        "bytes": 512,
+        "sha256": "bd9030c3e72341b89d0c13c3723e4d54804be136b1a18b55320de0a874af70c1"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "199fc9fa64308e5e1c640972475a555e0176c96073f70889dc44a49c2feea81e"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 14,
+      "query": {
+        "bytes": 512,
+        "sha256": "ebe975c2d73049870834e5492303b251ee9654d4304d12e81f74c8f800414a90"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "769908b6995819e3322507dfbdea3f1ec68ea652f3d3e38f7bb2c05c0aba39f3"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 15,
+      "query": {
+        "bytes": 512,
+        "sha256": "ec28772f91f60c43fe03ea952dfb70b967eaf2e32c82dd0813c564a2f171454b"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "bc7a1bcf2bc9078f6a5e6ebfaedc29857e62e83cab16da6010c960312b9e52e1"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 16,
+      "query": {
+        "bytes": 512,
+        "sha256": "438875c0191a530ad4005d539244f0828b4be636c2d69a9318fdd99b553aabe9"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "4067a7520178a1ef3ff460d5b19f4055902995b8203282c60a84d80c79c3804c"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 17,
+      "query": {
+        "bytes": 512,
+        "sha256": "130a6482b803a468f30fb50ad5657f0c30a0c9ae740ce316e3acab16e7785858"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "e26f52f22322b3802875a543d23df5c83140044ead6c13eed90c98d06d9e0981"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 18,
+      "query": {
+        "bytes": 512,
+        "sha256": "1a7704f066e39e25bc7983a12858827f8c9bf48cba1fd3b127cb87fa4e2e42ee"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "5fb92b44bb7d6be42b92b1195561c2a37e50d6856cab70a9e7605d01813cad34"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 19,
+      "query": {
+        "bytes": 512,
+        "sha256": "462dab4cc090bceee291a026c48ce4bf7a8844c8939ff2a176f9bfb3b792a29d"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "48f42356d55e278f0a7304d67512cd3cbf78653863a03457cfb3aac3b9da1cbc"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 20,
+      "query": {
+        "bytes": 512,
+        "sha256": "547efec4fbeee3dc71c136e17e586204be955df6989eeac736118054d77e2d45"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "1bdb59cc0ca2f7bbd418308b3f78c7357fcf68849774f0e7c2f81513367c1205"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 21,
+      "query": {
+        "bytes": 512,
+        "sha256": "d79e26e5f0ae849c949a11cfde9f411a34abdf7193768500f65ed6e99966008e"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "7cbfac97f15c806628ae8dd576e12a523b5e3ec21910caf6efd05753142b942f"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 22,
+      "query": {
+        "bytes": 512,
+        "sha256": "8d8fecc048703387ca56150f6f9afb0b4552d680a13526cfa7757f3a5aecb4a4"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "b9f86f34287b54ef0d16e346f8fb2ee8cffd94bf64e5faa3428515b9d92bfb9f"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 23,
+      "query": {
+        "bytes": 512,
+        "sha256": "d3401a2ec20108fcb348a59a305d485ed0278e82766ccf0143b23b792817e721"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "d94d3883a2508376ac46059b466964f4160b3df703e8b11884a4cfc807a27f1a"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 24,
+      "query": {
+        "bytes": 512,
+        "sha256": "4d127340896479461aa2df3d4109ed962c52d6c2065e155c564ecabaf65fdbce"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "5a10dbd416cedca17c5960fbc67d4581bde05eb1b4592774a2cdc78cab7b157d"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 25,
+      "query": {
+        "bytes": 512,
+        "sha256": "07da218ef32dd83384ed996dd7556b37cfcbd9203d460ffc78f05211f2ccb642"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "8696c0c7196676a0deff8ae96a0e0931c70792580bcd1c8bad5ac7471674cb45"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 26,
+      "query": {
+        "bytes": 512,
+        "sha256": "8246ee660bbb280bdebe4f47944103f1cd9bee2e1e965032a1e739f69d9f26ff"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "cff102d5c3fd35b16d748f67a8e4c35cd064bb0e49c8e633a214bdb6ca4a76e0"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 27,
+      "query": {
+        "bytes": 512,
+        "sha256": "52424ed98a0e70e16bc88e59dc1b7f3b8e4a929e8beb1ebff28bd0695d6323dd"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "9a25f7f256fa6ada4115d229b80dcaae275bcb6e62b7c992b32261f9ec71a409"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 28,
+      "query": {
+        "bytes": 512,
+        "sha256": "13155aa8f6549f1f43f029df297553c5774907ae8810d43a1ec5e23225684416"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "98bc33e4ba62850bf002cd24a396cd133736aeff0542e36243da2f12b3f7dba6"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 29,
+      "query": {
+        "bytes": 512,
+        "sha256": "1e1a90fb91992fb3bfc1f3ee4f6547f91ff58e8026319dfc153d84b3c87287a7"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "e34b2a2d23c658e68a82b0200e2632107698826db3b1b380daa3c946cf60ba06"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 30,
+      "query": {
+        "bytes": 512,
+        "sha256": "cfce2542efe31bc708d32d5d8995cfade8774ee896ab249f3ee7453b0d21b0ca"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "d9fcdf1098192b30585b02ac3e1eb5cbeadbb22101b5552769589cddae574a1c"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 31,
+      "query": {
+        "bytes": 512,
+        "sha256": "86b2e2bd08bd72ec2ca2537b851b48eef5e4cbb988b90bc656cd1250befb865d"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "004e086b7173f4633e532719b5eff96832abd67f23073a2121acefeb4d480682"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 32,
+      "query": {
+        "bytes": 512,
+        "sha256": "229669d63272b7f0c1b7eb6c282d894595aabb6a95fdbd8e36a4cf1f8aa0eb4c"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "359cea9a35d7ce2e53ca785ee0a80decc0c37d9b730374bffeb10b91e37dac74"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 33,
+      "query": {
+        "bytes": 512,
+        "sha256": "c8254d1ad7471912265eedd673f0e4ddc4058a27ca937f7025c7e7faf74f321f"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "dd8c34bc552a9e74f24930e4f49bf7431d69c48beb8d3a904308d57bb34d5959"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 34,
+      "query": {
+        "bytes": 512,
+        "sha256": "e963d8225d419fa2e894b50bf951f0402877a789926a222b89443962518c44bc"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "5468d606346ceeacf817ffa0041ebf6dee0ae7b6e782c021ba03fead4d5e649d"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 35,
+      "query": {
+        "bytes": 512,
+        "sha256": "395174d20cb48bea3777d0ebaa32a7f836f8f68b0180aa3962ff4b03bdcb7b2f"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "4a29b80252924e17e2c509e899e92c7bd8c3c1ba83254ad785b25db3c10597a2"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 36,
+      "query": {
+        "bytes": 512,
+        "sha256": "be61f4a787533207114211ba72c97b8ee8beae2f8ce4782374c52b3a22b7affa"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "27afb7e6640bc945084d1c78a678300d530ec7f9104d5cc818829f7fd8ad71cc"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 37,
+      "query": {
+        "bytes": 512,
+        "sha256": "62c042a51dc223f4cd67a4ff0925894b34cc98ceb64ca907a020a5b748cb3a0a"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "99a0758a86878b4225cbab5aeb161614603f61f3b2b593b128cd9701abdf7875"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 38,
+      "query": {
+        "bytes": 512,
+        "sha256": "39c07048e40e2f39032801d382a2a5bc375179d2727247100ce89bd45090c347"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "a57e6f0094a4448f9facb68d1567c910dbd8cf2ad4781f83caea3bdd43a41d44"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 39,
+      "query": {
+        "bytes": 512,
+        "sha256": "d10404a881bdabf70cbf454aca7ba9b0a9d04f7a0914def9c34c9580325cfb59"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "4254e8850f0491fe25f35005575c4f8d7b95f158d68334bce14251b6209722c7"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 40,
+      "query": {
+        "bytes": 512,
+        "sha256": "92b878bae6535042151e04d1a51818203dcf5597cc04a7c1d951a297624278ae"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "7b1a1af5ca9f359a8ab1a70bf12a352cd2bf2dba9c399877c9b8708b12471324"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 41,
+      "query": {
+        "bytes": 512,
+        "sha256": "8e2d9786863291eee76efc6ded5f0c8913d3322642968b1137bbbfa3f3fa236b"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "ef60e37b7c5ce4594da8d500ce4a5b437bca17a95cae8b3c1b974c6ddf1a92aa"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 42,
+      "query": {
+        "bytes": 512,
+        "sha256": "887550b32c4da9bca4b789f36b52853afc6b945832a5d8c9bac6b215587c0415"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "51c8efda74862d74262b50d4d4a4a7cf594d263df684ccdef39089b1040a0295"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 43,
+      "query": {
+        "bytes": 512,
+        "sha256": "86405a1d9c6040f968e19703d847061f440a67d69ba6d15b40f327b8cf12a168"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "0e1cd25aa028f9ffa2182a3831e6d3f04e46ad7686386e3e6a37c6cdb111d32c"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 44,
+      "query": {
+        "bytes": 512,
+        "sha256": "0ac0ef589b28a200fcecabfe4b02bb386364f4005d94ad128ed20330e7e6d53d"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "cb95aac0b6355cb9f5e83888882bff1420308bbb870581cb5c3ac4b15b43f8a2"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 45,
+      "query": {
+        "bytes": 512,
+        "sha256": "5b4d22c9ff3fee9618abc39ddb59b0a658f7be6a6320b9930f5b720a82d1f45f"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "fb1d3a8455c89a00bbd2f7574e2dfe6382b5bf1294dcc0fa9cb9f3fe53d719d1"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 46,
+      "query": {
+        "bytes": 512,
+        "sha256": "2329f493eebb57294c1162d2c5bb9437651cd1e6c1898c8ed64bc636c6e52081"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "460289fbdbb332d297e42cdd99a65dcd39f223b03a5c0bdb7d9b35a3a5fb01c4"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 47,
+      "query": {
+        "bytes": 512,
+        "sha256": "fda78581e859a52f1fe9e80f79cc8378e8d597cec5d834abd50a2bc7ca798a52"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "fd65351aa45b01996237dbcd3ccf7e9bfd727d9ed8a5a3d42ef4ad1f89f47e98"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 48,
+      "query": {
+        "bytes": 512,
+        "sha256": "953dd0e8db4f0f8a5527e6a51cf3ba97c1de73433e65ed14459e6321b1cd722d"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "87af3c8caa4333d3c7e576c310e5b985b2e16fe8f092f533e39354f32e18f9d1"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 49,
+      "query": {
+        "bytes": 512,
+        "sha256": "cfe05db039b58c238944be546c545a0a46419821541addb35916a97e27faf35b"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "2f92c59f99c584890202b0118ee9aed70cbd0316e79c7814a2c1298c2d476453"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 50,
+      "query": {
+        "bytes": 512,
+        "sha256": "49d81af59ed1bd8a981a3c90900430fb0385706a7d9c51438392a302ee265ccf"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "f5b539685aa060cdf612cbb88614ca1fdb3f308b725c0059a85a01ae5aca0e21"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 51,
+      "query": {
+        "bytes": 512,
+        "sha256": "4a92577c23c22f7e1ad96b2cde4e06504eb43f9dd4f08b675aa3cad0920d9ca6"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "3413a6247dc0d288d144274e234adbd859f94a69b0d60e37aa94417108315b59"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 52,
+      "query": {
+        "bytes": 512,
+        "sha256": "31da49a3a7d8b2c4f4e3bbdbb25391b1c644f137d5d74bb17c12fe5fba743434"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "dbea5f9906b9e10da4dbacb310509df6f61ff721b06b1396453559fd63703ad8"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 53,
+      "query": {
+        "bytes": 512,
+        "sha256": "4ef1be40d8f59d039c94c046c399703704d1282595a54ab94aa71467e0064b78"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "5c1ccfb5134527cb304365ae375d830fab4a3635181a1b93cca495a94fab1c9b"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 54,
+      "query": {
+        "bytes": 512,
+        "sha256": "a28551748dc69c8f837b45320ed5e53324e8a40468cd886fc66d71b3990dcc52"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "3b582135e2d6e3f97c9cdd30286281ccbccc4aa568fb44741eb69b0ff9caaee8"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 55,
+      "query": {
+        "bytes": 512,
+        "sha256": "c8dcca8d102813f407a422234e9d552284c27005bc0f005306d08aba24a18b06"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "a9a18421886b59ca9b71a80b21a7f74f9675a27e25203f6dc9e3ca11ca56e07f"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 56,
+      "query": {
+        "bytes": 512,
+        "sha256": "07e3dc97a33c3cf27acb628780d92bd352bf692295abd0775cdee61f83d7e947"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "0a065b17cffda2f63d45181964be6c7671cf126b398f1b9b490359907c5ecf3a"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 57,
+      "query": {
+        "bytes": 512,
+        "sha256": "11cd888f6b024495fc849bc3c3b190354efd2860caf30499ef9ce3d818a76f81"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "fa408575e71301f9ba3099b89cbbc83fcfd5d5891421f855d4746ba01e9b7b96"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 58,
+      "query": {
+        "bytes": 512,
+        "sha256": "358317d40194b51391a78ae04c2563ea66feff5b59f21a05188ca6e70bb40972"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "b104601b5e507de4fcab8d058f282e9a714539f2480fdf194e278387cc5408a8"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 59,
+      "query": {
+        "bytes": 512,
+        "sha256": "0df7fcb6ddd7f777dfec695c1620c1ada7d14d77be848bc7a3453cd44267d080"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "b6dd28112e0ada9bd934e5ea1d4181e7dc85c502b6cee13c7d10f6c70a14307b"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 60,
+      "query": {
+        "bytes": 512,
+        "sha256": "d7f63bc92a649cb5eebcc5acdaeec390379307f9e834e85705b3e9c8e3ab9c8d"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "f2e340b4aa047b26684f660ee21fad5103d475ded8acc03c90cecd12fce8d7f3"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 61,
+      "query": {
+        "bytes": 512,
+        "sha256": "b1ca5b7370187778acda67c4316a00270169b0b51e5c61d6d29a4e0ea5827478"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "f49689046558381edafa52396f91d813abd80e6bbc7c74f12508caa153cfaf88"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 62,
+      "query": {
+        "bytes": 512,
+        "sha256": "3b3a95970c8cac7917835af70500877bff34db3a64e6db7f1f13c14835353bb3"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "621db9996fe2092cb0bb407bb00a853c78c64cca236267d24c54f1aaa22d334e"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 63,
+      "query": {
+        "bytes": 512,
+        "sha256": "eb7903b6b18c859a4e206ceaaf2536ba3297818ee89676a9a16baa492bd34420"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "1dc918a400fcb3a6204bbd63050455c8a0240887ef145e4670b5ce008e01f0e5"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 64,
+      "query": {
+        "bytes": 512,
+        "sha256": "67d0d2bed48ae0f302529d5e4105bf7b6e483389c9234935b3521279d370ddb2"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "98610a1e5b634840e2a9cc9cc593b1ba74c4fe7d436b7ba4d066dc229b31facf"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 65,
+      "query": {
+        "bytes": 512,
+        "sha256": "475799b5d0032a1501216ada71b002da212bc75b3439132dacdd9732c81d28ff"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "65f492a1b925b453032d5768a952e8268cbc7a3770ddd2c8b51a074260c65a76"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 66,
+      "query": {
+        "bytes": 512,
+        "sha256": "8ca86566009f2038de16d18a03ee694e18f8e1c8c9e34270254d56fee37924a4"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "4cd1e0ff959e80fe2a31b21e970c4409ea95c52824dbce7b9a6e9b368b2608a2"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 67,
+      "query": {
+        "bytes": 512,
+        "sha256": "dadb0cb70ccf56d05c606a8a78bcad169aafb0a8a34f8f2ba603768bbf68ec5b"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "f2ec7b8d15f96d5c7e41c192fcddd18152bc56713418581cf78c19dbfe4e20d0"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 68,
+      "query": {
+        "bytes": 512,
+        "sha256": "ff8a07d4b306f012e6649ac2c5e24ad79bef8d350272943ed658ca1f7818f194"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "cc84b229b64674582baf762bf206034d21c28870ace4aa99a17be37913e9625d"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 69,
+      "query": {
+        "bytes": 512,
+        "sha256": "46742b7e193013c1f3af32551c6265ba2db35b3cc12a12c41dc40fa8e649e7c0"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "ae4e3b60aa95efcef584d120d24ff7c3f615030c6a4c8ac69595072b1292055f"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 70,
+      "query": {
+        "bytes": 512,
+        "sha256": "44eb842b320decd39f0dc37a41498126fd462f3f5afe80ed6e76f11ec5d1d25f"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "b2373d4a92a983c615295393481df15b9ae9ffd72019e34eca02c020823edc3f"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 71,
+      "query": {
+        "bytes": 512,
+        "sha256": "7e1663409a8e13f33a4831e707de36cd2798d6d860a867748e3150fa54270d07"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "11aa7235917770721b7780f067f918e0bf5d6acbaa7789de407fe984434a0fd9"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 72,
+      "query": {
+        "bytes": 512,
+        "sha256": "aa8f27c01d3268e2f6d8ffc553bcdc31a74ff4a43f7a634b8bb170ee3dc69e69"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "8d84bed9088df951dc0389a71df41f184fb07dc8e33137aad7c4e7a8d56a8e42"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 73,
+      "query": {
+        "bytes": 512,
+        "sha256": "62b8e2c52943ed9309607471ae98ec23d5b8eb24b78b99fa70fe5cf59ff2ed4a"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "d83b3c1b67e67e07f3e7e5102d4bbd2c7e57cd3c7d1d4e2374fff132bd516d93"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 74,
+      "query": {
+        "bytes": 512,
+        "sha256": "a5663e1c96de2933ea533fa8bc4f388580f88f366d49c39f02a22bf88528d5fa"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "79a2aaa8fc0de1e9d3d51eea4299269f3feaf271cc89e7b24071f45a11dd43fb"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 75,
+      "query": {
+        "bytes": 512,
+        "sha256": "f4ca974816a51c4e2c749119f986473ca73f9d1c00da8e33ddf854ff79e5d1eb"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "715b87b1359b08a9067c894d43847b1423705637674af1986bece9be6b67a038"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 76,
+      "query": {
+        "bytes": 512,
+        "sha256": "c3da4d90232dbe58c72a373ace4b3b931504d783e54b13b3872574cd2cb9d913"
+      },
+      "route": 0,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "81c6fea2c816c9f5fe8127361c045086466ed761d39d6629c76ecacc9da0e13d"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 77,
+      "query": {
+        "bytes": 512,
+        "sha256": "9b3bff096b92827bf2b8cd64e56aec50d525dca1c3b6312ce03e68e514f5583a"
+      },
+      "route": 1,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "b772d8959fd8ed1db56476a15f8f0595892f5d835027f30da15a3a0f9555eb4d"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 78,
+      "query": {
+        "bytes": 512,
+        "sha256": "e304d7478fda3ae16edb63938c970ca987a9c76c04a787540399f4c0c041b223"
+      },
+      "route": 2,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "c6c3172a7be7d2152e55e84646ab4499a8f810be79643f73b98872d30429025e"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 79,
+      "query": {
+        "bytes": 512,
+        "sha256": "55851ca5908aaf0db6e7c39dc76c6c9b0f9fbb852c0157d083e8a24e5a5f4a54"
+      },
+      "route": 3,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "c76a760eaf273385853c4179919d529dc7954ebf8d2da2395ea4432b908d79fd"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 80,
+      "query": {
+        "bytes": 512,
+        "sha256": "0e09ac73cf38436b99666ead0ece9d53dcfa07a8bc60ada47302db4d9749e780"
+      },
+      "route": 4,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "c19f52d772a47ce59a6f85962ede2554a08f27de5de46cf907ceade54ac3f007"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 81,
+      "query": {
+        "bytes": 512,
+        "sha256": "3b87fb91ec616c87891771976711357fcdf20761580e7891600213e5f223f5eb"
+      },
+      "route": 5,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "4bc9762fab81a3e9bb5b856f0a69b6784aaae4247c047d6c76c70cdc3b0ff84c"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 82,
+      "query": {
+        "bytes": 512,
+        "sha256": "22017773d64de39ca56f9e91263c1394da91e2ecfcb251b2fc2aa97eda5d7bc0"
+      },
+      "route": 6,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "ba9261faa764c8db73f590e552edefccbe562b10c56e7a260f712ed08460875b"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 83,
+      "query": {
+        "bytes": 512,
+        "sha256": "c347efeb47bed64f025593fddc1c2ba8efd408e6fcc99cb26ab510abd32f8792"
+      },
+      "route": 7,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "ba37e3f787b0ffb094902147a66f367f8e38a466cde7cc4b57751ecec05191e9"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 84,
+      "query": {
+        "bytes": 512,
+        "sha256": "53c7adf78a96fd1ccb60de843eebaf50b367388c614ae484224f0823c90143c8"
+      },
+      "route": 8,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "31cd9b70648494caf1b8407e913bd72907116fcc9783c554a907d283300435be"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 85,
+      "query": {
+        "bytes": 512,
+        "sha256": "6b2eb09063cd4381fd5f91a7d9bfd1ed769f61a00144fd4692ef74480e4a14a0"
+      },
+      "route": 9,
+      "runner_json": {
+        "bytes": 1334,
+        "sha256": "883760a63999ffb01bebf92d038e4fc640222ec637bb4d3f1b4404bcfa8a3e3c"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 86,
+      "query": {
+        "bytes": 512,
+        "sha256": "e82e4aee4b13ce941883fc44cd8c0a2321057cd9ff95d090d1bb03120e31bab8"
+      },
+      "route": 10,
+      "runner_json": {
+        "bytes": 1335,
+        "sha256": "834e1c15ededaa805c1e1383e46616527fcbd8bfe6387184b89b6d664872a094"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 87,
+      "query": {
+        "bytes": 512,
+        "sha256": "e069204e8d274f8473e901a8ddf2422be86678b1124938427d3858b7054b775e"
+      },
+      "route": 11,
+      "runner_json": {
+        "bytes": 1335,
+        "sha256": "4ad3337bcd7a712fb97d7e23f0da612bc2a6b40ba8e22ac6029b77602b39b197"
+      }
+    },
+    {
+      "body": {
+        "bytes": 6272,
+        "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+      },
+      "ordinal": 88,
+      "query": {
+        "bytes": 512,
+        "sha256": "08574a9ab580cd8918219412232348fa18f4ee02cbb3f9fd5d389e77a60cae4a"
+      },
+      "route": 12,
+      "runner_json": {
+        "bytes": 1335,
+        "sha256": "50dbe17402870a5c9b63ba5fdc2362ac9cd5943f9c1afa4cf113cf7427cacd02"
+      }
+    }
+  ],
+  "interpretation": "Saved metadata only. Nested clocks are not disjoint totals. No new ELF/model calls or measured optimization. The wall-minus-ctypes difference is not isolated process-start cost."
+}

@@ -1,0 +1,193 @@
+{
+  "schema": "pft.native-saved88-comparison-protocol.v1",
+  "status": "SOURCE_ONLY",
+  "namespace": "pft971240-native-saved88-spawn-batch-runtime314-v1",
+  "root_admission_required": true,
+  "dispatch_authorized": false,
+  "source_actual": {
+    "run_id": 53173533283,
+    "commit": "21ecb6eff887aa0091902bf52ab273bdabc69cf6",
+    "public_actual_commit": "533fa7f9b502dca831bdbe88ff2e2ae2c8a38204",
+    "model_artifact_id": 18415820607
+  },
+  "question": "On the same fixed saved 88 query/body pairs and sealed ELF, compare 88 one-case run_native_batch calls with one 88-case run_native_batch call. This is only a routing microbenchmark.",
+  "unchanged": {
+    "cases": 88,
+    "query_order_and_duplicates": true,
+    "query_f32_bytes": true,
+    "body_bytes": true,
+    "ELF_bytes": true,
+    "generation": "2",
+    "entry": "q16_cell_index_bounded_v2",
+    "warmup": 0,
+    "repetitions": 1,
+    "capture_buffers": false
+  },
+  "arms": [
+    {
+      "name": "single88",
+      "helper_children": 88,
+      "cases_per_helper": 1,
+      "native_calls": 88,
+      "helper_timeout_ms_each": 1000,
+      "helper_cpu_hard_seconds_each": 1
+    },
+    {
+      "name": "batch88",
+      "helper_children": 1,
+      "cases_per_helper": 88,
+      "native_calls": 88,
+      "helper_timeout_ms": 88000,
+      "helper_cpu_hard_seconds": 88
+    }
+  ],
+  "totals": {
+    "arm_children": 2,
+    "helper_children_max": 89,
+    "native_routes_max": 176,
+    "new_VM": 0,
+    "new_builds": 0,
+    "new_model": 0,
+    "new_RNE": 0,
+    "adoptions": 0,
+    "automatic_retries": 0
+  },
+  "execution": {
+    "runtime": "CPython3.14.4 exact sys.version/executable SHA / Linux x86_64 / GIL enabled",
+    "flags": [
+      "-I",
+      "-B",
+      "-S"
+    ],
+    "affinity_one_CPU": true,
+    "nice": 15,
+    "no_network_in_code": true,
+    "owned_children": "Original fixed Linux subreaper/pidfd implementation, unchanged. A virtual proc implementation that cannot satisfy it is rejected.",
+    "arm_order": [
+      "single88",
+      "batch88"
+    ],
+    "runtime_profile": {
+      "name": "RUNTIME_PROFILE_V1.json",
+      "git_blob": "7e04d560c998da34753dc782a417ed21694e51b0",
+      "bytes": 1073,
+      "sha256": "21e6f01018b06c58fcb0e92b8236a5189797fca7468786de1b5b6ff552da417c",
+      "full_readback_equal": true
+    },
+    "runtime_source_reads": {
+      "count": 6,
+      "bytes_each": 7477160,
+      "total_bytes": 44862960,
+      "scope": "Owner and each fresh arm before and after; counted in actual io. Not a full OS/stdlib image lock."
+    }
+  },
+  "resources": {
+    "byte_preparation": {
+      "cpu_soft": 10,
+      "cpu_hard": 15,
+      "wall_alarm_seconds": 30,
+      "AS_bytes": 268435456,
+      "FSIZE_bytes": 2097152,
+      "CORE": 0,
+      "one_CPU": true,
+      "nice": 15
+    },
+    "owner": {
+      "cpu_soft": 15,
+      "cpu_hard": 88,
+      "AS_bytes": 536870912,
+      "FSIZE_bytes": 16777216,
+      "wall_alarm_seconds": 240,
+      "external_final_deadline_seconds": 300,
+      "CORE": 0
+    },
+    "each_arm": {
+      "cpu_soft": 20,
+      "cpu_hard": 88,
+      "SIGXCPU": "explicit SIG_DFL",
+      "AS_bytes": 536870912,
+      "FSIZE_bytes": 8388608,
+      "wall_alarm_seconds": 105,
+      "owner_observation_seconds": 110,
+      "cleanup_seconds": 5,
+      "CORE": 0
+    },
+    "native": {
+      "AS_bytes": 268435456,
+      "CPU_hard": "unchanged helper ceil(timeout_ms/1000): 1 or88",
+      "FSIZE_bytes": 8388608,
+      "CORE": 0
+    },
+    "limit_inheritance": "Owner and arm hard88 are required because the unchanged batch helper sets hard88. Owner soft15 and arm soft20 install default fatal SIGXCPU. RLIMIT_CPU charges individual processes, not the whole tree.",
+    "retained_generated_bytes_cap": 16777216,
+    "artifact_profile_bytes_cap": 33554432
+  },
+  "inputs": {
+    "inputs/SAVED88_INPUT.json": {
+      "bytes": 150421,
+      "sha256": "8b90c36f6200f88d00eb75a3153436a6006b9a59537da506e119a5ea87d66095"
+    },
+    "inputs/PACKED_BODY_6272.bin": {
+      "bytes": 6272,
+      "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+    },
+    "inputs/ROUTER.so": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    },
+    "inputs/HEPTA_SOURCE_CLOSURE_V1.json": {
+      "bytes": 76439,
+      "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7"
+    }
+  },
+  "source_freeze": {
+    "bytes": 2481,
+    "sha256": "0c6504ca25c674717ce760549c447261a1762662a5eddaa99276ea7c63fe633e"
+  },
+  "retention": {
+    "intent_before_each_helper": true,
+    "full_bounded_runner_return_saved_before_acceptance": true,
+    "normal_runner_caps": {
+      "single88": 65536,
+      "batch88": 1048576
+    },
+    "failure_runner_cap": 3145728,
+    "ARM_RESULT_cap": 262144,
+    "OWNER_RESULT_cap": 262144,
+    "stdout_cap_each_arm": 262144,
+    "stderr_cap_each_arm": 65536,
+    "final_file_stdout_same_encoded_bytes": true,
+    "io_cutoff": "Final ARM/OWNER serialization/write/fsync/stdout excluded from their snapshots. Owner wait4 includes complete arm execution.",
+    "full_original_helper_stdout_stderr_available": false,
+    "independent_each_native_wait4_available": false,
+    "archive_after_known_empty_tree_only": true,
+    "unknown_prefix": "Preserve all available files. Full stable inventory is false unless owned tree empty and known terminal; never retry.",
+    "finalization": "Ordinary I/O and final serialization are covered by an external300s deadline. In-process alarm is cleared for bounded best-effort retention; it is not a guarantee against filesystem/host failure."
+  },
+  "acceptance": [
+    "Both arms known terminal exit0 within deadlines; no helper unknown.",
+    "All88 results per arm match the original full uint32 route, with all ABI failures rejected; original readbuf hashes and postexit snapshots identical.",
+    "Exactly88/1 helper attempted=returned=validated and88 route validations per arm.",
+    "Source/input pre/post identity and339-file closure exact; scratch empty; whole owned cost available; bounded output inventory complete."
+  ],
+  "failure_policy": "Stop at first failed/unknown/late step; no remaining arm, no new key, no automatic retry. A helper-returned failure object is saved before acceptance. Missing result after a started arm leaves native-invocation outcome unknown even if owner later proves process termination.",
+  "cost_scope": [
+    "Complete two arm wait4 trees; do not add internal RUSAGE_CHILDREN again.",
+    "Arm helper interval includes intent/result fsync and acceptance; individual helper wall and ctypes remain separate.",
+    "No pure-startup CPU identification and no statistical or model end-to-end speed claim.",
+    "A then B, one observation each; cache/order bias retained."
+  ],
+  "live_scope": "Saved recursive inputs can be batched only because they are already observed. A live decoder cannot prebatch future dependent steps. Runtime parent/candidate/head/lease profile is unchanged.",
+  "root_controls": {
+    "no_ref_write": true,
+    "no_workflow_trigger": true,
+    "no_H_call": true,
+    "no_old_UNKNOWN_replay": true
+  },
+  "cross_runtime_scope": {
+    "old_31318_profile_unchanged": true,
+    "new_runtime_is_not_old_cost_reproduction": true,
+    "no_old_model_claim_inherited": true,
+    "unchanged_helper_startup": "Original helper subprocess argv is -B -E -s -m; it does not add -S. Ambient system stdlib/global-site behavior is part of this one runtime, not a claimed full image hash. Exact native output and buffer gates still required."
+  }
+}

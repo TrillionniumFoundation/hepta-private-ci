@@ -1,0 +1,62 @@
+{
+  "schema": "pft.native-saved88-root-admission.v1",
+  "authorized": false,
+  "namespace": "pft971240-native-saved88-spawn-batch-runtime314-v1",
+  "arm_order": [
+    "single88",
+    "batch88"
+  ],
+  "input": {
+    "bytes": 150421,
+    "sha256": "8b90c36f6200f88d00eb75a3153436a6006b9a59537da506e119a5ea87d66095"
+  },
+  "elf": {
+    "bytes": 22224,
+    "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+  },
+  "hepta_closure": {
+    "bytes": 76439,
+    "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7"
+  },
+  "source_freeze": {
+    "bytes": 2481,
+    "sha256": "0c6504ca25c674717ce760549c447261a1762662a5eddaa99276ea7c63fe633e"
+  },
+  "max_route_calls": 176,
+  "max_helper_children": 89,
+  "output_path": "ROOT_MUST_SET_NEW_ABSOLUTE_CREATE_ONLY_DIRECTORY",
+  "external_final_deadline_seconds": 300,
+  "provider": "ROOT_MUST_BIND_READONLY_VERIFIED_ACTUAL_RUNTIME_AND_NEW_OUTPUT",
+  "retry_allowed": false,
+  "note": "Root must review exact source/runtime/input custody and fill a distinct authorized admission. This template does not execute.",
+  "runtime_profile": {
+    "schema": "pft.native-saved88-runtime-profile.v1",
+    "profile_id": "linux-x86_64-cpython3144-gil-native-route-only-v1",
+    "status": "SOURCE_ONLY",
+    "namespace": "pft971240-native-saved88-spawn-batch-runtime314-v1",
+    "platform": "linux",
+    "machine": "x86_64",
+    "implementation": "cpython",
+    "version_info": [
+      3,
+      14,
+      4
+    ],
+    "sys_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "GIL_enabled": true,
+    "executable": {
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "required_uid": 0,
+      "regular": true,
+      "NOFOLLOW": true,
+      "group_other_writable": false
+    },
+    "input_and_ELF_unchanged": true,
+    "old_profile31318_unchanged": true,
+    "full_OS_or_stdlib_image_pin_claim": false,
+    "scientific_scope": "Same-host two-arm direct routing only. A/B both use this one exact interpreter; never compare directly against original31318 latency as a speed ratio. Actual same-byte route/buffer gates required.",
+    "execution_authorized": false
+  }
+}

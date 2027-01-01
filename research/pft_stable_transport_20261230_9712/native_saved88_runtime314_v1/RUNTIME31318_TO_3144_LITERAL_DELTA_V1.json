@@ -1,0 +1,78 @@
+{
+  "schema": "pft.native-saved88-runtime314-literal-delta.v1",
+  "status": "SOURCE_ONLY",
+  "from_tree": "ccf9ff0d280865ab7a0a70aae854b07bd3ee50c0",
+  "old_namespace": "pft971240-native-saved88-spawn-batch-v1",
+  "new_namespace": "pft971240-native-saved88-spawn-batch-runtime314-v1",
+  "changes": [
+    {
+      "label": "runtime constants",
+      "old": "WRITE_CAP = 12 << 20",
+      "new": "WRITE_CAP = 12 << 20\nRUNTIME_PROFILE_ID = 'linux-x86_64-cpython3144-gil-native-route-only-v1'\nRUNTIME_VERSION = '3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]'\nRUNTIME_EXE = '/usr/bin/python3.14'\nRUNTIME_EXE_PIN = {'bytes': 7477160, 'sha256': '52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41'}"
+    },
+    {
+      "label": "system executable owner parameter",
+      "old": "def read_exact(path, expected, io):",
+      "new": "def read_exact(path, expected, io, owner_uid=None):"
+    },
+    {
+      "label": "default still current-user",
+      "old": "stat.S_ISREG(before.st_mode) and before.st_uid == os.geteuid() and",
+      "new": "stat.S_ISREG(before.st_mode) and before.st_uid == (os.geteuid() if owner_uid is None else owner_uid) and"
+    },
+    {
+      "label": "runtime io counted",
+      "old": "def runtime_gate():",
+      "new": "def runtime_gate(io):"
+    },
+    {
+      "label": "new explicit version",
+      "old": "need(sys.implementation.name == 'cpython' and tuple(sys.version_info[:3]) == (3, 13, 18), 'PYTHON_EXACT')",
+      "new": "need(sys.implementation.name == 'cpython' and tuple(sys.version_info[:3]) == (3, 14, 4) and\n         sys.version == RUNTIME_VERSION and getattr(sys, '_is_gil_enabled', lambda: False)() is True,\n         'PYTHON_EXACT_RUNTIME314')"
+    },
+    {
+      "label": "runtime pin and result",
+      "old": "    need(len(os.sched_getaffinity(0)) == 1, 'ONE_CPU')\n",
+      "new": "    need(len(os.sched_getaffinity(0)) == 1, 'ONE_CPU')\n    executable = Path(sys.executable).resolve(strict=True)\n    need(str(executable) == RUNTIME_EXE, 'RUNTIME_EXE_PATH')\n    read_exact(executable, RUNTIME_EXE_PIN, io, owner_uid=0)\n    return {'profile_id': RUNTIME_PROFILE_ID, 'python_version': sys.version,\n            'executable': str(executable), 'executable_identity': dict(RUNTIME_EXE_PIN),\n            'gil_enabled': True}\n"
+    },
+    {
+      "label": "arm runtime before",
+      "old": "        runtime_gate()\n",
+      "new": "        report['runtime_before'] = runtime_gate(report['io'])\n"
+    },
+    {
+      "label": "arm runtime after",
+      "old": "        need(report['runner_attempted'] == report['runner_returned'] == report['runner_validated'] ==\n",
+      "new": "        report['runtime_after'] = runtime_gate(report['io'])\n        need(report['runtime_before'] == report['runtime_after'], 'RUNTIME_CHANGED')\n        need(report['runner_attempted'] == report['runner_returned'] == report['runner_validated'] ==\n"
+    },
+    {
+      "label": "new namespace",
+      "old": "pft971240-native-saved88-spawn-batch-v1",
+      "new": "pft971240-native-saved88-spawn-batch-runtime314-v1"
+    },
+    {
+      "label": "owner runtime before",
+      "old": "        runtime_gate()\n",
+      "new": "        report['runtime_gate_before'] = runtime_gate(report['io'])\n"
+    },
+    {
+      "label": "owner runtime after",
+      "old": "        need(len(report['arms']) == 2 and all(a.get('accepted') is True for a in report['arms']), 'TWO_ARMS')",
+      "new": "        report['runtime_gate_after'] = runtime_gate(report['io'])\n        need(report['runtime_gate_before'] == report['runtime_gate_after'], 'RUNTIME_CHANGED')\n        need(len(report['arms']) == 2 and all(a.get('accepted') is True for a in report['arms']), 'TWO_ARMS')"
+    }
+  ],
+  "unchanged": [
+    "88 queries and order",
+    "6272B body",
+    "22224B sealed ELF",
+    "generation2",
+    "339 Hepta bytes",
+    "original Linux ownership",
+    "2arms/89helper/176route",
+    "all admission/error/late/no-retry/retention gates",
+    "byte-only preparer",
+    "all numerical native code"
+  ],
+  "runtime_cost": "One interpreter full read before/after owner and each arm:6*7477160=44862960B, all counted. This is extra compared with31318 SOURCE_ONLY candidate; no runtime equivalence or performance inheritance claimed.",
+  "old_source_unchanged": true
+}
