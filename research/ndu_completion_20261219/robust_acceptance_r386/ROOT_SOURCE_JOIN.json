@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.root-proof-and-actual-source-join.v1",
+  "status": "CONDITIONAL_PROOF_REVIEWED",
+  "proof": {
+    "bytes": 17695,
+    "sha256": "1ec215fe6d22ef5319d3987ee9cf2fdf7ce3fc68c7531b75c119dbbe14535c27"
+  },
+  "exact_editorial_delta": {
+    "passed": true,
+    "only_two_lines_changed": true,
+    "mathematics_unchanged": true,
+    "final": {
+      "bytes": 17695,
+      "sha256": "1ec215fe6d22ef5319d3987ee9cf2fdf7ce3fc68c7531b75c119dbbe14535c27"
+    }
+  },
+  "primary_NDU_full_bytes_equal": true,
+  "seven_score_and_setup_blocks": [
+    {
+      "index": 1,
+      "matching_sources": [
+        "source_originals/R381/training_models.py"
+      ],
+      "bytes": 1054,
+      "sha256": "2da1c79c9cd910d860e6ea1cc1e6321119381b80806c872d5d9c4e8e4287703d"
+    },
+    {
+      "index": 2,
+      "matching_sources": [
+        "source_originals/R381/composite_refinement.py"
+      ],
+      "bytes": 334,
+      "sha256": "3933e2d5d9ad688cd191d8349ef67fa49cd8dc80cb5b2c91ec07bbf2e641db42"
+    },
+    {
+      "index": 3,
+      "matching_sources": [
+        "source_originals/R381/composite_costs.py"
+      ],
+      "bytes": 1616,
+      "sha256": "6c776c4c1c95d70e41ea0c5ae7332149ac4bb82c3128957b3fda9ce35c7ce131"
+    },
+    {
+      "index": 4,
+      "matching_sources": [
+        "source_originals/R381/composite_training.py"
+      ],
+      "bytes": 117,
+      "sha256": "85edd738b0f708754d7d0b6459ac25c75d67dae2775519e4d442712adde20c2c"
+    },
+    {
+      "index": 5,
+      "matching_sources": [
+        "source_originals/R381/composite_training.py"
+      ],
+      "bytes": 1047,
+      "sha256": "42ad4ba546cd4eb44fd91f9d3a2abc06937f2deb5581d3b782bfaf6bf6410939"
+    },
+    {
+      "index": 6,
+      "matching_sources": [
+        "source_originals/R381/training_implicit_ndu.py"
+      ],
+      "bytes": 176,
+      "sha256": "bcb7413bea57c635ad2ab8c448e48f60b2718581c6afdf1b5ab116ffd7fb8aab"
+    },
+    {
+      "index": 7,
+      "matching_sources": [
+        "source_originals/R381/training_implicit_ndu.py"
+      ],
+      "bytes": 295,
+      "sha256": "c14769de25c6aac9d9c87baa57c73990432dba4f562f525d7e8060fbe90c98bb"
+    }
+  ],
+  "saved_source_actual_joins": [
+    {
+      "name": "affine_source/SOURCE_FREEZE_v2.json",
+      "bytes": 1474,
+      "sha256": "c762f63e85317ed83c783fd4634d15ded60f799bdcf5bcadb9e1a2d0f9248d4f"
+    },
+    {
+      "name": "affine_source/affine_portfolio_improvement.py",
+      "bytes": 10350,
+      "sha256": "c98b1ebf283236ec963d93eee5fe2c77a24d553f633eec8fce6a8b9cc4b75bd0"
+    },
+    {
+      "name": "affine_source/qualify_affine_improvement.py",
+      "bytes": 12928,
+      "sha256": "4740f688394ec4a717646fa6ab717b1c74c82e49306bceb7ef17699152bba6c5"
+    },
+    {
+      "name": "affine_source/affine_portfolio_tight_gain.py",
+      "bytes": 2791,
+      "sha256": "39487bc65bcfc162a3e9ce1ee1738a2690b526750c76b7abe742b129f6eb728a"
+    },
+    {
+      "name": "affine_source/qualify_affine_tight_gain.py",
+      "bytes": 3666,
+      "sha256": "e1c298557405b66510e4483717842543c88a6c2273f77501f94cf7f8548be0cc"
+    },
+    {
+      "name": "affine_source/RUN_TIGHT_QUALIFICATION.py",
+      "bytes": 3461,
+      "sha256": "f5910c9b12b7a5c202f8852f0664bce868f00b4bb210f433326cdca3e76ff1ae"
+    },
+    {
+      "name": "affine_source/SOURCE_FREEZE_tight_v1.json",
+      "bytes": 1474,
+      "sha256": "66de37a2c4b979407aa4992c66252609b7a46c3cfa3e87a674cb365c1cff08c4"
+    }
+  ],
+  "conditions": "True joint operator, observable histories, same target/masks/score, actual program and all policy-dependent costs remain external bridge obligations.",
+  "affine_actual": "Exact finite artificial-model tests already retained; no extra model/candidate/reference executions during this review.",
+  "variance_H": "The gain propagation factor is (1-beta*D)/M with the upper H slope M; this proof is not an executed variance-H reference kernel.",
+  "review_scope": "Original main proof was read in full; final changed only two editorial lines. Source unit snippets and same saved actual bytes were independently joined; peer's review boundaries are retained.",
+  "actual_generator_admitted": false,
+  "global_optimum_claimed": false
+}
