@@ -1,0 +1,49 @@
+{
+  "schema": "pft.retention64.readonly-gate-extract.failed-v1",
+  "job": "1a2cf6aa15f-17916-a2",
+  "idempotency_key": "pft971240-retention64-readonly-gate-inputs-v1",
+  "source": {
+    "bytes": 17351,
+    "sha256": "43b8fa65d9ee8039d334125f036133b470b948442ee2f093e793654956897bfc"
+  },
+  "terminal": {
+    "at_unix_ms": 1798776202222,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2cf6aa15f-17916-a2",
+    "launch_nonce": "b0ab1a11592ac86ef410bef649583215",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 780,
+        "stored": 780
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"record_type\":\"terminal\",\"accepted\":false,\"error\":{\"type\":\"KeyError\",\"message\":\"'failure'\"},\"hidden_identity\":null,\"counts\":{\"files_attempted\":2,\"files_returned\":2,\"file_bytes_returned\":26863353,\"hashes\":65,\"hash_bytes\":81522442,\"zip_members_read\":37,\"zip_payload_bytes\":27751733,\"npz_archives\":0,\"npy_headers\":0,\"hidden_words_checked_finite\":0,\"hidden_pair_bytes_compared\":0,\"hidden_pairs\":0,\"model_calls\":0,\"tokenizer_calls\":0,\"gate_calls\":0,\"NPZ_writes\":0},\"cost_before_terminal\":{\"wall_seconds\":0.05430874400008179,\"user_seconds\":0.05552,\"system_seconds\":0.019828,\"max_rss_KiB\":74848},\"scope\":\"one read-only archive/capsule extraction; source/JSON/NPY/hash/byte comparisons only; costs exclude final terminal serialization and process exit\",\"stdout_bytes_before_terminal\":0}\n",
+  "stderr": "",
+  "meaning": "reader optional success-path key bug; before NPZ entry; no models or array decode; original failed record retained"
+}

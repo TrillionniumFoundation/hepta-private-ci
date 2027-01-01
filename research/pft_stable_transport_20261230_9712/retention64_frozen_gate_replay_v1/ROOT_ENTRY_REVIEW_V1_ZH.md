@@ -1,0 +1,21 @@
+# 冻结新64门控字节重放：Root 执行前审阅 V1
+
+结论：按原准备包一次执行可接受，条件是先取得原完整ZIP的最终文件并核对其整件SHA。没有批准模型调用、重新构造gate或修改新64结果。源码准备树f60be1ba97e2c21e998d11ee3e8702b00bb29dcc保持不变，本审阅另存。
+
+全文审阅范围：replay_retention64.py 29051B/SHA99802de01766663d4a128ff2dea9d2cbb83be435d9789a91f9dd788fbf28e3fd；原core12894B/SHA6f4698b89b4c859c2e3a31027198be0b4c9619aa8f0d3527cb74ee5d5309e7bb；原replay7812B/SHAfcdc0516ef8c4acf8b33705393a18f399a0cc59c59650c0cc0b220080532c8c8；6996B协议与1644B source freeze。原V8构造的schema、output.result及旧规则commit也与实际原件核对。
+
+## 通过的合同
+
+原顶层ZIP身份先固定；OUTER、native manifest、SOURCE_FREEZE、完整scientific JSON、token输入和四份NPZ层层绑定。12个NPY采用固定canonical header、ZIP_STORED、完整payload身份与CRC。128条forward、64条prefix/metrics以及各row身份均对齐。这里只读原件，不运行来源提取器、模型或分词器。
+
+V8构造原件与旧Python load_gate的schema不同。driver在核定完整V8原件后只投影六个接口字段，保留原7776B body、minimum、radii与rule身份；没有调用construct，也没有重新决定半径。原core对F32 bits做整数ties-even，域外query回退父头；距离及闭球判断的上限完整。
+
+64次query对各自完整父/候选行二选一。原core再次逐字核对parent/candidate hidden和全部非编辑logit坐标；driver对输出序列化后的每一201216B完整行再核所选来源。选父行时可由原字节相等推出差零、同argmax及实数KL零；选候选行时继承原绑定门结果，没有重新解码logits或计算KL。
+
+报告明确保留原candidate completed_negative与0/64；旧teacher12/12选W1、开发64/64选W0引用已完成独立原件，不重复跑旧query。若新64全关闭，不把它单独写成编辑成功；离线选择始终不称native gated forward。
+
+## 限额和失败
+
+一CPU、nice≥15、CPU15/20秒、AS512MiB、内部40秒和外部45秒timeout；三个二进制payload合计12910592B，两JSON各≤262144B，单文件≤8MiB。只能新建actual_v1，失败输出不覆盖、不重试。正常退出也要有完整源/输入前后身份检查；内部receipt自写与退出费用不在内部快照，外部终态/time另保留。
+
+读取最终ZIP前须确认runtime全件SHA已通过，不使用.part。目录、冻结参数和外部stdout/stderr都固定。源码已经完整审阅；本报告没有执行任何query、模型、NPZ解析或权重求解。

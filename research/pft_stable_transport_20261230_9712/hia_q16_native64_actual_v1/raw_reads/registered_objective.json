@@ -1,0 +1,87 @@
+[
+  {
+    "arguments": {
+      "artifact": {
+        "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+        "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+        "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+      },
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "max_bytes": 65536
+    },
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf7a3a6d-17916-110\",\"report_artifact\":null,\"request_sha256\":\"1d322676c5470e86c74835972b5b45d6415947db40587ec4b6512f3df78359cd\"},\"request_id\":\"hia_1d322676c5470e86c74835972b5b45d6415947db40587ec4b6512f3df78359cd\",\"status\":\"accepted\"}"
+        }
+      ],
+      "structuredContent": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2cf7a3a6d-17916-110",
+          "report_artifact": null,
+          "request_sha256": "1d322676c5470e86c74835972b5b45d6415947db40587ec4b6512f3df78359cd"
+        },
+        "request_id": "hia_1d322676c5470e86c74835972b5b45d6415947db40587ec4b6512f3df78359cd",
+        "status": "accepted"
+      },
+      "isError": false
+    },
+    "client_elapsed_ms": 5961,
+    "observation": {
+      "arguments": {
+        "host": "x230",
+        "job_id": "1a2cf7a3a6d-17916-110"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798777227235,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf7a3a6d-17916-110\",\n  \"launch_nonce\": \"65df07ad19c9853be5768fb2fb8d1c7b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1264,\n      \"stored\": 1264\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "client_elapsed_ms": 4233
+    },
+    "reconciliation": {
+      "arguments": {
+        "artifact": {
+          "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+          "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+          "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+        },
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "max_bytes": 65536
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-4161a320cfbdd59bfa965e5c5f205fd0721ec3d2614fd3cafe6eff127f9a7c6e\",\"result\":{\"artifact\":{\"id\":\"a-233c0b2d4750412fbfb3d7f864b78e93\",\"sha256\":\"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028\",\"uri\":\"hia://artifacts/a88489e3745f4ce184ecbe86a7769103\"},\"content\":\"{\\n  \\\"schema\\\": \\\"hepta.hia.agent.objective.v1\\\",\\n  \\\"metric\\\": \\\"artifact_bytes\\\",\\n  \\\"required_claims\\\": [\\n    \\\"core_admission\\\",\\n    \\\"encoding_check\\\"\\n  ],\\n  \\\"allow_unchanged\\\": true,\\n  \\\"min_improvement_ratio\\\": 0,\\n  \\\"require_net_benefit\\\": false\\n}\\n\",\"encoding\":\"utf8\",\"next_cursor\":null},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-4161a320cfbdd59bfa965e5c5f205fd0721ec3d2614fd3cafe6eff127f9a7c6e",
+          "result": {
+            "artifact": {
+              "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+              "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+              "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+            },
+            "content": "{\n  \"schema\": \"hepta.hia.agent.objective.v1\",\n  \"metric\": \"artifact_bytes\",\n  \"required_claims\": [\n    \"core_admission\",\n    \"encoding_check\"\n  ],\n  \"allow_unchanged\": true,\n  \"min_improvement_ratio\": 0,\n  \"require_net_benefit\": false\n}\n",
+            "encoding": "utf8",
+            "next_cursor": null
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "client_elapsed_ms": 11477
+    }
+  }
+]

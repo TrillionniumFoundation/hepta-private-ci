@@ -1,0 +1,1815 @@
+{
+  "schema": "pft.q16.native64.actual-state.v1",
+  "source_tree": "d3e053fb3d6ddd43c877f25954e4691bc72214e0",
+  "source_freeze_sha256": "92d9e9185d0e51c5b90b61c6f758063dd0cd31707637b3ad0afda9472d960bbc",
+  "root_review": {
+    "blob": "6a66f239c10b18aaa6f7fd47bbeb0c8b7c1d0416",
+    "bytes": 3706,
+    "sha256": "16774b42127c2bd0196adfc12ea9bf78cf2884e67fa8a48f82bac0c0b56da69d"
+  },
+  "stage": "STOPPED_AFTER_EMIT_CONTEXT_BUDGET_REJECTION",
+  "steps": [
+    {
+      "index": 1,
+      "step": "core_artifact",
+      "tool": "hia_artifact",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-core-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": "{\"exports\":[\"f32_q16_rne_bits\"],\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":23},\"op\":\"const\",\"out\":[{\"name\":\"exponent_shift\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"exponent_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"exponent\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388607},\"op\":\"const\",\"out\":[{\"name\":\"fraction_mask\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"fraction_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"fraction\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388608},\"op\":\"const\",\"out\":[{\"name\":\"hidden_bit\",\"type\":\"u32\"}]},{\"args\":[\"fraction\",\"hidden_bit\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"significand\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":134},\"op\":\"const\",\"out\":[{\"name\":\"integer_exponent\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"needs_right\",\"type\":\"bool\"}]},{\"args\":[\"needs_right\",\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"minimum_exponent\",\"type\":\"u32\"}]},{\"args\":[\"integer_exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"right_distance\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":25},\"op\":\"const\",\"out\":[{\"name\":\"right_cap\",\"type\":\"u32\"}]},{\"args\":[\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"short_right\",\"type\":\"bool\"}]},{\"args\":[\"short_right\",\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_shift\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"quotient\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u32\"}]},{\"args\":[\"one\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"divisor\",\"type\":\"u32\"}]},{\"args\":[\"divisor\",\"one\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"remainder_mask\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"remainder_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"remainder\",\"type\":\"u32\"}]},{\"args\":[\"remainder\",\"remainder\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"twice_remainder\",\"type\":\"u32\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"above_half\",\"type\":\"bool\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"at_half\",\"type\":\"bool\"}]},{\"args\":[\"quotient\",\"one\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"quotient_low_bit\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"quotient_low_bit\",\"zero\"],\"attrs\":{},\"op\":\"compare.ne\",\"out\":[{\"name\":\"odd_quotient\",\"type\":\"bool\"}]},{\"args\":[\"at_half\",\"odd_quotient\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"odd_tie\",\"type\":\"bool\"}]},{\"args\":[\"above_half\",\"odd_tie\"],\"attrs\":{},\"op\":\"bool.or\",\"out\":[{\"name\":\"round_up\",\"type\":\"bool\"}]},{\"args\":[\"round_up\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"increment\",\"type\":\"u32\"}]},{\"args\":[\"quotient\",\"increment\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"rounded_quotient\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"left_shift\",\"type\":\"u32\"}]},{\"args\":[\"rounded_quotient\",\"left_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"rounded_magnitude\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"rounded_magnitude\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"q16_bounded_magnitude\",\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":2147483647},\"op\":\"const\",\"out\":[{\"name\":\"magnitude_mask\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"magnitude_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"magnitude\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1132462080},\"op\":\"const\",\"out\":[{\"name\":\"bound_word\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"bound_word\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"in_domain\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"magnitude\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bounded_magnitude\",\"type\":\"u32\"}]},{\"args\":[\"bounded_magnitude\"],\"attrs\":{\"function\":\"q16_bounded_magnitude\"},\"op\":\"call\",\"out\":[{\"name\":\"positive_q16\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":2147483648},\"op\":\"const\",\"out\":[{\"name\":\"sign_and_error\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"sign_and_error\"],\"attrs\":{},\"op\":\"compare.ge\",\"out\":[{\"name\":\"negative\",\"type\":\"bool\"}]},{\"args\":[\"zero\",\"positive_q16\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"negative_q16\",\"type\":\"u32\"}]},{\"args\":[\"negative\",\"negative_q16\",\"positive_q16\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"signed_q16\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"signed_q16\",\"sign_and_error\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"answer\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"answer\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"f32_q16_rne_bits\",\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"returns\":[\"u32\"]}],\"module\":\"pft971240_f32_q16_gate_v1\",\"schema\":\"hepta.hia.program.v8\"}\n"
+        }
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:09:25.441Z",
+      "client_started_ms": 1798776565441,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89\",\"result\":{\"artifact\":{\"id\":\"a-afde37d161e34e0ea7bff193f299d219\",\"sha256\":\"1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e\",\"uri\":\"hia://artifacts/845d393d46174de0b2a6c52455fb39bd\"},\"byte_length\":\"5120\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89",
+          "result": {
+            "artifact": {
+              "id": "a-afde37d161e34e0ea7bff193f299d219",
+              "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+              "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+            },
+            "byte_length": "5120",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:09:34.502Z",
+      "client_elapsed_ms": 9061,
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-core-artifact",
+            "artifact_profile": {
+              "id": "hia-artifact-v1",
+              "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+            },
+            "source": {
+              "kind": "utf8",
+              "text": "{\"exports\":[\"f32_q16_rne_bits\"],\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":23},\"op\":\"const\",\"out\":[{\"name\":\"exponent_shift\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"exponent_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"exponent\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388607},\"op\":\"const\",\"out\":[{\"name\":\"fraction_mask\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"fraction_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"fraction\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388608},\"op\":\"const\",\"out\":[{\"name\":\"hidden_bit\",\"type\":\"u32\"}]},{\"args\":[\"fraction\",\"hidden_bit\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"significand\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":134},\"op\":\"const\",\"out\":[{\"name\":\"integer_exponent\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"needs_right\",\"type\":\"bool\"}]},{\"args\":[\"needs_right\",\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"minimum_exponent\",\"type\":\"u32\"}]},{\"args\":[\"integer_exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"right_distance\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":25},\"op\":\"const\",\"out\":[{\"name\":\"right_cap\",\"type\":\"u32\"}]},{\"args\":[\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"short_right\",\"type\":\"bool\"}]},{\"args\":[\"short_right\",\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_shift\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"quotient\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u32\"}]},{\"args\":[\"one\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"divisor\",\"type\":\"u32\"}]},{\"args\":[\"divisor\",\"one\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"remainder_mask\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"remainder_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"remainder\",\"type\":\"u32\"}]},{\"args\":[\"remainder\",\"remainder\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"twice_remainder\",\"type\":\"u32\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"above_half\",\"type\":\"bool\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"at_half\",\"type\":\"bool\"}]},{\"args\":[\"quotient\",\"one\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"quotient_low_bit\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"quotient_low_bit\",\"zero\"],\"attrs\":{},\"op\":\"compare.ne\",\"out\":[{\"name\":\"odd_quotient\",\"type\":\"bool\"}]},{\"args\":[\"at_half\",\"odd_quotient\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"odd_tie\",\"type\":\"bool\"}]},{\"args\":[\"above_half\",\"odd_tie\"],\"attrs\":{},\"op\":\"bool.or\",\"out\":[{\"name\":\"round_up\",\"type\":\"bool\"}]},{\"args\":[\"round_up\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"increment\",\"type\":\"u32\"}]},{\"args\":[\"quotient\",\"increment\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"rounded_quotient\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"left_shift\",\"type\":\"u32\"}]},{\"args\":[\"rounded_quotient\",\"left_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"rounded_magnitude\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"rounded_magnitude\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"q16_bounded_magnitude\",\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":2147483647},\"op\":\"const\",\"out\":[{\"name\":\"magnitude_mask\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"magnitude_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"magnitude\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1132462080},\"op\":\"const\",\"out\":[{\"name\":\"bound_word\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"bound_word\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"in_domain\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"magnitude\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bounded_magnitude\",\"type\":\"u32\"}]},{\"args\":[\"bounded_magnitude\"],\"attrs\":{\"function\":\"q16_bounded_magnitude\"},\"op\":\"call\",\"out\":[{\"name\":\"positive_q16\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":2147483648},\"op\":\"const\",\"out\":[{\"name\":\"sign_and_error\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"sign_and_error\"],\"attrs\":{},\"op\":\"compare.ge\",\"out\":[{\"name\":\"negative\",\"type\":\"bool\"}]},{\"args\":[\"zero\",\"positive_q16\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"negative_q16\",\"type\":\"u32\"}]},{\"args\":[\"negative\",\"negative_q16\",\"positive_q16\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"signed_q16\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"signed_q16\",\"sign_and_error\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"answer\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"answer\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"f32_q16_rne_bits\",\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"returns\":[\"u32\"]}],\"module\":\"pft971240_f32_q16_gate_v1\",\"schema\":\"hepta.hia.program.v8\"}\n"
+            }
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89\",\"result\":{\"artifact\":{\"id\":\"a-afde37d161e34e0ea7bff193f299d219\",\"sha256\":\"1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e\",\"uri\":\"hia://artifacts/845d393d46174de0b2a6c52455fb39bd\"},\"byte_length\":\"5120\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89",
+              "result": {
+                "artifact": {
+                  "id": "a-afde37d161e34e0ea7bff193f299d219",
+                  "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+                  "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+                },
+                "byte_length": "5120",
+                "content_admitted_as_program": false,
+                "execution_authority_granted": false
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 7225,
+          "purpose": "observe original terminal binding; same request_key and exact original arguments"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf7039fd-17916-c5\",\"report_artifact\":null,\"request_sha256\":\"dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6\"},\"request_id\":\"hia_dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf7039fd-17916-c5",
+            "report_artifact": null,
+            "request_sha256": "dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6"
+          },
+          "request_id": "hia_dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 2,
+      "step": "workload_artifact",
+      "tool": "hia_artifact",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-workload-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\": \"hepta.hia.agent.workload.v1\",\n  \"cases\": [\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        0\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2147483648\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2147483649\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4194304\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2151677952\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        8388607\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2155872255\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        8388608\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2155872256\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        8388609\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2155872257\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        914358272\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3061841920\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        922746879\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3070230527\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        922746880\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3070230528\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        922746881\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3070230529\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        931135487\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3078619135\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        931135488\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3078619136\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        935329791\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3082813439\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        935329792\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3082813440\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        935329793\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3082813441\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        941621247\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3089104895\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        941621248\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3089104896\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        941621249\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          3\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3089104897\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967293\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        945815552\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3093299200\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967292\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1065353215\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          65536\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3212836863\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294901760\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1065353216\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          65536\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3212836864\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294901760\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1065353217\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          65536\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3212836865\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294901760\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1069547520\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          98304\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3217031168\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294868992\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462078\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          16777214\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945726\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4278190082\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462079\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          16777215\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945727\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4278190081\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462080\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          16777216\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945728\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4278190080\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462081\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945729\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2139095039\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4286578687\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2139095040\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4286578688\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2139095041\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4286578689\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2143289344\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4290772992\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2147483647\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4294967295\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    }\n  ],\n  \"warmup_iterations\": 0,\n  \"repetitions\": 1\n}\n"
+        }
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:11:53.405Z",
+      "client_started_ms": 1798776713405,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-39a1b0614010ad0204038a880e8e4a0bd7ac962845233eabf029f6c7d41adb51\",\"result\":{\"artifact\":{\"id\":\"a-9eb56bf0a2a24169b9f193f345fa2c32\",\"sha256\":\"bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d\",\"uri\":\"hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6\"},\"byte_length\":\"13164\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-39a1b0614010ad0204038a880e8e4a0bd7ac962845233eabf029f6c7d41adb51",
+          "result": {
+            "artifact": {
+              "id": "a-9eb56bf0a2a24169b9f193f345fa2c32",
+              "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+              "uri": "hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6"
+            },
+            "byte_length": "13164",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:12:00.036Z",
+      "client_elapsed_ms": 6631,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf7275e8-17916-d1"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798776717529,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf7275e8-17916-d1\",\n  \"launch_nonce\": \"47ff4d1be3b4a01a346f0ae6ee90db6b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1044,\n      \"stored\": 1044\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 7965
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-workload-artifact",
+            "artifact_profile": {
+              "id": "hia-artifact-v1",
+              "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+            },
+            "source": {
+              "kind": "utf8",
+              "text": "{\n  \"schema\": \"hepta.hia.agent.workload.v1\",\n  \"cases\": [\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        0\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2147483648\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2147483649\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4194304\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2151677952\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        8388607\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2155872255\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        8388608\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2155872256\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        8388609\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2155872257\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        914358272\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3061841920\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        922746879\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3070230527\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        922746880\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3070230528\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          0\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        922746881\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3070230529\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        931135487\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3078619135\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        931135488\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3078619136\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        935329791\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          1\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3082813439\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967295\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        935329792\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3082813440\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        935329793\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3082813441\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        941621247\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3089104895\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        941621248\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3089104896\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967294\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        941621249\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          3\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3089104897\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967293\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        945815552\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3093299200\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294967292\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1065353215\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          65536\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3212836863\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294901760\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1065353216\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          65536\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3212836864\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294901760\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1065353217\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          65536\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3212836865\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294901760\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1069547520\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          98304\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3217031168\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4294868992\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462078\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          16777214\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945726\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4278190082\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462079\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          16777215\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945727\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4278190081\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462080\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          16777216\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945728\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          4278190080\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        1132462081\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        3279945729\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2139095039\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4286578687\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2139095040\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4286578688\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2139095041\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4286578689\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2143289344\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4290772992\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        2147483647\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    },\n    {\n      \"function\": \"f32_q16_rne_bits\",\n      \"arguments\": [\n        4294967295\n      ],\n      \"expected\": {\n        \"status\": \"returned\",\n        \"values\": [\n          2147483648\n        ]\n      }\n    }\n  ],\n  \"warmup_iterations\": 0,\n  \"repetitions\": 1\n}\n"
+            }
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-39a1b0614010ad0204038a880e8e4a0bd7ac962845233eabf029f6c7d41adb51\",\"result\":{\"artifact\":{\"id\":\"a-9eb56bf0a2a24169b9f193f345fa2c32\",\"sha256\":\"bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d\",\"uri\":\"hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6\"},\"byte_length\":\"13164\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-39a1b0614010ad0204038a880e8e4a0bd7ac962845233eabf029f6c7d41adb51",
+              "result": {
+                "artifact": {
+                  "id": "a-9eb56bf0a2a24169b9f193f345fa2c32",
+                  "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+                  "uri": "hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6"
+                },
+                "byte_length": "13164",
+                "content_admitted_as_program": false,
+                "execution_authority_granted": false
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 7216,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf7275e8-17916-d1\",\"report_artifact\":null,\"request_sha256\":\"7df7ee47d9d300400111a1141686c1c7c5f6308524094d488e49bee18fa350db\"},\"request_id\":\"hia_7df7ee47d9d300400111a1141686c1c7c5f6308524094d488e49bee18fa350db\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf7275e8-17916-d1",
+            "report_artifact": null,
+            "request_sha256": "7df7ee47d9d300400111a1141686c1c7c5f6308524094d488e49bee18fa350db"
+          },
+          "request_id": "hia_7df7ee47d9d300400111a1141686c1c7c5f6308524094d488e49bee18fa350db",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 3,
+      "step": "objective_artifact",
+      "tool": "hia_artifact",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-objective-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\": \"hepta.hia.agent.objective.v1\",\n  \"metric\": \"artifact_bytes\",\n  \"required_claims\": [\n    \"core_admission\",\n    \"encoding_check\"\n  ],\n  \"allow_unchanged\": true,\n  \"min_improvement_ratio\": 0,\n  \"require_net_benefit\": false\n}\n"
+        }
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:12:37.137Z",
+      "client_started_ms": 1798776757137,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-9d7355bcdbe47b558e4b6a71b0f4b0eaaca8f9b2e6052f6b0d7039a252be5427\",\"result\":{\"artifact\":{\"id\":\"a-233c0b2d4750412fbfb3d7f864b78e93\",\"sha256\":\"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028\",\"uri\":\"hia://artifacts/a88489e3745f4ce184ecbe86a7769103\"},\"byte_length\":\"237\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-9d7355bcdbe47b558e4b6a71b0f4b0eaaca8f9b2e6052f6b0d7039a252be5427",
+          "result": {
+            "artifact": {
+              "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+              "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+              "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+            },
+            "byte_length": "237",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:12:42.282Z",
+      "client_elapsed_ms": 5145,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf73219a-17916-d4"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798776761486,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf73219a-17916-d4\",\n  \"launch_nonce\": \"e76d89be588246170a6af612e7609908\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1042,\n      \"stored\": 1042\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 4244
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-objective-artifact",
+            "artifact_profile": {
+              "id": "hia-artifact-v1",
+              "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+            },
+            "source": {
+              "kind": "utf8",
+              "text": "{\n  \"schema\": \"hepta.hia.agent.objective.v1\",\n  \"metric\": \"artifact_bytes\",\n  \"required_claims\": [\n    \"core_admission\",\n    \"encoding_check\"\n  ],\n  \"allow_unchanged\": true,\n  \"min_improvement_ratio\": 0,\n  \"require_net_benefit\": false\n}\n"
+            }
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-9d7355bcdbe47b558e4b6a71b0f4b0eaaca8f9b2e6052f6b0d7039a252be5427\",\"result\":{\"artifact\":{\"id\":\"a-233c0b2d4750412fbfb3d7f864b78e93\",\"sha256\":\"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028\",\"uri\":\"hia://artifacts/a88489e3745f4ce184ecbe86a7769103\"},\"byte_length\":\"237\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-9d7355bcdbe47b558e4b6a71b0f4b0eaaca8f9b2e6052f6b0d7039a252be5427",
+              "result": {
+                "artifact": {
+                  "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+                  "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+                  "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+                },
+                "byte_length": "237",
+                "content_admitted_as_program": false,
+                "execution_authority_granted": false
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 7387,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf73219a-17916-d4\",\"report_artifact\":null,\"request_sha256\":\"ab0b8d0382cc0f641a65f65b664ba2a52ef617fac8cad32633bcd84a602bf9ee\"},\"request_id\":\"hia_ab0b8d0382cc0f641a65f65b664ba2a52ef617fac8cad32633bcd84a602bf9ee\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf73219a-17916-d4",
+            "report_artifact": null,
+            "request_sha256": "ab0b8d0382cc0f641a65f65b664ba2a52ef617fac8cad32633bcd84a602bf9ee"
+          },
+          "request_id": "hia_ab0b8d0382cc0f641a65f65b664ba2a52ef617fac8cad32633bcd84a602bf9ee",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 4,
+      "step": "cost_artifact",
+      "tool": "hia_artifact",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-cost-artifact",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "source": {
+          "kind": "utf8",
+          "text": "{\n  \"schema\": \"hepta.hia.agent.cost-policy.v1\",\n  \"external_costs\": {\n    \"model_tokens\": null,\n    \"model_wall_ns\": null,\n    \"discovery_wall_ns\": null\n  },\n  \"external_costs_complete\": false,\n  \"expected_invocations\": \"0\"\n}\n"
+        }
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:12:56.779Z",
+      "client_started_ms": 1798776776779,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-8c5b12d3aba49c97c691a79814e589ae66c230c61538ffda8d6d22057cff678f\",\"result\":{\"artifact\":{\"id\":\"a-e5c1da9592b043f0beebf2ce00357920\",\"sha256\":\"4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753\",\"uri\":\"hia://artifacts/1888446bcb04465e94cecc70a7e53b94\"},\"byte_length\":\"226\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-8c5b12d3aba49c97c691a79814e589ae66c230c61538ffda8d6d22057cff678f",
+          "result": {
+            "artifact": {
+              "id": "a-e5c1da9592b043f0beebf2ce00357920",
+              "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+              "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+            },
+            "byte_length": "226",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:13:03.056Z",
+      "client_elapsed_ms": 6277,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf736a29-17916-d6"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798776779992,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf736a29-17916-d6\",\n  \"launch_nonce\": \"4a2a165c4724d1e521500baaf3104b42\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1042,\n      \"stored\": 1042\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 1604
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-cost-artifact",
+            "artifact_profile": {
+              "id": "hia-artifact-v1",
+              "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+            },
+            "source": {
+              "kind": "utf8",
+              "text": "{\n  \"schema\": \"hepta.hia.agent.cost-policy.v1\",\n  \"external_costs\": {\n    \"model_tokens\": null,\n    \"model_wall_ns\": null,\n    \"discovery_wall_ns\": null\n  },\n  \"external_costs_complete\": false,\n  \"expected_invocations\": \"0\"\n}\n"
+            }
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-8c5b12d3aba49c97c691a79814e589ae66c230c61538ffda8d6d22057cff678f\",\"result\":{\"artifact\":{\"id\":\"a-e5c1da9592b043f0beebf2ce00357920\",\"sha256\":\"4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753\",\"uri\":\"hia://artifacts/1888446bcb04465e94cecc70a7e53b94\"},\"byte_length\":\"226\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-8c5b12d3aba49c97c691a79814e589ae66c230c61538ffda8d6d22057cff678f",
+              "result": {
+                "artifact": {
+                  "id": "a-e5c1da9592b043f0beebf2ce00357920",
+                  "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+                  "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+                },
+                "byte_length": "226",
+                "content_admitted_as_program": false,
+                "execution_authority_granted": false
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 5364,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf736a29-17916-d6\",\"report_artifact\":null,\"request_sha256\":\"b6d50cf692f680e4b98606dd1b86798e07fe48286113b96482cb6bb1d3bbbdc5\"},\"request_id\":\"hia_b6d50cf692f680e4b98606dd1b86798e07fe48286113b96482cb6bb1d3bbbdc5\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf736a29-17916-d6",
+            "report_artifact": null,
+            "request_sha256": "b6d50cf692f680e4b98606dd1b86798e07fe48286113b96482cb6bb1d3bbbdc5"
+          },
+          "request_id": "hia_b6d50cf692f680e4b98606dd1b86798e07fe48286113b96482cb6bb1d3bbbdc5",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 5,
+      "step": "context",
+      "tool": "hia_context",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-context",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+        },
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+        },
+        "baseline_program": {
+          "id": "a-afde37d161e34e0ea7bff193f299d219",
+          "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+          "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+        },
+        "workload": {
+          "id": "a-9eb56bf0a2a24169b9f193f345fa2c32",
+          "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+          "uri": "hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6"
+        },
+        "objective": {
+          "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+          "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+          "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+        },
+        "budget": {
+          "max_candidates": 1,
+          "max_model_tokens": 0,
+          "max_total_wall_ms": 300000,
+          "max_native_wall_ms": 10000,
+          "max_memory_bytes": "268435456",
+          "cost_policy": {
+            "id": "a-e5c1da9592b043f0beebf2ce00357920",
+            "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+            "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+          }
+        }
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:13:26.351Z",
+      "client_started_ms": 1798776806351,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-8623531f46b8a79b68eadec26a8956b552fafcd64118d8350d0e04c98fa1755e\",\"result\":{\"compiler_profile\":{\"id\":\"hia-compiler-v1\",\"sha256\":\"d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f\"},\"context\":{\"id\":\"ctx-16b0ba7fbc3e4f218ee0b775de5b5c14\",\"sha256\":\"49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da\"},\"context_is_execution_authority\":false,\"manifest\":{\"id\":\"a-6fac7448669b4849b4ef3b8d87d77f76\",\"sha256\":\"49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da\",\"uri\":\"hia://artifacts/593cc9faab2b49a08274f81883cf42f1\"},\"resource_reservation_held\":false,\"sampled_at\":\"2027-01-01T04:13:31.521753+00:00\",\"target_profile\":{\"id\":\"hia-target-v1\",\"sha256\":\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\"}},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-8623531f46b8a79b68eadec26a8956b552fafcd64118d8350d0e04c98fa1755e",
+          "result": {
+            "compiler_profile": {
+              "id": "hia-compiler-v1",
+              "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+            },
+            "context": {
+              "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+              "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+            },
+            "context_is_execution_authority": false,
+            "manifest": {
+              "id": "a-6fac7448669b4849b4ef3b8d87d77f76",
+              "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da",
+              "uri": "hia://artifacts/593cc9faab2b49a08274f81883cf42f1"
+            },
+            "resource_reservation_held": false,
+            "sampled_at": "2027-01-01T04:13:31.521753+00:00",
+            "target_profile": {
+              "id": "hia-target-v1",
+              "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+            }
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:13:41.338Z",
+      "client_elapsed_ms": 14987,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf73e661-17916-db"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798776811774,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf73e661-17916-db\",\n  \"launch_nonce\": \"1a8515107ffb5db52ad74ba475fc890c\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1438,\n      \"stored\": 1438\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 4835
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-context",
+            "compiler_profile": {
+              "id": "hia-compiler-v1",
+              "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+            },
+            "target_profile": {
+              "id": "hia-target-v1",
+              "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+            },
+            "baseline_program": {
+              "id": "a-afde37d161e34e0ea7bff193f299d219",
+              "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+              "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+            },
+            "workload": {
+              "id": "a-9eb56bf0a2a24169b9f193f345fa2c32",
+              "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+              "uri": "hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6"
+            },
+            "objective": {
+              "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+              "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+              "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+            },
+            "budget": {
+              "max_candidates": 1,
+              "max_model_tokens": 0,
+              "max_total_wall_ms": 300000,
+              "max_native_wall_ms": 10000,
+              "max_memory_bytes": "268435456",
+              "cost_policy": {
+                "id": "a-e5c1da9592b043f0beebf2ce00357920",
+                "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+                "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+              }
+            }
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-8623531f46b8a79b68eadec26a8956b552fafcd64118d8350d0e04c98fa1755e\",\"result\":{\"compiler_profile\":{\"id\":\"hia-compiler-v1\",\"sha256\":\"d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f\"},\"context\":{\"id\":\"ctx-16b0ba7fbc3e4f218ee0b775de5b5c14\",\"sha256\":\"49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da\"},\"context_is_execution_authority\":false,\"manifest\":{\"id\":\"a-6fac7448669b4849b4ef3b8d87d77f76\",\"sha256\":\"49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da\",\"uri\":\"hia://artifacts/593cc9faab2b49a08274f81883cf42f1\"},\"resource_reservation_held\":false,\"sampled_at\":\"2027-01-01T04:13:31.521753+00:00\",\"target_profile\":{\"id\":\"hia-target-v1\",\"sha256\":\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\"}},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-8623531f46b8a79b68eadec26a8956b552fafcd64118d8350d0e04c98fa1755e",
+              "result": {
+                "compiler_profile": {
+                  "id": "hia-compiler-v1",
+                  "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+                },
+                "context": {
+                  "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+                  "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+                },
+                "context_is_execution_authority": false,
+                "manifest": {
+                  "id": "a-6fac7448669b4849b4ef3b8d87d77f76",
+                  "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da",
+                  "uri": "hia://artifacts/593cc9faab2b49a08274f81883cf42f1"
+                },
+                "resource_reservation_held": false,
+                "sampled_at": "2027-01-01T04:13:31.521753+00:00",
+                "target_profile": {
+                  "id": "hia-target-v1",
+                  "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                }
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 2987,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf73e661-17916-db\",\"report_artifact\":null,\"request_sha256\":\"45659e6708615183be90d5830a4df253a017ab5515a17551025f261d60040756\"},\"request_id\":\"hia_45659e6708615183be90d5830a4df253a017ab5515a17551025f261d60040756\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf73e661-17916-db",
+            "report_artifact": null,
+            "request_sha256": "45659e6708615183be90d5830a4df253a017ab5515a17551025f261d60040756"
+          },
+          "request_id": "hia_45659e6708615183be90d5830a4df253a017ab5515a17551025f261d60040756",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 6,
+      "step": "candidate",
+      "tool": "hia_candidate",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-candidate",
+        "context": {
+          "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+          "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+        },
+        "change": {
+          "kind": "import",
+          "format": "core-json",
+          "source": {
+            "id": "a-afde37d161e34e0ea7bff193f299d219",
+            "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+            "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+          }
+        }
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:15:07.159Z",
+      "client_started_ms": 1798776907159,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-c0a90611bcb599b788175bfc1f690bed3e5e402ece68bc539b0221c30d91ccb5\",\"result\":{\"adopted\":false,\"base_program\":null,\"behavior_equivalence_proved\":false,\"candidate\":{\"id\":\"a-dea46239c261446daa6ddf074f10a0f5\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/7b8bfbde00b140febd0f56e19a2be313\"},\"core_admitted\":true,\"diagnostics\":{\"id\":\"a-a7c8395f24024feaaf3b9c709c847291\",\"sha256\":\"9de559daf2fcb71cb03d2b0f2a4d977656235e74eb8e452e7a63d6a646e2718b\",\"uri\":\"hia://artifacts/fb6eac8790d044e1bbcc127e63bbbd5a\"}},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-c0a90611bcb599b788175bfc1f690bed3e5e402ece68bc539b0221c30d91ccb5",
+          "result": {
+            "adopted": false,
+            "base_program": null,
+            "behavior_equivalence_proved": false,
+            "candidate": {
+              "id": "a-dea46239c261446daa6ddf074f10a0f5",
+              "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+              "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+            },
+            "core_admitted": true,
+            "diagnostics": {
+              "id": "a-a7c8395f24024feaaf3b9c709c847291",
+              "sha256": "9de559daf2fcb71cb03d2b0f2a4d977656235e74eb8e452e7a63d6a646e2718b",
+              "uri": "hia://artifacts/fb6eac8790d044e1bbcc127e63bbbd5a"
+            }
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:15:11.308Z",
+      "client_elapsed_ms": 4149,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf756c6d-17916-e2"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798776911666,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf756c6d-17916-e2\",\n  \"launch_nonce\": \"b0129011b005a34b2978a8c4bc7dfebc\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1236,\n      \"stored\": 1236\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 4998
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-candidate",
+            "context": {
+              "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+              "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+            },
+            "change": {
+              "kind": "import",
+              "format": "core-json",
+              "source": {
+                "id": "a-afde37d161e34e0ea7bff193f299d219",
+                "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+                "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+              }
+            }
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-c0a90611bcb599b788175bfc1f690bed3e5e402ece68bc539b0221c30d91ccb5\",\"result\":{\"adopted\":false,\"base_program\":null,\"behavior_equivalence_proved\":false,\"candidate\":{\"id\":\"a-dea46239c261446daa6ddf074f10a0f5\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/7b8bfbde00b140febd0f56e19a2be313\"},\"core_admitted\":true,\"diagnostics\":{\"id\":\"a-a7c8395f24024feaaf3b9c709c847291\",\"sha256\":\"9de559daf2fcb71cb03d2b0f2a4d977656235e74eb8e452e7a63d6a646e2718b\",\"uri\":\"hia://artifacts/fb6eac8790d044e1bbcc127e63bbbd5a\"}},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-c0a90611bcb599b788175bfc1f690bed3e5e402ece68bc539b0221c30d91ccb5",
+              "result": {
+                "adopted": false,
+                "base_program": null,
+                "behavior_equivalence_proved": false,
+                "candidate": {
+                  "id": "a-dea46239c261446daa6ddf074f10a0f5",
+                  "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+                  "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+                },
+                "core_admitted": true,
+                "diagnostics": {
+                  "id": "a-a7c8395f24024feaaf3b9c709c847291",
+                  "sha256": "9de559daf2fcb71cb03d2b0f2a4d977656235e74eb8e452e7a63d6a646e2718b",
+                  "uri": "hia://artifacts/fb6eac8790d044e1bbcc127e63bbbd5a"
+                }
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 3667,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf756c6d-17916-e2\",\"report_artifact\":null,\"request_sha256\":\"038a60abe07e87fca6c9e821a997de9be84346814e83832cf574c89aa3ee6fe1\"},\"request_id\":\"hia_038a60abe07e87fca6c9e821a997de9be84346814e83832cf574c89aa3ee6fe1\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf756c6d-17916-e2",
+            "report_artifact": null,
+            "request_sha256": "038a60abe07e87fca6c9e821a997de9be84346814e83832cf574c89aa3ee6fe1"
+          },
+          "request_id": "hia_038a60abe07e87fca6c9e821a997de9be84346814e83832cf574c89aa3ee6fe1",
+          "status": "accepted"
+        },
+        "isError": false
+      },
+      "diagnostics_interpretation_pending": false
+    },
+    {
+      "index": 7,
+      "step": "verify_core",
+      "tool": "hia_verify",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-verify-core",
+        "context": {
+          "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+          "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+        },
+        "candidate": {
+          "id": "a-dea46239c261446daa6ddf074f10a0f5",
+          "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+          "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "dispatch_attempted": true,
+      "validated": true,
+      "client_started_at": "2027-01-01T04:17:59.156Z",
+      "client_started_ms": 1798777079156,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-77125a80cc69a36f11d1bd44c277a8fdfb7cb82747bdb4b24c33dfcd8043a2a3\",\"result\":{\"adopted\":false,\"candidate\":{\"id\":\"a-dea46239c261446daa6ddf074f10a0f5\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/7b8bfbde00b140febd0f56e19a2be313\"},\"checks\":[{\"assumptions\":[{\"id\":\"identified_checker_execution\",\"statement\":\"The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.\"}],\"assumptions_artifact\":{\"id\":\"a-accf0d32329a47bf98ec67e94a8a69d2\",\"sha256\":\"b7de8077a12ba58294efcd7e7852c92fa3737e2675df1822c0d6db1f08395bbf\",\"uri\":\"hia://artifacts/cf346865f2ca4ae1b114ff770662f1d8\"},\"checker\":{\"auxiliary_checker_sha256\":null,\"installation\":{\"backend_sha256\":\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"native_helpers_sha256\":\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\",\"worker_sha256\":\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\"},\"method\":\"core_admission\",\"name\":\"hepta.hia_program.verify_program\",\"native_selection_sha256\":\"1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959\",\"python\":{\"implementation\":\"CPython\",\"version\":\"3.12.3\"},\"solver\":null},\"claim\":\"core_admission\",\"domain\":\"Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim\",\"evidence_artifact\":{\"id\":\"a-e8578cb9ffef4f74b61bc6d4e1de23dd\",\"sha256\":\"8ad90d818f45fb231eaf6a542aba65430c0387a1eb8191dc1f94d77d9841dbbd\",\"uri\":\"hia://artifacts/b92d7bfe53d04fc1a4ccdabf2068ba89\"},\"execution_authority_granted\":false,\"global_safety_proved\":false,\"profile\":{\"id\":\"hia-validation-v1\",\"sha256\":\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\"},\"property\":{\"id\":\"core_admission\",\"statement\":\"The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem.\"},\"schema\":\"hepta.hia.agent.proof-result.v1\",\"status\":\"proved\",\"subject\":{\"base_core_sha256\":null,\"base_program\":null,\"candidate\":{\"id\":\"a-dea46239c261446daa6ddf074f10a0f5\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/7b8bfbde00b140febd0f56e19a2be313\"},\"candidate_core_sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"context\":{\"id\":\"ctx-16b0ba7fbc3e4f218ee0b775de5b5c14\",\"sha256\":\"49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da\"},\"kind\":\"core\",\"target_profile\":{\"id\":\"hia-target-v1\",\"sha256\":\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\"}},\"unproved_obligations\":[{\"id\":\"checker_soundness\",\"statement\":\"No machine-checked soundness proof of the Python checker, its models or optional solver is supplied.\"},{\"id\":\"whole_language_soundness\",\"statement\":\"No safety theorem for the complete HIA language or arbitrary programs is established.\"},{\"id\":\"core_to_machine_refinement\",\"statement\":\"No independent semantic refinement from this Core to actual executed machine instructions is established by this check.\"},{\"id\":\"abi_ffi_loading\",\"statement\":\"Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved.\"},{\"id\":\"native_resources\",\"statement\":\"Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved.\"},{\"id\":\"termination_outside_profile\",\"statement\":\"Termination outside the checker's stated domain is not established.\"},{\"id\":\"concurrency_and_side_channels\",\"statement\":\"Concurrency, signals, hardware faults, timing and side-channel properties are not established.\"}],\"validator\":{\"id\":\"hia-validation-v1\",\"sha256\":\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\"}}],\"subject\":{\"kind\":\"core\"},\"verification_receipt\":{\"id\":\"a-327aaf67be2e47be91ae1542844b0afb\",\"sha256\":\"77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b\",\"uri\":\"hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a\"}},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-77125a80cc69a36f11d1bd44c277a8fdfb7cb82747bdb4b24c33dfcd8043a2a3",
+          "result": {
+            "adopted": false,
+            "candidate": {
+              "id": "a-dea46239c261446daa6ddf074f10a0f5",
+              "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+              "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+            },
+            "checks": [
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-accf0d32329a47bf98ec67e94a8a69d2",
+                  "sha256": "b7de8077a12ba58294efcd7e7852c92fa3737e2675df1822c0d6db1f08395bbf",
+                  "uri": "hia://artifacts/cf346865f2ca4ae1b114ff770662f1d8"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": null,
+                  "installation": {
+                    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                  },
+                  "method": "core_admission",
+                  "name": "hepta.hia_program.verify_program",
+                  "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": null
+                },
+                "claim": "core_admission",
+                "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+                "evidence_artifact": {
+                  "id": "a-e8578cb9ffef4f74b61bc6d4e1de23dd",
+                  "sha256": "8ad90d818f45fb231eaf6a542aba65430c0387a1eb8191dc1f94d77d9841dbbd",
+                  "uri": "hia://artifacts/b92d7bfe53d04fc1a4ccdabf2068ba89"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                },
+                "property": {
+                  "id": "core_admission",
+                  "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "base_core_sha256": null,
+                  "base_program": null,
+                  "candidate": {
+                    "id": "a-dea46239c261446daa6ddf074f10a0f5",
+                    "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+                    "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+                  },
+                  "candidate_core_sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+                  "context": {
+                    "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+                    "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+                  },
+                  "kind": "core",
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                }
+              }
+            ],
+            "subject": {
+              "kind": "core"
+            },
+            "verification_receipt": {
+              "id": "a-327aaf67be2e47be91ae1542844b0afb",
+              "sha256": "77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b",
+              "uri": "hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a"
+            }
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:18:14.826Z",
+      "client_elapsed_ms": 15670,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf781c9f-17916-ff"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798777087969,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf781c9f-17916-ff\",\n  \"launch_nonce\": \"12b27d2214fad643ed4bfa17bab2bdfa\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 4756,\n      \"stored\": 4756\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 9123
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-verify-core",
+            "context": {
+              "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+              "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+            },
+            "candidate": {
+              "id": "a-dea46239c261446daa6ddf074f10a0f5",
+              "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+              "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+            },
+            "base_program": null,
+            "validation_profile": {
+              "id": "hia-validation-v1",
+              "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+            },
+            "subject": {
+              "kind": "core"
+            },
+            "claims": [
+              "core_admission"
+            ]
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-77125a80cc69a36f11d1bd44c277a8fdfb7cb82747bdb4b24c33dfcd8043a2a3\",\"result\":{\"adopted\":false,\"candidate\":{\"id\":\"a-dea46239c261446daa6ddf074f10a0f5\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/7b8bfbde00b140febd0f56e19a2be313\"},\"checks\":[{\"assumptions\":[{\"id\":\"identified_checker_execution\",\"statement\":\"The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.\"}],\"assumptions_artifact\":{\"id\":\"a-accf0d32329a47bf98ec67e94a8a69d2\",\"sha256\":\"b7de8077a12ba58294efcd7e7852c92fa3737e2675df1822c0d6db1f08395bbf\",\"uri\":\"hia://artifacts/cf346865f2ca4ae1b114ff770662f1d8\"},\"checker\":{\"auxiliary_checker_sha256\":null,\"installation\":{\"backend_sha256\":\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"native_helpers_sha256\":\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\",\"worker_sha256\":\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\"},\"method\":\"core_admission\",\"name\":\"hepta.hia_program.verify_program\",\"native_selection_sha256\":\"1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959\",\"python\":{\"implementation\":\"CPython\",\"version\":\"3.12.3\"},\"solver\":null},\"claim\":\"core_admission\",\"domain\":\"Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim\",\"evidence_artifact\":{\"id\":\"a-e8578cb9ffef4f74b61bc6d4e1de23dd\",\"sha256\":\"8ad90d818f45fb231eaf6a542aba65430c0387a1eb8191dc1f94d77d9841dbbd\",\"uri\":\"hia://artifacts/b92d7bfe53d04fc1a4ccdabf2068ba89\"},\"execution_authority_granted\":false,\"global_safety_proved\":false,\"profile\":{\"id\":\"hia-validation-v1\",\"sha256\":\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\"},\"property\":{\"id\":\"core_admission\",\"statement\":\"The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem.\"},\"schema\":\"hepta.hia.agent.proof-result.v1\",\"status\":\"proved\",\"subject\":{\"base_core_sha256\":null,\"base_program\":null,\"candidate\":{\"id\":\"a-dea46239c261446daa6ddf074f10a0f5\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/7b8bfbde00b140febd0f56e19a2be313\"},\"candidate_core_sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"context\":{\"id\":\"ctx-16b0ba7fbc3e4f218ee0b775de5b5c14\",\"sha256\":\"49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da\"},\"kind\":\"core\",\"target_profile\":{\"id\":\"hia-target-v1\",\"sha256\":\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\"}},\"unproved_obligations\":[{\"id\":\"checker_soundness\",\"statement\":\"No machine-checked soundness proof of the Python checker, its models or optional solver is supplied.\"},{\"id\":\"whole_language_soundness\",\"statement\":\"No safety theorem for the complete HIA language or arbitrary programs is established.\"},{\"id\":\"core_to_machine_refinement\",\"statement\":\"No independent semantic refinement from this Core to actual executed machine instructions is established by this check.\"},{\"id\":\"abi_ffi_loading\",\"statement\":\"Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved.\"},{\"id\":\"native_resources\",\"statement\":\"Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved.\"},{\"id\":\"termination_outside_profile\",\"statement\":\"Termination outside the checker's stated domain is not established.\"},{\"id\":\"concurrency_and_side_channels\",\"statement\":\"Concurrency, signals, hardware faults, timing and side-channel properties are not established.\"}],\"validator\":{\"id\":\"hia-validation-v1\",\"sha256\":\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\"}}],\"subject\":{\"kind\":\"core\"},\"verification_receipt\":{\"id\":\"a-327aaf67be2e47be91ae1542844b0afb\",\"sha256\":\"77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b\",\"uri\":\"hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a\"}},\"status\":\"completed\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "request_id": "r-77125a80cc69a36f11d1bd44c277a8fdfb7cb82747bdb4b24c33dfcd8043a2a3",
+              "result": {
+                "adopted": false,
+                "candidate": {
+                  "id": "a-dea46239c261446daa6ddf074f10a0f5",
+                  "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+                  "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+                },
+                "checks": [
+                  {
+                    "assumptions": [
+                      {
+                        "id": "identified_checker_execution",
+                        "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                      }
+                    ],
+                    "assumptions_artifact": {
+                      "id": "a-accf0d32329a47bf98ec67e94a8a69d2",
+                      "sha256": "b7de8077a12ba58294efcd7e7852c92fa3737e2675df1822c0d6db1f08395bbf",
+                      "uri": "hia://artifacts/cf346865f2ca4ae1b114ff770662f1d8"
+                    },
+                    "checker": {
+                      "auxiliary_checker_sha256": null,
+                      "installation": {
+                        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                      },
+                      "method": "core_admission",
+                      "name": "hepta.hia_program.verify_program",
+                      "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                      "python": {
+                        "implementation": "CPython",
+                        "version": "3.12.3"
+                      },
+                      "solver": null
+                    },
+                    "claim": "core_admission",
+                    "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+                    "evidence_artifact": {
+                      "id": "a-e8578cb9ffef4f74b61bc6d4e1de23dd",
+                      "sha256": "8ad90d818f45fb231eaf6a542aba65430c0387a1eb8191dc1f94d77d9841dbbd",
+                      "uri": "hia://artifacts/b92d7bfe53d04fc1a4ccdabf2068ba89"
+                    },
+                    "execution_authority_granted": false,
+                    "global_safety_proved": false,
+                    "profile": {
+                      "id": "hia-validation-v1",
+                      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                    },
+                    "property": {
+                      "id": "core_admission",
+                      "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+                    },
+                    "schema": "hepta.hia.agent.proof-result.v1",
+                    "status": "proved",
+                    "subject": {
+                      "base_core_sha256": null,
+                      "base_program": null,
+                      "candidate": {
+                        "id": "a-dea46239c261446daa6ddf074f10a0f5",
+                        "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+                        "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+                      },
+                      "candidate_core_sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+                      "context": {
+                        "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+                        "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+                      },
+                      "kind": "core",
+                      "target_profile": {
+                        "id": "hia-target-v1",
+                        "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                      }
+                    },
+                    "unproved_obligations": [
+                      {
+                        "id": "checker_soundness",
+                        "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                      },
+                      {
+                        "id": "whole_language_soundness",
+                        "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                      },
+                      {
+                        "id": "core_to_machine_refinement",
+                        "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                      },
+                      {
+                        "id": "abi_ffi_loading",
+                        "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                      },
+                      {
+                        "id": "native_resources",
+                        "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                      },
+                      {
+                        "id": "termination_outside_profile",
+                        "statement": "Termination outside the checker's stated domain is not established."
+                      },
+                      {
+                        "id": "concurrency_and_side_channels",
+                        "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                      }
+                    ],
+                    "validator": {
+                      "id": "hia-validation-v1",
+                      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                    }
+                  }
+                ],
+                "subject": {
+                  "kind": "core"
+                },
+                "verification_receipt": {
+                  "id": "a-327aaf67be2e47be91ae1542844b0afb",
+                  "sha256": "77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b",
+                  "uri": "hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a"
+                }
+              },
+              "status": "completed"
+            },
+            "isError": false
+          },
+          "client_elapsed_ms": 8894,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf781c9f-17916-ff\",\"report_artifact\":null,\"request_sha256\":\"97a56f78086eca61b630e0327cc7d48806e10a8cfc1ce061c3a6cb404f15d856\"},\"request_id\":\"hia_97a56f78086eca61b630e0327cc7d48806e10a8cfc1ce061c3a6cb404f15d856\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf781c9f-17916-ff",
+            "report_artifact": null,
+            "request_sha256": "97a56f78086eca61b630e0327cc7d48806e10a8cfc1ce061c3a6cb404f15d856"
+          },
+          "request_id": "hia_97a56f78086eca61b630e0327cc7d48806e10a8cfc1ce061c3a6cb404f15d856",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 8,
+      "step": "emit",
+      "tool": "hia_emit",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "pft971240-q16-native64-v1-emit",
+        "context": {
+          "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+          "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+        },
+        "candidate": {
+          "id": "a-dea46239c261446daa6ddf074f10a0f5",
+          "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+          "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+        },
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+        },
+        "output_kind": "shared",
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+          }
+        },
+        "verification_receipts": [
+          {
+            "id": "a-327aaf67be2e47be91ae1542844b0afb",
+            "sha256": "77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b",
+            "uri": "hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a"
+          }
+        ]
+      },
+      "dispatch_attempted": true,
+      "validated": false,
+      "client_started_at": "2027-01-01T04:18:39.896Z",
+      "client_started_ms": 1798777119896,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"E_HIA_BUDGET\",\"details_artifact\":null,\"message\":\"context total wall budget has expired\",\"phase\":\"context\",\"retry_action\":\"correct_input\"},\"request_id\":\"r-56cf4c420278d6f9f16aef864638206da9106f5920cb42bbef774b72431012ba\",\"status\":\"rejected\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "error": {
+            "code": "E_HIA_BUDGET",
+            "details_artifact": null,
+            "message": "context total wall budget has expired",
+            "phase": "context",
+            "retry_action": "correct_input"
+          },
+          "request_id": "r-56cf4c420278d6f9f16aef864638206da9106f5920cb42bbef774b72431012ba",
+          "status": "rejected",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "transport_exception": null,
+      "client_finished_at": "2027-01-01T04:18:47.146Z",
+      "client_elapsed_ms": 7250,
+      "observations": [
+        {
+          "tool": "h_process_status",
+          "arguments": {
+            "host": "x230",
+            "job_id": "1a2cf78a6c0-17916-103"
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"at_unix_ms\": 1798777123188,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf78a6c0-17916-103\",\n  \"launch_nonce\": \"8060b0bc23d80a6096fd3b9f125f7941\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 901,\n      \"stored\": 901\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          },
+          "client_elapsed_ms": 13858
+        }
+      ],
+      "reconciliations": [
+        {
+          "arguments": {
+            "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+            "request_key": "pft971240-q16-native64-v1-emit",
+            "context": {
+              "id": "ctx-16b0ba7fbc3e4f218ee0b775de5b5c14",
+              "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da"
+            },
+            "candidate": {
+              "id": "a-dea46239c261446daa6ddf074f10a0f5",
+              "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+              "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+            },
+            "backend_profile": {
+              "id": "hia-backend-v1",
+              "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+            },
+            "output_kind": "shared",
+            "codegen": {
+              "kind": "canonical",
+              "lowering_profile": {
+                "id": "hia-lowering-v1",
+                "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+              }
+            },
+            "verification_receipts": [
+              {
+                "id": "a-327aaf67be2e47be91ae1542844b0afb",
+                "sha256": "77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b",
+                "uri": "hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a"
+              }
+            ]
+          },
+          "response": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"E_HIA_BUDGET\",\"details_artifact\":null,\"message\":\"context total wall budget has expired\",\"phase\":\"context\",\"retry_action\":\"correct_input\"},\"request_id\":\"r-56cf4c420278d6f9f16aef864638206da9106f5920cb42bbef774b72431012ba\",\"status\":\"rejected\"}"
+              }
+            ],
+            "structuredContent": {
+              "contract_version": "hepta.hia.agent-native.v1",
+              "error": {
+                "code": "E_HIA_BUDGET",
+                "details_artifact": null,
+                "message": "context total wall budget has expired",
+                "phase": "context",
+                "retry_action": "correct_input"
+              },
+              "request_id": "r-56cf4c420278d6f9f16aef864638206da9106f5920cb42bbef774b72431012ba",
+              "status": "rejected",
+              "error_code": "INVALID_ARGUMENT"
+            },
+            "isError": true
+          },
+          "client_elapsed_ms": 11755,
+          "purpose": "same-key exact-argument reconciliation after original authoritative terminal"
+        }
+      ],
+      "initial_response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf78a6c0-17916-103\",\"report_artifact\":null,\"request_sha256\":\"ef4f898df998e84de74cb59e51fd4ea63a1550529e9720145293bcd4f2f204f7\"},\"request_id\":\"hia_ef4f898df998e84de74cb59e51fd4ea63a1550529e9720145293bcd4f2f204f7\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf78a6c0-17916-103",
+            "report_artifact": null,
+            "request_sha256": "ef4f898df998e84de74cb59e51fd4ea63a1550529e9720145293bcd4f2f204f7"
+          },
+          "request_id": "hia_ef4f898df998e84de74cb59e51fd4ea63a1550529e9720145293bcd4f2f204f7",
+          "status": "accepted"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "readbacks": [
+    {
+      "kind": "process_status",
+      "step": "core_artifact",
+      "arguments": {
+        "host": "x230",
+        "job_id": "1a2cf7039fd-17916-c5"
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798776571217,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cf7039fd-17916-c5\",\n  \"launch_nonce\": \"af95e18a7ba20ffe02e8e16c5c233ed4\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1043,\n      \"stored\": 1043\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "label": "context_manifest",
+      "artifact": {
+        "id": "a-6fac7448669b4849b4ef3b8d87d77f76",
+        "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da",
+        "uri": "hia://artifacts/593cc9faab2b49a08274f81883cf42f1"
+      },
+      "bytes": 1954,
+      "sha256": "49dac2505541edd77758f41f79d6d882179294ce7eec7e5890fc5093c41435da",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "candidate_diagnostics",
+      "artifact": {
+        "id": "a-a7c8395f24024feaaf3b9c709c847291",
+        "sha256": "9de559daf2fcb71cb03d2b0f2a4d977656235e74eb8e452e7a63d6a646e2718b",
+        "uri": "hia://artifacts/fb6eac8790d044e1bbcc127e63bbbd5a"
+      },
+      "bytes": 245,
+      "sha256": "9de559daf2fcb71cb03d2b0f2a4d977656235e74eb8e452e7a63d6a646e2718b",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "registered_core",
+      "artifact": {
+        "id": "a-afde37d161e34e0ea7bff193f299d219",
+        "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+        "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+      },
+      "bytes": 5120,
+      "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "registered_cost",
+      "artifact": {
+        "id": "a-e5c1da9592b043f0beebf2ce00357920",
+        "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+        "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+      },
+      "bytes": 226,
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "registered_objective",
+      "artifact": {
+        "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+        "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+        "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+      },
+      "bytes": 237,
+      "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "registered_workload",
+      "artifact": {
+        "id": "a-9eb56bf0a2a24169b9f193f345fa2c32",
+        "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+        "uri": "hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6"
+      },
+      "bytes": 13164,
+      "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "core_verification_receipt",
+      "artifact": {
+        "id": "a-327aaf67be2e47be91ae1542844b0afb",
+        "sha256": "77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b",
+        "uri": "hia://artifacts/ca79d981e2c24f8285d17ffc1e96f22a"
+      },
+      "bytes": 4574,
+      "sha256": "77905c824705214eb3ed1d9c34a5b112b653906630996440e141f58ae3cfa03b",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "candidate_canonical",
+      "artifact": {
+        "id": "a-dea46239c261446daa6ddf074f10a0f5",
+        "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+        "uri": "hia://artifacts/7b8bfbde00b140febd0f56e19a2be313"
+      },
+      "bytes": 5119,
+      "sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "core_admission_assumptions",
+      "artifact": {
+        "id": "a-accf0d32329a47bf98ec67e94a8a69d2",
+        "sha256": "b7de8077a12ba58294efcd7e7852c92fa3737e2675df1822c0d6db1f08395bbf",
+        "uri": "hia://artifacts/cf346865f2ca4ae1b114ff770662f1d8"
+      },
+      "bytes": 1857,
+      "sha256": "b7de8077a12ba58294efcd7e7852c92fa3737e2675df1822c0d6db1f08395bbf",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    },
+    {
+      "label": "core_admission_evidence",
+      "artifact": {
+        "id": "a-e8578cb9ffef4f74b61bc6d4e1de23dd",
+        "sha256": "8ad90d818f45fb231eaf6a542aba65430c0387a1eb8191dc1f94d77d9841dbbd",
+        "uri": "hia://artifacts/b92d7bfe53d04fc1a4ccdabf2068ba89"
+      },
+      "bytes": 3407,
+      "sha256": "8ad90d818f45fb231eaf6a542aba65430c0387a1eb8191dc1f94d77d9841dbbd",
+      "pages": 1,
+      "complete": true,
+      "next_cursor": null
+    }
+  ],
+  "artifacts": {
+    "core": {
+      "id": "a-afde37d161e34e0ea7bff193f299d219",
+      "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+      "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+    },
+    "workload_artifact": {
+      "id": "a-9eb56bf0a2a24169b9f193f345fa2c32",
+      "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d",
+      "uri": "hia://artifacts/30069217c87a4cd1b3e2b22ee0c320c6"
+    },
+    "objective_artifact": {
+      "id": "a-233c0b2d4750412fbfb3d7f864b78e93",
+      "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028",
+      "uri": "hia://artifacts/a88489e3745f4ce184ecbe86a7769103"
+    },
+    "cost_artifact": {
+      "id": "a-e5c1da9592b043f0beebf2ce00357920",
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+      "uri": "hia://artifacts/1888446bcb04465e94cecc70a7e53b94"
+    }
+  },
+  "checks": [
+    {
+      "step": "core_artifact",
+      "check": "original terminal binding completed; raw bytes/sha registration only",
+      "ok": true
+    },
+    {
+      "step": "workload_artifact",
+      "check": "exact registered bytes/sha and data-only authority",
+      "ok": true
+    },
+    {
+      "step": "objective_artifact",
+      "check": "exact registered bytes/sha and data-only authority",
+      "ok": true
+    },
+    {
+      "step": "cost_artifact",
+      "check": "exact registered bytes/sha and data-only authority",
+      "ok": true
+    },
+    {
+      "step": "context",
+      "check": "full immutable manifest / installation / profile / source / workload / budget",
+      "ok": true
+    },
+    {
+      "step": "candidate",
+      "check": "candidate canonical SHA equals context baseline; whole_program_checked",
+      "ok": true
+    },
+    {
+      "step": "candidate",
+      "check": "diagnostics.input_sha256 equals frozen raw source",
+      "expected": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+      "actual": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+      "ok": false
+    },
+    {
+      "step": "candidate",
+      "check": "root-approved exact raw/canonical semantics; original expected mismatch retained",
+      "ok": true
+    },
+    {
+      "step": "verify_core",
+      "check": "proved admission / exact candidate/context/profile/installation; no native theorem",
+      "ok": true
+    },
+    {
+      "step": "collection",
+      "check": "10 issued artifacts byte-hash complete; all8 original worker stdout EOF / installation / semantic response",
+      "ok": true
+    }
+  ],
+  "stopped": true,
+  "adopt_calls": 0,
+  "model_calls": 0,
+  "collection_budget": {
+    "max_bytes": 16777216,
+    "max_pages": 512,
+    "bytes_read": 48405,
+    "pages": 18
+  },
+  "orchestration_observations": [
+    {
+      "kind": "read accepted initially treated as noncompleted gate",
+      "resolved_under_original_identity": true,
+      "changed_wire_request": false
+    },
+    {
+      "kind": "worker emit semantic response comparison",
+      "observed_adapter_addition": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "worker_response_unchanged": true,
+      "full_raw_both_retained": true,
+      "not_a_new_execution": true
+    }
+  ],
+  "worker_stdout_checks": [
+    {
+      "step": "core_artifact",
+      "job_id": "1a2cf7039fd-17916-c5",
+      "request_sha256": "dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6",
+      "stdout_bytes": 1043,
+      "stdout_sha256": "36ca6f0dd2c72a3cf2f54d081db245ac1549006aebcecb549c420f9b60e95f9e",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "workload_artifact",
+      "job_id": "1a2cf7275e8-17916-d1",
+      "request_sha256": "7df7ee47d9d300400111a1141686c1c7c5f6308524094d488e49bee18fa350db",
+      "stdout_bytes": 1044,
+      "stdout_sha256": "36f8b0fcfc7797270a964408b5b54758d25af882ac7e739bfa6860943121f1a8",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "objective_artifact",
+      "job_id": "1a2cf73219a-17916-d4",
+      "request_sha256": "ab0b8d0382cc0f641a65f65b664ba2a52ef617fac8cad32633bcd84a602bf9ee",
+      "stdout_bytes": 1042,
+      "stdout_sha256": "338455fc88bf1db7e99d9206cc32d8385b39783e9112e27a19510123f16144be",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "cost_artifact",
+      "job_id": "1a2cf736a29-17916-d6",
+      "request_sha256": "b6d50cf692f680e4b98606dd1b86798e07fe48286113b96482cb6bb1d3bbbdc5",
+      "stdout_bytes": 1042,
+      "stdout_sha256": "ec63a6bca8d9dcfa16cccb134eec776643ddcf9d8ef1ae9a05660fcef9526080",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "context",
+      "job_id": "1a2cf73e661-17916-db",
+      "request_sha256": "45659e6708615183be90d5830a4df253a017ab5515a17551025f261d60040756",
+      "stdout_bytes": 1438,
+      "stdout_sha256": "0da60f61c200dd4e84091c4554c5d96deffc22adb66e7ac1a93c888afcdb3148",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "candidate",
+      "job_id": "1a2cf756c6d-17916-e2",
+      "request_sha256": "038a60abe07e87fca6c9e821a997de9be84346814e83832cf574c89aa3ee6fe1",
+      "stdout_bytes": 1236,
+      "stdout_sha256": "447bf772326b9ad724093d360d531e0a3ba89b8599ac0965ed563f5ea597a75a",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "verify_core",
+      "job_id": "1a2cf781c9f-17916-ff",
+      "request_sha256": "97a56f78086eca61b630e0327cc7d48806e10a8cfc1ce061c3a6cb404f15d856",
+      "stdout_bytes": 4756,
+      "stdout_sha256": "0cef5b1edb6a4b7b50b6180435fe2c6184761cf8c897d864aeee8f452f1f777d",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "completed",
+      "adapter_added_error_code": null
+    },
+    {
+      "step": "emit",
+      "job_id": "1a2cf78a6c0-17916-103",
+      "request_sha256": "ef4f898df998e84de74cb59e51fd4ea63a1550529e9720145293bcd4f2f204f7",
+      "stdout_bytes": 901,
+      "stdout_sha256": "3fce1f6684d072f9cb640381dfbe55dd4a747388644277180499a8e9976fc694",
+      "stderr_bytes": 0,
+      "complete": true,
+      "installation_verified": true,
+      "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+      "semantic_status": "rejected",
+      "adapter_added_error_code": "INVALID_ARGUMENT"
+    }
+  ],
+  "semantic_amendment": {
+    "schema": "pft.q16.diagnostics-semantic-amendment.v1",
+    "authorization": "Root explicit instruction to continue original context and remaining four original keys after independent raw-minus-LF byte verification",
+    "prior_expected_raw_gate_preserved": true,
+    "raw_source_sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+    "canonical_core_sha256": "a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04",
+    "raw_bytes": 5120,
+    "canonical_bytes": 5119,
+    "diagnostics_input_semantics": "canonical admitted program",
+    "source_artifact_semantics": "raw UTF8 original",
+    "context_and_candidate_refs_unchanged": true,
+    "source_claims_profile_workload_budget_unchanged": true,
+    "new_context_or_candidate": false,
+    "client_recorded_at": "2027-01-01T04:17:59.143Z",
+    "client_context_elapsed_ms": 272792
+  },
+  "terminal": {
+    "unique_mutation_requests": 8,
+    "completed_semantic_requests": 7,
+    "rejected_semantic_requests": 1,
+    "not_submitted": [
+      "verify_encoding",
+      "evaluate"
+    ],
+    "service_error": {
+      "code": "E_HIA_BUDGET",
+      "details_artifact": null,
+      "message": "context total wall budget has expired",
+      "phase": "context",
+      "retry_action": "correct_input"
+    },
+    "build_artifacts_observed": 0,
+    "reference_top_level_calls": 0,
+    "native_top_level_calls": 0,
+    "adopt_calls": 0,
+    "model_calls": 0,
+    "complete_child_cpu_seconds": null,
+    "complete_child_peak_rss_bytes": null,
+    "no_new_context": true,
+    "no_budget_change": true
+  },
+  "collection_complete": true,
+  "collection_incomplete": false,
+  "finalized_at": "2027-01-01T04:22:27.922Z"
+}

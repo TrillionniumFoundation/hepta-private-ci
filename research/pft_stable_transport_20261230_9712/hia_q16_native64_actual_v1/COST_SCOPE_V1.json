@@ -1,0 +1,366 @@
+{
+  "schema": "pft.q16.actual.cost-scope.v1",
+  "tool_calls": 62,
+  "by_role": {
+    "unique_request": {
+      "calls": 8,
+      "known_client_latency_sum_ms": 69170,
+      "missing_client_latency_count": 0
+    },
+    "same_request_reconciliation": {
+      "calls": 8,
+      "known_client_latency_sum_ms": 54495,
+      "missing_client_latency_count": 0
+    },
+    "original_process_log_read": {
+      "calls": 8,
+      "known_client_latency_sum_ms": 130663,
+      "missing_client_latency_count": 0
+    },
+    "original_status": {
+      "calls": 8,
+      "known_client_latency_sum_ms": 46627,
+      "missing_client_latency_count": 1
+    },
+    "artifact_read": {
+      "calls": 10,
+      "known_client_latency_sum_ms": 81107,
+      "missing_client_latency_count": 0
+    },
+    "original_read_status": {
+      "calls": 10,
+      "known_client_latency_sum_ms": 122919,
+      "missing_client_latency_count": 0
+    },
+    "original_read_reconciliation": {
+      "calls": 10,
+      "known_client_latency_sum_ms": 102101,
+      "missing_client_latency_count": 0
+    }
+  },
+  "calls": [
+    {
+      "role": "unique_request",
+      "step": "core_artifact",
+      "ms": 9061
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "core_artifact",
+      "ms": 7225
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "core_artifact",
+      "ms": 13532
+    },
+    {
+      "role": "unique_request",
+      "step": "workload_artifact",
+      "ms": 6631
+    },
+    {
+      "role": "original_status",
+      "step": "workload_artifact",
+      "ms": 7965
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "workload_artifact",
+      "ms": 7216
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "workload_artifact",
+      "ms": 13353
+    },
+    {
+      "role": "unique_request",
+      "step": "objective_artifact",
+      "ms": 5145
+    },
+    {
+      "role": "original_status",
+      "step": "objective_artifact",
+      "ms": 4244
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "objective_artifact",
+      "ms": 7387
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "objective_artifact",
+      "ms": 13529
+    },
+    {
+      "role": "unique_request",
+      "step": "cost_artifact",
+      "ms": 6277
+    },
+    {
+      "role": "original_status",
+      "step": "cost_artifact",
+      "ms": 1604
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "cost_artifact",
+      "ms": 5364
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "cost_artifact",
+      "ms": 13271
+    },
+    {
+      "role": "unique_request",
+      "step": "context",
+      "ms": 14987
+    },
+    {
+      "role": "original_status",
+      "step": "context",
+      "ms": 4835
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "context",
+      "ms": 2987
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "context",
+      "ms": 13658
+    },
+    {
+      "role": "unique_request",
+      "step": "candidate",
+      "ms": 4149
+    },
+    {
+      "role": "original_status",
+      "step": "candidate",
+      "ms": 4998
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "candidate",
+      "ms": 3667
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "candidate",
+      "ms": 13293
+    },
+    {
+      "role": "unique_request",
+      "step": "verify_core",
+      "ms": 15670
+    },
+    {
+      "role": "original_status",
+      "step": "verify_core",
+      "ms": 9123
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "verify_core",
+      "ms": 8894
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "verify_core",
+      "ms": 24579
+    },
+    {
+      "role": "unique_request",
+      "step": "emit",
+      "ms": 7250
+    },
+    {
+      "role": "original_status",
+      "step": "emit",
+      "ms": 13858
+    },
+    {
+      "role": "same_request_reconciliation",
+      "step": "emit",
+      "ms": 11755
+    },
+    {
+      "role": "original_process_log_read",
+      "step": "emit",
+      "ms": 25448
+    },
+    {
+      "role": "original_status",
+      "step": "core_artifact",
+      "ms": null
+    },
+    {
+      "role": "artifact_read",
+      "label": "context_manifest",
+      "ms": 4657
+    },
+    {
+      "role": "original_read_status",
+      "label": "context_manifest",
+      "ms": 1837
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "context_manifest",
+      "ms": 46482
+    },
+    {
+      "role": "artifact_read",
+      "label": "candidate_diagnostics",
+      "ms": 5024
+    },
+    {
+      "role": "original_read_status",
+      "label": "candidate_diagnostics",
+      "ms": 4722
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "candidate_diagnostics",
+      "ms": 4927
+    },
+    {
+      "role": "artifact_read",
+      "label": "registered_core",
+      "ms": 1540
+    },
+    {
+      "role": "original_read_status",
+      "label": "registered_core",
+      "ms": 4733
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "registered_core",
+      "ms": 8891
+    },
+    {
+      "role": "artifact_read",
+      "label": "registered_cost",
+      "ms": 6262
+    },
+    {
+      "role": "original_read_status",
+      "label": "registered_cost",
+      "ms": 8361
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "registered_cost",
+      "ms": 7031
+    },
+    {
+      "role": "artifact_read",
+      "label": "registered_objective",
+      "ms": 5961
+    },
+    {
+      "role": "original_read_status",
+      "label": "registered_objective",
+      "ms": 4233
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "registered_objective",
+      "ms": 11477
+    },
+    {
+      "role": "artifact_read",
+      "label": "registered_workload",
+      "ms": 6214
+    },
+    {
+      "role": "original_read_status",
+      "label": "registered_workload",
+      "ms": 8722
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "registered_workload",
+      "ms": 7265
+    },
+    {
+      "role": "artifact_read",
+      "label": "core_verification_receipt",
+      "ms": 12866
+    },
+    {
+      "role": "original_read_status",
+      "label": "core_verification_receipt",
+      "ms": 22530
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "core_verification_receipt",
+      "ms": 2486
+    },
+    {
+      "role": "artifact_read",
+      "label": "candidate_canonical",
+      "ms": 12858
+    },
+    {
+      "role": "original_read_status",
+      "label": "candidate_canonical",
+      "ms": 22549
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "candidate_canonical",
+      "ms": 3505
+    },
+    {
+      "role": "artifact_read",
+      "label": "core_admission_assumptions",
+      "ms": 12865
+    },
+    {
+      "role": "original_read_status",
+      "label": "core_admission_assumptions",
+      "ms": 22546
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "core_admission_assumptions",
+      "ms": 3509
+    },
+    {
+      "role": "artifact_read",
+      "label": "core_admission_evidence",
+      "ms": 12860
+    },
+    {
+      "role": "original_read_status",
+      "label": "core_admission_evidence",
+      "ms": 22686
+    },
+    {
+      "role": "original_read_reconciliation",
+      "label": "core_admission_evidence",
+      "ms": 6528
+    }
+  ],
+  "known_sum_is_not_end_to_end_wall_or_cpu": true,
+  "parallel_read_calls_overlap": true,
+  "cpu_seconds": null,
+  "peak_rss_bytes": null,
+  "H_service_cost": null,
+  "LLM_reasoning_cost": null,
+  "discovery_cost_in_this_sum": false,
+  "github_cost_in_this_sum": false,
+  "emit_build_completion": 0,
+  "encoding_build_request": 0,
+  "native_calls": 0,
+  "VM_calls": 0,
+  "cost_ledger_artifact_issued": false
+}

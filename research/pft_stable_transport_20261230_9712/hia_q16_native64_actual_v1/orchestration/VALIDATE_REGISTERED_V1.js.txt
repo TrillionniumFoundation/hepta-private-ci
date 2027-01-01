@@ -1,0 +1,8 @@
+function(stepName){
+ const state=load("q16_native64_actual_state_v1"),rec=state.steps.find(x=>x.step===stepName);
+ const plan=JSON.parse(load("q16_finite_prepared_payload")["REQUEST_SEQUENCE_V1.json"]);
+ const want=plan.sequence.find(x=>x.step===stepName).accept,r=rec?.response?.structuredContent;
+ if(r?.status!=="completed"||r.result.artifact.sha256!==want.artifact_sha256||r.result.byte_length!==want.byte_length||r.result.content_admitted_as_program!==false||r.result.execution_authority_granted!==false)throw Error("artifact identity rejection "+stepName);
+ rec.validated=true;state.stopped=false;state.artifacts[stepName]=r.result.artifact;
+ state.checks.push({step:stepName,check:"exact registered bytes/sha and data-only authority",ok:true});store("q16_native64_actual_state_v1",state);return r.result.artifact;
+}

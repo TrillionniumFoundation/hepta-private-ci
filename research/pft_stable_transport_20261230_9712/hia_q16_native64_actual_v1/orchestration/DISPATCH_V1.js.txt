@@ -1,0 +1,25 @@
+async function(stepName){
+ const state=load("q16_native64_actual_state_v1"),payload=load("q16_finite_prepared_payload");
+ const plan=JSON.parse(payload["REQUEST_SEQUENCE_V1.json"]);
+ const index=plan.sequence.findIndex(x=>x.step===stepName),item=plan.sequence[index];
+ if(index<0||state.stopped||state.steps.some(x=>x.step===stepName)||state.steps.length!==index||state.steps.some(x=>x.validated!==true))throw Error("dispatch state gate");
+ function resolve(v){
+  if(v&&typeof v==="object"&&!Array.isArray(v)&&v.$file_utf8){const t=payload[v.$file_utf8];if(typeof t!=="string")throw Error("file binding missing");return t;}
+  if(v&&typeof v==="object"&&!Array.isArray(v)&&v.$completed_result){
+   const old=state.steps.find(x=>x.step===v.$completed_result);
+   if(!old||!old.validated||old.response?.structuredContent?.status!=="completed")throw Error("completed binding missing");
+   const result=old.response.structuredContent.result[v.field];if(result===undefined)throw Error("issued field missing");return JSON.parse(JSON.stringify(result));
+  }
+  if(Array.isArray(v))return v.map(resolve);
+  if(v&&typeof v==="object")return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,resolve(x)]));
+  return v;
+ }
+ const args=resolve(item.arguments),record={index:index+1,step:stepName,tool:item.tool,arguments:args,dispatch_attempted:true,validated:false,client_started_at:new Date().toISOString(),client_started_ms:Date.now(),response:null,transport_exception:null};
+ state.steps.push(record);state.stage=stepName+"_DISPATCHING";store("q16_native64_actual_state_v1",state);store("q16_native64_request_"+stepName,args);
+ try{record.response=await tools["mcp__codex_apps__h_"+item.tool](args);}
+ catch(e){record.transport_exception={name:e?.name||"Error",message:String(e?.message||e)};state.stopped=true;state.stage=stepName+"_TRANSPORT_UNKNOWN";}
+ record.client_finished_at=new Date().toISOString();record.client_elapsed_ms=Date.now()-record.client_started_ms;
+ if(record.response){const st=record.response.structuredContent?.status;state.stage=stepName+"_"+(st||"UNPARSED").toUpperCase();if(st!=="completed")state.stopped=true;}
+ store("q16_native64_actual_state_v1",state);store("q16_native64_response_"+stepName,record.response||record.transport_exception);
+ return record;
+}

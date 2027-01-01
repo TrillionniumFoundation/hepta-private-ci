@@ -43,9 +43,15 @@ dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方�
 
 [Q16原Core与数学映射](../hia_q16_f32_integer_helper_v1/THEORY_AND_SOURCE_MAPPING_V1_ZH.md)已实现有限F32位模式到有号Q16整数的42-op程序，包含全部异常值及非法输入sentinel处理。原Core只用整数、比较、select和checked shift，不依赖FP舍入环境。
 
-[正常64词执行准备](../hia_q16_native64_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)及[Root审阅](../hia_q16_native64_prepared_v1/ROOT_ENTRY_REVIEW_V1_ZH.md)已就绪，按实际返回的普通direct合同进入有限参考/原生对照链。固定64词、0warmup、1repetition、1candidate；尚未将执行终态写入本状态。原unsigned scalar-call独立checker不包含shift的事实保持有效，未改白名单、effects或安装选择。
+[首轮原执行](../hia_q16_native64_actual_v1/RESULTS_V1_ZH.md)现已完整保全：8个唯一mutation中前7个完成，第8个emit在机器码生成前被原context的300秒绝对经过时间门拒绝（E_HIA_BUDGET）。Core准入通过；native artifact、encoding_check、VM/native样本和adopt均未发生。H durable job成功只表示回执完整，不能替代HIA语义拒绝。62次实际H调用与失败成本均保留。
+
+客户端首次误解accepted读取终态，并误将diagnostics.input_sha256当成raw身份；完整原件表明raw5120B与canonical5119B仅差末尾LF，Root核对后显式补记字段语义，未改程序或预算。该核对消耗原context寿命；原过期context没有重启或延长。[V1字段补记](../hia_q16_native64_prepared_v1/ROOT_CANONICAL_FIELD_AMENDMENT_V1_ZH.md)与原失败同时保存。独立V2正在静态准备，复用已注册immutable输入并提前完成字段检查，实际派发与结果另记。原unsigned scalar-call独立checker的shift缺口仍在。
 
 这个helper给HIA一个具体可测的数值职责；它不是完整Cell gate、更不是整个Torch或大模型前向HIA实现。全部机器输入证明、真实模型接线和性能比较仍要各自完成。
+
+## 一次前向与组合条件
+
+[执行与组合推导](../cell_execution_composition_v1/THEORY_V1_ZH.md)补齐同一主体hidden、冻结选路、完整head机器图和计算期间稳定权重四项条件；支持外逐点与路径保持、完整softmax的局部KL上界、不同补丁球的整数不相交判据、原子发布与读者版本寿命均逐项给出。真实接线源码是一次主体前向的独占CPU head pre-hook，仍待正常原生实验核验；离线选择不充当native调用。
 
 ## 剩余系统工作
 
@@ -55,7 +61,7 @@ dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方�
 | Cell选择 | 生产与独立整数构造通过，旧76路由实际通过 | 新64离线选择、真实head前门控、目标持续触发与原父恢复 |
 | 去中心化数值合并 | 四块完整精确合并与消息字节已测 | 多主机运营、压缩/共同上下文成本、版本一致性与原子提交 |
 | 活跃模型闭环 | inactive存储、来源版本和有界读取接口 | 独立Outcome、owner接纳、完整切换、下次正常消费、失败回滚 |
-| HIA运行 | 42-op原Core与正常64词执行合同完成 | 实际终态、完整机器原件、全输入checker支持及实际gate调用 |
+| HIA运行 | 42-op Core准入通过；首轮在emit前因300秒context过期拒绝，完整原件已保全 | 新一轮正常有界原生执行、全输入checker支持及实际gate调用 |
 | 跨来源持续质量 | 有限正面编辑、真实新64失败；HCSN既有两候选质量失败 | 独立任务收益、跨类别保持、长期容量和真实使用成本 |
 | 大规模非线性参数场 | 可达性/非可辨识性证明与小模型实例 | 特征稳定性、余项/事件/观测合同及真实大规模性能 |
 

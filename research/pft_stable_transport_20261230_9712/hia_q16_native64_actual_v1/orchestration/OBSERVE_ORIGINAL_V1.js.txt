@@ -1,0 +1,25 @@
+async function(stepName){
+ const state=load("q16_native64_actual_state_v1"),rec=state.steps.find(x=>x.step===stepName);
+ const norm=r=>r?.structuredContent||JSON.parse((r?.content||[]).find(x=>x.type==="text")?.text||"null");
+ if(!rec||norm(rec.response)?.status!=="accepted")throw Error("only original accepted operation");
+ const op=norm(rec.response).operation;if(!op?.host||!op?.job_id)throw Error("missing operation");
+ const args={host:op.host,job_id:op.job_id},start=Date.now();
+ const status=await tools.mcp__codex_apps__h_process_status(args);
+ rec.observations=rec.observations||[];rec.observations.push({tool:"h_process_status",arguments:args,response:status,client_elapsed_ms:Date.now()-start});
+ store("q16_native64_actual_state_v1",state);
+ const statusBody=norm(status);
+ let terminal=statusBody;
+ if(!statusBody?.output_complete&&["starting","running","launching","queued"].includes(statusBody?.state)){
+  const wa={...args,timeout_seconds:30},t=Date.now(),wr=await tools.mcp__codex_apps__h_process_wait(wa);
+  rec.observations.push({tool:"h_process_wait",arguments:wa,response:wr,client_elapsed_ms:Date.now()-t});
+  store("q16_native64_actual_state_v1",state);terminal=norm(wr);
+ }
+ if(terminal?.state!=="succeeded"||terminal?.exit_code!==0||terminal?.output_complete!==true||terminal?.output_durable!==true){return {step:stepName,terminal,reconciled:false};}
+ const t=Date.now(),r=await tools["mcp__codex_apps__h_"+rec.tool](rec.arguments);
+ rec.reconciliations=rec.reconciliations||[];rec.reconciliations.push({arguments:rec.arguments,response:r,client_elapsed_ms:Date.now()-t,purpose:"same-key exact-argument reconciliation after original authoritative terminal"});
+ rec.initial_response=rec.initial_response||rec.response;rec.response=r;
+ const n=norm(r);state.stage=stepName+"_"+String(n?.status||"UNPARSED").toUpperCase();state.stopped=n?.status!=="completed";
+ store("q16_native64_actual_state_v1",state);
+ store("q16_native64_"+stepName+"_reconciliation_raw",r);
+ return {step:stepName,terminal,reconciled:true,response:n};
+}

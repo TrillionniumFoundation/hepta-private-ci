@@ -1,0 +1,23 @@
+async function(label,artifact){
+ const sha=Function("return ("+load("metadata_sha256_utf8_function_v1")+")")();
+ const byteLen=s=>unescape(encodeURIComponent(s)).length;
+ const pages=[];let cursor,body="",complete=false;
+ for(;;){
+  const state=load("q16_native64_actual_state_v1");
+  if(state.collection_budget.pages>=512||state.collection_budget.bytes_read+65536>16777216)break;
+  const args={artifact,catalog_sha256:state.steps[0].arguments.catalog_sha256,max_bytes:65536};if(cursor)args.cursor=cursor;
+  const t=Date.now(),r=await tools.mcp__codex_apps__h_hia_read(args);
+  pages.push({arguments:args,response:r,client_elapsed_ms:Date.now()-t});
+  store("q16_native64_read_"+label+"_pages",pages);
+  const n=r.structuredContent||JSON.parse((r.content||[]).find(x=>x.type==="text")?.text||"null");
+  const s=load("q16_native64_actual_state_v1");s.collection_budget.pages++;
+  if(n?.status!=="completed"||n.result?.encoding!=="utf8"||JSON.stringify(n.result.artifact)!==JSON.stringify(artifact)){s.stopped=true;s.stage="READ_IDENTITY_OR_ENCODING_FAILURE";store("q16_native64_actual_state_v1",s);throw Error("artifact read gate "+label);}
+  const bytes=byteLen(n.result.content);s.collection_budget.bytes_read+=bytes;store("q16_native64_actual_state_v1",s);
+  body+=n.result.content;cursor=n.result.next_cursor;if(!cursor){complete=true;break;}
+ }
+ const record={label,artifact,bytes:byteLen(body),sha256:sha(body),pages:pages.length,complete,next_cursor:cursor||null};
+ if(complete&&record.sha256!==artifact.sha256)throw Error("artifact digest mismatch "+label);
+ store("q16_native64_read_"+label+"_text",body);store("q16_native64_read_"+label+"_identity",record);
+ const state=load("q16_native64_actual_state_v1");state.readbacks.push(record);if(!complete)state.collection_incomplete=true;store("q16_native64_actual_state_v1",state);
+ return {record,text:body};
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "pft.cell-gated-head.rule.v1",
+  "status": "frozen_rule_before_new64_unblinding; no_numeric_execution",
+  "architecture": "fixed body; Boolean route selects complete parent W0 or existing W1; no summed patches",
+  "dimension": 128,
+  "teacher_anchors": 12,
+  "development_protection_anchors": 64,
+  "edited_row_ids": [
+    0,
+    2502,
+    4797
+  ],
+  "scale": 65536,
+  "domain_abs_bound": 256,
+  "domain_abs_f32_word_hex": "43800000",
+  "rounding": "exact integer nearest with ties-to-even of S times binary32; apply sign last; both zeros -> integer0",
+  "finite_rule": "magnitude_word < 0x7f800000",
+  "normal_scaled": "(2^23+fraction_bits)*2^(exponent_field-134)",
+  "subnormal_scaled": "fraction_bits*2^-133",
+  "right_shift_rule": "n>=25 ->0; 1<=n<=24 quotient/remainder, increment iff remainder>half or remainder==half and quotient odd",
+  "integer_coordinate_bound": 16777216,
+  "squared_distance_bound_decimal": "144115188075855872",
+  "old_anchor_invalid": "reject entire construction; never drop an anchor",
+  "quantized_teacher_protect_collision": "any D_i=0 rejects entire construction",
+  "D_i": "minimum over all64 old protection anchors of 128-coordinate exact integer squared distance",
+  "R_i": "floor(D_i/4)",
+  "radius_divisor": 4,
+  "radius_rule_adjustment_after_new64": false,
+  "query_invalid": "route0 parent; record first invalid word and reason, do not evaluate candidate head",
+  "gate": "route1 iff at least one squared distance <= its fixed R_i; closed balls; overlap selects the same W1 once",
+  "construction_distance_coordinates": 98304,
+  "construction_distance_pairs": 768,
+  "query_max_distance_coordinates": 1536,
+  "query_centers": 12,
+  "body_format": {
+    "centers_i32_le": {
+      "offset": 0,
+      "bytes": 6144,
+      "shape": [
+        12,
+        128
+      ]
+    },
+    "radii_u64_le": {
+      "offset": 6144,
+      "bytes": 96,
+      "shape": [
+        12
+      ]
+    },
+    "patch_f32_le": {
+      "offset": 6240,
+      "bytes": 1536,
+      "shape": [
+        3,
+        128
+      ]
+    },
+    "total_bytes": 7776
+  },
+  "new64_outputs_used_for_rule_or_anchor_selection": false,
+  "new64_future_role": "fixed-condition branch replay only; no post-result rule/radius/candidate tuning",
+  "native_gated_module_executed": false,
+  "global_linear_head": false,
+  "foundation_completion": false,
+  "population_generalization": false
+}

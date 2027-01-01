@@ -1,0 +1,133 @@
+{
+  "step": {
+    "index": 1,
+    "step": "core_artifact",
+    "tool": "hia_artifact",
+    "arguments": {
+      "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+      "request_key": "pft971240-q16-native64-v1-core-artifact",
+      "artifact_profile": {
+        "id": "hia-artifact-v1",
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+      },
+      "source": {
+        "kind": "utf8",
+        "text": "{\"exports\":[\"f32_q16_rne_bits\"],\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":23},\"op\":\"const\",\"out\":[{\"name\":\"exponent_shift\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"exponent_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"exponent\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388607},\"op\":\"const\",\"out\":[{\"name\":\"fraction_mask\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"fraction_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"fraction\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388608},\"op\":\"const\",\"out\":[{\"name\":\"hidden_bit\",\"type\":\"u32\"}]},{\"args\":[\"fraction\",\"hidden_bit\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"significand\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":134},\"op\":\"const\",\"out\":[{\"name\":\"integer_exponent\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"needs_right\",\"type\":\"bool\"}]},{\"args\":[\"needs_right\",\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"minimum_exponent\",\"type\":\"u32\"}]},{\"args\":[\"integer_exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"right_distance\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":25},\"op\":\"const\",\"out\":[{\"name\":\"right_cap\",\"type\":\"u32\"}]},{\"args\":[\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"short_right\",\"type\":\"bool\"}]},{\"args\":[\"short_right\",\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_shift\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"quotient\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u32\"}]},{\"args\":[\"one\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"divisor\",\"type\":\"u32\"}]},{\"args\":[\"divisor\",\"one\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"remainder_mask\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"remainder_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"remainder\",\"type\":\"u32\"}]},{\"args\":[\"remainder\",\"remainder\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"twice_remainder\",\"type\":\"u32\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"above_half\",\"type\":\"bool\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"at_half\",\"type\":\"bool\"}]},{\"args\":[\"quotient\",\"one\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"quotient_low_bit\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"quotient_low_bit\",\"zero\"],\"attrs\":{},\"op\":\"compare.ne\",\"out\":[{\"name\":\"odd_quotient\",\"type\":\"bool\"}]},{\"args\":[\"at_half\",\"odd_quotient\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"odd_tie\",\"type\":\"bool\"}]},{\"args\":[\"above_half\",\"odd_tie\"],\"attrs\":{},\"op\":\"bool.or\",\"out\":[{\"name\":\"round_up\",\"type\":\"bool\"}]},{\"args\":[\"round_up\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"increment\",\"type\":\"u32\"}]},{\"args\":[\"quotient\",\"increment\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"rounded_quotient\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"left_shift\",\"type\":\"u32\"}]},{\"args\":[\"rounded_quotient\",\"left_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"rounded_magnitude\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"rounded_magnitude\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"q16_bounded_magnitude\",\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":2147483647},\"op\":\"const\",\"out\":[{\"name\":\"magnitude_mask\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"magnitude_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"magnitude\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1132462080},\"op\":\"const\",\"out\":[{\"name\":\"bound_word\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"bound_word\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"in_domain\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"magnitude\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bounded_magnitude\",\"type\":\"u32\"}]},{\"args\":[\"bounded_magnitude\"],\"attrs\":{\"function\":\"q16_bounded_magnitude\"},\"op\":\"call\",\"out\":[{\"name\":\"positive_q16\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":2147483648},\"op\":\"const\",\"out\":[{\"name\":\"sign_and_error\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"sign_and_error\"],\"attrs\":{},\"op\":\"compare.ge\",\"out\":[{\"name\":\"negative\",\"type\":\"bool\"}]},{\"args\":[\"zero\",\"positive_q16\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"negative_q16\",\"type\":\"u32\"}]},{\"args\":[\"negative\",\"negative_q16\",\"positive_q16\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"signed_q16\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"signed_q16\",\"sign_and_error\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"answer\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"answer\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"f32_q16_rne_bits\",\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"returns\":[\"u32\"]}],\"module\":\"pft971240_f32_q16_gate_v1\",\"schema\":\"hepta.hia.program.v8\"}\n"
+      }
+    },
+    "dispatch_attempted": true,
+    "validated": true,
+    "client_started_at": "2027-01-01T04:09:25.441Z",
+    "client_started_ms": 1798776565441,
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89\",\"result\":{\"artifact\":{\"id\":\"a-afde37d161e34e0ea7bff193f299d219\",\"sha256\":\"1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e\",\"uri\":\"hia://artifacts/845d393d46174de0b2a6c52455fb39bd\"},\"byte_length\":\"5120\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+        }
+      ],
+      "structuredContent": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89",
+        "result": {
+          "artifact": {
+            "id": "a-afde37d161e34e0ea7bff193f299d219",
+            "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+            "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+          },
+          "byte_length": "5120",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      },
+      "isError": false
+    },
+    "transport_exception": null,
+    "client_finished_at": "2027-01-01T04:09:34.502Z",
+    "client_elapsed_ms": 9061,
+    "reconciliations": [
+      {
+        "arguments": {
+          "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+          "request_key": "pft971240-q16-native64-v1-core-artifact",
+          "artifact_profile": {
+            "id": "hia-artifact-v1",
+            "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+          },
+          "source": {
+            "kind": "utf8",
+            "text": "{\"exports\":[\"f32_q16_rne_bits\"],\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":23},\"op\":\"const\",\"out\":[{\"name\":\"exponent_shift\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"exponent_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"exponent\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388607},\"op\":\"const\",\"out\":[{\"name\":\"fraction_mask\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"fraction_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"fraction\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":8388608},\"op\":\"const\",\"out\":[{\"name\":\"hidden_bit\",\"type\":\"u32\"}]},{\"args\":[\"fraction\",\"hidden_bit\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"significand\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":134},\"op\":\"const\",\"out\":[{\"name\":\"integer_exponent\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"needs_right\",\"type\":\"bool\"}]},{\"args\":[\"needs_right\",\"exponent\",\"integer_exponent\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"minimum_exponent\",\"type\":\"u32\"}]},{\"args\":[\"integer_exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"right_distance\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":25},\"op\":\"const\",\"out\":[{\"name\":\"right_cap\",\"type\":\"u32\"}]},{\"args\":[\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"short_right\",\"type\":\"bool\"}]},{\"args\":[\"short_right\",\"right_distance\",\"right_cap\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_shift\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shr.checked\",\"out\":[{\"name\":\"quotient\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1},\"op\":\"const\",\"out\":[{\"name\":\"one\",\"type\":\"u32\"}]},{\"args\":[\"one\",\"right_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"divisor\",\"type\":\"u32\"}]},{\"args\":[\"divisor\",\"one\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"remainder_mask\",\"type\":\"u32\"}]},{\"args\":[\"significand\",\"remainder_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"remainder\",\"type\":\"u32\"}]},{\"args\":[\"remainder\",\"remainder\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"twice_remainder\",\"type\":\"u32\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"above_half\",\"type\":\"bool\"}]},{\"args\":[\"twice_remainder\",\"divisor\"],\"attrs\":{},\"op\":\"compare.eq\",\"out\":[{\"name\":\"at_half\",\"type\":\"bool\"}]},{\"args\":[\"quotient\",\"one\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"quotient_low_bit\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"quotient_low_bit\",\"zero\"],\"attrs\":{},\"op\":\"compare.ne\",\"out\":[{\"name\":\"odd_quotient\",\"type\":\"bool\"}]},{\"args\":[\"at_half\",\"odd_quotient\"],\"attrs\":{},\"op\":\"bool.and\",\"out\":[{\"name\":\"odd_tie\",\"type\":\"bool\"}]},{\"args\":[\"above_half\",\"odd_tie\"],\"attrs\":{},\"op\":\"bool.or\",\"out\":[{\"name\":\"round_up\",\"type\":\"bool\"}]},{\"args\":[\"round_up\",\"one\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"increment\",\"type\":\"u32\"}]},{\"args\":[\"quotient\",\"increment\"],\"attrs\":{},\"op\":\"int.add.wrap\",\"out\":[{\"name\":\"rounded_quotient\",\"type\":\"u32\"}]},{\"args\":[\"exponent\",\"minimum_exponent\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"left_shift\",\"type\":\"u32\"}]},{\"args\":[\"rounded_quotient\",\"left_shift\"],\"attrs\":{},\"op\":\"int.shl.checked\",\"out\":[{\"name\":\"rounded_magnitude\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"rounded_magnitude\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"q16_bounded_magnitude\",\"params\":[{\"name\":\"magnitude\",\"type\":\"u32\"}],\"returns\":[\"u32\"]},{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":2147483647},\"op\":\"const\",\"out\":[{\"name\":\"magnitude_mask\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"magnitude_mask\"],\"attrs\":{},\"op\":\"bit.and\",\"out\":[{\"name\":\"magnitude\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":1132462080},\"op\":\"const\",\"out\":[{\"name\":\"bound_word\",\"type\":\"u32\"}]},{\"args\":[\"magnitude\",\"bound_word\"],\"attrs\":{},\"op\":\"compare.le\",\"out\":[{\"name\":\"in_domain\",\"type\":\"bool\"}]},{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"magnitude\",\"zero\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bounded_magnitude\",\"type\":\"u32\"}]},{\"args\":[\"bounded_magnitude\"],\"attrs\":{\"function\":\"q16_bounded_magnitude\"},\"op\":\"call\",\"out\":[{\"name\":\"positive_q16\",\"type\":\"u32\"}]},{\"args\":[],\"attrs\":{\"value\":2147483648},\"op\":\"const\",\"out\":[{\"name\":\"sign_and_error\",\"type\":\"u32\"}]},{\"args\":[\"raw\",\"sign_and_error\"],\"attrs\":{},\"op\":\"compare.ge\",\"out\":[{\"name\":\"negative\",\"type\":\"bool\"}]},{\"args\":[\"zero\",\"positive_q16\"],\"attrs\":{},\"op\":\"int.sub.wrap\",\"out\":[{\"name\":\"negative_q16\",\"type\":\"u32\"}]},{\"args\":[\"negative\",\"negative_q16\",\"positive_q16\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"signed_q16\",\"type\":\"u32\"}]},{\"args\":[\"in_domain\",\"signed_q16\",\"sign_and_error\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"answer\",\"type\":\"u32\"}]}],\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"term\":{\"op\":\"ret\",\"values\":[\"answer\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"f32_q16_rne_bits\",\"params\":[{\"name\":\"raw\",\"type\":\"u32\"}],\"returns\":[\"u32\"]}],\"module\":\"pft971240_f32_q16_gate_v1\",\"schema\":\"hepta.hia.program.v8\"}\n"
+          }
+        },
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89\",\"result\":{\"artifact\":{\"id\":\"a-afde37d161e34e0ea7bff193f299d219\",\"sha256\":\"1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e\",\"uri\":\"hia://artifacts/845d393d46174de0b2a6c52455fb39bd\"},\"byte_length\":\"5120\",\"content_admitted_as_program\":false,\"execution_authority_granted\":false},\"status\":\"completed\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "request_id": "r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89",
+            "result": {
+              "artifact": {
+                "id": "a-afde37d161e34e0ea7bff193f299d219",
+                "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e",
+                "uri": "hia://artifacts/845d393d46174de0b2a6c52455fb39bd"
+              },
+              "byte_length": "5120",
+              "content_admitted_as_program": false,
+              "execution_authority_granted": false
+            },
+            "status": "completed"
+          },
+          "isError": false
+        },
+        "client_elapsed_ms": 7225,
+        "purpose": "observe original terminal binding; same request_key and exact original arguments"
+      }
+    ],
+    "initial_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf7039fd-17916-c5\",\"report_artifact\":null,\"request_sha256\":\"dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6\"},\"request_id\":\"hia_dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6\",\"status\":\"accepted\"}"
+        }
+      ],
+      "structuredContent": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2cf7039fd-17916-c5",
+          "report_artifact": null,
+          "request_sha256": "dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6"
+        },
+        "request_id": "hia_dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6",
+        "status": "accepted"
+      },
+      "isError": false
+    }
+  },
+  "process_output": {
+    "step": "core_artifact",
+    "arguments": {
+      "host": "x230",
+      "job_id": "1a2cf7039fd-17916-c5",
+      "stdout_offset": 0,
+      "stderr_offset": 0,
+      "limit": 16384
+    },
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cf7039fd-17916-c5\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226261636b656e645f736861323536223a2262363537633635646161663639333261663838343738353365303935323531346235656139373334323164383237393137656635343530346232663532653938222c22636174616c6f675f736861323536223a2265326637613233373738313265646438666535303065323764613730616137303263613562653136666539353130663766656234303562366535656338346139222c22636f6d706c657465223a747275652c226e61746976655f68656c706572735f736861323536223a2237393839663137666431323932393838366233646333336330306135316566626334326665383836626666643964353835306531666564303930663766396363222c2270726f66696c655f736861323536223a2238633139346137666433343737626564326133663865343261376566306462343163623665316561646530323130353431383132333131643531636338653863222c22726571756573745f736861323536223a2264633730393136616233613165306131383033616237666330666337623436643936396661353134393264623236626334656265323065393864376462316536222c22726573706f6e7365223a7b22636f6e74726163745f76657273696f6e223a2268657074612e6869612e6167656e742d6e61746976652e7631222c22726571756573745f6964223a22722d35383263653664653233373230356464386333653739323338306330363036333665333638653762313336623461316261323563363332396361333665653839222c22726573756c74223a7b226172746966616374223a7b226964223a22612d6166646533376431363165333465306561376266663139336632393964323139222c22736861323536223a2231663136646239326235336336323239643939363531336162643164303663666236623731323938663462383066343338313131313435383061616335393465222c22757269223a226869613a2f2f6172746966616374732f3834356433393364343631373464653062326136633532343535666233396264227d2c22627974655f6c656e677468223a2235313230222c22636f6e74656e745f61646d69747465645f61735f70726f6772616d223a66616c73652c22657865637574696f6e5f617574686f726974795f6772616e746564223a66616c73657d2c22737461747573223a22636f6d706c65746564227d2c22736368656d61223a226869612d6167656e742d776f726b65722d7265706f72742d7631222c22746f6f6c223a226869615f6172746966616374222c22776f726b65725f736861323536223a2236366361666139626538396636333762356366663361633464363634333064323238326331363833303339393534326462343932306134343432366437343938227d0a\",\n    \"eof\": true,\n    \"next_offset\": 1043,\n    \"offset\": 0,\n    \"size\": 1043,\n    \"text\": \"{\\\"backend_sha256\\\":\\\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\\\",\\\"catalog_sha256\\\":\\\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\\\",\\\"complete\\\":true,\\\"native_helpers_sha256\\\":\\\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\\\",\\\"profile_sha256\\\":\\\"8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c\\\",\\\"request_sha256\\\":\\\"dc70916ab3a1e0a1803ab7fc0fc7b46d969fa51492db26bc4ebe20e98d7db1e6\\\",\\\"response\\\":{\\\"contract_version\\\":\\\"hepta.hia.agent-native.v1\\\",\\\"request_id\\\":\\\"r-582ce6de237205dd8c3e792380c060636e368e7b136b4a1ba25c6329ca36ee89\\\",\\\"result\\\":{\\\"artifact\\\":{\\\"id\\\":\\\"a-afde37d161e34e0ea7bff193f299d219\\\",\\\"sha256\\\":\\\"1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e\\\",\\\"uri\\\":\\\"hia://artifacts/845d393d46174de0b2a6c52455fb39bd\\\"},\\\"byte_length\\\":\\\"5120\\\",\\\"content_admitted_as_program\\\":false,\\\"execution_authority_granted\\\":false},\\\"status\\\":\\\"completed\\\"},\\\"schema\\\":\\\"hia-agent-worker-report-v1\\\",\\\"tool\\\":\\\"hia_artifact\\\",\\\"worker_sha256\\\":\\\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "client_elapsed_ms": 13532
+  }
+}
