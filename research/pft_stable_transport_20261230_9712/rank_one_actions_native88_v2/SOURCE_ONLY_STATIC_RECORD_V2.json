@@ -1,0 +1,71 @@
+{
+  "schema": "pft.actions88.v2.source-only-static-record",
+  "status": "SOURCE_ONLY_IDENTITIES_CONSISTENT",
+  "scope": "metadata, source bytes, AST and diff; no owner/control/science execution",
+  "original_actual_commit": "a493f7a5fe8c8768dc22f423a425dfc6823bbbd1",
+  "changed_owning_source": [
+    "actions_once.py"
+  ],
+  "unchanged_owning_source_count": 23,
+  "unchanged_science_count": 16,
+  "new_function": [
+    "read_os_release"
+  ],
+  "existing_functions_except_main_unchanged": true,
+  "generic_read_source_exactly_unchanged": true,
+  "source_freeze": {
+    "bytes": 3711,
+    "sha256": "a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f"
+  },
+  "owner": {
+    "bytes": 40000,
+    "sha256": "db7572ba71bb61c0ae45d1c6bec3ad4db91862ed73d757eb6d9f0401f0d6191e"
+  },
+  "controls": {
+    "bytes": 8306,
+    "sha256": "063731ed6dfac3930cb461e5a0421482931307cd84bfc6a78f70215b559f7686"
+  },
+  "fixed_control_cases": [
+    [
+      "regular",
+      null
+    ],
+    [
+      "relative_vendor_link",
+      null
+    ],
+    [
+      "absolute_vendor_link",
+      null
+    ],
+    [
+      "unapproved_link",
+      "OS_RELEASE_LINK_TARGET"
+    ],
+    [
+      "vendor_is_other_link",
+      "OS_RELEASE_RESOLVED_TARGET"
+    ],
+    [
+      "target_changed_after_read",
+      "OS_RELEASE_TARGET_CHANGED"
+    ]
+  ],
+  "fixed_payload": {
+    "bytes": 29,
+    "sha256": "1c2b79b5ce788da36f752cb418c8424ac4a7a7d5ead94e684d46562e4ee998fc"
+  },
+  "planned_helper_counts": {
+    "attempted": 6,
+    "returned": 3,
+    "specified_rejections": 3
+  },
+  "planned_generic_read_baseline": {
+    "attempted": 1,
+    "ELOOP": 1
+  },
+  "admission_disabled": true,
+  "workflow_pins_match_prepared_admission_and_freeze": true,
+  "original_source_or_new_controls_imported": false,
+  "new_CI_model_H_calls": 0
+}

@@ -1,0 +1,61 @@
+{
+  "admitted": true,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "qualification/test_os_release_v2.py",
+    "--source",
+    "source",
+    "--out",
+    "qualification/actual_v2"
+  ],
+  "automatic_retry": false,
+  "complete_observation_deadline_seconds": 10,
+  "cwd": "/workspace/scratch/9712401570d1/rank_one_actions_native88_v2",
+  "executions_allowed": 1,
+  "generic_read_ast_unchanged": true,
+  "kill_after_seconds": 9,
+  "limits": {
+    "address_space_bytes": 134217728,
+    "affinity_cpus": 1,
+    "cpu_hard_seconds": 4,
+    "cpu_soft_seconds": 3,
+    "external_full_lifetime_seconds": 10,
+    "inner_alarm_seconds": 5,
+    "maximum_retained_file_plus_logs_and_terminal_bytes": 163840,
+    "open_fds": 128,
+    "outer_terminal_record_bytes": 16384,
+    "per_file_bytes": 65536,
+    "result_file_bytes": 65536,
+    "stderr_bytes": 16384,
+    "stdout_bytes": 65536
+  },
+  "observed_utc": "2027-01-01T10:14:38.239445+00:00",
+  "old_ci_or_model_replayed": false,
+  "runtime": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "schema": "pft.rankone.os-release.root-control-admission.v2",
+  "source_before": {
+    "qualification/test_os_release_v2.py": {
+      "bytes": 8306,
+      "sha256": "063731ed6dfac3930cb461e5a0421482931307cd84bfc6a78f70215b559f7686"
+    },
+    "source/actions_once.py": {
+      "bytes": 40000,
+      "sha256": "db7572ba71bb61c0ae45d1c6bec3ad4db91862ed73d757eb6d9f0401f0d6191e"
+    },
+    "source/actions_owned_children.py": {
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"
+    }
+  },
+  "source_freeze_24_verified": true,
+  "unchanged_owned_sources": 23,
+  "unchanged_science_sources": 16
+}

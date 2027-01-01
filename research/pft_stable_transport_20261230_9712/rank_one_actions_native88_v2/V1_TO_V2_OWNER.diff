@@ -1,0 +1,124 @@
+--- V1/actions_once.py
++++ V2/actions_once.py
+@@ -21,7 +21,7 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-rankone-actions-native88-v1"
++NAMESPACE = "pft971240-rankone-actions-native88-v2"
+ LOCK_SHA = "49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059"
+ LOCK_BYTES = 69357
+ SCIENCE_FREEZE_SHA = "3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"
+@@ -33,7 +33,7 @@
+ TASK_DISK_CAP = 4 << 30
+ PIP_BOOT = ("import runpy,sys;w=sys.argv.pop(1);sys.path.insert(0,w);"
+             "runpy.run_module('pip',run_name='__main__')")
+-RESULT = {"schema": "pft.rankone.actions-native88.owner.v1", "completed": False,
++RESULT = {"schema": "pft.rankone.actions-native88.owner.v2", "completed": False,
+           "scientific_completed": False, "scientific_gates_passed": False, "errors": [],
+           "phases": [], "io": {}, "automatic_retry": False, "provider": "github_actions",
+           "normal_hepta_compute_request": False, "old_cloud_request_replayed": False,
+@@ -141,6 +141,63 @@
+     finally:
+         os.close(fd)
+         bump("read_close_returned")
++
++
++def read_os_release(entry, vendor):
++    """Only the fixed OS-release regular file or its approved vendor link."""
++    need(entry.is_absolute() and vendor.is_absolute() and
++         entry == Path(os.path.normpath(entry)) and vendor == Path(os.path.normpath(vendor)),
++         "OS_RELEASE_PATH")
++    record = {"entry": str(entry), "vendor": str(vendor), "completed": False,
++              "generic_read_nofollow_unchanged": True}
++    RESULT["os_release_resolution"] = record
++
++    def observe(path, field):
++        bump("os_release_lstat_attempted")
++        observed = os.lstat(path)
++        bump("os_release_lstat_returned")
++        key = [observed.st_dev, observed.st_ino, observed.st_mode, observed.st_size,
++               observed.st_mtime_ns, observed.st_ctime_ns]
++        record[field] = key
++        return observed, key
++
++    original, original_key = observe(entry, "entry_before")
++    link = stat.S_ISLNK(original.st_mode)
++    if link:
++        bump("os_release_readlink_attempted")
++        target = os.readlink(entry)
++        bump("os_release_readlink_returned")
++        record["link_before"] = target[:256]
++        need(len(target) <= 256 and target in (os.path.relpath(vendor, entry.parent), str(vendor)),
++             "OS_RELEASE_LINK_TARGET")
++        bump("os_release_resolve_attempted")
++        selected = entry.resolve(strict=True)
++        bump("os_release_resolve_returned")
++        need(selected == vendor, "OS_RELEASE_RESOLVED_TARGET")
++    else:
++        need(stat.S_ISREG(original.st_mode), "OS_RELEASE_ENTRY_TYPE")
++        selected = entry
++    record["resolved_path"] = str(selected)
++    selected_stat, selected_key = observe(selected, "target_before")
++    need(stat.S_ISREG(selected_stat.st_mode) and selected_stat.st_size <= 65536,
++         "OS_RELEASE_TARGET_TYPE_SIZE")
++    raw, pin = read(selected, 65536)
++    _, after_key = observe(selected, "target_after")
++    need(after_key == selected_key, "OS_RELEASE_TARGET_CHANGED")
++    _, entry_after = observe(entry, "entry_after")
++    need(entry_after == original_key, "OS_RELEASE_ENTRY_CHANGED")
++    if link:
++        bump("os_release_readlink_attempted")
++        after_target = os.readlink(entry)
++        bump("os_release_readlink_returned")
++        record["link_after"] = after_target[:256]
++        need(after_target == target, "OS_RELEASE_LINK_CHANGED")
++        bump("os_release_resolve_attempted")
++        after_selected = entry.resolve(strict=True)
++        bump("os_release_resolve_returned")
++        need(after_selected == selected, "OS_RELEASE_RESOLVED_CHANGED")
++    record.update(completed=True, identity=pin)
++    return raw, pin
+ 
+ def source_check(freeze, deadline):
+     observed = {}
+@@ -554,7 +611,7 @@
+             "FSIZE_bytes": 1 << 30, "affinity": sorted(os.sched_getaffinity(0)), "nice": os.nice(0),
+             "AS_is_not_RSS": True, "one_affinity_cpu_is_not_a_cgroup_quota": True}
+         RESULT["ownership"] = OWN.enable()
+-        os_raw, os_pin = read(Path("/etc/os-release"), 65536)
++        os_raw, os_pin = read_os_release(Path("/etc/os-release"), Path("/usr/lib/os-release"))
+         os_fields = {}
+         for line in os_raw.decode("utf-8").splitlines():
+             k, sep, v = line.partition("=")
+@@ -571,7 +628,7 @@
+         ar, ap = read(Path(args.admission), 65536)
+         need(ap["sha256"] == args.admission_sha256, "ADMISSION_PIN")
+         admission = parse(ar)
+-        need(admission["schema"] == "pft.rankone.actions-native88.admission.v1" and
++        need(admission["schema"] == "pft.rankone.actions-native88.admission.v2" and
+              admission["root_admitted"] is True and admission["namespace"] == NAMESPACE and
+              admission["repository"] == REPOSITORY and admission["ref"] == REF and
+              admission["source_freeze_sha256"] == args.freeze_sha256, "ROOT_ADMISSION")
+@@ -580,10 +637,10 @@
+         need(event["before"] == admission["expected_before"] and event["after"] == head and
+              event["ref"] == REF and event["deleted"] is False, "FRESH_PUSH_BINDING")
+         RESULT.update(admission_identity=ap, push_event_identity=ep)
+-        fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536)
++        fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V2.json", 65536)
+         need(fp["sha256"] == args.freeze_sha256, "ACTIONS_FREEZE_PIN")
+         freeze = parse(fr)
+-        need(freeze["schema"] == "pft.rankone.actions-native88.source-freeze.v1" and
++        need(freeze["schema"] == "pft.rankone.actions-native88.source-freeze.v2" and
+              len(freeze["files"]) == 24, "ACTIONS_FREEZE_SCHEMA")
+         source_before = source_check(freeze, time.monotonic() + 30)
+         RESULT["source_before"] = source_before
+@@ -663,7 +720,7 @@
+                     final_deadline = min(time.monotonic() + 30, SCIENTIFIC_DEADLINE - 2) if SCIENTIFIC_DEADLINE else time.monotonic() + 30
+                     RESULT["source_after"] = source_check(freeze, final_deadline)
+                     need(RESULT["source_after"] == source_before, "FINAL_SOURCE_CHANGED")
+-                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536, fp, False, final_deadline)
++                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V2.json", 65536, fp, False, final_deadline)
+                     read(Path(args.admission), 65536, ap, False, final_deadline)
+                     read(base, 64 << 20, RESULT["base_executable_before"], False, final_deadline)
+                     RESULT["source_unchanged"] = True

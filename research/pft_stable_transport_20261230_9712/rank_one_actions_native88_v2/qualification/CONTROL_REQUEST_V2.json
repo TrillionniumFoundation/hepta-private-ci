@@ -1,0 +1,63 @@
+{
+  "schema": "pft.rankone.actions-os-release-control-request.v2",
+  "status": "PREPARED_NOT_EXECUTED",
+  "admitted": false,
+  "namespace": "pft971240-rankone-os-release-controls-v2",
+  "maximum_executions": 1,
+  "python_executable": "ROOT_TO_BIND_EXISTING_LINUX_CPYTHON",
+  "argv_after_executable": [
+    "-I", "-B", "-S",
+    "qualification/test_os_release_v2.py",
+    "--source", "source",
+    "--out", "qualification/actual_v2"
+  ],
+  "cwd": "ROOT_MATERIALIZED_rank_one_actions_native88_v2",
+  "create_only_output": true,
+  "source_files": {
+    "qualification/test_os_release_v2.py": {
+      "bytes": 8306,
+      "sha256": "063731ed6dfac3930cb461e5a0421482931307cd84bfc6a78f70215b559f7686"
+    },
+    "source/actions_once.py": {
+      "bytes": 40000,
+      "sha256": "db7572ba71bb61c0ae45d1c6bec3ad4db91862ed73d757eb6d9f0401f0d6191e"
+    },
+    "source/actions_owned_children.py": {
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"
+    }
+  },
+  "limits": {
+    "cpu_soft_seconds": 3,
+    "cpu_hard_seconds": 4,
+    "address_space_bytes": 134217728,
+    "per_file_bytes": 65536,
+    "open_fds": 128,
+    "affinity_cpus": 1,
+    "inner_alarm_seconds": 5,
+    "external_full_lifetime_seconds": 10,
+    "result_file_bytes": 65536,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 16384,
+    "outer_terminal_record_bytes": 16384,
+    "maximum_retained_file_plus_logs_and_terminal_bytes": 163840
+  },
+  "expected": {
+    "fixed_cases": 6,
+    "helper_attempted": 6,
+    "helper_returned": 3,
+    "expected_helper_rejections": 3,
+    "generic_nofollow_baseline_attempted": 1,
+    "generic_nofollow_baseline_ELOOP": 1,
+    "payload_bytes": 29,
+    "source_before_after_equal": true,
+    "fd_count_before_after_equal": true,
+    "exit_code": 0
+  },
+  "external_observation": "Root must preserve actual runtime, complete exit/deadline and any stdout/stderr even if resource setup or final serialization/write fails. Internal cost_before_output excludes encoding and final output. The helper alarm is disabled before final fixture cleanup; the external deadline covers that phase.",
+  "unknown_or_timeout": "Preserve the original process identity and observed partial output; no automatic restart or replacement output directory.",
+  "forbidden_in_this_request": [
+    "owner main", "OWN.enable", "subprocess", "model", "supply worker",
+    "network", "original CI rerun", "host /etc/os-release read"
+  ]
+}

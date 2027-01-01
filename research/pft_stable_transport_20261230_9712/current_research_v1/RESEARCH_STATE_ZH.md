@@ -217,3 +217,10 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 [独立indexed8边界/拒绝资格包](../hia_indexed8_qualification_prepared_v1/EXECUTION_PROTOCOL_V1_ZH.md)已冻结并在原namespace启动一次正常链，源Core与indexed13相同；其8例含R=2^55闭边界及最后一坐标越界，另覆盖非法/空query/body和owned清理。当前尚待完整实际回执，不能声称新Core机器资格通过。它与上面的13例准备包独立，不继承彼此执行记录，未运行real140或12patch模型。
 
 同T_c的排除不覆盖只要求正确target token/margin的较大可行域；下一项从原保存teacher logits恢复未编辑行最大竞争值，继续该问题。原prior/旧56未知任务未重发。Colab/Kaggle正常发现均无ready后，本轮约一秒精确核验使用本地限额fallback；HIA正常worker资格另记。
+
+
+## Native88 V2：系统信息读取修复的实际六控制
+
+V1 run 53119762639 的首个 /etc/os-release O_NOFOLLOW / errno40 原失败保留。V2 只增加固定 vendor 链接读取并版本化请求；23个 owning source（含全部16科学源）不变。Root 一次实际文件系统控制6/6通过：3返回、3指定拒绝，旧generic真实ELOOP1，fd4→4，source/runtime前后不变，wait4正常exit0。完整child CPU0.247697s、RSS29964KiB、wall0.26632522999898356s；控制原件8682B SHA d01b9ba708977033954eeada28863d09c40efc905a51e16b2f40399e53b8891a。
+
+新V2 ADMISSION绑定本次新鲜父提交，允许一次Actions环境供应及原88-forward/1136-position科学入口；六控制未运行模型，实际模型结论等待新run原件。原Colab/Kaggle/HeptaRuntime不可用及旧UNKNOWN状态保持；此处为明确的Actions备用通道。详见 rank_one_actions_native88_v2/ROOT_REVIEW_AND_CONTROL_RESULT_V2_ZH.md。
