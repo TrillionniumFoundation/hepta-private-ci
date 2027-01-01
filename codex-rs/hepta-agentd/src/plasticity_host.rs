@@ -16,8 +16,10 @@ use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductErrorV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
+use codex_hepta_intelligence::PlasticityAcknowledgedAnchorReaderV1;
 use codex_hepta_intelligence::PlasticityAdmissionEvidenceV1;
 use codex_hepta_intelligence::PlasticityAnchorCommitterV1;
+use codex_hepta_intelligence::PlasticityProposalReadErrorV1;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::DurableLedgerError;
@@ -41,6 +43,7 @@ use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
 mod admission_snapshot;
 pub(crate) use admission_snapshot::propose_agentd_plasticity_from_snapshot_v1;
 pub(crate) use admission_snapshot::resolve_agentd_plasticity_admission_from_snapshot_v1;
+pub(crate) use admission_snapshot::revalidate_agentd_plasticity_request_admission_from_snapshot_v1;
 
 const ANCHOR_MAGIC: [u8; 8] = *b"HPTAANC2";
 
@@ -58,6 +61,7 @@ pub enum AgentdPlasticityHostErrorV1 {
     ArtifactBinding,
     Ledger(DurableLedgerError),
     Writer(AnchoredPlasticityWriterErrorV1),
+    ProposalRead(PlasticityProposalReadErrorV1),
     Product(ParameterPlasticityProductErrorV1),
     AdmissionDrift,
     OwnerEvidence(PlasticityOwnerEvidenceErrorV1),
@@ -433,6 +437,7 @@ fn push_optional_fixed_q32(bytes: &mut Vec<u8>, value: Option<FixedQ32>) {
 /// domain independent from the proposal registry file.
 pub struct AgentdPlasticityAnchorStoreV1 {
     journal: AdaptiveAnchorJournalV1,
+    registry_scope_digest: Digest32,
 }
 
 impl From<AdaptiveAnchorJournalErrorV1> for AgentdPlasticityHostErrorV1 {
@@ -455,6 +460,7 @@ impl AgentdPlasticityAnchorStoreV1 {
     pub fn open(file: File, scope: Digest32) -> Result<Self, AgentdPlasticityHostErrorV1> {
         Ok(Self {
             journal: AdaptiveAnchorJournalV1::open(file, scope, ANCHOR_MAGIC)?,
+            registry_scope_digest: scope,
         })
     }
 
@@ -508,6 +514,26 @@ impl PlasticityAnchorCommitterV1 for AgentdPlasticityAnchorStoreV1 {
             .is_ok()
     }
 }
+
+impl PlasticityAcknowledgedAnchorReaderV1 for AgentdPlasticityAnchorStoreV1 {
+    fn acknowledged_anchor(
+        &self,
+        expected_scope: Digest32,
+        expected_writer_fence: u64,
+    ) -> Result<Option<DurableRegistryAnchorV1>, PlasticityProposalReadErrorV1> {
+        if expected_scope != self.registry_scope_digest {
+            return Err(PlasticityProposalReadErrorV1::ScopeMismatch);
+        }
+        if expected_writer_fence == 0 || expected_writer_fence != self.fence() {
+            return Err(PlasticityProposalReadErrorV1::WriterFenceMismatch);
+        }
+        Ok(self.anchor())
+    }
+}
+
+#[cfg(test)]
+#[path = "plasticity_anchor_read_tests.rs"]
+mod anchor_read_tests;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdPlasticityAdmissionInputV1 {

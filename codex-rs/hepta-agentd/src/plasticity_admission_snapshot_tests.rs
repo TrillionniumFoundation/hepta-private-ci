@@ -72,3 +72,6 @@ fn native_snapshot_proposal_rejects_an_advanced_owner_frontier_before_another_co
         Some(first.committed_registry_anchor)
     );
 }
+
+#[path = "plasticity_context_revalidation_tests.rs"]
+mod context_revalidation_tests;

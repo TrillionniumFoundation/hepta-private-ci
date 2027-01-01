@@ -99,17 +99,16 @@ pub(crate) fn resolve_agentd_plasticity_admission_from_snapshot_v1(
     })
 }
 
-pub(crate) fn propose_agentd_plasticity_from_snapshot_v1(
-    mut request: ParameterPlasticityProductRequestV1,
+/// Re-resolve the original owner receipts against the live immutable snapshot.
+/// This is only a read: it neither trusts a cached admission nor appends a proposal.
+pub(crate) fn revalidate_agentd_plasticity_request_admission_from_snapshot_v1(
+    request: &ParameterPlasticityProductRequestV1,
     artifacts: &ArtifactRegistry,
     ledger_snapshot: &LedgerSnapshot,
     owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
     owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
-    verifier: &LearningEvidenceVerifierV1,
-    writer: &mut AnchoredPlasticityWriterV1,
-    anchor_store: &mut AgentdPlasticityAnchorStoreV1,
     now: u64,
-) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+) -> Result<PlasticityAdmissionEvidenceV1, AgentdPlasticityHostErrorV1> {
     let resolved = resolve_agentd_plasticity_admission_from_snapshot_v1(
         &AgentdPlasticityAdmissionInputV1 {
             baseline_id: request.admission.baseline_id.clone(),
@@ -134,7 +133,28 @@ pub(crate) fn propose_agentd_plasticity_from_snapshot_v1(
     if resolved != request.admission {
         return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
     }
-    request.admission = resolved;
+    Ok(resolved)
+}
+
+pub(crate) fn propose_agentd_plasticity_from_snapshot_v1(
+    mut request: ParameterPlasticityProductRequestV1,
+    artifacts: &ArtifactRegistry,
+    ledger_snapshot: &LedgerSnapshot,
+    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
+    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
+    verifier: &LearningEvidenceVerifierV1,
+    writer: &mut AnchoredPlasticityWriterV1,
+    anchor_store: &mut AgentdPlasticityAnchorStoreV1,
+    now: u64,
+) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
+    request.admission = revalidate_agentd_plasticity_request_admission_from_snapshot_v1(
+        &request,
+        artifacts,
+        ledger_snapshot,
+        owner_evidence_resolver,
+        owner_evidence_policy,
+        now,
+    )?;
     propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
         .map_err(Into::into)
 }
