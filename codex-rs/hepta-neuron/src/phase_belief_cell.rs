@@ -27,6 +27,19 @@ pub(crate) mod warm_clone;
 #[path = "phase_belief_forecast.rs"]
 pub(crate) mod forecast;
 
+#[cfg(feature = "hia-native")]
+#[path = "phase_belief_native.rs"]
+pub(crate) mod native;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum NumericalBackend {
+    RustP32,
+    #[cfg(feature = "hia-native")]
+    HiaP32B3 {
+        build_seal: Digest32,
+    },
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
 #[serde(deny_unknown_fields)]
 struct NumericPhase {
@@ -47,6 +60,7 @@ pub struct PhaseBeliefConfigV1 {
     runtime_digest: Digest32,
     clock_epoch: Digest32,
     numeric: NumericPhase,
+    numerical_backend: NumericalBackend,
 }
 
 impl PhaseBeliefConfigV1 {
@@ -105,7 +119,31 @@ impl PhaseBeliefConfigV1 {
             runtime_digest,
             clock_epoch,
             numeric: p,
+            numerical_backend: NumericalBackend::RustP32,
         })
+    }
+
+    /// Select the actual B3-admitted static HIA artifact. This creates a distinct
+    /// configuration: existing Rust checkpoints and journals cannot be relabeled.
+    #[cfg(feature = "hia-native")]
+    pub fn parse_numeric_hia(
+        bytes: &[u8],
+        normalization_digest: Digest32,
+        generation: Generation,
+        runtime_digest: Digest32,
+        clock_epoch: Digest32,
+    ) -> Result<Self, CellExecutionError> {
+        let mut config = Self::parse_numeric(
+            bytes,
+            normalization_digest,
+            generation,
+            runtime_digest,
+            clock_epoch,
+        )?;
+        config.numerical_backend = NumericalBackend::HiaP32B3 {
+            build_seal: native::build_seal(),
+        };
+        Ok(config)
     }
 
     pub fn model_digest(&self) -> Digest32 {
@@ -115,7 +153,15 @@ impl PhaseBeliefConfigV1 {
     pub fn digest(&self) -> Digest32 {
         // Version fixes positive Taylor n=0..32, cyclic convolution, operation
         // order, normalization, and the a>=40 rounding-scale mixing cutoff.
-        let mut bytes = b"hepta.cell.phase-belief.poisson32-square.v1".to_vec();
+        let mut bytes = match self.numerical_backend {
+            NumericalBackend::RustP32 => b"hepta.cell.phase-belief.poisson32-square.v1".to_vec(),
+            #[cfg(feature = "hia-native")]
+            NumericalBackend::HiaP32B3 { build_seal } => {
+                let mut bytes = b"hepta.cell.phase-belief.hia-poisson32-square.v1".to_vec();
+                bytes.extend_from_slice(build_seal.as_array());
+                bytes
+            }
+        };
         for digest in [
             self.model_digest,
             self.normalization_digest,
@@ -195,6 +241,8 @@ impl CellKernelV1 for PhaseBeliefConfigV1 {
     type Checkpoint = PhaseBeliefCheckpointV1;
 
     fn validate_runtime(&self, runtime: &NeuronRuntimeConfigV1) -> Result<(), CellExecutionError> {
+        #[cfg(feature = "hia-native")]
+        native::validate_backend(self)?;
         if runtime.input_feature_dimension != 2
             || runtime.weights_digest != self.model_digest
             || runtime.runtime_digest != self.runtime_digest
@@ -217,6 +265,8 @@ impl CellKernelV1 for PhaseBeliefConfigV1 {
         frontier: &CellKernelFrontierV1,
         previous: Option<&PhaseBeliefCheckpointV1>,
     ) -> Result<(), CellExecutionError> {
+        #[cfg(feature = "hia-native")]
+        native::validate_backend(self)?;
         if frontier.scope.is_zero()
             || frontier.objective.is_zero()
             || frontier.body.is_zero()
@@ -240,6 +290,8 @@ impl CellKernelV1 for PhaseBeliefConfigV1 {
                 || prior.sequence.checked_add(/*rhs*/ 1) != Some(frontier.sequence)
                 || !matches!(delta, Some(dt) if (1..=self.numeric.max_gap_micros).contains(&dt))
                 || p.iter().any(|v| !v.is_finite() || v.is_sign_negative())
+                || (self.numerical_backend != NumericalBackend::RustP32
+                    && p.iter().any(|&v| v > 1.0))
                 || (p.iter().sum::<f64>() - 1.0).abs() > 1.0e-12
                 || prior.calculate_digest() != prior.digest
             {
@@ -280,19 +332,34 @@ impl CellKernelV1 for PhaseBeliefConfigV1 {
         }
         let elapsed = previous.map_or(0, |p| input.monotonic_micros - p.monotonic_micros);
         let prior = previous.map_or([0.25; 4], PhaseBeliefCheckpointV1::probabilities);
-        let rate = f64::from(f32::from_bits(self.numeric.rate_bits));
-        let mut posterior = propagate(prior, rate, elapsed)?;
-        // Simultaneous sensor likelihoods are conditionally independent.
-        for (sensor, &observation) in input.drive_q24[..2].iter().enumerate() {
-            if observation != 0 {
-                let row = &self.numeric.emission_bits[sensor][usize::from(observation > 0)];
-                for (mass, &bits) in posterior.iter_mut().zip(row) {
-                    *mass *= f64::from(f32::from_bits(bits));
+        let (posterior, forecast) = match self.numerical_backend {
+            NumericalBackend::RustP32 => {
+                let rate = f64::from(f32::from_bits(self.numeric.rate_bits));
+                let mut posterior = propagate(prior, rate, elapsed)?;
+                // Simultaneous sensor likelihoods are conditionally independent.
+                for (sensor, &observation) in input.drive_q24[..2].iter().enumerate() {
+                    if observation != 0 {
+                        let row = &self.numeric.emission_bits[sensor][usize::from(observation > 0)];
+                        for (mass, &bits) in posterior.iter_mut().zip(row) {
+                            *mass *= f64::from(f32::from_bits(bits));
+                        }
+                    }
                 }
+                posterior = normalize(posterior)?;
+                let forecast = propagate(posterior, rate, self.numeric.forecast_horizon_micros)?;
+                (posterior, forecast)
             }
-        }
-        posterior = normalize(posterior)?;
-        let forecast = propagate(posterior, rate, self.numeric.forecast_horizon_micros)?;
+            #[cfg(feature = "hia-native")]
+            NumericalBackend::HiaP32B3 { .. } => {
+                let [p0, p1, p2, p3, _evidence, f0, f1, f2, f3] = native::evaluate(
+                    &self.numeric,
+                    prior,
+                    [input.drive_q24[0], input.drive_q24[1]],
+                    elapsed,
+                )?;
+                ([p0, p1, p2, p3], [f0, f1, f2, f3])
+            }
+        };
         let plus = ((forecast[0] + forecast[1]) * Q as f64).round() as i64;
         let mut binding = input.ndu_digest.as_array().to_vec();
         binding.extend_from_slice(input.input_digest.as_array());
