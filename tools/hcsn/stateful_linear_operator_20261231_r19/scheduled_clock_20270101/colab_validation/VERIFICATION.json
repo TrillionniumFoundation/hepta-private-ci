@@ -1,0 +1,97 @@
+{
+  "actual_call_categories": {
+    "candidate": 25,
+    "guards": 21,
+    "reference": 32
+  },
+  "actual_capsule_scientific_timeout_seconds": 540,
+  "actual_provider_timeout_seconds": 600,
+  "all_frozen_bytes_match_before_and_after": true,
+  "archive_input_files": 8,
+  "archive_members_verified": 122,
+  "archive_scientific_files": 114,
+  "call_phase_counts": {
+    "entered": 78,
+    "failed": 21,
+    "returned": 57
+  },
+  "check_journal_equals_result": true,
+  "checks": 3300,
+  "comparison": "abs(actual-reference)/(1+abs(reference)) <= 2e-8",
+  "completed_cases": 25,
+  "configured_event_limit": 8,
+  "declared_reference_dependency_scope": "The exact same frozen R19 source bytes are loaded as two distinct modules, transient_reference and r19_transient_reference; no unbound source import, and no claim of independent primitive arithmetic for constant cases. The nonconstant reference implements kernels independently and uses fixed sin-squared Gauss-Legendre quadrature.",
+  "entered_calls": 78,
+  "environment": {
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "system": "Linux"
+  },
+  "maxima": {
+    "candidate_vs_reference": {
+      "absolute": 8.631761971855667e-12,
+      "actual": 1.2470322127553988,
+      "expected": 1.247032212746767,
+      "name": "three_event_piecewise:qualification:active_density:2",
+      "scaled": 3.841405531656452e-12
+    },
+    "direct_clock_anchors": {
+      "absolute": 1.1102230246251565e-16,
+      "actual": 0.6830913983096085,
+      "expected": 0.6830913983096086,
+      "name": "large_start_active_constant:direct_erfc_anchor",
+      "scaled": 6.596332354500742e-17
+    },
+    "mass_conservation": {
+      "absolute": 2.708944180085382e-14,
+      "actual": 1.000000000000027,
+      "expected": 1.0,
+      "name": "three_event_piecewise:mass:reference",
+      "scaled": 1.354472090042691e-14
+    },
+    "reference_convergence": {
+      "absolute": 6.767965254894648e-08,
+      "actual": 2.5998836626470863,
+      "expected": 2.5998835949674337,
+      "name": "three_event_piecewise:reference_convergence:second_moment",
+      "scaled": 1.880051139530214e-08
+    }
+  },
+  "maximum_actual_complete_event_bound": 3,
+  "metadata_note": "RUNTIME_LIMIT_METADATA_NOTE.json",
+  "metadata_time_fields_mutually_consistent": false,
+  "one_qualification_entry": true,
+  "passed": 3300,
+  "prior_cloud_blockers_closed": false,
+  "reference_cases_with_positive_quadrature_nodes": [
+    "two_event_fast_then_slow",
+    "two_event_slow_then_fast",
+    "three_event_piecewise"
+  ],
+  "reference_cases_with_zero_quadrature_nodes": [
+    "nonzero_absolute_start_suffix",
+    "equal_total_clock_existing_age_flat",
+    "equal_total_clock_existing_age_shaped",
+    "large_start_active_internal_break"
+  ],
+  "reference_convergence_fraction_of_limit": 0.940025569765107,
+  "request_id": "hcsn-f7fe-scheduled-clock-colab-v2",
+  "result_sha256": "73d4310720663f58ae5513ee29c1a602304dc79c06daa82fa3e2e421622b9962",
+  "same_owned_resource_released": true,
+  "scaled_absolute_tolerance": 2e-08,
+  "schema": "hepta.scheduled-clock.cloud-verification.v2",
+  "scientific_cpu_seconds": 14.394213178,
+  "scientific_replays": 0,
+  "scientific_wall_seconds": 13.996783704999984,
+  "source_bytes_verified": 81759,
+  "source_files_verified": 8,
+  "status": "passed_frozen_finite_panel",
+  "temporary_source_removed": true,
+  "unexpected_failed_calls": 0,
+  "universal_outward_error_bound_proven": false
+}
