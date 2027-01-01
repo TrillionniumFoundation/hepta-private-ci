@@ -976,11 +976,8 @@ fn canonicalize_supports(
 fn canonicalize_supports(
     supports: &mut [KnowledgeSupportV2],
 ) -> Result<(), KnowledgeGenerationErrorV2> {
-    support_normalization_native::normalize(
-        supports,
-        support_normalization_native::Action::KeepAll,
-    )
-    .map(|_| ())
+    support_normalization_native::normalize(supports, support_normalization_native::Action::KeepAll)
+        .map(|_| ())
 }
 
 fn canonicalize_live_supports(
