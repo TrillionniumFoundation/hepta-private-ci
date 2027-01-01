@@ -4,15 +4,17 @@
 
 [完整理论与实际结果](../shared_group_reduced_margin_reference_v1/README_ACTUAL_V1_ZH.md)已保存：完整词表约束可精确归并到每个锚点至多 q 条，共同求一份最小范数补丁。32 次固定 API 调用仅执行一次：11 次求解得到8可行/3不可行，11次字面见证验证、10次指定输入拒绝全部符合预期；266项断言通过。Root另从完整保存记录独立核333项，包括16个完整词表比较、KKT和Farkas关系，未导入或重跑求解器。1,985个计数原语、最大40位、完整子进程CPU0.26475秒、RSS14592KiB、fork至回收观察wall1.35505500599902秒；stdout及结果各58554B完整相同，9来源前后不变。
 
+[共享margin保存记录审阅](../shared_group_reduced_margin_saved_peer_v1/REPORT_V1_ZH.md)现一并保存：原核心作者全文核对32条原件和Root独立333项保存检查，没有新增solver/model执行；作者身份和审阅范围明确披露。
+
 同一量化key、不同hidden可以共享可行补丁；同一hidden上的互斥严格目标由约束本身判为冲突。这项闭合的是固定小规模有理数参考构造及其控制，模型forward/生产router/owner/网络调用均为0，不等于真实F32部署或原始权重反演。来源目录的SOURCE_ONLY是执行前冻结记录，实际状态以上述完整结果及Root复核为准。
 
-[ROG环境供应暂存观察](../rank_one_exact_environment_supply_v1/ab_prepared_v1/ACTUAL_STAGING_STATUS_V1.json)已完整保留：mkdir与首个源文件写入均未知；A/B process_start为0、下载0、安装0、模型0。一次健康诊断也超时，不能解释为认证失败或确定不存在文件，原key不重发。保留原科学门的稀疏GitHub Actions后备准备在继续；Colab提交前拒绝、Kaggle未就绪与12patch native88科学尚未执行仍保持原记录。
+[ROG环境供应暂存观察](../rank_one_exact_environment_supply_v1/ab_prepared_v1/ACTUAL_STAGING_STATUS_V1.json)已完整保留：mkdir与首个源文件写入均未知；A/B process_start为0、下载0、安装0、模型0。一次健康诊断也超时，不能解释为认证失败或确定不存在文件，原key不重发。保留原科学门的[稀疏GitHub Actions独立后备入口](../rank_one_actions_native88_v1/ROOT_ADMISSION_V1_ZH.md)已完成13件新源全文审阅和85项身份核对，现绑定本提交fresh父头准入一次。原16件科学源、52供应对象与完整software_identity不变；供应成本单列，科学仍600秒/一核/8GiB AS/88 forward上限。固定setup action的toolcache、内部重试及未核release digest边界已披露。32MiB科学/小回执总界保持，A失败的单份≤200MiB下载prefix另列保留。此处尚无本次科学结果；旧Colab提交前拒绝、Kaggle未就绪、H未知状态均不改。
 
 ## F32接口与原HIA超时的最新进展
 
-[F32真实类型独立CI入口](../f32_full_vocabulary_cell_adapter_v1/ci_v1/ROOT_STATIC_REVIEW_V1_ZH.md)已完成Root全文审阅与269项来源核对，现随本提交准入正常一次工作流。稀疏226文件1206099B、17 registry固定版本/校验和、24原patch与选中闭包交集为空；真实types与原四Rust不改。使用已安装stable记录真实版本，一次locked获取、一次offline编译、原九组test binary一次；尚不能预写编译或测试成功，也不代替正式工作区Bazel/just验证。模型、生产owner、HIA-native feature及CAS不在本次范围。
+[F32真实类型独立CI入口](../f32_full_vocabulary_cell_adapter_v1/ci_v1/ROOT_STATIC_REVIEW_V1_ZH.md)的实际 run 53118138258 已成功结束。一次 locked 获取、一次 offline 编译、原九组test binary一次，日志报告9通过/0失败/0忽略/0过滤。原始artifact 1378043B、SHA256 58d7b58bc57f03b75399c55d0e8dcf7d9d07bc536ea79172c5be991e3185c4f3，已完整下载并逐个CRC/读取27成员；Root对完整保存记录的进一步核验与归档在继续。实际Rust 1.100.1是已安装stable兼容构建，不冒称复现原声明1.96.0，也不代替正式工作区Bazel/just门。
 
-[独立F32全词表适配器](../f32_full_vocabulary_cell_adapter_v1/README_V1_ZH.md)已形成四个Rust源和九组合成测试，Root完整审阅12文件及22项身份核对见[独立审阅](../f32_full_vocabulary_cell_adapter_v1/ROOT_SOURCE_REVIEW_V1_ZH.md)。构造完整不可变父头与三行绝对替换头；一次持久准入后单次body→布尔gate→完整50304词表head，保留原F32结果与未知失败。它依赖真实codex_hepta_types和测试pretty_assertions，当前尚未编译/执行或接上真实owner/native模型，不改现有Q24接口。固定旧bool12/shared-W1语义，未把indexed/variable-N混入。
+[独立F32全词表适配器](../f32_full_vocabulary_cell_adapter_v1/README_V1_ZH.md)的四个Rust源保持不变。构造不可变父头与三行绝对替换头，持久准入后单次body→布尔gate→完整50304词表head，保留原F32结果与未知失败。上述9组控制现在已有真实types编译/执行证据；owner仍为trait/mock，生产owner、真实模型、HIA-native feature和CAS激活均未由该CI建立。固定旧bool12/shared-W1语义，未把indexed/variable-N混入。
 
 [Variable24唯一首请求的实际回执](../hia_variable24_actual_first_timeout_v1/REPORT_V1_ZH.md)返回MCP -32603超时，随后旧解析器产生STOPPED_SyntaxError；工件登记结果UNKNOWN、issued ref缺失。context及其余7mutation均未派发，0 VM/native/build/model；不能称Core拒绝或机器资格失败。Root比对保存的原请求、原33359B Core、freeze和4件manifest均一致，未重发或改变原key。
 

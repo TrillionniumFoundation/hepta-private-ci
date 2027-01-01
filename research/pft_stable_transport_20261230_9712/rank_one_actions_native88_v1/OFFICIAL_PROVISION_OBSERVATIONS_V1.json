@@ -1,0 +1,87 @@
+{
+  "schema": "pft.rankone.actions-readonly-official-provision.v1",
+  "observation_scope": "Only official source and release/manifest metadata; no action invocation or binary package download.",
+  "setup_python": {
+    "repository": "actions/setup-python",
+    "commit": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+    "sources": [
+      {
+        "path": "action.yml",
+        "blob": "645de4f5108b28bcc7ed043ee171770b0754cc35",
+        "review": "complete"
+      },
+      {
+        "path": "src/find-python.ts",
+        "blob": "dbb7ed2dc5b0e6d7bec9402734c56ba5bb2720c0",
+        "review": "complete"
+      },
+      {
+        "path": "src/install-python.ts",
+        "blob": "5a1b2929d4b06f4ed22ca980e368311d8c6216f9",
+        "review": "complete"
+      }
+    ],
+    "selected_findings": [
+      "Exact 3.13.18 selects standard x64 runtime, not freethreaded.",
+      "Pinned raw GitHub manifest commit is accepted through mirror.",
+      "Toolcache hit may bypass binary download; internal manifest retry is up to 3 API then 3 raw attempts.",
+      "Install action does not compare release digest; no claim actual archive body SHA is verified by this wrapper.",
+      "Setup exports runtime lib path on Linux; owner supplies only its observed base_prefix/lib to children."
+    ],
+    "api_url": "https://api.github.com/repos/actions/python-versions/releases/tags/3.13.18-40336726450"
+  },
+  "python_versions": {
+    "repository": "actions/python-versions",
+    "commit": "955bee08215d4a64ebeed41119915bb55c1af231",
+    "manifest_blob": "da5c27bfed40eba9f756f8d76f547dc630820144",
+    "selected_version": "3.13.18",
+    "selected_platform": "linux",
+    "selected_platform_version": "24.04",
+    "selected_arch": "x64",
+    "manifest_url": "https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231/versions-manifest.json",
+    "release_asset": {
+      "name": "python-3.13.18-linux-24.04-x64.tar.gz",
+      "bytes": 102778317,
+      "sha256": "683005a1465d94d40045f6a1a6eb316885b5f08d3360f7922b44ef58a14a9eed",
+      "asset_id": 678421609,
+      "release_id": 424354990,
+      "body_observed": false,
+      "source": "GitHub official release API digest metadata"
+    }
+  },
+  "checkout": {
+    "repository": "actions/checkout",
+    "commit": "11d5960a326750d5838078e36cf38b85af677262",
+    "source": {
+      "path": "src/git-source-provider.ts",
+      "blob": "2d3513897655e0ea2eb4efc2b2c9d6132a69549f"
+    },
+    "review_scope": "Relevant sparse/fetch passages only, not independent full action closure review.",
+    "findings": [
+      "sparseCheckout without explicit filter selects blob:none.",
+      "fetch-depth=1 takes the bounded target refspec branch.",
+      "Non-cone sparse patterns are passed through the dedicated non-cone setup."
+    ],
+    "source_url": "https://github.com/actions/checkout/blob/11d5960a326750d5838078e36cf38b85af677262/src/git-source-provider.ts"
+  },
+  "standard_runner_docs": {
+    "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+    "observed_public_repository_ubuntu_24_04": {
+      "vCPU": 4,
+      "ram_gb": 16,
+      "ssd_gb": 14
+    },
+    "scope": "Provider documentation, not actual allocation/available-space observation; source requires observed filesystem space before acquisition.",
+    "actual_runner_started": false
+  },
+  "preparation_counts": {
+    "H_calls": 0,
+    "workflow_starts": 0,
+    "model_or_array_executions": 0,
+    "package_installs": 0,
+    "large_runtime_downloads": 0,
+    "syntax_AST_new_Python_files": 3,
+    "old_science_or_qualification_replays": 0,
+    "commit_or_ref_updates": 0
+  }
+}

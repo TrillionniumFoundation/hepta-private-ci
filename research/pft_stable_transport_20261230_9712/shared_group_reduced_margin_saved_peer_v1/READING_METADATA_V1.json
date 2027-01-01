@@ -1,0 +1,92 @@
+{
+  "schema": "pft.shared-margin.saved-records-reading.v1",
+  "commit": "ee0f032de68c8a250643edede227558dc7c702ad",
+  "method": "JSON metadata, full source/result reading, identity comparison and paper reasoning; no solver/verifier/checker executed",
+  "checks": {
+    "all_nine_author_bytes_match_published_pins": true,
+    "outer_pins_before_after_equal": true,
+    "result_identity_matches_outer": true,
+    "all_32_outcomes_marked_passed": true,
+    "all_record_inputs_unchanged": true,
+    "full_record_ids_unique": true,
+    "all_trace_counts_equal": true,
+    "all_result_scope_values_match_declared_contract": true,
+    "saved_root_check_count": true
+  },
+  "source_identities": [
+    {
+      "name": "shared_margin.py",
+      "bytes": 27191,
+      "sha256": "fe7dc38da1e2e42efc6c3a0da1dab6ff1855e13880691e80039944fee97a4b55",
+      "matches_root_pin": true
+    },
+    {
+      "name": "qualify_shared_margin.py",
+      "bytes": 10406,
+      "sha256": "820ab01eb5be6fcbea9b00a3f7f1b7f7a8fc0a7c8fc5f2212a73da7cbe378efd",
+      "matches_root_pin": true
+    },
+    {
+      "name": "LITERAL_FIXTURES_V1.json",
+      "bytes": 23442,
+      "sha256": "a2beac7ddc8fe3816345946b74459f09be3a6aa2df18364e11393f8baf9094eb",
+      "matches_root_pin": true
+    },
+    {
+      "name": "THEORY_V1_ZH.md",
+      "bytes": 15357,
+      "sha256": "2e74f94c7af3ca886100b43056d2b7635541fa8b1860dd102c5a9290a2353244",
+      "matches_root_pin": true
+    },
+    {
+      "name": "API_AND_COST_V1_ZH.md",
+      "bytes": 7868,
+      "sha256": "06ac17f4766226b54eeca782fb04984d8d3c19b7cacee077677bc1e3bd1d3be6",
+      "matches_root_pin": true
+    },
+    {
+      "name": "HAND_ORACLES_V1_ZH.md",
+      "bytes": 3504,
+      "sha256": "144da58f1b020b8ee9837987d7191d929e60e9dda2be329d0c3f1a9f8117e1f1",
+      "matches_root_pin": true
+    },
+    {
+      "name": "PROTOCOL_V1.json",
+      "bytes": 3482,
+      "sha256": "6a2eb5f4b021cb816ccba16fae63b7a8e8ba8930eeaa2e742040c8e875fcf717",
+      "matches_root_pin": true
+    },
+    {
+      "name": "SOURCE_STATUS_V1.json",
+      "bytes": 1679,
+      "sha256": "3b6c0802e1a1654523098d85e58e0cb37b05cd06f3f6c3400ba302938b912daf",
+      "matches_root_pin": true
+    },
+    {
+      "name": "SOURCE_REVIEW_MANIFEST_V1.json",
+      "bytes": 1490,
+      "sha256": "a4cf8ac291c6112b1b811e8efc79917ee1e76a0a995980ec600d3289c1423ff1",
+      "matches_root_pin": true
+    }
+  ],
+  "observed_counts": {
+    "api_records": 32,
+    "solve_records": 17,
+    "verify_records": 15,
+    "returned": 22,
+    "rejected": 10,
+    "feasible_solves": 8,
+    "infeasible_solves": 3,
+    "admitted_arithmetic": 1985,
+    "max_admitted_one_call": 305,
+    "max_canonical_bits": 40
+  },
+  "new_executions": {
+    "python_import_or_compile": 0,
+    "solver": 0,
+    "verifier": 0,
+    "root_saved_checker": 0,
+    "model": 0,
+    "qualification": 0
+  }
+}
