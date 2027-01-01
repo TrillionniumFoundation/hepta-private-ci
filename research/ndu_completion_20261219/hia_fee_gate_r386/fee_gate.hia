@@ -1,5 +1,5 @@
 hia-asm.v1 hepta.hia.program.v8 ndu_fee_gate_r386
-fn ndu_switch_after_fee(candidate_lower:u64,baseline_upper:u64,extra_fee_upper:u64) -> (bool) effects() entry(entry)
+fn ndu_gate(candidate_lower:u64,baseline_upper:u64,extra_fee_upper:u64) -> (bool) effects() entry(entry)
 block entry(candidate_lower:u64,baseline_upper:u64,extra_fee_upper:u64)
   above:bool = compare.gt(candidate_lower,baseline_upper)
   gap:u64 = int.sub.wrap(candidate_lower,baseline_upper)
