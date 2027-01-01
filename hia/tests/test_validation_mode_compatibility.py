@@ -87,7 +87,7 @@ class ConsumerModeCompatibilityTests(unittest.TestCase):
     def test_every_environment_selected_oracle_receives_the_admitted_rustc(self):
         modules = ["tabular_statistics", "tabular_cell_bounds",
                    "memory_engram_resource_budget", "cognitive_learned_order"]
-        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [], "python_owners": [],
                 "domain_abi_modules": modules, "platform_count": 0, "platform_components": []}
         selected = str(self.root / "admitted-rustc")
         captured = {}
