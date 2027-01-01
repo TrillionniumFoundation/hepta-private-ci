@@ -1,0 +1,348 @@
+{
+  "schema": "pft.f32-raw.sidecar.root-actual-review.v1",
+  "checks": {
+    "all54_seal_entries_full_equal": true,
+    "inner_zip_pin": true,
+    "inner50_crc_ok": true,
+    "all50_inner_members_equal_retained": true,
+    "stdout_three_line_framing": true,
+    "receipt_stdout_same_except_io": true,
+    "io_delta_exactly_receipt_write": true,
+    "all_phases_known_empty_owned_tree": true,
+    "control_attempts_zero": true,
+    "source_after_same_as_overlay": true,
+    "lock_original_SHA_same": true,
+    "all_prepared_sources_unchanged": true,
+    "exact_rust196": true
+  },
+  "check_count": 13,
+  "sealed_file_count": 54,
+  "inner_archive_count": 50,
+  "no_reruns": true,
+  "phases": [
+    {
+      "name": "baseline_head",
+      "exit": 0,
+      "CPU": 0.0021639999999999997,
+      "maxRSS_KiB": 13708,
+      "wall": 0.0540928890000032
+    },
+    {
+      "name": "baseline_clean",
+      "exit": 0,
+      "CPU": 0.375836,
+      "maxRSS_KiB": 26256,
+      "wall": 0.4353713980000009
+    },
+    {
+      "name": "toolchain",
+      "exit": 0,
+      "CPU": 9.387061,
+      "maxRSS_KiB": 214336,
+      "wall": 9.685372967999996
+    },
+    {
+      "name": "rustc_version",
+      "exit": 0,
+      "CPU": 0.007611,
+      "maxRSS_KiB": 78944,
+      "wall": 0.07744226200000526
+    },
+    {
+      "name": "cargo_version",
+      "exit": 0,
+      "CPU": 0.0045839999999999995,
+      "maxRSS_KiB": 15020,
+      "wall": 0.07452251699999124
+    },
+    {
+      "name": "fetch",
+      "exit": 0,
+      "CPU": 14.176205,
+      "maxRSS_KiB": 598952,
+      "wall": 18.239393503000002
+    },
+    {
+      "name": "build",
+      "exit": 101,
+      "CPU": 24.761761,
+      "maxRSS_KiB": 377668,
+      "wall": 35.983278592000005
+    }
+  ],
+  "known_phase_cpu_sum": 48.715222,
+  "owner_CPU_prefix": 3.8212110519999998,
+  "owner_wall_inclusive_prefix": 65.91962846000001,
+  "original_receipt_lock_boolean": false,
+  "original_receipt_workspace_boolean": false,
+  "boolean_interpretation": "Both remained the pre-success default false after build exception; bound lock source_after nevertheless matches original SHA. Whole workspace post-git check was not run. Original receipt unchanged.",
+  "actual_error": "compile-time include! HIA fixture absent from sparse checkout",
+  "controls_executed": 0,
+  "inner_members": [
+    {
+      "path": "FILESYSTEM_ENTRIES.json",
+      "bytes": 10260,
+      "sha256": "c98018411af37f36186c7454a7caf80392d0f913c829a9c0b983b6c655ffebf5"
+    },
+    {
+      "path": "INTENT.json",
+      "bytes": 2302,
+      "sha256": "7309323f8cff2cd5bd789f58aefb492381847bd02954b047c375f4d1c0ce59d4"
+    },
+    {
+      "path": "PHASE_baseline_clean.json",
+      "bytes": 1831,
+      "sha256": "e2b178201e1a75e23830b667345b5685215cc1cd15846b2235680bee9cb8c5af"
+    },
+    {
+      "path": "PHASE_baseline_head.json",
+      "bytes": 1817,
+      "sha256": "b91905a98017f80ddd00512ef8efe2d8caeac6dfa7ccb950f42eb9357de36a7d"
+    },
+    {
+      "path": "PHASE_build.json",
+      "bytes": 1958,
+      "sha256": "0dad0bc70ae733a02bcefaacdd112edc9c21e34d7805b2a5e875e8e546bdf28f"
+    },
+    {
+      "path": "PHASE_cargo_version.json",
+      "bytes": 1855,
+      "sha256": "06dacf1a2add839975b897f71ab6571c005a65e497877e5f11aed460d96fe846"
+    },
+    {
+      "path": "PHASE_fetch.json",
+      "bytes": 1816,
+      "sha256": "4ef96ea8ece94fb53de215fed37ab78b957b512f062bc0c08afd985a3c66e72d"
+    },
+    {
+      "path": "PHASE_rustc_version.json",
+      "bytes": 1805,
+      "sha256": "eac3f2220da12bab349c70d069dc0569f840800ea79db5cf2a8b4faac6b35a44"
+    },
+    {
+      "path": "PHASE_toolchain.json",
+      "bytes": 1877,
+      "sha256": "84c82a5ef701dc3c60a0f14f042c7c767af4ce4ac6d70874a6c54ce9bcfc675f"
+    },
+    {
+      "path": "RUSTUP_CHANNEL_MANIFEST.toml",
+      "bytes": 986127,
+      "sha256": "05f944dcb8056d866baef94e971ecad5804e6e52ac88518cbbb2c20d06461624"
+    },
+    {
+      "path": "SOURCE_after_overlay.json",
+      "bytes": 1923,
+      "sha256": "d14fdc192d1f7ae85526b750c7dd3a07630acbfe904966c1b6104397c9baef0b"
+    },
+    {
+      "path": "SOURCE_final.json",
+      "bytes": 1923,
+      "sha256": "d14fdc192d1f7ae85526b750c7dd3a07630acbfe904966c1b6104397c9baef0b"
+    },
+    {
+      "path": "prepared/ACTIONS_PROTOCOL_V1.json",
+      "bytes": 9775,
+      "sha256": "06d81871ad112f822619592ef9aa274f4389b24bf0fdc4f28fb9840bcfb5ffe0"
+    },
+    {
+      "path": "prepared/BASELINE_BINDINGS_V1.json",
+      "bytes": 10147,
+      "sha256": "7ee0e65d2907cd3068adc9e7cd326e17e282de750ad8d23dbe908c499f43d8b4"
+    },
+    {
+      "path": "prepared/ORIGINAL_PRE_EXECUTION_PROTOCOL_V1.json",
+      "bytes": 9920,
+      "sha256": "083af1266d964f9789d478926b0ce564cd6b61f9346b9e0fa8f57ee61189868b"
+    },
+    {
+      "path": "prepared/ORIGINAL_SOURCE_FREEZE_V1.json",
+      "bytes": 2319,
+      "sha256": "4ffcdd856c807592c7f7d0497f843555c70cce006604d99e814e49ad1deb2719"
+    },
+    {
+      "path": "prepared/SOURCE_FREEZE_ACTIONS_V1.json",
+      "bytes": 2340,
+      "sha256": "71d052e6eaa0e8d18e03e7cdd25a59af35d1b54bd3fbcdfb92d82b4f9b6870ed"
+    },
+    {
+      "path": "prepared/actions_once.py",
+      "bytes": 31316,
+      "sha256": "bc84ba1cdb0351b97cf53e00610fc2121abb2e3cb177f25ab57481b03b81ee50"
+    },
+    {
+      "path": "prepared/owned_children.py",
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"
+    },
+    {
+      "path": "prepared/seal_artifact.py",
+      "bytes": 5493,
+      "sha256": "a31ff1c96dc22ddaf4d8132a88b5e20e41bdbcb24a7803a19ace67d516096b8c"
+    },
+    {
+      "path": "prepared/candidate/codex-rs/hepta-infer-core/src/durable_control.rs",
+      "bytes": 34908,
+      "sha256": "ce061b87afaf6a6c9481688ae4dc9d4322c8d08c6612d293e5d2d530ea5851a4"
+    },
+    {
+      "path": "prepared/candidate/codex-rs/hepta-infer-core/src/f32_raw_journal.rs",
+      "bytes": 20565,
+      "sha256": "e9a8e4dc8a4f95a912b4ccdc7a368207892c54333529b19f66505564351631fe"
+    },
+    {
+      "path": "prepared/candidate/codex-rs/hepta-infer-core/src/f32_raw_journal_tests.rs",
+      "bytes": 25499,
+      "sha256": "702cf28bfc1e1bb8e3529f0d7d804e83466a32591c84626a275d5d2f4ccac3e1"
+    },
+    {
+      "path": "prepared/candidate/codex-rs/hepta-infer-core/src/f32_raw_sidecar.rs",
+      "bytes": 9158,
+      "sha256": "9f72ae80c73ff53f62bf4a4c42d8f7ed31b713c1ae2ad4093ca571f36ab09aaa"
+    },
+    {
+      "path": "prepared/candidate/codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "bytes": 8751,
+      "sha256": "83a43135c5ba77e3d604a26dbce1dc5b28491e34dda977d3b73d8755c3d7a11d"
+    },
+    {
+      "path": "logs/baseline_clean.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/baseline_clean.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/baseline_head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/baseline_head.stdout",
+      "bytes": 41,
+      "sha256": "d20c1ccec8851a217fe6221d4899807507e2c55e1ccdc6814ad2f6adabaa734e"
+    },
+    {
+      "path": "logs/build.stderr",
+      "bytes": 2397,
+      "sha256": "5beb7f7b5ad23002a43f170935e50304db8959627f0b4748e4edd48e4f72c95a"
+    },
+    {
+      "path": "logs/build.stdout",
+      "bytes": 63851,
+      "sha256": "0b78f453adc942bd98aaa00fe13e402b26b08ed32d51b043ef3baf934fe566fa"
+    },
+    {
+      "path": "logs/cargo_version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/cargo_version.stdout",
+      "bytes": 36,
+      "sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068"
+    },
+    {
+      "path": "logs/fetch.stderr",
+      "bytes": 39151,
+      "sha256": "c07556f96df7cd668ffc2e69161de643be8b53c0f3812ceddd26b578b4bf1f51"
+    },
+    {
+      "path": "logs/fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/rustc_version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/rustc_version.stdout",
+      "bytes": 196,
+      "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"
+    },
+    {
+      "path": "logs/toolchain.stderr",
+      "bytes": 236,
+      "sha256": "95861a17bfaa79ae5dfbd5a41dc4cd89147aa389b2cf6dba32f98c99f8619a3c"
+    },
+    {
+      "path": "logs/toolchain.stdout",
+      "bytes": 84,
+      "sha256": "edc629933d035e1b0634064fd14d3f5e9c0dd81d816ec476a7cae0b96fff31fd"
+    },
+    {
+      "path": "baseline_originals/codex-rs/Cargo.lock",
+      "bytes": 426853,
+      "sha256": "e761f34c0388cfaad6f981e8a77acca463ac788bf435025399019792ed86dbc5"
+    },
+    {
+      "path": "baseline_originals/codex-rs/Cargo.toml",
+      "bytes": 24979,
+      "sha256": "2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6"
+    },
+    {
+      "path": "baseline_originals/codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    {
+      "path": "baseline_originals/codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5950,
+      "sha256": "b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3"
+    },
+    {
+      "path": "baseline_originals/codex-rs/hepta-types/Cargo.toml",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79"
+    },
+    {
+      "path": "baseline_originals/codex-rs/hepta-infer-core/Cargo.toml",
+      "bytes": 994,
+      "sha256": "41d880bdae8e6fe7443297049b82adfcc770e33d47776d1705d252321ae96165"
+    },
+    {
+      "path": "baseline_originals/codex-rs/hepta-infer-core/src/durable_control.rs",
+      "bytes": 34058,
+      "sha256": "2eac9aaf229776dee10026ba3f0707a4ac0b74267b445ca338d1cca511a0b804"
+    },
+    {
+      "path": "baseline_originals/codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "bytes": 8624,
+      "sha256": "56eca2396d58759232d0af86cd05a16ce68d928f66efbf22f308d0b47d667f70"
+    },
+    {
+      "path": "baseline_originals/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "bytes": 492,
+      "sha256": "66a7c2e9432c53666d04699f051c847a32be62c7534471c706fbcc1c688efd02"
+    },
+    {
+      "path": "baseline_originals/codex-rs/.cargo/config.toml",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+    },
+    {
+      "path": "baseline_originals/.cargo/config.toml",
+      "bytes": 347,
+      "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a"
+    }
+  ],
+  "receipt_stdout_same_bytes": false,
+  "receipt_stdout_io_delta": {
+    "directory_fsync_returned": 1,
+    "file_fsync_returned": 1,
+    "write_attempted": 1,
+    "write_bytes_returned": 22966,
+    "write_open_attempted": 1,
+    "write_open_returned": 1,
+    "write_returned": 1
+  },
+  "root_metadata_review_attempts": {
+    "first": "stopped on mapping inventory to retained instead of public",
+    "second": "detected stdout receipt differs in mutable IO counters after receipt write",
+    "third": "verifies exact inventory mapping, original stdout framing and exact single receipt write delta; 0 child reexecution"
+  }
+}

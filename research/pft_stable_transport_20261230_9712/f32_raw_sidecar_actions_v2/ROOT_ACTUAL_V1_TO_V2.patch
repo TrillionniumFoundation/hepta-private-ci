@@ -1,0 +1,507 @@
+--- actual_V1/actions_once.py
++++ root_admitted_V2/actions_once.py
+@@ -22,7 +22,7 @@
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+ BASE_COMMIT = "92d7285263766dce888f7d18ec46f4e5f1960fa1"
+-NAMESPACE = "pft971240-f32-raw-sidecar-actions-v1"
++NAMESPACE = "pft971240-f32-raw-sidecar-actions-v2"
+ TOOLCHAIN = "1.96.0-x86_64-unknown-linux-gnu"
+ FILTER = "durable_control::f32_raw::tests::"
+ MiB = 1 << 20
+@@ -36,13 +36,15 @@
+ START = time.monotonic()
+ PARENT_CPU = time.process_time()
+ REPORT = {
+-    "schema": "pft.f32-raw.sidecar.actions.receipt.v1",
++    "schema": "pft.f32-raw.sidecar.actions.receipt.v2",
+     "namespace": NAMESPACE, "completed": False, "controls_passed": False,
+     "phases": [], "errors": [], "io": {}, "source_unchanged": False,
+     "inventory_complete": False, "terminal_unknown": False,
+     "control_attempts": 0, "model_calls": 0, "native_calls": 0,
+     "H_calls": 0, "old_controls_executed": 0, "automatic_retry": False,
+-    "original_workspace_preserved": False, "original_lock_preserved": False,
++    "original_workspace_preserved": None, "original_lock_preserved": None,
++    "workspace_postcheck": {"status": "not_reached"},
++    "lock_postcheck": {"status": "not_reached"},
+     "checkout_cpu_rss_bytes_transferred": None,
+     "actual_network_bytes_including_retries_or_resumes": None,
+     "setup_build_controls_costs_separate": True,
+@@ -263,10 +265,10 @@
+     return read(ART / "logs" / (name + ".stdout"), MiB)[0]
+ 
+ def pin_package(freeze_sha):
+-    raw, identity = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", MiB)
++    raw, identity = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V2.json", MiB)
+     need(identity["sha256"] == freeze_sha, "ACTIONS_FREEZE_SHA")
+     freeze = json.loads(raw)
+-    need(freeze["schema"] == "pft.f32-raw.sidecar.actions.freeze.v1", "FREEZE_SCHEMA")
++    need(freeze["schema"] == "pft.f32-raw.sidecar.actions.freeze.v2", "FREEZE_SCHEMA")
+     checked = []
+     for item in freeze["files"]:
+         p = Path(item["path"])
+@@ -274,13 +276,20 @@
+         data, seen = read(SOURCE / p, 2 * MiB, item)
+         checked.append({"path": str(p), **seen})
+         write_new(ART / "prepared" / p, data, 2 * MiB)
+-    write_new(ART / "prepared" / "SOURCE_FREEZE_ACTIONS_V1.json", raw, MiB)
++    write_new(ART / "prepared" / "SOURCE_FREEZE_ACTIONS_V2.json", raw, MiB)
+     REPORT["prepared_sources_before"] = checked
+ 
+ def verify_sources(stage):
+     rows = []
+     for entry in BINDING["unchanged_files"] + BINDING["candidate_files"]:
+-        _, seen = read(BASE / entry["path"], 2 * MiB, entry, keep=False)
++        _, seen = read(BASE / entry["path"], 2 * MiB, keep=False)
++        expected = {"bytes": entry["bytes"], "sha256": entry["sha256"]}
++        equal = seen == expected
++        if stage == "final" and entry["path"] == "codex-rs/Cargo.lock":
++            REPORT["original_lock_preserved"] = equal
++            REPORT["lock_postcheck"] = {"status": "matched" if equal else "mismatched",
++                                       "stage": stage, "expected": expected, "observed": seen}
++        need(equal, "READ_PIN")
+         rows.append({"path": entry["path"], **seen})
+     json_new(ART / ("SOURCE_" + stage + ".json"), rows)
+     return rows
+@@ -307,7 +316,7 @@
+     OVERLAY_DONE = True
+     REPORT["sources_after_overlay"] = verify_sources("after_overlay")
+ 
+-def check_status(data, modified):
++def check_status(data, modified, final=False):
+     rows = data.decode("utf-8").split("\0")
+     rows = [s for s in rows if s]
+     if not modified:
+@@ -315,7 +324,14 @@
+         return
+     expected = set((" M " if x["kind"] == "modified_existing" else "?? ") + x["path"]
+                    for x in BINDING["candidate_files"])
+-    need(set(rows) == expected and len(rows) == len(expected), "UNEXPECTED_SOURCE_DELTA")
++    equal = set(rows) == expected and len(rows) == len(expected)
++    if final:
++        REPORT["original_workspace_preserved"] = equal
++        REPORT["workspace_postcheck"] = {
++            "status": "matched" if equal else "mismatched",
++            "stage": "source_after_controls", "observed_changed_paths": rows,
++            "expected_changed_paths": sorted(expected)}
++    need(equal, "UNEXPECTED_SOURCE_DELTA")
+ 
+ def build_executable():
+     raw, _ = read(ART / "logs" / "build.stdout", 8 * MiB)
+@@ -499,7 +515,7 @@
+     admission_raw, admission_identity = read(SOURCE / "ADMISSION.json", 65536)
+     need(admission_identity["sha256"] == args.admission_sha, "ADMISSION_SHA")
+     admission = json.loads(admission_raw)
+-    need(admission["schema"] == "pft.f32-raw.sidecar.actions.admission.v1"
++    need(admission["schema"] == "pft.f32-raw.sidecar.actions.admission.v2"
+          and admission["authorized"] is True and admission["namespace"] == NAMESPACE
+          and admission["base_commit"] == BASE_COMMIT
+          and admission["candidate_tree"] == "45840cac9555eecefd63b701d122961713cc67f5",
+@@ -516,7 +532,7 @@
+                          "nice": os.getpriority(os.PRIO_PROCESS, 0)}
+     json_new(ART / "INTENT.json", REPORT)
+     pin_package(args.freeze_sha)
+-    BINDING = json.loads(read(SOURCE / "BASELINE_BINDINGS_V1.json", MiB)[0])
++    BINDING = json.loads(read(SOURCE / "BASELINE_BINDINGS_V2.json", MiB)[0])
+     need(BINDING["commit"] == BASE_COMMIT and len(BINDING["candidate_files"]) == 5
+          and len(BINDING["cases"]) == 12, "BASELINE_BINDING")
+     need(os.statvfs(OUT).f_bavail * os.statvfs(OUT).f_frsize >= 10 << 30, "FREE_DISK")
+@@ -585,9 +601,7 @@
+     read(executable, 64 * MiB, executable_identity, keep=False)
+     validate_controls()
+     check_status(metadata_phase("source_after_controls", git_base + ["status", "--porcelain=v1",
+-        "-z", "--untracked-files=all"], env, SOURCE), True)
+-    REPORT["original_workspace_preserved"] = True
+-    REPORT["original_lock_preserved"] = True
++        "-z", "--untracked-files=all"], env, SOURCE), True, final=True)
+ 
+ def main():
+     global DEADLINE
+@@ -595,6 +609,7 @@
+     parser.add_argument("--admission-sha", required=True)
+     parser.add_argument("--freeze-sha", required=True)
+     args = parser.parse_args()
++    raw = None
+     try:
+         execute(args)
+     except BaseException as error:
+@@ -621,7 +636,8 @@
+             REPORT["completed"] = (
+                 REPORT["controls_passed"] and REPORT["source_unchanged"]
+                 and REPORT.get("prepared_sources_after_equal") is True
+-                and REPORT["original_workspace_preserved"] and REPORT["original_lock_preserved"]
++                and REPORT["original_workspace_preserved"] is True
++                and REPORT["original_lock_preserved"] is True
+                 and REPORT["inventory_complete"] and not REPORT["terminal_unknown"]
+                 and not REPORT["errors"])
+             REPORT["status"] = "completed_passed" if REPORT["completed"] else "failed_or_incomplete"
+@@ -633,14 +649,21 @@
+                 "sequential phases; do not add inner crash-child null costs to parent wait4. "
+                 "RLIMIT_CPU is per process; wall+one CPU and original wait4 remain separate. "
+                 "Checkout/action upload CPU/RSS/network bytes are unknown, not zero. "
+-                "Final own receipt write/fsync/stdout are outside this encoding cutoff.")
++                "The receipt is encoded once before its own write/fsync/stdout. "
++                "On successful file retention, stdout emits those exact frozen bytes; "
++                "later I/O counters are outside this snapshot. A receipt-write failure "
++                "leaves the partial original and emits a separately labelled failed snapshot.")
+             try:
+-                json_new(PUBLIC / "RUN_RECEIPT.json", REPORT)
++                raw = encode(REPORT)
++                need(len(raw) <= REPORT_CAP, "FINAL_RECEIPT_CAP")
++                write_new(PUBLIC / "RUN_RECEIPT.json", raw, REPORT_CAP)
+             except BaseException as error:
++                raw = None
+                 REPORT["completed"] = False
+                 REPORT["status"] = "failed_or_incomplete"
+                 REPORT["errors"].append({"stage": "receipt_write", **failure(error)})
+-        raw = encode(REPORT)
++        if raw is None:
++            raw = encode(REPORT)
+         if len(raw) > REPORT_CAP:
+             raise ValueError("FINAL_RECEIPT_CAP")
+         try:
+--- actual_V1/seal_artifact.py
++++ root_admitted_V2/seal_artifact.py
+@@ -12,7 +12,7 @@
+ 
+ START = time.monotonic()
+ CPU = time.process_time()
+-NAMESPACE = "pft971240-f32-raw-sidecar-actions-v1"
++NAMESPACE = "pft971240-f32-raw-sidecar-actions-v2"
+ MiB = 1 << 20
+ 
+ def need(ok, code):
+--- actual_V1/BASELINE_BINDINGS_V1.json
++++ root_admitted_V2/BASELINE_BINDINGS_V2.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "pft.f32-raw.sidecar.actions.baseline.v1",
++  "schema": "pft.f32-raw.sidecar.actions.baseline.v2",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+   "codex_rs_tree": "f1c949e7d70bb3be78e7da73ccd30fc951b2067f",
+@@ -67,6 +67,54 @@
+       "git_blob": "828b4e5c66bf272b8e32b6079c167ee238e952fa",
+       "bytes": 5950,
+       "sha256": "b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3"
++    },
++    {
++      "path": "hia/tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
++      "git_blob": "cd1dcdea7ed5c01e9a49b5e80e0ea098a29470bf",
++      "bytes": 3837,
++      "sha256": "6662a17f6a32c687348355bdaddd79da24cadf89e390e0fc3fed3f1f173e3b4b"
++    },
++    {
++      "path": "hia/tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
++      "git_blob": "51501a981e034b18546358bc14755826260c7f79",
++      "bytes": 671,
++      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58"
++    },
++    {
++      "path": "hia/tests/fixtures/native_event_admission/original_helpers.rs.txt",
++      "git_blob": "51501a981e034b18546358bc14755826260c7f79",
++      "bytes": 671,
++      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58"
++    },
++    {
++      "path": "hia/tests/fixtures/native_event_admission/original_validators.rs.txt",
++      "git_blob": "877502e0fa94ae75a24e7ff58ee4ec43419101cf",
++      "bytes": 2053,
++      "sha256": "b1f69dff95dc000fbfabf90b87a473ea491d2b127056b534fa2c85037145824a"
++    },
++    {
++      "path": "hia/tests/fixtures/native_observation_admission/original_helpers.rs.txt",
++      "git_blob": "b382fca55634255b36e7cf21afbee63042350bcd",
++      "bytes": 672,
++      "sha256": "ddb6e5cae84a514cfd8044c1704ca7b24afeff8ba6a384fa14ec8478592a00d0"
++    },
++    {
++      "path": "hia/tests/fixtures/native_observation_admission/original_apply_observation.rs.txt",
++      "git_blob": "8f237cc33936da33f1205fc2169d077d70eff8a6",
++      "bytes": 4595,
++      "sha256": "857ac6727ece2fbcfe3330855d8d18aac3fdfc11f6094a281a8ee8212f739bfe"
++    },
++    {
++      "path": "hia/tests/fixtures/native_reserve_admission/original_validator.rs.txt",
++      "git_blob": "c91f23c791bdf6bc8573ffc858bac67a8aab23e6",
++      "bytes": 588,
++      "sha256": "a30ae8226165745ef2325283df12d394dd71fe59fe7bd312e6c8d01b125fd0c9"
++    },
++    {
++      "path": "hia/tests/fixtures/native_reserve_admission/original_helpers.rs.txt",
++      "git_blob": "51501a981e034b18546358bc14755826260c7f79",
++      "bytes": 671,
++      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58"
+     }
+   ],
+   "modified_originals": [
+@@ -229,5 +277,40 @@
+     "tag_object": "4bbe10842669dda78dfd4968905cf16177be9842",
+     "commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+     "source": "https://api.github.com/repos/rust-lang/rust/git/tags/4bbe10842669dda78dfd4968905cf16177be9842"
++  },
++  "compile_input_closure": {
++    "manifest": "COMPILE_INPUT_CLOSURE_V2.json",
++    "base_commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
++    "hia_tree": "e4739a7acddc223dd2f1c6b7d0e87e96e41bbca2",
++    "fixture_directories": [
++      {
++        "path": "hia/tests/fixtures/native_dispatch_admission",
++        "git_tree": "ae80be60b0b93e909d6031ac190f7b3673d31331",
++        "blobs": 7,
++        "bytes": 17394
++      },
++      {
++        "path": "hia/tests/fixtures/native_event_admission",
++        "git_tree": "0aaee21df77729c36a974bf664ef23c87969d473",
++        "blobs": 20,
++        "bytes": 24057
++      },
++      {
++        "path": "hia/tests/fixtures/native_observation_admission",
++        "git_tree": "b349e441f8ad483805d393e1d01a8c3363bf973f",
++        "blobs": 20,
++        "bytes": 51404
++      },
++      {
++        "path": "hia/tests/fixtures/native_reserve_admission",
++        "git_tree": "7a01e8e07146f84f81c0ac8fa51830c3d0d10397",
++        "blobs": 6,
++        "bytes": 5511
++      }
++    ],
++    "required_fixture_files": 8,
++    "required_fixture_bytes": 13758,
++    "no_fixture_source_changes": true,
++    "no_old_test_execution": true
+   }
+ }
+--- actual_V1/ACTIONS_PROTOCOL_V1.json
++++ root_admitted_V2/ACTIONS_PROTOCOL_V2.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "pft.f32-raw.sidecar.actions.protocol.v1",
++  "schema": "pft.f32-raw.sidecar.actions.protocol.v2",
+   "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+   "execution_authorized": false,
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "namespace": "pft971240-f32-raw-sidecar-actions-v1",
++  "namespace": "pft971240-f32-raw-sidecar-actions-v2",
+   "baseline_commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+   "baseline_tree": "cc276b7806c71e045649419a9ac62987a7ff3218",
+   "candidate_tree": "45840cac9555eecefd63b701d122961713cc67f5",
+@@ -24,7 +24,7 @@
+   },
+   "checkout": {
+     "prepared": "Trigger commit, sparse only this new directory",
+-    "production": "Fixed baseline .cargo + complete codex-rs, including original path patches/vendor. No research tree/full-history copy.",
++    "production": "Fixed baseline .cargo + complete codex-rs + four original HIA admission fixture directories; original workspace/vendor/path patches remain complete. No full research/history checkout.",
+     "native_source_inventory": {
+       "codex_rs_blob_count": 11829,
+       "logical_bytes": 122054873,
+@@ -41,7 +41,46 @@
+     "checkout_step_timeouts_minutes": [
+       3,
+       5
+-    ]
++    ],
++    "compile_fixture_directories": [
++      {
++        "path": "hia/tests/fixtures/native_dispatch_admission",
++        "git_tree": "ae80be60b0b93e909d6031ac190f7b3673d31331",
++        "blobs": 7,
++        "bytes": 17394
++      },
++      {
++        "path": "hia/tests/fixtures/native_event_admission",
++        "git_tree": "0aaee21df77729c36a974bf664ef23c87969d473",
++        "blobs": 20,
++        "bytes": 24057
++      },
++      {
++        "path": "hia/tests/fixtures/native_observation_admission",
++        "git_tree": "b349e441f8ad483805d393e1d01a8c3363bf973f",
++        "blobs": 20,
++        "bytes": 51404
++      },
++      {
++        "path": "hia/tests/fixtures/native_reserve_admission",
++        "git_tree": "7a01e8e07146f84f81c0ac8fa51830c3d0d10397",
++        "blobs": 6,
++        "bytes": 5511
++      }
++    ],
++    "compiled_fixture_files": {
++      "count": 8,
++      "bytes": 13758,
++      "identity_manifest": "COMPILE_INPUT_CLOSURE_V2.json",
++      "before_and_after_sha256": true,
++      "retained_original_bytes": true
++    },
++    "fixture_checkout_logical_bytes": 98366,
++    "hia_cone_checkout": {
++      "blobs": 1370,
++      "logical_bytes": 31341514,
++      "ancestor_files": 1317
++    }
+   },
+   "toolchain": {
+     "version": "1.96.0",
+@@ -176,7 +215,7 @@
+     "job_minutes": 45,
+     "mutable_task_disk_cap_bytes": 8589934592,
+     "required_available_disk_bytes": 10737418240,
+-    "disk_measurement": "Polling logical bytes/400000-entry cap, not a hard filesystem quota. Fixed baseline checkout is separate, <=122054873 tracked codex-rs bytes plus small root files/Git metadata.",
++    "disk_measurement": "Polling logical bytes/400000-entry cap, not a hard filesystem quota. Fixed baseline checkout is separate, <=122054873 tracked codex-rs bytes plus small root files/Git metadata. Added four fixed HIA directories are 53 tracked blobs/98366 logical bytes; required compile inputs are eight files/13758 bytes. Git cone-mode ancestor files add 1317 HIA-tree files/31243148 bytes; the HIA-tree materialization total is 31341514 bytes. These are source checkout costs, not new test execution.",
+     "no_credentials_in_child_environment": true,
+     "no_H_calls": true,
+     "no_models": true,
+@@ -191,11 +230,12 @@
+     "filesystem_manifest_cap": 2097152,
+     "artifact_total_cap": 268435456,
+     "artifact_days": 30,
+-    "full_files": "All original reached cases/journals/201216-byte raw sidecars/READY/child intents and logs, all per-case JSON, complete build/fetch/setup logs, compiled test binary, original source/lock/config bytes, prepared source and phase wait4 receipts.",
++    "full_files": "All original reached cases/journals/201216-byte raw sidecars/READY/child intents and logs, all per-case JSON, complete build/fetch/setup logs, compiled test binary, original source/lock/config bytes, prepared source and phase wait4 receipts. The eight original compile-time HIA fixture files are included.",
+     "links": "Archive does not follow symlinks. Exact link text and mode are stored in FILESYSTEM_ENTRIES; every hardlinked regular path retains complete bytes and inode/nlink metadata. Original working fixture tree also uploaded.",
+     "failed_or_unknown": "Existing reached files and .part remain. Empty owned tree permits a labelled snapshot even when historical launch stays UNKNOWN; snapshot inventory is not an execution-completed claim. Missing/unstable/over-cap/failed-write retention is explicitly incomplete and never retried.",
+     "mirrors": "Always upload public/ archive/receipt/manifest plus retained/ originals and workflow outer stdout/stderr. Duplicates are intentional, bounded by 256MiB before upload.",
+-    "total_cost": "Do not add four inner crash-child null costs to test-parent wait4. Setup/fetch/build/controls separated. Checkout/upload/transport CPU/RSS/network bytes remain unknown unless platform records provide them."
++    "total_cost": "Do not add four inner crash-child null costs to test-parent wait4. Setup/fetch/build/controls separated. Checkout/upload/transport CPU/RSS/network bytes remain unknown unless platform records provide them.",
++    "receipt_snapshot": "One serialized raw receipt is frozen before its own file write; on successful file write that same raw byte string is emitted between stdout markers. File-write counters are outside this snapshot. If receipt write fails, partial file remains, status becomes failed_or_incomplete, and a new labelled failure snapshot is emitted to stdout; it is not claimed byte-identical to a partial file."
+   },
+   "acceptance": {
+     "must_be_observed": true,
+@@ -229,5 +269,19 @@
+   "prepared_tests": 0,
+   "prepared_model": 0,
+   "prepared_CI": 0,
+-  "prepared_ref": 0
++  "prepared_ref": 0,
++  "original_run_evidence": "PRIOR_FAILURE_V1.json",
++  "receipt_postchecks": {
++    "original_lock_preserved": "null until final stable-byte read, true for exact size/SHA equality, false for an observed mismatch; a complete expected/observed record is attached. Build failure does not suppress this check.",
++    "original_workspace_preserved": "null until the final post-controls Git status is decoded and compared, then true/false with exact expected/observed changed paths. Build failure leaves null/not_reached. Git status covers tracked modifications and nonignored untracked paths; it is not an atomic all-files/permissions/ignored-files snapshot.",
++    "source_unchanged": "Remains the comparison of all pinned original inputs plus candidate files after overlay and during finalization; it does not alone prove an unscanned whole-workspace tree."
++  },
++  "prepared_scope": "New workflow/namespace/admission only; original V1 failure is immutable, no rerun/automatic retry and no claim that V2 compilation or controls already passed.",
++  "minimal_change": {
++    "five_rust_files": "byte-for-byte original candidate",
++    "cleanup": "byte-for-byte original owner helper",
++    "toolchain_lock_workspace_build_and_control_argv": "unchanged",
++    "fixtures": "same baseline checkout addition only",
++    "receipt": "explicit tri-state/postcheck semantics, no replacement of original V1 values; freeze serialized receipt bytes for file/stdout identity after successful receipt retention."
++  }
+ }
+--- actual_V1/pft-f32-raw-sidecar-once-v1.yml
++++ root_admitted_V2/pft-f32-raw-sidecar-once-v2.yml
+@@ -1,13 +1,13 @@
+-name: pft-f32-raw-sidecar-once-v1
++name: pft-f32-raw-sidecar-once-v2
+ on:
+   push:
+     branches: [research/pft-joint-transport-20261229-9712]
+     paths:
+-      - research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v1/ADMISSION.json
++      - research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2/ADMISSION.json
+ permissions:
+   contents: read
+ concurrency:
+-  group: pft-f32-raw-sidecar-once-v1-${{ github.ref }}
++  group: pft-f32-raw-sidecar-once-v2-${{ github.ref }}
+   cancel-in-progress: false
+ jobs:
+   sidecar:
+@@ -27,7 +27,7 @@
+           persist-credentials: false
+           lfs: false
+           submodules: false
+-          sparse-checkout: research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v1
++          sparse-checkout: research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2
+       - name: Require exact source and new Root admission
+         timeout-minutes: 1
+         shell: bash
+@@ -36,14 +36,14 @@
+           /usr/bin/python3 -I -B -S - <<'PY'
+           import hashlib,json,os
+           from pathlib import Path
+-          src=Path(os.environ["GITHUB_WORKSPACE"])/"prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v1"
++          src=Path(os.environ["GITHUB_WORKSPACE"])/"prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2"
+           a=(src/"ADMISSION.json").read_bytes()
+-          assert hashlib.sha256(a).hexdigest()=="58fd2c8f95657d7b71e4963dfb026394d1c3cf86b1f3975fc44a9868416d8104"
++          assert hashlib.sha256(a).hexdigest()=="c62197ab96f3a092f137284d6762125f6d420df2197a81939c16c59cd5475301"
+           admit=json.loads(a)
+           assert admit["authorized"] is True
+-          assert admit["namespace"]=="pft971240-f32-raw-sidecar-actions-v1"
+-          f=(src/"SOURCE_FREEZE_ACTIONS_V1.json").read_bytes()
+-          assert hashlib.sha256(f).hexdigest()=="71d052e6eaa0e8d18e03e7cdd25a59af35d1b54bd3fbcdfb92d82b4f9b6870ed"
++          assert admit["namespace"]=="pft971240-f32-raw-sidecar-actions-v2"
++          f=(src/"SOURCE_FREEZE_ACTIONS_V2.json").read_bytes()
++          assert hashlib.sha256(f).hexdigest()=="112ffd303a87165546a4ccff7b030cadf911873b4999bb96354d63d1d2c0e1d9"
+           for item in json.loads(f)["files"]:
+               p=Path(item["path"])
+               assert not p.is_absolute() and ".." not in p.parts
+@@ -64,16 +64,20 @@
+           sparse-checkout: |
+             .cargo
+             codex-rs
++            hia/tests/fixtures/native_dispatch_admission
++            hia/tests/fixtures/native_event_admission
++            hia/tests/fixtures/native_observation_admission
++            hia/tests/fixtures/native_reserve_admission
+       - name: One owned setup fetch build and new controls
+         id: owned
+         timeout-minutes: 31
+         shell: bash
+         run: |
+           set -euo pipefail
+-          task_source="$GITHUB_WORKSPACE/prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v1"
+-          task_prefix="$RUNNER_TEMP/pft971240-f32-raw-sidecar-actions-v1-$GITHUB_RUN_ID"
++          task_source="$GITHUB_WORKSPACE/prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2"
++          task_prefix="$RUNNER_TEMP/pft971240-f32-raw-sidecar-actions-v2-$GITHUB_RUN_ID"
+           set +e
+-          /usr/bin/python3 -I -B -S "$task_source/actions_once.py" --admission-sha 58fd2c8f95657d7b71e4963dfb026394d1c3cf86b1f3975fc44a9868416d8104 --freeze-sha 71d052e6eaa0e8d18e03e7cdd25a59af35d1b54bd3fbcdfb92d82b4f9b6870ed > "$task_prefix.owner.stdout" 2> "$task_prefix.owner.stderr"
++          /usr/bin/python3 -I -B -S "$task_source/actions_once.py" --admission-sha c62197ab96f3a092f137284d6762125f6d420df2197a81939c16c59cd5475301 --freeze-sha 112ffd303a87165546a4ccff7b030cadf911873b4999bb96354d63d1d2c0e1d9 > "$task_prefix.owner.stdout" 2> "$task_prefix.owner.stderr"
+           task_status=$?
+           set -e
+           cat "$task_prefix.owner.stdout"
+@@ -86,19 +90,19 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          /usr/bin/python3 -I -B -S "$GITHUB_WORKSPACE/prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v1/seal_artifact.py"
++          /usr/bin/python3 -I -B -S "$GITHUB_WORKSPACE/prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2/seal_artifact.py"
+       - name: Retain complete original success or failure evidence
+         if: always() && steps.seal.outputs.full == 'true'
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         timeout-minutes: 3
+         with:
+-          name: pft-f32-raw-sidecar-v1-${{ github.run_id }}
++          name: pft-f32-raw-sidecar-v2-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}/public
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}/retained
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}.owner.stdout
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}.owner.stderr
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}.ARTIFACT_SEAL.json
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}/public
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}/retained
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.owner.stdout
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.owner.stderr
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.ARTIFACT_SEAL.json
+           include-hidden-files: true
+           if-no-files-found: error
+           compression-level: 0
+@@ -108,10 +112,10 @@
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         timeout-minutes: 2
+         with:
+-          name: pft-f32-raw-sidecar-v1-incomplete-${{ github.run_id }}
++          name: pft-f32-raw-sidecar-v2-incomplete-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}/public/RUN_RECEIPT.json
+-            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v1-${{ github.run_id }}.ARTIFACT_SEAL.json
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}/public/RUN_RECEIPT.json
++            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.ARTIFACT_SEAL.json
+           if-no-files-found: warn
+           compression-level: 0
+           retention-days: 30

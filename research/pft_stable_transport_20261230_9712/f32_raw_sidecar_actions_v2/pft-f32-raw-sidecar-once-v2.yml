@@ -1,0 +1,121 @@
+name: pft-f32-raw-sidecar-once-v2
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2/ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft-f32-raw-sidecar-once-v2-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  sidecar:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout prepared source only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          ref: ${{ github.sha }}
+          path: prepared
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2
+      - name: Require exact source and new Root admission
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B -S - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          src=Path(os.environ["GITHUB_WORKSPACE"])/"prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2"
+          a=(src/"ADMISSION.json").read_bytes()
+          assert hashlib.sha256(a).hexdigest()=="c62197ab96f3a092f137284d6762125f6d420df2197a81939c16c59cd5475301"
+          admit=json.loads(a)
+          assert admit["authorized"] is True
+          assert admit["namespace"]=="pft971240-f32-raw-sidecar-actions-v2"
+          f=(src/"SOURCE_FREEZE_ACTIONS_V2.json").read_bytes()
+          assert hashlib.sha256(f).hexdigest()=="112ffd303a87165546a4ccff7b030cadf911873b4999bb96354d63d1d2c0e1d9"
+          for item in json.loads(f)["files"]:
+              p=Path(item["path"])
+              assert not p.is_absolute() and ".." not in p.parts
+              data=(src/p).read_bytes()
+              assert len(data)==item["bytes"] and hashlib.sha256(data).hexdigest()==item["sha256"]
+          print("Prepared source and Root admission identity verified; controls not run.")
+          PY
+      - name: Checkout exact original production workspace
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 5
+        with:
+          ref: 92d7285263766dce888f7d18ec46f4e5f1960fa1
+          path: production
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            .cargo
+            codex-rs
+            hia/tests/fixtures/native_dispatch_admission
+            hia/tests/fixtures/native_event_admission
+            hia/tests/fixtures/native_observation_admission
+            hia/tests/fixtures/native_reserve_admission
+      - name: One owned setup fetch build and new controls
+        id: owned
+        timeout-minutes: 31
+        shell: bash
+        run: |
+          set -euo pipefail
+          task_source="$GITHUB_WORKSPACE/prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2"
+          task_prefix="$RUNNER_TEMP/pft971240-f32-raw-sidecar-actions-v2-$GITHUB_RUN_ID"
+          set +e
+          /usr/bin/python3 -I -B -S "$task_source/actions_once.py" --admission-sha c62197ab96f3a092f137284d6762125f6d420df2197a81939c16c59cd5475301 --freeze-sha 112ffd303a87165546a4ccff7b030cadf911873b4999bb96354d63d1d2c0e1d9 > "$task_prefix.owner.stdout" 2> "$task_prefix.owner.stderr"
+          task_status=$?
+          set -e
+          cat "$task_prefix.owner.stdout"
+          cat "$task_prefix.owner.stderr" >&2
+          exit "$task_status"
+      - name: Seal original retained files without rerunning controls
+        id: seal
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I -B -S "$GITHUB_WORKSPACE/prepared/research/pft_stable_transport_20261230_9712/f32_raw_sidecar_actions_v2/seal_artifact.py"
+      - name: Retain complete original success or failure evidence
+        if: always() && steps.seal.outputs.full == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 3
+        with:
+          name: pft-f32-raw-sidecar-v2-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}/public
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}/retained
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.owner.stdout
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.owner.stderr
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.ARTIFACT_SEAL.json
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain bounded failure identity if full retention gate failed
+        if: always() && steps.seal.outputs.full != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft-f32-raw-sidecar-v2-incomplete-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}/public/RUN_RECEIPT.json
+            ${{ runner.temp }}/pft971240-f32-raw-sidecar-actions-v2-${{ github.run_id }}.ARTIFACT_SEAL.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30

@@ -1,0 +1,105 @@
+{
+  "schema": "pft971240.f32.sidecar.v2.root-static-review.v1",
+  "patch_reconstructions": [
+    {
+      "old": "actions_once.py",
+      "new": "actions_once.py",
+      "hunks": 12,
+      "exact_reconstruction": true,
+      "old_workflow_two_admission_references_were_preRoot_stale": false
+    },
+    {
+      "old": "seal_artifact.py",
+      "new": "seal_artifact.py",
+      "hunks": 1,
+      "exact_reconstruction": true,
+      "old_workflow_two_admission_references_were_preRoot_stale": false
+    },
+    {
+      "old": "BASELINE_BINDINGS_V1.json",
+      "new": "BASELINE_BINDINGS_V2.json",
+      "hunks": 3,
+      "exact_reconstruction": true,
+      "old_workflow_two_admission_references_were_preRoot_stale": false
+    },
+    {
+      "old": "ACTIONS_PROTOCOL_V1.json",
+      "new": "ACTIONS_PROTOCOL_V2.json",
+      "hunks": 6,
+      "exact_reconstruction": true,
+      "old_workflow_two_admission_references_were_preRoot_stale": false
+    },
+    {
+      "old": "pft-f32-raw-sidecar-once-v1.yml",
+      "new": "pft-f32-raw-sidecar-once-v2.yml",
+      "hunks": 6,
+      "exact_reconstruction": true,
+      "old_workflow_two_admission_references_were_preRoot_stale": true
+    }
+  ],
+  "preserved_agent_preRoot_patch": true,
+  "new_exact_actual_V1_patch": "ROOT_ACTUAL_V1_TO_V2.patch",
+  "actual_V1_workflow_sha256": "1491668791d5ac0e9cbb19de6b806cff64df1bc82eb57a558a5185bc5b6b42a6",
+  "frozen_file_identity_checks": 14,
+  "all_five_original_Rust_candidates_unchanged": true,
+  "original_cleanup_unchanged": true,
+  "fixture_pins": [
+    {
+      "path": "hia/tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+      "git_blob": "cd1dcdea7ed5c01e9a49b5e80e0ea098a29470bf",
+      "bytes": 3837,
+      "sha256": "6662a17f6a32c687348355bdaddd79da24cadf89e390e0fc3fed3f1f173e3b4b"
+    },
+    {
+      "path": "hia/tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
+      "git_blob": "51501a981e034b18546358bc14755826260c7f79",
+      "bytes": 671,
+      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58"
+    },
+    {
+      "path": "hia/tests/fixtures/native_event_admission/original_helpers.rs.txt",
+      "git_blob": "51501a981e034b18546358bc14755826260c7f79",
+      "bytes": 671,
+      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58"
+    },
+    {
+      "path": "hia/tests/fixtures/native_event_admission/original_validators.rs.txt",
+      "git_blob": "877502e0fa94ae75a24e7ff58ee4ec43419101cf",
+      "bytes": 2053,
+      "sha256": "b1f69dff95dc000fbfabf90b87a473ea491d2b127056b534fa2c85037145824a"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_helpers.rs.txt",
+      "git_blob": "b382fca55634255b36e7cf21afbee63042350bcd",
+      "bytes": 672,
+      "sha256": "ddb6e5cae84a514cfd8044c1704ca7b24afeff8ba6a384fa14ec8478592a00d0"
+    },
+    {
+      "path": "hia/tests/fixtures/native_observation_admission/original_apply_observation.rs.txt",
+      "git_blob": "8f237cc33936da33f1205fc2169d077d70eff8a6",
+      "bytes": 4595,
+      "sha256": "857ac6727ece2fbcfe3330855d8d18aac3fdfc11f6094a281a8ee8212f739bfe"
+    },
+    {
+      "path": "hia/tests/fixtures/native_reserve_admission/original_validator.rs.txt",
+      "git_blob": "c91f23c791bdf6bc8573ffc858bac67a8aab23e6",
+      "bytes": 588,
+      "sha256": "a30ae8226165745ef2325283df12d394dd71fe59fe7bd312e6c8d01b125fd0c9"
+    },
+    {
+      "path": "hia/tests/fixtures/native_reserve_admission/original_helpers.rs.txt",
+      "git_blob": "51501a981e034b18546358bc14755826260c7f79",
+      "bytes": 671,
+      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58"
+    }
+  ],
+  "required_fixtures": 8,
+  "required_fixture_bytes": 13758,
+  "root_review_scope": "Full delta, protocol, workflow, binding/freeze identities; previous full V1 owner review and agent 114-source compile reference scan retained. This is not a new full semantic audit of all production Rust.",
+  "runtime_compilation_or_controls": 0,
+  "new_model_native_H_calls": 0,
+  "actual_original_V1_failure_preserved": true,
+  "original_fixture_full_Git_blob_readbacks": 6,
+  "all_eight_fixture_paths_verified": true,
+  "fixture_payloads_executed": false
+}

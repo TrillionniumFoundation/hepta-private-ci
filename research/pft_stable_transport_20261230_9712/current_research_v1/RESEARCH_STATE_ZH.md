@@ -1,3 +1,15 @@
+# 最新状态：F32 raw sidecar V2实际编译准入
+
+V1 run53127722531 exact Rust1.96安装/原完整lock fetch成功，build因原HIA fixture未在sparse checkout而exit101，0控制/模型。Root已完整保全原55外ZIP成员、54项seal、50个内ZIP对应原件，7阶段明终态，UNKNOWN=false。阶段CPU合计48.715222s，owner前缀CPU3.821211052s、包含阶段wall65.91962846s；checkout/upload成本未知。
+
+V2补齐同baseline的四fixture目录及8编译原件，五Rust候选、12父控制、1ignored child、4SIGKILL设计、cleanup、锁和所有build/control限额保持。Root完整审delta/protocol/workflow，核14冻结输入，并从Git读回6不同blob覆盖8fixture。三态锁/workspace结果与单次序列化回执避免误读失败证据；原V1原件不改。实际V1 workflow的两处旧admission说明差异单独记载，已生成最终精确diff。
+
+新admission c62197ab96f3a092f137284d6762125f6d420df2197a81939c16c59cd5475301；freeze仍112ffd303a87165546a4ccff7b030cadf911873b4999bb96354d63d1d2c0e1d9。只新namespace、run_attempt1，源准备0测试。具体见f32_raw_sidecar_actions_v2/ROOT_ADMISSION_REVIEW_V2_ZH.md。真实控制成败待新终态，生产模型/lease/adoption未由此关闭。
+
+Native88 V5已另推679bf66f98afc4201b6b7090b564e41a021923b9，run53131664879、job164529352643最后观察queued，尚无模型实际成功声明。继续保留其独立600秒science合同。
+
+---
+
 # 最新状态：Native88 V4实际终态与V5根metadata修正准入
 
 V4 run53129065821明确失败于第29个setuptools的WHEEL_METADATA_ROSTER。52对象、3类SHA、12依赖控制、12Tag控制和前28wheel通过；0安装/模型。完整两原ZIP及原6件主artifact已核，delivery6件seal全SHA、重复回执一致，UNKNOWN=false。A/B child CPU合计1.513433秒；owner前缀CPU0.106598秒、包含阶段wall7.079206474秒，未计算整个Actions成本。

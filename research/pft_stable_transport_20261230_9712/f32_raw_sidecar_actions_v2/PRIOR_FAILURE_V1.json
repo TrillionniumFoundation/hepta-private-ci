@@ -1,0 +1,204 @@
+{
+  "schema": "pft.f32-raw.sidecar.actions.prior-failure.v1",
+  "original_run": 53127722531,
+  "original_job": 164517030289,
+  "original_commit": "30d4d4343b9307c660179ead34f2d846726d432a",
+  "artifact": {
+    "id": 18396442734,
+    "bytes": 3679973,
+    "sha256": "a53fbe67cad4b371fc3d409cc841d318ae15027ec720e82c7c5792b03b7b2503",
+    "sealed_files": 55,
+    "seal_full": true,
+    "whole_artifact_retention_owner": "Root; independently checked original artifact before exposing local read-only path"
+  },
+  "actual_files": [
+    {
+      "path": "retained/logs/build.stderr",
+      "bytes": 2397,
+      "sha256": "5beb7f7b5ad23002a43f170935e50304db8959627f0b4748e4edd48e4f72c95a",
+      "git_blob": "a3478818c626954a0708f86c69dc57cd5a88c331"
+    },
+    {
+      "path": "retained/logs/build.stdout",
+      "bytes": 63851,
+      "sha256": "0b78f453adc942bd98aaa00fe13e402b26b08ed32d51b043ef3baf934fe566fa",
+      "git_blob": "382d99c3ddfdd2611599b83f414721792d970356"
+    },
+    {
+      "path": "public/RUN_RECEIPT.json",
+      "bytes": 22966,
+      "sha256": "d291a8795bd2d798d08c24bfafbb81171e311008eb9a10a82bbb1d2471b18d47",
+      "git_blob": "04db5af7a2f56ff8133bd2bb8286870250989540"
+    }
+  ],
+  "job_log": {
+    "job_id": 164517030289,
+    "run_id": 53127722531,
+    "bytes": 67761,
+    "sha256": "a86ea988ebe9f3ae3204549e735f91a4436e7facfc1df89c0139d9e4c7bfc98e",
+    "git_blob": "eeadb0ce8a313fe836bdff129821fa4f224f1e65"
+  },
+  "source_receipt_schema": "pft.f32-raw.sidecar.actions.receipt.v1",
+  "status": "failed_or_incomplete",
+  "completed": false,
+  "control_attempts": 0,
+  "controls_passed": false,
+  "model_calls": 0,
+  "native_calls": 0,
+  "H_calls": 0,
+  "old_controls_executed": 0,
+  "terminal_unknown": false,
+  "build": {
+    "argv": [
+      "/home/runner/work/_temp/pft971240-f32-raw-sidecar-actions-v1-53127722531/rustup_home/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--no-default-features",
+      "-p",
+      "codex-hepta-infer-core",
+      "--lib",
+      "--no-run",
+      "--message-format=json",
+      "--jobs",
+      "1"
+    ],
+    "automatic_retry": false,
+    "cleanup_errors": [],
+    "complete_owned_cost_available": true,
+    "completed": false,
+    "cost_scope": "Owner wait4 records only; do not add inner scientific wait4 again. Maximum RSS is a maximum of recorded process-tree high-water marks, not simultaneous aggregate RSS. No-handle launches remain UNKNOWN even when no child is subsequently observed.",
+    "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/production/codex-rs",
+    "disk_last": {
+      "entries": 92339,
+      "hard_aggregate_disk_quota": false,
+      "logical_bytes": 2513573269,
+      "polling_observation": true
+    },
+    "errors": [
+      {
+        "code": "CHILD_EXIT",
+        "type": "ValueError"
+      }
+    ],
+    "handle_returned": true,
+    "limits": {
+      "address_space_bytes": 6442450944,
+      "cpu_soft_hard_seconds_per_process": [
+        450,
+        480
+      ],
+      "nice_minimum": 15,
+      "one_cpu_affinity": true,
+      "per_file_bytes": 536870912
+    },
+    "name": "build",
+    "owned_tree_empty": true,
+    "pid": 3117,
+    "primary_exit_code": 101,
+    "primary_terminal_received": true,
+    "raw_wait4_cpu_sum_seconds": 24.761761,
+    "raw_wait4_peak_rss_max_kib": 377668,
+    "start_attempted": true,
+    "stderr": {
+      "bytes": 2397,
+      "sha256": "5beb7f7b5ad23002a43f170935e50304db8959627f0b4748e4edd48e4f72c95a"
+    },
+    "stderr_cap": 8388608,
+    "stdout": {
+      "bytes": 63851,
+      "sha256": "0b78f453adc942bd98aaa00fe13e402b26b08ed32d51b043ef3baf934fe566fa"
+    },
+    "stdout_cap": 8388608,
+    "terminal_unknown": false,
+    "wait4": [
+      {
+        "exit_code": 101,
+        "input_blocks": 332152,
+        "involuntary_switches": 5056,
+        "major_faults": 1773,
+        "minor_faults": 948272,
+        "origin": "normal_poll",
+        "output_blocks": 475832,
+        "peak_rss_kib": 377668,
+        "pid": 3117,
+        "status": 25856,
+        "system_seconds": 2.446405,
+        "user_seconds": 22.315356,
+        "voluntary_switches": 5754
+      }
+    ],
+    "wall_limit_seconds": 600,
+    "wall_seconds_through_cleanup": 35.983278592000005,
+    "whole_owned_cpu_seconds": 24.761761
+  },
+  "exact_rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "exact_cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+  "diagnosis": {
+    "reason": "Baseline sparse checkout omitted the root hia tree used by existing Rust include! fixtures.",
+    "compiler_records": 69,
+    "compiler_messages": 1,
+    "compiler_error_source": "codex-rs/hepta-infer-core/src/native_dispatch_admission_tests.rs:16",
+    "missing_file": "hia/tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+    "fixed_baseline_file_exists": true,
+    "five_candidate_source_error_observed": false,
+    "absence_of_further_compiler_errors_is_not_proven": true,
+    "unused_imbl_warning_not_the_failure": true
+  },
+  "legacy_flags": {
+    "original_lock_preserved": false,
+    "original_workspace_preserved": false,
+    "interpretation": "Original V1 initialized these fields false and assigned true only after successful control completion. They are not evidence that the original lock/workspace were changed. The complete final pinned-source readback is retained below."
+  },
+  "original_lock_final_observation": {
+    "bytes": 426853,
+    "path": "codex-rs/Cargo.lock",
+    "sha256": "e761f34c0388cfaad6f981e8a77acca463ac788bf435025399019792ed86dbc5"
+  },
+  "original_lock_matches_frozen": true,
+  "prepared_sources_after_equal": true,
+  "source_unchanged": true,
+  "new_executions_in_this_diagnosis": 0,
+  "new_CI_dispatches": 0,
+  "production_integration_tree_unchanged": "a72ad5b6c446da4924e7b6f9de00f13ca9abe1c8",
+  "original_file_vs_stdout": {
+    "same_bytes": false,
+    "file_receipt_bytes": 22966,
+    "file_receipt_sha256": "d291a8795bd2d798d08c24bfafbb81171e311008eb9a10a82bbb1d2471b18d47",
+    "file_io": {
+      "archive_bytes_returned": 1811915,
+      "directory_fsync_returned": 41,
+      "file_fsync_returned": 41,
+      "read_attempted": 1734,
+      "read_bytes_returned": 91433349,
+      "read_close_returned": 195,
+      "read_open_attempted": 195,
+      "read_open_returned": 195,
+      "read_returned": 1734,
+      "read_validated": 195,
+      "write_attempted": 41,
+      "write_bytes_returned": 1794241,
+      "write_open_attempted": 41,
+      "write_open_returned": 41,
+      "write_returned": 41
+    },
+    "stdout_io": {
+      "archive_bytes_returned": 1811915,
+      "directory_fsync_returned": 42,
+      "file_fsync_returned": 42,
+      "read_attempted": 1734,
+      "read_bytes_returned": 91433349,
+      "read_close_returned": 195,
+      "read_open_attempted": 195,
+      "read_open_returned": 195,
+      "read_returned": 1734,
+      "read_validated": 195,
+      "write_attempted": 42,
+      "write_bytes_returned": 1817207,
+      "write_open_attempted": 42,
+      "write_open_returned": 42,
+      "write_returned": 42
+    },
+    "reason": "V1 encoded the file, write_new mutated the shared I/O dictionary, then V1 encoded stdout again. The original snapshots are kept unchanged; a receipt write accounts for the difference, not lost bytes."
+  }
+}

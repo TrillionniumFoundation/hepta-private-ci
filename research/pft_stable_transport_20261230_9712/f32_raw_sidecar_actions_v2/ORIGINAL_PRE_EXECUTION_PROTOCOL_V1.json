@@ -1,0 +1,246 @@
+{
+  "schema": "hepta.f32_raw_sidecar.pre_execution.v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_EXECUTED",
+  "execution_authorized": false,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+  "candidate_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "bytes": 34908,
+      "sha256": "ce061b87afaf6a6c9481688ae4dc9d4322c8d08c6612d293e5d2d530ea5851a4",
+      "git_blob": "464c2b2e2c66c0103b06b52dedb44fbebeab9af8",
+      "kind": "modified_existing"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "bytes": 8751,
+      "sha256": "83a43135c5ba77e3d604a26dbce1dc5b28491e34dda977d3b73d8755c3d7a11d",
+      "git_blob": "bd23f30367f3c1f7c73afcfe5bbf8572c3e104a1",
+      "kind": "modified_existing"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/f32_raw_journal.rs",
+      "bytes": 20565,
+      "sha256": "e9a8e4dc8a4f95a912b4ccdc7a368207892c54333529b19f66505564351631fe",
+      "git_blob": "6f1e5ce95e58325898f690b29be8fc2cbfc7b501",
+      "kind": "new"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/f32_raw_sidecar.rs",
+      "bytes": 9158,
+      "sha256": "9f72ae80c73ff53f62bf4a4c42d8f7ed31b713c1ae2ad4093ca571f36ab09aaa",
+      "git_blob": "e682d78e2737c327e9d84dce6b5a67e92c937d78",
+      "kind": "new"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/f32_raw_journal_tests.rs",
+      "bytes": 25499,
+      "sha256": "702cf28bfc1e1bb8e3529f0d7d804e83466a32591c84626a275d5d2f4ccac3e1",
+      "git_blob": "9487a4a8a622bdf5269201f0dbddc57970ae082b",
+      "kind": "new"
+    }
+  ],
+  "source_freeze_file": "SOURCE_FREEZE_V1.json",
+  "instruction_scope": {
+    "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "root_agents_full_read_in_prior_owner_audit": true,
+    "no_nested_agents_in_reviewed_crate_inventory": true,
+    "explicit_parent_instruction": "prepare source only; Root reviews and admits any compilation/control execution"
+  },
+  "build": {
+    "status": "proposed_separate_root_admission",
+    "cwd": "<isolated-baseline-checkout>/codex-rs",
+    "toolchain": "1.96.0",
+    "edition": "2024",
+    "toolchain_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+    "cargo_manifest_unchanged": true,
+    "cargo_lock_unchanged": true,
+    "new_dependencies": 0,
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--no-default-features",
+      "-p",
+      "codex-hepta-infer-core",
+      "--lib",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "builds_test_bodies_without_running": true,
+    "no_automatic_install_or_network": true,
+    "compiler_artifact": "Root obtains the exact test executable from this one successful build receipt; pins its actual bytes/hash before run. Build resource/output accounting is separate from controls."
+  },
+  "run": {
+    "status": "NOT_ADMITTED",
+    "executable": "<exact compiler-produced codex_hepta_infer_core test binary>",
+    "argv": [
+      "durable_control::f32_raw::tests::",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "environment": {
+      "PFT_F32_RAW_TEST_ROOT": "<new absolute private create-only directory>"
+    },
+    "must_remove_from_parent_environment": [
+      "PFT_F32_RAW_CRASH_CHILD",
+      "PFT_F32_RAW_CRASH_STAGE",
+      "PFT_F32_RAW_CRASH_ROOT"
+    ],
+    "linux_only": true,
+    "root_directory_mode": "0700",
+    "ordinary_case_files_mode": "0600",
+    "cpu_affinity_count": 1,
+    "nice_minimum": 15,
+    "cpu_soft_seconds": 30,
+    "cpu_hard_seconds": 35,
+    "wall_seconds": 40,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 1048576,
+    "core_bytes": 0,
+    "stdout_bytes": 1048576,
+    "stderr_bytes": 1048576,
+    "total_case_artifacts_cap_bytes": 16777216,
+    "maximum_case_directories": 12,
+    "case_result_file_cap_bytes": 32768,
+    "child_log_each_bytes": 65536,
+    "parent_controls": 12,
+    "ignored_entry_not_run_by_parent": 1,
+    "maximum_child_spawns": 4,
+    "child_ready_deadline_seconds": 3,
+    "success_child_signal": "SIGKILL",
+    "success_signals_per_child": 1,
+    "child_invocation": [
+      "<same exact test executable>",
+      "--exact",
+      "durable_control::f32_raw::tests::crash_child",
+      "--ignored",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "child_scope": "Actual OS process crash over real temporary journal/sidecar files; not model execution or power-loss proof."
+  },
+  "cases": [
+    {
+      "test": "durable_control::f32_raw::tests::full_profile_roundtrip_and_duplicate_fence",
+      "directory": "full-profile",
+      "scope": "Full 201216-byte file, cold reopen, locked real owner, duplicate begin/retain do not append."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::wrong_shape_and_nonfinite_words_are_retained_without_native_claim",
+      "directory": "raw-negative",
+      "scope": "Complete short/NaN-word raw retained; shape-only predicate and native=false stay distinct."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::late_and_indeterminate_claims_do_not_settle_owner",
+      "directory": "late-unknown",
+      "scope": "Cancel/expiry and indeterminate metadata retained; ordinary state stays unchanged and unknown fields null."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::admission_and_input_caps_reject_before_sidecar_io",
+      "directory": "admission-caps",
+      "scope": "Generation/binding/deadline/selected-head/cap validation; no raw file or write-plan on validation rejection."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::existing_raw_is_not_overwritten_or_reexecuted",
+      "directory": "existing-raw",
+      "scope": "Actual create_new EEXIST fences owner; original partial remains readable after reopen; no new intent or producer callback."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::tamper_symlink_and_hardlink_do_not_verify",
+      "directory": "readback-paths",
+      "scope": "Changed raw returned as mismatch; real symlink/hardlink fixture rejected; originals kept."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::reserved_metadata_blocks_other_append_without_payload_in_journal",
+      "directory": "budget",
+      "scope": "Explicit synthetic journal byte-counter boundary; real shared append refuses without a file write; not disk-full test."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::partial_journal_is_preserved_and_cold_open_refuses",
+      "directory": "partial-journal",
+      "scope": "Actual incomplete line append; cold open refuses and leaves raw/journal untouched."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::crash_after_intent",
+      "directory": "after_intent",
+      "scope": "Owned child SIGKILL: Admitted/Missing; original read only."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::crash_after_first_payload_chunk",
+      "directory": "after_raw_chunk",
+      "scope": "Owned child SIGKILL: Writing/65536-byte Partial; no rewrite."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::crash_after_payload_sync_is_not_silently_finalized",
+      "directory": "after_raw_sync",
+      "scope": "Owned child SIGKILL: Writing/201216-byte Exact, complete=false; no recovery append."
+    },
+    {
+      "test": "durable_control::f32_raw::tests::crash_after_receipt_commit_recovers_complete_original",
+      "directory": "after_commit",
+      "scope": "Owned child SIGKILL: Retained/201216-byte Exact from cold replay."
+    }
+  ],
+  "acceptance": {
+    "must_be_observed_not_predeclared": true,
+    "parent_exit": 0,
+    "parent_tests_passed": 12,
+    "parent_tests_failed": 0,
+    "parent_ignored": 1,
+    "each_case_result_present": true,
+    "all_four_owned_children_observed_terminal": true,
+    "all_four_expected_signal": 9,
+    "source_before_after_equal": true,
+    "full_raw_retained": true,
+    "original_tests_executed": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "H_calls": 0,
+    "CI_dispatches": 0,
+    "provider_calls": 0
+  },
+  "cost_receipt": {
+    "required": [
+      "actual executable path/version/hash",
+      "actual source before/after hashes",
+      "observed limits/affinity/nice",
+      "intent timestamps",
+      "one original process identity",
+      "raw wait4 status and rusage for owning test process",
+      "whole observed test-parent wall",
+      "complete stdout/stderr",
+      "all reached original case files and per-case JSON",
+      "partial/failed/no-handle facts"
+    ],
+    "children": "The source records actual owned pid, wait status, signal and elapsed observation. Per-child CPU/RSS stay null; do not blindly add parent/descendant metrics.",
+    "whole_tree_claim": "Only state what the actual outer wait4 implementation observed; no inferred whole-tree total.",
+    "build_costs_separate": true
+  },
+  "recovery": {
+    "automatic_retry": false,
+    "new_identity_restart": false,
+    "duplicate_begin": "always conflict",
+    "writing_exact": "original readback only; no automatic finalize",
+    "lost_process_handle": "UNKNOWN, preserve request/identity/output, observe only original if possible",
+    "partial_journal": "refuse open; no truncation/repair",
+    "failed_control": "preserve all reached files and stdout/stderr, do not repeat",
+    "case_root_reuse": "refuse create_new; do not delete previous directory"
+  },
+  "scope_exclusions": [
+    "native producer authorization",
+    "Pythia loader",
+    "50304 full-head graph proof",
+    "resident tensor install/rollback",
+    "held artifact lease",
+    "registry compare-swap",
+    "Q24 reinterpretation",
+    "adversarial same-UID path races",
+    "power-loss/ENOSPC/fsync-failure universal proof",
+    "old-control replay"
+  ],
+  "library_storage": "Existing Git project deliverable: unreferenced public payload tree only; Root owns commit/ref.",
+  "candidate_payload_prefix": "candidate/"
+}

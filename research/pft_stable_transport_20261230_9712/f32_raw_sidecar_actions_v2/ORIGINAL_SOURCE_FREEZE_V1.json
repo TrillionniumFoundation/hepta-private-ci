@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.f32_raw_sidecar.source_freeze.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "production_base": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "bytes": 34908,
+      "sha256": "ce061b87afaf6a6c9481688ae4dc9d4322c8d08c6612d293e5d2d530ea5851a4",
+      "git_blob": "464c2b2e2c66c0103b06b52dedb44fbebeab9af8",
+      "kind": "modified_existing"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "bytes": 8751,
+      "sha256": "83a43135c5ba77e3d604a26dbce1dc5b28491e34dda977d3b73d8755c3d7a11d",
+      "git_blob": "bd23f30367f3c1f7c73afcfe5bbf8572c3e104a1",
+      "kind": "modified_existing"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/f32_raw_journal.rs",
+      "bytes": 20565,
+      "sha256": "e9a8e4dc8a4f95a912b4ccdc7a368207892c54333529b19f66505564351631fe",
+      "git_blob": "6f1e5ce95e58325898f690b29be8fc2cbfc7b501",
+      "kind": "new"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/f32_raw_sidecar.rs",
+      "bytes": 9158,
+      "sha256": "9f72ae80c73ff53f62bf4a4c42d8f7ed31b713c1ae2ad4093ca571f36ab09aaa",
+      "git_blob": "e682d78e2737c327e9d84dce6b5a67e92c937d78",
+      "kind": "new"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/f32_raw_journal_tests.rs",
+      "bytes": 25499,
+      "sha256": "702cf28bfc1e1bb8e3529f0d7d804e83466a32591c84626a275d5d2f4ccac3e1",
+      "git_blob": "9487a4a8a622bdf5269201f0dbddc57970ae082b",
+      "kind": "new"
+    }
+  ],
+  "modified_existing_paths": [
+    "codex-rs/hepta-infer-core/src/durable_control.rs",
+    "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs"
+  ],
+  "unchanged_contracts": [
+    "Cargo dependencies and lock",
+    "Q24 request/receipt/codec and 65536B event cap",
+    "ordinary request states and physical terminal semantics",
+    "existing model/native/backend code",
+    "HIA journal budget ABI"
+  ],
+  "test_inventory": {
+    "new_parent_controls": 12,
+    "owned_crash_children_max": 4,
+    "ignored_child_entry": 1,
+    "old_tests_run": 0
+  },
+  "execution_counts": {
+    "build": 0,
+    "controls": 0,
+    "native": 0,
+    "model": 0,
+    "H": 0,
+    "CI": 0
+  },
+  "root_review_required_before_execution": true,
+  "candidate_payload_prefix": "candidate/"
+}
