@@ -76,3 +76,12 @@ For fixed features and several requested target margins, use the bounded
 weight displacement while preserving a supplied feature subspace. The solver
 reports numerical convergence and actual stored-weight gates separately;
 full model execution and retention evaluation remain explicit caller tasks.
+
+## Affine energy under feature transport
+
+For a quadratic editing cost in old feature coordinates, use
+[affine metric transport](METRIC_TRANSPORT_ZH.md). The API preserves the
+penalty factor, its right-hand side and the orthogonal residual when applying
+a known coordinate map. It supports rectangular maps and priors outside the
+map's range, and reports numerical rank and stationarity. The accompanying
+perturbation bound requires externally established full-panel drift bounds.
