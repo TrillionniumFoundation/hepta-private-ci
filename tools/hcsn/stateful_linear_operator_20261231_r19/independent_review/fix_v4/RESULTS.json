@@ -1,0 +1,443 @@
+{
+  "schema": "hepta.r19.independent-fix-review.v1",
+  "status": "passed",
+  "protocol": {
+    "schema": "hepta.r19.independent-fix-review.v1",
+    "purpose": "Verify the two known fail-closed repairs and a small adjacent admitted domain; no uniform numerical claim.",
+    "rejections": [
+      "Original age=nextafter(1,0), t=0.75*(1-age), h=1",
+      "Original beta=-1e-162, D=5e-324, s=1",
+      "D=nextafter(sys.float_info.min,0), s=1",
+      "D=sys.float_info.min, s=2"
+    ],
+    "required_rejection_class": "ArithmeticError",
+    "age_controls": [
+      {
+        "id": "ordinary",
+        "age": "1/2",
+        "time": "1/4",
+        "expected_kind": "refractory",
+        "expected_coordinate": "3/4",
+        "follow_time": "1/4"
+      },
+      {
+        "id": "nearest_representable",
+        "age": "1-2**-52",
+        "time": "2**-53",
+        "expected_kind": "refractory",
+        "expected_coordinate": "1-2**-53",
+        "follow_time": "2**-53"
+      },
+      {
+        "id": "exact_release",
+        "age": "3/4",
+        "time": "1/4",
+        "expected_kind": "active",
+        "expected_coordinate": "1/2"
+      },
+      {
+        "id": "zero_time",
+        "age": "0",
+        "time": "0",
+        "expected_kind": "refractory",
+        "expected_coordinate": "0"
+      }
+    ],
+    "cdf_controls": [
+      {
+        "id": "min_negative",
+        "nu": "min",
+        "beta_factor": -1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "min_zero",
+        "nu": "min",
+        "beta_factor": 0,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "min_positive",
+        "nu": "min",
+        "beta_factor": 1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "next_negative",
+        "nu": "next",
+        "beta_factor": -1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "next_positive",
+        "nu": "next",
+        "beta_factor": 1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "double_negative",
+        "nu": "double",
+        "beta_factor": -1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "double_positive",
+        "nu": "double",
+        "beta_factor": 1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 1
+      },
+      {
+        "id": "scaled_min_negative",
+        "nu": "min",
+        "beta_factor": -1,
+        "distance_factor": 1,
+        "time": 1,
+        "scale": 2
+      },
+      {
+        "id": "subnormal_product",
+        "nu": "min",
+        "beta_factor": -1,
+        "distance_factor": 0.5,
+        "time": 0.5,
+        "scale": 1
+      },
+      {
+        "id": "subnormal_variance_product",
+        "nu": "min",
+        "beta_factor": 1,
+        "distance_factor": 1,
+        "time": 0.25,
+        "scale": 1
+      }
+    ],
+    "cdf_parameter_construction": "min=sys.float_info.min; next=nextafter(min,+infinity); double=2*min; physical drift=beta_factor*sqrt(min), distance=distance_factor*sqrt(min), stored beta=physical drift*scale, stored D=nu*scale",
+    "oracle": "100-digit original two-normal-CDF formula using exact binary64 inputs promoted to mpmath; no candidate CDF or erfcx formula reused",
+    "gates": {
+      "cdf_absolute_error": 3e-14,
+      "atom_mass_error": 0.0,
+      "atom_count_error": 0.0,
+      "source_hashes_unchanged": true
+    },
+    "limits": "Ten CDF inputs, four invalid inputs, six atom/continuation controls only. No larger panel, diffusion-density qualification, full parameter enclosure, or probability clipping."
+  },
+  "environment": {
+    "python": "3.12.16",
+    "mpmath": "1.3.0"
+  },
+  "source_sha256_before": {
+    "/workspace/scratch/f7fe48e50415/theory_new/r19_fix_review/verify_fixes.py": "8ba0bdcd65059d6e0f95decfa8cad88be3d76e14a1b0b62e20e60f975d626533",
+    "/workspace/scratch/f7fe48e50415/theory_new/r19_fix_review/PROTOCOL.json": "a3f6b4e1149f98718431765d778c609f1d35a1bc8c54fa96508abccb0aa8df84",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/transient_reference.py": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/qualify_transient.py": "23a037a4ac08e8066db057b2767677481dff76002f942fb3251e09a7f2eeeab3",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_PROTOCOL.json": "5cc14b399f6abab9a465491f4ef88a70592ae20b907fb0c60e9fee4f094d6583",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md": "9b1a652e0e4d7c32b5d143ad2d94cb98975fc6667d53c8cc2c101fad51320338",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_resolvent_20261231_r18/resolvent_reference.py": "ae1026944c52c4189e46301555c80a70f171aca8152f21327428508f7b083c5c"
+  },
+  "source_sha256_after": {
+    "/workspace/scratch/f7fe48e50415/theory_new/r19_fix_review/verify_fixes.py": "8ba0bdcd65059d6e0f95decfa8cad88be3d76e14a1b0b62e20e60f975d626533",
+    "/workspace/scratch/f7fe48e50415/theory_new/r19_fix_review/PROTOCOL.json": "a3f6b4e1149f98718431765d778c609f1d35a1bc8c54fa96508abccb0aa8df84",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/transient_reference.py": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/qualify_transient.py": "23a037a4ac08e8066db057b2767677481dff76002f942fb3251e09a7f2eeeab3",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_PROTOCOL.json": "5cc14b399f6abab9a465491f4ef88a70592ae20b907fb0c60e9fee4f094d6583",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md": "9b1a652e0e4d7c32b5d143ad2d94cb98975fc6667d53c8cc2c101fad51320338",
+    "/workspace/scratch/f7fe48e50415/repo/tools/hcsn/stateful_resolvent_20261231_r18/resolvent_reference.py": "ae1026944c52c4189e46301555c80a70f171aca8152f21327428508f7b083c5c"
+  },
+  "sources_unchanged": true,
+  "rejections": [
+    {
+      "case": "Original age=nextafter(1,0), t=0.75*(1-age), h=1",
+      "passed": true,
+      "exception": "ArithmeticError('remaining refractory age is not representable')"
+    },
+    {
+      "case": "Original beta=-1e-162, D=5e-324, s=1",
+      "passed": true,
+      "exception": "ArithmeticError('subnormal physical diffusion is outside this binary64 reference')"
+    },
+    {
+      "case": "D=nextafter(sys.float_info.min,0), s=1",
+      "passed": true,
+      "exception": "ArithmeticError('subnormal physical diffusion is outside this binary64 reference')"
+    },
+    {
+      "case": "D=sys.float_info.min, s=2",
+      "passed": true,
+      "exception": "ArithmeticError('subnormal physical diffusion is outside this binary64 reference')"
+    }
+  ],
+  "age_atoms": [
+    {
+      "case": "ordinary",
+      "atoms": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.75,
+          "mass": 1.0
+        }
+      ],
+      "total_mass": 1.0,
+      "counts": {
+        "mean": 0.0,
+        "second_moment": 0.0
+      },
+      "passed": true
+    },
+    {
+      "case": "ordinary_continuation",
+      "atoms": [
+        {
+          "kind": "active",
+          "coordinate": 0.5,
+          "mass": 1.0
+        }
+      ],
+      "total_mass": 1.0,
+      "counts": {
+        "mean": 0.0,
+        "second_moment": 0.0
+      },
+      "passed": true
+    },
+    {
+      "case": "nearest_representable",
+      "atoms": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.9999999999999999,
+          "mass": 1.0
+        }
+      ],
+      "total_mass": 1.0,
+      "counts": {
+        "mean": 0.0,
+        "second_moment": 0.0
+      },
+      "passed": true
+    },
+    {
+      "case": "nearest_representable_continuation",
+      "atoms": [
+        {
+          "kind": "active",
+          "coordinate": 0.5,
+          "mass": 1.0
+        }
+      ],
+      "total_mass": 1.0,
+      "counts": {
+        "mean": 0.0,
+        "second_moment": 0.0
+      },
+      "passed": true
+    },
+    {
+      "case": "exact_release",
+      "atoms": [
+        {
+          "kind": "active",
+          "coordinate": 0.5,
+          "mass": 1.0
+        }
+      ],
+      "total_mass": 1.0,
+      "counts": {
+        "mean": 0.0,
+        "second_moment": 0.0
+      },
+      "passed": true
+    },
+    {
+      "case": "zero_time",
+      "atoms": [
+        {
+          "kind": "refractory",
+          "coordinate": 0.0,
+          "mass": 1.0
+        }
+      ],
+      "total_mass": 1.0,
+      "counts": {
+        "mean": 0.0,
+        "second_moment": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "cdf_comparisons": [
+    {
+      "case": "min_negative",
+      "model": {
+        "beta": -1.4916681462400413e-154,
+        "diffusion": 2.2250738585072014e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.2250738585072014e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.2625893241108638,
+      "reference_100_digit": "0.2625893241108637261271515675394258040748720665327324630239494519313721208244444810475819744988873776",
+      "absolute_error": 4.932502217309271e-17,
+      "passed": true
+    },
+    {
+      "case": "min_zero",
+      "model": {
+        "beta": 0.0,
+        "diffusion": 2.2250738585072014e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.2250738585072014e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.4795001221869535,
+      "reference_100_digit": "0.479500122186953462317253346108035471263548424242036299941194274352806478283146429085211781265212243",
+      "absolute_error": 1.900077467916287e-17,
+      "passed": true
+    },
+    {
+      "case": "min_positive",
+      "model": {
+        "beta": 1.4916681462400413e-154,
+        "diffusion": 2.2250738585072014e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.2250738585072014e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.7137917880779034,
+      "reference_100_digit": "0.7137917880779035022053751722452575904100797515821263318727698853702527109101216226035240463596932662",
+      "absolute_error": 5.812901987291494e-17,
+      "passed": true
+    },
+    {
+      "case": "next_negative",
+      "model": {
+        "beta": -1.4916681462400413e-154,
+        "diffusion": 2.225073858507202e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.225073858507202e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.2625893241108638,
+      "reference_100_digit": "0.2625893241108637900130692215601244569793111445732696563458757924578348849732913833125877203490823109",
+      "absolute_error": 1.456089548092799e-17,
+      "passed": true
+    },
+    {
+      "case": "next_positive",
+      "model": {
+        "beta": 1.4916681462400413e-154,
+        "diffusion": 2.225073858507202e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.225073858507202e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.7137917880779034,
+      "reference_100_digit": "0.7137917880779035173716886431108984856457162158269829796887681827976913045856328743166325722061797352",
+      "absolute_error": 7.329533334378058e-17,
+      "passed": true
+    },
+    {
+      "case": "double_negative",
+      "model": {
+        "beta": -1.4916681462400413e-154,
+        "diffusion": 4.450147717014403e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 4.450147717014403e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.4619205837877738,
+      "reference_100_digit": "0.4619205837877737632166672218635523042430461010169890868540516291245368177196693824984388873483554005",
+      "absolute_error": 2.3138379246224852e-17,
+      "passed": true
+    },
+    {
+      "case": "double_positive",
+      "model": {
+        "beta": 1.4916681462400413e-154,
+        "diffusion": 4.450147717014403e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 4.450147717014403e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.7615782918651234,
+      "reference_100_digit": "0.7615782918651233716818438368456484975541484167397137833149126289016959905744452271491353232412569445",
+      "absolute_error": 8.473622911119317e-18,
+      "passed": true
+    },
+    {
+      "case": "scaled_min_negative",
+      "model": {
+        "beta": -2.983336292480083e-154,
+        "diffusion": 4.450147717014403e-308,
+        "scale": 2
+      },
+      "physical_diffusion": 2.2250738585072014e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 1.0,
+      "candidate": 0.2625893241108638,
+      "reference_100_digit": "0.2625893241108637261271515675394258040748720665327324630239494519313721208244444810475819744988873776",
+      "absolute_error": 4.932502217309271e-17,
+      "passed": true
+    },
+    {
+      "case": "subnormal_product",
+      "model": {
+        "beta": -1.4916681462400413e-154,
+        "diffusion": 2.2250738585072014e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.2250738585072014e-308,
+      "distance": 7.458340731200207e-155,
+      "time": 0.5,
+      "candidate": 0.4619205837877738,
+      "reference_100_digit": "0.4619205837877737632166672218635523042430461010169890868540516291245368177196693824984388873483554005",
+      "absolute_error": 2.3138379246224852e-17,
+      "passed": true
+    },
+    {
+      "case": "subnormal_variance_product",
+      "model": {
+        "beta": 1.4916681462400413e-154,
+        "diffusion": 2.2250738585072014e-308,
+        "scale": 1
+      },
+      "physical_diffusion": 2.2250738585072014e-308,
+      "distance": 1.4916681462400413e-154,
+      "time": 0.25,
+      "candidate": 0.24921177334173877,
+      "reference_100_digit": "0.2492117733417387332753352683430554851443974192556623090164864662839304745817155228980068417047949366",
+      "absolute_error": 4.043737051061906e-17,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "rejections": 4,
+    "atom_checks": 6,
+    "cdf_checks": 10,
+    "maximum_cdf_absolute_error": 7.329533334378058e-17
+  },
+  "cost": {
+    "wall_seconds": 0.0034763329999805137,
+    "cpu_seconds": 0.0034764019999999896
+  }
+}

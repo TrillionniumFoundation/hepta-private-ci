@@ -647,3 +647,46 @@ N2b.2 R0的具体缺陷是新的Observe去重先clone、共享提交先serde编�
 另一个独立词法与人工审查重核57源格式差异：全部字面量/注释、430属性、962宏token及宏标点joint/alone关系相同，159hunks精确重建36变化文件；两个属性后token探针误报按原始false保留并解释。该审查没有运行Rust，不替代正在进行的五库与capture门。[报告](canonical_rust_materialization/NATIVE_N2B57_FORMAT_INDEPENDENT_REVIEW_ZH.md)
 
 本节发布前已取得57源原组合门权威outer1、完整stdout1024B、stderr0、非超时。作者原编译日志定位唯一E0599：native_retrieval_context_test_support.rs的Sha256Digest没有Display。两同源binary build实际0，lib --no-run失败、nextest/capture实际0。最小fixture修复另存新版本，不抹去此失败或把编译成功算作测试通过；后续结果独立追加。
+
+
+## 69. HIA count 编译 R0 失败与 R1 实际通过
+
+R0原outer1，BudgetStop发生于未修改的HIAAgentService构造阶段SQLite INSERT；constructor attempted1/returned0，parse/emit/VM/native均0。原155.891706秒记录、数据库及失败保管保留。R1采用独立临时运行目录与关闭后保管，不是冷启动持久性测试。
+
+R1原outer0、完整持久、stderr0。同一22,122B源（SHA b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4）完成parse1、Core admission1、显式emit1和encoding重发1，共两次发射。Core55,568B/SHA bcd4d1fddae6153427e2e1a615d929a1faa089f091f714f376c8247234c38974；ELF38,720B/SHA 7871056c5f0d6e5b8fac35232dd7e160582c04daa6348b47328d16473c9deb20。
+
+结果写前2.002504694秒、创建到终态2.885秒分别保留，后者不作为纯进程墙钟。原service/journal显式关闭，保管包逐项回读；root独立读取原RESULT、CLOSED及权威终态。VM/native/evaluate/adopt/owner/model均0。
+
+[失败](pred_count_kernel/COUNT_BUILD_ONLY_FAILURE_R0.json)、[R1协议](pred_count_kernel/COUNT_BUILD_ONLY_PROTOCOL_R1.json)、[原结果](pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1.json)、[root复核](pred_count_kernel/ROOT_COMPILE_REVIEW_R1.json)。独立BigInt的24份冻结缓冲另经[组合审查](pred_count_kernel/COMBINATORIAL_INDEPENDENT_REVIEW_R0.md)，未因此执行HIA。
+
+## 70. 57 源五库实际门：797 项中 18 项失败
+
+R0两同源binary构建成功，库测试编译因fixture对Sha256Digest调用不存在的Display接口失败，tests0/capture0。R1仅改为原as_str().to_owned()，其余56源不变，旧失败保留。
+
+R1原outer1、完整持久、非超时。两binary构建与前置fmt均0；五个完整库实际797项，779 PASS、18 FAIL。nextest另报2 skipped，不在JUnit797项内，未称通过。54必现新增例均恰好出现一次，40 PASS、14 FAIL；capture/fix/后置fmt未开始。
+
+原结果列出18项身份与位置。原因涉及配置阶段provider尚无native journal、配置校验改变故障注入时点与真实调用数、并发barrier被配置调用进入、三个新V2字段缺少反序列化摘要解析，以及旧CLI/Unix socket fixture的实际路径。生产State仍在owner使用前验证摘要，未展示owner绕过。后继修订保留原生产canonical-path、SUN_LEN和状态检查，不删断言或漏计配置成本。
+
+[R0结果](canonical_rust_materialization/NATIVE_N2B57_GATE_R0_RESULT.json)、[R1结果](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)、[单fixture修订](canonical_rust_materialization/NATIVE_N2B57_FIXTURE_DIGEST_FIX_R1.json)。本节不赋予主线或N2b.2 physical consumer通过资格。
+
+## 71. 连续先验 64 步固定长流的 Colab 实际资格
+
+源码、协议和阈值执行前固定。5先验为(1,1,1,1)、(2,1,1,3)、(2,2,2,2)、(1,8,8,1)、(8,1,1,8)；各含常量/交替与首位0/1，共20条64步流。候选只把一减已舍入概率改为从原有理数直接计算互补值，并保持独立schema。
+
+独立oracle使用游程组合数与截断Beta多项式积分，不复用候选forward。每流t=1,2,7,8,16,32,64，共140精确检查点、280实现状态、452,440比较，均满足预设abs≤2e-12、正joint/evidence relative≤1e-10。实际forward2560、拒绝60；短计数参考64帧/4080隐路径，积分参考60案/2680路径权重；16份Python帧与8份冻结BigInt夹具哈希一致。
+
+原HeptaRuntime Colab仅提交一次，cloud exit0、进程组已停止、外层完整持久。结果写前27.248277091秒、CPU27.024623351秒、峰值RSS113852KiB。两版max abs均2.66496893996937e-16；基线max nonzero joint relative为6.217248937900877e-15，候选为2.55351295663786e-15；global evidence分别1.7763568394002505e-15和1.1102230246251565e-15。
+
+原RESULT226898B/SHA3e26b64d27cd060ddbe9b4586e14a6f6e4bbf34fad0db34e043a9b4f34cf6a48；完整状态GZIP5865351B/SHA18831bbf9e424d970d756c3d20cc3fdb6ccba138746d85bf8e3f72e3f9d3ab7d。root完整读取RESULT并重聚合280行。独立保存状态checker原outer0，读取19,926,643B解压原件、140行、449,920 joint项和280状态SHA，重核452,440比较及140精确归一化，没有重跑候选。
+
+20条是固定诊断流，不是随机独立样本；HIA/native/训练/owner采用/任务收益均未测试。完整原始状态经私密证据保管，公开提供内容身份及逐案结果。[协议](pred_continuous_prior/long_pattern_r0/PROTOCOL_R0.json)、[原结果](pred_continuous_prior/long_pattern_r0/RESULT_R0.json)、[root核对](pred_continuous_prior/long_pattern_r0/ROOT_SUMMARY_REVIEW_R0.json)、[状态复核](pred_continuous_prior/long_pattern_r0/RAW_STATE_REVIEW_R0.json)、[说明](pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md)。
+
+## 72. 条件误差推导与下溢余量修订
+
+推导固定RN、u=2^-53、正fsum相对误差≤2u及有号fsum绝对误差≤2u乘绝对和等前提。每状态最多两个父项，每步按两系数转换、两乘、一加、一除计六因子；共同归一化因子保留到最后抵消，整体证据不按每步最坏后验误差反复指数放大。shape≤72，系数下界1/146。
+
+独审指出R0的2^-1017状态下界没有给交叉矩额外两次乘法留下充分余量。R1以146^4<2^29给路径下界2^-922、计算状态2^-923，并为额外乘除及舍入保留2^-942的保守下界，高于正常数下界2^-1022。归纳使用前一时刻已证明的正常状态，避免循环假设；有号抵消另以绝对误差和最小次正规舍入项处理。
+
+冻结并全量读回同一JS源码后，以BigInt交叉乘精确核不等式，direct posterior relative<9e-14、covariance absolute<4.6e-13。保留R0独审；候选代码、实际结果和阈值未改。这是明确求和假设下的条件命题，不替代任意先验或自然任务实验。
+
+[R1推导](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_THEORY_R1_ZH.md)、[精确计算](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_INEQUALITIES_R1.json)、[R0独审](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_REVIEW_R0_ZH.md)。
