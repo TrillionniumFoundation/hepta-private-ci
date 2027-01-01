@@ -1,0 +1,354 @@
+--- research-r1/providers.py
++++ held-candidate/providers.py
+@@ -320,6 +320,9 @@
+ 
+ 
+ def load_provider(name, config, policy, store):
++    if name == "pythia14m_indexed12_held_v1":
++        from .pythia_indexed12_held_loader import load_pythia_indexed12_held
++        return load_pythia_indexed12_held(config, policy, store)
+     if name in ("torch_sequential", "torch_fixture"):
+         return load_sequential(config, policy, store)
+     if name == "laya":
+--- research-r1/pythia_indexed12_loader.py
++++ held-candidate/pythia_indexed12_loader.py
+@@ -100,6 +100,10 @@
+ 
+ 
+ def load_pythia_indexed12(config, policy, store):
++    return _load_pythia_indexed12(config, policy, store, held=False)
++
++
++def _load_pythia_indexed12(config, policy, store, *, held=False):
+     started = time.monotonic()
+     trace = {"schema": "hepta.weight.pythia-indexed12-load.v1", "status": "entered", "io": {},
+              "model_init_attempted": 0, "model_init_returned": 0,
+@@ -108,7 +112,7 @@
+              "tokenizer_encode_calls": 0, "model_forward_calls": 0,
+              "downloads": 0, "installs": 0, "primary_error": None,
+              "geometry_pack": {}, "candidate_constructions": 0, "candidate_RNE": 0}
+-    provider = None
++    provider = router = None
+     try:
+         profile = load_profile(trace["io"])
+         check_config(config, profile)
+@@ -124,6 +128,9 @@
+         trace["input_identities"] = {k: blob_identity(v) for k, v in raw.items()}
+         from .native176_geometry import pack_geometry
+         from .pythia_indexed12_hia import HeptaClosure, NativeIndexedRouter
++        if held:
++            from .pythia_held_router import PersistentIndexedRouter
++            NativeIndexedRouter = PersistentIndexedRouter
+         closure = HeptaClosure(config["hepta_root"], profile, policy, trace["io"])
+         packed, pack_trace = pack_geometry(raw["geometry.bin"], profile["generation"],
+                                            trace["geometry_pack"])
+@@ -142,6 +149,9 @@
+         from tokenizers import Tokenizer
+         from transformers import GPTNeoXConfig, GPTNeoXForCausalLM, GPTNeoXTokenizerFast
+         from .pythia_indexed12 import PythiaIndexed12Provider
++        if held:
++            from .pythia_indexed12_held import PythiaIndexed12HeldProvider
++            PythiaIndexed12Provider = PythiaIndexed12HeldProvider
+         need(torch.get_num_threads() == torch.get_num_interop_threads() == 1 and
+              torch.get_default_dtype() == torch.float32 and
+              torch.get_default_device().type == "cpu",
+@@ -193,10 +203,12 @@
+         trace["thirteen_derived_heads"] = head_ref
+         router = NativeIndexedRouter(closure, raw["router.so"], packed, profile, store,
+                                      packed_ref, pack_ref)
+-        identity = {"provider": "pythia14m_indexed12_v1", "generation": profile["generation"],
++        identity = {"provider": ("pythia14m_indexed12_held_v1" if held else
++                                "pythia14m_indexed12_v1"), "generation": profile["generation"],
+                     "packed_body": blob_identity(packed), "head_table_sha256": digest(head_table),
+                     "hepta_source_closure": profile["hepta_closure"],
+-                    "helper_mode": "complete_fixed_source_package_no_external_selector",
++                    "helper_mode": ("persistent_sequential_live_held_v1" if held else
++                                    "complete_fixed_source_package_no_external_selector"),
+                     "profile_sha256": PROFILE_SHA256, "assets": trace["input_identities"],
+                     "parent_state_sha256": digest(profile["parent_state"]),
+                     "software": profile["software"],
+@@ -235,4 +247,9 @@
+                 provider.close()
+             except BaseException:
+                 pass
++        elif held and router is not None:
++            try:
++                router.abort("loader_failed_before_provider", error)
++            except BaseException:
++                pass
+         raise
+--- research-r1/session.py
++++ held-candidate/session.py
+@@ -163,6 +163,8 @@
+             result = self._probe(params, intervention)
+             lease["session_evidence"] = result["evidence"]
+         result["generation_receipt"] = lease["receipt"]
++        if hasattr(self.provider, "response_acceptance"):
++            result["generation_acceptance"] = self.provider.response_acceptance()
+         return result
+ 
+     def _probe(self, params, intervention=False):
+@@ -314,6 +316,11 @@
+ 
+     def seal(self, params):
+         self._active()
++        held_seal = getattr(self.provider, "seal_session", None)
++        if held_seal is not None:
++            # This seals one held helper/model generation; it is not the generic
++            # DirectWeightEdit candidate or production promotion authority.
++            return held_seal(params)
+         self._load_patch(params["patch_id"])
+         cutoff = integer(params["information_cutoff_ms"], "information_cutoff_ms")
+         need(cutoff <= int(time.time() * 1000), "CAUSALITY", "Information cutoff cannot be in the future")
+--- research-r1/transport.py
++++ held-candidate/transport.py
+@@ -4,6 +4,7 @@
+ import ctypes
+ from contextlib import contextmanager, redirect_stdout
+ import gc
++import hashlib
+ import os
+ from pathlib import Path
+ import socket
+@@ -84,7 +85,24 @@
+         self.session = Session(session_id)
+         self.ledger = None
+         self.unknown_pending = []
++        self.held_uncertain_pending = set()
++        self.held_operations = 0
+         self.completed_close = False
++
++    def _held_failure(self, fence, stage, error):
++        if fence is None:
++            fence = getattr(self.session.provider, "delivery_fence", None)
++        if fence is not None:
++            try:
++                fence.fail(stage, error)
++            except BaseException as secondary:
++                # Failure retention is best effort; the pending fence below is
++                # already sticky. Never replace the original operation failure.
++                try:
++                    os.write(2, canonical({"event": "held_failure_retention_error",
++                        "type": type(secondary).__name__, "message": str(secondary)[:2048]}) + b"\n")
++                except OSError:
++                    pass
+ 
+     def _prepare_ledger(self, request):
+         if self.ledger is None:
+@@ -129,7 +147,9 @@
+                 setattr(self.session, name, max(getattr(self.session, name), value))
+             retained = counts.get("provider_budget")
+             if retained is not None:
+-                if type(retained) is dict and retained.get("schema") == "hepta.weight.pythia-indexed12-budget.v1":
++                if type(retained) is dict and retained.get("schema") == "hepta.weight.pythia-indexed12-held-budget.v1":
++                    from .pythia_indexed12_held import merge_held_budget as merge_retained_budget
++                elif type(retained) is dict and retained.get("schema") == "hepta.weight.pythia-indexed12-budget.v1":
+                     from .pythia_indexed12_contract import merge_retained_budget
+                 else:
+                     from .pythia_field_contract import merge_retained_budget
+@@ -152,12 +172,18 @@
+                 self.completed_close = True
+         self.unknown_pending = [p.name for p in self.ledger.glob("*.pending.json")
+                                 if not p.with_name(p.name.replace(".pending.json", ".done.json")).exists()]
++        self.held_operations = len(list(self.ledger.glob("*.pending.json")))
+ 
+     def handle(self, request):
+         request_id = request.get("id")
+         if not isinstance(request_id, str) or len(request_id) > 128:
+             request_id = None
+         opening = opened = False
++        held_mode = pending_attempted = done_durable = False
++        fence = None
++        pending_name = None
++        failure_stage = "request_validation"
++        held_limits = None
+         try:
+             identifier(request_id, "request id")
+             need(set(request) <= {"id", "op", "session_id", "params"}, "INVALID_REQUEST", "Unknown request fields")
+@@ -165,10 +191,20 @@
+                  "SESSION_IDENTITY", "Request session_id differs")
+             need(isinstance(request.get("op"), str) and isinstance(request.get("params", {}), dict), "INVALID_REQUEST", "Invalid op/params")
+             request = {**request, "params": request.get("params", {})}
++            fence = getattr(self.session.provider, "delivery_fence", None)
++            held_mode = fence is not None or (request["op"] == "open" and
++                request["params"].get("provider") == "pythia14m_indexed12_held_v1")
++            if held_mode:
++                from .pythia_held_contract import LIMITS as held_limits
++                need(len(canonical(request)) <= held_limits["request_bytes"],
++                     "HELD_REQUEST_CAP", "Held request exceeds separate profile limit")
+             self._prepare_ledger(request)
+             key, request_hash = digest(request_id), digest(request)
+             pending, done = self.ledger / (key + ".pending.json"), self.ledger / (key + ".done.json")
++            pending_name = pending.name
+             if done.exists():
++                need(not held_mode or pending_name not in self.held_uncertain_pending,
++                     "UNKNOWN_OPERATION_STATE", "Publication returned no durable confirmation; owner must reconcile the original record")
+                 saved = loads(done.read_bytes())
+                 need(saved["request_sha256"] == request_hash, "IDEMPOTENCY_CONFLICT", "Request id was used with different content")
+                 if self.completed_close:
+@@ -196,45 +232,109 @@
+                  "A completed close permits historical response replay only; use a new experiment")
+             need(not self.unknown_pending or request["op"] in ("inspect", "query", "close"),
+                  "UNKNOWN_OPERATION_STATE", "Recovered session has unresolved operations; use a new experiment for computation")
+-            atomic_create(pending, canonical({"request_sha256": request_hash, "request": request,
+-                                             "started_at_ms": int(time.time() * 1000)}) + b"\n")
++            failure_stage = "pending_atomic_create"
++            pending_bytes = canonical({"request_sha256": request_hash, "request": request,
++                                       "started_at_ms": int(time.time() * 1000)}) + b"\n"
++            if held_mode:
++                need(self.held_operations < held_limits["max_operations"] and
++                     len(pending_bytes) <= held_limits["pending_bytes"],
++                     "HELD_OPERATION_CAP", "Held operation or pending-byte cap exhausted")
++                self.held_operations += 1
++                # Fence before publication is attempted: atomic_create can link
++                # its complete file and then fail directory fsync/cleanup. An
++                # exception never means it is safe to compute under a new id.
++                pending_attempted = True
++                self.held_uncertain_pending.add(pending_name)
++                if pending_name not in self.unknown_pending:
++                    self.unknown_pending.append(pending_name)
++            atomic_create(pending, pending_bytes)
++            if fence is not None:
++                fence.begin(request, request_hash, pending, done)
+             started, cpu_started = time.monotonic(), time.process_time()
+             opening = request["op"] == "open"
++            operation_error = None
+             try:
++                failure_stage = "session_dispatch_or_response_encoding"
+                 with model_logs_to_stderr():
+                     result = self.session.dispatch(request["op"], request["params"])
+                 result["cost"] = {"worker_wall_seconds": time.monotonic() - started,
+                                   "worker_cpu_seconds": time.process_time() - cpu_started,
+                                   "forward_examples_total": self.session.forward_examples,
+                                   "patch_candidates_total": self.session.patch_candidates}
++                if held_mode:
++                    result["cost"]["scope"] = "Session.dispatch prefix; excludes response encoding and done publication, includes neither independent helper CPU nor outer process setup"
++                    result["cost"]["whole_worker_wait4_cpu_seconds"] = None
++                    result["cost"]["whole_worker_wait4_rss_bytes"] = None
+                 result["session_id"] = self.session.session_id
+                 response = {"id": request_id, "ok": True, "result": result}
+                 response_bytes(response)
+             except WeightError as exc:
++                operation_error = exc
+                 response = {"id": request_id, "ok": False, "error": exc.as_dict()}
+             except (KeyError, ValueError, TypeError, IndexError, AttributeError) as exc:
++                operation_error = exc
+                 response = failure(request_id, "INVALID_ARGUMENT", str(exc)[:2048])
+             except Exception as exc:
++                operation_error = exc
+                 response = failure(request_id, "MODEL_EXECUTION_ERROR", str(exc)[:2048], {"exception_type": type(exc).__name__})
+-            atomic_create(done, canonical({"request_sha256": request_hash, "response": response,
++            if held_mode:
++                if fence is None:
++                    fence = getattr(self.session.provider, "delivery_fence", None)
++                    if fence is not None:
++                        fence.begin(request, request_hash, pending, done)
++                if operation_error is not None:
++                    self._held_failure(fence, failure_stage, operation_error)
++                failure_stage = "held_completion_encoding"
++                if fence is not None:
++                    response = fence.prepare_done(response)
++                need(len(response_bytes(response)) <= held_limits["response_bytes"],
++                     "HELD_RESPONSE_CAP", "Held response exceeds separate profile limit")
++            provider_budget = (fence.budget_for_done(response) if fence is not None else
++                (self.session.provider.retained_budget() if self.session.provider is not None and
++                 hasattr(self.session.provider, "retained_budget") else self.session.retained_provider_budget))
++            done_bytes = canonical({"request_sha256": request_hash, "response": response,
+                                           "counts": {"forward_examples": self.session.forward_examples,
+                                                      "patch_candidates": self.session.patch_candidates,
+-                                                     "provider_budget": (
+-                                                         self.session.provider.retained_budget()
+-                                                         if self.session.provider is not None and
+-                                                         hasattr(self.session.provider, "retained_budget")
+-                                                         else self.session.retained_provider_budget)},
+-                                          "completed_at_ms": int(time.time() * 1000)}) + b"\n")
++                                                     "provider_budget": provider_budget},
++                                          "completed_at_ms": int(time.time() * 1000)}) + b"\n"
++            failure_stage = "done_atomic_create"
++            if held_mode:
++                need(len(done_bytes) <= held_limits["done_bytes"],
++                     "HELD_DONE_CAP", "Held done record exceeds separate profile limit")
++            atomic_create(done, done_bytes)
++            done_durable = True
++            if held_mode:
++                self.held_uncertain_pending.discard(pending_name)
++            if fence is not None:
++                # No helper/model work is allowed in this callback. The file is
++                # the sole durable completion/acceptance authority for this worker.
++                failure_stage = "after_durable_done_bookkeeping"
++                fence.done_durable(response, {"bytes": len(done_bytes),
++                    "sha256": hashlib.sha256(done_bytes).hexdigest()})
++            if held_mode:
++                self.held_uncertain_pending.discard(pending_name)
++                self.unknown_pending.remove(pending_name)
+             opened = opening and response["ok"]
+             return response
+         except WeightError as exc:
++            if held_mode and pending_attempted:
++                self._held_failure(fence, failure_stage, exc)
+             return {"id": request_id, "ok": False, "error": exc.as_dict()}
+         except (KeyError, ValueError, TypeError, OSError) as exc:
++            if held_mode and pending_attempted:
++                self._held_failure(fence, failure_stage, exc)
+             return failure(request_id, "INVALID_REQUEST", str(exc)[:2048])
+         except Exception as exc:
++            if held_mode and pending_attempted:
++                self._held_failure(fence, failure_stage, exc)
+             return failure(request_id, "MODEL_EXECUTION_ERROR", str(exc)[:2048],
+                            {"exception_type": type(exc).__name__})
+         finally:
++            if held_mode and pending_attempted and not done_durable:
++                # Includes BaseException paths. SIGKILL leaves the original
++                # pending/root intent; startup recovery cannot launch it again.
++                self._held_failure(fence, failure_stage,
++                    WeightError("HELD_COMPLETION_UNCONFIRMED", "No durable request completion"))
+             if opening and not opened:
+                 self._abort_open()
+ 
+@@ -325,8 +425,11 @@
+                     response = failure(None, "TRANSPORT_ERROR", str(exc))
+                 try:
+                     connection.sendall(response_bytes(response))
+-                except (BrokenPipeError, ConnectionResetError):
+-                    pass  # Completion is durable even if the requesting client disconnected.
++                except (BrokenPipeError, ConnectionResetError) as error:
++                    # Old profiles retain their original durable replay behavior.
++                    # Held probes become unsealable; an already committed seal
++                    # remains historical and never permits another computation.
++                    dispatcher._held_failure(None, "transport_send", error)
+                 last_activity = time.monotonic()
+         dispatcher.session.close({})
+         gc.collect()
+@@ -336,6 +439,7 @@
+         stop.set()
+         server.close()
+         path.unlink(missing_ok=True)
++        close_held_on_transport_exit(dispatcher)
+ 
+ 
+ def client(args):
+@@ -370,8 +474,24 @@
+     return 0 if response.get("ok") else 1
+ 
+ 
++def close_held_on_transport_exit(dispatcher):
++    provider = dispatcher.session.provider
++    if provider is not None and getattr(provider, "name", None) == "pythia14m_indexed12_held_v1":
++        # EOF/idle/exception cleanup is an abort, never a synthesized successful
++        # close request or generation seal. Hard process death remains UNKNOWN.
++        with model_logs_to_stderr():
++            dispatcher.session.close({})
++
++
+ def stdio(args):
+     dispatcher = Dispatcher(args.session_id)
++    try:
++        return _stdio_loop(args, dispatcher)
++    finally:
++        close_held_on_transport_exit(dispatcher)
++
++
++def _stdio_loop(args, dispatcher):
+     while True:
+         data = sys.stdin.buffer.readline(MAX_MESSAGE_BYTES + 1)
+         if not data:
