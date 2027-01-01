@@ -1,0 +1,313 @@
+{
+  "schema": "hepta.continuous-prior-quality.root-actual-summary.v1",
+  "source_freeze_sha256": "42dc9b68609a7f0139639394d2a1fdaf69342fe6876b137e33b6344c790697ce",
+  "source_review_sha256": "585cfdc678ec676e9e625cb3c87ef16e59871028e33fbd85a2169b09756cf6fd",
+  "job": {
+    "host": "rog",
+    "id": "1a2d02ac75f-17916-a3b",
+    "request_digest": "2769b9de97d4981303f6a341474e23320b6dc809d657cf0f0aa0da09668f56d5",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false
+  },
+  "result": {
+    "bytes": 128511,
+    "sha256": "c5e1a085ba670d17f1ee243f128d7898973d94c429b985647a9531704189add0"
+  },
+  "archive": {
+    "bytes": 99459657,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-continuous-prior-quality-bd7197-v1/run_once/CONTINUOUS_PRIOR_QUALITY_V1.zip",
+    "sha256": "1d901aa15070ecbe943cb27402f6bccc77e9cd9c6a5e47b23172e29d5121b593"
+  },
+  "archive_full_bytes_published_to_git": false,
+  "scope": "Six frozen actors,32 independent mirrored seed pairs,two known synthetic laws; no market holdout, BP arm in this unit, financial NDU or production claim.",
+  "families": {
+    "markov_high_hazard": {
+      "flows": 32,
+      "independent_seed_pairs": 16,
+      "means": {
+        "continuous_uniform_prior": {
+          "latent_accuracy": 0.775390625,
+          "latent_brier": 0.16853057573105426,
+          "latent_nll": 0.5217746261077365,
+          "observation_brier": 0.2414095884473617,
+          "observation_nll": 0.6761648103307393,
+          "terminal_accuracy": 0.8125
+        },
+        "last_observation": {
+          "latent_accuracy": 0.771484375,
+          "latent_brier": 0.228515625,
+          "latent_nll": null,
+          "observation_brier": 0.404296875,
+          "observation_nll": null,
+          "terminal_accuracy": 0.8125
+        },
+        "oracle": {
+          "latent_accuracy": 0.771484375,
+          "latent_brier": 0.16536224169811578,
+          "latent_nll": 0.5070420598427003,
+          "observation_brier": 0.24136635175685237,
+          "observation_nll": 0.6757503976155079,
+          "terminal_accuracy": 0.8125
+        },
+        "prior_edit": {
+          "latent_accuracy": 0.771484375,
+          "latent_brier": 0.16809969135337102,
+          "latent_nll": 0.5186261370277433,
+          "observation_brier": 0.24091073722913445,
+          "observation_nll": 0.6749032166025783,
+          "terminal_accuracy": 0.8125
+        },
+        "rho_0": {
+          "latent_accuracy": 0.7294921875,
+          "latent_brier": 0.18078810659995603,
+          "latent_nll": 0.5513690955438455,
+          "observation_brier": 0.24323243680361423,
+          "observation_nll": 0.6798608611449068,
+          "terminal_accuracy": 0.8125
+        },
+        "rho_1_128": {
+          "latent_accuracy": 0.732421875,
+          "latent_brier": 0.1798997603653142,
+          "latent_nll": 0.5476554369414088,
+          "observation_brier": 0.24309637357109082,
+          "observation_nll": 0.6793891803809801,
+          "terminal_accuracy": 0.8125
+        }
+      },
+      "primary_mean_continuous_minus_rho_1_128_latent_nll": -0.025880810833672396,
+      "secondary_mean_prior_edit_minus_rho_0": {
+        "latent_accuracy": 0.0419921875,
+        "latent_brier": -0.012688415246585028,
+        "latent_nll": -0.03274295851610215,
+        "observation_brier": -0.0023216995744797884,
+        "observation_nll": -0.004957644542328582,
+        "terminal_accuracy": 0
+      }
+    },
+    "markov_iid": {
+      "flows": 32,
+      "independent_seed_pairs": 16,
+      "means": {
+        "continuous_uniform_prior": {
+          "latent_accuracy": 0.8115234375,
+          "latent_brier": 0.13055030525718678,
+          "latent_nll": 0.420056379524686,
+          "observation_brier": 0.22974022875686562,
+          "observation_nll": 0.6525294382370737,
+          "terminal_accuracy": 0.8125
+        },
+        "last_observation": {
+          "latent_accuracy": 0.80859375,
+          "latent_brier": 0.19140625,
+          "latent_nll": null,
+          "observation_brier": 0.3564453125,
+          "observation_nll": null,
+          "terminal_accuracy": 0.8125
+        },
+        "oracle": {
+          "latent_accuracy": 0.8310546875,
+          "latent_brier": 0.11685302573366435,
+          "latent_nll": 0.3754383436850062,
+          "observation_brier": 0.2206415903383693,
+          "observation_nll": 0.6327937905723573,
+          "terminal_accuracy": 0.9375
+        },
+        "prior_edit": {
+          "latent_accuracy": 0.810546875,
+          "latent_brier": 0.1277753422979451,
+          "latent_nll": 0.4114684526540759,
+          "observation_brier": 0.22848827322821236,
+          "observation_nll": 0.649815248052198,
+          "terminal_accuracy": 0.8125
+        },
+        "rho_0": {
+          "latent_accuracy": 0.818359375,
+          "latent_brier": 0.13310207138946636,
+          "latent_nll": 0.42664653186085466,
+          "observation_brier": 0.22961225708333935,
+          "observation_nll": 0.6526891621416188,
+          "terminal_accuracy": 0.875
+        },
+        "rho_1_128": {
+          "latent_accuracy": 0.8173828125,
+          "latent_brier": 0.13270313193107194,
+          "latent_nll": 0.42475020697978505,
+          "observation_brier": 0.22925876449334337,
+          "observation_nll": 0.6519124241631663,
+          "terminal_accuracy": 0.875
+        }
+      },
+      "primary_mean_continuous_minus_rho_1_128_latent_nll": -0.004693827455099043,
+      "secondary_mean_prior_edit_minus_rho_0": {
+        "latent_accuracy": -0.0078125,
+        "latent_brier": -0.005326729091521283,
+        "latent_nll": -0.015178079206778747,
+        "observation_brier": -0.0011239838551270007,
+        "observation_nll": -0.0028739140894208162,
+        "terminal_accuracy": -0.0625
+      }
+    }
+  },
+  "all31_fixed_API_counts_match": true,
+  "counts": {
+    "completed": {
+      "baseline_forecast": 12288,
+      "baseline_initial": 192,
+      "baseline_load": 2,
+      "baseline_outputs": 12288,
+      "baseline_step": 12288,
+      "continuous_construct": 1,
+      "continuous_initial": 64,
+      "continuous_state_serializations": 4160,
+      "continuous_step": 4096,
+      "continuous_summary": 4096,
+      "generator_constructors": 32,
+      "generator_getrandbits_bits_requested": 24005,
+      "generator_getrandbits_calls": 7346,
+      "generator_randrange_calls": 4096,
+      "input_generation": 1,
+      "last_step": 4096,
+      "main_oracle_step": 4096,
+      "metric_streams": 384,
+      "prior_edit_construct": 1,
+      "prior_edit_initial_certificate": 1,
+      "prior_edit_initial_probe": 1,
+      "prior_edit_restore_reload": 1,
+      "prior_edit_serialize": 1,
+      "prior_edit_stage_reload": 1,
+      "prior_edit_transaction": 1,
+      "reference_baseline_step": 12288,
+      "reference_metric_streams": 384,
+      "reference_oracle_step": 4096,
+      "reference_prior_edit": 1,
+      "reference_weight_decode": 3,
+      "saved_continuous_state_checks": 4160,
+      "saved_record_checks": 64,
+      "saved_verifier": 1
+    },
+    "entered": {
+      "baseline_forecast": 12288,
+      "baseline_initial": 192,
+      "baseline_load": 2,
+      "baseline_outputs": 12288,
+      "baseline_step": 12288,
+      "continuous_construct": 1,
+      "continuous_initial": 64,
+      "continuous_state_serializations": 4160,
+      "continuous_step": 4096,
+      "continuous_summary": 4096,
+      "generator_constructors": 32,
+      "generator_getrandbits_bits_requested": 24005,
+      "generator_getrandbits_calls": 7346,
+      "generator_randrange_calls": 4096,
+      "input_generation": 1,
+      "last_step": 4096,
+      "main_oracle_step": 4096,
+      "metric_streams": 384,
+      "prior_edit_construct": 1,
+      "prior_edit_initial_certificate": 1,
+      "prior_edit_initial_probe": 1,
+      "prior_edit_restore_reload": 1,
+      "prior_edit_serialize": 1,
+      "prior_edit_stage_reload": 1,
+      "prior_edit_transaction": 1,
+      "reference_baseline_step": 12288,
+      "reference_metric_streams": 384,
+      "reference_oracle_step": 4096,
+      "reference_prior_edit": 1,
+      "reference_weight_decode": 3,
+      "saved_continuous_state_checks": 4160,
+      "saved_record_checks": 64,
+      "saved_verifier": 1
+    }
+  },
+  "prior_edit": {
+    "changed_words": 24,
+    "only_tensor": "prior",
+    "derived_npz_sha256": "2c2ce06f49c76137d70f5a10ecdafc1516a6fe739250b9b9f50e8bf4518f0c53",
+    "labels_or_true_parameters_used": false,
+    "other_tensors_changed": false,
+    "parent_research_file_restored": true,
+    "fit_steps": 0,
+    "container_metadata_changed": "Derived lineage metadata.npy plus prior.npy; the only changed numeric tensor remains prior."
+  },
+  "saved_verification": {
+    "states": 4160,
+    "joint_bytes": 93717504,
+    "joint_sha256": "4a9ae478dff11d23bcd7148ba202b89a92973e75468f7e9e8874969de94f6e19",
+    "records": 64,
+    "max_errors": {
+      "baseline_forecast": 8.881784197001252e-16,
+      "baseline_joint": 4.385380947269368e-15,
+      "baseline_readout": 1.942890293094024e-15,
+      "continuous_normalization": 2.220446049250313e-16,
+      "continuous_readout": 0,
+      "metric": 4.440892098500626e-16,
+      "mirror": 2.1316282072803006e-14,
+      "oracle": 0
+    },
+    "continuous_full64_exact_error_bound": false
+  },
+  "costs": {
+    "owner_wall_through_fsync_seconds": 14.444114967998757,
+    "owner_science_and_cleanup_seconds": 14.053887705998932,
+    "worker_wall_through_fsync_seconds": 13.531005221997475,
+    "worker_cpu_through_fsync_seconds": 12.661782656000002,
+    "worker_maxrss_KiB": 59500,
+    "continuous_branches": 14374952,
+    "table_precomputation_seconds": 0.01110734200119623,
+    "controlled_speed_benchmark": false
+  },
+  "inputs_before_after": {
+    "bytes": 116382126,
+    "files": 2019,
+    "hash_match": true
+  },
+  "cleanup": {
+    "child_reaped": true,
+    "cleanup_attempted": true,
+    "cleanup_confirmed": true,
+    "cleanup_problems": [],
+    "direct_kill_requests": 1,
+    "external_sigterm_observed": false,
+    "final_kill_group_attempts": 1,
+    "final_kill_group_delivered": 1,
+    "host_emergency_cleanup_required": false,
+    "process_return_observations": 1,
+    "returncode": 0,
+    "term_group_attempts": 0,
+    "term_group_delivered": 0,
+    "timeout": false,
+    "unreaped_terminal_observation": {
+      "si_code": 1,
+      "si_status": 0
+    }
+  },
+  "original_H_objects_private": {
+    "bytes": 11514,
+    "sha256": "8b367e8605c92f2cb6be34e88ffecc01fc743734596fd5072130002ffa57a7bb",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-continuous-prior-quality-bd7197-v1/run_once/ROOT_EXECUTION_TOOL_OBSERVATIONS.private.json",
+    "semantics": "Original returned objects serialized, not transport wire bytes."
+  },
+  "independent_actual_review": {
+    "status": "PASS_DIAGNOSTIC_ONLY",
+    "sha256": "413182dadccdab580e38d414c989276e89c9c0d8de1dddffdf09232622f644c2",
+    "bytes": 19228,
+    "tree": "7bd5927b49d7310b9193877445197309e9f8b2f5",
+    "original_archive_members": 125,
+    "saved_state_byte_slices": 4160,
+    "saved_only_audit_executions": 3,
+    "failed_audit_versions_preserved": [
+      1,
+      2
+    ],
+    "successful_audit_job": "1a2d0369dda-17916-af1",
+    "no_additional_science": true,
+    "second_full_runtime_rehash": false
+  },
+  "production_adoptions": 0,
+  "orders": 0
+}

@@ -1,0 +1,164 @@
+{
+  "baseline_seconds": [
+    0.002489733000402339,
+    0.0017980730008275714,
+    0.001793474002624862
+  ],
+  "completed_counts_snapshot": {
+    "completed": {
+      "baseline_forecast": 8640,
+      "baseline_initial": 135,
+      "baseline_load": 2,
+      "baseline_outputs": 8640,
+      "baseline_step": 8640,
+      "continuous_construct": 1,
+      "continuous_initial": 45,
+      "continuous_state_serializations": 2925,
+      "continuous_step": 2880,
+      "continuous_summary": 2880,
+      "generator_constructors": 32,
+      "generator_getrandbits_bits_requested": 24005,
+      "generator_getrandbits_calls": 7346,
+      "generator_randrange_calls": 4096,
+      "input_generation": 1,
+      "last_step": 2880,
+      "main_oracle_step": 2880,
+      "metric_streams": 270,
+      "prior_edit_construct": 1,
+      "prior_edit_initial_certificate": 1,
+      "prior_edit_initial_probe": 1,
+      "prior_edit_restore_reload": 1,
+      "prior_edit_serialize": 1,
+      "prior_edit_stage_reload": 1,
+      "prior_edit_transaction": 1
+    },
+    "entered": {
+      "baseline_forecast": 8640,
+      "baseline_initial": 135,
+      "baseline_load": 2,
+      "baseline_outputs": 8640,
+      "baseline_step": 8640,
+      "continuous_construct": 1,
+      "continuous_initial": 45,
+      "continuous_state_serializations": 2925,
+      "continuous_step": 2880,
+      "continuous_summary": 2880,
+      "generator_constructors": 32,
+      "generator_getrandbits_bits_requested": 24005,
+      "generator_getrandbits_calls": 7346,
+      "generator_randrange_calls": 4096,
+      "input_generation": 1,
+      "last_step": 2880,
+      "main_oracle_step": 2880,
+      "metric_streams": 270,
+      "prior_edit_construct": 1,
+      "prior_edit_initial_certificate": 1,
+      "prior_edit_initial_probe": 1,
+      "prior_edit_restore_reload": 1,
+      "prior_edit_serialize": 1,
+      "prior_edit_stage_reload": 1,
+      "prior_edit_transaction": 1
+    }
+  },
+  "continuous_seconds": 0.1637339549997705,
+  "family": "markov_high_hazard",
+  "metrics": {
+    "continuous_uniform_prior": {
+      "nll_semantics": "null with a positive zero-probability count means +infinity; no clipping",
+      "values": {
+        "latent_accuracy": 0.75,
+        "latent_brier": 0.1807477412386117,
+        "latent_nll": 0.5448364167368545,
+        "observation_brier": 0.25197019512849855,
+        "observation_nll": 0.697250303306634,
+        "terminal_accuracy": 1
+      },
+      "zero_probability_events": {
+        "latent": 0,
+        "observation": 0
+      }
+    },
+    "last_observation": {
+      "nll_semantics": "null with a positive zero-probability count means +infinity; no clipping",
+      "values": {
+        "latent_accuracy": 0.75,
+        "latent_brier": 0.25,
+        "latent_nll": null,
+        "observation_brier": 0.45703125,
+        "observation_nll": null,
+        "terminal_accuracy": 1
+      },
+      "zero_probability_events": {
+        "latent": 16,
+        "observation": 29
+      }
+    },
+    "oracle": {
+      "nll_semantics": "null with a positive zero-probability count means +infinity; no clipping",
+      "values": {
+        "latent_accuracy": 0.75,
+        "latent_brier": 0.17195603451126001,
+        "latent_nll": 0.5213248610976404,
+        "observation_brier": 0.2509436451027382,
+        "observation_nll": 0.6951756476486044,
+        "terminal_accuracy": 1
+      },
+      "zero_probability_events": {
+        "latent": 0,
+        "observation": 0
+      }
+    },
+    "prior_edit": {
+      "nll_semantics": "null with a positive zero-probability count means +infinity; no clipping",
+      "values": {
+        "latent_accuracy": 0.75,
+        "latent_brier": 0.17977185166395007,
+        "latent_nll": 0.5422807637662491,
+        "observation_brier": 0.2524520281257967,
+        "observation_nll": 0.6982519611662104,
+        "terminal_accuracy": 1
+      },
+      "zero_probability_events": {
+        "latent": 0,
+        "observation": 0
+      }
+    },
+    "rho_0": {
+      "nll_semantics": "null with a positive zero-probability count means +infinity; no clipping",
+      "values": {
+        "latent_accuracy": 0.640625,
+        "latent_brier": 0.19622775233354514,
+        "latent_nll": 0.5758901004133494,
+        "observation_brier": 0.25588759445666415,
+        "observation_nll": 0.7055415677637498,
+        "terminal_accuracy": 1
+      },
+      "zero_probability_events": {
+        "latent": 0,
+        "observation": 0
+      }
+    },
+    "rho_1_128": {
+      "nll_semantics": "null with a positive zero-probability count means +infinity; no clipping",
+      "values": {
+        "latent_accuracy": 0.65625,
+        "latent_brier": 0.19750117084197216,
+        "latent_nll": 0.5799915125504411,
+        "observation_brier": 0.25666957720798084,
+        "observation_nll": 0.7072472798330277,
+        "terminal_accuracy": 1
+      },
+      "zero_probability_events": {
+        "latent": 0,
+        "observation": 0
+      }
+    }
+  },
+  "mirror": 1,
+  "oracle_terminal_fraction": [
+    "3718997755619526954544916286817904558912163039719831107977809404",
+    "4391259195998523266123800087673990527002728062250049592989191513"
+  ],
+  "pair": 6,
+  "seed": 202701010910006
+}

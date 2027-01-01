@@ -3,7 +3,7 @@
 创建：2026-12-31；更新：2027-01-01；时区 America/New_York。本文给出当前接受状态。原始失败、成功观察、原文件可用性和新执行资格分别记账。**生产采用为0，全部blocker尚未闭合。**
 
 
-## 2027-01-01 增量：整条权重方向、连续 Belief 与真实新采集
+## 2027-01-01 增量：整条权重方向、六组 Belief 实际结果与真实新采集
 
 ### 整条合法权重方向已经证明无法改变既有分类
 
@@ -25,9 +25,28 @@
 
 [TV/NDU范围审查](continuous_belief_reuse_v1/UNIFORM_PRIOR_TV_NDU_SCOPE_REVIEW_ZH.md)要求量化先验为pushforward；实际先验不同还须计入其TV。rho重抽参数不属于同一固定参数混合律。收益迁移要求同一历史策略与参数无关的共同收益/成本核；相同权重经不同Belief encoder通常已是不同历史策略。
 
-六组源码正在冻结：continuous uniform、原rho0、原rho1/128、prior-only rho0、last observation、特权known-law oracle。主要比较仍是逐家族全程latent NLL的continuous减rho1/128。新prior-only组在数据前固定，将uniform先验按原实际格的最近邻分区推送到12假设，每格正负符号各半；只改原NPZ的正F32 `prior(12,2)`，原p/h、transition/emission/readout/regime_prior均保留。这是合成研究NPZ，不是Pocket适配器。
+六组实验已经完成：[源、原件、完整汇总和图](continuous_prior_quality_v1/README_ZH.md)已归档。两家族×16独立seed-pair×2镜像流×64步，共4096观察；不是4096个独立样本。六组为continuous uniform、原rho0、原rho1/128、预先固定的prior-only rho0、hard last及特权known-law oracle。只改prior的24个F32词，支持点及五个其余数值张量不变；新派生身份保存在metadata，未训练、未用真实参数或标签选参。
 
-原草案两家族×16独立镜像对×2流×64步保持；独立单位为32对。保留观察前forecast、观察后latent概率与hard-last错误的正无穷NLL，不截断为人为有限分数。完整joint为93,717,504 B。正常云路线先查：PUBLIC_ML工件上限32MiB，PRIVATE_CPU600文件上限4MiB，128MiB RESEARCH合同虽存在但当前正常router未提供该选项。没有修改资源合同或拆包绕限；正在准备完整ROG回退。本提交仍不将源码准备记作新质量结果。
+| prior-only相对rho0 | h=1/4 | h=1/8 |
+| --- | ---: | ---: |
+| latent NLL差值 | −0.03274295851610215 | −0.015178079206778747 |
+| latent Brier差值 | −0.012688415246585028 | −0.005326729091521283 |
+| all-time准确率差值 | +0.0419921875 | **−0.0078125** |
+| terminal准确率差值 | 0 | **−0.0625** |
+
+连续方案的预设主指标continuous减rho1/128的NLL分别为−0.025880810833672396和−0.004693827455099043。prior-only的latent NLL/Brier在两族均比continuous低；continuous并非全面占优。h=1/8的分类与终点退化保留，不能改用有利指标作为事后采用门。hard-last错误的NLL为正无穷，不加epsilon。原协议只作描述性比较，未追加显著性检验。
+
+唯一ROG作业 `1a2d02ac75f-17916-a3b` exit0、complete/durable；worker经fsync墙钟13.531005秒/CPU12.661783秒，owner完整14.444115秒。实际14,374,952个连续分支；这包含全部组、参考、记录和归档，不能拿总耗时做等算力方法排名。[独立实际复核](continuous_prior_quality_v1/independent_actual_review/INDEPENDENT_ACTUAL_REVIEW.json)核对125个原ZIP成员、4160状态字节切片、全部64记录/进度、31固定加2变动计数。两个审计器格式断言失败原样保留，修正只读取保存字节，未重跑科学。
+
+原2019项源/环境绑定前后相同。研究文件stage/reload及恢复原NPZ成功；[实际编辑后权重](continuous_prior_quality_v1/edited_weight/PRIOR_EDIT.npz)已提供。完整99,459,657 B科学ZIP保存在ROG原路径，当前Git提供源、原输入/编辑后NPZ、全部原文本、freeze、运行/独审和图，不包含完整joint数组。原checker没有给出整个64步连续递推的理想误差界。正常云profile先查后采用ROG回退，未改selector或资源合同。
+
+### 从结果推进到全历史解析边界
+
+[新定理与完整证明](continuous_prior_quality_v1/threshold_proof/SYMMETRIC_HMM_LAST_MAP_THRESHOLD_ZH.md)给出：uniform初态、已知对称二态HMM、p∈(1/2,1)、h∈[0,1/2]下，MAP对所有有限观察历史恒选当前观察，当且仅当 **h≥p(1−p)**。证明利用全正/全负前缀的可达先验极值，而不是任意先验的粗界；临界等号也没有有限历史tie。p=4/5的临界为4/25，本实验h=1/8与1/4位于两侧。前者的++−符号例给出posterior823/1595>1/2，说明历史可以使最优类别反对最后观察。
+
+[单终点NDU推论](continuous_prior_quality_v1/post_result_proof/POST_RESULT_HIGH_HAZARD_ORACLE_AND_NDU_ZH.md)进一步证明：固定T、唯一收益−C×误判、C>0、同law/同信息且动作不改变law时，Bayes误率e满足任意分类器误率u∈[e,1−e]，因此Bayes同时最大均值和最小方差。对声明的单调NDU，它是该受限域全局最优；高hazard e=1/5的值也已给出。该论证不适用于累计错误、费用、停止/Reset或实际交易支付。
+
+这些数学稿明确为结果后分析，原预数据说明原字保留。样本中continuous准确率略高于oracle不能推翻总体Bayes上限。新边界可以约束planner的无效分类搜索，仍允许概率校准、停止控制及新收益目标继续研究。
 
 ### Pocket对照已独审，真正的新采集失败并保留原件
 
@@ -41,13 +60,15 @@
 
 ### 原生接线
 
-既有v9页核容纳1,024个F32字，足够768字A；C=1的8字限制不是Runtime总能力。factor owner正在绑定原页核、SQLite/CAS/逆向，分别保留原parent有效权重预算、固定B/base和当前child A的回滚快照。当前child不能替代parent预算锚，否则连续小编辑可以累计越界。
+[Runtime ce1f99d](https://github.com/TrillionniumFoundation/hepta-runtime/tree/ce1f99d879c6e2f5ed0d5979c7a847ae8bc6d986/experiments/weight/pocket_scorer3_factor_owner_v2)已发布38文件：25源独审、原parent预算锚反例、完整actual binding和首次metadata失败。既有v9页核容纳1024个F32字，无需重写即可容纳真实768字A。758个原portable成员加manifest、92个原环境文件已核对；实际A跨度[6912,9984)，两份保存候选的其余五组factor（包括B）保持原字。
 
-实现与审查仍在进行；首个实际单位将对两份已保存候选做stage/budget/native reverse，不重训、不取holdout、不采用生产。预算仍调用原PyTorch有效权重/范数函数，不将其称为HIA原生预算数学。并发/崩溃恢复、真实consumer、新样本收益及金融Call/Put/Continuation Q/NDU语义继续分别推进。
+原parent effective F32权重及分母用于预算，当前child A仅用于CAS与恢复。新SDK研究实例的实际service/lease仍在准备；先单独完成2 emit、2 encoding重编译、4 VM与4 native资格、2私有代码slot采用，再对两候选做10次原生事务和2次原范数检查。当前没有完成这些新调用。该路线不更改installed/global profile，不复用released或UNKNOWN lease。预算仍使用原PyTorch有效权重/范数函数，首次组件只允许拒绝并回滚，不带生产采用能力。
+
+并发/崩溃恢复、完整Agent planner、真实consumer和新样本收益继续推进；源码或输入绑定通过不等于这些能力已完成。
 
 ## 此前实际增量：scorer3 对照与最大合法端点
 
-scorer3 的 Python 3.12 求和兼容修复已经实际合成验证并通过最终源审。ROG 唯一模型作业 `1a2cfe5c021-17916-583` 已成功退出，完整 durable 输出与进程清理均确认。它保留原 759 份输入、原父权重范数锚、固定 B 和另外五组 factor，只比较同一 768 维 A（形状 1×768），使用 32 条原训练行及 40 条 ACT 保护行。原内建 PRICE apply 与镜像在 2,376 行上逐位一致；旧 r4 因求和语义不符被阻断，未科学执行。
+scorer3 的 Python 3.12 求和兼容修复已经实际合成验证并通过最终源审。ROG 唯一模型作业 `1a2cfe5c021-17916-583` 已成功退出，完整 durable 输出与进程清理均确认。它保留原 759 份输入、原父权重范数锚、固定的其余五组 factor（包含 B），只比较同一 768 维 A（形状 1×768），使用 32 条原训练行及 40 条 ACT 保护行。原内建 PRICE apply 与镜像在 2,376 行上逐位一致；旧 r4 因求和语义不符被阻断，未科学执行。
 
 | 原固定 consumer、原预算 | Identity | DIRECT ridge | BP 64步 |
 | --- | ---: | ---: | ---: |

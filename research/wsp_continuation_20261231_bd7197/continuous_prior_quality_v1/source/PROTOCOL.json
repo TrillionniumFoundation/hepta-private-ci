@@ -1,0 +1,308 @@
+{
+  "schema": "hepta.continuous-prior.canonical-quality.protocol.v1",
+  "status": "SOURCE_DRAFT_NOT_ENVIRONMENT_FROZEN_NOT_EXECUTED",
+  "scientific_execution_authorized": false,
+  "parent_draft": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "b1875be531c4a029773eb858f122fbb5275b58e4",
+    "path": "research/cell_system_review_20261231/pred_continuous_prior/NEW_SEED_PROTOCOL_DRAFT_R0.json",
+    "blob": "337f09ed10f9f220f2af1367329fc13359978f55",
+    "sha256": "4901142932375c7ced58d79be7a354f8eee9eae9e41613475ae55311a79c7338"
+  },
+  "design": {
+    "families": [
+      {
+        "name": "markov_iid",
+        "p": "4/5",
+        "h": "1/8"
+      },
+      {
+        "name": "markov_high_hazard",
+        "p": "4/5",
+        "h": "1/4"
+      }
+    ],
+    "pairs_per_family": 16,
+    "mirror_order": [
+      1,
+      -1
+    ],
+    "flows": 64,
+    "observations_per_flow": 64,
+    "total_observations": 4096,
+    "independent_units": 32,
+    "seed_base": 202701010900000,
+    "family_seed_offset": 10000,
+    "seed_rule": "base+10000*family_index+pair; inherited before new data",
+    "sampling": "One Python Random(seed) per independent pair; integer randrange initial, transition, emission exactly as old fresh diagnostic; full sign mirror. PRNG independence is a modeling assumption.",
+    "shapes": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "continuous_horizon": 64,
+    "first_observation_hazard": false,
+    "continuous_parameter_redraw_rate": 0,
+    "actor_access": "observation plus own state only; truth/true parameters remain runner-side except privileged oracle; same host process is data-flow discipline, not memory isolation"
+  },
+  "methods": [
+    "continuous_uniform_prior",
+    "rho_1_128",
+    "rho_0",
+    "prior_edit",
+    "last_observation",
+    "oracle"
+  ],
+  "last_observation": {
+    "latent_probability": "1 if current observation is +1 else 0",
+    "next_observation_probability": "1/2 before first observation, thereafter 1 if previous observation was +1 else 0",
+    "NLL": "Exact endpoints retained. Any zero-probability true outcome makes mean NLL +infinity; JSON null paired with positive zero-probability count. No epsilon or calibration."
+  },
+  "primary": "Per-family paired all-time latent NLL, continuous minus rho_1_128; lower is better. Fixed descriptive comparison, no adoption threshold or population claim.",
+  "secondary": [
+    "all-time and terminal accuracy",
+    "single-coordinate Brier",
+    "pre-observation NLL/Brier",
+    "all fixed comparator means and pair differences",
+    "unchanged continuous summary parameter means/covariances with declared limited verifier scope",
+    "prior-only mass edit versus original rho0; exact initial-mass quantization and local research-file rollback"
+  ],
+  "timing": "Baseline forecast called before step. Existing ContinuousCountBayes.step returns its pre-observation-information forecast alongside the post-observation state; frozen source proves forecast_terms independent of supplied observation value. This is causal value semantics, not a claim of a committed online forecast before observation delivery.",
+  "numeric_scope": {
+    "reuse_765_case_short_math_only": true,
+    "rerun_short_math": false,
+    "continuous64_exact_error_certificate": false,
+    "all_continuous_joint_saved": true,
+    "all_saved_mass_readout_mirror_and_metrics_checked": true,
+    "continuous_step_or_Beta_table_recomputed_by_verifier": false,
+    "baseline_probability_reference_reused_unchanged": true,
+    "oracle_two_independent_exact_routes_reused": true,
+    "actual_strict_actions_preserved": true,
+    "clipping": false
+  },
+  "exact_call_counts": {
+    "continuous_construct": 1,
+    "continuous_initial": 64,
+    "continuous_step": 4096,
+    "continuous_summary": 4096,
+    "continuous_state_serializations": 4160,
+    "baseline_load": 2,
+    "baseline_initial": 192,
+    "baseline_forecast": 12288,
+    "baseline_step": 12288,
+    "baseline_outputs": 12288,
+    "main_oracle_step": 4096,
+    "last_step": 4096,
+    "input_generation": 1,
+    "generator_constructors": 32,
+    "generator_randrange_calls": 4096,
+    "metric_streams": 384,
+    "saved_verifier": 1,
+    "reference_weight_decode": 3,
+    "reference_baseline_step": 12288,
+    "reference_oracle_step": 4096,
+    "reference_metric_streams": 384,
+    "saved_continuous_state_checks": 4160,
+    "saved_record_checks": 64,
+    "prior_edit_construct": 1,
+    "prior_edit_serialize": 1,
+    "prior_edit_transaction": 1,
+    "prior_edit_stage_reload": 1,
+    "prior_edit_restore_reload": 1,
+    "prior_edit_initial_probe": 1,
+    "prior_edit_initial_certificate": 1,
+    "reference_prior_edit": 1
+  },
+  "variable_counters": [
+    "generator_getrandbits_calls",
+    "generator_getrandbits_bits_requested",
+    "continuous_evaluated_branches_completed"
+  ],
+  "RNG_scope": "32 explicit scientific Random constructors and 4096 randrange calls; rejection-dependent getrandbits calls/bits reported. stdlib/NumPy setup may initialize their own unused RNGs and is not declared RNG-free. Prior edit uses no RNG and is constructed before input generation.",
+  "continuous_dense_branch_upper_bound": 22364288,
+  "storage": {
+    "continuous_joint_file": "continuous_joint.f64le",
+    "dtype": "little-endian F64",
+    "state_order": "row, cursor0..64, sign minus then plus, flips outer, matches inner",
+    "full_raw_joint_bytes": 93717504,
+    "states": 4160,
+    "all_other_saved_arrays": "quality_contract.SHAPES",
+    "per_stream_records": 64,
+    "working_manifest": true,
+    "final_archive": "ZIP_STORED copy with independent CRC and streaming member SHA readback; working plus archive peak <=256MiB is separate from original draft's 128MiB working-output allowance.",
+    "array_shapes": {
+      "baseline_log_joint": [
+        3,
+        64,
+        65,
+        12,
+        2
+      ],
+      "baseline_forecast": [
+        3,
+        64,
+        64
+      ],
+      "baseline_outputs": [
+        3,
+        64,
+        64,
+        2
+      ],
+      "continuous_forecast": [
+        64,
+        64
+      ],
+      "continuous_outputs": [
+        64,
+        64,
+        2
+      ],
+      "continuous_summary": [
+        64,
+        64,
+        7
+      ],
+      "oracle_forecast": [
+        64,
+        64
+      ],
+      "oracle_posterior": [
+        64,
+        65
+      ],
+      "last_forecast": [
+        64,
+        64
+      ],
+      "last_posterior": [
+        64,
+        64
+      ]
+    },
+    "exact_other_array_payload_bytes": 3150336,
+    "array_header_allowance_each_bytes": 256,
+    "all_array_payload_bytes_including_raw_joint": 96867840,
+    "other_json_log_source_working_allowance_bytes": 33554432,
+    "output_total_note": "Exact array payload plus10 NPY headers and bounded JSON/log/source members remains under the128MiB working cap, checked during and after execution; archive is a separate128MiB copy."
+  },
+  "budgets": {
+    "cpu_soft_seconds": 300,
+    "cpu_hard_seconds": 330,
+    "main_wall_seconds": 360,
+    "address_space_bytes": 1073741824,
+    "single_output_bytes": 134217728,
+    "working_output_bytes": 134217728
+  },
+  "resources": {
+    "science_owner_deadline_seconds": 360,
+    "worker_absolute_deadline_offset_seconds": 355,
+    "owner_total_deadline_seconds": 390,
+    "packaging_window_seconds": 30,
+    "output_max_bytes": 134217728,
+    "archive_max_bytes": 134217728,
+    "peak_working_and_archive_bytes": 268435456,
+    "required_free_disk_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "host_external_timeout_seconds": 420
+  },
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "failure": {
+    "unique_outer_owner": true,
+    "automatic_retries": 0,
+    "unknown_only_same_identity_observation": true,
+    "complete_failures_retained": true,
+    "partial_work_is_not_zero": true,
+    "WNOWAIT_final_owned_PGID_kill_then_reap": true,
+    "packaging_deadline_separate": true,
+    "saved_verifier_progress": "After each of64 saved-record checks, fsync a count/max-error snapshot. Interrupted work since last durable row remains unknown within the frozen next-row ceilings; no automatic retry."
+  },
+  "excluded": [
+    "old1536 row reads for tuning",
+    "new field edits",
+    "marginal-lift",
+    "original765 qualification rerun",
+    "continuous/HIA native execution",
+    "market/production actions",
+    "NDU or profit claims",
+    "adaptive prior/seed/model selection",
+    "any other weight edit"
+  ],
+  "route": "Known normal hepta-compute parser excludes RESEARCH even though a legacy research-3600s-128m-v1 contract exists. Private CPU600 child RLIMIT_FSIZE4MiB cannot write the full single joint; public direct cap32MiB is too small. No splitting/profile override; prepare ROG fallback unless an independently qualified official same-profile lifecycle becomes available.",
+  "execution_blockers": [
+    "actual environment/source freeze absent",
+    "independent final source review absent",
+    "authoritative unique owner receipt absent"
+  ],
+  "prior_edit": {
+    "schema_unchanged": true,
+    "parent_artifact": "zero_reset_control.npz",
+    "parent_sha256": "31d4d2fd20fe24928562aeed4f61c537e48df5657b5e09442c5ded56e336c877",
+    "tensor": "prior",
+    "shape": [
+      12,
+      2
+    ],
+    "dtype": "<f4",
+    "hypothesis_mass_controls": 12,
+    "maximum_changed_words": 24,
+    "quantizer": "coordinatewise nearest original actual Q16/F32 p/h grid; midpoint Voronoi cells within [1/2,1]x[0,1/2]",
+    "p_q16": [
+      39322,
+      49152,
+      58982
+    ],
+    "h_q16": [
+      0,
+      1311,
+      6554,
+      19661
+    ],
+    "exact_mass": "product of normalized exact interval lengths; divide each hypothesis mass equally between signs; one F32 rounding",
+    "unchanged": [
+      "transition",
+      "emission",
+      "readout",
+      "regime_prior",
+      "reset",
+      "validator",
+      "initial log/normalization",
+      "recursion"
+    ],
+    "rho": 0,
+    "construction_before_input_generation": true,
+    "labels_or_true_parameters_used": false,
+    "training_steps": 0,
+    "actual_initial_F64_masses_saved": true,
+    "exact_F32_and_F64_quantization_discrepancies_saved": true,
+    "reverse_restore": "An isolated research-file stage/reload/restore/reload plus all original tensor bytes; immutable input and original parent untouched. No native/HIA transaction claim.",
+    "artifact_scope": "A separately identified synthetic research NPZ, never a Pocket adapter.",
+    "secondary": "Paired prior_edit minus original rho0 across all fixed metrics; continuous minus prior_edit separately descriptive."
+  },
+  "call_count_scope": "API entries/completions, not elementary instructions or total hidden arithmetic. Baseline counts include three full discrete bank actors; probe/construct/reload/edit-reference separately recorded. Baseline load2 means frozen input artifacts, while staged/rollback loads each1 are additional explicit calls.",
+  "protocol_changes_from_original_unexecuted_draft": [
+    "Adds fixed hard last-observation and label-free pushforward-prior-only actors before any new samples.",
+    "Adds independent full all-time saved-state/mirror/readout/metric checks and unchanged probability-domain bank/oracle references.",
+    "Does not recompute continuous exact recursion or original765 qualification; no full64 ideal error bound.",
+    "Reports raw all-time metrics rather than adding a conditional-regret estimator.",
+    "Separates working-output128MiB from archive128MiB and peak256MiB; no compression or truncation of the93,717,504B full joint.",
+    "Uses retained-owner-group deadline cleanup and explicit precomputed/new sample costs, no retry."
+  ],
+  "seed_identity_review": "SEED_IDENTITY_REVIEW.json: 48 disjoint interval comparisons against 24 old protocol intervals. Bounded source review only; inherited unexecuted draft seeds unchanged.",
+  "prepare_limits": {
+    "max_source_bytes": 1048576,
+    "max_runtime_files": 6000,
+    "max_runtime_total_bytes": 268435456,
+    "no_numerical_imports": true
+  }
+}

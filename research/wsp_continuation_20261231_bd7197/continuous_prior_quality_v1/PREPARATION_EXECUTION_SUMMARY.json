@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.continuous-prior.preparation-execution.public-summary.v1",
+  "scope": "Selected original fields; private original returned objects retained separately. No launch capability values.",
+  "operations": [
+    {
+      "phase": "materialization_v1_failed",
+      "host": "rog",
+      "job_id": "1a2d02339d3-17916-9b0",
+      "request_digest": "7ad4b14a3afc008b56f5f548888dfd6b9633ba2d249fc3127a04c7259f828a70",
+      "state": "failed",
+      "exit_code": 1,
+      "output_complete": true,
+      "output_durable": true,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n    seen.add(x['path']);raw=base64.b64decode(x['base64'],validate=True);assert len(raw)==x['bytes'] and hashlib.sha256(raw).hexdigest()==x['sha256'];decoded.append((x,raw))\n                            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/base64.py\", line 85, in b64decode\n    return binascii.a2b_base64(s, strict_mode=validate)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nbinascii.Error: Only base64 data is allowed\n"
+    },
+    {
+      "phase": "materialization_transport_corrected",
+      "host": "rog",
+      "job_id": "1a2d0246961-17916-9c6",
+      "request_digest": "22045b550cd97c914cba399be13a339540b56d0260e062194d400b46d381671e",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "timed_out": false,
+      "stdout": "{\"all_original_bytes_verified\": true, \"bytes\": 180331, \"elapsed_seconds\": 0.03532807500232593, \"files\": 30, \"new_samples\": 0, \"numeric_calls\": 0, \"schema\": \"hepta.continuous-prior-quality.source-materialization.v1\", \"source_imports\": 0, \"source_parses\": 0, \"source_root\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-continuous-prior-quality-bd7197-v1/source\", \"source_tree\": \"316b63fb6bc367c559f8f76ec169204db55e3463\"}\n",
+      "stderr": ""
+    },
+    {
+      "phase": "metadata_freeze",
+      "host": "rog",
+      "job_id": "1a2d0253837-17916-9d9",
+      "request_digest": "cb7f4ec174a87cdd7075be15b38d7854dd2453b3c9489e24130d68a14d807008",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "timed_out": false,
+      "stdout": "{\"bound_files\": 2019, \"compiled_files\": 19, \"derived_function_count\": 7, \"freeze_is_not_scientific_authorization\": true, \"metadata_wall_seconds\": 0.5144435049987806, \"numpy_imported\": false, \"runtime_files\": 1989, \"schema\": \"hepta.continuous-prior-quality.prepared.v1\", \"scientific_calls\": 0, \"source_files\": 30, \"source_freeze\": {\"bytes\": 924094, \"sha256\": \"42dc9b68609a7f0139639394d2a1fdaf69342fe6876b137e33b6344c790697ce\"}, \"source_freeze_path\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-continuous-prior-quality-bd7197-v1/run_once/SOURCE_FREEZE.json\", \"status\": \"METADATA_PREPARED_NO_SCIENCE\", \"torch_imported\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "first_failure": "Strict base64 decoder rejected Git transport line breaks before directory creation. Corrected transport removes whitespace only; same 30 file bytes, source and protocol unchanged.",
+  "source_tree": "316b63fb6bc367c559f8f76ec169204db55e3463",
+  "new_scientific_dispatches_during_these_operations": 0,
+  "private_preparation_originals": {
+    "bytes": 514817,
+    "sha256": "d30a22da07e0f331d95489b077bd7e2c9516e078f4ef9de51432fe5168780241"
+  },
+  "private_scientific_originals": {
+    "bytes": 11514,
+    "sha256": "8b367e8605c92f2cb6be34e88ffecc01fc743734596fd5072130002ffa57a7bb"
+  },
+  "private_objects_not_in_original_scientific_archive": true
+}
