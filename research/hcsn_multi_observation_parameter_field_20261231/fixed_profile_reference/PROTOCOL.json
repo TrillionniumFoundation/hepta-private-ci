@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.multi-observation-cloud-probe-protocol.v1",
+  "status_at_freeze": "not executed",
+  "source_blob": "dfff81207798cac8ca3b9b7fd2abd598fdfd378b",
+  "theory_commit": "c8197283396d3e4307c68bdbadff562e5d70427f",
+  "execution_environment": "functions.exec managed V8 isolate",
+  "engine_version": "not exposed",
+  "os_cpu_affinity_or_memory_limit": "not set or measured by this protocol",
+  "bounds": {
+    "work_units": 5000000,
+    "reduced_fraction_bits": 1024,
+    "transient_fraction_bits": 2050,
+    "input_fraction_bits": 32,
+    "head_ascii_characters": 131072,
+    "json_depth": 32,
+    "old_interior_states": 5,
+    "saved_states_per_head": 9,
+    "observation_channels": 2,
+    "full_policies_per_reference": 243,
+    "new_reference_tasks": 3,
+    "total_new_dense_systems": 729
+  },
+  "fixed_inputs": {
+    "prior": "1/2",
+    "odds_base": "3/1",
+    "steps": [
+      1,
+      2
+    ],
+    "baseline_costs": [
+      "2/25",
+      "7/50"
+    ],
+    "baseline_utilities": [
+      [
+        "1/1",
+        "0/1"
+      ],
+      [
+        "0/1",
+        "1/1"
+      ]
+    ],
+    "nonaffine_edited_costs": [
+      "41/500",
+      "7/50"
+    ],
+    "new_terminal_action": [
+      "3/4",
+      "3/4"
+    ],
+    "rejected_costs": [
+      "1/12",
+      "7/50"
+    ],
+    "expanded_rejected_costs": [
+      "1/100",
+      "7/50"
+    ]
+  },
+  "expected": {
+    "new_authored_heads": 3,
+    "stored_rows": 27,
+    "stored_q_scalars": 117,
+    "successful_forward": 27,
+    "all_row_observe_attempts": 54,
+    "successful_observe": 18,
+    "terminal_observe_refusals": 36,
+    "explicit_negative_refusals": 14,
+    "api_entries": {
+      "author": 16,
+      "parse_task": 16,
+      "cache_admit": 12,
+      "load": 4,
+      "forward": 28,
+      "observe": 57,
+      "reference": 3,
+      "dense": 729
+    },
+    "candidate_policy_solves": 0,
+    "rejected_edit_row_value": "917/1200",
+    "rejected_edit_alternative": "3057/4000",
+    "rejected_edit_gap": "1/12000"
+  },
+  "additional_executions": {
+    "local_python": 0,
+    "native": 0,
+    "core_vm": 0,
+    "gpu": 0,
+    "natural_samples": 0,
+    "cold_processes": 0
+  },
+  "persistence": {
+    "source_and_protocol": "immutable Git blobs before execution",
+    "intent": "immutable Git object before numerical invocation",
+    "prefix": "every returned event copied to functions store; all completed records and failure prefix persisted to Git after return",
+    "automatic_retry": false,
+    "private_library": "pending while executor offline"
+  },
+  "claims": {
+    "same_objective_gain": false,
+    "new_general_foundation": false,
+    "hcsn_hia_execution_inherited": false,
+    "literal_authored_absorption_matrices": true,
+    "dense_reference_used_to_author_weights": false
+  },
+  "previous_unexecuted_source_blob": "7acce18961dd8c21abb22acb994a5aea3f17430c",
+  "previous_unexecuted_protocol_blob": "426db21dc38febd2a27a231dfa19cf3c54ed1f4c",
+  "refinement": "Validate exact returned forward/state/observe/child identities and input preservation; compare exact entered API counts; copy records before later mutations. No new model/reference calls added."
+}
