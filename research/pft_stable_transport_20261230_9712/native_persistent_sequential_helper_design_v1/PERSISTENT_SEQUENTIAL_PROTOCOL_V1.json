@@ -1,0 +1,252 @@
+{
+  "schema": "pft.native-persistent-sequential-design.v1",
+  "status": "SOURCE_ONLY_DESIGN",
+  "authorized": false,
+  "runnable_entry_included": false,
+  "namespace": "pft971240-native-persistent-saved88-design-v1",
+  "root_is_only_dispatch_and_ref_authority": true,
+  "upstream": {
+    "hepta_repository": "TrillionniumFoundation/Hepta",
+    "hepta_commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+    "closure": {
+      "files": 339,
+      "python_files": 337,
+      "resource_files": 2,
+      "total_bytes": 5242035,
+      "manifest_bytes": 76439,
+      "manifest_sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7"
+    },
+    "public_actual_commit": "2db26d8849500354ef1a5cd8de0de6eff4b9e446",
+    "private_complete_custody_published": true
+  },
+  "inputs": {
+    "saved_query_capsule": {
+      "bytes": 150421,
+      "sha256": "8b90c36f6200f88d00eb75a3153436a6006b9a59537da506e119a5ea87d66095"
+    },
+    "elf": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    },
+    "body": {
+      "bytes": 6272,
+      "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+    },
+    "generation": "2",
+    "generation_lo_u32": 2,
+    "generation_hi_u32": 0,
+    "query_bytes": 512,
+    "entry": "q16_cell_index_bounded_v2",
+    "abi": "hepta.hia.agent.borrowed-byte-snapshots.v1",
+    "signature": {
+      "params": [
+        "readbuf",
+        "readbuf",
+        "u32",
+        "u32"
+      ],
+      "returns": [
+        "u32"
+      ],
+      "max_buffer_bytes": 33312
+    },
+    "order": [
+      {
+        "role": "teacher_saved",
+        "count": 12
+      },
+      {
+        "role": "protection_saved",
+        "count": 64
+      },
+      {
+        "role": "recursive_saved",
+        "count": 12
+      }
+    ],
+    "expected_results_parent_only": true,
+    "helper_receives_future_queries": false,
+    "raw_queries_loaded_without_new_F32_decode_or_quantization": true,
+    "native_internal_Q16_decoding_and_quantization_are_executed": true,
+    "native_internal_Q16_operation_count_measured": false
+  },
+  "design": {
+    "child_count_max": 1,
+    "native_calls_max": 88,
+    "warmup": 0,
+    "repetitions": 1,
+    "new_VM_calls": 0,
+    "new_builds": 0,
+    "new_model_calls": 0,
+    "adoption": false,
+    "automatic_retries": 0,
+    "outstanding_requests_max": 1,
+    "elf_mapping": "One fixed _sealed_native_functions context, held until finish or failure; no callable escapes it.",
+    "source_changes": "New external entry/owner only. The original 339-file Hepta package and existing Runtime provider/wire are not modified.",
+    "selector_environment": "All HEPTA_HIA_* environment variables absent, same fixed source origin and closure checks.",
+    "helper_input": "Bootstrap binds fixed ELF/body/entry/generation/closure and session. Each query arrives in one subsequent frame.",
+    "buffers": "Parent creates fresh per-request query and body backing files; child closes all per-request views/mmaps before reply. Fixed body bytes copied for each request; only ELF mapping is persistent.",
+    "body_or_query_change": "Retain original altered bytes then poison. Never reset and continue.",
+    "native_result": "Retain complete uint64 as 16 lowercase hex digits; require high 32-bit ABI status zero before interpreting complete Core u32.",
+    "route_map": {
+      "0..12": "miss or exact cell index",
+      "0x80000000": "query-domain rejection maps to parent only after exact query extent is established",
+      "other": "failure; no continuation"
+    },
+    "no_implicit_current_Runtime_integration": true
+  },
+  "framing": {
+    "length_prefix": "u32 little-endian bytes followed by exactly that many UTF-8 JSON bytes",
+    "canonical": "sorted keys, compact separators, no duplicate keys or unknown fields; exact integer types reject bool; no NaN or Infinity",
+    "numeric_wire": "full native u64 fixed 16 lower-case hex; nanoseconds canonical decimal strings; generation canonical decimal string plus separately checked u32 halves",
+    "caps_bytes": {
+      "bootstrap": 65536,
+      "request": 4096,
+      "reply": 8192,
+      "final": 16384
+    },
+    "records": [
+      "bootstrap",
+      "ready",
+      "query",
+      "reply",
+      "finish",
+      "final"
+    ],
+    "ordinal_rule": "strict contiguous 1..88; no duplicate, skip, out-of-order, speculative pipeline, or queued next query before complete previous reply validation",
+    "read_rule": "bounded exact reads with shared deadline; EOF before expected frame or trailing bytes reject",
+    "peer_death": "Any ambiguous partial send/receive poisons session. Pending remains unreplayed."
+  },
+  "ledger": {
+    "create_only": true,
+    "bind_fields": [
+      "namespace",
+      "source_freeze",
+      "closure",
+      "runtime",
+      "ELF",
+      "body",
+      "generation",
+      "entry",
+      "ABI",
+      "input_capsule",
+      "sequence"
+    ],
+    "session_intent": "Durable before helper creation.",
+    "pending": "Durable before each query frame is written; no automatic resend even if reply absent.",
+    "reply": "Full frame bytes and parsed checked projection stored before permitting next frame; status reply_observed; helper_terminal=false.",
+    "final": "Only after wait4, owned tree empty, full stdout/stderr within caps, every snapshot postexit comparison and source/input/runtime checks.",
+    "all_88_success": "accepted only when every ordinal has one valid call result, final frame counts match, and final custody gate passes.",
+    "known_failure": "Mark failed and retain all observed bytes; prior ACK records do not become accepted queries.",
+    "unknown": "If no authoritative termination proof, terminal_unknown=true, no new child, no new query, no automatic cleanup-success inference.",
+    "recovery": "Read original identity and files only. Missing final or any failed/UNKNOWN record forbids resume/restart of this generation.",
+    "late": "A late authoritative terminal is known failure, not budget success."
+  },
+  "readiness_to_send_next": [
+    "full reply frame retained",
+    "ordinal and all input/session/generation identities match",
+    "full u64 ABI/core result admissible",
+    "both readbuf bytes checked while helper alive",
+    "per-query deadline and global main deadline unexpired",
+    "no known cleanup/retention or source identity failure"
+  ],
+  "final_acceptance": [
+    "helper exit0 and original wait4 identity retained",
+    "all owned processes absent",
+    "88 attempted/returned replies and exactly88 native call receipts",
+    "no warmup/repetition/retry/extra native calls",
+    "all176 backing files re-read after child exit and equal their fixed inputs",
+    "full bounded stdout/stderr and all partial records retained",
+    "sealed context closed on normal path; no claim Python finally ran after SIGKILL",
+    "source/closure/runtime/inputs before-after match",
+    "all88 complete expected u32 compared only in parent",
+    "all deadlines and actual resource caps satisfied"
+  ],
+  "proposed_limits": {
+    "limits_are_new_proposal_not_execution_authorization": true,
+    "runtime": {
+      "implementation": "CPython",
+      "version": "3.14.4",
+      "platform": "linux",
+      "machine": "x86_64",
+      "pointer_bytes": 8,
+      "little_endian": true,
+      "executable_bytes": 7477160,
+      "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "cpu_affinity_count": 1,
+    "nice_at_least": 15,
+    "owner": {
+      "address_space_bytes": 536870912,
+      "cpu_soft_seconds": 15,
+      "cpu_hard_seconds": 20,
+      "file_size_bytes": 8388608,
+      "core_bytes": 0
+    },
+    "helper": {
+      "address_space_bytes": 268435456,
+      "cpu_soft_seconds": 25,
+      "cpu_hard_seconds": 25,
+      "file_size_bytes": 8388608,
+      "core_bytes": 0,
+      "pdeathsig": "SIGKILL"
+    },
+    "bootstrap_wall_seconds": 5,
+    "per_query_wall_seconds": 1,
+    "main_wall_seconds": 115,
+    "cleanup_wall_seconds": 5,
+    "outer_wall_seconds": 120,
+    "stdout_bytes": 2097152,
+    "stderr_bytes": 65536,
+    "total_output_bytes": 16777216,
+    "files_max": 512,
+    "output_overflow": "Stop, retain bounded original prefix plus overflow facts; do not claim full raw after overflow.",
+    "no_network_or_new_downloads": true
+  },
+  "cost_fields": {
+    "owner_self_cpu": "measured process CPU before and after, clearly scoped",
+    "owner_wall": "whole observed lifetime including startup, IPC, validation, waits and cleanup",
+    "helper_wait4": "one actual user/system/maxrss/exit observation for entire helper lifetime",
+    "per_query": "parent send-to-complete-reply wall and record/validation wall; no inferred independent per-query CPU/RSS",
+    "child_ctypes": "separately reported function-enclosure wall only",
+    "idle_wait": "part of persistent process lifetime; list separately when observable",
+    "counted_io": [
+      "source hashing",
+      "ELF/body copies",
+      "query/body snapshot bytes",
+      "all frame bytes",
+      "ledger/fsync",
+      "stdout/stderr",
+      "final snapshot checks"
+    ],
+    "disallowed": [
+      "adding overlapping ancestor/child resource totals",
+      "claiming CPU from Date.now/wall",
+      "dividing aggregate CPU by88 as independent observations",
+      "LLM training or end-to-end speedup",
+      "multi-operator network efficiency"
+    ]
+  },
+  "Runtime_followup": {
+    "current_accept_result_incompatible_with_live_helper": true,
+    "reason": "Old per-query success requires confirmed helper terminal and postexit snapshots.",
+    "candidate_changes": [
+      "new NativeSequentialRouter session ledger",
+      "new wire response/final schema",
+      "generation-wide delayed external commit while single lease is held"
+    ],
+    "existing_full_head_and_restore76_unchanged": true,
+    "cannot_claim_current_probe_completed_before_helper_terminal_under_old_schema": true,
+    "actual_recursive_queries": "derived only after previous actual head result and next body; cannot be prebatched",
+    "integration_implemented": false,
+    "model_test_authorized": false
+  },
+  "state": {
+    "native_execution": 0,
+    "model_execution": 0,
+    "H_calls": 0,
+    "ref_updates": 0,
+    "new_helper_implementation": false,
+    "new_controls_execution": 0
+  }
+}

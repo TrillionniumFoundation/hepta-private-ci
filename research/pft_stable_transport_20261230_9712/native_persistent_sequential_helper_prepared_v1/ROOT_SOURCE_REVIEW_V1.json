@@ -1,0 +1,59 @@
+{
+  "schema": "pft.native-sequential-root-source-review.v1",
+  "status": "SOURCE_REVIEWED_NOT_EXECUTED",
+  "source_freeze": {
+    "bytes": 1417,
+    "sha256": "ff9129fb7c21e0998ec7510a2146525c345166a73ff8c9e6c3960334f044e7f1",
+    "git_blob": "d0cfc1478d69e8d7f794d522fdd31d0379b0afff"
+  },
+  "root_full_source_reads": [
+    "source/sequential_wire.py",
+    "source/sequential_helper.py",
+    "source/sequential_owner.py",
+    "source/bench_contract.py",
+    "source/owned_children.py",
+    "source/check_protocol_literals.py"
+  ],
+  "root_full_document_reads": [
+    "PROTOCOL_V1.json",
+    "RUNTIME_PROFILE_V1.json",
+    "SOURCE_PROVENANCE_V1.json",
+    "SOURCE_FREEZE_V1.json"
+  ],
+  "owner_draft_change": {
+    "before_blob": "6b00a7281ba989e4600b745b12b0746d89b27d97",
+    "before_bytes": 30547,
+    "after_blob": "62e425f388068f2d1ccef469bcba26cfdb4683e2",
+    "after_bytes": 30946,
+    "only_changed_region_before_lines": [
+      293,
+      305
+    ],
+    "result": "First alarm at main deadline raises into cleanup; second 5-second alarm exits124. All other source bytes unchanged.",
+    "old_draft_executed": false
+  },
+  "reviewed_acceptance": [
+    "One helper and one outstanding request",
+    "Complete raw stdout/stderr and intended stdin retained",
+    "Reply remains provisional while helper is alive",
+    "Full uint64 checked before low32 matching",
+    "Distinct per-query full readbuf snapshots checked live and postexit",
+    "Only authoritative wait4 and known empty owned tree permit final acceptance",
+    "Source/input/runtime checked before and after",
+    "Owner exit0 and external complete retention remain required"
+  ],
+  "not_established": [
+    "Live protocol controls",
+    "Native sequential88 actual",
+    "Real Runtime generation lease/adoption",
+    "Crash/IPC fault-injection qualification",
+    "Model training or end-to-end inference speedup",
+    "All339 modules semantically re-reviewed"
+  ],
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "new_VM_calls": 0,
+  "new_helper_processes": 0,
+  "prior_single88_batch88_sources_and_results_unchanged": true,
+  "library_status": "New prepared source resides in authorized project Git workflow; Library copy pending local executor recovery."
+}
