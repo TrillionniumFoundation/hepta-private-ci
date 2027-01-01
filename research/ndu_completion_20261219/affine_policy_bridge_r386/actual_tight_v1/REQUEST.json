@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import json, os, resource, runpy, sys\nfrom pathlib import Path\nresource.setrlimit(resource.RLIMIT_CPU, (120, 125))\nresource.setrlimit(resource.RLIMIT_AS, (2147483648, 2147483648))\nresource.setrlimit(resource.RLIMIT_FSIZE, (33554432, 33554432))\nresource.setrlimit(resource.RLIMIT_CORE, (0, 0))\nos.sched_setaffinity(0, {min(os.sched_getaffinity(0))})\nos.nice(15)\nroot, dest = Path(sys.argv[1]), Path(sys.argv[2])\nwith (dest/'ENVIRONMENT.json').open('x') as f:\n    json.dump({'python':sys.version,'executable':sys.executable,'pid':os.getpid(),\n      'affinity':sorted(os.sched_getaffinity(0)),'nice':os.getpriority(os.PRIO_PROCESS,0),\n      'limits':{k:list(resource.getrlimit(getattr(resource,k))) for k in\n       ('RLIMIT_CPU','RLIMIT_AS','RLIMIT_FSIZE','RLIMIT_CORE')}},f,sort_keys=True)\n    f.write('\\n')\nsys.path.insert(0, str(root))\nsys.argv = [str(root/'qualify_affine_tight_gain.py'), str(dest/'RESULT.json')]\nrunpy.run_path(sys.argv[0], run_name='__main__')\n",
+    "/workspace/scratch/282018167c22/r386_policy_bridge",
+    "/workspace/scratch/282018167c22/r386_policy_bridge/actual_tight_v1"
+  ],
+  "freeze": {
+    "bytes": 1474,
+    "sha256": "66de37a2c4b979407aa4992c66252609b7a46c3cfa3e87a674cb365c1cff08c4"
+  },
+  "runner": {
+    "bytes": 3461,
+    "sha256": "f5910c9b12b7a5c202f8852f0664bce868f00b4bb210f433326cdca3e76ff1ae"
+  },
+  "source_before": {
+    "affine_portfolio_improvement.py": {
+      "bytes": 10350,
+      "sha256": "c98b1ebf283236ec963d93eee5fe2c77a24d553f633eec8fce6a8b9cc4b75bd0"
+    },
+    "affine_portfolio_tight_gain.py": {
+      "bytes": 2791,
+      "sha256": "39487bc65bcfc162a3e9ce1ee1738a2690b526750c76b7abe742b129f6eb728a"
+    },
+    "qualify_affine_improvement.py": {
+      "bytes": 12928,
+      "sha256": "4740f688394ec4a717646fa6ab717b1c74c82e49306bceb7ef17699152bba6c5"
+    },
+    "qualify_affine_tight_gain.py": {
+      "bytes": 3666,
+      "sha256": "e1c298557405b66510e4483717842543c88a6c2273f77501f94cf7f8548be0cc"
+    }
+  },
+  "timeout_seconds": 150
+}
