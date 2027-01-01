@@ -1,0 +1,93 @@
+{
+  "schema": "ndu.exec_drain_normal_gate_plan.v2",
+  "status": "UNRUN",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_base_commit": "c7310da2c6aa027914352067b9e79a2715bfa014",
+  "candidate_paths": [
+    "codex-rs/core/src/exec.rs",
+    "codex-rs/core/src/exec_tests.rs"
+  ],
+  "working_directory": "<independent full checkout>/codex-rs",
+  "steps": [
+    {
+      "ordinal": 1,
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-core"
+      ],
+      "requires": "full source/lock/contracts + exact before/after guards",
+      "status": "UNRUN"
+    },
+    {
+      "ordinal": 2,
+      "argv": [
+        "just",
+        "test"
+      ],
+      "requires": "step 1 success with complete original streams and result",
+      "status": "UNRUN"
+    },
+    {
+      "ordinal": 3,
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-core"
+      ],
+      "requires": "step 2 success with complete original streams and result",
+      "status": "UNRUN"
+    },
+    {
+      "ordinal": 4,
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "requires": "step 3 retained result; any failure diagnosed before claiming readiness",
+      "status": "UNRUN"
+    }
+  ],
+  "no_post_fix_or_fmt_test_rerun": true,
+  "no_cargo_test": true,
+  "no_new_filter_or_skip": true,
+  "no_all_features_expansion": true,
+  "no_lock_change": true,
+  "normal_runner": {
+    "source": "scripts/run-nextest.py",
+    "command_prefix": [
+      "cargo",
+      "nextest",
+      "run",
+      "--no-fail-fast"
+    ],
+    "profile": "local",
+    "inherited_default_retries": 1,
+    "inherited_default_slow_timeout": {
+      "period": "30s",
+      "terminate_after": 2
+    },
+    "existing_overrides": "codex-rs/.config/nextest.toml unchanged"
+  },
+  "toolchain": "1.96.0 with original clippy/rustfmt/rust-src",
+  "environment": "No sandbox environment changes or bypass; runner toolchain/helper requirements remain original. Root freezes actual full dependency closure, independent directory/target, current resource and wall limits before execution.",
+  "authorization": "Root has existing full-suite authorization and owns actual H/normal gates/ordinary refs. This packet contains no dispatched H request. Do not mix frozen 448/c43 candidate trees or inherit their results.",
+  "evidence_required": [
+    "complete real start/terminal/streams and EOF if run through H",
+    "source+lock+contracts before/after tests",
+    "all normal outcomes including preexisting skips/failures",
+    "complete FIX/FMT diff and final source identity",
+    "no PASS claim until actual corresponding normal result"
+  ],
+  "candidate_version": 2,
+  "regression_scope": [
+    "existing FullBuffer descendant-held-pipe test now checks hello prefix",
+    "read_output actual slow consumer preserves consumed capped prefix on token cancellation",
+    "public ShellTool actual child keeps stdout+stderr prefixes after drain guard",
+    "Unix consume_output Future drop with both pipe reads pending",
+    "Linux consume_output Future drop with both full-queue live sends pending"
+  ],
+  "predecessor_source_only_no_actual": true
+}

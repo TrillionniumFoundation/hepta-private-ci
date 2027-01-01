@@ -1,0 +1,72 @@
+{
+  "schema": "ndu.exec_drain_apply_guards.v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "c7310da2c6aa027914352067b9e79a2715bfa014",
+  "base_tree": "e7aad8fbb3f8ce78ef02508eca94650f97255139",
+  "targets": [
+    {
+      "path": "codex-rs/core/src/exec.rs",
+      "before": {
+        "path": "codex-rs/core/src/exec.rs",
+        "blob": "2ca51b79dbf45b3b5113da4a23dae43dd5a5a19e",
+        "bytes": 41656,
+        "sha256": "2f9a8b902dc21676f61a2fc4111f6ae0b3dce75c19756c69f1621e43628a1793"
+      },
+      "after": {
+        "path": "codex-rs/core/src/exec.rs",
+        "bytes": 42412,
+        "sha256": "8bf262475302f8820f2529d543b4c84698bf61bebf82deb21dedf2a49993d5f7"
+      },
+      "v1_after": {
+        "path": "codex-rs/core/src/exec.rs",
+        "bytes": 42191,
+        "sha256": "d7608c426cbdd4e286dce3b6e25ab6f6c73c0720baa78294643ede992e5a2942"
+      }
+    },
+    {
+      "path": "codex-rs/core/src/exec_tests.rs",
+      "before": {
+        "path": "codex-rs/core/src/exec_tests.rs",
+        "blob": "03ce6466a7a0707a4097b73967016f5fd189f446",
+        "bytes": 48687,
+        "sha256": "9b3d3d3c6a835d4701fd9c2f0e5a4669ddc45d6f3db352da0b3aabca9f865520"
+      },
+      "after": {
+        "path": "codex-rs/core/src/exec_tests.rs",
+        "bytes": 57903,
+        "sha256": "e30e424af5ec27d073ea6c406342725ca59262e377aba3ac8e8fc4c48618b166"
+      },
+      "v1_after": {
+        "path": "codex-rs/core/src/exec_tests.rs",
+        "bytes": 53275,
+        "sha256": "96e6af33b9c41dfe96d14cdd5649c08f42d18109439861607085fff7ce9782bf"
+      }
+    }
+  ],
+  "root_rules": {
+    "path": "AGENTS.md",
+    "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "bytes": 22519,
+    "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+  },
+  "existing_only": true,
+  "no_new_paths": true,
+  "apply_policy": "Require both complete before bytes or verified identical OID+content; apply COMPLETE.patch and verify complete after bytes. A moving branch must be checked again. Reject mixed/partial before state. No ordinary ref written by this packet.",
+  "lock": {
+    "path": "codex-rs/Cargo.lock",
+    "blob": "a85fff734f48c1661b2ebb6c98e167c55f8756ac",
+    "bytes": 419881,
+    "sha256": "70491b899f28f76e53dc901c1263e1a028d5e2decebae9268ce5ff0650d67a23"
+  },
+  "no_lock_or_features_change": true,
+  "predecessor_packet": {
+    "blob": "27d3bda96472b4143b23fa6c9cf8f0e85d452fac",
+    "bytes": 491459,
+    "sha256": "1a78e53050004f417534031472e529f7ff9b8e23532fb9ef1c6ada77b1fb1184",
+    "members": 34,
+    "freeze_members": 33,
+    "whole_exact": true,
+    "all_member_pins": true,
+    "rust_execution": 0
+  }
+}
