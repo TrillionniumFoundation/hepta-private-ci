@@ -1,0 +1,291 @@
+{
+  "schema": "pft.native-persistent-sequential-prepared.v2",
+  "status": "SOURCE_ONLY",
+  "authorized": false,
+  "namespace": "pft971240-native-persistent-saved88-runtime314-v2",
+  "authority": "Root alone authorizes the new execution and updates refs. Prepared code or a Git blob is not execution admission.",
+  "inputs": {
+    "capsule": {
+      "bytes": 150421,
+      "sha256": "8b90c36f6200f88d00eb75a3153436a6006b9a59537da506e119a5ea87d66095"
+    },
+    "elf": {
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2"
+    },
+    "body": {
+      "bytes": 6272,
+      "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac"
+    },
+    "closure": {
+      "bytes": 76439,
+      "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7"
+    }
+  },
+  "entry": "q16_cell_index_bounded_v2",
+  "abi": "hepta.hia.agent.borrowed-byte-snapshots.v1",
+  "signature": {
+    "params": [
+      "readbuf",
+      "readbuf",
+      "u32",
+      "u32"
+    ],
+    "returns": [
+      "u32"
+    ],
+    "max_buffer_bytes": 33312
+  },
+  "generation": {
+    "decimal": "2",
+    "low_u32": 2,
+    "high_u32": 0,
+    "scope": "One standalone session; no real Runtime generation lease/adoption is implemented."
+  },
+  "counts": {
+    "helper_children_max": 1,
+    "native_calls_max": 88,
+    "warmup": 0,
+    "repetitions": 1,
+    "VM": 0,
+    "builds": 0,
+    "model": 0,
+    "adoption": 0,
+    "retries": 0,
+    "outstanding_queries_max": 1,
+    "teacher_saved": 12,
+    "protection_saved": 64,
+    "recursive_saved": 12,
+    "postexit_snapshots": 176
+  },
+  "code_entry": "source/sequential_owner.py",
+  "helper_entry": "source/sequential_helper.py",
+  "upstream_rule": "A separately supplied original prepared directory contains inputs/ and vendor/Hepta/hepta/. It is read and rehashed; no original file is written. No network recovery/install or source mutation is performed by this package.",
+  "runtime_profile": "linux-x86_64-cpython3144-gil-native-route-only-v1",
+  "limits": {
+    "owner_as": 536870912,
+    "owner_cpu_soft": 15,
+    "owner_cpu_hard": 25,
+    "helper_as": 268435456,
+    "helper_cpu": 25,
+    "file_bytes": 8388608,
+    "bootstrap_seconds": 5,
+    "query_seconds": 1,
+    "finish_seconds": 5,
+    "main_seconds": 115,
+    "cleanup_seconds": 5,
+    "outer_seconds": 120,
+    "stdout_bytes": 2097152,
+    "stderr_bytes": 65536,
+    "output_bytes": 16777216,
+    "files": 512,
+    "owner_receipt_bytes": 1048576
+  },
+  "resource_correction": {
+    "old_design_owner_hard_cpu": 20,
+    "new_owner_hard_cpu": 25,
+    "reason": "An unprivileged child cannot raise inherited hard20 to25. Parent soft15 remains; combined hard CPU ceiling is at most25+25 seconds, not a measured cost.",
+    "old_sources_or_actual_limits_changed": false
+  },
+  "order": [
+    "create-only INTENT and source/runtime/admission checks",
+    "subreaper/pidfd ownership gate",
+    "one Popen with -I -B -S, no preexec or detached child",
+    "durable bootstrap intention under the global deadline, then at most5s pipe/READY window; retain READY before queries",
+    "for each ordinal1..88: durable snapshots+pending+intended frame under the global deadline",
+    "start at most1s transport window immediately before send_prepared; capture complete reply bytes and canonical decode; check return deadline",
+    "sync stdout, retain decoded reply, validate u64/readbuf/stat and global deadline before the next query",
+    "durable finish intention under the global deadline; at most5s finish send/close-stdin/final decode+validation/wait4/both-EOF window",
+    "only after known terminal, sync stdout and write final helper record under the global deadline",
+    "owned-tree cleanup and complete raw capture",
+    "postexit full read/hash/stat comparison of all176 snapshots and source/input/runtime rehash",
+    "complete output inventory and one serialized OWNER_RESULT; exit0 required"
+  ],
+  "framing": {
+    "encoding": "u32LE length + exact canonical ASCII JSON (UTF-8 subset), sorted keys, compact separators; duplicate/unknown fields, floats, negative numeric wire ints, booleans in integer fields reject",
+    "caps": {
+      "bootstrap": 65536,
+      "ready": 8192,
+      "query": 4096,
+      "reply": 8192,
+      "finish": 4096,
+      "final": 16384
+    },
+    "numeric": "Full native uint64 retained as16 lowercase hex; high32 validated before Core u32. Durations are canonical decimal strings. Generation is decimal string plus separately exact-u32 halves.",
+    "records": [
+      "bootstrap",
+      "ready",
+      "query",
+      "reply",
+      "finish",
+      "final"
+    ],
+    "original_bytes": "All intended stdin and returned stdout/stderr are preserved in helper.*.raw. Intended stdin is fsynced before opening its local transport window. Stdout is appended before interpretation and fsynced in the retention phase before the next query. Each decoded frame keeps offset/length/SHA and observation/decode/return timestamps. Complete parsed reply JSON is retained before semantic validation. Partial or late frames stay in raw/prefix observations and cannot be accepted.",
+    "partial_writes": "An ordinary partial OS write can complete the same one frame. Full pipe transmission is counted even if the post-write deadline then rejects; a distinct in-time count remains false. No resend after error, timeout, EOF, ambiguity or a late observation."
+  },
+  "readbuf": {
+    "query_bytes": 512,
+    "body_bytes": 6272,
+    "total_snapshot_bytes": 596992,
+    "semantics": "Each query uses new query/body files. Helper validates complete initial bytes, distinct inodes and exact size, opens two MAP_SHARED views, performs exactly one native call, compares full bytes/stat and closes both mappings before ACK. No reset or reused body mapping.",
+    "parent_checks": "Both full files are read and compared while helper lives; all176 are re-read after final wait4. Any mutation poisons the session and original altered file bytes remain in output."
+  },
+  "lifetime": {
+    "ELF": "Original sealed memfd+loaded-symbol identity context is entered once. It spans all88 requests; no callable escapes.",
+    "ACK": "Only reply_observed. helper_terminal is false even in the final helper frame. Parent can accept none until its own final process/custody gate.",
+    "failure": "Prior ACK records stay provisional on trap, timeout, malformed frame, source drift, file mutation, missing final, nonzero exit, unknown terminal, inventory failure or cap violation.",
+    "recovery": "Read original pending identity only. Reusing an existing output path is rejected. No generation resume, resend, helper restart, or automatic rerun.",
+    "hard_wall": "First SIGALRM at115s raises into cleanup. Its next5s tick uses exit124 if still alive; PDEATHSIG kills the direct helper. Such hard death can leave partial custody and no final receipt; it cannot be accepted."
+  },
+  "acceptance": [
+    "Root admission pin and exact runtime/source/input checks",
+    "exactly88 current saved full-u32 matches, never truncated high32",
+    "all88 unchanged live readbuf checks",
+    "normal helper final counts and summed ctypes enclosure",
+    "actual wait4 exit0 and empty owned process tree",
+    "all176 exact postexit bytes+inode/stat checks",
+    "source/runtime/input after identities unchanged",
+    "full bounded stdout/stderr EOF, stderr empty on success",
+    "complete inventory and final receipt within16MiB/512files",
+    "owner exit0 and external full-byte retention"
+  ],
+  "failures": {
+    "bounded_prefix": "On a stream cap violation only the retained prefix plus observed overflow size/hash can be claimed. File/process/storage failures need not produce a complete receipt.",
+    "no_handle": "Any attempted Popen without a returned handle remains terminal_unknown, even if a later scan sees no children.",
+    "late": "A late authoritative terminal is a known failure, not budget success.",
+    "inventory": "Partial inventories stay incomplete; last receipt is excluded from its inventory snapshot and counted explicitly in final total.",
+    "receipt": "Normal OWNER_RESULT and stdout use exactly one serialized byte string. Their io/cost counters stop before that final write/fsync/stdout; external terminal evidence must cover those final operations.",
+    "observations": "last_send/last_receive and per-query phase timestamps retain observed prefixes. last_receive is cleared at each new send, preventing a READY/prior reply from being attributed to a failed new query. replies_observed counts complete receive returns to the caller; late decoded raw is separately retained in observations."
+  },
+  "costs": {
+    "owner": "self process CPU/wall at final snapshot; not child CPU",
+    "helper": "one real whole-lifetime wait4 user/system/RSS record; idle IPC time is included in lifetime but not CPU",
+    "per_query": "durable_preparation_wall_ns, transport_phase_wall_ns and post_reply_retention_wall_ns partition a completed query enclosure; send_to_reply_wall_ns is an inner observation and must not be added again. Native ctypes wall is another inner observation. Independent per-query CPU/RSS remain null.",
+    "counted_IO": "fixed source/ELF/body/capsule reads, every copied snapshot, frame bytes, filesystem records, fsync, postexit reads and inventory",
+    "no_speed_claim": "Different custody costs and fixed order preclude an automatic speedup claim. This is saved-route evidence, not model training, end-to-end inference, or multi-operator/network evidence.",
+    "static_capacity": {
+      "unchanged_output_bytes": 16777216,
+      "success_regular_files": 361,
+      "sum_of_fixed_success_file_caps_bytes": 6806528,
+      "scope": "This sum includes raw stream caps,176 fixed snapshots,88 pending and88 reply caps, INTENT/SESSION/READY/admission/final/owner caps. A returned failure-prefix or process/storage failure is not guaranteed to have a complete receipt. No new success output files are introduced.",
+      "no_measured_speedup": true
+    }
+  },
+  "controls": {
+    "historical_wire_control": {
+      "file": "source/check_protocol_literals.py",
+      "unchanged_original_bytes": true,
+      "requests": 16,
+      "positive": 4,
+      "negative": 12,
+      "historical_completed_once": true,
+      "rerun_in_this_revision": false,
+      "current_revision_execution": false
+    },
+    "timing_control": {
+      "file": "source/check_timing_literals.py",
+      "status": "SOURCE_ONLY",
+      "groups": 14,
+      "positive_returns": 3,
+      "expected_refusals": 11,
+      "expected_method_entries": 21,
+      "expected_explicit_assert_case_calls": 40,
+      "live_OS_pipe_wait_or_sleep_calls": 0,
+      "helper_native_model_calls": 0,
+      "source_closure_imports": 0,
+      "actual_saved_cases_loaded": 0,
+      "scope": "Literal in-memory clock/sink/pipe facades invoke the actual new PipeOwner methods. The first case reproduces the old timer ordering with an explicitly imposed1.25s synthetic persistence cost; it is not a timing measurement or proof that the actual filesystem took that duration.",
+      "cases": [
+        "01 old timer before durable preparation produces SEND_DEADLINE with no pipe write",
+        "02 new local timer after preparation succeeds and retains both phase costs; stale receive observation clears",
+        "03 preparation rejected at global start deadline",
+        "04 intention retained but preparation rejected after sync hits global deadline",
+        "05 physically complete pipe write at deadline is rejected and not counted in-time",
+        "06 stale already-buffered frame rejects before decode",
+        "07 canonical decode ending at deadline rejects with raw retained",
+        "08 return metadata reaching deadline rejects even after decode/consume",
+        "09 late OS-read observation rejects after raw append",
+        "10 partial frame at EOF rejects",
+        "11 slow stdout durability outside transport but inside global budget is recorded",
+        "12 stdout durability crossing global budget rejects",
+        "13 final wait4+EOF observed before record durability",
+        "14 terminal at exact deadline rejects"
+      ],
+      "limits": {
+        "cpu_soft": 3,
+        "cpu_hard": 5,
+        "wall": 5,
+        "address_space_bytes": 134217728,
+        "file_bytes": 65536,
+        "stdout_bytes": 65536
+      },
+      "output": "All14 rows plus partial rows on failure retain method return/error outcomes, clocks, sync counts, write/read counts and complete literal raw hex. Inputs/deadlines are fixed by the frozen control source. Result file and stdout use one frozen encoding.",
+      "not_automatically_run_by_owner": true
+    },
+    "neither_control_proves_live_native_success": true
+  },
+  "runtime_integration": {
+    "implemented": false,
+    "reason": "Existing per-probe Runtime terminal acceptance is incompatible with a live helper. A future explicit held lease/session delayed-commit schema is required.",
+    "recursive": "Fresh hidden depends on prior actual head output; these saved queries do not justify batching future recursive requests.",
+    "unchanged": [
+      "original339 Hepta files",
+      "sealed ELF and body",
+      "old Runtime provider/wire",
+      "old single88/batch88 actual",
+      "all old UNKNOWN records"
+    ]
+  },
+  "prepared_work": {
+    "new_native": 0,
+    "new_model": 0,
+    "new_VM": 0,
+    "new_H": 0,
+    "timing_controls_run": 0,
+    "old_wire_controls_rerun": 0,
+    "ref_updates": 0,
+    "prepared_source_import_or_compile": 0
+  },
+  "version_boundary": {
+    "original_public_commit": "475325d1faca261b76cacfa3755665aed899538c",
+    "original_source_freeze": {
+      "bytes": 1417,
+      "sha256": "ff9129fb7c21e0998ec7510a2146525c345166a73ff8c9e6c3960334f044e7f1"
+    },
+    "original_owner": {
+      "bytes": 30946,
+      "sha256": "07d70e010a14968c61f9bd20715b335c891e7024e4a3f479e44c0e8d6e85734f"
+    },
+    "original_failure_owner_result": {
+      "bytes": 8175,
+      "sha256": "92327374ab7d06d85ddb54a137e07abcd6bb8be1db0f27dd81b5938e17efff73"
+    },
+    "original_failure": "Known failed exit1. READY retained; query001 SEND_DEADLINE; 0 fully sent query frames, 0 replies and 0 accepted queries. Original native_invocation_unknown=true is preserved.",
+    "observed_cause_limit": "Source and failure prefix establish that the old local one-second clock included snapshot/pending/intended-frame persistence. No per-operation clock was saved; this does not prove one particular fsync caused the elapsed delay.",
+    "new_execution": false,
+    "old_source_or_failure_overwritten": false,
+    "timing_contract_changed": true,
+    "numerical_or_native_algorithm_changed": false,
+    "budget_numbers_unchanged": true
+  },
+  "timing": {
+    "clock": "time.monotonic/monotonic_ns on the actual parent; frame observation times are userspace observations, not kernel arrival timestamps.",
+    "global": "The original115s main interval includes all subsequent setup, source/runtime/input checks, durable preparation, pipe transport, raw append/hash, canonical decode, all fsync/file records, semantic validation, final wait4, after checks and inventory. The original5s cleanup boundary and120s outer cap remain.",
+    "main_clock_scope": "The main clock starts inside owner.main after argument parsing. Startup imports are outside that main timestamp; external H/whole-process evidence is separate and must retain their cost.",
+    "query_start": "transport_started_monotonic_ns is taken after complete snapshots, pending record and intended stdin frame durability, immediately before send_prepared. The deadline is min(global_deadline,start+1s). No encoding or fsync occurs in send_prepared.",
+    "query_window_includes": "Frame identity hash, selector work, all attempted pipe writes/reads and userspace raw stdout/stderr append/hash, complete-frame detection, canonical JSON decode, and caller return observation. Raw capture writes can still delay the window and cause rejection.",
+    "query_window_excludes": "Snapshot/pending/intended-frame fsync and post-reply stdout fsync, reply-file persistence and u64/readbuf/stat verification; every excluded operation remains in the global115s budget and completes before another query.",
+    "receive_gates": [
+      "entry/loop before consuming an already-buffered frame",
+      "after canonical decode",
+      "at receive return timestamp",
+      "immediately after receive returns to the query caller",
+      "pump checks after late OS-read/capture/terminal observation"
+    ],
+    "no_fsync_in_receive": true,
+    "finish": "The finish5s window includes final decode/semantic checks and authoritative wait4 plus both EOFs. HELPER_FINAL and stdout fsync are performed after terminal observation, under the global deadline. A late terminal fails even if eventually known.",
+    "accounting": "Per query records preparation, transport and post-reply retention phase wall times and their sum. Complete pipe bytes and in-time frame completion are separate facts. Per-query CPU/RSS remain null.",
+    "global_failure": "A preparation or retention overrun fails even if the communication window passed. The original first115s SIGALRM and second5s hard-exit behavior are unchanged.",
+    "no_retry": true
+  }
+}

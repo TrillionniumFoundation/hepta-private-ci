@@ -1,0 +1,322 @@
+--- v1/source/sequential_owner.py
++++ v2/source/sequential_owner.py
+@@ -46,6 +46,8 @@
+         self.stdin_closed = False
+         self.capture_errors = []
+         self.read_counts = {'stdout': 0, 'stderr': 0}
++        self.last_send = None
++        self.last_receive = None
+         try:
+             for name, cap in (('stdin', 1 << 20), ('stdout', wire.LIMITS['stdout_bytes']),
+                               ('stderr', wire.LIMITS['stderr_bytes'])):
+@@ -110,19 +112,37 @@
+         self.observe_terminal()
+         need(time.monotonic() < deadline, 'PIPE_DEADLINE_AFTER_OBSERVATION')
+ 
+-    def send(self, value, kind, deadline):
++    def prepare_frame(self, value, kind, global_deadline):
++        """Persist the complete intention before starting a local pipe window."""
++        need(time.monotonic() < global_deadline, 'PREPARE_FRAME_DEADLINE')
+         need(not self.stdin_closed and not self.record.get('primary_terminal_received'),
+              'SEND_AFTER_TERMINAL')
+         raw = wire.encode_frame(value, kind)
+         sink = self.sinks['stdin']
+         sink.append(raw)
+-        sink.sync()  # Full intended frame is durable before the first pipe byte.
++        sink.sync()
++        self.io['stdin_frames_prepared'] = self.io.get('stdin_frames_prepared', 0) + 1
++        need(time.monotonic() < global_deadline, 'PREPARE_FRAME_DEADLINE_AFTER_SYNC')
++        return raw
++
++    def send_prepared(self, raw, deadline):
++        """One send, no encoding or fsync; full-write and in-time counts differ."""
++        need(type(raw) is bytes and len(raw) > 4, 'PREPARED_FRAME_BYTES')
++        self.last_receive = None
++        self.last_send = {'frame': pin(raw), 'pipe_bytes_returned': 0,
++            'frame_fully_written': False, 'first_write_attempted_monotonic_ns': None,
++            'completed_monotonic_ns': None, 'completed_within_deadline': False}
++        need(time.monotonic() < deadline, 'SEND_DEADLINE')
++        need(not self.stdin_closed and not self.record.get('primary_terminal_received'),
++             'SEND_AFTER_TERMINAL')
+         fd = self.process.stdin.fileno()
+         self.selector.register(fd, selectors.EVENT_WRITE, 'stdin')
+         offset = 0
+         try:
+             while offset < len(raw):
+                 need(time.monotonic() < deadline, 'SEND_DEADLINE')
++                if self.last_send['first_write_attempted_monotonic_ns'] is None:
++                    self.last_send['first_write_attempted_monotonic_ns'] = str(time.monotonic_ns())
+                 self.io['pipe_write_attempted'] = self.io.get('pipe_write_attempted', 0) + 1
+                 try:
+                     n = os.write(fd, raw[offset:])
+@@ -134,29 +154,56 @@
+                 self.io['pipe_write_bytes_returned'] = self.io.get('pipe_write_bytes_returned', 0) + n
+                 need(n > 0, 'PIPE_WRITE_NO_PROGRESS')
+                 offset += n
+-            self.io['stdin_frames_sent'] = self.io.get('stdin_frames_sent', 0) + 1
++                self.last_send['pipe_bytes_returned'] = offset
++                if offset == len(raw):
++                    self.last_send['frame_fully_written'] = True
++                    self.last_send['completed_monotonic_ns'] = str(time.monotonic_ns())
++                    self.io['stdin_frames_sent'] = self.io.get('stdin_frames_sent', 0) + 1
++                need(time.monotonic() < deadline, 'SEND_DEADLINE_AFTER_WRITE')
++            self.last_send['completed_within_deadline'] = True
++            self.io['stdin_frames_sent_in_time'] = self.io.get('stdin_frames_sent_in_time', 0) + 1
+         finally:
+             self.selector.unregister(fd)
+-        return pin(raw)
++        return self.last_send['frame']
+ 
+     def receive(self, kind, deadline):
++        """Return only an in-time decoded frame; durability is a separate phase."""
++        self.last_receive = None
+         while True:
++            need(time.monotonic() < deadline, 'RECEIVE_DEADLINE')
+             if len(self.rx) >= 4:
+                 n = struct.unpack('<I', self.rx[:4])[0]
+                 need(0 < n <= wire.CAPS[kind], 'REPLY_FRAME_CAP')
+                 if len(self.rx) >= 4 + n:
++                    observed_ns = time.monotonic_ns()
+                     raw = bytes(self.rx[:4 + n])
+-                    del self.rx[:4 + n]
+-                    start = self.consumed
+-                    self.consumed += len(raw)
+-                    self.sinks['stdout'].sync()
++                    frame = {'offset': self.consumed, 'bytes': len(raw),
++                        'sha256': hashlib.sha256(raw).hexdigest(),
++                        'complete_frame_observed_monotonic_ns': str(observed_ns)}
++                    self.last_receive = {'frame': frame, 'decoded_monotonic_ns': None,
++                        'return_monotonic_ns': None, 'returned_within_deadline': False}
+                     value = wire.decode_payload(raw[4:], kind)
++                    decoded_ns = time.monotonic_ns()
+                     self.io['stdout_frames_decoded'] = self.io.get('stdout_frames_decoded', 0) + 1
+-                    return value, {'offset': start, 'bytes': len(raw),
+-                                   'sha256': hashlib.sha256(raw).hexdigest()}
++                    self.last_receive['decoded_monotonic_ns'] = str(decoded_ns)
++                    need(time.monotonic() < deadline, 'RECEIVE_DEADLINE_AFTER_DECODE')
++                    del self.rx[:4 + n]
++                    self.consumed += len(raw)
++                    frame['decoded_monotonic_ns'] = str(decoded_ns)
++                    returned_ns = time.monotonic_ns()
++                    frame['return_monotonic_ns'] = str(returned_ns)
++                    self.last_receive['return_monotonic_ns'] = str(returned_ns)
++                    need(returned_ns / 1000000000 < deadline, 'RECEIVE_RETURN_DEADLINE')
++                    self.last_receive['returned_within_deadline'] = True
++                    return value, frame
+             need('stdout' not in self.eof, 'OUTPUT_EOF_BEFORE_FRAME')
+             self.pump(deadline)
+ 
++    def durable_stdout(self, global_deadline):
++        need(time.monotonic() < global_deadline, 'STDOUT_DURABILITY_DEADLINE')
++        self.sinks['stdout'].sync()
++        need(time.monotonic() < global_deadline, 'STDOUT_DURABILITY_DEADLINE_AFTER_SYNC')
++
+     def close_stdin(self):
+         if not self.stdin_closed:
+             self.stdin_closed = True
+@@ -270,7 +317,7 @@
+     outer_deadline = started + wire.LIMITS['outer_seconds']
+     source, upstream, output = map(Path, (args.source_root, args.upstream_root, args.output))
+     io = {}
+-    report = {'schema': 'pft.native-sequential-owner.v1', 'namespace': wire.NAMESPACE,
++    report = {'schema': 'pft.native-sequential-owner.v2', 'namespace': wire.NAMESPACE,
+         'status': 'preflight', 'accepted': False, 'io': io, 'errors': [],
+         'terminal_unknown': False, 'native_invocation_unknown': False,
+         'automatic_retries': 0, 'retry_allowed': False, 'adoption': False,
+@@ -372,19 +419,34 @@
+             stderr=subprocess.PIPE, cwd=str(source), start_new_session=True, bufsize=0)
+         child['handle_returned'], child['pid'] = True, process.pid
+         channel = PipeOwner(process, output, io, child)
+-        phase = 'bootstrap'
+-        deadline = min(main_deadline, time.monotonic() + wire.LIMITS['bootstrap_seconds'])
+-        channel.send(wire.bootstrap(session, freeze_pin), 'bootstrap', deadline)
++        phase = 'bootstrap_durable_prepare'
++        bootstrap_prepared = channel.prepare_frame(wire.bootstrap(session, freeze_pin),
++                                                   'bootstrap', main_deadline)
++        phase = 'bootstrap_transport'
++        bootstrap_started_ns = time.monotonic_ns()
++        deadline = min(main_deadline, bootstrap_started_ns / 1000000000 +
++                       wire.LIMITS['bootstrap_seconds'])
++        channel.send_prepared(bootstrap_prepared, deadline)
+         message, frame = channel.receive('ready', deadline)
++        need(time.monotonic() < deadline, 'BOOTSTRAP_RETURN_DEADLINE')
++        report['bootstrap_transport_wall_ns'] = str(time.monotonic_ns() - bootstrap_started_ns)
++        phase = 'bootstrap_retention'
+         wire.validate_ready(message, session, freeze_pin, process.pid)
+         need(not channel.rx, 'UNSOLICITED_READY_OUTPUT')
++        channel.durable_stdout(main_deadline)
+         wire.create_json(output / 'READY.json', {'reply': message, 'frame': frame,
+                          'accepted': False}, 16384, io)
++        need(time.monotonic() < main_deadline, 'BOOTSTRAP_RETENTION_DEADLINE')
+         for ordinal, (case, expected_bufs, expected_code) in enumerate(
+                 zip(cases, expected_buffers, expected_codes), 1):
+-            phase = 'query_%03d' % ordinal
++            phase = 'query_%03d_durable_prepare' % ordinal
+             query_started_ns = time.monotonic_ns()
+-            deadline = min(main_deadline, query_started_ns / 1000000000 + wire.LIMITS['query_seconds'])
++            need(time.monotonic() < main_deadline, 'QUERY_PREPARATION_GLOBAL_DEADLINE')
++            item = {'ordinal': ordinal, 'pending_retained': False, 'request_sent': False,
++                'request_fully_written': False, 'reply_observed': False,
++                'transport_within_deadline': False, 'accepted_before_session_final': False,
++                'preparation_started_monotonic_ns': str(query_started_ns)}
++            report['queries'].append(item)
+             query_bytes = bytes.fromhex(case['arguments'][0]['bytes_hex'])
+             query_pin = pin(query_bytes)
+             qname, bname = wire.snapshot_names(ordinal)
+@@ -396,24 +458,46 @@
+                        'stat_identity': stat_identity(path)}
+                 snapshots.append(row)
+                 current_snapshots.append(row)
++            item['snapshots_durable_monotonic_ns'] = str(time.monotonic_ns())
+             request = wire.query(session, ordinal, query_pin)
++            request_frame = pin(wire.encode_frame(request, 'query'))
+             pending = {'session': session, 'ordinal': ordinal, 'generation': '2',
+-                'request': request, 'request_frame': pin(wire.encode_frame(request, 'query')),
++                'request': request, 'request_frame': request_frame,
+                 'state': 'pending', 'retry_allowed': False}
+             wire.create_json(output / 'pending' / ('%03d.json' % ordinal), pending, 8192, io)
+-            item = {'ordinal': ordinal, 'pending_retained': True, 'request_sent': False,
+-                    'reply_observed': False, 'accepted_before_session_final': False}
+-            report['queries'].append(item)
++            item['pending_retained'] = True
++            item['pending_durable_monotonic_ns'] = str(time.monotonic_ns())
++            prepared = channel.prepare_frame(request, 'query', main_deadline)
++            item['intended_frame_durable_monotonic_ns'] = str(time.monotonic_ns())
++            phase = 'query_%03d_transport' % ordinal
+             send_started_ns = time.monotonic_ns()
+-            item['sent_frame'] = channel.send(request, 'query', deadline)
+-            item['request_sent'] = True
+-            reply, frame = channel.receive('reply', deadline)
+-            reply_ns = time.monotonic_ns()
+-            # Preserve the complete parsed reply before validating or allowing a next query.
++            item['transport_started_monotonic_ns'] = str(send_started_ns)
++            item['durable_preparation_wall_ns'] = str(send_started_ns - query_started_ns)
++            deadline = min(main_deadline, send_started_ns / 1000000000 +
++                           wire.LIMITS['query_seconds'])
++            try:
++                item['sent_frame'] = channel.send_prepared(prepared, deadline)
++                item['request_sent'] = True
++                reply, frame = channel.receive('reply', deadline)
++                reply_ns = time.monotonic_ns()
++                item['reply_observed'] = True
++                item['reply_frame'] = frame
++                need(reply_ns / 1000000000 < deadline, 'QUERY_TRANSPORT_RETURN_DEADLINE')
++                item['transport_within_deadline'] = True
++            finally:
++                transport_stopped_ns = time.monotonic_ns()
++                item['transport_stopped_monotonic_ns'] = str(transport_stopped_ns)
++                item['transport_phase_wall_ns'] = str(transport_stopped_ns - send_started_ns)
++                if channel.last_send is not None and channel.last_send['frame'] == request_frame:
++                    item['request_fully_written'] = channel.last_send['frame_fully_written']
++                    item['send_observation'] = dict(channel.last_send)
++                if channel.last_receive is not None:
++                    item['receive_observation'] = dict(channel.last_receive)
++            phase = 'query_%03d_retention_validation' % ordinal
++            channel.durable_stdout(main_deadline)
++            # Retain the full decoded reply before semantic validation or another query.
+             wire.create_json(output / 'replies' / ('%03d.json' % ordinal),
+                 {'reply': reply, 'frame': frame, 'acceptance': 'provisional_until_session_final'}, 12288, io)
+-            item['reply_observed'] = True
+-            item['reply_frame'] = frame
+             elapsed = wire.validate_reply(reply, session, ordinal, query_pin,
+                                            expected_bufs, expected_code)
+             need(elapsed <= reply_ns - send_started_ns, 'CTYPES_OUTSIDE_PARENT_ENCLOSURE')
+@@ -421,24 +505,36 @@
+                 read_exact(row['path'], row['pin'], io)
+                 need(stat_identity(row['path']) == row['stat_identity'], 'SNAPSHOT_CHANGED_WHILE_ALIVE')
+             need(not channel.rx, 'UNSOLICITED_REPLY_OUTPUT')
+-            need(time.monotonic() < deadline, 'QUERY_VALIDATION_DEADLINE')
++            need(time.monotonic() < main_deadline, 'QUERY_RETENTION_GLOBAL_DEADLINE')
++            complete_ns = time.monotonic_ns()
+             item.update(reply_validated=True, readbuf_while_alive=True,
+                 native_u64_hex=reply['native_u64_hex'], core_u32=reply['core_u32'],
+                 ctypes_ns=str(elapsed), send_to_reply_wall_ns=str(reply_ns - send_started_ns),
+-                query_with_retention_wall_ns=str(time.monotonic_ns() - query_started_ns),
++                post_reply_retention_wall_ns=str(complete_ns - transport_stopped_ns),
++                query_with_retention_wall_ns=str(complete_ns - query_started_ns),
++                retention_completed_monotonic_ns=str(complete_ns),
+                 independent_per_query_cpu_seconds=None, independent_per_query_rss_kib=None)
+             ctypes_sum += elapsed
+-        phase = 'finish_and_terminal'
+-        deadline = min(main_deadline, time.monotonic() + wire.LIMITS['finish_seconds'])
+-        channel.send(wire.finish(session), 'finish', deadline)
++        phase = 'finish_durable_prepare'
++        finish_prepared = channel.prepare_frame(wire.finish(session), 'finish', main_deadline)
++        phase = 'finish_transport_and_terminal'
++        finish_started_ns = time.monotonic_ns()
++        deadline = min(main_deadline, finish_started_ns / 1000000000 + wire.LIMITS['finish_seconds'])
++        channel.send_prepared(finish_prepared, deadline)
+         channel.close_stdin()
+         final, frame = channel.receive('final', deadline)
+-        wire.create_json(output / 'HELPER_FINAL.json', {'reply': final, 'frame': frame}, 32768, io)
+-        wire.validate_final(final, session, ctypes_sum)
+         report['helper_final'] = final
++        wire.validate_final(final, session, ctypes_sum)
++        need(time.monotonic() < deadline, 'FINISH_VALIDATION_DEADLINE')
++        # Observe wait4 and both EOFs before final-record fsync consumes time.
+         channel.await_exit(deadline)
+         need(child['primary_exit_code'] == 0, 'HELPER_EXIT_NONZERO')
+         need(channel.read_counts['stderr'] == 0, 'HELPER_STDERR_NONEMPTY')
++        report['finish_transport_and_terminal_wall_ns'] = str(time.monotonic_ns() - finish_started_ns)
++        phase = 'finish_retention'
++        channel.durable_stdout(main_deadline)
++        wire.create_json(output / 'HELPER_FINAL.json', {'reply': final, 'frame': frame}, 32768, io)
++        need(time.monotonic() < main_deadline, 'FINISH_RETENTION_GLOBAL_DEADLINE')
+         protocol_done = True
+     except BaseException as error:
+         failed(error, phase)
+@@ -470,7 +566,8 @@
+                 'read_bytes': channel.read_counts, 'eof': sorted(channel.eof),
+                 'capture_errors': channel.capture_errors,
+                 'stdout_consumed_frame_bytes': channel.consumed,
+-                'unconsumed_stdout_bytes': len(channel.rx)}
++                'unconsumed_stdout_bytes': len(channel.rx),
++                'last_send': channel.last_send, 'last_receive': channel.last_receive}
+             try:
+                 channel.close()
+             except BaseException as error:
+@@ -513,8 +610,10 @@
+                 'helper_wait4_is_separate': True,
+                 'scope': 'Owner process only; child wait4 includes one complete helper lifetime. '
+                          'Do not add overlapping earlier microbenchmark measurements.'}
+-            report['counts'] = {'queries_pending_retained': len(report['queries']),
+-                'query_frames_fully_sent': sum(x['request_sent'] for x in report['queries']),
++            report['counts'] = {'query_attempts': len(report['queries']),
++                'queries_pending_retained': sum(x['pending_retained'] for x in report['queries']),
++                'query_frames_fully_sent': sum(x['request_fully_written'] for x in report['queries']),
++                'query_frames_sent_in_time': sum(x['request_sent'] for x in report['queries']),
+                 'replies_observed': sum(x['reply_observed'] for x in report['queries']),
+                 'replies_validated': sum(x.get('reply_validated', False) for x in report['queries']),
+                 'postexit_snapshots_validated': len(report['postexit_snapshots']),
+--- v1/source/sequential_wire.py
++++ v2/source/sequential_wire.py
+@@ -9,7 +9,7 @@
+ from bench_contract import (BODY_PIN, CAPSULE_PIN, CLOSURE_PIN, ELF_PIN, ENTRY,
+     RUNTIME_PROFILE_ID, SIGNATURES, canonical, need, parse, pin, read_exact)
+ 
+-NAMESPACE = 'pft971240-native-persistent-saved88-runtime314-v1'
++NAMESPACE = 'pft971240-native-persistent-saved88-runtime314-v2'
+ WIRE = 'pft.native-sequential-wire.v1'
+ FREEZE_SCHEMA = 'pft.native-sequential-source-freeze.v1'
+ GENERATION = '2'
+@@ -24,7 +24,8 @@
+           'stdout_bytes': 2 << 20, 'stderr_bytes': 65536,
+           'output_bytes': 16 << 20, 'files': 512, 'owner_receipt_bytes': 1 << 20}
+ SOURCE_NAMES = ('bench_contract.py', 'owned_children.py', 'sequential_wire.py',
+-                'sequential_helper.py', 'sequential_owner.py', 'check_protocol_literals.py')
++                'sequential_helper.py', 'sequential_owner.py', 'check_protocol_literals.py',
++                'check_timing_literals.py')
+ 
+ 
+ def exact_int(value, low, high, code):
+--- v1/RUNTIME_PROFILE_V1.json
++++ v2/RUNTIME_PROFILE_V1.json
+@@ -2,7 +2,7 @@
+   "schema": "pft.native-sequential-runtime-profile.v1",
+   "profile_id": "linux-x86_64-cpython3144-gil-native-route-only-v1",
+   "status": "SOURCE_ONLY",
+-  "namespace": "pft971240-native-persistent-saved88-runtime314-v1",
++  "namespace": "pft971240-native-persistent-saved88-runtime314-v2",
+   "platform": "linux",
+   "machine": "x86_64",
+   "implementation": "cpython",

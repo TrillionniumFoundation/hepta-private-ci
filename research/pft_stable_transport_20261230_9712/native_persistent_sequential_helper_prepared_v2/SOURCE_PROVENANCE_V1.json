@@ -1,0 +1,196 @@
+{
+  "schema": "pft.native-sequential-source-provenance.v2",
+  "status": "SOURCE_ONLY",
+  "upstream_repository": "TrillionniumFoundation/hepta-private-ci",
+  "upstream_public_commit": "4497685fd7b9902ae0727a1449b4bdd1e8d57644",
+  "upstream_public_prefix": "research/pft_stable_transport_20261230_9712/native_saved88_runtime314_v1",
+  "original339": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+    "tree": "b76432abaddab8b51c6beaf1ae35e0673b27475b",
+    "files": 339,
+    "python": 337,
+    "resources": 2,
+    "bytes": 5242035,
+    "closure": {
+      "bytes": 76439,
+      "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7"
+    },
+    "manifest_git_blob": "faa63d3ea2f37eaa6098e0aa5a9bf231c241484d",
+    "modified": false
+  },
+  "reused_sources": [
+    {
+      "name": "source/bench_contract.py",
+      "git_blob": "c987567f7c41660d3bf1cb64b83b364d179539d3",
+      "bytes": 11733,
+      "sha256": "4189d0330edb786124762a68afdcad038b923cacc0087e75b16494658dcd9f9d",
+      "full_readback_equal": true,
+      "reused": true
+    },
+    {
+      "name": "source/owned_children.py",
+      "git_blob": "2cde49422c1768e83831891ead2dd4c1b86a07a9",
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9",
+      "full_readback_equal": true,
+      "reused": true
+    },
+    {
+      "name": "source/sequential_helper.py",
+      "git_blob": "8376ece23215ba3fe8743a6cdc6560995e689bdf",
+      "bytes": 12042,
+      "sha256": "fd645766587033493eb2f842b96ab517aff6e339b21aeb11e2fad8a200314305",
+      "full_readback_equal": true,
+      "reused": true
+    },
+    {
+      "name": "source/check_protocol_literals.py",
+      "git_blob": "35a0a66d62df574bde841f66ecb8d2d844ba0f45",
+      "bytes": 6792,
+      "sha256": "57f0f2ea5fe5c4fb39c52961f15b497a6057aebc3861a7b0894d865109de0b13",
+      "full_readback_equal": true,
+      "reused": true
+    }
+  ],
+  "reusable_internal_functions": [
+    {
+      "path": "hepta/hia_agent_runner.py",
+      "blob": "df3f4f241c4859fd74e6f31e718890cb2ce502b7",
+      "sha256": "1d2961b04d8d49d3bacd0cc568710bf9004a52fa8e934c8be6af1f6e95e174e1",
+      "functions": [
+        "_child_setup",
+        "_sealed_native_functions"
+      ],
+      "unchanged": true
+    },
+    {
+      "path": "hepta/hia_agent_buffers.py",
+      "blob": "8c1074a9437d4343f0d00c36b8dc3c24c68ce2a0",
+      "sha256": "e71239529e0900c2efed0cbeecfacb308690de2b46bdcef4f7b122d3bf5695b3",
+      "functions": [
+        "validate_cases",
+        "buffer_observation"
+      ],
+      "unchanged": true
+    }
+  ],
+  "input_layout": [
+    {
+      "relative_to_upstream_root": "inputs/HEPTA_SOURCE_CLOSURE_V1.json",
+      "bytes": 76439,
+      "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7",
+      "git_blob": "faa63d3ea2f37eaa6098e0aa5a9bf231c241484d"
+    },
+    {
+      "relative_to_upstream_root": "inputs/ROUTER.so",
+      "bytes": 22224,
+      "sha256": "4366a3b64b8e74c62dc56f44be9b6c319154fc72d81d79e5c9fdaaf92603cae2",
+      "git_blob": "c58c86760a43fbaf142b01b919343562e051caee"
+    },
+    {
+      "relative_to_upstream_root": "inputs/PACKED_BODY_6272.bin",
+      "bytes": 6272,
+      "sha256": "ceea54455e7074be3008d191f2a22684d4a174be934bf3fb80539e0166c109ac",
+      "git_blob": "bfb8456aaf3da766c7a51af2f293cd68c608ca56"
+    },
+    {
+      "relative_to_upstream_root": "inputs/SAVED88_INPUT.json",
+      "bytes": 150421,
+      "sha256": "8b90c36f6200f88d00eb75a3153436a6006b9a59537da506e119a5ea87d66095",
+      "source": "Existing completed saved88 custody; not regenerated."
+    },
+    {
+      "relative_to_upstream_root": "vendor/Hepta/hepta",
+      "tree": "b76432abaddab8b51c6beaf1ae35e0673b27475b",
+      "exact_roster": 339
+    }
+  ],
+  "source_only_preparation": {
+    "timing_controls": 0,
+    "old_wire_controls_rerun": 0,
+    "helper_processes": 0,
+    "native_calls": 0,
+    "VM_calls": 0,
+    "model_calls": 0,
+    "H_calls": 0,
+    "ref_writes": 0,
+    "prepared_source_imports": 0,
+    "prepared_Python_compiles": 0
+  },
+  "history": [
+    {
+      "event": "Local offline during first owner apply_patch",
+      "result": "Tool reported Failed to write file. Whether a partial local owner exists is unknown; no local recovery/probe attempted after offline instruction. New authoritative source is the Git-readback text."
+    },
+    {
+      "event": "Pre-freeze source review",
+      "result": "New controls now preserve failed-prefix records. Owner now has a 115s main alarm and a second 5s hard-exit boundary. Earlier unexecuted draft blobs are retained by identity in PREPARATION_HISTORY_V1.json. That history file belongs to the separate private prepared delivery; it is not in this public source directory."
+    },
+    {
+      "event": "Design resource correction",
+      "result": "Owner CPU hard20 cannot be inherited then raised to helper25. This new prepared owner uses soft15/hard25, helper25, and retains one-CPU affinity; original design and old actual sources are unchanged."
+    },
+    {
+      "event": "V1 actual failed; preserved rather than overwritten",
+      "result": "Known failed exit1. READY retained; query001 SEND_DEADLINE; 0 fully sent query frames, 0 replies and 0 accepted queries. Original native_invocation_unknown=true is preserved.",
+      "owner_result": {
+        "bytes": 8175,
+        "sha256": "92327374ab7d06d85ddb54a137e07abcd6bb8be1db0f27dd81b5938e17efff73"
+      },
+      "causal_limit": "Source and failure prefix establish that the old local one-second clock included snapshot/pending/intended-frame persistence. No per-operation clock was saved; this does not prove one particular fsync caused the elapsed delay."
+    },
+    {
+      "event": "R2 source-only timing change",
+      "result": "Separate global durable preparation and post-reply retention from the strictly bounded pipe/decode interval. Add late buffered/decode/return gates and timing controls. Keep numerical/helper algorithms, fixed88 inputs, original339, and all numeric caps.",
+      "old_source_modified": false,
+      "new_candidate_executed": false
+    }
+  ],
+  "parent_public_source_commit": "475325d1faca261b76cacfa3755665aed899538c",
+  "parent_public_source_prefix": "research/pft_stable_transport_20261230_9712/native_persistent_sequential_helper_prepared_v1",
+  "parent_source_freeze": {
+    "git_blob": "d0cfc1478d69e8d7f794d522fdd31d0379b0afff",
+    "bytes": 1417,
+    "sha256": "ff9129fb7c21e0998ec7510a2146525c345166a73ff8c9e6c3960334f044e7f1"
+  },
+  "modified_sources": [
+    {
+      "name": "source/sequential_owner.py",
+      "git_blob": "768a807cef3f04dd5b5a428c3eefc07d5dab83e9",
+      "bytes": 37584,
+      "sha256": "64b0a8c1a99ce06f3974a3774267689a02611a122143f7767072c7ab918a1e0b",
+      "full_readback_equal": true,
+      "parent": {
+        "name": "source/sequential_owner.py",
+        "git_blob": "62e425f388068f2d1ccef469bcba26cfdb4683e2",
+        "bytes": 30946,
+        "sha256": "07d70e010a14968c61f9bd20715b335c891e7024e4a3f479e44c0e8d6e85734f",
+        "full_readback_equal": true
+      }
+    },
+    {
+      "name": "source/sequential_wire.py",
+      "git_blob": "1e13478f1f58190e24b21673625122e4f5fbfeab",
+      "bytes": 13629,
+      "sha256": "993eb8301e8188699b43dc7a6dc0be858e41ef50879e5d5ed832990336a59483",
+      "full_readback_equal": true,
+      "parent": {
+        "name": "source/sequential_wire.py",
+        "git_blob": "89921fd991c8a2b1ea96fcb15ef02bc4383b085e",
+        "bytes": 13585,
+        "sha256": "03f1a0a2d75e6f1a5d8629862c5be87c11125476d6ae6ccdbfe56f4cc2dd61b6",
+        "full_readback_equal": true
+      }
+    }
+  ],
+  "added_sources": [
+    {
+      "name": "source/check_timing_literals.py",
+      "git_blob": "be347faeee542e5d8b5bdf1c641dbe4341004359",
+      "bytes": 18003,
+      "sha256": "4658ffc89cf45d65e8e34c76eea8de39d71dc035ff18a4e4edecfa3b03e5f75e",
+      "full_readback_equal": true
+    }
+  ]
+}
