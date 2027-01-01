@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/transport/bank_once.py", line 161, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/transport/bank_once.py", line 156, in main
+    raise failure.primary.with_traceback(failure.tb)
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/transport/bank_once.py", line 96, in main
+    result = compose_bank_arithmetic(owner, request, scope,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/h36_bank_attained_v1/compose.py", line 35, in compose_bank_arithmetic
+    family = m.step("bank_record", 4096, lambda: acquire_optimized_bank_family(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/basis/envelope_source_v1/basis/shared_weight_table_source_v1/science_repo/h36_weight_terminal_v1/common.py", line 105, in step
+    value = function()
+            ^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/h36_bank_attained_v1/compose.py", line 35, in <lambda>
+    family = m.step("bank_record", 4096, lambda: acquire_optimized_bank_family(
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/h36_bank_attained_v1/optimized_source.py", line 20, in acquire_optimized_bank_family
+    sealed = m.step("bank_record", 4096, acquire)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/basis/envelope_source_v1/basis/shared_weight_table_source_v1/science_repo/h36_weight_terminal_v1/common.py", line 105, in step
+    value = function()
+            ^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/h36_bank_attained_v1/optimized_source.py", line 19, in acquire
+    return acquire_bank(owner, request, work=work, trace=local)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/real_is_output_bank_optimized_v2/controller.py", line 130, in acquire_bank
+    source = middle_sources(request.expected_source_generation, m)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/real_is_output_bank_optimized_v2/sources.py", line 110, in middle_sources
+    current, entries = m.step("source_manifest", 65536, check)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/real_is_output_bank_optimized_v2/common.py", line 114, in step
+    value = function()
+            ^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/real_is_output_bank_optimized_v2/sources.py", line 96, in check
+    current = assert_continuity(previous, allow_new=True, meter=m)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/real_is_output_bank_optimized_v2/continuity.py", line 68, in assert_continuity
+    need(previous <= current and current-previous <= (NEW_MODULES if allow_new else set()),
+  File "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/source/science_repo/real_is_output_bank_optimized_v2/contract.py", line 45, in need
+    raise ValueError(code)
+ValueError: UNDECLARED_NEW_OR_REMOVED_MODULE

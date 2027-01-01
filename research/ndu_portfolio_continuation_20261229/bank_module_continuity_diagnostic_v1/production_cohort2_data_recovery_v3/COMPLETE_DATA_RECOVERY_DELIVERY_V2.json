@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.bank-production.original-data-recovery2.repair-delivery.v1",
+  "source": "a9837096fef220a1941adb3146186b2a7b7caad0",
+  "intent": "96c0f2313a473761f31511378fa4c6798ec713e4",
+  "prior_delivery": "ddb1437d0b4098f6a28b43adeccb7d06d7c3bc78",
+  "job": {
+    "host": "rog",
+    "id": "1a2d1aab407-5600-fdc"
+  },
+  "scientific_pass": false,
+  "scientific_state": "failed",
+  "scientific_exit_code": 1,
+  "actual_new_scientific_calls": 0,
+  "actual_new_AUTH_installs": 0,
+  "collection": {
+    "start_ms": 1798830628616,
+    "deadline_ms": 1798832428616,
+    "prior_window_start_ms": 1798813987433,
+    "prior_window_deadline_ms": 1798815787433,
+    "prior_window_status": "EXPIRED_TRANSFER_GAP",
+    "prior_ZIP_read_requests": 0,
+    "prior_received_bytes": 0,
+    "requests": 79,
+    "received_bytes": 5007589,
+    "maximum_zip_read_requests": 2048,
+    "max_chunk_bytes": 65536,
+    "automatic_read_retries": 0,
+    "version": "66306:28582989:5007589:1798813957856743153:1798813957856743153",
+    "archive_path": "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/host/BANK_COMPOSITION_ORIGINALS.zip",
+    "bytes_expected": 5007589,
+    "sha256": "ac3631cbb25ee5dec4532ee2e128b50b7c3286f7c53ff1a9ceb8fa0abe8e5de5",
+    "complete": true,
+    "explicit_repair_limit": 2,
+    "explicit_repair_attempts": 2,
+    "later_parallelism": 4,
+    "original_zero_automatic_retry_plan_preserved": true,
+    "complete_ms": 1798831313932
+  },
+  "first_error": null,
+  "library_error": null,
+  "reader_result": {
+    "metadata_only": true,
+    "all_crc_and_sha256_passed": true,
+    "source434_transport7_inputs8_exact": true,
+    "zip_bytes": 5007589,
+    "zip_sha256": "ac3631cbb25ee5dec4532ee2e128b50b7c3286f7c53ff1a9ceb8fa0abe8e5de5",
+    "members": 543,
+    "expanded_bytes": 11485183,
+    "report_bytes": 422841,
+    "report_sha256": "bba890a806223348a90711846309848f9c2d9484ab4bcc601ebfb98a3e4efcda",
+    "source_imports": 0,
+    "science_calls": 0
+  },
+  "receiver_authority": {
+    "chunk_id": "9f1d2a",
+    "wall_time_seconds": 0.324317325,
+    "exit_code": 0,
+    "original_token_count": 69,
+    "output": "{\"state\": \"ACK\", \"offset\": 5007589}\n{\"state\": \"COMPLETE\", \"path\": \"/tmp/ndu-bank-production-original-recovery-ca8ebade3ce1-v3/BANK_COMPOSITION_ORIGINALS.zip\", \"bytes\": 5007589, \"sha256\": \"ac3631cbb25ee5dec4532ee2e128b50b7c3286f7c53ff1a9ceb8fa0abe8e5de5\", \"science_calls\": 0}\n"
+  },
+  "Library": [
+    {
+      "original_path": "/tmp/ndu-bank-production-original-recovery-ca8ebade3ce1-v3/BANK_COMPOSITION_ORIGINALS.zip",
+      "status": "succeeded",
+      "library_file_id": "libfile_fde3_f-e7692a7e555c81918ee80542b37af8fc_8da960a3c0b48191a74898256d846263",
+      "file_name": "BANK_COMPOSITION_ORIGINALS(1).zip",
+      "path": "/BANK_COMPOSITION_ORIGINALS(1).zip",
+      "version": 0,
+      "bytes": 5007589,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "original_path": "/tmp/ndu-bank-production-original-recovery-ca8ebade3ce1-v3/BANK_PRODUCTION_RECOVERY_REPAIR_PRIVATE_V1.json",
+      "status": "succeeded",
+      "library_file_id": "libfile_fde3_f-27bc9a7c04e88191a04aa40b6c4b5259_8da960a3c0b48191a74898256d846263",
+      "file_name": "BANK_PRODUCTION_RECOVERY_REPAIR_PRIVATE_V1.json",
+      "path": "/BANK_PRODUCTION_RECOVERY_REPAIR_PRIVATE_V1.json",
+      "version": 0,
+      "bytes": 18651,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "original_path": "/tmp/ndu-bank-production-original-recovery-ca8ebade3ce1-v3/BANK_PRODUCTION_RECOVERY_REPAIR_TERMINAL_V1.json",
+      "status": "succeeded",
+      "library_file_id": "libfile_fde3_f-8ce5ebde42648191ae028bc824403520_8da960a3c0b48191a74898256d846263",
+      "file_name": "BANK_PRODUCTION_RECOVERY_REPAIR_TERMINAL_V1.json",
+      "path": "/BANK_PRODUCTION_RECOVERY_REPAIR_TERMINAL_V1.json",
+      "version": 0,
+      "bytes": 2566,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "original_path": "/tmp/ndu-bank-production-original-recovery-ca8ebade3ce1-v3/BANK_PRODUCTION_READBACK_V1.json",
+      "status": "succeeded",
+      "library_file_id": "libfile_fde3_f-d14cc8af4de08191871f1d2f4a4c249e_8da960a3c0b48191a74898256d846263",
+      "file_name": "BANK_PRODUCTION_READBACK_V1.json",
+      "path": "/BANK_PRODUCTION_READBACK_V1.json",
+      "version": 0,
+      "bytes": 422841,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "Library_xattrs": {
+    "chunk_id": "915c59",
+    "wall_time_seconds": 0.164652441,
+    "exit_code": 0,
+    "original_token_count": 130,
+    "output": "{\"id\": \"libfile_fde3_f-e7692a7e555c81918ee80542b37af8fc_8da960a3c0b48191a74898256d846263\", \"version\": 0, \"xattrs_verified\": true}\n{\"id\": \"libfile_fde3_f-27bc9a7c04e88191a04aa40b6c4b5259_8da960a3c0b48191a74898256d846263\", \"version\": 0, \"xattrs_verified\": true}\n{\"id\": \"libfile_fde3_f-8ce5ebde42648191ae028bc824403520_8da960a3c0b48191a74898256d846263\", \"version\": 0, \"xattrs_verified\": true}\n{\"id\": \"libfile_fde3_f-d14cc8af4de08191871f1d2f4a4c249e_8da960a3c0b48191a74898256d846263\", \"version\": 0, \"xattrs_verified\": true}\n"
+  },
+  "finished_ms": 1798831328393,
+  "within_new_data_window": true,
+  "delivery_state": "COMPLETE_ORIGINAL_ZIP_AND_LIBRARY",
+  "old_window_status": "EXPIRED_TRANSFER_GAP_UNCHANGED",
+  "raw_private_bytes_in_Git": false
+}
