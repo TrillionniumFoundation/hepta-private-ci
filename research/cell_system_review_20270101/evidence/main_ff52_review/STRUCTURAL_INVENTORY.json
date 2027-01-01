@@ -1,0 +1,630 @@
+{
+  "schema": "hepta.cell-system.structural-audit.v1",
+  "commit": "ff52f085d221f648186fbedeae70999da33e1626",
+  "scope": "All tracked path and blob identities and all registered module paths; not semantic review of every file or branch history.",
+  "tree_stream_sha256": "781c96c39fd8696409b9489ea90b840335c3407518f1a38d8b87320a4213c25b",
+  "tracked_entries": 55333,
+  "entry_types": {
+    "blob": 55333
+  },
+  "top_level": {
+    ".bazelignore": 1,
+    ".bazelrc": 1,
+    ".bazelversion": 1,
+    ".cargo": 1,
+    ".codespell-exclude-lines": 1,
+    ".codespellignore": 1,
+    ".codespellrc": 1,
+    ".codex": 18,
+    ".devcontainer": 11,
+    ".g1": 6,
+    ".gitattributes": 1,
+    ".github": 193,
+    ".gitignore": 1,
+    ".markdownlint-cli2.yaml": 1,
+    ".npmrc": 1,
+    ".prettierignore": 1,
+    ".prettierrc.toml": 1,
+    ".vscode": 3,
+    ".worktreeinclude": 1,
+    "AGENTS.md": 1,
+    "BUILD.bazel": 1,
+    "CALLERS.toml": 1,
+    "CHANGELOG.md": 1,
+    "LICENSE": 1,
+    "MODULE.bazel": 1,
+    "MODULE.bazel.lock": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "announcement_tip.toml": 1,
+    "apps": 93,
+    "bazel": 21,
+    "codex-cli": 7,
+    "codex-rs": 12149,
+    "defs.bzl": 1,
+    "docs": 246,
+    "evidence": 23,
+    "experiments": 688,
+    "external": 2,
+    "flake.lock": 1,
+    "flake.nix": 1,
+    "hia": 3884,
+    "justfile": 1,
+    "package.json": 1,
+    "patches": 31,
+    "pnpm-lock.yaml": 1,
+    "pnpm-workspace.yaml": 1,
+    "proposals": 2,
+    "qa": 31,
+    "qualification": 739,
+    "rbe.bzl": 1,
+    "research": 31822,
+    "scratch": 1,
+    "scripts": 265,
+    "sdk": 118,
+    "third_party": 15,
+    "tools": 4930,
+    "workspace_root_test_launcher.bat.tpl": 1,
+    "workspace_root_test_launcher.sh.tpl": 1
+  },
+  "extensions": {
+    "(none)": 268,
+    ".0": 1,
+    ".Dockerfile": 1,
+    ".EXECUTE_ONCE": 3,
+    ".S": 4,
+    ".T_f64le": 2,
+    ".WeightCode": 1,
+    ".WeightLoop": 1,
+    ".age": 3,
+    ".b64": 4,
+    ".base64": 4,
+    ".bazel": 242,
+    ".bin": 70,
+    ".bpf": 1,
+    ".build": 6,
+    ".bzl": 17,
+    ".c": 38,
+    ".cc": 1,
+    ".cfg": 1,
+    ".cjs": 3,
+    ".codexpolicy": 1,
+    ".cpp": 3,
+    ".crate": 1,
+    ".css": 1,
+    ".csv": 37,
+    ".diff": 186,
+    ".el": 1,
+    ".elf": 3,
+    ".exit": 6,
+    ".f64be": 1,
+    ".f64le": 46,
+    ".fragment": 7,
+    ".ftl": 7,
+    ".golden": 157,
+    ".gz": 344,
+    ".h": 14,
+    ".hcsnq": 4,
+    ".hepta": 240,
+    ".hia": 37,
+    ".hiaasm": 1,
+    ".hiafrag": 14,
+    ".html": 5,
+    ".in": 14,
+    ".inc": 12,
+    ".ipynb": 1,
+    ".jpeg": 1,
+    ".jpg": 1,
+    ".js": 100,
+    ".json": 20238,
+    ".jsonl": 333,
+    ".lark": 1,
+    ".lock": 69,
+    ".log": 1397,
+    ".manifest": 1,
+    ".marker": 1,
+    ".md": 4984,
+    ".mjs": 12,
+    ".mne": 17,
+    ".mni": 17,
+    ".model": 1,
+    ".ndjson": 31,
+    ".nix": 2,
+    ".npy": 89,
+    ".npz": 172,
+    ".o": 12,
+    ".orig": 16,
+    ".original": 6,
+    ".parquet": 1,
+    ".part-000": 1,
+    ".part-001": 1,
+    ".part-002": 1,
+    ".part-003": 1,
+    ".part1": 1,
+    ".part2": 1,
+    ".patch": 819,
+    ".pdf": 12,
+    ".pem": 3,
+    ".plist": 4,
+    ".png": 54,
+    ".portable_v2": 1,
+    ".proto": 3,
+    ".ps1": 9,
+    ".py": 9971,
+    ".raw": 25,
+    ".rs": 9751,
+    ".safetensors": 6,
+    ".sbpl": 4,
+    ".secure": 1,
+    ".sh": 82,
+    ".sha256": 2,
+    ".smt2": 38,
+    ".snap": 751,
+    ".so": 15,
+    ".source": 27,
+    ".spec": 1,
+    ".sql": 139,
+    ".sqlite": 2,
+    ".star": 11,
+    ".stderr": 107,
+    ".stdout": 103,
+    ".svg": 53,
+    ".toml": 350,
+    ".tpl": 2,
+    ".ts": 717,
+    ".tsv": 571,
+    ".txt": 2022,
+    ".typed": 2,
+    ".u8": 5,
+    ".wire": 16,
+    ".words": 6,
+    ".xml": 7,
+    ".xz": 13,
+    ".yaml": 17,
+    ".yml": 127,
+    ".zip": 158,
+    ".zlib": 1,
+    ".zsh": 1,
+    ".zst": 2
+  },
+  "exact_duplicate_blob_groups": 3243,
+  "extra_duplicate_paths": 10495,
+  "duplicate_interpretation": "Identity only. Fixtures, source freezes, and evidence originals may intentionally repeat; no deletion authorized by this statistic.",
+  "root_hia_sources": 192,
+  "hcsn_subdirectories_with_files": 206,
+  "registries": {
+    "docs/modules/MODULES.json": {
+      "sha256": "6135e100bb614a2efea5f366f6423da38c1247d7245b23abd1f346c071a83956",
+      "bytes": 82403
+    },
+    "docs/modules/CARGO_BINDINGS.json": {
+      "sha256": "99fbf396bc0e0ca35b64fe70d048089ece5715956d39ac1d0200e4b4cad79d38",
+      "bytes": 5396
+    },
+    "docs/modules/SOURCE_BINDINGS.json": {
+      "sha256": "d7ae1147ba2985540315617a43a0175e16084048721e8ba927beea3d6d475126",
+      "bytes": 59477
+    }
+  },
+  "module_count": 40,
+  "module_rows": [
+    {
+      "module": "platform.types",
+      "declared_roots": [
+        "codex-rs/hepta-types"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "platform.wire",
+      "declared_roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "kernel.authority",
+      "declared_roots": [
+        "codex-rs/hepta-contracts"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "kernel.operations",
+      "declared_roots": [
+        "codex-rs/hepta-operations"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "kernel.evidence",
+      "declared_roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "runtime.supervisor",
+      "declared_roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "runtime.fleet",
+      "declared_roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "runtime.agentd",
+      "declared_roots": [
+        "codex-rs/hepta-agentd"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "runtime.codex",
+      "declared_roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/hepta-codex-adapter"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "auth.authbus",
+      "declared_roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "secrets.heptabao",
+      "declared_roots": [
+        "external/HeptaBao",
+        "codex-rs/hepta-bao-adapter"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "inference.control",
+      "declared_roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "inference.worker",
+      "declared_roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "objective.compiler",
+      "declared_roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "utility.ndu",
+      "declared_roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "neuron.runtime",
+      "declared_roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "intuition.policy",
+      "declared_roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "prompt.registry",
+      "declared_roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "prompt.optimizer",
+      "declared_roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "context.compiler",
+      "declared_roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "intelligence.control",
+      "declared_roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "cognitive.types",
+      "declared_roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "cognitive.store",
+      "declared_roots": [
+        "codex-rs/hepta-cognitive-store"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "cognitive.read",
+      "declared_roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "memory.retrieval",
+      "declared_roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "memory.federation",
+      "declared_roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "knowledge.graph",
+      "declared_roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "compact.engine",
+      "declared_roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "learning.ledger",
+      "declared_roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "learning.operator",
+      "declared_roots": [
+        "codex-rs/hepta-bellman-operator"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "learning.eval",
+      "declared_roots": [
+        "codex-rs/hepta-intelligence-eval"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "learning.artifacts",
+      "declared_roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "learning.plasticity",
+      "declared_roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "automation.taskflow",
+      "declared_roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "channel.matrix",
+      "declared_roots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "browser.servo",
+      "declared_roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "ui.control",
+      "declared_roots": [
+        "apps/hepta-control-ui"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "ui.native",
+      "declared_roots": [
+        "apps/hepta-native"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "control.runtime",
+      "declared_roots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    },
+    {
+      "module": "control.engineering",
+      "declared_roots": [
+        "tools/hepta-engineering-control"
+      ],
+      "missing_declared_roots": [],
+      "missing_evidence_paths": [],
+      "technical_document_present": true,
+      "unknown_dependency_ids": []
+    }
+  ],
+  "cargo_binding_count": 54,
+  "missing_bound_cargo_manifests": [],
+  "unknown_cargo_module_ids": [],
+  "remote_heads_snapshot": {
+    "count": 6480,
+    "sha256": "a94bf4336213cb6fdf9292f6c4404c3f8234693498d9eded9334755f8764089e",
+    "main": [
+      "ff52f085d221f648186fbedeae70999da33e1626"
+    ],
+    "interpretation": "Advertised refs at capture time; not proof that every branch is integrated or semantically reviewed."
+  }
+}
