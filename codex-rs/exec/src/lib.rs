@@ -960,7 +960,7 @@ async fn run_exec_session(args: ExecRunArgs) -> anyhow::Result<()> {
                 .shutdown()
                 .await
                 .map_err(|err| anyhow::anyhow!("in-process app-server shutdown failed: {err}"))?;
-            event_processor.print_final_output();
+            event_processor.print_final_output()?;
             return Ok(());
         }
         InitialOperation::UserTurn {
@@ -1133,10 +1133,11 @@ async fn run_exec_session(args: ExecRunArgs) -> anyhow::Result<()> {
     if let Err(err) = client.shutdown().await {
         warn!("in-process app-server shutdown failed: {err}");
     }
-    event_processor.print_final_output();
+    let output_result = event_processor.print_final_output();
     if error_seen {
         std::process::exit(1);
     }
+    output_result?;
 
     Ok(())
 }

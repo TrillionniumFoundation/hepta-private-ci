@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.exec-last-message.root-source-review.v1",
+  "status": "SOURCE_ACCEPTED_RUST_UNRUN",
+  "source_package_blob": "91548e07e219ab976e14a7c4a6e0af72961634bb",
+  "source_package_pin": {
+    "bytes": 1299022,
+    "sha256": "c53ca91cda6c7aa53ed1396f7bf9314983157f3986470afa52452914b6afdc67"
+  },
+  "reviewed": "Full seven-file patch and 115-line new binary/mock-SSE tests; actual affected human/lib contexts, main return chain, existing helper and failed-server fixture.",
+  "result": "The original io::Error now propagates through the private trait and both processors to run_exec_session/run_main. Human presentation is completed before returning the saved I/O result. Existing error_seen exit(1) keeps priority.",
+  "new_test_functions": 3,
+  "modes_per_function": [
+    "human",
+    "JSON"
+  ],
+  "test_result": "UNRUN",
+  "normal_gate": "just test --locked -p codex-exec -> just fix --locked -p codex-exec -> just fmt; all combined project TEST gates before any FIX/FMT",
+  "dependencies_and_sandbox_options_changed": false,
+  "atomic_or_fsync_output_contract_added": false,
+  "current_parent_before_files_must_match": true,
+  "original_dirty_checkout_modified": false
+}
