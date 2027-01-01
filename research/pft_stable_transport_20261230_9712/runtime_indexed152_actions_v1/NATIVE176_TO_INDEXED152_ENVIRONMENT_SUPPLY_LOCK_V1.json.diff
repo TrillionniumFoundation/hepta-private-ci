@@ -1,0 +1,174 @@
+--- Native176/ENVIRONMENT_SUPPLY_LOCK_V1.json
++++ indexed152/ENVIRONMENT_SUPPLY_LOCK_V1.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "pft.rankone.exact-environment-supply-lock.v1",
+-  "status": "PREPARED_NOT_EXECUTED",
++  "schema": "pft.indexed152.exact-environment-supply-lock.v1",
++  "status": "SOURCE_ONLY_NOT_ACQUIRED",
+   "target": {
+     "python": "3.13.18",
+     "implementation": "CPython",
+@@ -9,7 +9,7 @@
+     "os": "Linux",
+     "byteorder": "little"
+   },
+-  "original_science_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
++  "original_science_tree": "9234208c802b6920574d4946cfd55a8a3795a3bc",
+   "original_software_lock": {
+     "machine": "x86_64",
+     "official_class_source_sha256": {
+@@ -1455,95 +1455,31 @@
+   ],
+   "assets": [
+     {
+-      "name": "gate_body",
+-      "bytes": 6528,
+-      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/de29efa5e6ae428413415101b961ac11abbebbf4/research/pft_stable_transport_20261230_9712/disjoint_cell_factor_codec_v1/FACTOR_PAYLOAD_V1.bin",
++      "name": "config.json",
++      "bytes": 698,
++      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
++      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/config.json",
+       "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "patch_bundle",
+-      "bytes": 18432,
+-      "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/82d420463848a317f4f77ad3a47df0bcb603ad75/research/pft_stable_transport_20261230_9712/disjoint_local_rank_one_v1/LOCAL_ABSOLUTE_ROWS_F32_LE.bin",
++      "maximum_redirects": 4
++    },
++    {
++      "name": "tokenizer.json",
++      "bytes": 2114042,
++      "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
++      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/tokenizer.json",
+       "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "native88_results",
+-      "bytes": 268425,
+-      "sha256": "9668fdf1a07032ece2fe8d4d52d5f1cd00b34eee46ea93cd9a2a059a5a11a0f0",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/JOINT_NATIVE_RESULTS.json",
++      "maximum_redirects": 4
++    },
++    {
++      "name": "tokenizer_config.json",
++      "bytes": 4834,
++      "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
++      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/tokenizer_config.json",
+       "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "retention64_results",
+-      "bytes": 527506,
+-      "sha256": "e9ece9e78939b55905f54350ec56ca53e97af23360a8889ff7d4cdce75fe482e",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/RETENTION64_RESULTS.json",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "retention64_inputs",
+-      "bytes": 30297,
+-      "sha256": "2fe85e7a41554886a67d787af269d6551b64bc4f0acf5261a9a39f882784fbe1",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/RETENTION_INPUTS.json",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "teacher_gold",
+-      "bytes": 2421386,
+-      "sha256": "0be528f1711ed181b666602b31adef0a026df6e69adac1f16e39d9f038fe9224",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/KL_TEACHER.npz",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "free_gold",
+-      "bytes": 2421386,
+-      "sha256": "20343babc42eab1bc04a0509cf0e0b86f0df234fea11f3410267441a90695fe7",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_native_actual_v1/archive/native/science/KL_FREE.npz",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "parent_a",
+-      "bytes": 6456106,
+-      "sha256": "8d2b69100fec9af5eebe93c7fe3cc5f99587b0e43b20d92f44814e38676e38a4",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/parent_a/PARENT_NEW32.npz",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "parent_b",
+-      "bytes": 6456106,
+-      "sha256": "95991e48d2750c6771c2e2add7434d273de51a348d198ec103bf7e96438909e9",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/parent_b/PARENT_NEW32.npz",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "candidate_a",
+-      "bytes": 6456106,
+-      "sha256": "59514ef74cd5f0c20fa179235cb2142a1ad50f086f5730f80c1145508f631519",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/candidate_a/KL_NEW32.npz",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "candidate_b",
+-      "bytes": 6456106,
+-      "sha256": "1a1ecb881b4b7a40b9169e99987a15a07712917a42392d694b737191903c625d",
+-      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/555dc279f7c0d20cae61f289b4c4a67a00626b02/research/pft_stable_transport_20261230_9712/joint76_new_retention64_actual_v1/archive/native/science/captures/candidate_b/KL_NEW32.npz",
+-      "body_gets": 1,
+-      "maximum_redirects": 0
+-    },
+-    {
+-      "name": "model",
++      "maximum_redirects": 4
++    },
++    {
++      "name": "model.safetensors",
+       "bytes": 28143920,
+       "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+       "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/f1545025bb394553a7f4e547db0874886f05ef9c/model.safetensors",
+@@ -1551,18 +1487,26 @@
+       "maximum_redirects": 4
+     }
+   ],
+-  "asset_count": 12,
+-  "asset_bytes": 59662304,
+-  "total_objects": 52,
+-  "total_download_body_bytes": 335617260,
+-  "download_body_cap": 402653184,
+-  "max_body_gets": 52,
+-  "max_redirect_hops": 4,
+-  "max_http_opens": 56,
++  "asset_count": 4,
++  "asset_bytes": 30263494,
++  "total_objects": 44,
++  "total_download_body_bytes": 306218450,
++  "download_body_cap": 335544320,
++  "max_body_gets": 44,
++  "max_redirect_hops": 16,
++  "max_http_opens": 60,
+   "automatic_retry": false,
+   "range_resume": false,
+   "large_artifact_bytes_already_fetched": 0,
+   "installations": 0,
+   "model_loads": 0,
+-  "source_policy": "The original science, thresholds, software lock, source classes and aliases remain exact. Mismatch stops preparation/dispatch; no substitutions."
++  "source_policy": {
++    "wheel_and_python_entries_unchanged_from_successful_native176": true,
++    "original_software_lock_unchanged": true,
++    "new_asset_roster": "Only the four frozen model files; three small byte inputs travel in checkout.",
++    "prior_52_object_run_not_replayed": true,
++    "unused_old_capture_or_candidate_assets_removed": true,
++    "official_model_revision": "f1545025bb394553a7f4e547db0874886f05ef9c",
++    "HTTP_hash_admission_required_before_use": true
++  }
+ }

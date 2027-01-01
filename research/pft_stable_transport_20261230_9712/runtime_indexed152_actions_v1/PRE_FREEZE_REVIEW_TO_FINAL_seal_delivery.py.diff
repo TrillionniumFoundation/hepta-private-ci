@@ -1,0 +1,23 @@
+--- pre-freeze-review/seal_delivery.py
++++ final-source/seal_delivery.py
+@@ -64,7 +64,8 @@
+         fp = identity(source / "SOURCE_FREEZE_ACTIONS_V1.json", 65536)
+         need(fp["sha256"] == args.freeze_sha256, "DELIVERY_SOURCE_FREEZE_PIN")
+         freeze = json.loads((source / "SOURCE_FREEZE_ACTIONS_V1.json").read_bytes())
+-        need(freeze["schema"] == "pft.indexed152-actions.source-freeze.v1", "DELIVERY_SOURCE_SCHEMA")
++        need(freeze["schema"] == "pft.indexed152-actions.source-freeze.v1" and
++             len(freeze["files"]) == 12, "DELIVERY_SOURCE_SCHEMA")
+         for name, pin in freeze["files"].items():
+             relative = Path(name)
+             need(not relative.is_absolute() and ".." not in relative.parts, "DELIVERY_SOURCE_PATH")
+@@ -89,7 +90,9 @@
+                 need(len(seal["members"]) < 64 and not path.is_symlink(), "DELIVERY_ROSTER")
+                 pin = identity(path, CAP)
+                 total += pin["bytes"]
+-                need(total + 65536 <= CAP, "DELIVERY_TOTAL")
++                # Reserve the duplicated bounded receipt and failure note in the
++                # independent delivery artifact as well as this delivery seal.
++                need(total + (512 << 10) + 131072 <= CAP, "DELIVERY_TOTAL")
+                 seal["members"].append({"path": path.relative_to(artifacts).as_posix(), **pin})
+         seal["artifact_bytes"] = total
+         seal["artifact_ready"] = True

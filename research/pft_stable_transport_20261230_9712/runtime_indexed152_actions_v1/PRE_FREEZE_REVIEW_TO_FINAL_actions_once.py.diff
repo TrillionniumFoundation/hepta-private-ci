@@ -1,0 +1,73 @@
+--- pre-freeze-review/actions_once.py
++++ final-source/actions_once.py
+@@ -443,10 +443,13 @@
+          receipt["interfaces_completed"] is True and receipt["source_unchanged"] is True and
+          receipt["inventory_complete"] is True and receipt["terminal_unknown"] is False and
+          receipt["actions_context"] == RESULT["actions_context"] and
++         receipt["admission_identity"] == RESULT["admission_identity"] and
++         receipt["source_before"] == RESULT["source_before"] and
+          receipt["indexed_source_before"]["freeze"] == INDEXED_FREEZE and
+          not receipt["errors"], "INTERFACES_PARENT_ACCEPTED")
+     files = {row["path"]: row for row in seal["members"]}
+-    need("RUN_RECEIPT.json" in files and
++    need(len(files) == len(seal["members"]) <= 64 and
++         seal["receipt_identity"] == receipt_pin and "RUN_RECEIPT.json" in files and
+          {k: files["RUN_RECEIPT.json"][k] for k in ("bytes", "sha256")} == receipt_pin,
+          "INTERFACES_RECEIPT_SEALED")
+     for row in seal["members"]:
+@@ -470,6 +473,8 @@
+     owner = parse(owner_raw)
+     need(owner["status"] == "completed_interfaces" and owner["child_result"] == child_pin and
+          owner["mode"] == "interfaces8" and not owner["terminal_unknown"] and
++         owner["admission"]["source_freeze"] == INDEXED_FREEZE and
++         owner["admission"]["run_id"] == NAMESPACE + "-" + run_id + "-interfaces" and
+          owner["source_after"] == owner["source_before"] and
+          owner["inventory_complete"] is True and not owner["errors"],
+          "INTERFACES_REAL_OWNER")
+@@ -610,13 +615,15 @@
+               "no_model_array_or_ELF_reexecution": True}
+     RESULT["archive"] = record
+     need(not OWN.children() and not RESULT["terminal_unknown"], "ARCHIVE_KNOWN_EMPTY_OWNED_TREE")
+-    paths, directories = [], [folder] if folder.exists() else []
++    paths, directories, entries_seen = [], [folder] if folder.exists() else [], 0
+     while directories:
+         tick(deadline)
+         current = directories.pop()
+         need(current.is_dir() and not current.is_symlink(), "ARCHIVE_DIRECTORY")
+         with os.scandir(current) as entries:
+             for e in entries:
++                entries_seen += 1
++                need(entries_seen <= 32768, "ARCHIVE_ENTRY_CAP")
+                 need(not e.is_symlink(), "ARCHIVE_SYMLINK")
+                 if e.is_dir(follow_symlinks=False):
+                     directories.append(Path(e.path))
+@@ -681,7 +688,8 @@
+ 
+ def artifact_inventory():
+     records, total = {}, 0
+-    for directory, dirs, files in os.walk(ART, followlinks=False):
++    def walk_error(error): raise error
++    for directory, dirs, files in os.walk(ART, followlinks=False, onerror=walk_error):
+         need(all(not (Path(directory) / n).is_symlink() for n in dirs), "ARTIFACT_DIRECTORY_LINK")
+         for name in files:
+             path = Path(directory) / name
+@@ -777,7 +785,7 @@
+         need(fp["sha256"] == args.freeze_sha256, "ACTIONS_FREEZE_PIN")
+         freeze = parse(fr)
+         need(freeze["schema"] == "pft.indexed152-actions.source-freeze.v1" and
+-             10 <= len(freeze["files"]) <= 24, "ACTIONS_FREEZE_SCHEMA")
++             len(freeze["files"]) == 12, "ACTIONS_FREEZE_SCHEMA")
+         source_before = source_check(freeze, time.monotonic() + 30)
+         RESULT["source_before"] = source_before
+         binding, indexed_before = binding_and_source(time.monotonic() + 30)
+@@ -881,7 +889,9 @@
+             except BaseException as error: failure("raw_archive", error)
+             try:
+                 RESULT["artifact_inventory"], total = artifact_inventory()
+-                need(total + RECEIPT_CAP + 65536 <= PUBLIC_TOTAL, "FINAL_ARTIFACT_RESERVATION")
++                # Include the final receipt and its small independent delivery copy,
++                # plus delivery seal and a possible finalization-failure note.
++                need(total + 2 * RECEIPT_CAP + 131072 <= PUBLIC_TOTAL, "FINAL_ARTIFACT_RESERVATION")
+                 RESULT["artifact_bytes_before_final_receipt"] = total
+                 RESULT["inventory_complete"] = True
+             except BaseException as error: failure("artifact_inventory", error)

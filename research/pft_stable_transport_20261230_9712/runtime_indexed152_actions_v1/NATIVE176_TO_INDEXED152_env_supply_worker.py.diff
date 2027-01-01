@@ -1,0 +1,78 @@
+--- Native176/env_supply_worker.py
++++ indexed152/env_supply_worker.py
+@@ -19,12 +19,12 @@
+ import urllib.request
+ import zipfile
+ 
+-SCHEMA = "pft.rankone.environment-worker.v4"
+-ROOT_NAME = "pft971240-rankone-exact-env-v1"
++SCHEMA = "pft.indexed152.environment-worker.v1"
++ROOT_NAME = "pft971240-indexed152-exact-env-v1"
+ SOURCE = Path(__file__).resolve().parent
+ CHUNK = 65536
+-TOTAL_BYTES = 335617260
+-BODY_CAP = 384 << 20
++TOTAL_BYTES = 306218450
++BODY_CAP = 320 << 20
+ RESULT_CAP = 1 << 20
+ STAGE = None
+ DEADLINE = None
+@@ -181,7 +181,7 @@
+     need(lock["target"]["python"] == "3.13.18" and lock["target"]["architecture"] == "x86_64",
+          "LOCK_TARGET")
+     need(lock["wheel_count"] == len(lock["wheels"]) == 39 and
+-         lock["asset_count"] == len(lock["assets"]) == 12, "LOCK_ROSTER")
++         lock["asset_count"] == len(lock["assets"]) == 4, "LOCK_ROSTER")
+     objects = []
+     for wheel in lock["wheels"]:
+         objects.append({"id": "wheel:" + wheel["name"], "kind": "wheel",
+@@ -197,9 +197,9 @@
+                         "relative": "assets/" + asset["name"], "url": asset["url"],
+                         "bytes": asset["bytes"], "sha256": asset["sha256"],
+                         "maximum_redirects": asset["maximum_redirects"]})
+-    need(len(objects) == 52 and sum(x["bytes"] for x in objects) == TOTAL_BYTES, "LOCK_TOTAL")
+-    need(len({x["id"] for x in objects}) == 52 and
+-         len({x["relative"] for x in objects}) == 52, "LOCK_UNIQUENESS")
++    need(len(objects) == 44 and sum(x["bytes"] for x in objects) == TOTAL_BYTES, "LOCK_TOTAL")
++    need(len({x["id"] for x in objects}) == 44 and
++         len({x["relative"] for x in objects}) == 44, "LOCK_UNIQUENESS")
+     for obj in objects:
+         safe_relative(obj["relative"])
+         need(type(obj["bytes"]) is int and 0 < obj["bytes"] <= 200 << 20 and
+@@ -236,15 +236,15 @@
+     response = None
+     written_digest = hashlib.sha256()
+     RESULT["body_get_attempts"] += 1
+-    need(RESULT["body_get_attempts"] <= 52, "GET_CAP")
++    need(RESULT["body_get_attempts"] <= 44, "GET_CAP")
+     try:
+         url = obj["url"]
+-        model = obj["id"] == "asset:model"
++        model = obj["id"] in ("asset:config.json", "asset:tokenizer.json", "asset:tokenizer_config.json", "asset:model.safetensors")
+         for number in range(obj["maximum_redirects"] + 1):
+             tick()
+             allowed_url(url, model)
+             RESULT["http_open_attempted"] += 1
+-            need(RESULT["http_open_attempted"] <= 56, "HTTP_OPEN_CAP")
++            need(RESULT["http_open_attempted"] <= 60, "HTTP_OPEN_CAP")
+             request = urllib.request.Request(url, method="GET",
+                       headers={"Accept": "application/octet-stream", "Accept-Encoding": "identity",
+                                "User-Agent": "PFT-exact-environment-v1"})
+@@ -260,7 +260,7 @@
+                     url = urllib.parse.urljoin(url, locations[0])
+                     u = allowed_url(url, True)
+                     RESULT["redirect_hops"] += 1
+-                    need(RESULT["redirect_hops"] <= 4, "REDIRECT_CAP")
++                    need(RESULT["redirect_hops"] <= 16, "REDIRECT_CAP")
+                     rec["redirects"].append({"status": ex.code, "host": u.hostname,
+                             "path_sha256": hashlib.sha256(u.path.encode()).hexdigest(),
+                             "query_recorded": False})
+@@ -360,7 +360,7 @@
+             need(obj["id"] == "wheel:transformers", "EARLY_CLASS_ORDER")
+             class_pins(lock, root, obj)
+             RESULT["early_original_class_gate_passed"] = True
+-    need(len(RESULT["objects"]) == 52 and RESULT["http_body_bytes_returned"] == TOTAL_BYTES and
++    need(len(RESULT["objects"]) == 44 and RESULT["http_body_bytes_returned"] == TOTAL_BYTES and
+          all(x["status"] == "verified" for x in RESULT["objects"]), "ACQUISITION_TOTAL")
+     manifest = {"schema": "pft.rankone.acquired-objects.v1",
+                 "objects": [{"id": o["id"], "relative": o["relative"], "bytes": o["bytes"],

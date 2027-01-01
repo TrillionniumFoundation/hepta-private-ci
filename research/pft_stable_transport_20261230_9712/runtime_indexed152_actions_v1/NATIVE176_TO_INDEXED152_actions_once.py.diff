@@ -1,0 +1,927 @@
+--- Native176/actions_once.py
++++ indexed152/actions_once.py
+@@ -1,5 +1,6 @@
+-"""New matched176 Actions run: unchanged V5 supply; one reviewed matched science outer."""
++"""New Actions supply and two separately admitted indexed12 owner modes; no old science replay."""
+ import argparse
++import ctypes
+ import hashlib
+ import io
+ import json
+@@ -21,29 +22,28 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-rankone-actions-matched176-v1"
+-LOCK_SHA = "49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059"
+-LOCK_BYTES = 69357
+-SCIENCE_FREEZE_SHA = "30ce92db90b202415855f09d7a880a752b9e7ca6cd7af8998cccb986a88a6047"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1"
++LOCK_SHA = "4eed8ab761f9b974b0bee2801a75a559b8d932912b73fc98b0f53d034dbebc3a"
++LOCK_BYTES = 65707
++INDEXED_FREEZE = {'bytes': 87614, 'sha256': '8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a'}
+ LOG_CAP = 4 << 20
+ LOG_TOTAL = 4 << 20
+-SCIENCE_ARCHIVE_CAP = 52 << 20
+-PUBLIC_TOTAL = 64 << 20
++SCIENCE_ARCHIVE_CAP = 153 << 20
++PUBLIC_TOTAL = 160 << 20
+ RECEIPT_CAP = 512 << 10
+ TASK_DISK_CAP = 4 << 30
+ PIP_BOOT = ("import runpy,sys;w=sys.argv.pop(1);sys.path.insert(0,w);"
+             "runpy.run_module('pip',run_name='__main__')")
+-RESULT = {"schema": "pft.rankone.actions-matched176.owner.v1", "completed": False,
++RESULT = {"schema": "pft.runtime-indexed152.actions-owner.v1", "completed": False,
+           "scientific_completed": False, "scientific_gates_passed": False,
+-          "matched_scientific_gates_passed": False, "historical_gates_passed": False,
+-          "combined_gates_passed": False, "errors": [],
+-          "phases": [], "io": {}, "automatic_retry": False, "provider": "github_actions",
+-          "normal_hepta_compute_request": False, "old_cloud_request_replayed": False,
+-          "environment_package_model_imports_by_owner": 0, "source_unchanged": False,
+-          "terminal_unknown": False, "inventory_complete": False,
+-          "provisioning_outside_scientific_600_seconds": True,
++          "interfaces_completed": False, "errors": [], "phases": [], "io": {},
++          "automatic_retry": False, "provider": "github_actions", "terminal_unknown": False,
++          "inventory_complete": False, "source_unchanged": False,
++          "old_H_Colab_Kaggle_requests_replayed": False,
++          "original_381_sources_modified": False,
+           "setup_python_cpu_rss_download_attempts": None,
+-          "provider_cost_or_monetary_cost": None}
++          "provider_cost_or_monetary_cost": None,
++          "native_separate_wait4_CPU_RSS": None, "native_original_stdout_stderr": None}
+ OUT = ROOT = ART = None
+ STAGE_DEADLINE = None
+ SCIENTIFIC_DEADLINE = None
+@@ -218,7 +218,7 @@
+                   "bytes": p["bytes"], "sha256": p["sha256"]})
+     items.extend({"id": "asset:" + x["name"], "path": ROOT / "assets" / x["name"],
+                   "bytes": x["bytes"], "sha256": x["sha256"]} for x in lock["assets"])
+-    need(len(items) == 52 and sum(x["bytes"] for x in items) == 335617260, "52_OBJECTS")
++    need(len(items) == 44 and sum(x["bytes"] for x in items) == 306218450, "44_OBJECTS")
+     return items
+ 
+ def hash_objects(lock, deadline):
+@@ -243,7 +243,11 @@
+         "HF_HOME": str(OUT / "home/huggingface")}
+ 
+ def constrain_child(cpu, address_space, file_cap):
++    parent = os.getpid()
+     def apply():
++        libc = ctypes.CDLL(None, use_errno=True)
++        if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0 or os.getppid() != parent:
++            os._exit(125)
+         resource.setrlimit(resource.RLIMIT_CPU, cpu)
+         resource.setrlimit(resource.RLIMIT_AS, (address_space, address_space))
+         resource.setrlimit(resource.RLIMIT_FSIZE, (file_cap, file_cap))
+@@ -382,203 +386,333 @@
+     RESULT["bootstrap_pip_before"] = {"basename": files[0].name, **pin}
+     return files[0], pin
+ 
+-def list_native(native):
+-    items, pending, count, total = [], [("", native)], 0, 0
+-    if not native.exists():
+-        return items
+-    need(native.is_dir() and not native.is_symlink(), "NATIVE_DIRECTORY")
+-    while pending:
+-        rel, directory = pending.pop()
+-        with os.scandir(directory) as entries:
+-            for e in entries:
+-                count += 1
+-                need(count <= 128, "NATIVE_ENTRY_CAP")
+-                name = str(Path(rel) / e.name)
+-                need(not e.is_symlink(), "NATIVE_SYMLINK")
+-                if e.is_dir(follow_symlinks=False):
+-                    pending.append((name, Path(e.path)))
+-                else:
+-                    st = e.stat(follow_symlinks=False)
+-                    need(stat.S_ISREG(st.st_mode) and st.st_size <= 32 << 20, "NATIVE_FILE")
+-                    total += st.st_size
+-                    need(total <= (48 << 20) + 131072, "NATIVE_TOTAL")
+-                    items.append(("native/" + name, Path(e.path), st.st_size))
+-    return sorted(items)
++def indexed_root():
++    root = SOURCE.parent.parent / "runtime_pythia_indexed12_provider_v1"
++    need(root.is_dir() and not root.is_symlink() and root.resolve(strict=True) == root,
++         "FIXED_INDEXED_SOURCE_ROOT")
++    return root
++
++
++def binding_and_source(deadline):
++    binding_raw, _ = read(SOURCE / "INDEXED_SOURCE_BINDING_V1.json", 65536, deadline=deadline)
++    binding = parse(binding_raw)
++    need(binding["schema"] == "pft.indexed152-actions-source-binding.v1" and
++         binding["source_freeze"] == INDEXED_FREEZE and binding["source_bound_files"] == 381,
++         "INDEXED_BINDING")
++    root = indexed_root()
++    raw, fp = read(root / "SOURCE_FREEZE_V1.json", 1 << 20, INDEXED_FREEZE, deadline=deadline)
++    freeze = parse(raw)
++    need(len(freeze["files"]) == 381, "INDEXED_BOUND_FILE_COUNT")
++    seen = {}
++    for name, full_pin in sorted(freeze["files"].items()):
++        relative = Path(name)
++        need(not relative.is_absolute() and ".." not in relative.parts and
++             str(relative) == name and "\\" not in name, "INDEXED_RELATIVE")
++        expected = {k: full_pin[k] for k in ("bytes", "sha256")}
++        _, seen[name] = read(root / relative, 1 << 20, expected, False, deadline)
++    _, fixture = read(root / "FIXTURES_V1.json", 65536, binding["fixture_pin"], False, deadline)
++    summary = {"freeze": fp, "bound_count": len(seen),
++               "observed_identity_map_sha256": hashlib.sha256(encoded(seen)).hexdigest(),
++               "fixture": fixture, "unchanged_from_original_381": True}
++    return binding, summary
++
++
++def indexed_environment(base, prefix):
++    env = environment(base, prefix)
++    # The frozen indexed owner rejects loader overrides. Official copied Python
++    # must work with its own installed loader configuration, or this run refuses.
++    env.pop("LD_LIBRARY_PATH", None)
++    need(not any(k.startswith("HEPTA_HIA_") for k in env) and "LD_PRELOAD" not in env,
++         "NO_NATIVE_SELECTOR_ENV")
++    return env
++
++
++def verify_previous_interfaces(run_id, binding):
++    previous = OUT.parent / (NAMESPACE + "-" + run_id + "-interfaces")
++    need(previous.is_dir() and previous.resolve(strict=True) == previous,
++         "PREVIOUS_INTERFACE_OUTPUT")
++    seal_raw, seal_pin = read(previous / "DELIVERY_SEAL.json", 65536)
++    seal = parse(seal_raw)
++    need(seal["schema"] == "pft.indexed152-actions.delivery.v1" and
++         seal["mode"] == "interfaces" and seal["run_id"] == run_id and
++         seal["artifact_ready"] is True and seal["owner_completed"] is True and
++         not seal["errors"], "INTERFACES_DELIVERY_SEAL")
++    receipt_raw, receipt_pin = read(previous / "artifacts/RUN_RECEIPT.json", RECEIPT_CAP)
++    receipt = parse(receipt_raw)
++    need(receipt["mode"] == "interfaces" and receipt["completed"] is True and
++         receipt["interfaces_completed"] is True and receipt["source_unchanged"] is True and
++         receipt["inventory_complete"] is True and receipt["terminal_unknown"] is False and
++         receipt["actions_context"] == RESULT["actions_context"] and
++         receipt["admission_identity"] == RESULT["admission_identity"] and
++         receipt["source_before"] == RESULT["source_before"] and
++         receipt["indexed_source_before"]["freeze"] == INDEXED_FREEZE and
++         not receipt["errors"], "INTERFACES_PARENT_ACCEPTED")
++    files = {row["path"]: row for row in seal["members"]}
++    need(len(files) == len(seal["members"]) <= 64 and
++         seal["receipt_identity"] == receipt_pin and "RUN_RECEIPT.json" in files and
++         {k: files["RUN_RECEIPT.json"][k] for k in ("bytes", "sha256")} == receipt_pin,
++         "INTERFACES_RECEIPT_SEALED")
++    for row in seal["members"]:
++        name = row["path"]
++        rel = Path(name)
++        need(not rel.is_absolute() and ".." not in rel.parts and str(rel) == name,
++             "INTERFACES_SEAL_RELATIVE")
++        read(previous / "artifacts" / rel, PUBLIC_TOTAL,
++             {k: row[k] for k in ("bytes", "sha256")}, False)
++    child_raw, child_pin = read(previous / "interfaces/INTERFACE_RESULT.json", 65536)
++    child = parse(child_raw)
++    need(child["status"] == "passed" and child["groups"] == 8 and
++         child["API_entries"] == len(child["records"]) == 9 and
++         all(x["pass"] is True for x in child["records"]) and
++         sum("returned" in x for x in child["records"]) == 4 and
++         sum("refused" in x for x in child["records"]) == 5 and
++         all(child[k] == 0 for k in ("model_calls", "ELF_invocations", "VM_calls",
++             "native_calls", "geometry_pack_calls", "old_qualification_replays")),
++         "INTERFACES_NINE_COMPLETE_RECORDS")
++    owner_raw, owner_pin = read(previous / "interfaces/OWNER_RESULT.json", 1 << 20)
++    owner = parse(owner_raw)
++    need(owner["status"] == "completed_interfaces" and owner["child_result"] == child_pin and
++         owner["mode"] == "interfaces8" and not owner["terminal_unknown"] and
++         owner["admission"]["source_freeze"] == INDEXED_FREEZE and
++         owner["admission"]["run_id"] == NAMESPACE + "-" + run_id + "-interfaces" and
++         owner["source_after"] == owner["source_before"] and
++         owner["inventory_complete"] is True and not owner["errors"],
++         "INTERFACES_REAL_OWNER")
++    RESULT["prior_interfaces"] = {"receipt": receipt_pin, "delivery_seal": seal_pin,
++        "interface_result": child_pin, "owner_result": owner_pin,
++        "groups": 8, "API_entries": 9, "returns": 4, "refusals": 5,
++        "upload_step_required_by_workflow": True,
++        "permanent_remote_artifact_retention_not_independently_observed_here": True}
++
++
++def provision_byte_assets(lock, binding, deadline):
++    # The four official model assets are already acquired/verified by A/B.
++    assets = {}
++    for record in lock["assets"]:
++        name = record["name"]
++        expected = binding["downloaded_assets"][name]
++        path = ROOT / "assets" / name
++        read(path, expected["bytes"], expected, False, deadline)
++        assets[name] = str(path)
++    transferred = {}
++    for name, expected in sorted(binding["checked_out_assets"].items()):
++        raw, seen = read(SOURCE / "assets" / name, expected["bytes"], expected, deadline=deadline)
++        dest = ROOT / "assets" / name
++        written = write_new(dest, raw, expected["bytes"])
++        need(written == seen, "OPAQUE_ASSET_COPY")
++        read(dest, expected["bytes"], expected, False, deadline)
++        transferred[name] = {"source": seen, "destination": written,
++                             "scientific_decode_or_reconstruction": False}
++        assets[name] = str(dest)
++    need(len(assets) == 7 and sum(x["bytes"] for x in binding["downloaded_assets"].values()) == 30263494,
++         "MODEL_INPUT_ROSTER")
++    RESULT["checked_out_asset_transfers"] = transferred
++    return assets
++
++
++def run_indexed(mode, python, prefix, binding, assets, deadline):
++    need(mode in ("interfaces8", "model152"), "OWNER_MODE")
++    short = "interfaces" if mode == "interfaces8" else "model"
++    output = OUT / short
++    _, pp = read(python, 64 << 20, keep=False, deadline=deadline)
++    need(python.resolve(strict=True) == python and not python.is_symlink(), "COPIED_PYTHON_REGULAR")
++    root = indexed_root()
++    admission = {"schema": "pft.indexed12-owner-admission.v1", "authorized": True,
++        "mode": mode, "run_id": NAMESPACE + "-" + RESULT["actions_context"]["run_id"] + "-" + short,
++        "source_root": str(root), "output_root": str(output),
++        "source_freeze": INDEXED_FREEZE, "fixture_pin": binding["fixture_pin"],
++        "worker_package_sha256": binding["worker_package_sha256"],
++        "python": {"path": str(python), **pp}, "assets": assets,
++        "input_roots": [str(ROOT / "assets"), str(root / "vendor/Hepta")],
++        "hepta_root": str(root / "vendor/Hepta"),
++        "tokenizer_sha256": binding["downloaded_assets"]["tokenizer.json"]["sha256"],
++        "actions_root_admission": RESULT["admission_identity"],
++        "separate_mode_authorization": True,
++        "model_requires_prior_completed_interfaces": mode == "model152"}
++    apath = ART / (short.upper() + "_ADMISSION.json")
++    apin = write_new(apath, encoded(admission), 65536)
++    RESULT[short + "_admission"] = apin
++    boot = ("import runpy,sys;sys.path.insert(0,sys.argv[1]);"
++            "sys.argv=[sys.argv[1]+'/owner_once.py',sys.argv[2]];"
++            "runpy.run_path(sys.argv[0],run_name='__main__')")
++    argv = [str(python), "-I", "-B"] + (["-S"] if mode == "interfaces8" else [])
++    argv += ["-c", boot, str(root / "owning"), str(apath)]
++    record = None
++    try:
++        record = phase(short, argv, indexed_environment(python, prefix), deadline,
++                       (70, 75) if mode == "interfaces8" else (500, 510),
++                       512 << 20 if mode == "interfaces8" else 8 << 30,
++                       PUBLIC_TOTAL, 1 << 20, 1 << 20)
++    finally:
++        # Preserve nested UNKNOWN/failure even when our outer wait4 is terminal.
++        p = output / "OWNER_RESULT.json"
++        if p.is_file() and not p.is_symlink():
++            try:
++                raw, ident = read(p, 1 << 20)
++                doc = parse(raw)
++                RESULT[short + "_owner"] = {"identity": ident, "status": doc.get("status"),
++                    "terminal_unknown": doc.get("terminal_unknown"),
++                    "start_attempted": doc.get("start_attempted"),
++                    "handle_returned": doc.get("handle_returned"),
++                    "complete_owned_cost_available": doc.get("complete_owned_cost_available")}
++                if doc.get("terminal_unknown") is not False:
++                    RESULT["terminal_unknown"] = True
++            except BaseException as error:
++                failure(short + "_owner_receipt", error)
++    need(record is not None and record["completed"], "INDEXED_OWNER_PHASE")
++    raw, owner_pin = read(output / "OWNER_RESULT.json", 1 << 20, deadline=deadline)
++    stdout, _ = read(ART / "logs" / (short + ".stdout"), 1 << 20, record["stdout"], deadline=deadline)
++    need(raw == stdout, "INDEXED_OWNER_STDOUT_FILE")
++    owner = parse(raw)
++    acceptable = ("completed_interfaces",) if mode == "interfaces8" else (
++                  "completed_scientific_pass", "completed_scientific_negative")
++    need(owner["status"] in acceptable and owner["inventory_complete"] is True and
++         owner["terminal_unknown"] is False and not owner["errors"] and
++         not owner.get("cleanup_errors") and owner["complete_owned_cost_available"] is True and
++         owner["source_after"] == owner["source_before"], "INDEXED_OWNER_ACCEPTANCE")
++    name = "INTERFACE_RESULT.json" if mode == "interfaces8" else "COMBINATION_RESULT.json"
++    child_raw, child_pin = read(output / name, 1 << 20, owner["child_result"], deadline=deadline)
++    result = parse(child_raw)
++    if mode == "interfaces8":
++        need(result["status"] == "passed" and result["groups"] == 8 and
++             result["API_entries"] == len(result["records"]) == 9 and
++             all(x["pass"] is True for x in result["records"]) and
++             sum("returned" in x for x in result["records"]) == 4 and
++             sum("refused" in x for x in result["records"]) == 5,
++             "INTERFACE_EIGHT_GROUPS")
++        RESULT["interfaces_completed"] = True
++    else:
++        need(result["status"] in ("completed_passed", "completed_negative"), "MODEL_COMPLETE_STATUS")
++        RESULT["scientific_completed"] = True
++        RESULT["scientific_gates_passed"] = result["scientific_gates_passed"]
++        RESULT["scientific_status"] = result["status"]
++        RESULT["scientific_counts"] = result["counts"]
++    RESULT[short + "_accepted"] = {"owner": owner_pin, "result": child_pin,
++        "owner_status": owner["status"], "result_status": result["status"],
++        "raw_records_archive_required": True,
++        "nested_wait4_is_not_added_to_actions_phase_cost": True}
++
+ 
+ class CapFile:
+     def __init__(self, stream, cap):
+-        self.stream, self.cap = stream, cap
+-        self.bytes_returned = 0
++        self.stream, self.cap, self.bytes_returned = stream, cap, 0
+     def write(self, data):
+         need(self.stream.tell() + len(data) <= self.cap, "ARCHIVE_CAP")
+         n = self.stream.write(data)
++        bump("archive_write_bytes_returned", n)
+         self.bytes_returned += n
+-        bump("archive_write_bytes_returned", n)
++        need(n == len(data), "ARCHIVE_SHORT_WRITE")
+         return n
+-    def tell(self):
+-        return self.stream.tell()
+-    def seek(self, *args):
+-        return self.stream.seek(*args)
+-    def flush(self):
+-        return self.stream.flush()
+-
+-def archive_science(native, source_pins, deadline):
+-    target, part = ART / "NATIVE_RESULTS_ARCHIVE.zip", ART / "NATIVE_RESULTS_ARCHIVE.zip.part"
+-    need(not target.exists(), "ARCHIVE_TARGET_EXISTS")
+-    items = list_native(native)
+-    for rel in sorted(source_pins):
+-        if rel.startswith("science/"):
+-            p = SOURCE / rel
+-            items.append(("source/" + rel.removeprefix("science/"), p, source_pins[rel]["bytes"]))
+-    for name in ("science.stdout", "science.stderr"):
+-        p = ART / "logs" / name
+-        if p.is_file() and not p.is_symlink():
+-            items.append(("provider/" + name, p, p.stat().st_size))
+-    manifest_path = ART / "INPUT_PATHS.json"
+-    if manifest_path.is_file():
+-        items.append(("provider/INPUT_PATHS.json", manifest_path, manifest_path.stat().st_size))
+-    need(len(items) <= 64 and len({x[0] for x in items}) == len(items), "ARCHIVE_ROSTER")
+-    record = {"schema": "pft.rankone.actions-archive-manifest.v1", "completed": False,
+-              "members": [], "models_or_arrays_decoded": 0, "source_of_bytes": "this run only"}
++    def tell(self): return self.stream.tell()
++    def seek(self, *args): return self.stream.seek(*args)
++    def flush(self): return self.stream.flush()
++
++
++def archive_owned_output(mode, deadline):
++    folder = OUT / mode
++    record = {"schema": "pft.indexed152-actions.archive.v1", "mode": mode,
++              "completed": False, "promoted_fsynced": False,
++              "no_model_array_or_ELF_reexecution": True}
+     RESULT["archive"] = record
++    need(not OWN.children() and not RESULT["terminal_unknown"], "ARCHIVE_KNOWN_EMPTY_OWNED_TREE")
++    paths, directories, entries_seen = [], [folder] if folder.exists() else [], 0
++    while directories:
++        tick(deadline)
++        current = directories.pop()
++        need(current.is_dir() and not current.is_symlink(), "ARCHIVE_DIRECTORY")
++        with os.scandir(current) as entries:
++            for e in entries:
++                entries_seen += 1
++                need(entries_seen <= 32768, "ARCHIVE_ENTRY_CAP")
++                need(not e.is_symlink(), "ARCHIVE_SYMLINK")
++                if e.is_dir(follow_symlinks=False):
++                    directories.append(Path(e.path))
++                else:
++                    st = e.stat(follow_symlinks=False)
++                    need(stat.S_ISREG(st.st_mode), "ARCHIVE_FILE_TYPE")
++                    rel = Path(e.path).relative_to(OUT).as_posix()
++                    need(len(rel.encode()) <= 512 and len(paths) < 8192, "ARCHIVE_ROSTER")
++                    paths.append((rel, Path(e.path), st.st_size))
++    paths.sort()
++    manifest = {"schema": "pft.indexed152-actions.raw-archive-manifest.v1", "mode": mode,
++                "files": [], "complete_after_known_owner_terminal": False,
++                "scope": "All regular owner-output bytes; no source regeneration or tensor decoding"}
++    part, final = ART / "INDEXED_RESULTS_ARCHIVE.zip.part", ART / "INDEXED_RESULTS_ARCHIVE.zip"
+     fd = os.open(part, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+     with os.fdopen(fd, "w+b") as rawout:
+         sink = CapFile(rawout, SCIENCE_ARCHIVE_CAP)
+         with zipfile.ZipFile(sink, "w", compression=zipfile.ZIP_STORED, allowZip64=False) as z:
+-            for rel, path, expected_size in items:
++            for rel, path, size in paths:
+                 tick(deadline)
+-                srcfd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+-                digest, count = hashlib.sha256(), 0
++                fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+                 try:
+-                    before = os.fstat(srcfd)
+-                    need(stat.S_ISREG(before.st_mode) and before.st_size == expected_size,
+-                         "ARCHIVE_SOURCE_SIZE")
++                    before = os.fstat(fd)
++                    need(stat.S_ISREG(before.st_mode) and before.st_size == size, "ARCHIVE_FILE_CHANGED")
++                    digest, count = hashlib.sha256(), 0
+                     info = zipfile.ZipInfo(rel, (1980, 1, 1, 0, 0, 0))
+                     info.compress_type, info.external_attr = zipfile.ZIP_STORED, 0o100600 << 16
+-                    with z.open(info, "w") as member:
++                    with z.open(info, "w") as destination:
+                         while True:
+                             tick(deadline)
+-                            block = os.read(srcfd, 65536)
+-                            bump("archive_read_bytes_returned", len(block))
+-                            if not block:
+-                                break
+-                            count += len(block)
+-                            need(count <= expected_size, "ARCHIVE_SOURCE_GROWTH")
+-                            digest.update(block)
+-                            member.write(block)
+-                    after = os.fstat(srcfd)
+-                    key = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+-                    need(key(before) == key(after) and count == expected_size, "ARCHIVE_SOURCE_CHANGED")
++                            chunk = os.read(fd, 65536)
++                            bump("archive_read_bytes_returned", len(chunk))
++                            if not chunk: break
++                            count += len(chunk)
++                            need(count <= size, "ARCHIVE_FILE_GREW")
++                            digest.update(chunk)
++                            need(destination.write(chunk) == len(chunk), "ARCHIVE_MEMBER_SHORT_WRITE")
++                    after = os.fstat(fd)
++                    key = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
++                    need(key(before) == key(after) and count == size, "ARCHIVE_FILE_RACE")
+                 finally:
+-                    os.close(srcfd)
+-                record["members"].append({"path": rel, "bytes": count, "sha256": digest.hexdigest()})
+-            record["completed"] = True
+-            content = encoded(record)
+-            need(len(content) <= 65536, "ARCHIVE_MANIFEST_CAP")
+-            z.writestr("ARCHIVE_MANIFEST.json", content)
+-        rawout.flush()
+-        os.fsync(rawout.fileno())
++                    os.close(fd)
++                manifest["files"].append({"path": rel, "bytes": count, "sha256": digest.hexdigest()})
++            manifest["complete_after_known_owner_terminal"] = True
++            raw_manifest = encoded(manifest)
++            need(len(raw_manifest) <= 2 << 20, "RAW_MANIFEST_CAP")
++            z.writestr("ARCHIVE_MANIFEST.json", raw_manifest)
++        rawout.flush(); os.fsync(rawout.fileno())
+         record["zip_write_bytes_returned"] = sink.bytes_returned
+     tick(deadline)
+-    _, pin = read(part, SCIENCE_ARCHIVE_CAP, keep=False, deadline=deadline)
+-    os.link(part, target, follow_symlinks=False)
++    _, ident = read(part, SCIENCE_ARCHIVE_CAP, keep=False, deadline=deadline)
++    os.link(part, final, follow_symlinks=False)
+     os.unlink(part)
+-    directory = os.open(ART, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+-    try:
+-        os.fsync(directory)
+-    finally:
+-        os.close(directory)
+-    record["archive_identity"] = pin
+-    record["promoted_fsynced"] = True
+-
+-def scientific(base_env, venv_python, lock, freeze, source_before):
+-    global SCIENTIFIC_DEADLINE
+-    begun = time.monotonic()
+-    end = begun + 600.0
+-    SCIENTIFIC_DEADLINE = end
+-    RESULT["scientific_envelope"] = {"wall_cap_seconds": 600, "started_monotonic": begun,
+-        "environment_provisioning_included": False, "preparation_cap_seconds": 30,
+-        "scientific_outer_alarm_seconds": 550, "outer_observation_cap_seconds": 550,
+-        "cleanup_cap_seconds": 5, "archive_cap_seconds": 10}
+-    native = OUT / "native"
+-    science_error = None
+-    try:
+-        prep_deadline = begun + 30
+-        RESULT["science_sources_before"] = source_check(freeze, prep_deadline)
+-        need(RESULT["science_sources_before"] == source_before, "PRE_SCIENCE_SOURCE_CHANGED")
+-        for asset in lock["assets"]:
+-            read(ROOT / "assets" / asset["name"], asset["bytes"],
+-                 {"bytes": asset["bytes"], "sha256": asset["sha256"]}, False, prep_deadline)
+-        manifest = {"schema": "pft.cell.matched-robust-rankone176.input-paths.v1",
+-                    "paths": {a["name"]: str(ROOT / "assets" / a["name"]) for a in lock["assets"]}}
+-        mp = write_new(ART / "INPUT_PATHS.json", encoded(manifest), 65536)
+-        RESULT["scientific_input_manifest"] = mp
+-        tick(prep_deadline)
+-        record = phase("science", [str(venv_python), "-I", "-B",
+-            str(SOURCE / "science/matched_native_outer.py"), "--inputs", str(ART / "INPUT_PATHS.json"),
+-            "--inputs-sha256", mp["sha256"], "--freeze-sha256", SCIENCE_FREEZE_SHA,
+-            "--out", str(native)], base_env, min(time.monotonic() + 550, end - 20),
+-            (500, 510), 8 << 30, 32 << 20, 131072, 1048576)
+-        raw, pin = read(ART / "logs/science.stdout", 131072, record["stdout"], deadline=end - 10)
+-        file_raw, _ = read(native / "OUTER_RECEIPT.json", 131072, pin, deadline=end - 10)
+-        need(raw == file_raw, "MATCHED_OUTER_STDOUT_FILE")
+-        outer = parse(raw)
+-        need(outer["completed"] is True and outer["scientific_completed"] is True and
+-             outer["status"] == "accepted_scientific_terminal" and
+-             outer["complete_child_cost_available"] is True and
+-             outer["inventory_complete"] is True and not outer["terminal_unknown"] and
+-             not outer["errors"] and not outer["cleanup_errors"], "MATCHED_OUTER_COMPLETION")
+-        RESULT["scientific_outer_receipt_identity"] = pin
+-        RESULT["scientific_completed"] = True
+-        RESULT["matched_scientific_gates_passed"] = outer["matched_scientific_gates_passed"]
+-        RESULT["historical_gates_passed"] = outer["historical_gates_passed"]
+-        RESULT["combined_gates_passed"] = outer["combined_gates_passed"]
+-        RESULT["scientific_gates_passed"] = outer["combined_gates_passed"]
+-        RESULT["scientific_gates_passed_alias_scope"] = "combined matched and preserved historical gates"
+-        RESULT["scientific_outcome"] = outer["child_reported"]["status"]
+-        need(RESULT["scientific_outcome"] in ("completed_all_gates_passed",
+-             "completed_matched_pass_historical_drift", "completed_with_failed_matched_gates"),
+-             "MATCHED_OUTCOME_SCHEMA")
+-    except BaseException as error:
+-        science_error = error
+-        failure("scientific_envelope", error)
+-    finally:
+-        try:
+-            archive_science(native, source_before, min(end - 5, time.monotonic() + 10))
+-        except BaseException as error:
+-            failure("scientific_archive", error)
+-        RESULT["scientific_envelope"]["wall_seconds_through_archive"] = time.monotonic() - begun
+-        if time.monotonic() >= end:
+-            failure("scientific_600_seconds", ValueError("SCIENTIFIC_TOTAL_DEADLINE"))
+-        if science_error is not None:
+-            RESULT["scientific_completed"] = False
++    dfd = os.open(ART, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try: os.fsync(dfd)
++    finally: os.close(dfd)
++    mp = write_new(ART / "ARCHIVE_MANIFEST.json", raw_manifest, 2 << 20)
++    record.update(completed=True, promoted_fsynced=True, identity=ident, manifest=mp,
++                  member_count=len(paths), raw_bytes=sum(x[2] for x in paths),
++                  source_code_custody="Frozen Git tree and source manifest; no duplicate source inside this raw ZIP")
++
+ 
+ def artifact_inventory():
+     records, total = {}, 0
+-    for directory, dirs, files in os.walk(ART, followlinks=False):
+-        for name in dirs:
+-            need(not (Path(directory) / name).is_symlink(), "ARTIFACT_DIRECTORY_LINK")
++    def walk_error(error): raise error
++    for directory, dirs, files in os.walk(ART, followlinks=False, onerror=walk_error):
++        need(all(not (Path(directory) / n).is_symlink() for n in dirs), "ARTIFACT_DIRECTORY_LINK")
+         for name in files:
+-            p = Path(directory) / name
+-            need(not p.is_symlink(), "ARTIFACT_LINK")
+-            _, pin = read(p, PUBLIC_TOTAL, keep=False)
+-            rel = p.relative_to(ART).as_posix()
+-            total += pin["bytes"]
+-            need(len(records) < 40 and total <= PUBLIC_TOTAL, "PUBLIC_ARTIFACT_CAP")
+-            records[rel] = pin
++            path = Path(directory) / name
++            need(not path.is_symlink(), "ARTIFACT_LINK")
++            _, seen = read(path, PUBLIC_TOTAL, keep=False)
++            total += seen["bytes"]
++            need(len(records) < 64 and total <= PUBLIC_TOTAL, "PUBLIC_ARTIFACT_CAP")
++            records[path.relative_to(ART).as_posix()] = seen
+     return records, total
+ 
++
+ def main():
+-    global OUT, ROOT, ART
++    global OUT, ROOT, ART, SCIENTIFIC_DEADLINE
+     parser = argparse.ArgumentParser()
++    parser.add_argument("--mode", required=True, choices=("interfaces", "model"))
+     parser.add_argument("--admission", required=True)
+     parser.add_argument("--admission-sha256", required=True)
+     parser.add_argument("--freeze-sha256", required=True)
+     parser.add_argument("--out", required=True)
+     args = parser.parse_args()
+-    freeze = source_before = None
++    RESULT["mode"] = args.mode
++    freeze = source_before = binding = indexed_before = base = fp = ap = None
+     os.umask(0o077)
+-    out_candidate = Path(args.out)
+     try:
+         need(sys.platform == "linux" and platform.python_version() == "3.13.18" and
+              platform.python_implementation() == "CPython" and platform.machine() == "x86_64" and
+@@ -590,60 +724,58 @@
+         run_id, head = os.environ.get("GITHUB_RUN_ID", ""), os.environ.get("GITHUB_SHA", "")
+         need(re.fullmatch("[0-9]{1,20}", run_id) and re.fullmatch("[0-9a-f]{40}", head), "ACTIONS_IDS")
+         RESULT["actions_context"] = {"repository": REPOSITORY, "ref": REF, "event": "push",
+-                                      "run_id": run_id, "run_attempt": 1, "head_sha": head}
+-        need(out_candidate.is_absolute() and out_candidate.name == NAMESPACE + "-" + run_id and
+-             out_candidate.parent.resolve() == Path(os.environ["RUNNER_TEMP"]).resolve() and
+-             not out_candidate.exists() and not out_candidate.is_symlink(), "CREATE_ONLY_OUTPUT")
+-        out_candidate.mkdir(mode=0o700, parents=False, exist_ok=False)
+-        OUT = out_candidate
++            "run_id": run_id, "run_attempt": 1, "head_sha": head}
++        target = Path(args.out)
++        need(target.is_absolute() and target.name == NAMESPACE + "-" + run_id + "-" + args.mode and
++             target.parent.resolve() == Path(os.environ["RUNNER_TEMP"]).resolve() and
++             not target.exists() and not target.is_symlink(), "CREATE_ONLY_OUTPUT")
++        target.mkdir(mode=0o700)
++        OUT = target
+         ART = OUT / "artifacts"
+-        ART.mkdir(mode=0o700)
+-        (ART / "logs").mkdir(mode=0o700)
+-        for name in ("home", "tmp", "environment"):
+-            (OUT / name).mkdir(mode=0o700)
+-        ROOT = OUT / "environment/pft971240-rankone-exact-env-v1"
++        ART.mkdir(mode=0o700); (ART / "logs").mkdir(mode=0o700)
++        for n in ("home", "tmp", "environment"): (OUT / n).mkdir(mode=0o700)
++        ROOT = OUT / "environment/pft971240-indexed152-exact-env-v1"
+         ROOT.mkdir(mode=0o700)
+         available = os.statvfs(OUT).f_bavail * os.statvfs(OUT).f_frsize
+-        need(available >= 6 << 30, "MINIMUM_FREE_DISK")
+-        RESULT["disk_before"] = {"available_bytes": available, "minimum_bytes": 6 << 30,
+-                                "space_reserved": False}
++        need(available >= (6 << 30 if args.mode == "model" else 256 << 20), "MINIMUM_FREE_DISK")
++        RESULT["disk_before"] = {"available_bytes": available, "space_reserved": False}
+         os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+-        if os.nice(0) < 15:
+-            os.nice(15 - os.nice(0))
+-        resource.setrlimit(resource.RLIMIT_CPU, (1200, 1260))
+-        resource.setrlimit(resource.RLIMIT_AS, (8 << 30, 8 << 30))
++        if os.nice(0) < 15: os.nice(15 - os.nice(0))
++        resource.setrlimit(resource.RLIMIT_CPU, (1200, 1260) if args.mode == "model" else (80, 90))
++        resource.setrlimit(resource.RLIMIT_AS, (8 << 30, 8 << 30) if args.mode == "model" else (512 << 20, 512 << 20))
+         resource.setrlimit(resource.RLIMIT_FSIZE, (1 << 30, 1 << 30))
+         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+         resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
+-        RESULT["owner_limits"] = {"cpu_seconds": [1200, 1260], "AS_bytes": 8 << 30,
+-            "FSIZE_bytes": 1 << 30, "affinity": sorted(os.sched_getaffinity(0)), "nice": os.nice(0),
+-            "AS_is_not_RSS": True, "one_affinity_cpu_is_not_a_cgroup_quota": True}
++        RESULT["owner_limits"] = {"CPU": list(resource.getrlimit(resource.RLIMIT_CPU)),
++            "AS": list(resource.getrlimit(resource.RLIMIT_AS)), "FSIZE": 1 << 30,
++            "one_CPU_affinity": sorted(os.sched_getaffinity(0)), "nice": os.nice(0),
++            "AS_is_not_RSS": True, "affinity_is_not_a_cgroup_quota": True}
+         RESULT["ownership"] = OWN.enable()
+         os_raw, os_pin = read_os_release(Path("/etc/os-release"), Path("/usr/lib/os-release"))
+-        os_fields = {}
+-        for line in os_raw.decode("utf-8").splitlines():
++        fields = {}
++        for line in os_raw.decode().splitlines():
+             k, sep, v = line.partition("=")
+-            if sep and k in ("ID", "VERSION_ID"):
+-                os_fields[k] = v.strip().strip('"')
+-        need(os_fields == {"ID": "ubuntu", "VERSION_ID": "24.04"} and
++            if sep and k in ("ID", "VERSION_ID"): fields[k] = v.strip().strip('"')
++        need(fields == {"ID": "ubuntu", "VERSION_ID": "24.04"} and
+              os.environ.get("RUNNER_OS") == "Linux" and os.environ.get("RUNNER_ARCH") == "X64",
+              "UBUNTU_24_04_X64")
+         image = {k: os.environ.get(k) for k in ("ImageOS", "ImageVersion")}
+-        need(all(v is None or (type(v) is str and len(v) <= 128 and v.isascii())
+-                 for v in image.values()), "IMAGE_METADATA")
+-        RESULT["runner_image"] = {**os_fields, **image, "os_release_identity": os_pin,
+-                                  "image_binary_not_pinned": True}
+-        ar, ap = read(Path(args.admission), 65536)
++        need(all(v is None or (type(v) is str and len(v) <= 128 and v.isascii()) for v in image.values()),
++             "IMAGE_METADATA")
++        RESULT["runner_image"] = {**fields, **image, "os_release_identity": os_pin, "image_binary_not_pinned": True}
++        raw, ap = read(Path(args.admission), 65536)
+         need(ap["sha256"] == args.admission_sha256, "ADMISSION_PIN")
+-        admission = parse(ar)
+-        need(admission["schema"] == "pft.rankone.actions-matched176.admission.v1" and
++        admission = parse(raw)
++        need(admission["schema"] == "pft.runtime-indexed152-actions.admission.v1" and
+              admission["root_admitted"] is True and admission["namespace"] == NAMESPACE and
+              admission["repository"] == REPOSITORY and admission["ref"] == REF and
+              admission["source_freeze_sha256"] == args.freeze_sha256 and
+-             admission["science_source_files"] == 20 and admission["model_forward_cap"] == 176 and
+-             admission["positive_positions"] == 2272 and
+-             admission["science_freeze_sha256"] == SCIENCE_FREEZE_SHA and
+-             admission["artifact_cap_bytes"] == PUBLIC_TOTAL, "ROOT_ADMISSION")
++             admission["indexed_source_freeze"] == INDEXED_FREEZE and
++             admission["indexed_source_files"] == 381 and admission["model_forward_cap"] == 152 and
++             admission["native_call_cap"] == 88 and admission["positive_positions"] == 2032 and
++             admission["artifact_cap_bytes"] == PUBLIC_TOTAL and
++             admission["interfaces8_authorized"] is True and
++             (args.mode != "model" or admission["model152_authorized"] is True), "ROOT_ADMISSION")
+         event_raw, ep = read(Path(os.environ["GITHUB_EVENT_PATH"]), 1 << 20)
+         event = parse(event_raw)
+         need(event["before"] == admission["expected_before"] and event["after"] == head and
+@@ -652,77 +784,83 @@
+         fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536)
+         need(fp["sha256"] == args.freeze_sha256, "ACTIONS_FREEZE_PIN")
+         freeze = parse(fr)
+-        need(freeze["schema"] == "pft.rankone.actions-matched176.source-freeze.v1" and
+-             len(freeze["files"]) == 28, "ACTIONS_FREEZE_SCHEMA")
++        need(freeze["schema"] == "pft.indexed152-actions.source-freeze.v1" and
++             len(freeze["files"]) == 12, "ACTIONS_FREEZE_SCHEMA")
+         source_before = source_check(freeze, time.monotonic() + 30)
+         RESULT["source_before"] = source_before
+-        raw, _ = read(SOURCE / "ENVIRONMENT_SUPPLY_LOCK_V1.json", 262144,
+-                      {"bytes": LOCK_BYTES, "sha256": LOCK_SHA})
+-        lock = parse(raw)
++        binding, indexed_before = binding_and_source(time.monotonic() + 30)
++        RESULT["indexed_source_before"] = indexed_before
+         base, prefix = Path(sys.executable).resolve(), Path(sys.base_prefix).resolve()
+         need(base.is_file() and prefix.is_dir() and (prefix / "lib").is_dir(), "SETUP_PYTHON_PATH")
++        _, RESULT["base_executable_before"] = read(base, 64 << 20, keep=False)
+         RESULT["setup_runtime"] = {"executable": str(base), "base_prefix": str(prefix),
+             "python": platform.python_version(), "compiler": platform.python_compiler(),
+-            "implementation": platform.python_implementation(),
+             "setup_python_action": "bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+             "manifest_commit": "955bee08215d4a64ebeed41119915bb55c1af231",
+-            "official_release_digest_not_independently_observed": True,
+-            "old_colab_binary_same_claim": False}
+-        _, RESULT["base_executable_before"] = read(base, 64 << 20, keep=False)
++            "old_Colab_binary_same_claim": False, "official_release_digest_not_independently_observed": True}
+         env = environment(base, prefix)
+-        intent = {"schema": "pft.rankone.actions-matched176.intent.v1", "provider": "github_actions",
+-            "actions_context": RESULT["actions_context"], "admission_identity": ap,
+-            "source_freeze": fp, "source_before": source_before, "automatic_retry": False,
+-            "supply_count": 52, "supply_bytes": 335617260, "max_direct_processes": 7,
+-            "max_scientific_children_below_outer": 1, "scientific_total_seconds": 600,
+-            "setup_and_provisioning_separate": True, "created_before_first_owned_child": True}
+-        RESULT["intent_identity"] = write_new(ART / "INTENT.json", encoded(intent), 65536)
+-        argv = [str(base), "-I", "-B", "-S", str(SOURCE / "env_supply_worker.py"),
+-                "--task-root", str(ROOT), "--lock-sha", LOCK_SHA, "--lock-bytes", str(LOCK_BYTES)]
+-        astart = time.monotonic()
+-        a = phase("A", argv + ["--stage", "acquire", "--deadline", repr(astart + 585)],
+-                  env, astart + 600, (60, 90), 512 << 20, 200 << 20)
+-        aresult = worker_result("A", a)
+-        acquired = aresult["acquisition_manifest"]
+-        bstart = time.monotonic()
+-        b = phase("B", argv + ["--stage", "verify", "--deadline", repr(bstart + 50),
+-            "--acquired-bytes", str(acquired["bytes"]), "--acquired-sha", acquired["sha256"]],
+-            env, bstart + 60, (30, 45), 512 << 20, 1 << 30)
+-        bresult = worker_result("B", b)
+-        need(bresult["all_declared_inputs_unchanged"] is True and
+-             bresult["original_class_gate_passed"] is True and
+-             bresult["requirement_parser_controls_passed"] is True and
+-             bresult["tag_parser_controls_passed"] is True and
+-             bresult["metadata_roster_controls_passed"] is True and
+-             bresult["requirement_parser"]["version"] == "25.0" and
+-             bresult["large_file_content_executed"] is True, "B_GATE")
+-        install_start = time.monotonic()
+-        install_end = install_start + 180
+-        venv = ROOT / "venv"
+-        bootstrap, bootstrap_pin = bootstrap_wheel()
+-        phase("venv", [str(base), "-I", "-B", "-m", "venv", "--copies", "--without-pip", str(venv)],
+-              env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
+-        vp = venv / "bin/python"
+-        pip = [str(vp), "-I", "-B", "-c", PIP_BOOT, str(bootstrap), "--isolated",
+-               "--disable-pip-version-check"]
+-        phase("install", pip + ["install", "--no-cache-dir", "--prefix", str(venv),
+-            "--no-index", "--find-links", str(ROOT / "wheelhouse"), "--require-hashes",
+-            "--no-deps", "--only-binary=:all:", "--no-compile", "-r", str(SOURCE / "REQUIREMENTS_LOCK_V1.txt")],
+-            env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
+-        phase("pip_check", pip + ["check"], env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
+-        m = phase("installed", [str(vp), "-I", "-B", "-S", str(SOURCE / "actions_metadata.py"),
+-            "--env-root", str(ROOT), "--base-python", str(base), "--base-prefix", str(prefix),
+-            "--bootstrap-pip", str(bootstrap), "--out", str(ROOT / "INSTALLED_METADATA.json"),
+-            "--lock-sha", LOCK_SHA, "--lock-bytes", str(LOCK_BYTES)],
+-            env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
+-        mr = worker_result("installed", m)
+-        need(mr["original_five_versions"] == lock["original_software_lock"]["packages"], "METADATA_FIVE")
+-        read(bootstrap, 8 << 20, bootstrap_pin, False, install_end)
+-        RESULT["supply_after_install"] = hash_objects(lock, install_end)
+-        RESULT["installation_wall_seconds"] = time.monotonic() - install_start
+-        tick(install_end)
+-        RESULT["environment_metadata_passed"] = True
+-        scientific(env, vp, lock, freeze, source_before)
++        intent = {"schema": "pft.indexed152-actions.intent.v1", "mode": args.mode,
++            "actions_context": RESULT["actions_context"], "root_admission": ap,
++            "source_freeze": fp, "indexed_source_before": indexed_before,
++            "interfaces8_first_and_separately_retained": True, "automatic_retry": False,
++            "max_direct_processes": 1 if args.mode == "interfaces" else 7,
++            "max_model_calls": 0 if args.mode == "interfaces" else 152,
++            "max_native_calls": 0 if args.mode == "interfaces" else 88,
++            "no_old_science_or_UNKNOWN_replay": True}
++        write_new(ART / "INTENT.json", encoded(intent), 65536)
++        if args.mode == "interfaces":
++            run_indexed("interfaces8", base, prefix, binding, {}, time.monotonic() + 60)
++        else:
++            verify_previous_interfaces(run_id, binding)
++            lock_raw, _ = read(SOURCE / "ENVIRONMENT_SUPPLY_LOCK_V1.json", 262144,
++                              {"bytes": LOCK_BYTES, "sha256": LOCK_SHA})
++            lock = parse(lock_raw)
++            argv = [str(base), "-I", "-B", "-S", str(SOURCE / "env_supply_worker.py"),
++                    "--task-root", str(ROOT), "--lock-sha", LOCK_SHA, "--lock-bytes", str(LOCK_BYTES)]
++            started = time.monotonic()
++            a = phase("A", argv + ["--stage", "acquire", "--deadline", repr(started + 585)],
++                      env, started + 600, (60, 90), 512 << 20, 200 << 20)
++            acquired = worker_result("A", a)["acquisition_manifest"]
++            started = time.monotonic()
++            b = phase("B", argv + ["--stage", "verify", "--deadline", repr(started + 50),
++                      "--acquired-bytes", str(acquired["bytes"]), "--acquired-sha", acquired["sha256"]],
++                      env, started + 60, (30, 45), 512 << 20, 1 << 30)
++            br = worker_result("B", b)
++            need(br["all_declared_inputs_unchanged"] is True and br["original_class_gate_passed"] is True and
++                 br["requirement_parser_controls_passed"] is True and br["tag_parser_controls_passed"] is True and
++                 br["metadata_roster_controls_passed"] is True and br["requirement_parser"]["version"] == "25.0" and
++                 br["large_file_content_executed"] is True, "B_GATE")
++            install_start = time.monotonic(); install_end = install_start + 180
++            venv = ROOT / "venv"
++            bootstrap, bootstrap_pin = bootstrap_wheel()
++            phase("venv", [str(base), "-I", "-B", "-m", "venv", "--copies", "--without-pip", str(venv)],
++                  env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
++            vp = venv / "bin/python"
++            pip = [str(vp), "-I", "-B", "-c", PIP_BOOT, str(bootstrap), "--isolated", "--disable-pip-version-check"]
++            phase("install", pip + ["install", "--no-cache-dir", "--prefix", str(venv), "--no-index",
++                  "--find-links", str(ROOT / "wheelhouse"), "--require-hashes", "--no-deps", "--only-binary=:all:",
++                  "--no-compile", "-r", str(SOURCE / "REQUIREMENTS_LOCK_V1.txt")],
++                  env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
++            phase("pip_check", pip + ["check"], env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
++            m = phase("installed", [str(vp), "-I", "-B", "-S", str(SOURCE / "actions_metadata.py"),
++                  "--env-root", str(ROOT), "--base-python", str(base), "--base-prefix", str(prefix),
++                  "--bootstrap-pip", str(bootstrap), "--out", str(ROOT / "INSTALLED_METADATA.json"),
++                  "--lock-sha", LOCK_SHA, "--lock-bytes", str(LOCK_BYTES)],
++                  env, install_end - 10, (120, 150), 2 << 30, 1 << 30)
++            mr = worker_result("installed", m)
++            need(mr["original_five_versions"] == lock["original_software_lock"]["packages"], "METADATA_FIVE")
++            read(bootstrap, 8 << 20, bootstrap_pin, False, install_end)
++            RESULT["supply_after_install"] = hash_objects(lock, install_end)
++            RESULT["installation_wall_seconds"] = time.monotonic() - install_start
++            tick(install_end)
++            RESULT["environment_metadata_passed"] = True
++            begun = time.monotonic(); SCIENTIFIC_DEADLINE = begun + 600
++            RESULT["scientific_envelope"] = {"wall_seconds": 600, "setup_provisioning_included": False,
++                "preparation_seconds": 30, "outer_observation_seconds": 550,
++                "cleanup_seconds": 5, "archive_and_finalization_seconds_reserved": 20}
++            assets = provision_byte_assets(lock, binding, begun + 30)
++            run_indexed("model152", vp, prefix, binding, assets,
++                        min(time.monotonic() + 550, SCIENTIFIC_DEADLINE - 20))
+     except BaseException as error:
+         failure("actions_run", error)
+     finally:
+@@ -730,68 +868,71 @@
+             try:
+                 need(not OWN.children(), "FINAL_OWNED_CHILDREN")
+             except BaseException as error:
+-                failure("final_owned_children", error)
+-                RESULT["terminal_unknown"] = True
++                failure("final_owned_children", error); RESULT["terminal_unknown"] = True
+             if freeze is not None and source_before is not None:
+                 try:
+-                    final_deadline = min(time.monotonic() + 30, SCIENTIFIC_DEADLINE - 2) if SCIENTIFIC_DEADLINE else time.monotonic() + 30
+-                    RESULT["source_after"] = source_check(freeze, final_deadline)
+-                    need(RESULT["source_after"] == source_before, "FINAL_SOURCE_CHANGED")
+-                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536, fp, False, final_deadline)
+-                    read(Path(args.admission), 65536, ap, False, final_deadline)
+-                    read(base, 64 << 20, RESULT["base_executable_before"], False, final_deadline)
++                    deadline = time.monotonic() + 30
++                    if SCIENTIFIC_DEADLINE: deadline = min(deadline, SCIENTIFIC_DEADLINE - 5)
++                    RESULT["source_after"] = source_check(freeze, deadline)
++                    need(RESULT["source_after"] == source_before, "ACTIONS_SOURCE_AFTER")
++                    _, RESULT["indexed_source_after"] = binding_and_source(deadline)
++                    need(RESULT["indexed_source_after"] == indexed_before, "INDEXED_SOURCE_AFTER")
++                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536, fp, False, deadline)
++                    read(Path(args.admission), 65536, ap, False, deadline)
++                    read(base, 64 << 20, RESULT["base_executable_before"], False, deadline)
+                     RESULT["source_unchanged"] = True
+-                except BaseException as error:
+-                    failure("source_after", error)
++                except BaseException as error: failure("source_after", error)
+             try:
+-                RESULT["artifact_inventory"], RESULT["artifact_total_before_final_receipt"] = artifact_inventory()
+-                need(RESULT["artifact_total_before_final_receipt"] + RECEIPT_CAP <= PUBLIC_TOTAL,
+-                     "ARTIFACT_FINAL_RESERVATION")
++                deadline = time.monotonic() + 15
++                if SCIENTIFIC_DEADLINE: deadline = min(deadline, SCIENTIFIC_DEADLINE - 2)
++                archive_owned_output(args.mode, deadline)
++            except BaseException as error: failure("raw_archive", error)
++            try:
++                RESULT["artifact_inventory"], total = artifact_inventory()
++                # Include the final receipt and its small independent delivery copy,
++                # plus delivery seal and a possible finalization-failure note.
++                need(total + 2 * RECEIPT_CAP + 131072 <= PUBLIC_TOTAL, "FINAL_ARTIFACT_RESERVATION")
++                RESULT["artifact_bytes_before_final_receipt"] = total
+                 RESULT["inventory_complete"] = True
+-            except BaseException as error:
+-                failure("artifact_inventory", error)
++            except BaseException as error: failure("artifact_inventory", error)
+             RESULT["retention_scope"] = (
+-                "All listed artifacts are uploaded by the following always() step, subject to its actual terminal. "
+-                "Verified supply objects and installed environment stay on the disposable runner; their full hashes "
+-                "and original URLs are retained, not duplicate large blobs. Failed .part download bytes receive a "
+-                "separate bounded environment-partials artifact. Unavailable artifact upload is retention incomplete.")
+-        if SCIENTIFIC_DEADLINE is not None and time.monotonic() >= SCIENTIFIC_DEADLINE:
+-            failure("final_scientific_deadline", ValueError("SCIENTIFIC_600_SECOND_FINALIZATION"))
+-        RESULT["completed"] = (not RESULT["errors"] and RESULT["scientific_completed"] and
+-            RESULT["source_unchanged"] and RESULT["inventory_complete"] and not RESULT["terminal_unknown"] and
+-            RESULT.get("archive", {}).get("promoted_fsynced") is True)
+-        RESULT["status"] = (RESULT["scientific_outcome"] if RESULT["completed"]
+-            else "terminal_unknown" if RESULT["terminal_unknown"] else "failed")
+-        usage = resource.getrusage(resource.RUSAGE_SELF)
+-        RESULT["owner_cost_before_final_receipt"] = {"wall_seconds": time.monotonic() - START,
+-            "cpu_user_seconds": usage.ru_utime, "cpu_system_seconds": usage.ru_stime,
+-            "peak_rss_kib": usage.ru_maxrss, "includes_setup_python_action": False}
+-        RESULT["receipt_cutoff"] = "Before final encode/write/fsync/stdout; Actions step duration is wider."
++                "Complete known-terminal owner outputs are in the stored ZIP and manifest. A failed ZIP may remain .part. "
++                "UNKNOWN never licenses another phase or automatic rerun. Only bounded observed artifacts are sealed/uploaded; "
++                "missing bytes, still-live writers, disk exhaustion or failed upload remain retention incomplete. "
++                "Fixed source bytes are independently preserved in Git; no original native stdout/stderr is invented.")
++        if SCIENTIFIC_DEADLINE and time.monotonic() >= SCIENTIFIC_DEADLINE:
++            failure("scientific_deadline", ValueError("SCIENTIFIC_600_SECONDS"))
++        positive = RESULT["interfaces_completed"] if args.mode == "interfaces" else RESULT["scientific_completed"]
++        RESULT["completed"] = (positive and not RESULT["errors"] and not RESULT["terminal_unknown"] and
++            RESULT["source_unchanged"] and RESULT["inventory_complete"] and RESULT.get("archive", {}).get("promoted_fsynced") is True)
++        RESULT["status"] = (("completed_interfaces" if args.mode == "interfaces" else RESULT.get("scientific_status"))
++            if RESULT["completed"] else "UNKNOWN" if RESULT["terminal_unknown"] else "failed_retained_prefix")
++        ru = resource.getrusage(resource.RUSAGE_SELF)
++        RESULT["owner_cost_before_final_serialization"] = {"wall_seconds": time.monotonic() - START,
++            "user_seconds": ru.ru_utime, "system_seconds": ru.ru_stime, "peak_rss_kib": ru.ru_maxrss,
++            "setup_python_action_not_included": True, "child_wait4_records_are_separate": True}
++        RESULT["receipt_cutoff"] = "Before final encode/write/fsync/stdout; one byte string is used for file and stdout on success"
+         raw = encoded(RESULT)
+         try:
+             need(ART is not None, "NO_ARTIFACT_DIRECTORY")
+             write_new(ART / "RUN_RECEIPT.json", raw, RECEIPT_CAP)
+-            if SCIENTIFIC_DEADLINE is not None and time.monotonic() >= SCIENTIFIC_DEADLINE:
+-                raise ValueError("RECEIPT_PUBLISHED_AFTER_SCIENTIFIC_DEADLINE")
++            if SCIENTIFIC_DEADLINE: tick(SCIENTIFIC_DEADLINE)
+         except BaseException as error:
+-            failure("final_receipt", error)
+-            RESULT["completed"] = False
+-            RESULT["status"] = "failed_receipt_publication"
++            failure("receipt_write", error); RESULT["completed"] = False
++            RESULT["status"] = "failed_final_receipt"
+             raw = encoded(RESULT)
+             if ART is not None:
+                 try:
+-                    write_new(ART / "FINALIZATION_FAILURE.json", encoded({"completed": False,
+-                        "status": RESULT["status"], "errors": RESULT["errors"],
+-                        "prior_RUN_RECEIPT_is_not_terminal_acceptance": True}), 65536)
+-                except BaseException:
+-                    RESULT["failure_note_persistence_unknown"] = True
+-                    raw = encoded(RESULT)
++                    write_new(ART / "FINALIZATION_FAILURE.json", encoded({"status": RESULT["status"],
++                        "errors": RESULT["errors"], "prior_receipt_not_terminal_acceptance": True}), 65536)
++                except BaseException: pass
+         need(len(raw) <= RECEIPT_CAP, "FINAL_STDOUT_CAP")
+-        sys.stdout.write("PFT_RANKONE_MATCHED176_ACTIONS_RUN_RECEIPT_BEGIN\n")
++        sys.stdout.write("PFT_INDEXED152_ACTIONS_RUN_RECEIPT_BEGIN\n")
+         sys.stdout.write(raw.decode("ascii"))
+-        sys.stdout.write("PFT_RANKONE_MATCHED176_ACTIONS_RUN_RECEIPT_END\n")
++        sys.stdout.write("PFT_INDEXED152_ACTIONS_RUN_RECEIPT_END\n")
+         sys.stdout.flush()
+     return 0 if RESULT["completed"] else 1
+ 
++
+ if __name__ == "__main__":
+     raise SystemExit(main())

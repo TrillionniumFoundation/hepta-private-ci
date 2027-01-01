@@ -1,0 +1,113 @@
+{
+  "schema": "pft.indexed152-actions.prior-local-failure.v1",
+  "source_freeze_unchanged": {
+    "bytes": 87614,
+    "sha256": "8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a"
+  },
+  "owner_terminal": {
+    "exit_code": 1,
+    "start_attempted": false,
+    "handle_returned": false,
+    "terminal_unknown": false,
+    "error_type": "FileNotFoundError",
+    "errno": 2,
+    "failure_stage": "owned_children.enable before first child",
+    "observed_missing_proc_path": "/proc/self/task/5/children"
+  },
+  "actual_API_entries": 0,
+  "actual_model_calls": 0,
+  "actual_native_calls": 0,
+  "controls_pass_claimed": false,
+  "new_actions_is_new_independent_admission": true,
+  "cost_scope": "Root observed owner process descendants; no child API/model was started. Original launcher excludes its final receipt and exit.",
+  "observed_owner_cpu_seconds": 0.172992,
+  "observed_owner_wall_seconds": 0.2207683079977869,
+  "observed_max_rss_kib": 13184,
+  "raw_files": {
+    "OWNER_RESULT.json": {
+      "bytes": 898,
+      "sha256": "7aebc9e6598d63076063011a300e95756618f3ccc441c414fa9e684a4e31484f"
+    },
+    "ROOT_LAUNCHER_RESULT.json": {
+      "bytes": 866,
+      "sha256": "b602d0eac84adc44431443bd1712cafd71c28f7c4586e17b882f2282402cde08"
+    },
+    "owner.stdout": {
+      "bytes": 898,
+      "sha256": "7aebc9e6598d63076063011a300e95756618f3ccc441c414fa9e684a4e31484f"
+    },
+    "owner.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ORIGINAL_REQUEST_V1.json": {
+      "bytes": 803,
+      "sha256": "052db25add0f7090108220abebc811e3bc4c71f74c38de0e43d2c4bd0bfd0f6b"
+    },
+    "ORIGINAL_INTERFACE_ADMISSION_V1.json": {
+      "bytes": 1374,
+      "sha256": "c3dc0c7b115dd7d7f7a02a3665728d9314e3efadfea95fa51869742d98baf2ca"
+    }
+  },
+  "private_originals_retained_separately": {
+    "root_run/REQUEST_V1.json": {
+      "bytes": 803,
+      "sha256": "052db25add0f7090108220abebc811e3bc4c71f74c38de0e43d2c4bd0bfd0f6b"
+    },
+    "root_run/ROOT_EXECUTION_ADMISSION_V1.private.json": {
+      "bytes": 78829,
+      "sha256": "9ff93eddd5e3274f55b1d07be9d61dc8857c85ab19d19bb991194a498c16ebbc"
+    },
+    "root_run/ROOT_INTERFACE_ADMISSION_V1.json": {
+      "bytes": 1374,
+      "sha256": "c3dc0c7b115dd7d7f7a02a3665728d9314e3efadfea95fa51869742d98baf2ca"
+    },
+    "root_run/ROOT_LAUNCH_ONCE_V1.private.py": {
+      "bytes": 2651,
+      "sha256": "2ab317695b6a447bc248876ff17134f1dfafd19be48539459b6c7462d0cc1a27"
+    },
+    "root_run/prepare_root_admission_v1.py": {
+      "bytes": 4409,
+      "sha256": "f92c26bceff4babefc7ea30ef80ef9f17fba320e0d61169d374569d54467a427"
+    },
+    "local_actual/ORIGINAL_INTERFACE_ADMISSION_V1.json": {
+      "bytes": 1374,
+      "sha256": "c3dc0c7b115dd7d7f7a02a3665728d9314e3efadfea95fa51869742d98baf2ca"
+    },
+    "local_actual/ORIGINAL_REQUEST_V1.json": {
+      "bytes": 803,
+      "sha256": "052db25add0f7090108220abebc811e3bc4c71f74c38de0e43d2c4bd0bfd0f6b"
+    },
+    "local_actual/OWNER_RESULT.json": {
+      "bytes": 898,
+      "sha256": "7aebc9e6598d63076063011a300e95756618f3ccc441c414fa9e684a4e31484f"
+    },
+    "local_actual/ROOT_LAUNCHER_RESULT.json": {
+      "bytes": 866,
+      "sha256": "b602d0eac84adc44431443bd1712cafd71c28f7c4586e17b882f2282402cde08"
+    },
+    "local_actual/owner.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local_actual/owner.stdout": {
+      "bytes": 898,
+      "sha256": "7aebc9e6598d63076063011a300e95756618f3ccc441c414fa9e684a4e31484f"
+    }
+  },
+  "public_upstream": {
+    "GITHUB_PUBLICATION_V1.json": {
+      "bytes": 2211,
+      "sha256": "ae63e872c3314b848694011ab701fe516293967a14d6ce27b44a187822a4cab9"
+    },
+    "PUBLICATION_PLAN_V1.json": {
+      "bytes": 101189,
+      "sha256": "488b3734667792da90f5a190eb68bca0ad48e627511d2ba1af3c8f4978becd8c"
+    },
+    "RESEARCH_STATE_ZH.md": {
+      "bytes": 9207,
+      "sha256": "b48763817747b6f85b2084a60d7d077ab25b97224a6976136e12b0dce43ea312"
+    }
+  },
+  "automatic_retry": false
+}
