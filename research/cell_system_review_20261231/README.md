@@ -288,3 +288,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [Gaussian 数值合同](pred_continuous_prior/gaussian_node_r0/NUMERICAL_PROFILE_PROGRESS_R0_ZH.md)已补共同归一化推导、固定二叉归约证明和两次各自冻结的精确算术原结果。原 fsum 条件检查2453项；新 γ12 检查2459项，均覆盖65个时域。新检查约1.004秒，候选导入/滤波/HIA/native/owner均0。64步下一观察概率的条件相对界小于7.42e-14，累计evidence小于4.55e-14。
 
 [现有 F64 路径审查](pred_continuous_prior/gaussian_node_r0/HIA_F64_EXISTING_PROFILE_REVIEW_R0_ZH.md)修正过宽判断：固定Hepta安装和当前读取主线均已有显式scalar与GEMM binary64研究profile，通用Core仍为整数。新Gaussian仍需除法、固定树、完整帧及原服务/业务owner接线；可复用现有实现，无需先推倒通用框架。实际滤波原任务的终态另行记录，数值推导不替代该实验。[验证第76节](VALIDATION.md)。
+
+
+## 当前增量：Gamma 资格入口与 Gaussian HIA 除法边界
+
+[Gamma/Beta 固定源码审阅](gamma_phase_review_3592/GAMMA_BETA_SCOPE_REVIEW_ZH.md)完成161项只读检查，连接208条保存记录、12个NPY数组及原结果身份。原Gamma的6708项数值检查没有重跑；已知速率四相Rust状态、未知速率Gamma联合后验、离散Beta计数仍各有不同合同。
+
+[Gamma严格CLI](gamma_phase_cli_v2/RESULTS_R0_ZH.md)已实际通过13个独立子进程合同用例。九门必须是完整且一致的JSON布尔值；失败门返回1，缺项、错误类型、重复键、非有限数值、来源漂移和覆盖旧输出等返回2。新入口要求隔离解释器，并在候选导入前核固定源码。此处闭合退出码和拒绝行为，默认正向科学驱动尚未通过这次新入口重放。[执行摘要](gamma_phase_cli_v2/EXECUTION_SUMMARY_R0.json)。
+
+[Gaussian HIA R1](pred_continuous_prior/hia_pairwise_r1/README.md)补齐正正规除法从subnormal精确商舍入到最小normal的边界。原R0反例与独立有理见证保留；R1仅改变一个除法函数，另外15个函数逐字不变。静态seed/step上界为2,606,801 / 7,328,998 ticks，局部scratch43,560B；官方解析、编译、VM、native和业务owner执行仍为0。前观察forecast与T64后next-forecast时点明确分开，不互换结果。[验证第77—79节](VALIDATION.md)。

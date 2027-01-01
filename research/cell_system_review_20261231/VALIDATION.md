@@ -746,3 +746,34 @@ root额外执行一次只读checker，2.314230359秒：直接从保存的十条�
 既有binary64路径审查固定两个Hepta版本共17源条目：通用Core整数，显式scalar add/mul与F32-lifted GEMM profile已存在。服务接口尚不能直接选择新Gaussian；归一化div、确定树、完整图/帧和owner链仍需新实现。固定节点的有限时域必须由消费者处理，不能通过cursor重置延长原精确性。操作元数据与原执行封套保持私密。
 
 [完整进展与文件索引](pred_continuous_prior/gaussian_node_r0/NUMERICAL_PROFILE_PROGRESS_R0_ZH.md)、[原二叉算术结果](pred_continuous_prior/gaussian_node_r0/PAIRWISE_ROUNDOFF_EXACT_RESULT_R0.json)、[源路径审查](pred_continuous_prior/gaussian_node_r0/HIA_F64_EXISTING_PROFILE_REVIEW_R0_ZH.md)。
+
+
+## 77. Gamma/Beta 固定保存原件的只读审阅
+
+固定3592f311源码与原产物，标准库checker唯一执行exit0、161项检查；没有导入模型、oracle、NumPy或SciPy。核对20个源码/产物Git身份、15项发布hash、6项冻结来源、208条JSONL、6条最终状态与12个NPY数组，共12,336个有限F64值。原6条轨迹、九门全true及stdout相互对应；6708项原oracle比较保持原执行身份，没有重复运行。
+
+Gamma未知常速率的联合状态为(n,phase,t)，条件速率后验为Gamma(2+n,2+t)，n无界。截断必须保留遗漏的联合evidence；当前遗漏质量和累计first-exit界不能混用，速率加权矩还需要自己的尾界。cap256原面板forecast最大full width约8.3267e-14，不能扩大成任意输入/任意时域资格。小cap的原不利宽度也保留。Beta离散模型的多项式求积依据不能直接迁移到Gamma指数积分。
+
+既有四相Rust核使用已知固定速率；其原503项成绩按原源码保留，不覆盖新warm-clone、Mixed组合或Gamma/HIA实现。[审阅全文](gamma_phase_review_3592/GAMMA_BETA_SCOPE_REVIEW_ZH.md)、[原件检查结果](gamma_phase_review_3592/SAVED_READONLY_RESULT.json)、[checker](gamma_phase_review_3592/verify_gamma_saved.py)。
+
+## 78. Gamma CLI v2 的13个实际过程合同
+
+新支持入口为`python3 -I -B qualify_cli_v2.py`。启动器在候选导入前固定manifest与六份源码，直接从已核字节建立模块，拒绝旧输出覆盖；依赖环境另有记录，不把候选来源核对称为整个Python环境认证。原`qualify.py`保留，旧科学结果和六份冻结来源不变。
+
+一次实际合同执行outer0，13个子进程全符合预定退出状态：全部九门true为0，任一有效失败门为1，其余11个畸形输入/隔离/来源/覆盖用例为2。覆盖缺门、额外门、整数1、字符串true、缺/不一致聚合、重复JSON键、NaN、缺少-I、源码漂移和已有输出。13次均未加载科学候选namespace，恶意cwd/PYTHONPATH模块未导入；受保留输入与全部候选/冻结源码前后身份相等。
+
+外层spawn到stdout/stderr fsync的观测区间4.483281052秒，不含完整后续保管时间。原RESULT8954B，SHA256 `f34016396c421888f724ddc14bd8ff6e5acabee605cf8631c59954a2aa627ac4`；stdout170B，stderr0。公开ZIP保留脱敏的合同原记录，完整原始封套保存在私密证据库。`--check-saved`检查报告结构及门值，不认证报告来源或替代科学实验。默认正向`execute_verified_driver`路径在本项中未执行；原科学6708比较不计为新入口通过。
+
+[实际结果](gamma_phase_cli_v2/RESULTS_R0_ZH.md)、[冻结协议](gamma_phase_cli_v2/CONTRACT_PROTOCOL_R0.json)、[源码审查](gamma_phase_cli_v2/CLI_V2_CANDIDATE_REVIEW_ZH.md)、[交付索引](gamma_phase_cli_v2/DELIVERY_MANIFEST_R0.json)。
+
+## 79. Gaussian HIA pairwise R1 的源码与条件数值范围
+
+新图完整Core源码62,619B，SHA256 `23044f6892a52839f698a848b07a6e490e63433667003d37b284b381a537c1f5`；16函数、147块、1159条指令/终结符。R0除法对`0x001fffffffffffff / 0x4000000000000000`错误返回sentinel；精确商位于最大subnormal与最小normal中点，RNE正确结果为`0x0010000000000000`。root保存的独立Fraction程序实际通过4断言，仅为有理见证，没有执行HIA。
+
+R1在52轮长除后加入E=0边界分支：q=2^53−1时返回最小normal，其余该指数情形仍返回不支持输出sentinel；E≥1保持原ties-to-even。另15个函数逐字不变。接口仍限制正有限正规输入及正常输出，不是一般IEEE-754除法。完整模型/帧布局不变，显式profile与完整源身份区分版本。
+
+静态源码计数给除法970、seed2,606,801、step7,328,998 ticks，scratch43,560B；不是实际VM步数或宿主RSS。余量证明保留输入树反向误差：evidence/forecast≤1+8227u，严格小于源码1+32768u门；重新归一化的树和位于[1−27u,1+29u]内。T≤64合法逐槽下界2^-960在normal域，证明条件包含固定模型、原历史、RNE和渐进下溢。
+
+offset136是本次观察前forecast。T64消费后的next-forecast不由当前图提供，gp_step(T64)必须拒绝；后续只读算子需要独立源与门。官方parse、compiler、CoreVM、native、host-filter与业务owner资格全部0。包内原scalar/GEMM来源用于固定审计，不改变现有服务安装。原R0准备状态与原产物保留，不回填为R1执行。
+
+[边界证明](pred_continuous_prior/hia_pairwise_r1/DIVISION_MIN_NORMAL_EDGE_R1_ZH.md)、[余量与时点](pred_continuous_prior/hia_pairwise_r1/EVIDENCE_AND_FORECAST_BOUND_R1_ZH.md)、[ABI/owner](pred_continuous_prior/hia_pairwise_r1/ABI_AND_OWNER_BOUNDARY_R1_ZH.md)、[完整源码索引](pred_continuous_prior/hia_pairwise_r1/PUBLIC_DELIVERY_INDEX_R1.json)。
