@@ -1,0 +1,4322 @@
+{
+  "schema": "hepta.r19.reset-rank-one.exact-controls.v1",
+  "accepted": true,
+  "protocol_id": "r19-reset-four-state-exact-v8-candidate001",
+  "groups": [
+    {
+      "id": "g1_fixed_physical_parameters_and_positive_scan_coefficients",
+      "passed": true,
+      "status": "passed",
+      "checks": 19
+    },
+    {
+      "id": "g2_scan_vs_direct_green_and_independent_renewal",
+      "passed": true,
+      "status": "passed",
+      "checks": 353
+    },
+    {
+      "id": "g3_true_endpoint_rank_one_and_mass",
+      "passed": true,
+      "status": "passed",
+      "checks": 38
+    },
+    {
+      "id": "g4_independent_stationary_reference_and_endpoint_update",
+      "passed": true,
+      "status": "passed",
+      "checks": 60
+    },
+    {
+      "id": "g5_real_midpoint_is_not_any_endpoint_chord",
+      "passed": true,
+      "status": "passed",
+      "checks": 5
+    },
+    {
+      "id": "g6_explicit_random_reset_extension_and_probability_map",
+      "passed": true,
+      "status": "passed",
+      "checks": 45
+    }
+  ],
+  "checks": [
+    {
+      "id": "gamma_squared",
+      "passed": true
+    },
+    {
+      "id": "gamma_positive",
+      "passed": true
+    },
+    {
+      "id": "a_minus",
+      "passed": true
+    },
+    {
+      "id": "a_plus",
+      "passed": true
+    },
+    {
+      "id": "decay_qh",
+      "passed": true
+    },
+    {
+      "id": "decay_remaining_age",
+      "passed": true
+    },
+    {
+      "id": "positive_C_exact.length",
+      "passed": true
+    },
+    {
+      "id": "positive_C_exact.0",
+      "passed": true
+    },
+    {
+      "id": "positive_C_exact.1",
+      "passed": true
+    },
+    {
+      "id": "positive_C_exact.2",
+      "passed": true
+    },
+    {
+      "id": "positive_C_exact.3",
+      "passed": true
+    },
+    {
+      "id": "positive_C.0",
+      "passed": true
+    },
+    {
+      "id": "positive_C.1",
+      "passed": true
+    },
+    {
+      "id": "positive_C.2",
+      "passed": true
+    },
+    {
+      "id": "positive_C.3",
+      "passed": true
+    },
+    {
+      "id": "tail_is_included",
+      "passed": true
+    },
+    {
+      "id": "G_full_age",
+      "passed": true
+    },
+    {
+      "id": "H_existing_age",
+      "passed": true
+    },
+    {
+      "id": "tail_covers_all_resets",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.rows",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row0.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row1.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row2.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row3.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.matrix.row3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.scan_mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.scan_mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.scan_mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.scan_mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_mass.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.scan_mass.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive_reset_denominator.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.0.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.0.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.renewal_value.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive_reset_denominator.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.1.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.1.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.renewal_value.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive_reset_denominator.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.2.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.2.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.renewal_value.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.positive_reset_denominator.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.3.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.killed_coefficients.3.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.renewal_value.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.rows",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row0.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row1.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row2.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row3.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.matrix.row3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.scan_mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.scan_mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.scan_mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.scan_mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_mass.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.scan_mass.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive_reset_denominator.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.0.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.0.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.renewal_value.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive_reset_denominator.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.1.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.1.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.renewal_value.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive_reset_denominator.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.2.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.2.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.renewal_value.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.positive_reset_denominator.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.3.length",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.killed_coefficients.3.4",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.renewal_value.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.rows",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row0.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row1.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row2.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row3.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.matrix.row3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.scan_mass.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.scan_mass.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.scan_mass.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.scan_mass.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_mass.4",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.scan_mass.4",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive_reset_denominator.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.0.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.0.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.0.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.0.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.0.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.0.4",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.renewal_value.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive_reset_denominator.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.1.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.1.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.1.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.1.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.1.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.1.4",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.renewal_value.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive_reset_denominator.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.2.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.2.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.2.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.2.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.2.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.2.4",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.renewal_value.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.positive_reset_denominator.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.3.length",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.3.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.3.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.3.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.killed_coefficients.3.4",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.renewal_value.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.rows",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row0.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row0.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row0.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row0.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row0.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row1.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row1.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row1.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row1.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row1.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row2.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row2.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row2.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row2.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row2.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row3.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row3.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row3.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row3.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.matrix.row3.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.mass.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.0.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.0.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.0.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.0.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.mass.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.1.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.1.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.1.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.1.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.mass.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.2.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.2.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.2.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.2.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.mass.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.3.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.3.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.3.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive.3.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_mass.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.scan_mass.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_mass.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.scan_mass.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_mass.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.scan_mass.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_mass.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.scan_mass.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_mass.4",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.scan_mass.4",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive_reset_denominator.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.0.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.0.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.0.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.0.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.0.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.0.4",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.renewal_value.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive_reset_denominator.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.1.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.1.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.1.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.1.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.1.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.1.4",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.renewal_value.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive_reset_denominator.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.2.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.2.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.2.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.2.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.2.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.2.4",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.renewal_value.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.positive_reset_denominator.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.3.length",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.3.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.3.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.3.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.3.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.killed_coefficients.3.4",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.renewal_value.3",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.rows",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row0.length",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row0.0",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row0.1",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row0.2",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row0.3",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row1.length",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row1.0",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row1.1",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row1.2",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row1.3",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row2.length",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row2.0",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row2.1",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row2.2",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row2.3",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row3.length",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row3.0",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row3.1",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row3.2",
+      "passed": true
+    },
+    {
+      "id": "hand_Q0.row3.3",
+      "passed": true
+    },
+    {
+      "id": "u_exact.length",
+      "passed": true
+    },
+    {
+      "id": "u_exact.0",
+      "passed": true
+    },
+    {
+      "id": "u_exact.1",
+      "passed": true
+    },
+    {
+      "id": "u_exact.2",
+      "passed": true
+    },
+    {
+      "id": "u_exact.3",
+      "passed": true
+    },
+    {
+      "id": "v_exact.length",
+      "passed": true
+    },
+    {
+      "id": "v_exact.0",
+      "passed": true
+    },
+    {
+      "id": "v_exact.1",
+      "passed": true
+    },
+    {
+      "id": "v_exact.2",
+      "passed": true
+    },
+    {
+      "id": "v_exact.3",
+      "passed": true
+    },
+    {
+      "id": "v_mid_exact.length",
+      "passed": true
+    },
+    {
+      "id": "v_mid_exact.0",
+      "passed": true
+    },
+    {
+      "id": "v_mid_exact.1",
+      "passed": true
+    },
+    {
+      "id": "v_mid_exact.2",
+      "passed": true
+    },
+    {
+      "id": "v_mid_exact.3",
+      "passed": true
+    },
+    {
+      "id": "v_mass_zero",
+      "passed": true
+    },
+    {
+      "id": "v_mid_mass_zero",
+      "passed": true
+    },
+    {
+      "id": "rank_exactly_one_nonzero_v",
+      "passed": true
+    },
+    {
+      "id": "u_positive.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.0.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.0.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.0.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.0.3",
+      "passed": true
+    },
+    {
+      "id": "u_positive.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.1.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.1.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.1.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.1.3",
+      "passed": true
+    },
+    {
+      "id": "u_positive.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.2.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.2.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.2.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.2.3",
+      "passed": true
+    },
+    {
+      "id": "u_positive.3",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.3.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.3.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.3.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_outer_product.3.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.normalization",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.positive.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.positive.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.positive.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.positive.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.stationary.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.stationary.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.stationary.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a0.reference_pi.stationary.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.normalization",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.positive.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.positive.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.positive.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.positive.3",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.stationary.0",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.stationary.1",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.stationary.2",
+      "passed": true
+    },
+    {
+      "id": "reset_a1.reference_pi.stationary.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.normalization",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.positive.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.positive.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.positive.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.positive.3",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.stationary.0",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.stationary.1",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.stationary.2",
+      "passed": true
+    },
+    {
+      "id": "reset_mid.reference_pi.stationary.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.normalization",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.positive.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.positive.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.positive.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.positive.3",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.stationary.0",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.stationary.1",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.stationary.2",
+      "passed": true
+    },
+    {
+      "id": "random_reset_extension.reference_pi.stationary.3",
+      "passed": true
+    },
+    {
+      "id": "anchor_equation.0",
+      "passed": true
+    },
+    {
+      "id": "anchor_equation.1",
+      "passed": true
+    },
+    {
+      "id": "anchor_equation.2",
+      "passed": true
+    },
+    {
+      "id": "anchor_equation.3",
+      "passed": true
+    },
+    {
+      "id": "response_zero_sum",
+      "passed": true
+    },
+    {
+      "id": "response_poisson.0",
+      "passed": true
+    },
+    {
+      "id": "response_poisson.1",
+      "passed": true
+    },
+    {
+      "id": "response_poisson.2",
+      "passed": true
+    },
+    {
+      "id": "response_poisson.3",
+      "passed": true
+    },
+    {
+      "id": "endpoint_denominator_positive",
+      "passed": true
+    },
+    {
+      "id": "endpoint_pi_update.length",
+      "passed": true
+    },
+    {
+      "id": "endpoint_pi_update.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_pi_update.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_pi_update.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_pi_update.3",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.normalization",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.positive.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.positive.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.positive.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.positive.3",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.stationary.0",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.stationary.1",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.stationary.2",
+      "passed": true
+    },
+    {
+      "id": "endpoint_formula_pi.stationary.3",
+      "passed": true
+    },
+    {
+      "id": "fixed_noncollinearity_minor",
+      "passed": true
+    },
+    {
+      "id": "minor_nonzero",
+      "passed": true
+    },
+    {
+      "id": "real_midpoint_differs_from_half_chord",
+      "passed": true
+    },
+    {
+      "id": "independent_matrix_minor",
+      "passed": true
+    },
+    {
+      "id": "independent_matrix_minor_nonzero",
+      "passed": true
+    },
+    {
+      "id": "mixture_denominators.length",
+      "passed": true
+    },
+    {
+      "id": "mixture_denominators.0",
+      "passed": true
+    },
+    {
+      "id": "mixture_denominators.1",
+      "passed": true
+    },
+    {
+      "id": "mixture_denominators.2",
+      "passed": true
+    },
+    {
+      "id": "mixture_chord_coordinate",
+      "passed": true
+    },
+    {
+      "id": "mix_s_positive",
+      "passed": true
+    },
+    {
+      "id": "mix_s_below_one",
+      "passed": true
+    },
+    {
+      "id": "mix_s_not_p",
+      "passed": true
+    },
+    {
+      "id": "inverse_probability_map",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.rows",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row0.length",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row0.0",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row0.1",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row0.2",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row0.3",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row1.length",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row1.0",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row1.1",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row1.2",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row1.3",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row2.length",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row2.0",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row2.1",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row2.2",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row2.3",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row3.length",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row3.0",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row3.1",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row3.2",
+      "passed": true
+    },
+    {
+      "id": "random_renewal_vs_chord.row3.3",
+      "passed": true
+    },
+    {
+      "id": "p_is_not_s_at_matrix_level",
+      "passed": true
+    },
+    {
+      "id": "mixed_pi_update.length",
+      "passed": true
+    },
+    {
+      "id": "mixed_pi_update.0",
+      "passed": true
+    },
+    {
+      "id": "mixed_pi_update.1",
+      "passed": true
+    },
+    {
+      "id": "mixed_pi_update.2",
+      "passed": true
+    },
+    {
+      "id": "mixed_pi_update.3",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.normalization",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.positive.0",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.positive.1",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.positive.2",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.positive.3",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.stationary.0",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.stationary.1",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.stationary.2",
+      "passed": true
+    },
+    {
+      "id": "mixed_formula_pi.stationary.3",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.candidate_coefficient_builds",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.candidate_matrix_builds",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.candidate_scan_calls",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.candidate_scan_cell_updates",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.reference_matrix_builds",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.reference_green_cell_integrals",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.reference_elementary_integrals",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.reference_renewal_solves",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.reference_stationary_solves",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.reference_gauss_jordan_solves",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.candidate_anchor_solves",
+      "passed": true
+    },
+    {
+      "id": "semantic_count.candidate_stationary_updates",
+      "passed": true
+    },
+    {
+      "id": "completed_group_count",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "rational_constructions": 5755,
+    "arithmetic_calls": 4414,
+    "gcd_iterations": 20911,
+    "candidate_coefficient_builds": 1,
+    "candidate_matrix_builds": 4,
+    "candidate_scan_calls": 16,
+    "candidate_scan_cell_updates": 128,
+    "reference_matrix_builds": 4,
+    "reference_green_cell_integrals": 60,
+    "reference_elementary_integrals": 128,
+    "reference_renewal_solves": 16,
+    "reference_stationary_solves": 4,
+    "reference_gauss_jordan_solves": 20,
+    "candidate_anchor_solves": 1,
+    "candidate_stationary_updates": 2,
+    "checks_attempted": 533,
+    "checks_passed": 533
+  },
+  "cases": [
+    {
+      "id": "reset_a0",
+      "kind": "deterministic",
+      "reset_ln2": 1,
+      "probability": null,
+      "candidate": {
+        "Q": [
+          [
+            "41/84",
+            "5/64",
+            "1/192",
+            "3/7"
+          ],
+          [
+            "19/84",
+            "7/12",
+            "1/12",
+            "3/28"
+          ],
+          [
+            "19/168",
+            "1/2",
+            "1/3",
+            "3/56"
+          ],
+          [
+            "41/168",
+            "5/128",
+            "1/384",
+            "5/7"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "5/16",
+              "81/128",
+              "81/256",
+              "81/512"
+            ],
+            "S": [
+              "15/32",
+              "3/8",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ellbar": "1/2",
+            "B": "7/8",
+            "reset_value": "41/168",
+            "output": [
+              "41/84",
+              "19/84",
+              "19/168",
+              "41/168"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "509/1024",
+              "6129/8192"
+            ],
+            "S": [
+              "15/512",
+              "15/128",
+              "15/32",
+              "3/8",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "1/2",
+            "B": "7/8",
+            "reset_value": "5/128",
+            "output": [
+              "5/64",
+              "7/12",
+              "1/2",
+              "5/128"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "1/512",
+              "1/128",
+              "1/32",
+              "1/8",
+              "1/2"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "1/2",
+            "B": "7/8",
+            "reset_value": "1/384",
+            "output": [
+              "1/192",
+              "1/12",
+              "1/3",
+              "1/384"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ellbar": "1/2",
+            "B": "7/8",
+            "reset_value": "3/14",
+            "output": [
+              "3/7",
+              "3/28",
+              "3/56",
+              "5/7"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "Q": [
+          [
+            "41/84",
+            "5/64",
+            "1/192",
+            "3/7"
+          ],
+          [
+            "19/84",
+            "7/12",
+            "1/12",
+            "3/28"
+          ],
+          [
+            "19/168",
+            "1/2",
+            "1/3",
+            "3/56"
+          ],
+          [
+            "41/168",
+            "5/128",
+            "1/384",
+            "5/7"
+          ]
+        ],
+        "green_coefficients": [
+          [
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          [
+            "41/192",
+            "35/1024",
+            "7/3072"
+          ],
+          [
+            "27/128",
+            "315/2048",
+            "21/2048"
+          ],
+          [
+            "27/256",
+            "3569/12288",
+            "511/12288"
+          ],
+          [
+            "27/512",
+            "2043/8192",
+            "1365/8192"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "7/8"
+              ]
+            ],
+            "renewal_b": [
+              "41/192"
+            ],
+            "renewal_solution": [
+              "41/168"
+            ],
+            "continuation": "41/168",
+            "output": [
+              "41/84",
+              "19/84",
+              "19/168",
+              "41/168"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "7/8"
+              ]
+            ],
+            "renewal_b": [
+              "35/1024"
+            ],
+            "renewal_solution": [
+              "5/128"
+            ],
+            "continuation": "5/128",
+            "output": [
+              "5/64",
+              "7/12",
+              "1/2",
+              "5/128"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "7/8"
+              ]
+            ],
+            "renewal_b": [
+              "7/3072"
+            ],
+            "renewal_solution": [
+              "1/384"
+            ],
+            "continuation": "1/384",
+            "output": [
+              "1/192",
+              "1/12",
+              "1/3",
+              "1/384"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ageH": "1/4",
+            "renewal_A": [
+              [
+                "7/8"
+              ]
+            ],
+            "renewal_b": [
+              "3/16"
+            ],
+            "renewal_solution": [
+              "3/14"
+            ],
+            "continuation": "3/14",
+            "output": [
+              "3/7",
+              "3/28",
+              "3/56",
+              "5/7"
+            ]
+          }
+        ]
+      },
+      "stationary_reference": {
+        "A": [
+          [
+            "-43/84",
+            "19/84",
+            "19/168",
+            "41/168"
+          ],
+          [
+            "5/64",
+            "-5/12",
+            "1/2",
+            "5/128"
+          ],
+          [
+            "1/192",
+            "1/12",
+            "-2/3",
+            "1/384"
+          ],
+          [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1"
+          ]
+        ],
+        "b": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "1/1"
+        ],
+        "pi": [
+          "1037/3282",
+          "147/1094",
+          "35/1641",
+          "289/547"
+        ]
+      }
+    },
+    {
+      "id": "reset_a1",
+      "kind": "deterministic",
+      "reset_ln2": 3,
+      "probability": null,
+      "candidate": {
+        "Q": [
+          [
+            "169/372",
+            "853/5952",
+            "91/5952",
+            "12/31"
+          ],
+          [
+            "27/124",
+            "3569/5952",
+            "511/5952",
+            "3/31"
+          ],
+          [
+            "27/248",
+            "6049/11904",
+            "3983/11904",
+            "3/62"
+          ],
+          [
+            "27/248",
+            "3569/11904",
+            "511/11904",
+            "17/31"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "5/16",
+              "81/128",
+              "81/256",
+              "81/512"
+            ],
+            "S": [
+              "15/32",
+              "3/8",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ellbar": "1/8",
+            "B": "31/32",
+            "reset_value": "27/248",
+            "output": [
+              "169/372",
+              "27/124",
+              "27/248",
+              "27/248"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "509/1024",
+              "6129/8192"
+            ],
+            "S": [
+              "15/512",
+              "15/128",
+              "15/32",
+              "3/8",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "1/8",
+            "B": "31/32",
+            "reset_value": "3569/11904",
+            "output": [
+              "853/5952",
+              "3569/5952",
+              "6049/11904",
+              "3569/11904"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "1/512",
+              "1/128",
+              "1/32",
+              "1/8",
+              "1/2"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "1/8",
+            "B": "31/32",
+            "reset_value": "511/11904",
+            "output": [
+              "91/5952",
+              "511/5952",
+              "3983/11904",
+              "511/11904"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ellbar": "1/8",
+            "B": "31/32",
+            "reset_value": "3/62",
+            "output": [
+              "12/31",
+              "3/31",
+              "3/62",
+              "17/31"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "Q": [
+          [
+            "169/372",
+            "853/5952",
+            "91/5952",
+            "12/31"
+          ],
+          [
+            "27/124",
+            "3569/5952",
+            "511/5952",
+            "3/31"
+          ],
+          [
+            "27/248",
+            "6049/11904",
+            "3983/11904",
+            "3/62"
+          ],
+          [
+            "27/248",
+            "3569/11904",
+            "511/11904",
+            "17/31"
+          ]
+        ],
+        "green_coefficients": [
+          [
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          [
+            "41/192",
+            "35/1024",
+            "7/3072"
+          ],
+          [
+            "27/128",
+            "315/2048",
+            "21/2048"
+          ],
+          [
+            "27/256",
+            "3569/12288",
+            "511/12288"
+          ],
+          [
+            "27/512",
+            "2043/8192",
+            "1365/8192"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "31/32"
+              ]
+            ],
+            "renewal_b": [
+              "27/256"
+            ],
+            "renewal_solution": [
+              "27/248"
+            ],
+            "continuation": "27/248",
+            "output": [
+              "169/372",
+              "27/124",
+              "27/248",
+              "27/248"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "31/32"
+              ]
+            ],
+            "renewal_b": [
+              "3569/12288"
+            ],
+            "renewal_solution": [
+              "3569/11904"
+            ],
+            "continuation": "3569/11904",
+            "output": [
+              "853/5952",
+              "3569/5952",
+              "6049/11904",
+              "3569/11904"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "31/32"
+              ]
+            ],
+            "renewal_b": [
+              "511/12288"
+            ],
+            "renewal_solution": [
+              "511/11904"
+            ],
+            "continuation": "511/11904",
+            "output": [
+              "91/5952",
+              "511/5952",
+              "3983/11904",
+              "511/11904"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ageH": "1/4",
+            "renewal_A": [
+              [
+                "31/32"
+              ]
+            ],
+            "renewal_b": [
+              "3/64"
+            ],
+            "renewal_solution": [
+              "3/62"
+            ],
+            "continuation": "3/62",
+            "output": [
+              "12/31",
+              "3/31",
+              "3/62",
+              "17/31"
+            ]
+          }
+        ]
+      },
+      "stationary_reference": {
+        "A": [
+          [
+            "-203/372",
+            "27/124",
+            "27/248",
+            "27/248"
+          ],
+          [
+            "853/5952",
+            "-2383/5952",
+            "6049/11904",
+            "3569/11904"
+          ],
+          [
+            "91/5952",
+            "511/5952",
+            "-7921/11904",
+            "511/11904"
+          ],
+          [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1"
+          ]
+        ],
+        "b": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "1/1"
+        ],
+        "pi": [
+          "459/1973",
+          "2360/5919",
+          "448/5919",
+          "578/1973"
+        ]
+      }
+    },
+    {
+      "id": "reset_mid",
+      "kind": "deterministic",
+      "reset_ln2": 2,
+      "probability": null,
+      "candidate": {
+        "Q": [
+          [
+            "29/60",
+            "7/64",
+            "7/960",
+            "2/5"
+          ],
+          [
+            "9/40",
+            "227/384",
+            "161/1920",
+            "1/10"
+          ],
+          [
+            "9/80",
+            "129/256",
+            "427/1280",
+            "1/20"
+          ],
+          [
+            "9/40",
+            "21/128",
+            "7/640",
+            "3/5"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "5/16",
+              "81/128",
+              "81/256",
+              "81/512"
+            ],
+            "S": [
+              "15/32",
+              "3/8",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ellbar": "1/4",
+            "B": "15/16",
+            "reset_value": "9/40",
+            "output": [
+              "29/60",
+              "9/40",
+              "9/80",
+              "9/40"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "509/1024",
+              "6129/8192"
+            ],
+            "S": [
+              "15/512",
+              "15/128",
+              "15/32",
+              "3/8",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "1/4",
+            "B": "15/16",
+            "reset_value": "21/128",
+            "output": [
+              "7/64",
+              "227/384",
+              "129/256",
+              "21/128"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "1/512",
+              "1/128",
+              "1/32",
+              "1/8",
+              "1/2"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "1/4",
+            "B": "15/16",
+            "reset_value": "7/640",
+            "output": [
+              "7/960",
+              "161/1920",
+              "427/1280",
+              "7/640"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ellbar": "1/4",
+            "B": "15/16",
+            "reset_value": "1/10",
+            "output": [
+              "2/5",
+              "1/10",
+              "1/20",
+              "3/5"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "Q": [
+          [
+            "29/60",
+            "7/64",
+            "7/960",
+            "2/5"
+          ],
+          [
+            "9/40",
+            "227/384",
+            "161/1920",
+            "1/10"
+          ],
+          [
+            "9/80",
+            "129/256",
+            "427/1280",
+            "1/20"
+          ],
+          [
+            "9/40",
+            "21/128",
+            "7/640",
+            "3/5"
+          ]
+        ],
+        "green_coefficients": [
+          [
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          [
+            "41/192",
+            "35/1024",
+            "7/3072"
+          ],
+          [
+            "27/128",
+            "315/2048",
+            "21/2048"
+          ],
+          [
+            "27/256",
+            "3569/12288",
+            "511/12288"
+          ],
+          [
+            "27/512",
+            "2043/8192",
+            "1365/8192"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "15/16"
+              ]
+            ],
+            "renewal_b": [
+              "27/128"
+            ],
+            "renewal_solution": [
+              "9/40"
+            ],
+            "continuation": "9/40",
+            "output": [
+              "29/60",
+              "9/40",
+              "9/80",
+              "9/40"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "15/16"
+              ]
+            ],
+            "renewal_b": [
+              "315/2048"
+            ],
+            "renewal_solution": [
+              "21/128"
+            ],
+            "continuation": "21/128",
+            "output": [
+              "7/64",
+              "227/384",
+              "129/256",
+              "21/128"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "15/16"
+              ]
+            ],
+            "renewal_b": [
+              "21/2048"
+            ],
+            "renewal_solution": [
+              "7/640"
+            ],
+            "continuation": "7/640",
+            "output": [
+              "7/960",
+              "161/1920",
+              "427/1280",
+              "7/640"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ageH": "1/4",
+            "renewal_A": [
+              [
+                "15/16"
+              ]
+            ],
+            "renewal_b": [
+              "3/32"
+            ],
+            "renewal_solution": [
+              "1/10"
+            ],
+            "continuation": "1/10",
+            "output": [
+              "2/5",
+              "1/10",
+              "1/20",
+              "3/5"
+            ]
+          }
+        ]
+      },
+      "stationary_reference": {
+        "A": [
+          [
+            "-31/60",
+            "9/40",
+            "9/80",
+            "9/40"
+          ],
+          [
+            "7/64",
+            "-157/384",
+            "129/256",
+            "21/128"
+          ],
+          [
+            "7/960",
+            "161/1920",
+            "-853/1280",
+            "7/640"
+          ],
+          [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1"
+          ]
+        ],
+        "b": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "1/1"
+        ],
+        "pi": [
+          "51/172",
+          "49/172",
+          "35/774",
+          "289/774"
+        ]
+      }
+    },
+    {
+      "id": "random_reset_extension",
+      "kind": "random_reset_extension",
+      "reset_ln2": null,
+      "probability": "1/2",
+      "candidate": {
+        "Q": [
+          [
+            "111/236",
+            "1273/11328",
+            "119/11328",
+            "24/59"
+          ],
+          [
+            "157/708",
+            "2235/3776",
+            "959/11328",
+            "6/59"
+          ],
+          [
+            "157/1416",
+            "11425/22656",
+            "7567/22656",
+            "3/59"
+          ],
+          [
+            "245/1416",
+            "3989/22656",
+            "539/22656",
+            "37/59"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "5/16",
+              "81/128",
+              "81/256",
+              "81/512"
+            ],
+            "S": [
+              "15/32",
+              "3/8",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ellbar": "5/16",
+            "B": "59/64",
+            "reset_value": "245/1416",
+            "output": [
+              "111/236",
+              "157/708",
+              "157/1416",
+              "245/1416"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "509/1024",
+              "6129/8192"
+            ],
+            "S": [
+              "15/512",
+              "15/128",
+              "15/32",
+              "3/8",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "5/16",
+            "B": "59/64",
+            "reset_value": "3989/22656",
+            "output": [
+              "1273/11328",
+              "2235/3776",
+              "11425/22656",
+              "3989/22656"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "1/512",
+              "1/128",
+              "1/32",
+              "1/8",
+              "1/2"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ellbar": "5/16",
+            "B": "59/64",
+            "reset_value": "539/22656",
+            "output": [
+              "119/11328",
+              "959/11328",
+              "7567/22656",
+              "539/22656"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "P": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "S": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ellbar": "5/16",
+            "B": "59/64",
+            "reset_value": "15/118",
+            "output": [
+              "24/59",
+              "6/59",
+              "3/59",
+              "37/59"
+            ]
+          }
+        ]
+      },
+      "reference": {
+        "Q": [
+          [
+            "111/236",
+            "1273/11328",
+            "119/11328",
+            "24/59"
+          ],
+          [
+            "157/708",
+            "2235/3776",
+            "959/11328",
+            "6/59"
+          ],
+          [
+            "157/1416",
+            "11425/22656",
+            "7567/22656",
+            "3/59"
+          ],
+          [
+            "245/1416",
+            "3989/22656",
+            "539/22656",
+            "37/59"
+          ]
+        ],
+        "green_coefficients": [
+          [
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          [
+            "41/192",
+            "35/1024",
+            "7/3072"
+          ],
+          [
+            "27/128",
+            "315/2048",
+            "21/2048"
+          ],
+          [
+            "27/256",
+            "3569/12288",
+            "511/12288"
+          ],
+          [
+            "27/512",
+            "2043/8192",
+            "1365/8192"
+          ]
+        ],
+        "traces": [
+          {
+            "input": [
+              "1/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "41/192",
+              "27/128",
+              "27/256",
+              "27/512"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "15/16",
+                "-1/16"
+              ],
+              [
+                "-1/64",
+                "63/64"
+              ]
+            ],
+            "renewal_b": [
+              "41/192",
+              "27/256"
+            ],
+            "renewal_solution": [
+              "111/472",
+              "157/1416"
+            ],
+            "continuation": "245/1416",
+            "output": [
+              "111/236",
+              "157/708",
+              "157/1416",
+              "245/1416"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "1/1",
+              "0/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "35/1024",
+              "315/2048",
+              "3569/12288",
+              "2043/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "15/16",
+                "-1/16"
+              ],
+              [
+                "-1/64",
+                "63/64"
+              ]
+            ],
+            "renewal_b": [
+              "35/1024",
+              "3569/12288"
+            ],
+            "renewal_solution": [
+              "1273/22656",
+              "2235/7552"
+            ],
+            "continuation": "3989/22656",
+            "output": [
+              "1273/11328",
+              "2235/3776",
+              "11425/22656",
+              "3989/22656"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "1/1",
+              "0/1"
+            ],
+            "F": [
+              "0/1",
+              "7/3072",
+              "21/2048",
+              "511/12288",
+              "1365/8192"
+            ],
+            "G": "0/1",
+            "ageH": "0/1",
+            "renewal_A": [
+              [
+                "15/16",
+                "-1/16"
+              ],
+              [
+                "-1/64",
+                "63/64"
+              ]
+            ],
+            "renewal_b": [
+              "7/3072",
+              "511/12288"
+            ],
+            "renewal_solution": [
+              "119/22656",
+              "959/22656"
+            ],
+            "continuation": "539/22656",
+            "output": [
+              "119/11328",
+              "959/11328",
+              "7567/22656",
+              "539/22656"
+            ]
+          },
+          {
+            "input": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "1/1"
+            ],
+            "F": [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            "G": "3/8",
+            "ageH": "1/4",
+            "renewal_A": [
+              [
+                "15/16",
+                "-1/16"
+              ],
+              [
+                "-1/64",
+                "63/64"
+              ]
+            ],
+            "renewal_b": [
+              "3/16",
+              "3/64"
+            ],
+            "renewal_solution": [
+              "12/59",
+              "3/59"
+            ],
+            "continuation": "15/118",
+            "output": [
+              "24/59",
+              "6/59",
+              "3/59",
+              "37/59"
+            ]
+          }
+        ]
+      },
+      "stationary_reference": {
+        "A": [
+          [
+            "-125/236",
+            "157/708",
+            "157/1416",
+            "245/1416"
+          ],
+          [
+            "1273/11328",
+            "-1541/3776",
+            "11425/22656",
+            "3989/22656"
+          ],
+          [
+            "119/11328",
+            "959/11328",
+            "-15089/22656",
+            "539/22656"
+          ],
+          [
+            "1/1",
+            "1/1",
+            "1/1",
+            "1/1"
+          ]
+        ],
+        "b": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "1/1"
+        ],
+        "pi": [
+          "2414/9201",
+          "2801/9201",
+          "518/9201",
+          "1156/3067"
+        ]
+      }
+    }
+  ],
+  "notes": {
+    "physical_input": {
+      "D": "1/1",
+      "beta": "1/1",
+      "clock_s": "1/1",
+      "q": "2/1",
+      "gamma": "3/1",
+      "a_minus": "1/1",
+      "a_plus": "2/1",
+      "h_ln2": "1/1",
+      "age_ln2": "1/2",
+      "reset0_ln2": "1/1",
+      "reset1_ln2": "3/1",
+      "reset_mid_ln2": "2/1",
+      "activity_intervals_ln2": [
+        [
+          "0/1",
+          "2/1"
+        ],
+        [
+          "2/1",
+          "4/1"
+        ],
+        [
+          "4/1",
+          null
+        ]
+      ],
+      "node_order": [
+        "A:ln2",
+        "A:3ln2",
+        "A:4ln2",
+        "R:ln2/2"
+      ],
+      "projection": "two activity midpoints; full tail at 4ln2; one age midpoint",
+      "q_resolvent_only": true,
+      "fixed_T_model": false
+    },
+    "candidate_coefficients": {
+      "cells": [
+        {
+          "left_ln2": 0,
+          "right_ln2": 1,
+          "input_index": 0,
+          "a_decay": "1/2",
+          "b_decay": "1/4",
+          "E_minus": "1/2",
+          "E_plus": "3/8",
+          "C": "5/16"
+        },
+        {
+          "left_ln2": 1,
+          "right_ln2": 2,
+          "input_index": 0,
+          "a_decay": "1/2",
+          "b_decay": "1/4",
+          "E_minus": "1/2",
+          "E_plus": "3/8",
+          "C": "61/128"
+        },
+        {
+          "left_ln2": 2,
+          "right_ln2": 3,
+          "input_index": 1,
+          "a_decay": "1/2",
+          "b_decay": "1/4",
+          "E_minus": "1/2",
+          "E_plus": "3/8",
+          "C": "509/1024"
+        },
+        {
+          "left_ln2": 3,
+          "right_ln2": 4,
+          "input_index": 1,
+          "a_decay": "1/2",
+          "b_decay": "1/4",
+          "E_minus": "1/2",
+          "E_plus": "3/8",
+          "C": "4093/8192"
+        }
+      ],
+      "kernel_scale": "1/3",
+      "tail_scale": "1/2",
+      "d": "1/4",
+      "G_scale": "3/8",
+      "age_H_scale": "1/4",
+      "age_reset_scale": "1/2"
+    },
+    "hand_derived_Q0": [
+      [
+        "41/84",
+        "5/64",
+        "1/192",
+        "3/7"
+      ],
+      [
+        "19/84",
+        "7/12",
+        "1/12",
+        "3/28"
+      ],
+      [
+        "19/168",
+        "1/2",
+        "1/3",
+        "3/56"
+      ],
+      [
+        "41/168",
+        "5/128",
+        "1/384",
+        "5/7"
+      ]
+    ],
+    "rank_one": {
+      "u": [
+        "1/8",
+        "1/32",
+        "1/64",
+        "1/2"
+      ],
+      "v": [
+        "-176/651",
+        "97/186",
+        "5/62",
+        "-72/217"
+      ],
+      "v_mid": [
+        "-4/105",
+        "1/4",
+        "1/60",
+        "-8/35"
+      ],
+      "declared_safe_chord_domain": [
+        "0/1",
+        "1/1"
+      ],
+      "domain_reason": "both endpoint matrices entrywise strictly positive; convex combinations remain positive"
+    },
+    "anchor": {
+      "baseline_pi": [
+        "1037/3282",
+        "147/1094",
+        "35/1641",
+        "289/547"
+      ],
+      "H": [
+        [
+          "38039/45948",
+          "1969/35008",
+          "1693/105024",
+          "382/3829"
+        ],
+        [
+          "1375/15316",
+          "3617/6564",
+          "-407/6564",
+          "6451/15316"
+        ],
+        [
+          "18643/91896",
+          "-200/547",
+          "1129/1641",
+          "14543/30632"
+        ],
+        [
+          "2203/30632",
+          "6673/70016",
+          "1311/70016",
+          "3117/3829"
+        ]
+      ],
+      "transpose_H": [
+        [
+          "38039/45948",
+          "1375/15316",
+          "18643/91896",
+          "2203/30632"
+        ],
+        [
+          "1969/35008",
+          "3617/6564",
+          "-200/547",
+          "6673/70016"
+        ],
+        [
+          "1693/105024",
+          "-407/6564",
+          "1129/1641",
+          "1311/70016"
+        ],
+        [
+          "382/3829",
+          "6451/15316",
+          "14543/30632",
+          "3117/3829"
+        ]
+      ],
+      "rhs": [
+        "-176/651",
+        "97/186",
+        "5/62",
+        "-72/217"
+      ],
+      "response": [
+        "-7468/16957",
+        "23692/16957",
+        "4872/16957",
+        "-21096/16957"
+      ],
+      "alpha": "-10665/16957",
+      "pi_u": "2023/6564",
+      "baseline_pi_source": "independent reference stationary solve of Q0; baseline is explicit input to update",
+      "candidate_solver": "forward elimination and back substitution; reference uses Gauss-Jordan"
+    },
+    "endpoint_stationary_update": {
+      "amplitude": "1/1",
+      "denominator": "27622/16957",
+      "response_scale": "8959/47352",
+      "pi": [
+        "459/1973",
+        "2360/5919",
+        "448/5919",
+        "578/1973"
+      ]
+    },
+    "midpoint_counterexample": {
+      "physical_reset_ln2": "2/1",
+      "minor": "-466/9765",
+      "first_row_matrix_minor": "-233/312480",
+      "half_chord": [
+        [
+          "409/868",
+          "659/5952",
+          "61/5952",
+          "177/434"
+        ],
+        [
+          "289/1302",
+          "2347/3968",
+          "1007/11904",
+          "177/1736"
+        ],
+        [
+          "289/2604",
+          "12001/23808",
+          "7951/23808",
+          "177/3472"
+        ],
+        [
+          "919/5208",
+          "2017/11904",
+          "271/11904",
+          "137/217"
+        ]
+      ],
+      "conclusion": "the true deterministic reset midpoint is not on the entire affine endpoint matrix line",
+      "not_a_runtime_failure": true
+    },
+    "random_reset_extension": {
+      "p": "1/2",
+      "B0": "7/8",
+      "B1": "31/32",
+      "Bp": "59/64",
+      "s": "31/59",
+      "recovered_p": "1/2",
+      "chord": [
+        [
+          "111/236",
+          "1273/11328",
+          "119/11328",
+          "24/59"
+        ],
+        [
+          "157/708",
+          "2235/3776",
+          "959/11328",
+          "6/59"
+        ],
+        [
+          "157/1416",
+          "11425/22656",
+          "7567/22656",
+          "3/59"
+        ],
+        [
+          "245/1416",
+          "3989/22656",
+          "539/22656",
+          "37/59"
+        ]
+      ],
+      "naive_p_chord": [
+        [
+          "409/868",
+          "659/5952",
+          "61/5952",
+          "177/434"
+        ],
+        [
+          "289/1302",
+          "2347/3968",
+          "1007/11904",
+          "177/1736"
+        ],
+        [
+          "289/2604",
+          "12001/23808",
+          "7951/23808",
+          "177/3472"
+        ],
+        [
+          "919/5208",
+          "2017/11904",
+          "271/11904",
+          "137/217"
+        ]
+      ],
+      "stationary_update": {
+        "amplitude": "31/59",
+        "denominator": "42938/32273",
+        "response_scale": "8959/73608",
+        "pi": [
+          "2414/9201",
+          "2801/9201",
+          "518/9201",
+          "1156/3067"
+        ]
+      },
+      "original_deterministic_reset_contract": false,
+      "condition": "each completed refractory period independently selects a0 or a1 with the fixed declared probability"
+    },
+    "expected_semantic_counts": {
+      "candidate_coefficient_builds": 1,
+      "candidate_matrix_builds": 4,
+      "candidate_scan_calls": 16,
+      "candidate_scan_cell_updates": 128,
+      "reference_matrix_builds": 4,
+      "reference_green_cell_integrals": 60,
+      "reference_elementary_integrals": 128,
+      "reference_renewal_solves": 16,
+      "reference_stationary_solves": 4,
+      "reference_gauss_jordan_solves": 20,
+      "candidate_anchor_solves": 1,
+      "candidate_stationary_updates": 2
+    }
+  },
+  "qualifications": {
+    "this_control_invocations": 1,
+    "original_R19_program_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "owner_writes": 0,
+    "production_adoptions": 0,
+    "fixed_T_simulations": 0,
+    "real_user_trajectories": 0
+  },
+  "resources": {
+    "software_limits": {
+      "wall_ms": 10000,
+      "rational_bits": 1024,
+      "intermediate_bits": 4096,
+      "rational_constructions": 150000,
+      "arithmetic_calls": 150000,
+      "gcd_iterations": 1000000,
+      "checks": 1024,
+      "output_ascii_bytes": 1000000
+    },
+    "linux_cpu_limit_enforced": false,
+    "linux_address_space_limit_enforced": false,
+    "cpu_measurement_available": false,
+    "rss_measurement_available": false,
+    "candidate_and_reference_share_only_rational_arithmetic_and_fixed_inputs": true
+  },
+  "timing": {
+    "date_now_elapsed_ms": 11,
+    "scope": "run entry through wire conversion; excludes final JSON length check, return, factory evaluation and orchestration",
+    "clock_monotonic_guarantee": false
+  }
+}

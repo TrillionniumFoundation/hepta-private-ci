@@ -1,6 +1,6 @@
 {
   "schema": "hepta.decentralized-learning.current-status.v11",
-  "report_state": "active research; consolidated audit; finite experiments complete; native candidates under review",
+  "report_state": "V12_PROGRESS_WITH_V11_STABLE_REPORT",
   "source_inventory_hepta": "325d08350a779e25d7b0089fd6dd7ace603ce958",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
   "published": {
@@ -126,7 +126,7 @@
     "ci_final_local_controls": 83
   },
   "latest_complete_hepta_blob_bytes": 1034038060,
-  "status_observation_cutoff_utc": "2027-01-01 00:15:21 UTC",
+  "status_observation_cutoff_utc": "2027-01-01 00:48:22 UTC",
   "operator_profile_comparison": {
     "paired_rows": 5249,
     "model_forwards": 10498,
@@ -256,7 +256,7 @@
     "library_file_id": "libfile_fde3_f-ba98018f67b48191be839afd3557ac0d_8da960a3c0b48191a74898256d846263",
     "library_version": 0
   },
-  "latest_main_observed_but_not_complete_inventory": null,
+  "latest_main_observed_but_not_complete_inventory": "1ca1fefeb8d2adc5b60568a5f84cd629e53ae446",
   "new_fast_codec": {
     "source_manifest_sha256": "c44f13ca31aab939f75c03473e76d555df7e8aa4dc77ef80d05026b49dcefd57",
     "result_git_blob": "271ce933fcf2b4047da5a8355e43c75d1bb7fc19",
@@ -514,11 +514,12 @@
         "canonical legal candidate_set_digest absent from support/frontier and invocation/collect validation"
       ],
       "original_preserved": true,
-      "revision_underway": true,
+      "revision_underway": false,
       "actual_visible_mcp_input_bound": false,
       "intuition_score_dependency_established": false,
       "recover_mode_test_coverage": false,
-      "legal_candidate_identity_binding_complete": false
+      "legal_candidate_identity_binding_complete": false,
+      "revised_by": "candidate004; original unchanged"
     },
     "chain_c32": {
       "baseline": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
@@ -528,13 +529,44 @@
       "native": 0,
       "pressure_runs": 0,
       "exact_request_cpu": null,
-      "qualification": false
+      "qualification": false,
+      "root_review": "2f6db2ca0a7bd3bbacc6bcd815712bf82223d863"
+    },
+    "memory_next_run004": {
+      "full_payload_git_blob": "d7f2d8d4c350299ae7d3a8ecbc908ee300eaee25",
+      "source_paths": 17,
+      "new_methods": 8,
+      "native": 0,
+      "adoption": 0,
+      "default_enabled": false,
+      "three_prior_static_issues_repaired_in_source": true,
+      "independent_review": "b7801a6256f928de8c4fc2bebf7ec99cedd850c1",
+      "root_delta_read_and_text_reproduction_observed_before_reset": "9changed paths;17/17source files exact;22file identities matched",
+      "stages": {
+        "count": 6,
+        "changed_lines": [
+          281,
+          229,
+          174,
+          322,
+          428,
+          224
+        ],
+        "author_source_only": true,
+        "root_stage_review_pending": true,
+        "native": 0
+      },
+      "actual_visible_mcp_input_bound": false,
+      "intuition_score_dependency_established": false,
+      "recover_mode_test_coverage": false,
+      "bazel_lock_generation": "NOT_RUN"
     }
   },
   "publication_context": {
     "preserve_parallel_R3": true,
     "force": false,
-    "expected_parent": "91af880cfe880292e73ef0c508ea3019c29456b7",
+    "expected_parent": "ab7499373f1d6bd5fbf956b1f17920996487b521",
+    "stage": "V12 source/result recovery publication; stable reportV11 pending consolidated update",
     "historical_status_fields_preserved": true
   },
   "environment": {
@@ -542,7 +574,9 @@
     "heptaruntime": "tunnel_client_not_seen",
     "unknown_jobs_not_relaunched": true,
     "executor_restored_observation_utc": "2026-12-31T23:34:34Z",
-    "executor_current_status": "available; original workspace preserved; no host tunnel restoration inferred"
+    "executor_current_status": "offline; fresh post-runtime-reset exec-server capability probe returned502",
+    "functions_runtime_reset": true,
+    "scientific_runs_restarted_after_reset": 0
   },
   "internal_rank_one_actual": {
     "groups": 9,
@@ -631,7 +665,7 @@
     "ctmc": "0f5d4ec1d04d55699885ac1eb165ec27af65f9af",
     "scope_correction": "1a05b263284e3d8fc780130c028d2e83b1fe11ce",
     "root_full_static_review": true,
-    "new_controls_executed": 0,
+    "new_controls_executed": 1,
     "native": 0,
     "actual_parameter_adoption": false
   },
@@ -656,5 +690,66 @@
       8
     ],
     "scientific_reruns": 0
+  },
+  "latest_observed_main_root_tree": "5228cea79e9a55b82a90bc3090ecbf15966a9763",
+  "latest_observed_main_delta": {
+    "from": "a9685740129f2033fb1d9d8764977e6da1605fc0",
+    "top_level_changed": [
+      "research",
+      "tools"
+    ],
+    "codex_rs_tree_unchanged": true,
+    "compare_commits": 64,
+    "compare_files_returned": 300,
+    "compare_is_not_complete_file_inventory": true,
+    "tree_fetches_completed_before_runtime_reset": 27,
+    "final_new_inventory_reconstruction_not_retained": true
+  },
+  "r19_reset_four_state_actual": {
+    "execution_id": "r19_reset_four_state_candidate001/functions_v8_001",
+    "source": "e41905304ed70480046de13e7ebb68d1051dcfbd",
+    "protocol": "3d18d36b0b9fdb0c4d913812b4143caa8d54ecce",
+    "start": "2aec8a7437624ff09ebc5001a866e4745bc5daf4",
+    "result": "5ffb8c87f7e5f0a566ded160856c96d8e5eae3ff",
+    "result_bytes": 87205,
+    "result_sha256": "0fd2aa0efbdf392aeb5b481fc4c38a8e695c5be5651947d50be4d0bfe3fe4f0b",
+    "outer": "8c320131e7400699386aa03b23aaf317a0e2d88c",
+    "peer_postrun": "e4b8642d92e89f37dda5ed8cdd3c04beda41228c",
+    "groups_passed": 6,
+    "assertions_passed": 533,
+    "rational_constructions": 5755,
+    "arithmetic_calls": 4414,
+    "gcd_iterations": 20911,
+    "date_now_run_ms": 11,
+    "date_now_outer_ms": 13,
+    "cpu": null,
+    "rss": null,
+    "factory_evaluations": 1,
+    "scientific_runs": 1,
+    "native_calls": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "owner_writes": 0,
+    "scope": "One fixed finite resolvent projection and explicitly declared random reset extension; not continuous-state stationary law."
+  },
+  "reset_poisson": {
+    "current": "0329069a5a6e97b0ac74ead743843be5ad5423b2",
+    "original001_preserved": true,
+    "physical_rate_symbol_corrected_in002": true,
+    "full_final_evaluation_rounding_clarified_in003": true,
+    "peer_review002": "5ff86cd8d03d0b83628e2e5b1fbdbb323eee2c65",
+    "root003_delta_review": true,
+    "scientific_runs": 0,
+    "implementation_exists": false
+  },
+  "physical_regenerative": {
+    "theory": "6b61fd2e290a8590f49c51bb4f212296a1d8d422",
+    "root_full_read": true,
+    "peer_review": "IN_PROGRESS",
+    "new_simulations": 0,
+    "new_solvers": 0,
+    "native": 0,
+    "optimizer_implemented": false,
+    "projection_scope_readback": "6b22bd7dabea801dc8deaf4d9b1223d39c2427d7"
   }
 }

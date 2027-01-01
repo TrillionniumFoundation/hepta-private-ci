@@ -1,0 +1,75 @@
+{
+  "schema": "chain-c32-source-only-test-plan-v1",
+  "status": "NOT_EXECUTED",
+  "source_base": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+  "new_test_methods": 18,
+  "groups": [
+    {
+      "name": "history_runtime_clock",
+      "target_hint": "--lib",
+      "filter_hint": "runtime_clock_tests::",
+      "methods": [
+        "legacy_snapshot_shape_has_no_new_clock_or_runtime_fields",
+        "shared_constructor_uses_actual_caller_epoch_and_measured_creation",
+        "future_epoch_is_visible_as_missing_clock_not_a_zero_offset"
+      ]
+    },
+    {
+      "name": "saved_phase_sample_readback",
+      "target_hint": "--lib",
+      "filter_hint": "runtime_coverage_readback_tests::",
+      "methods": [
+        "coverage_readback_does_not_resample_or_change_original_result"
+      ]
+    },
+    {
+      "name": "reported_clock_partition",
+      "target_hint": "--lib",
+      "filter_hint": "sample_coverage::tests::",
+      "methods": [
+        "long_tail_partitions_the_measured_window",
+        "reader_widths_make_zero_outer_gaps_partial",
+        "reported_clock_coincidence_never_qualifies_request_cpu",
+        "missing_reversed_and_inconsistent_windows_are_unknown",
+        "unfinished_or_unqualified_samples_are_unknown"
+      ]
+    },
+    {
+      "name": "synchronous_process_window",
+      "target_hint": "--test public_v3_from_zero",
+      "filter_hint": "request_cost::tests::",
+      "methods": [
+        "enclosing_counter_reads_bound_only_the_reported_process_increment",
+        "incomplete_inside_and_reversed_sample_brackets_do_not_become_zero",
+        "unavailable_rewound_or_different_process_counter_is_unknown",
+        "thread_link_is_real_pid_task_tid_shape_not_a_rust_thread_id",
+        "task_starttime_handles_parenthesized_comm_and_rejects_mismatch",
+        "equal_endpoints_are_only_endpoint_evidence_and_reuse_is_distinct",
+        "inline_action_runs_once_and_original_error_is_preserved",
+        "future_epoch_fails_measurement_without_replacing_action",
+        "action_unwind_is_not_changed_into_completed_observation"
+      ]
+    }
+  ],
+  "execution_attempts": 0,
+  "compile_attempts": 0,
+  "format_attempts": 0,
+  "preconditions": [
+    "Root independent review of exact final source and patch.",
+    "Verify original C31 job and HEAD without restart; preserve unknown if unresolved.",
+    "Run existing project-preflight on actual isolated integration checkout, read current rules and source-identity requirements.",
+    "Check Cargo test targets and features before selecting only the listed ordinary functional methods.",
+    "Freeze exact source identity, environment, limits and first-run receipt before any future compilation or execution."
+  ],
+  "prohibited": [
+    "No unfiltered public_v3_from_zero harness run.",
+    "No attack, QROM, hardness, query-complexity or crypto-cost research.",
+    "No rewriting prior qualification or extending original deadline.",
+    "No C31 uncertain-job restart or bypass of existing source/metadata guards."
+  ],
+  "stop_and_preserve": [
+    "Any compilation, formatting, environment or functional failure is a first observation to retain.",
+    "Do not replace unknown values with zero or rerun silently.",
+    "Full publication qualification remains unavailable if a required runner exceeds permitted scope."
+  ]
+}

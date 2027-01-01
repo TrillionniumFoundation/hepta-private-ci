@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.r19.poisson-cache.independent-theory-review.v1",
+  "reviewer": "chain_audit",
+  "scope": "Full original 001 theory and exact 002 delta; no execution or source modification",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "sources": [
+    {
+      "version": "001",
+      "blob": "afef95ab7f45547f058d0cc0148e3c077a23f5c6",
+      "sha256": "4d8f90bbda07ee4cef2be7c25a462495f514324f36930b5c4648e5299492f517",
+      "bytes": 20826
+    },
+    {
+      "version": "002",
+      "blob": "a6d71918391215d3a7203f9c420e36466aa68057",
+      "sha256": "0903616e7533a7235b11749604627d51f35fbf57d23705681f88515777b028b9",
+      "bytes": 21631
+    }
+  ],
+  "review": {
+    "blob": "5ff86cd8d03d0b83628e2e5b1fbdbb323eee2c65",
+    "sha256": "9f998fffed594e300ba766f0c0cd8f9aa1fc93de880f83fdded53ac2d59ef005",
+    "bytes": 10984
+  },
+  "findings": [
+    {
+      "id": "F1_physical_decay_c_collision",
+      "severity": "must_fix_in_001",
+      "original_section": "5",
+      "detail": "001 used exp(-c a) where c was already defined as pi0*u; R19 physical decay sum is a_minus+a_plus.",
+      "resolution": "Fixed in separate 002 with explicit exp(-(a_minus+a_plus)*a), gamma/a_minus/a_plus and E/C definitions.",
+      "resolved_version": "002"
+    },
+    {
+      "id": "C1_complete_center_rounding",
+      "severity": "implementation_scope_clarification",
+      "section": "8.1",
+      "detail": "Exact algebraic center error bound is correct. Any implemented denominator subtraction and numerator multiplication must also have rounding accounted for, unless exact or already absorbed; not merely final division/addition."
+    }
+  ],
+  "verified_mathematics": [
+    "Full-position eta formula and positive denominator c/(pi_a*u).",
+    "W+u*w_a decomposition, row mass, Dobrushin gap lower bound and renewal-ratio representation.",
+    "Approximate stationary L1 residual bound including model error.",
+    "Baseline eta/c span half-factor; no missing epsilon_pi*epsilon_r/u term under stated split.",
+    "Poisson span residual constants, cancellation of eta/c gauge errors and restoration of final baseline uncertainty.",
+    "A/B true functional intervals and optional explicit v approximation bound.",
+    "Positive denominator interval intersection, signed A, and quotient center error.",
+    "Conditional query cost and cache invalidation scope."
+  ],
+  "delta_checks": {
+    "sections_1_through_4_unchanged": true,
+    "section_5_1_through_end_unchanged": true,
+    "corrected_green_exponent_present": true,
+    "poisson_c_definition_retained": true
+  },
+  "decision": "002 fixes original notation defect; core conditional theory accepted with complete actual-arithmetic clarification for any future implementation",
+  "activity": {
+    "scientific_runs": 0,
+    "factory_evaluations": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "owner_writes": 0,
+    "candidate_source_changes": 0,
+    "ref_updates": 0
+  },
+  "qualifications_not_granted": [
+    "Poisson cache implementation",
+    "Certified interval code",
+    "R19 machine-format runtime",
+    "Fixed physical time propagation",
+    "Owner adoption",
+    "Training or useful-work benefit"
+  ],
+  "preserved_originals": true,
+  "executor_status": "offline; Git/store artifacts retained"
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.r19.reset-four-state.root-source-review.v1",
+  "reviewed_at_utc": "2027-01-01 00:26:17 UTC",
+  "candidate": "r19-reset-four-state-exact-v8-candidate001",
+  "review_status": "ROOT_STATIC_REVIEW_COMPLETE_PENDING_INDEPENDENT_PEER",
+  "source_git_blob": "e41905304ed70480046de13e7ebb68d1051dcfbd",
+  "protocol_git_blob": "3d18d36b0b9fdb0c4d913812b4143caa8d54ecce",
+  "read_scope": [
+    {
+      "path": "R19_RESET_FOUR_STATE_EXACT_V8.js",
+      "bytes": 24255,
+      "sha256": "0d13c55626d92803430bb588bb8a8072e15616643920c254926fc48d6f4b34d4",
+      "git_blob": "e41905304ed70480046de13e7ebb68d1051dcfbd"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 10151,
+      "sha256": "3949efa3d030940d1269546560c3727e103a80a695f21b79ed09a8bc7b864d92",
+      "git_blob": "3d18d36b0b9fdb0c4d913812b4143caa8d54ecce"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 7296,
+      "sha256": "cf8c0458360eec5c59dd975bc7b6e3ce4196884ea4101099c1b961b65da8127c",
+      "git_blob": "c157d02552bbb25dbfd9c15d8b43037c0c695c4a"
+    },
+    {
+      "path": "STATUS_AT_FREEZE.json",
+      "bytes": 717,
+      "sha256": "d433fe1f8c0d119bc4ee513110aa940323c02082acc6e6839f86546e5f6a15fb",
+      "git_blob": "6b19ba17bb501a1c249a1b6c25546293cb291c19"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 1022,
+      "sha256": "91d52b9be00f1787a569c8c7a506ea9712d9867b1639dae6bb892881d6153520",
+      "git_blob": "d56ffaf6e129e3d28e585ac70208e4e728f9aa7b"
+    }
+  ],
+  "source_full_text_read": true,
+  "factory_evaluations": 0,
+  "scientific_runs": 0,
+  "findings": [
+    {
+      "item": "physical coefficients",
+      "result": "D=beta=s=1 and q=2 imply gamma=3, rates1/2. The positive scan C_l=1/2-(3/8)2^(-1-3l), full tail1/2 and refractory coefficients3/8,1/4,1/2 match the fixed formulas."
+    },
+    {
+      "item": "independent reference",
+      "result": "The Green path integrates the piecewise exponential kernel directly, never invokes the scan or scan C table, and divides by physical exponent rates. Random reset solves a separate2x2 renewal system."
+    },
+    {
+      "item": "mass and tail",
+      "result": "The three activity bins cover the infinite tail and the fourth basis covers the entire age interval. Both paths retain killed mass and full renewal; no renormalization of truncated mass."
+    },
+    {
+      "item": "stationary independence",
+      "result": "Four fresh Gauss-Jordan stationary systems are compared with a separate forward-elimination anchor solve. Baseline pi is explicitly supplied by the independent baseline system, not claimed independently estimated."
+    },
+    {
+      "item": "reset semantics",
+      "result": "The source checks the nonzero two-coordinate minor -466/9765 and independently reconstructs it from matrix differences. This distinguishes the real midpoint from the whole endpoint affine line."
+    },
+    {
+      "item": "random reset extension",
+      "result": "The probability map uses s=p B1/((1-p)B0+p B1) and its inverse; p=1/2 gives31/59. This is a new conditional model, not installed deterministic-reset semantics."
+    },
+    {
+      "item": "semantic counts",
+      "result": "Four matrices times four basis calls gives16 scans and128 cell updates.5querynodes times3Greenbins times4models gives60Greenintegrals; elementary split counts32permodel=128.12scalar+4two-dimensional renewal and4stationary systems gives20reference solves."
+    },
+    {
+      "item": "bounded single execution",
+      "result": "The once flag is consumed on entry; external START must precede the sole factory evaluation. Bounded dimensions, GCD/arithmetic/check/output budgets are explicit. No tools/network/process/model calls occur in the scientific expression."
+    },
+    {
+      "item": "measurement limits",
+      "result": "Date.now wall observation and software counters only. No OS CPU/RSS limit, exact monotonic clock, native implementation, fixed-T propagation, continuous-state stationary law, owner adoption or training qualification."
+    },
+    {
+      "item": "frozen failure policy",
+      "result": "The frozen expected values must not be tuned after execution. Any failure or infrastructure ambiguity is retained. Prior seven Markov controls remain immutable and are not rerun or borrowed."
+    }
+  ],
+  "decision": "No static blocker identified in this full review. A single original execution may proceed only after independent peer review also accepts these exact bytes. Any new source requires a distinct frozen version."
+}
