@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.stdio-stderr.root-review.v1",
+  "source_packet_blob": "8031ab3f10bdfc545212dd206d8b85f0d155edc5",
+  "bytes": 925287,
+  "sha256": "86315faa524f1d5f11b6e9b43d4332b8edff771b7bfae9a5ddad517468e74d5a",
+  "members": 40,
+  "all_member_pins_checked": true,
+  "source_commit": "711b17178ac2beb5e5a6118c501c8f9c44666221",
+  "publication_receipt_blob": "231e3f335eec942f9821bb808f4ca75bcf24a902",
+  "changed_lines": 472,
+  "root_read_scope": [
+    "98-line bounded reader",
+    "359-line eight-test module",
+    "production integration diff and existing caller",
+    "bound and semantics",
+    "regression design",
+    "AGENTS instructions",
+    "normal gate plan",
+    "unchanged source and contract identities at publication parent"
+  ],
+  "reviewed_properties": [
+    "fixed 8194-byte reader buffer and at-most-8192-byte output fragment",
+    "CRLF lookahead and incomplete UTF-8 scalar carry",
+    "EOF-once drain of 8193-byte unterminated tail",
+    "I/O error retention after prior emitted prefix",
+    "reader state retained across cancelled await",
+    "real child initialize path exercised by the proposed Unix fixture"
+  ],
+  "rust_compile": "UNRUN",
+  "rust_tests": "UNRUN",
+  "fix": "UNRUN",
+  "fmt": "UNRUN",
+  "normal_sequence": [
+    "just test -p codex-exec-server",
+    "just fix -p codex-exec-server",
+    "just fmt"
+  ],
+  "scope": "Source-only patch on research branch. No production OOM reproduction, global log sink bound, or synchronous child reap claim.",
+  "canonical_audit_count": 2031,
+  "canonical_audit_denominator": 3898,
+  "added_coverage_credit": 0,
+  "local_executor": "offline"
+}

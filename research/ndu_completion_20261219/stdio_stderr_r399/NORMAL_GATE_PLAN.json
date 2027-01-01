@@ -1,0 +1,95 @@
+{
+  "schema": "source_only_normal_gate_plan_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "5f139edf782d64badb8d8e8aedc4a6dde40e6476",
+  "status": {
+    "rust_compile": "UNRUN",
+    "rust_tests": "UNRUN",
+    "fix": "UNRUN",
+    "fmt": "UNRUN",
+    "candidate_ast": "UNRUN",
+    "H_calls": 0,
+    "model_calls": 0,
+    "ordinary_ref_writes": 0
+  },
+  "prepare": [
+    "Root uses an isolated complete checkout at base_commit; verify before file bytes and both new-path absences from APPLICATION_GUARDS.json.",
+    "Apply exactly COMPLETE.patch as the reviewable dirty/untracked difference so the repository's default just fmt discovers all three changed .rs files.",
+    "Retain original Cargo manifests, Cargo.lock, features, toolchain, nextest configuration, sandbox variables, retry and timeout behavior. Capture whole stdout/stderr, terminal result and before/after source identities."
+  ],
+  "cwd": "<isolated-complete-checkout>/codex-rs",
+  "sequence": [
+    {
+      "id": "TEST",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-exec-server"
+      ],
+      "depends_on": "exact source admission"
+    },
+    {
+      "id": "FIX",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-exec-server"
+      ],
+      "depends_on": "TEST succeeded"
+    },
+    {
+      "id": "FMT",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "depends_on": "FIX succeeded"
+    }
+  ],
+  "no_test_after_fix_or_fmt": true,
+  "default_test_entry": {
+    "unix": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py -p codex-exec-server",
+    "nextest_argv": [
+      "cargo",
+      "nextest",
+      "run",
+      "--no-fail-fast",
+      "-p",
+      "codex-exec-server"
+    ],
+    "metadata_strategy": "Unchanged run-nextest.py selects scoped metadata only when its existing checks allow; original test selection remains intact.",
+    "profile": "local inherits default",
+    "default_retries": 1,
+    "default_slow_timeout": {
+      "period": "30s",
+      "terminate_after": 2
+    },
+    "overrides": "Entire original nextest.toml retained; no new override."
+  },
+  "prerequisites": {
+    "rust": "1.96.0 from codex-rs/rust-toolchain.toml",
+    "existing_tools": [
+      "just",
+      "python3 (Unix) or python (Windows)",
+      "cargo",
+      "cargo-nextest",
+      "rustfmt",
+      "clippy"
+    ],
+    "unix_fixture": "Existing sh prerequisite used by the crate's current stdio fixtures. The new real-child test is cfg(unix); seven reader/duplex/error cases are portable.",
+    "added_dependencies": [],
+    "modified_dependencies": [],
+    "new_build_time_file_reads": [],
+    "bazel_execution": "UNRUN; original BUILD.bazel retained; no new include_str!, include_bytes! or external fixture files."
+  },
+  "expected_new_test_definitions": {
+    "all_platform": 7,
+    "unix_only": 1,
+    "total": 8
+  },
+  "full_workspace_gate_required_by_changed_crates": false,
+  "full_workspace_reason": "Only codex-exec-server is changed; no common/core/protocol source is changed. Any broader validation is Root's separately bound normal gate.",
+  "interpretation": "Test definitions and static source checks are not test passes. First failure stops the dependent FIX/FMT chain and is retained; no filtering, retry override or gate reduction."
+}
