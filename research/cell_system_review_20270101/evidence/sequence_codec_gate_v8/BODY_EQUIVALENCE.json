@@ -1,0 +1,34 @@
+{
+  "original_case": "pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation",
+  "new_cases": [
+    {
+      "name": "pending_cold_intent_rechecks_observer_key",
+      "original_change_label": "observer-key"
+    },
+    {
+      "name": "pending_cold_intent_rechecks_objective_authority",
+      "original_change_label": "objective-authority"
+    },
+    {
+      "name": "pending_cold_intent_rechecks_replay_grant",
+      "original_change_label": "replay-grant"
+    },
+    {
+      "name": "pending_cold_intent_rechecks_runtime_cancellation",
+      "original_change_label": "runtime-cancelled"
+    }
+  ],
+  "old_scenario_count": 4,
+  "new_scenario_count": 4,
+  "original_order_preserved_in_mapping": true,
+  "normalized_original_body_sha256": "f2d450555645f1168774039e8e8ea5b4979423eeb0f930c2cb5a9992c708e8b4",
+  "normalized_candidate_body_without_phase_output_sha256": "f2d450555645f1168774039e8e8ea5b4979423eeb0f930c2cb5a9992c708e8b4",
+  "only_non_logging_body_change": "the original per-iteration continue in the unchanged Phase A branch becomes return Ok(()) from the extracted per-case helper",
+  "all_original_assertions_and_owner_actions_preserved": true,
+  "test_timeout_config_unchanged": true,
+  "request_timeout_config_unchanged": true,
+  "retry_config_unchanged": true,
+  "test_granularity_changed": true,
+  "original_combined_60s_ceiling_is_not_claimed_preserved": true,
+  "rust_executions": 0
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.phase-posterior-migration.finite-check.v1",
+  "all_checks_passed": true,
+  "arithmetic": "fractions.Fraction; no floating comparison",
+  "model": {
+    "Q": [
+      [
+        "-2",
+        "1"
+      ],
+      [
+        "2",
+        "-1"
+      ]
+    ],
+    "child_Q": [
+      [
+        "-4",
+        "2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "2",
+        "-4",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "2/3",
+        "2/3",
+        "-13/3",
+        "5/3"
+      ],
+      [
+        "4/3",
+        "4/3",
+        "10/3",
+        "-8/3"
+      ]
+    ],
+    "R": [
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "1/2",
+        "0"
+      ],
+      [
+        "0",
+        "1/3"
+      ],
+      [
+        "0",
+        "2/3"
+      ]
+    ],
+    "A": [
+      [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "uniformization_rate": "6"
+  },
+  "exact_filter_prefixes_checked": 1554,
+  "exact_max_history_events": 4,
+  "exact_full_depth_histories": 1296,
+  "exact_path_outputs_sha256": "18a628b2e00b6d8bc8b1eecebdf56e07a47ed8c801226994fab73ca3cd01734b",
+  "approximate_filter_prefixes_checked": 258,
+  "approximate_max_history_events": 3,
+  "generator_residual_eta": "1/10",
+  "evidence_lower_bound_beta": "6/25",
+  "maximum_actual_posterior_l1_error": "641738/16930425",
+  "maximum_recursive_upper_bound": "2",
+  "information_loss_counterexample": {
+    "same_old_state": [
+      "1"
+    ],
+    "same_clock": 1,
+    "same_history_length": 1,
+    "new_state_y0": [
+      "4/5",
+      "1/5"
+    ],
+    "new_state_y1": [
+      "1/5",
+      "4/5"
+    ]
+  },
+  "normalization_counterexamples": [
+    {
+      "epsilon": "1/10",
+      "raw_distance": "1/5",
+      "normalized_distance": "2"
+    },
+    {
+      "epsilon": "1/100",
+      "raw_distance": "1/50",
+      "normalized_distance": "2"
+    },
+    {
+      "epsilon": "1/10000",
+      "raw_distance": "1/5000",
+      "normalized_distance": "2"
+    }
+  ],
+  "image_not_strong_aggregation": {
+    "A_child_Q": [
+      [
+        "0",
+        "-2",
+        "0"
+      ],
+      [
+        "0",
+        "2",
+        "0"
+      ]
+    ],
+    "Q_A": [
+      [
+        "-1",
+        "-1",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "0"
+      ]
+    ]
+  },
+  "factor_two_counterexample": {
+    "beta": "1/4",
+    "kappa": "1/8",
+    "actual_error": "2/3",
+    "incorrect_without_two": "1/2"
+  },
+  "rare_evidence_probability_example": {
+    "epsilon": "1/10000",
+    "prior_distance": "1/5000",
+    "posterior_distance": "2"
+  },
+  "zero_evidence_rejected": true,
+  "native_calls": 0,
+  "owner_calls": 0,
+  "independent_task_episodes": 0,
+  "scope": "Finite exact algebra and discrete uniformization checks; continuous-time result is proved separately, with no physical-runtime or RSI gain claim.",
+  "source_sha256": "9c7fdd35e9447bdf4558a6812060a9f69916c05c8e9f0ec8a959dcdb68737a2e",
+  "python": "3.12.16",
+  "elapsed_seconds": 0.6782261330008623
+}

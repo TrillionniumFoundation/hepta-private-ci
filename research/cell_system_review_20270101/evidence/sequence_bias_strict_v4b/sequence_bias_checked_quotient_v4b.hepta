@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_sequence_bias_checked_quotient_v4
+fn bias_q(bias:u64,delta:u64,quotient:u64) -> (u64) effects(trap) entry(entry)
+block entry(bias:u64,delta:u64,quotient:u64)
+  zero:u64 = const() {"value":0}
+  high_bit:u64 = const() {"value":9223372036854775808}
+  limit:u64 = const() {"value":134217728}
+  delta_limit:u64 = const() {"value":268435456}
+  grid_mask:u64 = const() {"value":255}
+  scale:u64 = const() {"value":256}
+  invalid:u64 = const() {"value":18446744073709551615}
+  bias_negative:bool = compare.ge(bias,high_bit)
+  bias_negated:u64 = int.sub.wrap(zero,bias)
+  bias_magnitude:u64 = select(bias_negative,bias_negated,bias)
+  baseline_ok:bool = compare.le(bias_magnitude,limit)
+  delta_negative:bool = compare.ge(delta,high_bit)
+  delta_negated:u64 = int.sub.wrap(zero,delta)
+  delta_magnitude:u64 = select(delta_negative,delta_negated,delta)
+  residue:u64 = bit.and(delta,grid_mask)
+  exact:bool = compare.eq(residue,zero)
+  nonzero:bool = compare.ne(delta,zero)
+  scaled_quotient:u64 = int.mul.wrap(quotient,scale)
+  quotient_exact:bool = compare.eq(scaled_quotient,delta_magnitude)
+  change_ok:bool = compare.le(quotient,delta_limit)
+  change_negated:u64 = int.sub.wrap(zero,quotient)
+  change:u64 = select(delta_negative,change_negated,quotient)
+  next:u64 = int.add.wrap(bias,change)
+  next_negative:bool = compare.ge(next,high_bit)
+  next_negated:u64 = int.sub.wrap(zero,next)
+  next_magnitude:u64 = select(next_negative,next_negated,next)
+  result_ok:bool = compare.le(next_magnitude,limit)
+  grid_and_quotient_ok:bool = bool.and(exact,quotient_exact)
+  input_ok:bool = bool.and(baseline_ok,grid_and_quotient_ok)
+  edit_ok:bool = bool.and(nonzero,change_ok)
+  partial_ok:bool = bool.and(input_ok,edit_ok)
+  accepted:bool = bool.and(partial_ok,result_ok)
+  encoded:u64 = int.add.wrap(next,limit)
+  result:u64 = select(accepted,encoded,invalid)
+  ret(result)
+end

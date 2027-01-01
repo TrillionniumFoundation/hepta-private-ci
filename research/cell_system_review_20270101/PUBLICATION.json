@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.cell-system.publication.v1",
+  "branch": "codex/cell-runtime-rsi-audit-20270101-e6465",
+  "base": "b63d56340a6d74e00c911b47ea61b2954d67c285",
+  "commits": [
+    {
+      "sha": "5115d1e237e80d2a017700680c9fcda7bec729d1",
+      "scope": "cumulative topology canary regression fix",
+      "tree": "e91982f8228c5f4a5f3f4b92b00b110124374ab5",
+      "branch_readback_verified": true
+    },
+    {
+      "sha": "182ac07d7949ec0bdc4d5740bdea86dd04ade1a3",
+      "scope": "Program and PhaseBelief mixed Cell integration; formatted canary regression tests",
+      "tree": "2c4f649576c89bd4f64d84830279b9d803a378a1",
+      "branch_readback_verified": true
+    }
+  ],
+  "main_merge_verified": false,
+  "status_scope": "Publication observations through these code commits; later PR/CI/merge state is reported separately.",
+  "pull_request": {
+    "number": 8939,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8939",
+    "created_head": "182ac07d7949ec0bdc4d5740bdea86dd04ade1a3",
+    "created_base": "1ef4a55eee19780eb85b834518f5424c65b94bc8",
+    "state_at_creation": "open",
+    "merged_at_creation": false
+  },
+  "initial_remote_gate_observation": {
+    "head": "182ac07d7949ec0bdc4d5740bdea86dd04ade1a3",
+    "blocking_ci_run": 53133065375,
+    "codespell_job": 164533714812,
+    "conclusion": "failure",
+    "reason": "Evidence review references missing source path before the spelling scan; the source is present at a different path with the same Git blob. Repair is recorded separately.",
+    "required_checks_waived": false
+  }
+}

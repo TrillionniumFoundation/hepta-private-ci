@@ -449,6 +449,12 @@ class CurrentScanReviewTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(blob, expected)
 
+    def test_unknown_context_basis_is_rejected_with_a_matching_digest(self):
+        value = json.loads(self.data())
+        value["entries"][-1]["review_basis"] = "unreviewed context"
+        with self.assertRaisesRegex(ValueError, "invalid current review file"):
+            self.load_changed(value)
+
     def test_changed_review_bytes_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "current scan review changed"):
             gate.load_current_review(self.data() + b" ", gate.CURRENT_REVIEW_DIGEST)

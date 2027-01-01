@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.prompt-rollback-branch-observation.v1",
+  "path": "codex-rs/ext/hepta-prompt/src/lib.rs",
+  "source_identities": [
+    {
+      "commit": "888694faf9757320134dd456e501762b01d1dd91",
+      "git_blob": "56144a70c438ba10c1cdf36382d6c551587070ef",
+      "sha256": "9609c1ec4a39d899694024c33baaaaccb4ab5525f18d3f43df24194dc5f48238",
+      "bytes": 34177
+    },
+    {
+      "commit": "ff52f085d221f648186fbedeae70999da33e1626",
+      "git_blob": "56144a70c438ba10c1cdf36382d6c551587070ef",
+      "sha256": "9609c1ec4a39d899694024c33baaaaccb4ab5525f18d3f43df24194dc5f48238",
+      "bytes": 34177
+    }
+  ],
+  "constant": "PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1",
+  "value": false,
+  "source_comment": "Reader compatibility is qualified before this build-time producer switch. Keep this false in the designated, digest-pinned rollback build.",
+  "actual_default_branch": "phase_a: observer prepare rejected; MissingIntent; Ledger remains one record",
+  "retained_history_fault_checks_executed_by_default_tests": false,
+  "new_focused_gate": "v8: record actual phase_a_finished markers, preserve switch and original request limits",
+  "new_focused_gate_result": "pending"
+}

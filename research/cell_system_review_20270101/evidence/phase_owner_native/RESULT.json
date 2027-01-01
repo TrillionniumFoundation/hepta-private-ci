@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.phase.owner-native.public-result.v1",
+  "fixed_commit": "fa4b030e0c4b46272140bdfe12559604f1ac183c",
+  "source_manifest_sha256": "861dd5eebbffc22ce9ac71844d00f48794fc70db0fc6da82eefb6b52a9d5042a",
+  "source_files": 15796,
+  "source_before_equals_after": true,
+  "original_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--features",
+    "codex-hepta-neuron/hia-native",
+    "--locked",
+    "--offline",
+    "-E",
+    "test(phase_native_) | test(phase_hia_)",
+    "--success-output",
+    "final",
+    "--failure-output",
+    "final",
+    "--final-status-level",
+    "all"
+  ],
+  "original_test_exit_code": 0,
+  "original_test_wall_seconds": 51.73585970300337,
+  "tests": [
+    {
+      "classname": "codex-hepta-neuron",
+      "errors": 0,
+      "failures": 0,
+      "name": "phase_belief_cell::native::tests::phase_native_decoder_rejects_failed_or_malformed_results_without_fallback",
+      "skipped": 0,
+      "time": "0.007"
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "errors": 0,
+      "failures": 0,
+      "name": "phase_belief_cell::native::tests::phase_native_backend_identity_and_integer_clock_are_explicit",
+      "skipped": 0,
+      "time": "0.011"
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "errors": 0,
+      "failures": 0,
+      "name": "phase_belief_cell::native::tests::phase_native_179_compares_existing_rust_numerics_and_independent_oracle",
+      "skipped": 0,
+      "time": "0.058"
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "errors": 0,
+      "failures": 0,
+      "name": "cell_journal::tests::phase_belief::warm_clone::hia_native::phase_hia_journal_recovery_dedup_and_backend_rejection_use_real_calls",
+      "skipped": 0,
+      "time": "0.341"
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "errors": 0,
+      "failures": 0,
+      "name": "cell_journal::tests::phase_belief::warm_clone::hia_native::phase_hia_clone_and_forecast_keep_backend_identity_and_replay",
+      "skipped": 0,
+      "time": "0.421"
+    }
+  ],
+  "tests_passed": 5,
+  "failures": 0,
+  "flaky_retries": 0,
+  "original_runner": {
+    "job_id": "1a2d1d0df7c-5600-1140",
+    "exit_code": 1,
+    "state": "failed",
+    "error": "('unexpected source files', ['codex-rs/target/nextest/local/junit.xml'])"
+  },
+  "independent_readback": {
+    "job_id": "1a2d1d5e574-5600-116a",
+    "exit_code": 0,
+    "state": "succeeded",
+    "reran_rust_or_native": false
+  },
+  "native_archives": {
+    "phase_sha256": "9dcb393653aa5f679307a2404de4a67ef0524c2e1f0d8e73c1b23a1618d58672",
+    "b1_b2_b3_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "original_build_json_sha256": "cfc06429032f554722180ee3ece6e26415cc1827ef2cd937fa5185c6d6f02a96"
+  },
+  "test_binaries": [
+    {
+      "bytes": 56834400,
+      "path": "debug/deps/codex_hepta_neuron-924cdff953556ab6",
+      "phase_symbol": [
+        "codex_hia_neuron_phase_belief T c8b6a0 4e"
+      ],
+      "sha256": "d4405f8b1f98032ffd09c0e6d182ae096cb4c87e8ec1d0629638136dd137e579"
+    }
+  ],
+  "retained_owner_file_counts": {
+    "journal": 8,
+    "witness": 8,
+    "debug_text": 2
+  },
+  "complete_private_archive": {
+    "filename": "PHASE_NATIVE_OWNER_FA4_COMPLETE.tar.xz",
+    "bytes": 2207360,
+    "sha256": "8c2c367072e6bdaf9e91332ee3a1e2e015fb2ef5a7e097309ef05fbfc2a20550",
+    "indexed_payload_files": 868,
+    "indexed_payload_bytes": 39665090
+  },
+  "evidence_scope": "Five original feature-selected owner/numerical tests on fixed fa4 source and original native archives, including 179 existing ABI cases. Same-process journal reopen, clone and forecast. Not a new scientific episode panel, cross-device qualification, current full workspace gate, production adoption, or RSI claim.",
+  "published_888_input_comparison": {
+    "compared": 33,
+    "equal": 32,
+    "different": [
+      "codex-rs/Cargo.lock"
+    ],
+    "qualification_extended_to_new_lock": false
+  },
+  "default_backend_changed": false,
+  "general_rsi_claim": false,
+  "performance_claim": false
+}

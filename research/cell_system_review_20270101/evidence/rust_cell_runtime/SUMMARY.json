@@ -1,0 +1,330 @@
+{
+  "base_commit": "079a89e8b0dc18b7b3ac67614453c6badc859322",
+  "runs": [
+    {
+      "stage": "evidence_v1",
+      "label": "canary_red",
+      "junit_sha256": "854836e993d077c19c3281c0fd681f3863858e0ad6f11e39cb041ae1048264ba",
+      "unique_cases": 90,
+      "failed": [
+        "topology_canary::regression_tests::cumulative_regressions_cannot_be_erased_before_finish"
+      ],
+      "retry_attempts": 1,
+      "physical_attempts": 91,
+      "summary_lines": [
+        "     Summary [   0.034s] 90 tests run: 89 passed, 1 failed, 0 skipped"
+      ]
+    },
+    {
+      "stage": "evidence_v1",
+      "label": "canary_green",
+      "junit_sha256": "a2139830e33cfee9ab717af582bcd8288ef005a8003ffad398de3a1828aa9218",
+      "unique_cases": 90,
+      "failed": [],
+      "retry_attempts": 0,
+      "physical_attempts": 90,
+      "summary_lines": [
+        "     Summary [   0.035s] 90 tests run: 90 passed, 0 skipped"
+      ]
+    },
+    {
+      "stage": "evidence_v2",
+      "label": "neuron_crate",
+      "junit_sha256": "6f9aca7ef962055076a355db034ee14087ef3418699abd3603a85786dc44f3e3",
+      "unique_cases": 518,
+      "failed": [
+        "cell_journal::tests::phase_belief::mixed::phase_and_sparse_mixed_cold_reopen_preserves_full_typed_state_and_no_redispatch"
+      ],
+      "retry_attempts": 1,
+      "physical_attempts": 519,
+      "summary_lines": [
+        "     Summary [   7.103s] 518 tests run: 517 passed, 1 failed, 1 skipped"
+      ]
+    },
+    {
+      "stage": "evidence_v3",
+      "label": "neuron_crate",
+      "junit_sha256": "33c83fa8faef68dca73f17bcc9736b18453bb9be9a97f6261a195c219f1ccb70",
+      "unique_cases": 518,
+      "failed": [],
+      "retry_attempts": 0,
+      "physical_attempts": 518,
+      "summary_lines": [
+        "     Summary [   7.332s] 518 tests run: 518 passed, 1 skipped"
+      ]
+    }
+  ],
+  "new_mixed_tests": [
+    "cell_journal::tests::phase_belief::mixed::phase_mixed_table_rejects_state_kind_and_rate_substitution_without_journal_write",
+    "cell_journal::tests::phase_belief::mixed::recovery_tests::pending_phase_readback_restores_original_age_and_full_state_without_fresh_deadline",
+    "cell_journal::tests::phase_belief::mixed::phase_and_sparse_mixed_cold_reopen_preserves_full_typed_state_and_no_redispatch",
+    "cell_journal::tests::program::mixed::mixed_pending_program_readback_reopens_original_state_and_preserves_deadline",
+    "cell_journal::tests::program::mixed::mixed_program_rejects_checkpoint_substitution_and_changed_table_on_reopen",
+    "cell_journal::tests::program::mixed::program_and_sparse_cold_reopen_match_their_typed_owners_without_redispatch"
+  ],
+  "post_format_test_runs": 0,
+  "tested_source": {
+    "base_commit": "079a89e8b0dc18b7b3ac67614453c6badc859322",
+    "stage": "tested",
+    "files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+        "sha256": "305676ef021c2ac1a9e8669e8eee16717e421e6b4c169d654a15770914679c7f",
+        "bytes": 10131
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+        "sha256": "eb73f89dc9c9238e232128f8afaa107f75b182144370dc42b49fa9ec3b99e415",
+        "bytes": 9906
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_journal_tests.rs",
+        "sha256": "dc6e9634884644688261e056224b68dc483dde9e095257d6f5a0afd1f91a03f5",
+        "bytes": 11538
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_recovery_tests.rs",
+        "sha256": "b7306b23c2b7e7d746d83f8a2c92be4846839094d21dd04f1e9d1f25e0428bcc",
+        "bytes": 5983
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_program_journal_tests.rs",
+        "sha256": "bb15551fc970151adb618b686cfd108ce7f879d558348fe2c580871694ff115b",
+        "bytes": 13979
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_program_mixed_journal_tests.rs",
+        "sha256": "acfb3e3712d4537361f1a4dfb403aba6dde9220de212984240189f764c7015ed",
+        "bytes": 14397
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_v2_mixed_tests.rs",
+        "sha256": "5117b927be86ea7a223a69f29fa495400d59bca88a69bf3c1691c72fdef5e131",
+        "bytes": 10457
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_typed_readback_tests.rs",
+        "sha256": "7feb344b43c715b111d0e5a18903d59cf1a969220822c1aa439a21a7c3a8160c",
+        "bytes": 9756
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "sha256": "b82be27247a0020790ab32a707e672d3db008d5295c93ded13278165f9e735ff",
+        "bytes": 17450
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+        "sha256": "3806dd4770fd5b1b78bd0b03d2afeb9be6e7cde04b7783d0cfcb8976c0789581",
+        "bytes": 5528
+      }
+    ]
+  },
+  "after_fix_source": {
+    "base_commit": "079a89e8b0dc18b7b3ac67614453c6badc859322",
+    "stage": "after_fix",
+    "files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+        "sha256": "305676ef021c2ac1a9e8669e8eee16717e421e6b4c169d654a15770914679c7f",
+        "bytes": 10131
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+        "sha256": "eb73f89dc9c9238e232128f8afaa107f75b182144370dc42b49fa9ec3b99e415",
+        "bytes": 9906
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_journal_tests.rs",
+        "sha256": "dc6e9634884644688261e056224b68dc483dde9e095257d6f5a0afd1f91a03f5",
+        "bytes": 11538
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_recovery_tests.rs",
+        "sha256": "b7306b23c2b7e7d746d83f8a2c92be4846839094d21dd04f1e9d1f25e0428bcc",
+        "bytes": 5983
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_program_journal_tests.rs",
+        "sha256": "bb15551fc970151adb618b686cfd108ce7f879d558348fe2c580871694ff115b",
+        "bytes": 13979
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_program_mixed_journal_tests.rs",
+        "sha256": "acfb3e3712d4537361f1a4dfb403aba6dde9220de212984240189f764c7015ed",
+        "bytes": 14397
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_v2_mixed_tests.rs",
+        "sha256": "5117b927be86ea7a223a69f29fa495400d59bca88a69bf3c1691c72fdef5e131",
+        "bytes": 10457
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_typed_readback_tests.rs",
+        "sha256": "7feb344b43c715b111d0e5a18903d59cf1a969220822c1aa439a21a7c3a8160c",
+        "bytes": 9756
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "sha256": "b82be27247a0020790ab32a707e672d3db008d5295c93ded13278165f9e735ff",
+        "bytes": 17450
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+        "sha256": "3806dd4770fd5b1b78bd0b03d2afeb9be6e7cde04b7783d0cfcb8976c0789581",
+        "bytes": 5528
+      }
+    ]
+  },
+  "final_source": {
+    "base_commit": "079a89e8b0dc18b7b3ac67614453c6badc859322",
+    "stage": "final",
+    "files": [
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+        "sha256": "305676ef021c2ac1a9e8669e8eee16717e421e6b4c169d654a15770914679c7f",
+        "bytes": 10131
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_belief_journal_tests.rs",
+        "sha256": "eb73f89dc9c9238e232128f8afaa107f75b182144370dc42b49fa9ec3b99e415",
+        "bytes": 9906
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_journal_tests.rs",
+        "sha256": "dc6e9634884644688261e056224b68dc483dde9e095257d6f5a0afd1f91a03f5",
+        "bytes": 11538
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_recovery_tests.rs",
+        "sha256": "b7306b23c2b7e7d746d83f8a2c92be4846839094d21dd04f1e9d1f25e0428bcc",
+        "bytes": 5983
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_program_journal_tests.rs",
+        "sha256": "bb15551fc970151adb618b686cfd108ce7f879d558348fe2c580871694ff115b",
+        "bytes": 13979
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_program_mixed_journal_tests.rs",
+        "sha256": "acfb3e3712d4537361f1a4dfb403aba6dde9220de212984240189f764c7015ed",
+        "bytes": 14397
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_temporal_v2_mixed_tests.rs",
+        "sha256": "5117b927be86ea7a223a69f29fa495400d59bca88a69bf3c1691c72fdef5e131",
+        "bytes": 10457
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_typed_readback_tests.rs",
+        "sha256": "7feb344b43c715b111d0e5a18903d59cf1a969220822c1aa439a21a7c3a8160c",
+        "bytes": 9756
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "sha256": "b82be27247a0020790ab32a707e672d3db008d5295c93ded13278165f9e735ff",
+        "bytes": 17450
+      },
+      {
+        "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+        "sha256": "3f57586231af19d9f5e9d778309df60c4c90f6bb1e9cc3d286bb9d3bc7dff771",
+        "bytes": 5823
+      }
+    ]
+  },
+  "selected_source_format_changes": [
+    "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+  ],
+  "gates": [
+    {
+      "label": "neuron_crate",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.865943413999048,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ac49b32e5d7cf757cc31c49087c90bbcc70888d94ef5f79fd2348ffd93428253",
+      "junit": {
+        "sha256": "33c83fa8faef68dca73f17bcc9736b18453bb9be9a97f6261a195c219f1ccb70",
+        "cases": 518,
+        "failures": []
+      },
+      "source_changes": []
+    },
+    {
+      "label": "downstream_check",
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "-p",
+        "codex-hepta-cell-roles",
+        "-p",
+        "codex-hepta-intelligence",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 10.21067370200035,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "99dee2d6f55100228e4419852dc9762f55d0d4d4db2b38610aea3732ab82b026",
+      "source_changes": []
+    },
+    {
+      "label": "scoped_fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-plasticity"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 12.144263312002295,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ae7777603c7bea671f75ce0a4d77db6563288578b26d87ae855f45f96dad201d",
+      "source_changes": []
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3957151819995488,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_changes": [
+        "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+      ]
+    }
+  ],
+  "source_reconciliation": "unrelated clippy test cleanup reverted to exact pre-test HEAD bytes; no tests repeated after final formatting",
+  "artifact_notice": "Logs and ENVIRONMENT contain explicit operator-home path normalization. Outcomes, source bytes, numerical output, JUnit and failure/retry records are otherwise preserved. Complete original bytes remain in the private raw archive.",
+  "original_raw_archive_sha256": "f4b57e449027e698470831a31825c30383bed0ed3e54220aec2763ae81a39b9a",
+  "initial_neuron_compile": {
+    "stage": "evidence_v1",
+    "exit_code": 101,
+    "executed_tests": 0,
+    "diagnostic": "15 E0659 errors from one inherited assert_eq macro ambiguity"
+  },
+  "compiler_scope_guard": {
+    "v3_driver_terminal": "failed after successful test/check/fix/fmt because clippy modified one unrelated existing test",
+    "reconciled": "generator_v3.rs restored byte-for-byte to fixed HEAD; patch and reconciliation receipt preserved",
+    "post_format_test_runs": 0
+  },
+  "canary_identical_test_sha256": "3806dd4770fd5b1b78bd0b03d2afeb9be6e7cde04b7783d0cfcb8976c0789581",
+  "post_format_canary_test_sha256": "3f57586231af19d9f5e9d778309df60c4c90f6bb1e9cc3d286bb9d3bc7dff771",
+  "format_description": "canary test call/assert layout and trailing commas; production and all neuron sources unchanged",
+  "observed_physical_test_attempts_across_recorded_runs": 1218,
+  "unique_cases_across_packages": 608,
+  "source_change_reporting_scope": "Per-command source_changes in raw driver results tracks the ten candidate files. The separately detected generator_v3.rs automatic cleanup is preserved and restored in package_v1/RECONCILIATION.json."
+}

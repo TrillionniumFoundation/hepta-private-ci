@@ -1,0 +1,335 @@
+{
+  "schema": "hepta.current-read.interleaving-model.v2",
+  "model": "sequential atomic reads and monotonically incremented owner versions",
+  "python_execution": {
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "optimize": 0,
+    "debug": true
+  },
+  "checks_use_explicit_exceptions": true,
+  "scope": "all one-write-per-owner interleavings for one through four owners",
+  "monotone": [
+    {
+      "owners": 1,
+      "writes_per_owner": 1,
+      "enumerated_schedules": 4,
+      "accepted_equal_double_collect": 3,
+      "rejected_double_collect": 1,
+      "accepted_with_inconsistent_middle_cut": 0,
+      "accepted_but_changed_at_use": 1,
+      "first_changed_at_use_counterexample": [
+        [
+          "first",
+          0
+        ],
+        [
+          "second",
+          0
+        ],
+        [
+          "write",
+          0
+        ],
+        [
+          "use",
+          null
+        ]
+      ]
+    },
+    {
+      "owners": 2,
+      "writes_per_owner": 1,
+      "enumerated_schedules": 42,
+      "accepted_equal_double_collect": 19,
+      "rejected_double_collect": 23,
+      "accepted_with_inconsistent_middle_cut": 0,
+      "accepted_but_changed_at_use": 11,
+      "first_changed_at_use_counterexample": [
+        [
+          "write",
+          1
+        ],
+        [
+          "first",
+          0
+        ],
+        [
+          "first",
+          1
+        ],
+        [
+          "second",
+          0
+        ],
+        [
+          "write",
+          0
+        ],
+        [
+          "second",
+          1
+        ],
+        [
+          "use",
+          null
+        ]
+      ]
+    },
+    {
+      "owners": 3,
+      "writes_per_owner": 1,
+      "enumerated_schedules": 720,
+      "accepted_equal_double_collect": 186,
+      "rejected_double_collect": 534,
+      "accepted_with_inconsistent_middle_cut": 0,
+      "accepted_but_changed_at_use": 138,
+      "first_changed_at_use_counterexample": [
+        [
+          "write",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "first",
+          0
+        ],
+        [
+          "first",
+          1
+        ],
+        [
+          "first",
+          2
+        ],
+        [
+          "second",
+          0
+        ],
+        [
+          "write",
+          0
+        ],
+        [
+          "second",
+          1
+        ],
+        [
+          "second",
+          2
+        ],
+        [
+          "use",
+          null
+        ]
+      ]
+    },
+    {
+      "owners": 4,
+      "writes_per_owner": 1,
+      "enumerated_schedules": 17160,
+      "accepted_equal_double_collect": 2474,
+      "rejected_double_collect": 14686,
+      "accepted_with_inconsistent_middle_cut": 0,
+      "accepted_but_changed_at_use": 2090,
+      "first_changed_at_use_counterexample": [
+        [
+          "write",
+          1
+        ],
+        [
+          "write",
+          2
+        ],
+        [
+          "write",
+          3
+        ],
+        [
+          "first",
+          0
+        ],
+        [
+          "first",
+          1
+        ],
+        [
+          "first",
+          2
+        ],
+        [
+          "first",
+          3
+        ],
+        [
+          "second",
+          0
+        ],
+        [
+          "write",
+          0
+        ],
+        [
+          "second",
+          1
+        ],
+        [
+          "second",
+          2
+        ],
+        [
+          "second",
+          3
+        ],
+        [
+          "use",
+          null
+        ]
+      ]
+    }
+  ],
+  "total_schedules": 17926,
+  "aba_without_incarnation": {
+    "equal_double_collect": [
+      0,
+      0
+    ],
+    "states_between_complete_first_pass_and_second_pass": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "no_matching_middle_snapshot": true,
+    "initial_state": [
+      0,
+      0
+    ],
+    "refutes_snapshot_somewhere_in_whole_operation": false,
+    "refuted_claim": "a matching snapshot in the common middle interval",
+    "history": [
+      {
+        "event": [
+          "first",
+          0,
+          null
+        ],
+        "state_after": [
+          0,
+          0
+        ]
+      },
+      {
+        "event": [
+          "write",
+          0,
+          1
+        ],
+        "state_after": [
+          1,
+          0
+        ]
+      },
+      {
+        "event": [
+          "first",
+          1,
+          null
+        ],
+        "state_after": [
+          1,
+          0
+        ]
+      },
+      {
+        "event": [
+          "write",
+          1,
+          1
+        ],
+        "state_after": [
+          1,
+          1
+        ]
+      },
+      {
+        "event": [
+          "write",
+          0,
+          0
+        ],
+        "state_after": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": [
+          "second",
+          0,
+          null
+        ],
+        "state_after": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": [
+          "write",
+          0,
+          1
+        ],
+        "state_after": [
+          1,
+          1
+        ]
+      },
+      {
+        "event": [
+          "write",
+          1,
+          0
+        ],
+        "state_after": [
+          1,
+          0
+        ]
+      },
+      {
+        "event": [
+          "second",
+          1,
+          null
+        ],
+        "state_after": [
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "expiry_during_io_counterexample": {
+    "before_io": 1004,
+    "after_io": 1008,
+    "valid_until_exclusive": 1005
+  },
+  "actual_v2_reader_inclusive_expiry_counterexample": {
+    "before_io": 1004,
+    "after_io": 1008,
+    "expires_at_inclusive": 1005
+  },
+  "time_predicate_is_separate_from_versioned_state": true,
+  "rust_or_native_execution": false,
+  "production_snapshot_or_authority_proved": false
+}

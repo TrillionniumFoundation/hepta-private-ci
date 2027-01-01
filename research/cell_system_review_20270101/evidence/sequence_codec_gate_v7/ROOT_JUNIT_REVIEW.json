@@ -1,0 +1,371 @@
+{
+  "schema": "hepta.gate-v7-root-junit-review.v1",
+  "original_cases": 1618,
+  "current_cases": 1633,
+  "original_cases_retained": true,
+  "new_cases": [
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "prompt_runtime::canonical_memory_fixture::preparation_tests::fixed_costs_do_not_replace_current_item_or_second_serialization_measurements",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "prompt_runtime::canonical_memory_fixture::preparation_tests::fixed_prompt_preparation_rejects_a_later_registry_mutation_without_refresh",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "prompt_runtime::canonical_memory_fixture::preparation_tests::fixed_prompt_preparation_rejects_owner_replacement_with_identical_registry",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "prompt_runtime::canonical_memory_fixture::preparation_tests::fixed_prompt_preparation_rejects_profile_tokenizer_and_clock_substitution",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "baseline_manifest_wrapper_and_bytes_must_be_the_exact_bound_baseline",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "common_wrapper_rejects_changed_no_change_and_unchanged_update_bytes",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "exact_bias_materialization_preserves_every_other_byte_and_binds_receipt",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "exact_conversion_bias_bound_cell_pin_and_canonical_bound_are_enforced",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "full_verifier_rejects_tampering_before_materialization",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "independently_valid_proposals_cannot_supply_false_norm_denominators",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "no_change_retains_baseline_bytes_digest_and_generation",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "original_generator_fractional_scale_is_not_silently_requantized",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "original_generator_signed_q24_profile_materializes_its_exact_candidate_set",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "oversize_inputs_are_rejected_before_verifier_clones",
+      "failed": false
+    },
+    {
+      "classname": "codex-hepta-agentd::parameter_materialization_v1",
+      "name": "selected_update_must_be_exactly_the_fixed_bias_coordinate",
+      "failed": false
+    }
+  ],
+  "all_15_new_cases_passed": true,
+  "prior_failed_cases": [
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_uses_actual_modelclient_tokenizer_selected_parameters_and_single_issue",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_secret_label_blocks_actual_context_issue_and_http_without_reread",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_preserves_original_16384_request_budget_before_http",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_allows_original_non_memory_text_above_the_memory_reservation",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation",
+      "failed_now": true
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::prompt_post_rename_ack_failure_preserves_real_append_and_cold_exact_join",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_committed_outcome_without_prompt_ack_uses_original_ledger_history",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::canonical_production_output_observer_dataset_candidate_obeys_actual_rollout",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_new_generation_keeps_pending_intent_without_new_authority",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_new_generation_recovers_original_ledger_ack_without_repeating_effects",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::completed_output_without_persisted_intent_stays_explicitly_incomplete",
+      "failed_now": false
+    },
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_pending_intent_revalidates_now_and_appends_once_without_redispatch",
+      "failed_now": false
+    }
+  ],
+  "failures": [
+    {
+      "classname": "codex-hepta-agentd",
+      "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation",
+      "attributes": {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation",
+        "classname": "codex-hepta-agentd",
+        "timestamp": "2027-01-01T11:56:59.800-05:00",
+        "time": "60.049"
+      },
+      "failure_xml": "<testcase name=\"authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation\" classname=\"codex-hepta-agentd\" timestamp=\"2027-01-01T11:56:59.800-05:00\" time=\"60.049\">\n            <failure type=\"test timeout\" />\n            <rerunFailure timestamp=\"2027-01-01T11:57:59.852-05:00\" time=\"60.040\" type=\"test timeout\">\n                <system-out>\nrunning 1 test\n</system-out>\n                <system-err>HEPTA_FIXED_PROMPT_PREPARATION_COST={\"checked_close_ok\":true,\"clock\":\"std::time::Instant\",\"close_wall_ns\":4238785,\"cold_prepare_wall_ns\":552403090,\"current_objective_compiled\":false,\"fixed_assets_wall_ns\":647378250,\"preparation_returned_ok\":true,\"schema\":\"hepta.fixed-prompt-qualification-preparation-cost.v1\",\"total_wall_ns_including_blocking_queue\":1204386239}\nHEPTA_FIXED_PROMPT_PREPARATION_COST={\"checked_close_ok\":true,\"clock\":\"std::time::Instant\",\"close_wall_ns\":4256902,\"cold_prepare_wall_ns\":535245217,\"current_objective_compiled\":false,\"fixed_assets_wall_ns\":603719126,\"preparation_returned_ok\":true,\"schema\":\"hepta.fixed-prompt-qualification-preparation-cost.v1\",\"total_wall_ns_including_blocking_queue\":1143599786}\nHEPTA_FIXED_PROMPT_PREPARATION_COST={\"checked_close_ok\":true,\"clock\":\"std::time::Instant\",\"close_wall_ns\":4254895,\"cold_prepare_wall_ns\":567258736,\"current_objective_compiled\":false,\"fixed_assets_wall_ns\":670517865,\"preparation_returned_ok\":true,\"schema\":\"hepta.fixed-prompt-qualification-preparation-cost.v1\",\"total_wall_ns_including_blocking_queue\":1242439719}\n</system-err>\n            </rerunFailure>\n            <system-out>\nrunning 1 test\n</system-out>\n            <system-err>HEPTA_FIXED_PROMPT_PREPARATION_COST={\"checked_close_ok\":true,\"clock\":\"std::time::Instant\",\"close_wall_ns\":4217047,\"cold_prepare_wall_ns\":589179915,\"current_objective_compiled\":false,\"fixed_assets_wall_ns\":611125664,\"preparation_returned_ok\":true,\"schema\":\"hepta.fixed-prompt-qualification-preparation-cost.v1\",\"total_wall_ns_including_blocking_queue\":1204922219}\nHEPTA_FIXED_PROMPT_PREPARATION_COST={\"checked_close_ok\":true,\"clock\":\"std::time::Instant\",\"close_wall_ns\":4214903,\"cold_prepare_wall_ns\":520290152,\"current_objective_compiled\":false,\"fixed_assets_wall_ns\":663078461,\"preparation_returned_ok\":true,\"schema\":\"hepta.fixed-prompt-qualification-preparation-cost.v1\",\"total_wall_ns_including_blocking_queue\":1187992414}\nHEPTA_FIXED_PROMPT_PREPARATION_COST={\"checked_close_ok\":true,\"clock\":\"std::time::Instant\",\"close_wall_ns\":4286031,\"cold_prepare_wall_ns\":561821298,\"current_objective_compiled\":false,\"fixed_assets_wall_ns\":660614020,\"preparation_returned_ok\":true,\"schema\":\"hepta.fixed-prompt-qualification-preparation-cost.v1\",\"total_wall_ns_including_blocking_queue\":1227071135}\n</system-err>\n        </testcase>\n        "
+    }
+  ],
+  "fixed_prompt_preparation_costs": [
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4263549,
+      "cold_prepare_wall_ns": 511180245,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 642475728,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1158347549
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4266943,
+      "cold_prepare_wall_ns": 566306961,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 645469039,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1216372664
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4281078,
+      "cold_prepare_wall_ns": 542216212,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 675458970,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1222398500
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4247563,
+      "cold_prepare_wall_ns": 569469172,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 621567208,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1195682748
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4235297,
+      "cold_prepare_wall_ns": 558500873,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 598270482,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1161419926
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4220759,
+      "cold_prepare_wall_ns": 558718927,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 532758434,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1096090253
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4283102,
+      "cold_prepare_wall_ns": 583785418,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 603303286,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1191852012
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4228222,
+      "cold_prepare_wall_ns": 510885033,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 664122654,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1179648703
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4251291,
+      "cold_prepare_wall_ns": 546975278,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 636752852,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1188326534
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 6387858,
+      "cold_prepare_wall_ns": 548277037,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 657516790,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1212569823
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4217047,
+      "cold_prepare_wall_ns": 589179915,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 611125664,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1204922219
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4214903,
+      "cold_prepare_wall_ns": 520290152,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 663078461,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1187992414
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4286031,
+      "cold_prepare_wall_ns": 561821298,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 660614020,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1227071135
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4249526,
+      "cold_prepare_wall_ns": 568402439,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 594732466,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1167735870
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4238785,
+      "cold_prepare_wall_ns": 552403090,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 647378250,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1204386239
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4256902,
+      "cold_prepare_wall_ns": 535245217,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 603719126,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1143599786
+    },
+    {
+      "checked_close_ok": true,
+      "clock": "std::time::Instant",
+      "close_wall_ns": 4254895,
+      "cold_prepare_wall_ns": 567258736,
+      "current_objective_compiled": false,
+      "fixed_assets_wall_ns": 670517865,
+      "preparation_returned_ok": true,
+      "schema": "hepta.fixed-prompt-qualification-preparation-cost.v1",
+      "total_wall_ns_including_blocking_queue": 1242439719
+    }
+  ],
+  "cost_summary": {
+    "cold_prepare_wall_ns": {
+      "min": 510885033,
+      "max": 589179915,
+      "sum": 9390916003
+    },
+    "fixed_assets_wall_ns": {
+      "min": 532758434,
+      "max": 675458970,
+      "sum": 10728861295
+    },
+    "close_wall_ns": {
+      "min": 4214903,
+      "max": 6387858,
+      "sum": 74383751
+    },
+    "total_wall_ns_including_blocking_queue": {
+      "min": 1096090253,
+      "max": 1242439719,
+      "sum": 20200856094
+    }
+  },
+  "source_changes_during_tests": []
+}

@@ -1,0 +1,121 @@
+{
+  "state": "test_command_failed",
+  "commands": [
+    {
+      "name": "initial_fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798817575.9067404,
+      "exit_code": 0,
+      "elapsed_seconds": 1.5053291320800781,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v6/initial_fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v6/initial_fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "combined_crates",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence",
+        "-p",
+        "codex-hepta-neuron",
+        "--test-threads",
+        "4",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798817580.9302318,
+      "exit_code": 100,
+      "elapsed_seconds": 805.2494676113129,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v6/combined_crates.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v6/combined_crates.stderr",
+        "bytes": 947270,
+        "sha256": "3e905ae63e09d5bf345ce79eda72a951ea2c0aef38bf49f22bc62d4dab62aa1b"
+      }
+    }
+  ],
+  "junit": {
+    "available": true,
+    "source_path": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs/target/nextest/local/junit.xml",
+    "bytes": 437865,
+    "sha256": "295730ece5e6ee0a717ca4bafa7848d0c378b07bbc4a0914feff1dcbc214002d",
+    "cases": 1618,
+    "failed": 12,
+    "skipped_nodes": 0,
+    "failed_cases": [
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_uses_actual_modelclient_tokenizer_selected_parameters_and_single_issue",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_secret_label_blocks_actual_context_issue_and_http_without_reread",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_preserves_original_16384_request_budget_before_http",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::canonical_generation_allows_original_non_memory_text_above_the_memory_reservation",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::prompt_post_rename_ack_failure_preserves_real_append_and_cold_exact_join",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_committed_outcome_without_prompt_ack_uses_original_ledger_history",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::canonical_production_output_observer_dataset_candidate_obeys_actual_rollout",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_new_generation_keeps_pending_intent_without_new_authority",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_new_generation_recovers_original_ledger_ack_without_repeating_effects",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::completed_output_without_persisted_intent_stays_explicitly_incomplete",
+        "classname": "codex-hepta-agentd"
+      },
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_tests::cold_pending_intent_revalidates_now_and_appends_once_without_redispatch",
+        "classname": "codex-hepta-agentd"
+      }
+    ]
+  },
+  "fix_executed": false,
+  "final_format_executed": false
+}

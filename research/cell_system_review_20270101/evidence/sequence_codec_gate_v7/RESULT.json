@@ -1,0 +1,98 @@
+{
+  "state": "test_command_failed",
+  "commands": [
+    {
+      "name": "initial_fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798822440.5240545,
+      "exit_code": 0,
+      "elapsed_seconds": 1.734015703201294,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/initial_fmt.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/initial_fmt.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "matching_cli",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/original_recipe_worker.py"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798822445.609926,
+      "exit_code": 0,
+      "elapsed_seconds": 6.405661106109619,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/matching_cli.stdout",
+        "bytes": 1123486,
+        "sha256": "a19ad17ee1e72f0aff475efe0a7dbf8079ea59a0a5911c37b030f4b5196c490c"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/matching_cli.stderr",
+        "bytes": 40348,
+        "sha256": "e5917272cf85c70df5c9d611d3f2372a9be8f6167dc5b048a7744a80b7ec17c0"
+      }
+    },
+    {
+      "name": "combined_crates",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence",
+        "-p",
+        "codex-hepta-neuron",
+        "--test-threads",
+        "4",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs",
+      "started_unix": 1798822456.7257252,
+      "exit_code": 100,
+      "elapsed_seconds": 615.2789416313171,
+      "stdout": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/combined_crates.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/home/qian-qi/work/hepta-cell-canonical-e6465/gate_v7/combined_crates.stderr",
+        "bytes": 909323,
+        "sha256": "168132361407280ccec6b81eb08a530804147e6e7ca4b6b0684b48ff8c4779e2"
+      }
+    }
+  ],
+  "junit": {
+    "available": true,
+    "source_path": "/home/qian-qi/work/hepta-cell-canonical-e6465/source/codex-rs/target/nextest/local/junit.xml",
+    "bytes": 400437,
+    "sha256": "62858362571368127ecd2a3de65fe6b0a1b893478b0ff2e6824fd11395cbe3ec",
+    "cases": 1633,
+    "failed": 1,
+    "skipped_nodes": 0,
+    "failed_cases": [
+      {
+        "name": "authbus_dispatch::tests::objective_input_tests::canonical_inputs::initial_memory::rank_predictions::physical_inputs::canonical_turn::actual_generation::generation_provider::learning::recovery_failures::pending_cold_intent_rechecks_key_authority_grant_and_runtime_cancellation",
+        "classname": "codex-hepta-agentd"
+      }
+    ]
+  },
+  "fix_executed": false,
+  "final_format_executed": false
+}

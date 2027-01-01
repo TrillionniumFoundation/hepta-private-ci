@@ -1,0 +1,144 @@
+{
+  "source_base": "4d4edaf51abe4276ed7170084b6fd6791e16177b",
+  "main_locks_ref": "035ae9492fb1b07572fdaf046dcec64ab56023cb",
+  "executed_full_main_source": false,
+  "gate_job": "1a2d1b9b64b-5600-107a",
+  "lock_sha256": {
+    "codex-rs/Cargo.lock": "56a552ca03d0a95f2a6e1702ac5af4e82da36ec9ace453db5bd975689b0201ac",
+    "MODULE.bazel.lock": "1f1ba11b7a55032c91a6ca3426699a98d73ca30f52bfd6a7b88648a69eff8d69"
+  },
+  "consumer_tests": {
+    "secrets": {
+      "run": 15,
+      "passed": 15,
+      "skipped": 0,
+      "summary": "Summary [   8.995s] 15 tests run: 15 passed, 0 skipped",
+      "log_sha256": "397b7a749c067908a4f971c6b52f729424d543e2e903fb1503c7e7e469e89055"
+    },
+    "login": {
+      "run": 156,
+      "passed": 156,
+      "skipped": 0,
+      "summary": "Summary [   6.636s] 156 tests run: 156 passed, 0 skipped",
+      "log_sha256": "16c821504a59ac61390ca0118d41526e58457d135397db757a710bd78935447d"
+    }
+  },
+  "consumer_test_total": 171,
+  "deny_summary": "advisories ok, bans ok, licenses ok, sources ok",
+  "commands": [
+    {
+      "name": "fmt",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.28513084599762806
+    },
+    {
+      "name": "deny",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "deny",
+        "--log-level",
+        "warn",
+        "--manifest-path",
+        "./Cargo.toml",
+        "--all-features",
+        "--locked",
+        "check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.763028944002144
+    },
+    {
+      "name": "bazel_lock_check",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "bazel-lock-check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.717620338000415
+    },
+    {
+      "name": "secrets",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-secrets",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 53.642343192001135
+    },
+    {
+      "name": "login",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-login",
+        "--locked",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 332.17030149900165
+    }
+  ],
+  "root_archive_review": {
+    "archive": "ZBUS_MAIN_VALIDATION_EVIDENCE.tar.gz",
+    "bytes": 2979541,
+    "sha256": "7dcc6f10ee6c86c11ae7a11f003f725da2ae639f6c20ce1942d0b083e77d0608",
+    "outer_members_checked": 21,
+    "nested": [
+      {
+        "archive": "old_candidate_complete_v1/old_candidate_complete.tar.gz",
+        "bytes": 1432997,
+        "sha256": "f15d9c9529f7e14d6d81da5ec4bd66ab9b877da44fd5d62dffb436c33be52e45",
+        "file_count": 93,
+        "manifest_names": [
+          "MANIFEST.json"
+        ],
+        "manifest_checks": [
+          {
+            "name": "MANIFEST.json",
+            "checked": 92
+          }
+        ]
+      },
+      {
+        "archive": "main_lock_validation_complete_v2/main_lock_validation_complete.tar.gz",
+        "bytes": 1512253,
+        "sha256": "f48beb2f38f08f66c4a69e3e5f352a86ec732e173a179836c5a2c4c3ddfe0600",
+        "file_count": 22,
+        "manifest_names": [
+          "MANIFEST.json"
+        ],
+        "manifest_checks": [
+          {
+            "name": "MANIFEST.json",
+            "checked": 21
+          }
+        ]
+      }
+    ]
+  },
+  "source_comparison": {
+    "base": "4d4edaf51abe4276ed7170084b6fd6791e16177b",
+    "main": "035ae9492fb1b07572fdaf046dcec64ab56023cb",
+    "consumer_source_count": 98,
+    "all_consumer_blobs_and_modes_equal": true,
+    "locks": {
+      "codex-rs/Cargo.lock": {
+        "bytes": 426593,
+        "sha256": "56a552ca03d0a95f2a6e1702ac5af4e82da36ec9ace453db5bd975689b0201ac"
+      },
+      "MODULE.bazel.lock": {
+        "bytes": 1778500,
+        "sha256": "1f1ba11b7a55032c91a6ca3426699a98d73ca30f52bfd6a7b88648a69eff8d69"
+      }
+    }
+  },
+  "duplicate_dependency_patch_published": false
+}

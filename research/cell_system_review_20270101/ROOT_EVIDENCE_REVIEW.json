@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.cell-system.root-evidence-review.v1",
+  "archive_sha256": "f4b57e449027e698470831a31825c30383bed0ed3e54220aec2763ae81a39b9a",
+  "archive_regular_files": 94,
+  "checks": [
+    {
+      "stage": "evidence_v1",
+      "label": "canary_red",
+      "unique_executed_cases": 90,
+      "failure_names": [
+        "topology_canary::regression_tests::cumulative_regressions_cannot_be_erased_before_finish"
+      ],
+      "junit_sha256": "854836e993d077c19c3281c0fd681f3863858e0ad6f11e39cb041ae1048264ba",
+      "console_summaries": [
+        "Summary [   0.034s] 90 tests run: 89 passed, 1 failed, 0 skipped"
+      ],
+      "physical_attempts": 91,
+      "retries": 1
+    },
+    {
+      "stage": "evidence_v1",
+      "label": "canary_green",
+      "unique_executed_cases": 90,
+      "failure_names": [],
+      "junit_sha256": "a2139830e33cfee9ab717af582bcd8288ef005a8003ffad398de3a1828aa9218",
+      "console_summaries": [
+        "Summary [   0.035s] 90 tests run: 90 passed, 0 skipped"
+      ],
+      "physical_attempts": 90,
+      "retries": 0
+    },
+    {
+      "stage": "evidence_v2",
+      "label": "neuron_crate",
+      "unique_executed_cases": 518,
+      "failure_names": [
+        "cell_journal::tests::phase_belief::mixed::phase_and_sparse_mixed_cold_reopen_preserves_full_typed_state_and_no_redispatch"
+      ],
+      "junit_sha256": "6f9aca7ef962055076a355db034ee14087ef3418699abd3603a85786dc44f3e3",
+      "console_summaries": [
+        "Summary [   7.103s] 518 tests run: 517 passed, 1 failed, 1 skipped"
+      ],
+      "physical_attempts": 519,
+      "retries": 1
+    },
+    {
+      "stage": "evidence_v3",
+      "label": "neuron_crate",
+      "unique_executed_cases": 518,
+      "failure_names": [],
+      "junit_sha256": "33c83fa8faef68dca73f17bcc9736b18453bb9be9a97f6261a195c219f1ccb70",
+      "console_summaries": [
+        "Summary [   7.332s] 518 tests run: 518 passed, 1 skipped"
+      ],
+      "physical_attempts": 518,
+      "retries": 0
+    }
+  ],
+  "same_red_green_test_bytes": true,
+  "original_implementation_red_sha256": "6a2f164300112d8aed3f0320820aa3d6ee18e9634d0869ae38e88389edcaa5c7",
+  "final_source_files_verified": 10,
+  "final_source_matches_local": true,
+  "post_format_test_runs": 0,
+  "review_scope": "Independent parse of retained original JUnit/log/source bytes. No repeated model or crate test execution."
+}
