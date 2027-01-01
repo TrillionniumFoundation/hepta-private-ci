@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.observable-law-and-action-gain.review.v1",
+  "scope": "Mathematical derivation and two deterministic examples, not model evaluation or autonomous adoption.",
+  "files": [
+    {
+      "path": "research/cell_system_review_20261231/OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md",
+      "bytes": 10105,
+      "sha256": "1b09e88e242d96236004b39f9c20076f80b590d342cdf75c90318532ae7f4970",
+      "git_blob": "99b26586c52c026679308a51a364593e3978fb23"
+    },
+    {
+      "path": "research/cell_system_review_20261231/verify_observable_action_examples.py",
+      "bytes": 7072,
+      "sha256": "7f2645351252bfdbbc2118fe51e66603f01c1f86454ffd4b6c6f7703f8ca63d9",
+      "git_blob": "64210bd56b1fecdb188cf85cd547f76f5c78dc35"
+    },
+    {
+      "path": "research/cell_system_review_20261231/OBSERVABLE_ACTION_EXAMPLES_RESULT.json",
+      "bytes": 11221,
+      "sha256": "117bfc33ac654d46cd814b7a28680b0d0538382202089d8bf15b5f342bf73b1f",
+      "git_blob": "cf749e482b0a76aecacd59e7c77f73eb8366d17d"
+    }
+  ],
+  "actual_example_checker_exit_code": 0,
+  "exact_rational_checks_passed": 19,
+  "log_method": "64-term atanh series with rational absolute tail enclosure",
+  "proof_comparisons_use_display_float": false,
+  "independent_agent_static_review": {
+    "source": "parallel cell-audit reviewer",
+    "status": "no blocking mathematical issue identified",
+    "checked": [
+      "joint-path polynomial degrees and tensor Gaussian exactness",
+      "positive-evidence conditional future probabilities",
+      "33-node finite horizon and posterior moment boundaries",
+      "task total variation to bounded action-value error",
+      "finite-action regret and strict interval improvement",
+      "proper-score counterexample and rational logarithm remainder"
+    ],
+    "clarification_applied_after_review": "Posterior-moment degree formula now explicitly assumes t>=1; t=0 conditions stated separately.",
+    "new_checker_or_candidate_executions_by_reviewer": 0
+  },
+  "not_established": [
+    "Universal full-input floating-point error bound",
+    "Infinite-horizon exactness of a fixed finite node set",
+    "Actual task gain, owner adoption or recursive self-improvement"
+  ],
+  "new_model_imports_stochastic_samples_training_candidate_runs": 0
+}

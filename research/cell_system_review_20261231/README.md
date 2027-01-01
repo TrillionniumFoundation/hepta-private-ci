@@ -1,5 +1,17 @@
 # Hepta Cell系统审计与研究索引
 
+## 当前综合结论、数值资格与真实 native 历史
+
+[当前 Cell 系统综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)直接回答干细胞选择、七族/十一角色、框架保留与重构、最新研究映射和后续真实开发终点。[收益与谱系推导](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)说明有限候选/任务族下的净收益充分条件，并显式写出评价后部署条件均值；它不把外部开发或数值一致性当作自主 RSI。
+
+[可观测分布与行动收益推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)补齐有限后验表示到CTRL的条件：逐路径积分次数、任务TV到价值区间，以及proper score改善而动作收益下降的反例。配套纯有理核验实际19项通过；这不是新增任务样本。[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)
+
+[HIA 原 Core/ELF 数值门](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/NUMERIC_RESULT_ZH.md)实际完成36个VM cases、20次native、75个完整实际buffer，保存原件的独立复核560项通过。[Gaussian科学R2](pred_gaussian_node_binary_r2/RESULTS_ZH.md)实际完成1,524个Fraction对照、48项拒绝、1,560帧/3,895,344个原F64槽；root独立重算并恢复完整79,845,641B JSON流。两项均有各自原outer0及完整原始证据，未继承彼此的调用或业务资格。
+
+[真实native64步历史](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)也已取得原outer0与root独立2,139项保存件复核：66次原调用、65帧、263个完整buffer，下一步逐字消费上一实际输出，T64拒绝保持全状态。该单条固定序列没有新增业务owner、采用或任意轨迹证明。
+
+前一提交的[Mixed五核活动实现](mixed_kernel_r1/README.md)保持516通过、1忽略。84文件实际构建、普通任务changed-adoption与新任务净收益继续按独立结果更新。以下历史标题保留各自发布时点。
+
 ## 当前进度：Mixed 五核进入活动源码
 
 [Mixed R6](mixed_kernel_r1/README.md)已在当前 neuron 源码和固定依赖闭包上实际通过 **516 项测试，1 项忽略**，随后 Clippy/fmt 均退出0且所有已测源码字节不变。本提交激活8文件，Program与PhaseBelief加入原三核；完整状态、冷恢复、原回执和原截止时间都有真实文件用例。[实际结果](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)、[验证第86节](VALIDATION.md)。

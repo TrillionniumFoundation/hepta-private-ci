@@ -840,3 +840,48 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 固定常数/交替观察面板的直接后验支持结构给出上界：数值21,989,760B、稀疏mask274,764B、其余保守开销3,232,396B，总计25,496,920B，低于原26MiB。证明依赖当前面板、状态头和零槽条件；泛用codec仍逐位保存负零。原未执行R1的流顺序错误经静审修正为R2，未冒称R1已运行。该容量与序列化资格不替代完整科学门。
 
 [交付索引](pred_continuous_prior/trace_codec_r2/DELIVERY_R2.json)绑定原结果、源、协议、容量推导及root保存原件复核；此前原科学的容量失败和未知云任务保持各自状态。
+
+
+## 88. HIA Pairwise R2 原产物数值门取得实际终态
+
+独立Fraction准备物化16 scalar和20 borrowed cases，原准备归档186成员/185负载全部核验。原数值请求只执行一次，外层exit0；36个Core VM cases、20次原native调用、75个完整捕获buffer全部与预冻结字节相等。原21个子进程及进程组全部终止，源码6343件及依赖/原产物不变。没有重新编译、服务、采用或业务owner。原VM总22,210,276steps，最大单例5,477,725。
+
+原1,305,545B归档197成员/196负载全部CRC/SHA通过；root另运行保存件只读检查器，560项通过、候选/VM/native调用0。原native measured合计4,479,550ns与child wall合计1,749,721,933ns不同，不能替换口径或声称速度优势。该面板的t63输入来自事前oracle，真实连续native历史是后续单独执行，不写回本门。
+
+[原结果](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/NUMERIC_RESULT_ZH.md)、[交付索引](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/FINAL_DELIVERY_INDEX_R0.json)、[root回读](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/ROOT_ORIGINAL_READBACK.json)。
+
+## 89. Gaussian科学R2：完整状态与Fraction对照实际通过
+
+原本地CPU outer/wrapper/child均exit0。固定12结构流、64步，Gaussian/direct各768步，额外12个Gaussian下一步forecast；1524比较、48拒绝、1560完整frame共3895344原F64槽。root对全部1524误差重新计算Fraction，核原84checkpoint+12next参考、全部拒绝与内外ZIP完整成员SHA/CRC，并另实际运行独立无模型import的解析器，完整恢复79,845,641B原JSON流及其SHA。
+
+原完整trace23,692,889B，primary24,412,200B，closed24,692,655B；固定数值门、资源上限和科学输入未改变。最大绝对误差约1.97634e-16，累计evidence最大相对误差约1.14950e-15。原R0容量失败、R1严格环境缺惰性cp437失败、只读checker首版阈值转录失败分别保留。公开scalar包仅含原sidecar子集与清晰范围清单，不冒充含完整trace；完整原件另在私密证据库保管。
+
+该结果不含新随机流、训练、HIA调用、业务owner或策略采用。新的随机流须重新计算一般支持存储上界，不能沿用本固定常值/交替面板的25,496,920B证明。[科学报告](pred_gaussian_node_binary_r2/RESULTS_ZH.md)、[原结果](pred_gaussian_node_binary_r2/RESULT_PUBLIC.json)、[root分数/归档复核](pred_gaussian_node_binary_r2/ROOT_SCALAR_AND_ARCHIVE_REVIEW.json)、[root全状态复核](pred_gaussian_node_binary_r2/ROOT_FULL_STATE_READBACK.json)。
+
+## 90. 递归改进的有限任务收益条件与架构综合
+
+[收益命题](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)给出条件独立有界任务块、冻结候选、跨代可求和错误预算和全部成本下的置信下界。独立审阅指出并修订了评价后G_g部署条件均值桥；仅有相同边际分布的反例保留。此为数学研究，无新任务数据或生产采用。[独立修订记录](RSI_GAIN_CRITERION_REVIEW.json)。
+
+[当前综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)把五个活动内核标签与七功能族/十一角色区分，明确原owner/journal保留、普通任务学习coordinator、typed迁移与cold next-use的缺口，并将2026年树突credit、受保护低秩适应和agent经验因果消融映射为具体实验。没有把新增名字、长时间运行或外部助手代码修补计作RSI。
+
+
+## 91. 原 R2 ELF 的真实 seed→64 状态链完成
+
+唯一原历史门外层exit0，stdout374B/stderr0，输出完整持久，失败文件明确不存在。实际1 seed+64更新+1 T64后拒绝，共66原native进程、65成功帧、263完整buffer/2,424,944B。每次更新只把上一原进程捕获输出作为下一输入，65个旧Fraction前缀只用于比较；原T64状态随后实际再次调用返回10，完整输入和marker=1的输出均不变。
+
+原5,135,474B ZIP共738成员/737payload，总原负载9,620,603B，全CRC/SHA通过。root全文审阅只读checker后独立执行，2,139检查通过，结果107,829B/SHA13d69a2a8540a300031aeb391e3bfcc2e2955b318724e4d31bcc6fed7aca25e9，与此前独立结果逐字一致。核全部原请求、stdout/返回码、完整capture、相邻关系、控制/模型/cursor/sequence/nonce、fsync先后、源码/输入身份及66原进程组结束；此检查新oracle/VM/native调用0。
+
+实际native measured合计64,324,042ns，66 child wall合计5,770,053,169ns；runner结果写入前区间9.795556586s不是完整外层wall。一次进度手工误抄的6,581,416,521ns已明确更正，原件从未改变。固定源Core/ELF保持，未重编译。
+
+该门限于uniform先验的64次负号序列，使用66个一次性原进程；未取得任意序列、持续业务进程、冷恢复owner、当前观察来源或采用资格。T64后只读下一预测不受本HIA图支持。研究ET_DYN图的此项结果也不自动等于生产静态链接profile通过。[实际报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)、[最终索引](pred_continuous_prior/hia_pairwise_r2/native_history_r0/FINAL_DELIVERY_INDEX_R0.json)、[root复核](pred_continuous_prior/hia_pairwise_r2/native_history_r0/ROOT_SAVED_READBACK_R0.json)。
+
+
+## 92. 有限可观测分布与动作价值：数学推导及两个确切反例
+
+[新增推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)按固定被动二元隐状态模型逐路径证明：长度T的likelihood对p/h次数至多T/T−1，精确张量Gaussian规则在对应次数内保持联合与条件未来轨迹概率。t=0单独处理，后验矩增加相应次数。连续参数后验与有限节点参数后验的TV=1，并不与有限可观测轨迹相等矛盾。
+
+对固定行动/continuation/任务合同，若真实任务分布与候选分布TV≤ε、净效用范围R、计算误差≤η，则动作价值误差≤Rε+η；有限argmax regret、严格区间间隔及扣除全部新增成本的改善条件随之成立。这些条件尚未由当前数值面板建立。
+
+配套标准库程序真实exit0、19项Fraction/有理log区间检查通过，结果11,221B/SHA117bfc33ac654d46cd814b7a28680b0d0538382202089d8bf15b5f342bf73b1f。第一例检验单节点保持第一矩但第二矩相差1/48；第二例真实p=.51、baseline=.9、candidate=.49时，NLL/Brier改善但阈值动作奖励由.51降至.49。log比较使用64项atanh级数及精确有理尾界；展示浮点数不参与证明比较。
+
+并行审阅核对推导和脚本，未发现阻断，并补明t=0矩条件。此次模型import、随机样本、训练、候选执行与业务采用均为0；这是明确数学反例及条件命题，不是任务实验成功或无限时域资格。[核验脚本](verify_observable_action_examples.py)、[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)、[审阅范围](OBSERVABLE_ACTION_REVIEW.json)。

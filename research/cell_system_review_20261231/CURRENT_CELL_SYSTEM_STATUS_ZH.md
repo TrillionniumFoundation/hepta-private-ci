@@ -1,0 +1,134 @@
+# Hepta Cell 系统：当前结论、分化路线与实际开发终点
+
+日期按用户时区记为 2026-12-31。活动源码和已发布回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 为基准；后续读取至 `c89c01b0ddc8184174589f893393fe78ecd78176` 的增量仅涉及其他研究目录，未改变本报告依赖的活动 Cell 源码。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
+
+## 1. 对三个核心问题的直接判断
+
+**Hepta 可以继续构建以 Cell 为基本计算单位的系统；当前证据尚未证明自主 RSI，更未证明对现存 agent 范式的全面优越。** 已有类型化状态、共享编码、持久 journal、受约束编辑、独立评价与采用接口，使这条路线具备工程起点。必须补齐的核心是同一真实任务的结果如何产生有效修改、如何被原 owner 采用，以及下一轮真实任务如何从新内容获得扣除全部搜索成本后的收益。[全局方向](../../docs/DEVELOPMENT.md)与[学习当前实现](../../docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md)均应作为工程依据。
+
+**干细胞应是一套可实例化、可迁移的计算协议，承载多个动力学内核。** 可共享的是端口、状态解释、参数可编辑面、学习信号、预算、谱系和恢复合同。不能把所有感觉、记忆、预测、规划和验证强行压入一种标量神经元方程，也不能把可序列化的状态本身当作已学到的通用能力。
+
+**框架应做有明确接口的增量重构。** 保留原 owner、单写者、typed journal、原 operation readback、截止时间、权限与预算。重构重点是计算内核与业务 owner 的组合、可训练数据与独立反馈的组合、以及版本迁移与真实下一轮使用。当前没有证据支持为仿生名称整体重写这些已验证边界。
+
+可检验的优势应逐项定义：同等质量下的总延迟/内存/通信，固定预算下的成功率，持续学习后的保持与迁移，以及改进器自身每轮发现改进所需的总成本。长期运行时长不是其中任何一项的替代指标。
+
+## 2. 干细胞选择与分化数量
+
+一个 stem 实例至少包含 `kernel + parameter bundle + typed state + input/output ports + editable mask + eligibility definition + cost model + owner/lineage`。状态必须带明确的模型版本、时间语义和迁移规则；动态内核执行纯粹数值转换，业务效果由原 owner 完成。逻辑 Cell 不等于一个进程或一套数据库，多个 Cell 可以共享模型底座、向量批次、线程和 organ。
+
+当前最小可用内核库是已进入 mixed 分派的五个版本标签：`Sparse`、`Temporal`、`TemporalV2`、`Program`、`PhaseBelief`。其中两种 Temporal 是同一方向的不同状态版本，不能把版本数误报成生物学细胞类型数。Program 是 source-bound threshold-matrix 状态机；PhaseBelief 有独立时钟/状态解释。HCSN、连续参数后验、Gaussian 节点与 Gamma history 可以作为新的研究内核，但不能继承旧内核的测试或业务采用资格。[活动分派](../../codex-rs/hepta-neuron/src/cell_mixed.rs)
+
+功能分类继续保留 **7 个 family、11 个 role、17 个合法 family-role 绑定**。Control 有 Value、Decision、Planner、Router 四个主角色，其余六族各一个主角色；Communication 是可附着于七族的跨族角色。七族不是七个模型实例，也不是七个已训练完成的基础模型。[已有逐源审计](CELL_RUNTIME_AUDIT.md)
+
+| 功能族 | 当前可以确认的实现 | 下一项需要产生的实际能力 |
+| --- | --- | --- |
+| Perception | shared encoder 一次执行、不可变特征共享及有界投影 | 冻结真实 encoder，比较共享底座加专用 head 与独立编码器；覆盖缺失模态、跨域和端到端成本 |
+| Memory | HMCELL3 int16 两层整数 readout 与冷加载接口 | 真实查询容量、干扰、删除/撤销与长期保持；现有 `prediction_q24=0` 不能当预测能力 |
+| Prediction | 多种 typed 动力学及真实 journal；本轮 Gaussian/F64 与 HIA 固定面板验证 | 新独立轨迹上的预测校准、突变适应和控制收益；生产单入口ABI与静态链接；连续运行与明确迁移 |
+| Control | native router、margin/uncertainty abstain、选中 child 执行 | 固定总预算的选择性计算、多步预测搜索和 NDU 真实成本收益；不能只看路由分数 |
+| Action | prepare/infer/decide/commit、候选限制、原截止时间和 durable receipt | 原 action owner 的 FinalUse 与实际终态；UNKNOWN 按原 operation 对账 |
+| Verification | 角色与 metric profile、结构核验和独立评价接口 | 对冻结候选的完整覆盖、因果反馈、保持集与强基线；评价规则不由被评候选重写 |
+| Learning | 三因子统计、受保护参数面、有限候选、named producer 与长期 owner | 原任务 outcome→credit→typed signal→真实候选字节→独立评价→采用→不同任务冷使用 |
+
+新增子类型的依据应是可测的充分状态、不同输入/输出时标、稳定的负迁移或计算收益。先复用共同内核和 organ adapter；只有在匹配预算的消融中，拆分带来的收益超过通信、迁移和维护成本时才增加子类型。无需现在拍定几十或上百个名字。
+
+## 3. 已完成的具体修复与实验
+
+### 3.1 五核 mixed 状态与恢复
+
+本轮把 Program 和 PhaseBelief 纳入 mixed 内核，保留原校准、候选、成本和 checkpoint identity。不同 partition 可以选择不同内核，但既有 partition 不会静默改变状态解释。错误 checkpoint 类型在委派给内核前即被拒绝。
+
+当前源码投影的实际 `hepta-neuron` 验证为 **516 passed、1 ignored**，涉及 8 个测试 binary。新增文件回归覆盖 Program/PhaseBelief 与 Sparse 混合提交、全状态冷重开、pending readback、原截止时间保持、错误状态/参数表替换拒绝及不重复 dispatch。最后 scoped fix/fmt 成功且 11,879 个源路径前后字节不变；这不是全 workspace 或所有 feature 的通过结论。[实际资格](mixed_kernel_r1/ACTUAL_QUALIFICATION_R6.json)
+
+曾失败的零 elapsed 夹具也保留了原因：等先验和该 dyadic likelihood 下，第一步 posterior 恰好仍在 Q24 网格上，不能断言必有低位。修复只改变这一错误断言；后续非 Q24 状态精度检查保留。[推导](mixed_kernel_r1/ZERO_ELAPSED_FIXTURE_LEMMA_ZH.md)
+
+### 3.2 HIA 原始 Core/ELF 数值门
+
+固定的原始 Core 与 ELF 经真实执行取得 **36 个 VM cases、20 次 native 调用、75 个完整实际 buffer**。其中 native 正例 6 个、return10 拒绝 13 个、return11 拒绝 1 个；原 21 个子进程全部终止，源码、依赖及 artifact 前后保持一致。完整原始证据由主审只读复核器执行了 560 项检查。[数值报告](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/NUMERIC_RESULT_ZH.md)
+
+该结果针对固定调用面板。真实 seed→64 步历史是单独的后续实验：每一步只允许上一实际 native 输出成为下一状态，原有 65 个 oracle prefix 仅用于比较；第 64 步之后保留明确的耗尽拒绝。后续原始任务已返回 outer0；完整归档的 737 个负载及全部实际因果链经主审独立保存件复核，2,139 项通过：66 次 native、65 个实际成功帧、263 个完整 buffer、64 条上一实际输出到下一原请求的关系，以及 T64 拒绝后的全状态保持。[实际连续执行报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)。不能用 64 个独立 oracle 状态分别调用，冒充连续执行。
+
+### 3.3 Gaussian 与 direct-complement 科学面板
+
+科学 R2 原始 outer、wrapper 和 child 均 exit0。固定 12 条结构轨迹、每条 64 步，两种实现各完成 768 步，另有 12 次 Gaussian 下一步 forecast；**1,524 个有理数对照、48 项拒绝检查、1,560 个完整状态帧、3,895,344 个原始 F64 槽位**全部保留。主审重新计算全部 Fraction 误差，并独立完整解码状态，恢复出的原 JSON 流为 79,845,641 字节，完整摘要与原运行一致。[科学结果](pred_gaussian_node_binary_r2/RESULTS_ZH.md)
+
+最大绝对误差约 `1.97634e-16`，累计 evidence 最大相对误差约 `1.14950e-15`。这证明既定有限结构面板上的实现一致性；没有新增随机轨迹、训练或实际任务 owner。原 R0 存储容量失败、R1 环境模块缺项失败，以及只读复核脚本首版的 limit 转录错误均保留，没有修改科学容差或删去失败后重命名为成功。
+
+完整二进制状态采用原 IEEE 754 位模式保存。此前独立 codec 资格为 **450/450**；容量上界 `25,496,920` 字节只适用于冻结的常值/交替面板，不可直接用于新随机轨迹。公开 scalar 包包含原比较与 sidecar，完整原状态及操作回执保存在私人证据库；二者范围明确。[codec 资格](pred_continuous_prior/trace_codec_r2/DELIVERY_R2.json)
+
+### 3.4 真实执行链仍在推进
+
+原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原 EOF/进程组终止均得到确认；此时不能宣称 84 文件构建通过。后续只补固定锁依赖至独立 cache，保留原失败并建立新执行身份，不更改 Cargo.lock 或旧运行的网络策略。
+
+## 4. 对框架的三项增量重构
+
+第一项是 **Cell/organ 的类型与批执行接口**。底层保持清晰的 `step(state,input,parameters)→state/output`，批执行共享 immutable model/encoder；每种状态保留自己的 codec、数值范围与迁移定义。HIA 原生内核通过确定的 ABI、effects、内存与返回码进入同一 host owner。当前五核 exhaustive dispatch 是起点，不能用 opaque bytes 消除类型不兼容。
+
+第二项是 **真实任务与学习的组合**。仓库已有 `AgentdLearningPlasticityProducerV1`、`PlasticityRuntimeOwnerV1` 和 NDU/Sparse evidence adapter，不能说项目完全没有学习入口。缺口是非测试 coordinator 如何把原 Decision、原 Cell commit、真实 outcome、credit、参数位置、候选字节及采用结果连成同一条链。journal 当前 head 不等于历史 action 的原 commit；Cell tick、动作 dispatch、反馈可用时间及系统 epoch 也必须各保留原语义。[学习实现](../../docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md)
+
+第三项是 **谱系与结构分化**。现有 typed split 主要证明 TemporalV2 精确状态分区，尚不能推断任意 mixed/role kernel 的分化和生产路由切换。需要原父 writer fence、明确迁移、shadow 比较、真实路由切换、children 冷使用及失败回滚。新 generation 不能通过换 schema 名字重新解释旧状态。
+
+```mermaid
+flowchart TD
+  T[真实任务与共享编码] --> C[版本化 Cell organ]
+  C --> A[原 action owner]
+  A --> O[独立 outcome 与 credit]
+  O --> L[受约束改进器]
+  L --> E[冻结候选独立评价]
+  E --> V[原 owner 采用或保留]
+  V --> C
+  J[Typed journal 与恢复] --- C
+  J --- A
+  H[HIA 数值内核] --> C
+```
+
+这个组合复用已有 owner 和系统目标，不建立另一个全局权限系统，也不把普通研发变成需要手工批准的流程。
+
+## 5. 最新研究如何改变具体研发选择
+
+**局部 credit 应具有参数和细胞的特异性。** Francioni 等在小鼠皮层树突的任务实验中观察到与神经元因果角色有关的教学信号，针对性扰动会影响学习。对 Hepta 的可研究映射，是分开前向状态、反馈通道与局部 eligibility，并检查反馈是否确实影响被归因的参数；这项生物实验不证明 Hepta 当前 trace 已等于梯度。[Nature 2026 原文](https://www.nature.com/articles/s41586-026-10190-7)
+
+全局 NDU 与局部 credit 可以并存。一个标量回报配合正确定义的 score-function/eligibility 也能构造有效学习估计；问题在于当前每个内核的 trace 是否满足所用估计器的条件。不能因生物学存在向量信号，就断言所有标量奖励学习都无效。建议对同一固定 head 比较全局信号、参数组特定反馈以及可信解析/自动微分参考，并保持总计算预算一致。
+
+**可塑性与保持应成为独立评价轴。** PLATE 将更新写为 `ΔW=B A Qᵀ`，从预训练权重确定并固定 B、Q，仅训练 A，研究新任务适应与旧功能保持的权衡。Hepta 可以把受保护低秩子空间作为受约束候选族，与当前 row-QR、直接编辑和常规训练作同预算对照。这篇论文没有证明“GPT 可直接改任意权重而无需训练”。[ICML 2026 / PMLR 原文](https://proceedings.mlr.press/v306/cosentino26a.html)
+
+Dohare 等的持续学习实验提示：保留旧任务性能与保持继续学习新任务的能力是不同问题。Cell 分化/退休应同时测新任务学习速度、旧能力保持和重建成本；少量单元更新不能直接外推为任意规模基础模型的无限可塑性。[Nature 原文](https://www.nature.com/articles/s41586-024-07711-7)
+
+**自进化必须有因果消融。** ICML 2026 的 agent 自进化研究通过干预经验和记忆检查后续表现是否真正依赖它们。Hepta 的下一轮实验应加入保留、打乱、删除旧轨迹/记忆以及 no-update 的同预算比较，核实收益来自新内容而非更多调用或更强外部模型。[ICML 2026 / PMLR 原文](https://proceedings.mlr.press/v306/zhao26aw.html)
+
+上述是由已检索原始研究提出的工程假设，不是本项目已经实现相应机制的证据。生物标签只有转化成具体状态、更新式、观测与可失败实验后，才对设计有帮助。
+
+## 6. HIA 与各分化族的下一步实现顺序
+
+| 工作 | 具体实现对象 | 完成时应交付的证据 |
+| --- | --- | --- |
+| PRED 生产 typed 接入 | 研究图真实64步链已完成；新单入口三缓冲区封装承载完整17,584B状态，与现有正式链接器组合 | 新profile自己的解析、固定点编译、ET_REL链接与完整codec/调用结果；原66次研究native不能替代此资格 |
+| PRED 新任务诊断 | 新 seed 的随机 regime；旧失败家族作为显式诊断对象；Gaussian/direct/fixed-hazard 同输入同预算 | 固定源码、模型/基线、seed 不碰撞、完整时间序列与成本；镜像对作为独立单位；不混入 privileged 参数 |
+| ACT/MEM 执行链 | 84 文件实际 scoped build/test；真实 retrieval 到 executed context、原 Decision/outcome 与长期 owner | 真实构建及测试日志、当前依赖闭包、实际消费内容身份；格式通过不能替代构建 |
+| LEARN 单 head 改进 | 原任务到参数组的 typed eligibility，受约束 exact payload，完整候选评价与采用 | baseline/new bytes、原选择/采用 receipt、不同任务冷加载和回滚；no-change 不计为能力增长 |
+| CTRL 多步价值 | PRED 分布接 continuation Q/NDU；总成本、abstention 与有限搜索预算 | 同观测、同总预算、无更新/简化控制/现存 agent 对照；收益与失败同时保留 |
+| PERC/MEM 扩展 | 固定真实共享 encoder，organ adapter/细胞 head；记忆的因果存取 | 缺失模态、容量/干扰、删除与保持；不把四种独立请求称为同输入多模态融合 |
+| 结构分化 | 版本化 parent→children migration、writer fence、shadow、路由切换 | 原父停止写、完整充分状态、新 generation 实际使用；包含断电/重开/回滚 |
+| 改进器改进 | 将更新规则/搜索策略自身作为冻结候选，由前一代产生并采用 | 多代真实谱系、独立外层任务、全部发现与部署成本后的净收益 |
+
+有限 Gaussian 内核的 T64 上界是算法合同。要支持长期使用，需显式窗口模型、完整 history 重新投影，或带误差控制的状态近似；把 cursor 清零或重复 seed 会丢失语义。Gamma history 的计数维度原则上不有界，截断也需区分“此刻尾部质量”与“到目前为止曾越界的概率”，不能拿既有固定面板的数值上界作任意长期保证。
+
+HIA 的开发应沿可用原始工具链逐算子、逐状态 codec、逐 owner 集成。发布声明分别记录解析命题、有限数值误差、原生 ABI/完整状态、故障恢复与真实业务收益；其中任何一层不能自动推出下一层。已有 Rust owner 可以作为明确版本的边界基准，HIA 原生替换必须覆盖相同合同和真实恢复行为后再接管。
+
+资源选择继续优先查找 HeptaRuntime 的 Colab/Kaggle 可用入口。已 UNKNOWN 的原云任务保留原身份和成本预留，只查询原任务；不为取得一个成功返回而用新 key 重放。当前已完成的本地 CPU 数值门有独立冻结范围，未冒充云端结果，也未把一个长时间任务当作持续研究。
+
+## 7. RSI 收益的可证明部分与仍缺的数据
+
+新增[收益与谱系命题](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)给出一个有限任务族的充分条件：候选相对于新评价数据冻结，配对任务块独立且有界，每代分配可求和的错误预算；对所有候选/任务族同时建立效用差下界，再扣除全部失败搜索、评价、部署与恢复成本。采用后还必须满足相对于评价/选择信息的部署条件均值桥，边际分布相同本身并不够。
+
+同一论证可用于比较更新器本身，但需要新的外层任务数据及真正的版本谱系。该命题既不保证候选生成器总能找到改进，也不推出无限代提升、所有环境普遍优势或任意相关部署下的单调收益。它的作用是把“真正 RSI”变为可失败、可复核的目标，而不是把旧测试通过率改名为 RSI。
+
+当前最重要的开放项是：实际不同任务的 changed-adoption、自然任务上的稳定净收益、typed 非 Sparse 学习信号、生产 split/route handoff、持续 horizon 语义和更强共享表示。已有负结果必须继续参与下一轮设计：数值更准确、NLL 更低或可运行更久，都没有逻辑保证动作收益更高。
+
+新增[可观测分布与行动收益推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)进一步给出：精确33阶张量Gaussian规则保持规定次数内的有限未来轨迹概率；任务条件分布TV误差与计算误差共同控制动作价值区间。对连续参数后验本身，有限原子表示的TV仍为1，不能混用两个对象。19项精确数学例子检查还验证了NLL/Brier同时改善而阈值动作收益下降的情形，因此新实验继续同时报告完整分族预测分数、动作收益与全部成本。
+
+## 8. 审计覆盖与交付口径
+
+本轮完成过仓库树/分支清单核对、关键模块与研究材料的逐源审阅，并对明确源码集合运行实际测试和数值实验。仓库在并发变化；一个快照的全量文件清单不等于对所有文件、所有分支、所有 feature 的逐行语义证明。各项实际资格以对应 commit、源码 digest、原命令与完整回执为准。
+
+本报告与原始证据持续随有效进展推送；没有创建每小时续研任务，也没有把运行时长当作闭合标准。未取得证据的 blocker 保持开放，后续源码和实验继续按上表具体终点推进。
