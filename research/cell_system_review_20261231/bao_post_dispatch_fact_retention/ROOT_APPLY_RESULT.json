@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "schema": "hepta.bao-post-dispatch-root-apply-check.v1",
+    "source_transport_git_blob": "554e0e7b2971ee812931857afeba4fd36ef5c7f6",
+    "patch_sha256": "4fa5750af746653b7c106f03b5c706856ccdd815491f7d2cf37abf484048f419",
+    "candidate_blobs": [
+      "1da7acb08a2b4439a394ba8f2934cd572255c741",
+      "e4ec9fe11812ef2027cd4b4a51ef7df63e75aba4",
+      "fd78ba269d81d3988edebf03c9a87fff237df1f4"
+    ],
+    "scope": "Isolated original two source files; git patch application and exact byte identity only",
+    "rust_tests": 0,
+    "rustfmt": 0,
+    "TLS_provider_requests": 0
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "init",
+        "-q",
+        "/workspace/scratch/a77714bcd09d/durable/bao_post_dispatch_r0/apply_worktree"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.010046560000773752,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/a77714bcd09d/durable/bao_post_dispatch_r0/apply_worktree",
+        "apply",
+        "--check",
+        "/workspace/scratch/a77714bcd09d/durable/bao_post_dispatch_r0/complete.patch"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.002862979999918025,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/a77714bcd09d/durable/bao_post_dispatch_r0/apply_worktree",
+        "apply",
+        "/workspace/scratch/a77714bcd09d/durable/bao_post_dispatch_r0/complete.patch"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.010731402999226702,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "readbacks": [
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "bytes": 22311,
+      "git_blob": "1da7acb08a2b4439a394ba8f2934cd572255c741",
+      "sha256": "0250c61a54c5e4d8573558adb0f006e0592a75496fb0fecb6d3af3bdbb4c4639",
+      "exact_candidate": true
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+      "bytes": 24931,
+      "git_blob": "e4ec9fe11812ef2027cd4b4a51ef7df63e75aba4",
+      "sha256": "fe2ebb3d45b8deca8d594cd8df5df3de18e75f709236fe06378b56e05d03c023",
+      "exact_candidate": true
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_settlement_failure_tests.rs",
+      "bytes": 10613,
+      "git_blob": "fd78ba269d81d3988edebf03c9a87fff237df1f4",
+      "sha256": "444954a177115f4d73693c3c8292eaf123c299d53ff02dd2b817d630b05e014f",
+      "exact_candidate": true
+    }
+  ],
+  "result": "3 candidate files exactly reproduced by git apply; not a compile or Rust test"
+}

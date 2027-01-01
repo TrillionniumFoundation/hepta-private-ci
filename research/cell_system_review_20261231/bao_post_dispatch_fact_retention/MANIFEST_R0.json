@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.research.bao-post-dispatch-fact-retention.v1",
+  "revision": "R0",
+  "base_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+  "source_changes_status": "authored_not_compiled_fmt_pending",
+  "purpose": "Preserve original known provider receipt or uncertainty when auxiliary terminal time or settlement evidence production fails after the dispatch fence.",
+  "owner_and_permission_changes": false,
+  "new_public_types": false,
+  "requirements": {
+    "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "nested_agents": "No codex-rs, crate or src AGENTS.md exists at fixed ref; verified 404.",
+    "required_gate": "just fmt; just test -p codex-hepta-bao-adapter in original workspace; no Rust test executed here."
+  },
+  "candidate_files": [
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+      "git_blob": "1da7acb08a2b4439a394ba8f2934cd572255c741",
+      "bytes": 22311,
+      "sha256": "0250c61a54c5e4d8573558adb0f006e0592a75496fb0fecb6d3af3bdbb4c4639",
+      "before_git_blob": "2fc9ce3431897ee1a9bce4485fc5d8a230a05066",
+      "before_sha256": "78ebb074a9a9a1fc359be8bbf760f50dbd3fa2f644863556075947c6b0009e20"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+      "git_blob": "e4ec9fe11812ef2027cd4b4a51ef7df63e75aba4",
+      "bytes": 24931,
+      "sha256": "fe2ebb3d45b8deca8d594cd8df5df3de18e75f709236fe06378b56e05d03c023",
+      "before_git_blob": "82d4eb7cf7df7dc8181ecfbb6c06473f8b156d8a",
+      "before_sha256": "6a550539e42d5624717b8d35d079519f1b3b8674b49aa75142f50dfeadaa28ff"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/src/https_consumer_settlement_failure_tests.rs",
+      "git_blob": "fd78ba269d81d3988edebf03c9a87fff237df1f4",
+      "bytes": 10613,
+      "sha256": "444954a177115f4d73693c3c8292eaf123c299d53ff02dd2b817d630b05e014f",
+      "before_git_blob": null,
+      "before_sha256": null
+    }
+  ],
+  "change_stats": [
+    {
+      "key": "production",
+      "added": 34,
+      "removed": 10
+    },
+    {
+      "key": "test_parent",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "key": "tests",
+      "added": 296,
+      "removed": 0
+    }
+  ],
+  "authored_tests": [
+    "terminal_time_failure_retains_delivered_receipt_for_original_owner_settlement",
+    "terminal_signing_failure_retains_delivered_receipt_for_original_owner_settlement",
+    "ambiguous_consumer_and_time_failure_keep_original_reservation_indeterminate"
+  ],
+  "test_contract": "Real local TLS provider and existing signed AuthBus fixture. Success receipts retained in caller memory; original AuthBus host dropped and same database/external checkpoint reopened. Recovery signs and settles the retained original terminal only, without another provider read, callback, operation, or grant. This is not an OS restart or a persisted receipt wire protocol.",
+  "verification": {
+    "exact_candidate_git_readbacks": 3,
+    "in_memory_patch_reconstruction": "3/3 exact",
+    "git_apply_invocations": 0,
+    "rustfmt_invocations": 0,
+    "rust_test_invocations": 0,
+    "scientific_model_native_provider_runs": 0
+  },
+  "bazel": {
+    "build_blob": "992e8c83f351df0e5af276209cbfa02bfa2b0fd5",
+    "defs_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+    "new_test_source": "Included by existing src/**/*.rs; explicit sibling module hook in original Unix-gated TLS tests. No new compile-time file I/O or dependency."
+  },
+  "scope_limits": [
+    "No change to issuer verification, trust enrollment, FinalUse, amount/cost/status rules, expiry or attempt identity.",
+    "No automatic retry or refund; failed auxiliary time leaves durable dispatch conservative until original restart reconciliation.",
+    "Completed settlement remains cost settlement, not a successful scientific observation.",
+    "Caller must retain/persist the returned pending receipt in its actual existing operation workflow; this patch does not create that durable cross-owner workflow."
+  ]
+}
