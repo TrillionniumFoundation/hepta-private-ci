@@ -228,6 +228,8 @@ pub use multimodal_stem::canonical_multimodal_source_digest_v1;
 pub use multimodal_stem::canonical_multimodal_stem_digest_v1;
 pub use phase_belief_cell::PhaseBeliefCheckpointV1;
 pub use phase_belief_cell::PhaseBeliefConfigV1;
+pub use phase_belief_cell::warm_clone::CellPhaseCloneGenesisV1;
+pub use phase_belief_cell::warm_clone::CellPhaseCloneReceiptV1;
 pub use plasticity::EligibilityTraceSampleV1;
 pub use plasticity::FrozenTemporalCreditProposalV1;
 pub use plasticity::IndependentModulatorV1;

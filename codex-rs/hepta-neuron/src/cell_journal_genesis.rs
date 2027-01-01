@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::CellCheckpointV1;
+use crate::CellPhaseCloneReceiptV1;
 use crate::CellTemporalSplitChildV1;
 use crate::CellTemporalSplitGenesisV1;
 use crate::CellTemporalSplitReceiptV1;
@@ -9,10 +10,24 @@ use crate::TemporalTraceConfigV2;
 
 const GENESIS_MAGIC: &[u8; 8] = b"HPTACG01";
 
+pub(super) enum GenesisReceipt {
+    Temporal(CellTemporalSplitReceiptV1),
+    Phase(CellPhaseCloneReceiptV1),
+}
+
+impl GenesisReceipt {
+    pub(super) fn identity(&self) -> Digest32 {
+        match self {
+            Self::Temporal(receipt) => receipt.genesis_digest,
+            Self::Phase(receipt) => receipt.genesis_digest,
+        }
+    }
+}
+
 pub(super) struct JournalGenesis<K: CellKernelV1> {
     pub(super) payload: Vec<u8>,
     pub(super) checkpoints: Vec<K::Checkpoint>,
-    pub(super) receipt: CellTemporalSplitReceiptV1,
+    pub(super) receipt: GenesisReceipt,
 }
 
 pub(super) fn header<K: CellKernelV1>(
@@ -54,7 +69,7 @@ impl JournalGenesis<TemporalTraceConfigV2> {
         Ok(Self {
             payload: genesis.payload.clone(),
             checkpoints: decoded.checkpoints,
-            receipt,
+            receipt: GenesisReceipt::Temporal(receipt),
         })
     }
 }
@@ -145,7 +160,10 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
         }
         self.genesis
             .as_ref()
-            .map(|g| g.receipt.clone())
+            .and_then(|g| match &g.receipt {
+                GenesisReceipt::Temporal(receipt) => Some(receipt.clone()),
+                GenesisReceipt::Phase(_) => None,
+            })
             .ok_or(CellExecutionError::OperationConflict)
     }
 }
@@ -160,13 +178,28 @@ pub(super) fn read_retained_genesis<W: AnchorWitnessStore>(
     identity: Digest32,
     max_records: usize,
 ) -> Result<CellTemporalSplitGenesisV1, CellExecutionError> {
-    check_journal_limits(&targets, max_records)?;
+    let payload = read_retained_payload(file, witness, &targets, identity, max_records)?;
+    Ok(CellTemporalSplitGenesisV1 {
+        source,
+        targets,
+        payload,
+    })
+}
+
+pub(super) fn read_retained_payload<W: AnchorWitnessStore, K: CellKernelV1>(
+    file: &mut File,
+    witness: &W,
+    targets: &[CellJournalPartitionV1<K>],
+    identity: Digest32,
+    max_records: usize,
+) -> Result<Vec<u8>, CellExecutionError> {
+    check_journal_limits(targets, max_records)?;
     if !(2..=crate::MAX_CELL_SPLIT_CHILDREN_V1).contains(&targets.len())
         || max_records < 1 + 3 * targets.len()
     {
         return Err(CellExecutionError::CapacityExceeded);
     }
-    let expected_header = header(&targets, identity)?;
+    let expected_header = header(targets, identity)?;
     let length = file
         .metadata()
         .map_err(|_| CellExecutionError::OwnerUnavailable)?
@@ -222,9 +255,5 @@ pub(super) fn read_retained_genesis<W: AnchorWitnessStore>(
     {
         return Err(CellExecutionError::JournalCorrupt);
     }
-    Ok(CellTemporalSplitGenesisV1 {
-        source,
-        targets,
-        payload,
-    })
+    Ok(payload)
 }

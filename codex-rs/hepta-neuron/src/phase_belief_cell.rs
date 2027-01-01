@@ -21,6 +21,9 @@ const Q: i64 = 1 << 24;
 const MAX_GAP: u64 = (1 << 53) - 1;
 const FLOOR: f64 = 1.0 / ((1_u64 << 24) as f64);
 
+#[path = "phase_belief_clone.rs"]
+pub(crate) mod warm_clone;
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
 #[serde(deny_unknown_fields)]
 struct NumericPhase {
