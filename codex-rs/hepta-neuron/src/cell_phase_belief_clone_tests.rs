@@ -5,6 +5,9 @@ use pretty_assertions::assert_eq;
 
 type Spec = CellJournalPartitionV1<Kernel>;
 
+#[path = "cell_phase_belief_process_tests.rs"]
+mod process;
+
 fn source_spec(config: &Definition) -> Spec {
     Spec {
         scope: scope("run1"),
