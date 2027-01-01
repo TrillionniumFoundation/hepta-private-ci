@@ -718,3 +718,20 @@ root额外执行一次只读checker，2.314230359秒：直接从保存的十条�
 有限阶Gaussian精确性针对相同截断先验和有界多项式次数。它不推出连续参数分布的总变差接近，也不覆盖无限流。小绝对矩误差本身不能控制极小证据下的相对后验误差，因此后续分别研究正路径相对投影界、F64滤波累计误差与实际同条件时间。当前Gaussian filter/HIA/owner/任务采用调用均为0。
 
 [原结果](pred_continuous_prior/gaussian_rule_r0/RESULT_R0.json)、[公开平台回执](pred_continuous_prior/gaussian_rule_r0/PUBLIC_RUNTIME_RECEIPT_R0.json)、[原wrapper结果](pred_continuous_prior/gaussian_rule_r0/WRAPPER_RESULT_R0.json)、[root复核](pred_continuous_prior/gaussian_rule_r0/ROOT_SAVED_REVIEW_R0.json)、[只读源码](../../tools/hcsn/truncated_beta_gaussian_20261231/verify_gaussian_saved.py)、[完整交付](pred_continuous_prior/gaussian_rule_r0/DELIVERY_R0.json)。
+
+
+## 75. Count 原 owned full-frame R0 实际执行与原件关联复核
+
+原唯一冻结请求 succeeded/exit0，输出完整、持久且终态确认。实际为2次机器码发射、48CoreVM、48admission native、24owned native，共72native/26native进程；一次HIA code adopt、一个code owner、一次acquire和一次release。新context所产Core55,568B及ELF38,720B与固定原构建相同；旧context和回执没有被改时钟或恢复用于新采用。
+
+24案例完整取得72返回buffer，共3,201,789B。8正例逐槽解码66,560个u64；4个T64案例的每个sign平面质量为9223372036854775808，总18446744073709551616，最大槽93238099417432800。大整数摘要保留十进制字符串。16负例完整保持原三buffer，包括原为1的marker。T63初帧来自独立组合参考，不能把该面板算成实际串行64步运行。
+
+原invoke经同一OwnedSlotLeases/service/store完成，完整pending请求与确认终止后的响应均在原日志。buffer metadata核lease/generation/artifact/function/argument/termination，本身没有逐次nonce。独立collector从已关闭原SQLite完整字节建立mode=ro&immutable=1/query_only副本，另外关联24个nonce对应的完整request/result、原acquisition、released lease和issued artifact。72个原artifact在owner关闭后也已再次逐字读取。owner最终24completed、0pending，service/tool journal/owned journal均关闭。
+
+原CLOSED_CAPTURE.zip为2,382,157B，SHA2561a6102435cbc5f7d4d05b233aed78c929ccd26bb7815138fa664924a2d943894，351成员/350摘要。完整私密收集包5,849,342B，SHA256ece5123ea620aa7caf4a1875463d9183e54327686ee45af468441b16fa30a23d，394成员/393摘要；全部CRC和原bytes回读通过。独立collector约1.034秒、68,431核对项，新HIA import/VM/native/owner均0。root已读新增collector原SQLite与buffer关联逻辑，并直接核原执行终态、完整结果和关闭记录；此处不额外冒称root已经第二次解码全部原buffer。
+
+原RUN_RESULT保存前约26.172秒，完整监督区间约27.384秒；owned段约3.206秒。admission两native batch共用5秒累计门；24个owned invoke分别有5秒门，不能声称72次全部共用5秒。完整请求仍受600秒context、620秒监测触发及720秒外层门约束。成本账本只覆盖evaluation prefix，实际owned调用另计；未证明完整搜索成本或净收益。
+
+本项取得固定输入上的HIA代码与实际缓冲生命周期资格。它不赋予PRED/Agentd当前业务owner、任意历史认证、任意alias、Beta积分或模型采用资格。成功关闭后的tmpfs保管不等于跨重启恢复旧owner/lease。
+
+[交付索引](pred_count_kernel/COUNT_FRAME_DELIVERY_R0.json)、[公开原结果](pred_count_kernel/COUNT_FRAME_RESULT_R0.json)、[独立原件复核](pred_count_kernel/COUNT_FRAME_READONLY_RESULT_R0.json)、[完整说明](pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)、[collector源码](../../tools/hcsn/pred_observation_counts_20261231/collect_count_frame_r0.py)。

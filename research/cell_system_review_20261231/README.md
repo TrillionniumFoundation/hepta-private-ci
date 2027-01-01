@@ -272,3 +272,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 这为PRED增加了可复核的有限节点表示：两个未知连续参数各33节点、两个隐状态，共2178个质量槽。当前已验证的是节点、权重和有限阶多项式积分；后验长流舍入、实际滤波速度、HIA执行与任务收益需要各自实测。相对投影误差推导和同先验/同观察的滤波器正在继续实现。原连续计数与物理年龄/有限相位核仍保留各自语义。
 
 [交付索引](pred_continuous_prior/gaussian_rule_r0/DELIVERY_R0.json)、[root保存原件复核](pred_continuous_prior/gaussian_rule_r0/ROOT_SAVED_REVIEW_R0.json)、[验证第74节](VALIDATION.md)。
+
+
+## 当前增量：原 HIA owner 的完整返回帧已通过
+
+[Count full-frame R0](pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)原执行取得 outer0：两次编译发射、48次CoreVM、48次准入native和24次owned native。一个原代码owner完成一次acquire与release；24个案例的72份实际返回缓冲共3,201,789B，8正例的66,560个u64槽全部逐项相等，16拒绝例保持原三缓冲及旧commit marker。
+
+随后独立只读收集器核对68,431项条件，把24个原nonce、完整request/result、原已释放lease及72个issued artifact连接到关闭的原SQLite与完整字节。没有用期望帧重建实际输出，没有重新执行之前的数值请求。T64输入来自固定参考面板，本门仍不是一条串行64步native轨迹。
+
+这一项闭合代码槽、实际缓冲和原lease生命周期。PRED/Agentd业务owner、可见观察、连续先验后验、真实消费、版本采用与任务收益继续各自推进。完整原私包5,849,342B已由原收集器验证；Library保管另记真实上传回执。详见[交付索引](pred_count_kernel/COUNT_FRAME_DELIVERY_R0.json)与[验证第75节](VALIDATION.md)。

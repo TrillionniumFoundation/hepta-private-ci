@@ -387,3 +387,14 @@ Gaussian R0原Colab实验完成10条规则的根隔离、正权重、正交关�
 接下来的具体工作是正路径相对投影界、保存精确参考上的同条件滤波比较，以及通过后再接入HIA数值核和原owner消费。先验证节点减少是否在实际长度带来成本收益，再决定分化实现；无需因一种新的数值表示增加Cell功能族。当前构造资格没有闭合真实观察、任务净收益或改进器多代RSI收益。
 
 [Gaussian原执行报告](pred_continuous_prior/gaussian_rule_r0/EXECUTION_RESULT_R0_ZH.md)、[root保存原件复核](pred_continuous_prior/gaussian_rule_r0/ROOT_SAVED_REVIEW_R0.json)、[验证第74节](VALIDATION.md)。
+
+
+## 19. HIA 计数核已取得原 owner 完整输出帧资格
+
+在固定24案例上，原代码owner已实际完成acquire、24次调用、release与关闭，取得72份完整原返回缓冲。8正例66,560个整数槽全部符合独立参考，16拒绝例保持原三缓冲。另由只读collector把完整原SQLite中的nonce/request/result与issued artifact字节相连，完成68,431项核对。这里已经超出单纯输出摘要检查，覆盖了实际HIA缓冲返回及代码lease寿命。
+
+架构上的下一层依然是业务状态消费：这一个HIA代码owner不能替代PRED或Agentd当前owner，也不产生真实观察来源、任务credit或下一版本采用。原T64数值来自固定T63参考输入；串行模型轨迹和任务能力必须按各自原观察建立。现有框架的owner/journal/artifact结构能够承载这一数值接线，值得保留并把细胞kernel、宿主观察与采用接口明确分开。
+
+对于分化数量，这仍是PRED族内一种整数实现取得资格，不是新增一种功能族。后续与连续计数和Gaussian节点的取舍，要把同先验、同观察的正确性和完整成本放在同一比较中，再由业务owner采用合格版本。
+
+[验证第75节](VALIDATION.md)、[完整原结果说明](pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md)、[独立原件复核](pred_count_kernel/COUNT_FRAME_READONLY_RESULT_R0.json)。
