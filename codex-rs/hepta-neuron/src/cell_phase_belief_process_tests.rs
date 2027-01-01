@@ -3,6 +3,7 @@
 //! not qualify daemon admission, HIA execution, parent fencing or power loss.
 
 use super::*;
+use crate::cell_journal::tests::journal_bytes;
 use pretty_assertions::assert_eq;
 use serde::Deserialize;
 use serde::Serialize;
@@ -69,7 +70,7 @@ fn retained_witness(root: &Path) -> FileAnchorWitnessStore {
     ))
 }
 
-fn observe(root: &Path, owner: &Journal, targets: &[Spec]) -> OwnerEvidence {
+fn observe(owner: &mut Journal, targets: &[Spec]) -> OwnerEvidence {
     let snapshots: Vec<_> = targets
         .iter()
         .map(|target| checked(owner.snapshot(&target.scope)))
@@ -98,8 +99,8 @@ fn observe(root: &Path, owner: &Journal, targets: &[Spec]) -> OwnerEvidence {
             .map(|state| state.monotonic_micros())
             .collect(),
         lineage: format!("{:?}", checked(owner.phase_clone_genesis_receipt())),
-        journal: *Digest32::of_bytes(&checked(fs::read(root.join(JOURNAL)))).as_array(),
-        witness: *Digest32::of_bytes(&checked(fs::read(root.join("witness")))).as_array(),
+        journal: *Digest32::of_bytes(&journal_bytes(owner)).as_array(),
+        witness: *Digest32::of_bytes(&checked(owner.witness.snapshot_bytes())).as_array(),
     }
 }
 
@@ -180,7 +181,7 @@ fn produce(root: &Path) {
         genesis,
         /*max_records*/ 64,
     ));
-    let before = observe(&live_root, &live, &targets);
+    let before = observe(&mut live, &targets);
     assert_eq!(before.probability_bits, vec![*state.probability_bits(); 2]);
     let encoder = Encoder(Cell::new(/*value*/ 0));
     let mut transport = Transport::default();
@@ -204,8 +205,8 @@ fn produce(root: &Path) {
         ),
         receipt
     );
-    let after = observe(&live_root, &live, &targets);
-    assert_eq!(after, observe(&control_root, &control, &targets));
+    let after = observe(&mut live, &targets);
+    assert_eq!(after, observe(&mut control, &targets));
     let final_receipt = commit(
         &mut control,
         &targets[1].definition,
@@ -213,7 +214,7 @@ fn produce(root: &Path) {
         &mut reference_transport,
         child_request(&targets[1], "right-two", START + 1_300_000, [0, 0]),
     );
-    let expected = observe(&control_root, &control, &targets);
+    let expected = observe(&mut control, &targets);
     assert_eq!(
         (reference_transport.calls, reference_encoder.0.get()),
         (2, 2)
@@ -260,7 +261,7 @@ fn consume(root: &Path) {
         source.clone(),
         targets.clone(),
     ));
-    let before = observe(&live_root, &owner, &targets);
+    let before = observe(&mut owner, &targets);
     // Expected observations are consulted only after recovery from retained files.
     let previous: ProcessEvidence = checked(serde_json::from_slice(&checked(fs::read(
         root.join("producer.json"),
@@ -294,7 +295,7 @@ fn consume(root: &Path) {
         Err(CellExecutionError::OperationConflict)
     ));
     assert_eq!((encoder.0.get(), transport.calls), (0, 0));
-    assert_eq!(observe(&live_root, &owner, &targets), before);
+    assert_eq!(observe(&mut owner, &targets), before);
     drop(owner);
     let mut numeric: serde_json::Value = checked(serde_json::from_slice(NUMERIC));
     numeric["rate_bits"] = serde_json::json!(2.0_f32.to_bits());
@@ -316,7 +317,7 @@ fn consume(root: &Path) {
         Err(CellExecutionError::JournalCorrupt)
     ));
     owner = checked(reopen(&live_root, &identity, source, targets.clone()));
-    assert_eq!(observe(&live_root, &owner, &targets), before);
+    assert_eq!(observe(&mut owner, &targets), before);
     let receipt = commit(
         &mut owner,
         &targets[1].definition,
@@ -324,7 +325,7 @@ fn consume(root: &Path) {
         &mut transport,
         child_request(&targets[1], "right-two", START + 1_300_000, [0, 0]),
     );
-    let after = observe(&live_root, &owner, &targets);
+    let after = observe(&mut owner, &targets);
     let (expected, expected_receipt): (OwnerEvidence, String) = checked(serde_json::from_slice(
         &checked(fs::read(root.join("expected.json"))),
     ));
