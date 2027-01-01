@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.transport-stale-completion.root-review.v1",
+  "status": "SOURCE_REVIEW_ACCEPTED_NORMAL_GATES_UNRUN",
+  "research_before": "e1a67dd24a6dd95628a1624a1dd74fdce6f606bd",
+  "packet": {
+    "blob": "952a39f148bb7a1fb98ccd1488a0d5133a24408c",
+    "bytes": 990011,
+    "sha256": "89fa97183ef26dce67137bf3354dd8c2d85503390a3f63b957bc1bb13e129373"
+  },
+  "peer": {
+    "blob": "9b2bff0141c8fdb667fce9050e53d7cfcf0fd9c9",
+    "bytes": 5121,
+    "sha256": "3cff817f1b3e36247e4df2ed662f112623c53222bf5b26a2a578bf10d760340b"
+  },
+  "source_checks": {
+    "all_30_member_pins": true,
+    "complete_patch_reconstruction": [
+      {
+        "path": "codex-rs/app-server-transport/src/transport/remote_control/client_tracker.rs",
+        "bytes": 36545,
+        "sha256": "f62ff4ba7ee1518247e5284c0ff45805185fbe19fcb8b3fbbb30348b575c39ac",
+        "passed": true
+      },
+      {
+        "path": "codex-rs/app-server-transport/src/transport/remote_control/client_tracker_completion_tests.rs",
+        "bytes": 6914,
+        "sha256": "7bad6899e9817220eea9dd1b798c87d2b810893e149f06ba07920e307fac51a4",
+        "passed": true
+      }
+    ],
+    "current_before_exact": true,
+    "new_sibling_path_404_retained": true
+  },
+  "read_scope": [
+    "Complete changed production section, patch and new tests",
+    "Actual run_websocket_reader_inner under shared exclusive tracker guard",
+    "Complete peer, caller and regression notes"
+  ],
+  "accepted_behavior": "Completion carries its original ConnectionId. A different current owner at the same key causes the stale completion to be consumed without closing the replacement; current and absent keys retain cleanup.",
+  "limitations": [
+    "Future caller lock changes require rechecking comparison-to-close",
+    "ConnectionId allocator unchanged",
+    "Compiler/tests and production incident not claimed",
+    "Other queue/shutdown issues remain"
+  ],
+  "normal_order": [
+    "just test -p codex-app-server-transport",
+    "just fix -p codex-app-server-transport",
+    "just fmt"
+  ],
+  "normal_gates": "UNRUN",
+  "post_fix_fmt_retest": false
+}

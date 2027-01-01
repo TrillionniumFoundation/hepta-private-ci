@@ -1,0 +1,72 @@
+{
+  "schema": "source_only_normal_gate_plan_v1",
+  "status": "UNRUN",
+  "base_commit": "8baf4a9d8d9867770b44947a9149796a4412a8d6",
+  "base_tree": "43d01774d049eb0fb2b973f84c09db280d661a0a",
+  "package": "codex-app-server-transport",
+  "cwd": "<new isolated complete checkout>/codex-rs",
+  "ordered_commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-app-server-transport"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-app-server-transport"
+    ],
+    [
+      "just",
+      "fmt"
+    ]
+  ],
+  "requires_predecessor_success": true,
+  "full_suite_required_by_this_patch": false,
+  "reason": "Only app-server-transport completion identity and a new sibling test module change; common/core/protocol, dependency versions and runtime limits are unchanged.",
+  "post_fix_or_fmt_retest": false,
+  "normal_recipe": {
+    "profile": "local",
+    "RUST_MIN_STACK": "8388608",
+    "runner": "scripts/run-nextest.py",
+    "inner": [
+      "cargo",
+      "nextest",
+      "run",
+      "--no-fail-fast",
+      "-p",
+      "codex-app-server-transport"
+    ],
+    "scoped_metadata": "Retain the original runner decision and fallback; no direct cargo test or custom filter.",
+    "defaults": {
+      "retries": 1,
+      "slow_timeout_period": "30s",
+      "terminate_after": 2
+    }
+  },
+  "toolchain": "1.96.0",
+  "source_admission": [
+    "Materialize the whole exact baseline and record HEAD/tree/lock and tool identities.",
+    "Verify client_tracker.rs exact before and the sibling tests path absent; apply the exact two-file patch as the only source changes.",
+    "Run the full package without changing feature selection, existing skip semantics, lock, profile or timeout.",
+    "Keep complete stdout/stderr and actual terminal status; failures stop this dependent normal chain.",
+    "After fix/fmt capture all final file differences and source pins; do not repeat tests afterwards."
+  ],
+  "artifacts_needed": [
+    "all original requests and statuses",
+    "complete source-before/source-after snapshots",
+    "normal command stdout/stderr and terminal codes",
+    "nextest JUnit",
+    "final exact diff"
+  ],
+  "current_resource_or_owner_dispatched": false,
+  "do_not_reuse_other_owner": [
+    "448 current source gates",
+    "capacity b336 gates",
+    "c43 compaction gates"
+  ],
+  "research_apply_note": "If Root applies to research head, freeze that actual complete source/lock separately; the two-file applicability join alone does not qualify its dependency closure.",
+  "scope_note": "The included fixed-main lock qualifies only a future run on that complete main snapshot plus this patch. Applying to the research snapshot needs that snapshot's actual whole source/lock qualification."
+}

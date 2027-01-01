@@ -1,0 +1,52 @@
+# Remote-control stale completion：独立窄审
+
+状态：SOURCE_ONLY，0 AST／编译／Rust测试／H／provider／普通ref修改。目标包371a25a415eee79cf2602620099618d75d4f0ca3，94682 B / 3871078c6bec99537111b131e11dc1e7c137c4612a277857aa447c801cd352b1，固定base8baf4a9d8d9867770b44947a9149796a4412a8d6。
+
+## 范围与来源
+
+已完整读patch、新184行测试、REVIEW_SCOPE，读修改后client_tracker.rs的全部生产部分和直接相关旧fixture/API；没有把其余未变测试全文都算作已读。before/after完整字节身份均核对。
+
+- after/client_tracker.rs：36545 B / f62ff4ba7ee1518247e5284c0ff45805185fbe19fcb8b3fbbb30348b575c39ac。
+- after/client_tracker_completion_tests.rs：6914 B / 7bad6899e9817220eea9dd1b798c87d2b810893e149f06ba07920e307fac51a4。
+- 完整patch：9955 B / 42913527319c05fa91c5a5e429ea0113f3780847266810c025a6d4b166c986b0。
+
+另外从同一固定base取回真实调用源：
+1. codex-rs/app-server-transport/src/transport/remote_control/websocket.rs，blob026ababda67fa03d472029b42df930c956c02297，141702 B / a5de91331b89adffd934d7c91c4fc8e5ee69a10526463715ddc8c1e7e3981ffe。读取header及run_websocket_reader_inner完整函数，未声称整141KB全文审完。
+2. outgoing_message.rs，blob7f60ceb44bd264af8255e48aa757096ff891a0cc，1618 B / bf66cbcd78a92152312d09270cd6cedfa52b935d825e47ac4f8f1ee584dccad3，全文读取。
+3. crate Cargo.toml，blob66a894a56925e8dd11c4e16e8a1b893af052f6c6，1934 B / e0f160a5ef3019a938bc10ccbeba0a13122fcd9bc389bac281351a876a195c47，全文读取。
+
+## 旧缺陷可从真实路径推出
+
+同一(client_id,stream_id)再次initialize时，handle_message先close旧client，再给新连接生成ConnectionId、spawn outbound并插入同key。旧outbound因cancel退出，但旧JoinSet返回只有key。
+
+实际reader持有同一个tracker MutexGuard，在select中取得bookkeep的key后直接close_client(key)，再清理该stream的reassembly与message状态。因此旧completion晚到可以取消新连接，并清其stream状态。这里没有依靠伪造task、摘要或测试专用路径。
+
+## 新过滤条件与串行前件
+
+新completion携带启动时同一个ConnectionId，判定分三种：
+
+- 当前key存在、ConnectionId不同：消费并忽略旧completion，不请求close也不使caller invalidate当前stream。
+- 当前key存在且ConnectionId相同：保留正常close语义。
+- key不存在：仍返回key，让真实caller清理已退休stream；close_client的重复关闭为no-op。
+
+关键并发前件在真实caller中成立：bookkeep返回、close_client与inbound handle_message都在同一tracker guard串行执行。过滤后到close之间没有另一个handle_message替换map的窗口。不是把“检查后返回一个无代次key”泛化成任何并发caller都安全；若未来caller拆开这段锁，需重新检查。
+
+新代码没有增加锁、改变close事件的发送等待、扩大deadline或重写已有shutdown流程。新outbound参数、JoinSet输出、唯一spawn调用及return三元组对应一致；对外bookkeep返回类型仍为原二元key。ConnectionId在实际源中为Copy/Eq的u64 newtype，传值/比较符合既有类型使用。
+
+## 两个fixture的实际可达性
+
+替换测试保留old/new writer sender、transport receiver、server receiver及shutdown token。它先真实完成两次initialize并消费旧close与新open/incoming，再等待old_writer.closed。current-thread下这一握手来自真实旧receiver退出，而不是假设一次yield已把task推进到指定位置。
+
+随后20ms timeout包围真实bookkeep；正确实现消费旧completion后等待仍存活的新task。join_set.len()==1又核查旧完成项确实被消费。旧二元key实现会提前返回Some，使is_err断言失败，不会被“根本未poll到旧项”伪通过。
+
+新连接随后真实转发initialized通知，最后由其自身disconnect触发正常completion及close。由此区分“忽略旧代次”和“错误地忽略所有完成项”。
+
+移除测试先close真实连接并观察writer.closed，再要求absent-key completion返回。重复close无新event，JoinSet为空。其通道仍由tracker持有sender，最后try_recv应为Empty而不是Disconnected。
+
+两个测试使用的JSONRPCRequest/Notification字段与现有同文件fixture相同；显式pretty_assertions::assert_eq避免此前super glob的宏冲突。新增子模块能访问父级私有状态。Cargo已有相关tokio宏/runtime与pretty_assertions依赖。以上只是静态接口核对，不能替代真实编译。
+
+## 结论及保留边界
+
+未发现本窄修新增的确定性所有权、类型、锁或fixture死锁阻断。按真实串行caller，携ConnectionId丢弃过时代次completion足以修正该close/invalidate错误；absent和当前代次行为保留。
+
+20ms/1s是测试等待上限，仍须正常Rust门验证，静态审阅不声称已运行或无调度超时。此修复只处理completion代次，不宣称所有历史outbound队列、后台close发送或整个remote-control生命周期已经全面证明。没有执行任何候选。

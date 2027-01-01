@@ -45,7 +45,7 @@ struct ClientState {
 pub(crate) struct ClientTracker {
     clients: HashMap<(ClientId, StreamId), ClientState>,
     legacy_stream_ids: HashMap<ClientId, StreamId>,
-    join_set: JoinSet<(ClientId, StreamId)>,
+    join_set: JoinSet<(ClientId, StreamId, ConnectionId)>,
     server_event_tx: mpsc::Sender<QueuedServerEnvelope>,
     transport_event_tx: mpsc::Sender<TransportEvent>,
     shutdown_token: CancellationToken,
@@ -69,9 +69,18 @@ impl ClientTracker {
 
     pub(crate) async fn bookkeep_join_set(&mut self) -> Option<(ClientId, StreamId)> {
         while let Some(join_result) = self.join_set.join_next().await {
-            let Ok(client_key) = join_result else {
+            let Ok((client_id, stream_id, connection_id)) = join_result else {
                 continue;
             };
+            let client_key = (client_id, stream_id);
+            // A reinitialize may already own this key while the cancelled old task exits.
+            if self
+                .clients
+                .get(&client_key)
+                .is_some_and(|client| client.connection_id != connection_id)
+            {
+                continue;
+            }
             return Some(client_key);
         }
         futures::future::pending().await
@@ -177,6 +186,7 @@ impl ClientTracker {
                 self.join_set.spawn(Self::run_client_outbound(
                     client_id.clone(),
                     stream_id.clone(),
+                    connection_id,
                     self.server_event_tx.clone(),
                     writer_rx,
                     status_rx,
@@ -244,11 +254,12 @@ impl ClientTracker {
     async fn run_client_outbound(
         client_id: ClientId,
         stream_id: StreamId,
+        connection_id: ConnectionId,
         server_event_tx: mpsc::Sender<QueuedServerEnvelope>,
         mut writer_rx: mpsc::Receiver<QueuedOutgoingMessage>,
         mut status_rx: watch::Receiver<PongStatus>,
         disconnect_token: CancellationToken,
-    ) -> (ClientId, StreamId) {
+    ) -> (ClientId, StreamId, ConnectionId) {
         loop {
             let (event, write_complete_tx) = tokio::select! {
                 _ = disconnect_token.cancelled() => {
@@ -286,7 +297,7 @@ impl ClientTracker {
                 break;
             }
         }
-        (client_id, stream_id)
+        (client_id, stream_id, connection_id)
     }
 
     pub(crate) async fn close_expired_clients(
@@ -437,6 +448,10 @@ fn remote_control_message_starts_connection(message: &JSONRPCMessage) -> bool {
 fn remote_control_client_is_alive(client: &ClientState, now: Instant) -> bool {
     now.duration_since(client.last_activity_at) < REMOTE_CONTROL_CLIENT_IDLE_TIMEOUT
 }
+
+#[cfg(test)]
+#[path = "client_tracker_completion_tests.rs"]
+mod completion_tests;
 
 #[cfg(test)]
 mod tests {
