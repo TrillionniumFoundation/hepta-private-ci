@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.variance-history.fixed20.spec.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "normal": [
+    {
+      "id": "P01",
+      "root_gain_lower": [
+        "15",
+        "256"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P02",
+      "root_gain_lower": [
+        "0",
+        "1"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P03",
+      "root_gain_lower": [
+        "1",
+        "16"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P04",
+      "root_gain_lower": [
+        "0",
+        "1"
+      ],
+      "root_selected_action": "F"
+    },
+    {
+      "id": "P05",
+      "root_gain_lower": [
+        "29",
+        "2048"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P06",
+      "root_gain_lower": [
+        "0",
+        "1"
+      ],
+      "root_selected_action": "F"
+    },
+    {
+      "id": "P07",
+      "root_gain_lower": [
+        "15",
+        "256"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P08",
+      "root_gain_lower": [
+        "15",
+        "256"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P09",
+      "root_gain_lower": [
+        "15",
+        "256"
+      ],
+      "root_selected_action": "CONT"
+    },
+    {
+      "id": "P10",
+      "root_gain_lower": [
+        "1",
+        "2"
+      ],
+      "root_selected_action": "WAIT"
+    }
+  ],
+  "refusals": [
+    {
+      "id": "R01",
+      "class": "ValueError",
+      "message": "global monotone payoff span exceeded"
+    },
+    {
+      "id": "R02",
+      "class": "ValueError",
+      "message": "delta must be positive"
+    },
+    {
+      "id": "R03",
+      "class": "ValueError",
+      "message": "affine H slope must be positive"
+    },
+    {
+      "id": "R04",
+      "class": "ValueError",
+      "message": "beta must be nonnegative"
+    },
+    {
+      "id": "R05",
+      "class": "ValueError",
+      "message": "probability box has no unit-mass law"
+    },
+    {
+      "id": "R06",
+      "class": "ValueError",
+      "message": "declared continuation payoff outside global box"
+    },
+    {
+      "id": "R07",
+      "class": "ValueError",
+      "message": "action image outside declared domain"
+    },
+    {
+      "id": "R08",
+      "class": "ValueError",
+      "message": "full history child identity mismatch"
+    },
+    {
+      "id": "R09",
+      "class": "ValueError",
+      "message": "baseline action missing"
+    },
+    {
+      "id": "R10",
+      "class": "ValueError",
+      "message": "integer square-root precision in 0..128"
+    }
+  ],
+  "expected_counts": {
+    "candidate_entered": 20,
+    "candidate_returned": 10,
+    "expected_refusals": 10,
+    "candidate_isqrt": 8,
+    "candidate_backup_records": 58,
+    "candidate_gain_records": 28,
+    "reference_central_moment_calls": 28,
+    "reference_bisection_roots": 18,
+    "maximum_bisection_steps_per_reference_root": 112
+  },
+  "setup_expectations": {
+    "P07_net_lower": [
+      "15",
+      "512"
+    ],
+    "P07_conditional_positive": true,
+    "P08_net_lower": [
+      "-1",
+      "512"
+    ],
+    "P08_net_upper_strictly_negative": true,
+    "P08_conditional_positive": false
+  },
+  "not_claimed": [
+    "real R381 nonlinear H",
+    "real data or model reward",
+    "actual generator admission",
+    "new-parameter floating-point bridge",
+    "global neural optimum",
+    "coverage of every possible refusal path"
+  ],
+  "provenance": "fixed synthetic full-history examples; no old actual is replayed",
+  "joint_uncertainty_case": {
+    "id": "P05",
+    "probability_endpoints": [
+      [
+        "1",
+        "4"
+      ],
+      [
+        "3",
+        "4"
+      ]
+    ],
+    "discount_endpoints": [
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "corner_models": 8,
+    "reference_values_per_corner": 2,
+    "factor": [
+      "29",
+      "64"
+    ],
+    "root_gain_lower": [
+      "29",
+      "2048"
+    ]
+  }
+}
