@@ -2,8 +2,6 @@ use std::process::Stdio;
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::io::AsyncBufReadExt;
-use tokio::io::BufReader;
 use tokio::process::Command;
 use tokio::sync::OwnedSemaphorePermit;
 use tokio::time::Instant;
@@ -42,6 +40,9 @@ use crate::noise_relay::noise_harness_connection_from_websocket;
 use crate::noise_relay::noise_relay_websocket_config;
 use crate::relay::harness_connection_from_websocket;
 use crate::trace_context::current_rendezvous_headers;
+
+#[path = "client_transport_stderr.rs"]
+mod stderr;
 
 const ENVIRONMENT_CLIENT_NAME: &str = "codex-environment";
 const INITIAL_REGISTRY_MAX_RETRIES: u32 = 4;
@@ -506,10 +507,14 @@ impl ExecServerClient {
         })?;
         if let Some(stderr) = child.stderr.take() {
             tokio::spawn(async move {
-                let mut lines = BufReader::new(stderr).lines();
+                let mut reader = stderr::StdioStderrReader::new(stderr);
                 loop {
-                    match lines.next_line().await {
-                        Ok(Some(line)) => debug!("exec-server stdio stderr: {line}"),
+                    match reader.next_fragment().await {
+                        Ok(Some(fragment)) => debug!(
+                            line_complete = fragment.line_complete,
+                            "exec-server stdio stderr: {}",
+                            fragment.text
+                        ),
                         Ok(None) => break,
                         Err(err) => {
                             warn!("failed to read exec-server stdio stderr: {err}");
