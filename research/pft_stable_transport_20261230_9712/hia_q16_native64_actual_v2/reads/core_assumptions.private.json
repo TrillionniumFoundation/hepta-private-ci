@@ -1,0 +1,120 @@
+{
+  "label": "core_assumptions",
+  "ref": {
+    "id": "a-7a09abdd65d24a9bb82c6f0db8269b39",
+    "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+    "uri": "hia://artifacts/699e68dcf9c64884967f80a4323acdb9"
+  },
+  "complete": true,
+  "bytes": 1857,
+  "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+  "pages": [
+    {
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "artifact": {
+          "id": "a-7a09abdd65d24a9bb82c6f0db8269b39",
+          "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+          "uri": "hia://artifacts/699e68dcf9c64884967f80a4323acdb9"
+        },
+        "max_bytes": 65536
+      },
+      "response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-1662f4905a8c3aeabf80488d3d14754f61059af9f81141ea8725604a09692f16",
+        "result": {
+          "artifact": {
+            "id": "a-7a09abdd65d24a9bb82c6f0db8269b39",
+            "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+            "uri": "hia://artifacts/699e68dcf9c64884967f80a4323acdb9"
+          },
+          "content": "{\"assumptions\":[{\"id\":\"identified_checker_execution\",\"statement\":\"The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.\"}],\"assumptions_proved_here\":false,\"checker\":{\"auxiliary_checker_sha256\":null,\"installation\":{\"backend_sha256\":\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"native_helpers_sha256\":\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\",\"worker_sha256\":\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\"},\"method\":\"core_admission\",\"name\":\"hepta.hia_program.verify_program\",\"native_selection_sha256\":\"1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959\",\"python\":{\"implementation\":\"CPython\",\"version\":\"3.12.3\"},\"solver\":null},\"profile\":{\"id\":\"hia-validation-v1\",\"sha256\":\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\"},\"property\":{\"id\":\"core_admission\",\"statement\":\"The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem.\"},\"schema\":\"hepta.hia.agent.proof-assumptions.v1\",\"subject\":{\"base_core_sha256\":null,\"base_program\":null,\"candidate\":{\"id\":\"a-f189504f70b2438583367b994a39d1d6\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/9342530f20da488d978453008f67b7a4\"},\"candidate_core_sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"context\":{\"id\":\"ctx-2ca64d8f2ab44209881825124acaf630\",\"sha256\":\"f7b921c44dd3162c54ac48965b00c2fd40bf7fc18ec12ce32430cab4cf260a83\"},\"kind\":\"core\",\"target_profile\":{\"id\":\"hia-target-v1\",\"sha256\":\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\"}},\"universal_core_to_machine_refinement_proved\":false}",
+          "encoding": "utf8",
+          "next_cursor": null
+        },
+        "status": "completed"
+      },
+      "decoded_bytes": 1857
+    }
+  ],
+  "calls": [
+    {
+      "tool": "hia_read",
+      "args": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "artifact": {
+          "id": "a-7a09abdd65d24a9bb82c6f0db8269b39",
+          "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+          "uri": "hia://artifacts/699e68dcf9c64884967f80a4323acdb9"
+        },
+        "max_bytes": 65536
+      },
+      "purpose": "initial",
+      "start_ms": 1798778796961,
+      "attempted": true,
+      "returned": true,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cf925ea7-17916-200\",\"report_artifact\":null,\"request_sha256\":\"1bd276f6fcfb263dced1a5352c6009967daa74ecda0333cb03b5379a8a303719\"},\"request_id\":\"hia_1bd276f6fcfb263dced1a5352c6009967daa74ecda0333cb03b5379a8a303719\",\"status\":\"accepted\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2cf925ea7-17916-200",
+            "report_artifact": null,
+            "request_sha256": "1bd276f6fcfb263dced1a5352c6009967daa74ecda0333cb03b5379a8a303719"
+          },
+          "request_id": "hia_1bd276f6fcfb263dced1a5352c6009967daa74ecda0333cb03b5379a8a303719",
+          "status": "accepted"
+        },
+        "isError": false
+      },
+      "elapsed_ms": 11496
+    },
+    {
+      "tool": "hia_read",
+      "args": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "artifact": {
+          "id": "a-7a09abdd65d24a9bb82c6f0db8269b39",
+          "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+          "uri": "hia://artifacts/699e68dcf9c64884967f80a4323acdb9"
+        },
+        "max_bytes": 65536
+      },
+      "purpose": "same-arguments-reconciliation",
+      "start_ms": 1798778808457,
+      "attempted": true,
+      "returned": true,
+      "raw": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"request_id\":\"r-1662f4905a8c3aeabf80488d3d14754f61059af9f81141ea8725604a09692f16\",\"result\":{\"artifact\":{\"id\":\"a-7a09abdd65d24a9bb82c6f0db8269b39\",\"sha256\":\"ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca\",\"uri\":\"hia://artifacts/699e68dcf9c64884967f80a4323acdb9\"},\"content\":\"{\\\"assumptions\\\":[{\\\"id\\\":\\\"identified_checker_execution\\\",\\\"statement\\\":\\\"The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.\\\"}],\\\"assumptions_proved_here\\\":false,\\\"checker\\\":{\\\"auxiliary_checker_sha256\\\":null,\\\"installation\\\":{\\\"backend_sha256\\\":\\\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\\\",\\\"catalog_sha256\\\":\\\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\\\",\\\"native_helpers_sha256\\\":\\\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\\\",\\\"worker_sha256\\\":\\\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\\\"},\\\"method\\\":\\\"core_admission\\\",\\\"name\\\":\\\"hepta.hia_program.verify_program\\\",\\\"native_selection_sha256\\\":\\\"1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959\\\",\\\"python\\\":{\\\"implementation\\\":\\\"CPython\\\",\\\"version\\\":\\\"3.12.3\\\"},\\\"solver\\\":null},\\\"profile\\\":{\\\"id\\\":\\\"hia-validation-v1\\\",\\\"sha256\\\":\\\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\\\"},\\\"property\\\":{\\\"id\\\":\\\"core_admission\\\",\\\"statement\\\":\\\"The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem.\\\"},\\\"schema\\\":\\\"hepta.hia.agent.proof-assumptions.v1\\\",\\\"subject\\\":{\\\"base_core_sha256\\\":null,\\\"base_program\\\":null,\\\"candidate\\\":{\\\"id\\\":\\\"a-f189504f70b2438583367b994a39d1d6\\\",\\\"sha256\\\":\\\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\\\",\\\"uri\\\":\\\"hia://artifacts/9342530f20da488d978453008f67b7a4\\\"},\\\"candidate_core_sha256\\\":\\\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\\\",\\\"context\\\":{\\\"id\\\":\\\"ctx-2ca64d8f2ab44209881825124acaf630\\\",\\\"sha256\\\":\\\"f7b921c44dd3162c54ac48965b00c2fd40bf7fc18ec12ce32430cab4cf260a83\\\"},\\\"kind\\\":\\\"core\\\",\\\"target_profile\\\":{\\\"id\\\":\\\"hia-target-v1\\\",\\\"sha256\\\":\\\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\\\"}},\\\"universal_core_to_machine_refinement_proved\\\":false}\",\"encoding\":\"utf8\",\"next_cursor\":null},\"status\":\"completed\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-1662f4905a8c3aeabf80488d3d14754f61059af9f81141ea8725604a09692f16",
+          "result": {
+            "artifact": {
+              "id": "a-7a09abdd65d24a9bb82c6f0db8269b39",
+              "sha256": "ae426302ee56656d6fb1eeee20c8df015236ab61e4fbaf6aff62fa8b69d6beca",
+              "uri": "hia://artifacts/699e68dcf9c64884967f80a4323acdb9"
+            },
+            "content": "{\"assumptions\":[{\"id\":\"identified_checker_execution\",\"statement\":\"The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully.\"}],\"assumptions_proved_here\":false,\"checker\":{\"auxiliary_checker_sha256\":null,\"installation\":{\"backend_sha256\":\"b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98\",\"catalog_sha256\":\"e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9\",\"native_helpers_sha256\":\"7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc\",\"worker_sha256\":\"66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498\"},\"method\":\"core_admission\",\"name\":\"hepta.hia_program.verify_program\",\"native_selection_sha256\":\"1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959\",\"python\":{\"implementation\":\"CPython\",\"version\":\"3.12.3\"},\"solver\":null},\"profile\":{\"id\":\"hia-validation-v1\",\"sha256\":\"df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b\"},\"property\":{\"id\":\"core_admission\",\"statement\":\"The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem.\"},\"schema\":\"hepta.hia.agent.proof-assumptions.v1\",\"subject\":{\"base_core_sha256\":null,\"base_program\":null,\"candidate\":{\"id\":\"a-f189504f70b2438583367b994a39d1d6\",\"sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"uri\":\"hia://artifacts/9342530f20da488d978453008f67b7a4\"},\"candidate_core_sha256\":\"a0ba00a6552c48e8c1a47903f359e8765711eb9ac6fa33bcf5fe3fec6fc42f04\",\"context\":{\"id\":\"ctx-2ca64d8f2ab44209881825124acaf630\",\"sha256\":\"f7b921c44dd3162c54ac48965b00c2fd40bf7fc18ec12ce32430cab4cf260a83\"},\"kind\":\"core\",\"target_profile\":{\"id\":\"hia-target-v1\",\"sha256\":\"1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7\"}},\"universal_core_to_machine_refinement_proved\":false}",
+            "encoding": "utf8",
+            "next_cursor": null
+          },
+          "status": "completed"
+        },
+        "isError": false
+      },
+      "elapsed_ms": 3770
+    }
+  ]
+}

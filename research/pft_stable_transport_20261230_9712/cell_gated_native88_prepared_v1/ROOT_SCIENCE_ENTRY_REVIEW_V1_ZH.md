@@ -1,0 +1,13 @@
+# 固定Gate native88科学源码：Root准入审阅
+
+Root全文读回冻结驱动38925B、输入准入15329B、外层24774B、协议7516B、freeze2276B与原router6919B；独立审阅另外覆盖全部16件和174项原JSON元数据对应。原件及来源分别保留，未运行这份科学源码、模型或NPZ数值资格。
+
+源树42a2f8bc277c7f7ce74e346c7b389720867f2db3；freeze SHA256 8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0。driver SHA256 b3089026813513e67c5408942a1b36082a42279408b86f246b7ae283825db8bb，outer SHA256 0edd6a6ae1dbef9aa05f3a2e00adbcc9bee2582fe8b5d14eb5e45b6338ce820e。
+
+本次无科学源码must-fix。只允许同一次body前向的最后hidden选择固定W0/W1，然后执行原50304×128完整Linear。对象仍是一个输入依赖的参数场；不改写为原全局线性head。旧6份NPZ仅在前向后用于相同prefix、相同选中版本的比较，不进入router。四条free链严格用实际argmax，提前EOS不补调用。最多88次/1136位置；负面科学门可以完整结束，80–88实际调用必须如实记录。
+
+固定父checkpoint、7776B gate、1536B绝对三行补丁、11输入、15源文件与官方软件身份在执行前绑定，所有阶段和最终全76字段验证与完整head恢复保持。正常profile为public-ml-600s-work1g-art32m-v1；child450/460秒CPU、480秒wall、8GiB AS、1CPU，outer500/510秒CPU/550秒alarm、24MiB科学输出/1.5MiB元数据。AS不称RSS限额，父子成本不重复相加。超时/no-handle/partial原件保持明确终态，无自动科学重试。
+
+这是科学源码审阅完成。运输wrapper和实际正常Colab请求须继续绑定同一源/输入身份及原profile，核完后唯一派发；本文件不声称未来运输源码已审或模型已执行。用户已授权本研究、优先HeptaRuntime Colab/Kaggle和完成后推Git，无需再次请求该实验的用户确认。
+
+独立全文报告见相邻peer目录，blob ddb432f31e5e7bf6b919110b39abdb5aaa98c3fa；本Root审阅未重跑其174项元数据检查。

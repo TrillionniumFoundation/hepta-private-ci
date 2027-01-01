@@ -1,0 +1,15 @@
+{
+  "schema": "pft.q16.native64.content-scope.v2",
+  "repository_visibility": "public",
+  "ledger_original_not_uploaded": true,
+  "excluded_ledger_rows": 8174,
+  "exact_current_context_receipts_only": true,
+  "artifact_texts_scope": [
+    "the fixed Core and its build/proof/finite-word observations",
+    "this experiment's own H transport/status/stdout records"
+  ],
+  "credentials_and_signed_urls_pattern_findings": [],
+  "checkpoint_findings": [],
+  "manual_scope_review": "Actual state contains only six experiment mutations and three critical reads, plus emitted build/proof references. No full ledger body is inside the checkpoint. Native-build linker argv contains task-specific filesystem paths, not account secrets or authentication material. Public summaries use only task identities and attributable costs.",
+  "limitations": "A .private filename is not an access-control boundary. Raw full ledger and its read responses remain excluded; authoritative original is retained by the issuing HIA service and in private session store. No claim of private Library persistence was made."
+}

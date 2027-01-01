@@ -1,0 +1,9 @@
+# Root Q16 V2 单次正常执行准入
+
+Root已全文阅读最终tree2178a0e6870ca299676e4dedc15a3bfbd5edbce3的20,399B协调器、10,400B retained checker、11,880B请求、10,964B协议及freeze。上述四主件与另外复读的Core、64词workload和literal逐字节/SHA匹配freeze f84dbb343311d4457da313398be5754fc2c62378f96ecba44ad48f404daad20f。64个输入和预言为精确可表示的u32数值；raw5120/canonical5119仅差LF。runtime独立审阅44166c2ed48cd3ae118cdbd5396b1bd20127f80f亦未发现must-fix。
+
+V2是已明确要求的独立实验，保留全部V1失败；原Core、四immutable artifact、profiles、64词、0warmup/1repetition、300秒总wall、10秒native、256MiB不变。六个新固定mutation、三个critical JSON、完整typed检查和原身份有界观察均事先准备完成。不会重新登记输入或延长原过期context。
+
+准许在一次同服务正常只读状态取得有效响应后，单次调用已审runQ16Native64V2入口。开始前实际state须不存在；若已有记录只观察原身份。不得在context时钟启动后等待新的源码审阅或Git整理。拒绝/unknown保全原参数、raw、原host/job，停止新mutation，不换key。两次build、128 VM和128 native仍是计划计数，最终按完整原件核算。
+
+入口完成后保全完整receipts、assumptions/evidence、measurements、原ledger和object/ELF字节，才作有限64词验收。typed completed或H exit0不单独证明样本成功。当前准许一次正常V2，不放宽服务合同、opcode、验证profile或执行权限，不涉及adopt和模型权重修改。

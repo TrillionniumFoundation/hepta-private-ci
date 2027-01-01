@@ -1,0 +1,20 @@
+{
+  "schema": "pft.gate-fixed-order-early-exit-protocol.v1",
+  "queries": 140,
+  "prior_fixed_teacher": 12,
+  "prior_exposed_protectors": 64,
+  "new_exposed_protectors": 64,
+  "reference": "stored complete distances and routes, not reexecuted",
+  "radii_and_center_order": "unchanged, ascending indices",
+  "coordinate_order": "unchanged, ascending index 0..127",
+  "rejection": "partial squared sum > frozen squared radius",
+  "acceptance": "all128 coordinates completed and sum <= radius, then first-hit short-circuit",
+  "arithmetic": "exact BigInt, universal distance <=2^57",
+  "new_quantization_words": 8192,
+  "prior_q16_words_reused": 9728,
+  "model_calls": 0,
+  "native_calls": 0,
+  "parameter_or_radius_tuning": 0,
+  "scientific_execution_entry": "exact source function read back before invocation through new Function",
+  "cost_scope": "Date.now in the tool V8; CPU/RSS/runtime version unavailable; no wall-time comparison or speedup claim"
+}

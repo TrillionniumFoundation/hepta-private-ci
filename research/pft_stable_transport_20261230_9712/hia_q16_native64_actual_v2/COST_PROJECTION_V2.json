@@ -1,0 +1,93 @@
+{
+  "schema": "pft.q16.native64.cost-projection.v2",
+  "context": {
+    "id": "ctx-2ca64d8f2ab44209881825124acaf630",
+    "sha256": "f7b921c44dd3162c54ac48965b00c2fd40bf7fc18ec12ce32430cab4cf260a83"
+  },
+  "client_chain_wall_ms": 158036,
+  "chain_tool_calls": 19,
+  "post_artifact_tool_calls": 114,
+  "post_worker_status_read_tool_calls": 12,
+  "pre_context_status_calls": 1,
+  "total_tool_calls": 146,
+  "recorded_client_roundtrip_sum_ms": 1022016,
+  "roundtrip_sum_is_end_to_end_wall": false,
+  "reason": "Post-run independent reads ran in parallel; RPC latency includes transport/service waits.",
+  "post_collection_observed_wall_ms": 774069,
+  "retained_json_checker_wall_ms": 1811,
+  "server_request_wall_rows": [
+    {
+      "scope": "context creation request wall",
+      "nanoseconds": "790116007"
+    },
+    {
+      "scope": "hia_candidate sequence 10339 request wall",
+      "nanoseconds": "744327416"
+    },
+    {
+      "scope": "hia_verify sequence 10340 request wall",
+      "nanoseconds": "707186488"
+    },
+    {
+      "scope": "hia_emit sequence 10341 request wall",
+      "nanoseconds": "912756701"
+    },
+    {
+      "scope": "hia_verify sequence 10343 request wall",
+      "nanoseconds": "889580555"
+    },
+    {
+      "scope": "evaluation through retained report",
+      "nanoseconds": "2184378775"
+    }
+  ],
+  "server_six_mutation_observed_wall_ns_sum": "6228345942",
+  "current_critical_read_domain_wall_ns_sum": "1448030223",
+  "historical_cached_read_not_charged_again": [
+    {
+      "context_id": null,
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-dec37b441d98b689cea6c3a46f9618c0697c0ce5cb0052822291343fdd31c307",
+      "sequence": 10326,
+      "status": "completed",
+      "tool": "hia_read",
+      "wall_ns": "663967897"
+    }
+  ],
+  "reference_child_wall_ns": {
+    "baseline": "757960116",
+    "candidate": "783203814",
+    "sum": "1541163930"
+  },
+  "native_child_wall_ns": {
+    "baseline": "211312678",
+    "candidate": "222442334",
+    "sum": "433755012",
+    "ledger": "433755012"
+  },
+  "native_call_elapsed_ns": {
+    "baseline": "106672",
+    "candidate": "97780",
+    "sum": "204452",
+    "scope": "64 measured calls per role, includes ctypes FFI; no warmup; same artifact; not a speedup experiment"
+  },
+  "nested_costs_not_added_twice": true,
+  "whole_server_cpu_seconds": null,
+  "whole_server_peak_rss_bytes": null,
+  "post_collection_server_cpu_seconds": null,
+  "post_collection_server_wall_ns": null,
+  "external_costs": {
+    "discovery_wall_ns": null,
+    "model_tokens": null,
+    "model_wall_ns": null
+  },
+  "external_costs_complete": false,
+  "full_search_cost_complete": false,
+  "future_execution_count": "0",
+  "net_optimization_benefit_proved": false,
+  "excluded_unattributed_global_ledger_entries": 8174,
+  "ledger_prefix_does_not_include_post_collection_costs": true
+}

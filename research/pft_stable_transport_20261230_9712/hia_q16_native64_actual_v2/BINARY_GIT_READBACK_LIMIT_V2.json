@@ -1,0 +1,36 @@
+{
+  "schema": "pft.q16.native64.binary-git-readback.v2",
+  "original_hia_bytes_fully_read_and_sha_verified": true,
+  "github_create_blob_succeeded": true,
+  "github_binary_http_readback": false,
+  "reason": "The normal GitHub fetch tool rejected the two binary blobs as non-UTF8. No alternative runtime/network probe was launched.",
+  "exact_base64_text_copies_included": true,
+  "raw_read_responses": {
+    "native_object": {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "native_shared_elf": {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  }
+}

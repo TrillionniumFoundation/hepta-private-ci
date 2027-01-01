@@ -30,7 +30,7 @@ Physical4是本地单科学进程四坐标块，不是四运营商。四reply共
 
 新64原父hidden为32768B，SHA989b2ad15f71bb45c96cbba3733e0495936811d71e84fffbbb18b794da0d7596，64对候选hidden逐字相同。固定R1唯一远端执行已经完成：64/64有效query均在全部闭球外、选择父权重；完整50304维输出逐字等于父输出，严格门和argmax保持均64/64；candidate_routes=0、invalid fallback=0。8192词量化、768距离、98304坐标步骤；新增模型、tokenizer和旧76重放均为0。
 
-[实际原件与成本](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/ACTUAL_READOUT_V1_ZH.md)、[Root的74项原件核查](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/ROOT_POSTCHECK_V1.json)均通过。H权威终态succeeded/exit0且stdout/stderr完整持久。同PID最终日志前累计CPU0.256122秒、观察wall0.241762784秒、RSS140736KiB；独立whole-process成本没有提供，保持null。旧local V1永久不派发。两个大logits的同内容物化与实际H输出全体读取须区分，依最新输出交付清单判断。
+[实际原件与成本](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/ACTUAL_READOUT_V1_ZH.md)、[Root的74项原件核查](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/ROOT_POSTCHECK_V1.json)均通过。H权威终态succeeded/exit0且stdout/stderr完整持久。同PID最终日志前累计CPU0.256122秒、观察wall0.241762784秒、RSS140736KiB；独立whole-process成本没有提供，保持null。旧local V1永久不派发。两份完整logits各6438912B及hidden32768B均已保全；[同内容来源补记](../retention64_frozen_gate_replay_remote_v1r1/actual_v1/BINARY_COMPLETION_V1_ZH.md)说明从完整原parent NPZ物化与实际H输出全体读取的区别。
 
 [新路由邻域推导](../retention64_gate_route_neighborhood_v1/THEORY_V1_ZH.md)从原存距离得min(d−R)=1307181211270、min(floor√d−ceil√R)=252382，故每个新64 hidden周围半径252369/65536的闭球内保持父路由。Root精确计算和独立符号审阅分开留存；该结论不延伸为语义距离或总体保证。
 
@@ -51,9 +51,17 @@ dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方�
 
 [首轮原执行](../hia_q16_native64_actual_v1/RESULTS_V1_ZH.md)现已完整保全：8个唯一mutation中前7个完成，第8个emit在机器码生成前被原context的300秒绝对经过时间门拒绝（E_HIA_BUDGET）。Core准入通过；native artifact、encoding_check、VM/native样本和adopt均未发生。H durable job成功只表示回执完整，不能替代HIA语义拒绝。62次实际H调用与失败成本均保留。
 
-客户端首次误解accepted读取终态，并误将diagnostics.input_sha256当成raw身份；完整原件表明raw5120B与canonical5119B仅差末尾LF，Root核对后显式补记字段语义，未改程序或预算。该核对消耗原context寿命；原过期context没有重启或延长。[V1字段补记](../hia_q16_native64_prepared_v1/ROOT_CANONICAL_FIELD_AMENDMENT_V1_ZH.md)与原失败同时保存。独立V2已通过Root和独立审阅并完成新链派发，协作回报6个阶段completed、客户端158036ms；完整retained checker、VM/native逐样本与机器文件验收尚在收取，因此此状态页暂不记128/128已验收。V2复用已注册immutable输入，预算与原Core未改。原unsigned scalar-call独立checker的shift缺口仍在。
+客户端首次误解accepted读取终态，并误将diagnostics.input_sha256当成raw身份；完整原件表明raw5120B与canonical5119B仅差末尾LF，Root核对后显式补记字段语义，未改程序或预算。该核对消耗原context寿命；原过期context没有重启或延长。[V1字段补记](../hia_q16_native64_prepared_v1/ROOT_CANONICAL_FIELD_AMENDMENT_V1_ZH.md)与原失败同时保存。[独立V2完整结果](../hia_q16_native64_actual_v2/RESULTS_V2_ZH.md)现已通过：6个唯一mutation完成，冻结checker677/677；两组VM合128次、两组native合128次，全都匹配同一64词字面预言。Root另从完整测量独立比较256个保存值及身份，143项核查全部通过，未重跑执行。object2496B、ELF13768B的完整HIA字节及可逆base64 Git文本回读均已核；binary Git HTTP读取限制单列。V2预算与原Core不变，0adopt/0模型。
+
+V2客户端链158.036秒；六mutation可归属服务wall合6.228345942秒，其中native child合0.433755012秒；上层和子项不重复相加。完整后置原件收取观察774.069秒，CPU/RSS仍null。两个角色使用同一个ELF，objective改善0、outcome unchanged，不能把微小计时差当加速。服务完整ledger含8174条无归属历史，未放公共Git；本轮费用投影及其原件身份保留。原unsigned scalar-call独立checker的shift缺口仍在。
 
 这个helper给HIA一个具体可测的数值职责；它不是完整Cell gate、更不是整个Torch或大模型前向HIA实现。全部机器输入证明、真实模型接线和性能比较仍要各自完成。
+
+## 固定规则的计算量优化
+
+[固定顺序早停证明与实际计数](../gate_fixed_order_early_exit_v1/THEORY_AND_ACTUAL_COUNTS_V1_ZH.md)已完成。部分平方和单调，一旦严格大于原R即可排除该球；完整球命中后直接选同一W1。这在所有合法输入上保持原route，非法输入先完整检查后仍fallback父权重。
+
+唯一实际新增140次query全部与保存的完整参考一致：12目标选W1，128保护选W0。坐标项31916对照完整扫描结构215040，减少85.1581%；新增半径比较31916对照1680，因此这不是已测时间加速。旧9728Q词复用，新64量化8192词；0模型、0调半径、0重新完整baseline。Date.now观察25ms、CPU/RSS不可见。源码、输入、全部部分和原件已留存。当前native88保持其冻结full-scan实现，不在执行中换成优化器。
 
 ## 一次前向与组合条件
 
@@ -67,7 +75,7 @@ dX=(theta+alphaY)dt+sigma dW，dY=Z dW，YT=XT。每个theta具有唯一平方�
 | Cell选择 | 生产与独立构造、旧76路由、新64完整输出离线选择均通过 | 真实head前门控、目标持续触发与原父恢复 |
 | 去中心化数值合并 | 四块完整精确合并与消息字节已测 | 多主机运营、压缩/共同上下文成本、版本一致性与原子提交 |
 | 活跃模型闭环 | inactive存储、来源版本和有界读取接口 | 独立Outcome、owner接纳、完整切换、下次正常消费、失败回滚 |
-| HIA运行 | V1预算拒绝完整保留；V2新链已返回、正在完整原件验收 | VM/native测量核对、全输入checker支持及完整gate调用 |
+| HIA运行 | V1预算拒绝保留；V2的128VM/128native、677冻结检查及143 Root核查通过 | 全输入独立checker、完整gate动态输入接口及机器执行 |
 | 跨来源持续质量 | 有限正面编辑、真实新64失败；HCSN既有两候选质量失败 | 独立任务收益、跨类别保持、长期容量和真实使用成本 |
 | 大规模非线性参数场 | 可达性/非可辨识性证明与小模型实例 | 特征稳定性、余项/事件/观测合同及真实大规模性能 |
 
