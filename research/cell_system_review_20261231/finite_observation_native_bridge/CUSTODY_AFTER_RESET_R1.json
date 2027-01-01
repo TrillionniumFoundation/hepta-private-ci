@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.finite-observation-native-bridge-custody-update.v1",
+  "base_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+  "revision": "R1 source unchanged; documentation custody update",
+  "observed_recovery": {
+    "read_command_exit_code": 0,
+    "owned_temporary_root_exists": false,
+    "original_R1_raw_files": "original_files_missing_after_environment_reset",
+    "missing": [
+      "SOURCE_MANIFEST.json",
+      "host_validation_r1/PROTOCOL.json",
+      "host_validation_r1/RESULT.json",
+      "host_validation_r1/stdout.txt",
+      "host_validation_r1/stderr.txt",
+      "source_preparation/INSTALLATION_READONLY.json"
+    ],
+    "prepared_pin_copy_missing": true,
+    "recorded_image_copy_missing": true
+  },
+  "R1_observed_host_result": {
+    "tests_run": 10,
+    "passed": 10,
+    "exit_code": 0,
+    "test_reported_seconds": 0.144,
+    "command_elapsed_seconds": 0.389476287,
+    "stderr_sha256": "46d2b28ca52868665f4a8dc888751d30270131996812286488d46a749b210ae2",
+    "raw_files_available": false,
+    "raw_reconstructed": false
+  },
+  "R0_originals_recovered": [
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 6682,
+      "sha256": "2694b43fdfbd62a512d5a16fbb22afe2a1b7bd4f2c10559a1a2f044eb0922544"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 1228,
+      "sha256": "13f29aed82eafc5206976c688b828576a812f0f88d18b5e9457bd54b15510edb"
+    },
+    {
+      "name": "00.stdout",
+      "bytes": 457,
+      "sha256": "98286d19c5fd68ca839b00d70f6004f7712b546d5165a1b31ceef1bc03c5280b"
+    },
+    {
+      "name": "00.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "01.stderr",
+      "bytes": 2003,
+      "sha256": "d947698132d874b5e9f4e4a9ef6aec5440356be19a500e6a6b7c77c5b0da4192"
+    }
+  ],
+  "safe_source_custody": {
+    "four_new_sources": "Git blobs and transport complete; byte-read back",
+    "fourteen_references": "Fixed base_commit and persistent R0 copy"
+  },
+  "new_execution": {
+    "host_tests_repeated": 0,
+    "HIA_service_instances": 0,
+    "HIA_compiler_calls": 0,
+    "Core_VM_calls": 0,
+    "native_calls": 0,
+    "provider_requests": 0
+  },
+  "next_step": "Restore exact preparation source, obtain installation identities, materialize complete one-run protocol, and obtain parent review before a native call."
+}

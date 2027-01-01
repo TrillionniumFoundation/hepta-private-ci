@@ -396,3 +396,20 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 唯一实际调用已启动，初始和第一次同身份轮询为running；随后exec-server断连，45秒恢复超时。**原outer exit、是否实验超时、actual科学调用数、completed_rows和accepted均为null/未知。** 传输错误不是科学失败证据，不补跑、不改预算、不将其计为0科学。后续必须只取原调用的外层终态与原输出。
 
 预注册数据为两个旧失败族512记录/256镜像对/32768观察；原regime actor、原权重、已知律oracle、概率域独立保存态核对、全部数组和成本均固定。CPU180秒/main截止240秒/外层245秒/总输出64MiB保持原值。原STATUS/协议/manifest的0执行字段是启动前冻结快照；当前观察另在[EXECUTION_OBSERVATION_R1.json](pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json)。没有新holdout、candidate训练、HIA资格或生产adoption。
+
+
+## 34. 有限观察 native bridge R1 与原件保管
+
+四件新源固定7f1926f/9ec5ab8/421fe1e/53bf9a6；14件原依赖固定d951。完整头与row(k,h)绑定、Qw·S_h·M逐节点归一化、h0不可观察槽/平局顺序、三组admission workload都有源码与两份独审。字宽证明使用t+r≤3，不把posterior继续当64位输入。
+
+作者实际R0 9/9（test .061s/command .262032160s）、R1 10/10（test .144s/command .389476287s）均为host机械检查，使用构造buffer/receipt和mock未知；新compiler/Core VM/native/provider0。Root逐读源码/R1变更，没有独立重跑。R0六份持久原件SHA相同；R1临时原件重置后缺失，保留已观察摘要，不重造日志。安装与完整请求仍需实际物化；数学一致性不提升为owner当前性或native资格。[完整报告](finite_observation_native_bridge/FINITE_OBSERVATION_NATIVE_BRIDGE_REVIEW_ZH.md)。
+
+## 35. 真实记忆观察与 Bao 派发后错误保留
+
+[Memory报告](MEMORY_RETRIEVAL_OBSERVATION_REVIEW_ZH.md)固定d951，37文件范围见source index，本次科学/Rust/HIA/provider0。已有原CognitiveStore内容重验、dispatch context绑定、native终态、同一control durable capture、独立Observer和ledger correction。缺口为context_query=None、两writer互斥、assignment↔run/Decision显式join和一次capture以外的correction producer。真实内容≠任务真值/IID；同一自适应有限流最多一个未决观察。
+
+[PR8920](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8920) head6a9eb0e3b810037dfa9868760386a1775bd3467d，父1f4b36e，tree e652790c785dfbbba7b44d0b5fcf404321541c9a；7文件逐字读回。三处派发后分支保留receipt/reservation/provider uncertainty，不改权限/费用。3项Unix TLS测试已写；root git apply --check与apply均exit0，三输出逐字相同。独审无必改；Rust/fmt/TLS实际0，draft未合并。
+
+## 36. PRED 原 invocation 恢复只读结果
+
+2026-12-31 23:59:27 UTC原session为unknown_process_id，原output/wrapper/prepared目录不存在。唯一调用曾running，恢复结果不能判定success/failure/timeout或科学调用数。EXECUTION_OBSERVATION_R1保留全部启动字段并追加custody；protocol未改，replacement/retry0。后验consumer缺原outer0与512完整记录不得实证汇总。该缺失与bridge R1 host原件缺失分别记录，不互换资格。

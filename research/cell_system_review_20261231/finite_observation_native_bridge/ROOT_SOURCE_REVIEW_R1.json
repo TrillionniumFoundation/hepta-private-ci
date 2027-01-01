@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.finite-observation-native-bridge.root-source-review.v1",
+  "revision": "R1",
+  "fixed_reference_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+  "final_transport_git_blob": "e88de3762cf0d7fe52878d56ad37096b6459afcb",
+  "final_transport_sha256": "4df3b60badd06b859513d1554194d7359b0dd2e5edd8e316201946e52f9e86e3",
+  "review_scope": [
+    "R0 bridge/transport/tests, R1 transport and added regression; all final source identities compared.",
+    "Original raw ABI validator and adapter entry paths; no whole-HIA line-by-line claim.",
+    "Both independent reviews, final author report, source manifest, observed host summary and reset custody."
+  ],
+  "checked_contracts": [
+    "Complete finite-head/row/(k,h) identity and exact admitted arithmetic domain.",
+    "All 15 path nodes normalize by Qw*S_h*M, including repeated coordinates and h=0 unavailable observation.",
+    "Word-width bound uses t+r<=3; selected posterior is not assumed to remain 64 bit.",
+    "Frozen constructor workload is compared before owned call; mismatch does not erase earlier admissions.",
+    "Numerical retained data does not authenticate execution origin or current authority.",
+    "Exceptions/unknown fence the original instance; no automatic replay."
+  ],
+  "independent_review_git_blobs": [
+    "1e885d0c794147f52fc9990895129ddb6851de71",
+    "386107ed201982537101fb39268855916fbf20cf"
+  ],
+  "host_observation": {
+    "r0_tests": 9,
+    "r1_tests": 10,
+    "root_reexecution": false,
+    "inputs": "fabricated buffers/receipts and mocked unknown",
+    "r0_original_logs_recovered": true,
+    "r1_original_logs_status": "original_files_missing_after_environment_reset",
+    "r1_log_reconstructed": false
+  },
+  "new_native_execution": {
+    "compiler_calls": 0,
+    "Core_VM_calls": 0,
+    "native_calls": 0,
+    "provider_calls": 0,
+    "actual_materialized_protocol": null,
+    "profile_qualified": false
+  },
+  "decision": "Publish reviewed source and observed custody; actual native qualification, physical observation/decoder and production adoption remain pending."
+}

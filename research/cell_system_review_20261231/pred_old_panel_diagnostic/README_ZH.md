@@ -17,3 +17,7 @@ R1源码已通过root独立审读并启动唯一一次实际调用。初次工�
 原限额保持CPU180秒、main截止240秒、外层245秒timeout和64MiB输出。R1在写完终态后再次检查同一main截止；内层耗时字段的测量截点早于最终回执写出，stdout仍在取消alarm后。计时字段与截止覆盖分别解释，不能把内层success JSON单独当最终成功。
 
 恢复应先读取原调用的外层终态、stdout/stderr、FAILURE及完整原件，不能创建新目录或以已过墙钟时间推断实际超时。当前环境只妨碍取回原结果，没有授权重新执行。源码、原输入身份和R0原文已完整保留；本次Git发布新增科学/模型/provider调用为0。
+
+## 恢复后的原件状态
+
+2026-12-31 23:59:27 UTC 原身份只读恢复返回 unknown_process_id；原输出、外层回执及准备目录均已不存在。唯一启动仍为 launched-unobserved，actual calls/outer exit/完整行数/接受结果均未知。没有第二次执行，未把未知归为失败或0工作。原冻结协议不改；完整追加观察见 EXECUTION_OBSERVATION_R1.json，摘要见 RECOVERY_STATUS_R1.json。缺原成功终态与完整512条记录时，后验分析必须拒绝实证汇总。

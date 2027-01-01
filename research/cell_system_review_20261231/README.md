@@ -151,3 +151,14 @@ typed Reader / 原 Temporal split owner 接线已另发布至 [PR #8918](https:/
 ## PRED 原失败族的实际诊断调用
 
 [冻结诊断与当前状态](pred_old_panel_diagnostic/README_ZH.md)保存R1三份源码、完整协议、R0/R1原文及root源码审查。唯一实际调用已经启动；执行器随后断连，原外层终态待核，实际完成量保持未知。它选择512条已见记录补逐步联合态，不是新holdout、不改权重和原十族门；[执行观察](pred_old_panel_diagnostic/EXECUTION_OBSERVATION_R1.json)禁止把断连记为失败、通过或零计算。当前不得重派原调用。
+
+
+## 有限头 HIA 接口、真实记忆观察与派发后修复
+
+[有限头 bridge R1](finite_observation_native_bridge/README_ZH.md)已有四件源、精确归一化和完整admission workload绑定，host机械门曾观察9/9及10/10；新HIA/native为0。R0日志完整回读，R1临时日志重置后缺失，未重造或重跑。
+
+[记忆观察审查](MEMORY_RETRIEVAL_OBSERVATION_REVIEW_ZH.md)核37原文件：真实内容、native terminal与独立Observer持久意图已有；当前CLI context_query=None、retrieval与shared writer互斥、assignment到原Decision的join和独立correction producer仍需实现。来源/终态不自动成为已校准±1观察。
+
+Bao派发后事实保留已推[PR8920](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8920)，head6a9eb0e3b810037dfa9868760386a1775bd3467d。三处错误分支修复、三项TLS回归源码、独审和root实际git apply结果共7件全读回。Rust/fmt未执行，draft未合并。
+
+PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新观察](pred_old_panel_diagnostic/RECOVERY_STATUS_R1.json)保持actual counts/exit=null，不重投、不改冻结预算。
