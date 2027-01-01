@@ -1,0 +1,534 @@
+{
+  "HIA_native_calls": 0,
+  "causal_branch_comparisons": 126,
+  "checks": [
+    "posterior_score_equals_independent_forward_tangent",
+    "both_causal_pre_feedback_branches_equal_actual_scores",
+    "exact_zero_sum_and_linf_l1_bounds",
+    "model_conditional_score_mean_zero",
+    "q24_coordinate_l1_sum_error_bounds_and_ties_even",
+    "same_history_posterior_as_prior_squares_parameter_likelihood",
+    "in_sample_evidence_gain_equals_likelihood_variance_over_evidence",
+    "changed_model_rejected",
+    "same_cursor_rejected",
+    "zero_prior_logits_rejected"
+  ],
+  "dependency_sha256": "9b98d3b01f2267bd1e3d082f093e7c8dba31d3aa662ffdf861828c16aec02a9a",
+  "double_counting": {
+    "before": {
+      "atoms": [
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ]
+      ],
+      "cursor": 3,
+      "evidence": {
+        "denominator": "16384",
+        "numerator": "3033"
+      },
+      "joint": [
+        [
+          {
+            "denominator": "1348",
+            "numerator": "55"
+          },
+          {
+            "denominator": "4044",
+            "numerator": "625"
+          }
+        ],
+        [
+          {
+            "denominator": "337",
+            "numerator": "20"
+          },
+          {
+            "denominator": "3033",
+            "numerator": "350"
+          }
+        ],
+        [
+          {
+            "denominator": "12132",
+            "numerator": "67"
+          },
+          {
+            "denominator": "12132",
+            "numerator": "4879"
+          }
+        ],
+        [
+          {
+            "denominator": "3033",
+            "numerator": "58"
+          },
+          {
+            "denominator": "3033",
+            "numerator": "616"
+          }
+        ]
+      ],
+      "summaries": {
+        "evidence": {
+          "denominator": "16384",
+          "numerator": "3033"
+        },
+        "forecast_plus": {
+          "denominator": "97056",
+          "numerator": "64211"
+        },
+        "posterior_plus": {
+          "denominator": "6066",
+          "numerator": "5309"
+        }
+      },
+      "weights": [
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      ]
+    },
+    "history": [
+      1,
+      1,
+      1
+    ],
+    "in_sample_evidence_increase": {
+      "denominator": "16564224",
+      "numerator": "420523"
+    },
+    "likelihood_variance": {
+      "denominator": "268435456",
+      "numerator": "1261569"
+    },
+    "new_prior": [
+      {
+        "denominator": "2022",
+        "numerator": "395"
+      },
+      {
+        "denominator": "3033",
+        "numerator": "530"
+      },
+      {
+        "denominator": "6066",
+        "numerator": "2473"
+      },
+      {
+        "denominator": "9",
+        "numerator": "2"
+      }
+    ],
+    "normalized_squared_likelihood_parameter_marginal": [
+      {
+        "denominator": "3486886",
+        "numerator": "468075"
+      },
+      {
+        "denominator": "5230329",
+        "numerator": "561800"
+      },
+      {
+        "denominator": "10460658",
+        "numerator": "6115729"
+      },
+      {
+        "denominator": "5230329",
+        "numerator": "908552"
+      }
+    ],
+    "original_unchanged": true,
+    "parameter_likelihoods": [
+      {
+        "denominator": "8192",
+        "numerator": "1185"
+      },
+      {
+        "denominator": "2048",
+        "numerator": "265"
+      },
+      {
+        "denominator": "8192",
+        "numerator": "2473"
+      },
+      {
+        "denominator": "2048",
+        "numerator": "337"
+      }
+    ],
+    "retained_history_reweighted_state": {
+      "atoms": [
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ]
+      ],
+      "cursor": 3,
+      "evidence": {
+        "denominator": "8282112",
+        "numerator": "1743443"
+      },
+      "joint": [
+        [
+          {
+            "denominator": "6973772",
+            "numerator": "195525"
+          },
+          {
+            "denominator": "6973772",
+            "numerator": "740625"
+          }
+        ],
+        [
+          {
+            "denominator": "1743443",
+            "numerator": "63600"
+          },
+          {
+            "denominator": "5230329",
+            "numerator": "371000"
+          }
+        ],
+        [
+          {
+            "denominator": "20921316",
+            "numerator": "165691"
+          },
+          {
+            "denominator": "510276",
+            "numerator": "294287"
+          }
+        ],
+        [
+          {
+            "denominator": "5230329",
+            "numerator": "78184"
+          },
+          {
+            "denominator": "5230329",
+            "numerator": "830368"
+          }
+        ]
+      ],
+      "summaries": {
+        "evidence": {
+          "denominator": "8282112",
+          "numerator": "1743443"
+        },
+        "forecast_plus": {
+          "denominator": "167370528",
+          "numerator": "118790603"
+        },
+        "posterior_plus": {
+          "denominator": "10460658",
+          "numerator": "9546557"
+        }
+      },
+      "weights": [
+        {
+          "denominator": "2022",
+          "numerator": "395"
+        },
+        {
+          "denominator": "3033",
+          "numerator": "530"
+        },
+        {
+          "denominator": "6066",
+          "numerator": "2473"
+        },
+        {
+          "denominator": "9",
+          "numerator": "2"
+        }
+      ]
+    }
+  },
+  "first_nonzero_rounded_sum": {
+    "coordinate_quantization_error": [
+      {
+        "denominator": "394487922688",
+        "numerator": "7491"
+      },
+      {
+        "denominator": "1577951690752",
+        "numerator": "21567"
+      },
+      {
+        "denominator": "3155903381504",
+        "numerator": "79169"
+      },
+      {
+        "denominator": "6311806763008",
+        "numerator": "184287"
+      }
+    ],
+    "history": [
+      -1,
+      1
+    ],
+    "independent_tangent_score": [
+      {
+        "denominator": "376213",
+        "numerator": "5009"
+      },
+      {
+        "denominator": "376213",
+        "numerator": "4719"
+      },
+      {
+        "denominator": "376213",
+        "numerator": "-3559"
+      },
+      {
+        "denominator": "376213",
+        "numerator": "-6169"
+      }
+    ],
+    "observation": 1,
+    "parameter_after": [
+      {
+        "denominator": "3566",
+        "numerator": "975"
+      },
+      {
+        "denominator": "1783",
+        "numerator": "510"
+      },
+      {
+        "denominator": "3566",
+        "numerator": "583"
+      },
+      {
+        "denominator": "1783",
+        "numerator": "494"
+      }
+    ],
+    "parameter_before": [
+      {
+        "denominator": "422",
+        "numerator": "121"
+      },
+      {
+        "denominator": "211",
+        "numerator": "63"
+      },
+      {
+        "denominator": "422",
+        "numerator": "65"
+      },
+      {
+        "denominator": "211",
+        "numerator": "55"
+      }
+    ],
+    "probability": {
+      "denominator": "3376",
+      "numerator": "1783"
+    },
+    "q24": [
+      223376,
+      210444,
+      -158714,
+      -275107
+    ],
+    "rounded_sum": -1,
+    "score": [
+      {
+        "denominator": "376213",
+        "numerator": "5009"
+      },
+      {
+        "denominator": "376213",
+        "numerator": "4719"
+      },
+      {
+        "denominator": "376213",
+        "numerator": "-3559"
+      },
+      {
+        "denominator": "376213",
+        "numerator": "-6169"
+      }
+    ]
+  },
+  "full_original_result": {
+    "archive_member": "prior_score_eligibility_r0/RESULT_R0.json",
+    "bytes": 334422,
+    "sha256": "bf45bf8bbde8f9d82e46bca9edb433ceeefde9814b8fdb7335ccaddbba62363d"
+  },
+  "independent_derivative_comparisons": 504,
+  "largest_absolute_rounded_sum": 1,
+  "largest_quantization_error": {
+    "denominator": "201612828082176",
+    "numerator": "5988449"
+  },
+  "model": {
+    "atoms": [
+      [
+        {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        {
+          "denominator": "16",
+          "numerator": "1"
+        }
+      ],
+      [
+        {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        {
+          "denominator": "8",
+          "numerator": "3"
+        }
+      ],
+      [
+        {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        {
+          "denominator": "16",
+          "numerator": "1"
+        }
+      ],
+      [
+        {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        {
+          "denominator": "8",
+          "numerator": "3"
+        }
+      ]
+    ],
+    "weights": [
+      {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    ]
+  },
+  "observed_next_label_cases": 126,
+  "owner_adoptions": 0,
+  "random_draws": 0,
+  "rejections": {
+    "model_drift": "one unchanged model required",
+    "same_cursor": "one adjacent observation required",
+    "zero_prior_logit": "finite softmax logits require a positive prior"
+  },
+  "schema": "hepta.prior-score-eligibility.exact-reference.r0",
+  "scientific_samples": 0,
+  "scope": "Finite prior-logit NLL identity and quantization reference; not native execution or a learned system.",
+  "source_sha256": {
+    "analytic_prior_score.py": "5484dfaf38f02fbe8b71e1c98d9fa3b4211ce3d1d7434f9eca10669e9f498c3d",
+    "verify_prior_score.py": "c4ef534968317238f12b2658c92d88652b55fb863774ea7a1f9d8683026e6563"
+  },
+  "status": "passed",
+  "summary_check_count": 10,
+  "trained_weight_updates": 0,
+  "unique_histories": 63,
+  "wall_seconds_before_result": 0.5828769369982183
+}
