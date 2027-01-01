@@ -1,0 +1,600 @@
+{
+  "schema": "pft.f32-owner-integration.map.v1",
+  "status": "STATIC_INTEGRATION_BLOCKERS_IDENTIFIED_NO_OWNER_IMPLEMENTATION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "production_commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+  "research_commit": "f6181e51d938506becbc9c2e0fcdabb8805c2b4e",
+  "scope": {
+    "fixed_field": "legacy_boolean12_shared_absolute_patch",
+    "supports_indexed12": false,
+    "supports_variable_n": false,
+    "hidden_words": 128,
+    "vocabulary_words": 50304,
+    "edited_rows": [
+      0,
+      2502,
+      4797
+    ],
+    "parent_head_bytes": 25755648,
+    "hidden_bytes": 512,
+    "raw_logits_bytes": 201216,
+    "patch_bytes": 1536,
+    "field_bytes": 7776,
+    "gate_pack_bytes": 12384,
+    "logical_retained_payload_bytes": 51532992,
+    "logical_bytes_are_rss": false
+  },
+  "finding": {
+    "existing_real_components": true,
+    "reviewed_route_has_complete_f32_owner": false,
+    "proof_of_global_implementation_absence": false,
+    "main_research_package_must_fix_found": false,
+    "synthetic_owner_is_production": false,
+    "new_impl_emitted": false,
+    "reason_no_impl": "The reviewed concrete routes do not implement the F32 body/full-head data plane or one durable generation/fence owner spanning its raw-output retention. Writing a trait-forwarding shell would leave those same obligations unimplemented."
+  },
+  "mapping": [
+    {
+      "obligation": "authenticated_payload_load",
+      "available_api": "ArtifactCasOwnerV1::load_candidate",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "artifacts/production_cas.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/production_cas.rs",
+          "blob": "3edb13c845f0b466ac40cf657deff8472ed362cf",
+          "lines": [
+            [
+              162,
+              216
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Verified Vec<u8> plus ArtifactLoadReceiptV1",
+      "does_not_establish": [
+        "model_activation",
+        "active_head_compare_swap",
+        "native_kernel_call",
+        "F32_execution_lease"
+      ]
+    },
+    {
+      "obligation": "durable_artifact_publication",
+      "available_api": "LearningArtifactOwnerService / LearningArtifactOwnerHost",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "artifacts/owner_service.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "blob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef",
+          "lines": [
+            [
+              103,
+              226
+            ],
+            [
+              305,
+              590
+            ]
+          ]
+        },
+        {
+          "source_id": "artifacts/owner_host.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "blob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba",
+          "lines": [
+            [
+              376,
+              533
+            ],
+            [
+              581,
+              850
+            ],
+            [
+              985,
+              1022
+            ],
+            [
+              1415,
+              1436
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Original publication checkpoint; payload/registry/witness durability; acknowledged receipt or original-operation recovery",
+      "does_not_establish": [
+        "resident_model_weight_owner",
+        "inference_process_terminal",
+        "parent_tensor_restoration"
+      ]
+    },
+    {
+      "obligation": "field_composition_generation",
+      "available_api": "CellParameterBundleOwnerV1::publish / rollback successor",
+      "real_io": false,
+      "evidence": [
+        {
+          "source_id": "artifacts/cell_parameter_bundle_owner.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+          "blob": "3d1386a8eeacd7580a955bf365c3e01b5df90792",
+          "lines": [
+            [
+              19,
+              357
+            ]
+          ]
+        },
+        {
+          "source_id": "artifacts/cell_parameter_bundle.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+          "blob": "4a2363d5f3e28ae59952dddb9c7d9d07e11ec8d1",
+          "lines": [
+            [
+              1,
+              480
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "In-memory exact expected-head CAS and immutable composition-reference lineage",
+      "does_not_establish": [
+        "disk_durability_without_external_owner",
+        "resident_head_installation",
+        "authority",
+        "full_vocabulary_native"
+      ]
+    },
+    {
+      "obligation": "state_admission_before_dispatch",
+      "available_api": "CellOwnerJournalV1 / CellStateOwnerV1",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "prod/cell_journal.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "blob": "136e316ed1a5053c1e624da5b0427284a7da7d4f",
+          "lines": [
+            [
+              275,
+              313
+            ],
+            [
+              447,
+              575
+            ]
+          ]
+        },
+        {
+          "source_id": "prod/cell_types.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+          "blob": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471",
+          "lines": [
+            [
+              287,
+              347
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Durable original Q24 Cell request; state/witness commit; original readback",
+      "does_not_establish": [
+        "new_F32_request_schema",
+        "full_head_raw_artifact",
+        "native_body_binding",
+        "F32_lease"
+      ]
+    },
+    {
+      "obligation": "normal_worker_final_use_and_dispatch_intent",
+      "available_api": "run_authorized_feature_v2 / NeuronMicrobatchWorkerV1",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "worker/neuron_feature_control_v2.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+          "blob": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+          "lines": [
+            [
+              77,
+              177
+            ],
+            [
+              217,
+              275
+            ]
+          ]
+        },
+        {
+          "source_id": "worker/neuron_microbatch.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+          "blob": "e974530a68185bbf689bb3ca3b861a487254c27f",
+          "lines": [
+            [
+              424,
+              575
+            ]
+          ]
+        },
+        {
+          "source_id": "worker/final_use_feature_grant_v2.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/final_use_feature_grant_v2.rs",
+          "blob": "d3ccd7ac0948c3fdac464ba7a817f3df2df5a55f",
+          "lines": [
+            [
+              1,
+              191
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Existing profile's ordinary Assigned/reservation/worker-generation checks, independent effect fence, actual dispatch-intent WAL",
+      "does_not_establish": [
+        "authorization_for_different_F32_digest_domain",
+        "50304_output_width",
+        "complete_failed_F32_observation_retention"
+      ]
+    },
+    {
+      "obligation": "current_generation_through_finish",
+      "available_api": "ArtifactOwnerCurrentReaderV1::current_registry_view and LearningArtifactOwnerService::revalidate_current_registry_view",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "artifacts/owner_current_reader.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+          "blob": "66fa621fc44c6797f2aaf3a958fdbecb578fbbbd",
+          "lines": [
+            [
+              114,
+              132
+            ]
+          ]
+        },
+        {
+          "source_id": "artifacts/owner_service.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "blob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef",
+          "lines": [
+            [
+              194,
+              225
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Authentic current point-in-time view",
+      "does_not_establish": [
+        "publication_lock_for_entire_inference",
+        "distributed_effect_lock",
+        "resident_model_generation_lease"
+      ]
+    },
+    {
+      "obligation": "body_128_raw_F32",
+      "available_api": "SharedEncoderDriver / NeuronFeatureBackendV2",
+      "real_io": null,
+      "evidence": [
+        {
+          "source_id": "prod/shared_encoder.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+          "blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+          "lines": [
+            [
+              1,
+              361
+            ]
+          ]
+        },
+        {
+          "source_id": "worker/neuron_feature_control_v2.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+          "blob": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+          "lines": [
+            [
+              32,
+              46
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Existing Q24 encoder/source contracts or generic callbacks",
+      "does_not_establish": [
+        "concrete_fixed_Transformer_encoder",
+        "128_F32_raw_hidden",
+        "native_kernel_manifest"
+      ]
+    },
+    {
+      "obligation": "native_full_head_50304_by_128",
+      "available_api": null,
+      "real_io": false,
+      "evidence": [
+        {
+          "source_id": "prod/cell_head.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+          "blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+          "lines": [
+            [
+              1,
+              362
+            ]
+          ]
+        },
+        {
+          "source_id": "prod/task_head_native.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+          "blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+          "lines": [
+            [
+              261,
+              337
+            ]
+          ]
+        },
+        {
+          "source_id": "worker/model_worker.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+          "blob": "7404e20f3871aee3540f78aa822352a93d28b121",
+          "lines": [
+            [
+              965,
+              977
+            ]
+          ]
+        },
+        {
+          "source_id": "worker/sequence_reader_provider_v1.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/sequence_reader_provider_v1.rs",
+          "blob": "a9e2eea9894ddc5b2218e4ac9d106c8aed5cc026",
+          "lines": [
+            [
+              170,
+              181
+            ],
+            [
+              249,
+              299
+            ]
+          ]
+        },
+        {
+          "source_id": "worker/native_app_server.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+          "blob": "b20b9671d4fd60196ab17e86aa945ddf558658c7",
+          "lines": [
+            [
+              1,
+              140
+            ],
+            [
+              850,
+              985
+            ]
+          ]
+        }
+      ],
+      "reusable_output": null,
+      "does_not_establish": [
+        "complete_F32_full_head_implementation_in_reviewed_paths"
+      ]
+    },
+    {
+      "obligation": "full_raw_finish_and_original_readback",
+      "available_api": "DurableInferenceControl neuron-feature journal",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "infer/neuron_feature_journal.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+          "blob": "bcb764cdb9f11c27fc81d9cc573af25e17850294",
+          "lines": [
+            [
+              19,
+              92
+            ]
+          ]
+        },
+        {
+          "source_id": "infer/neuron_feature_journal_codec.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_codec.rs",
+          "blob": "b392ec531b4744a5eecd9c96962e52d547edf6b3",
+          "lines": [
+            [
+              1,
+              187
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Original typed-Q24 request and receipt",
+      "does_not_establish": [
+        "F32_raw_shape",
+        "201216_byte_logits_within_65536_byte_event",
+        "retained_invalid_returned_raw"
+      ]
+    },
+    {
+      "obligation": "owned_physical_terminal_and_restore",
+      "available_api": "ModelDriver / InferenceWorker",
+      "real_io": null,
+      "evidence": [
+        {
+          "source_id": "worker/model_worker.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+          "blob": "7404e20f3871aee3540f78aa822352a93d28b121",
+          "lines": [
+            [
+              151,
+              192
+            ],
+            [
+              230,
+              459
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Driver lifecycle budget checks; explicit indeterminate/poison semantics",
+      "does_not_establish": [
+        "OS_process_identity_from_opaque_handle",
+        "wait4_from_callback_return",
+        "live_model_76_field_restore_from_unload",
+        "new_F32_backend_terminal"
+      ]
+    },
+    {
+      "obligation": "real_remote_provider_work",
+      "available_api": "AppServerModelDriver / RemoteAppServerClient",
+      "real_io": true,
+      "evidence": [
+        {
+          "source_id": "worker/native_app_server.rs",
+          "commit": "92d7285263766dce888f7d18ec46f4e5f1960fa1",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+          "blob": "b20b9671d4fd60196ab17e86aa945ddf558658c7",
+          "lines": [
+            [
+              1,
+              140
+            ],
+            [
+              197,
+              278
+            ],
+            [
+              850,
+              985
+            ]
+          ]
+        }
+      ],
+      "reusable_output": "Authorized provider turn text and usage; original-turn unknown handling",
+      "does_not_establish": [
+        "resident_local_weight_access",
+        "full_raw_logits",
+        "current_hidden",
+        "F32_head_lease"
+      ]
+    }
+  ],
+  "hard_boundaries": [
+    {
+      "id": "TYPED_OUTPUT",
+      "existing": "Q24 expected_output_width <= 512",
+      "required": "50304 raw F32 words",
+      "adapter_by_reinterpretation_allowed": false
+    },
+    {
+      "id": "JOURNAL_SIZE",
+      "existing_event_bytes": 65536,
+      "required_logits_bytes_before_metadata": 201216,
+      "truncate_or_digest_only_allowed": false
+    },
+    {
+      "id": "TASK_HEAD",
+      "existing_max_parameters": 262144,
+      "required_full_head_parameters": 6438912,
+      "existing_profile": "f32-io-f64-accum-gelu-erf-v1",
+      "arithmetic_equivalence_established": false
+    },
+    {
+      "id": "GENERATION_LOCK",
+      "current_view_is_point_in_time": true,
+      "current_view_is_inference_lease": false
+    },
+    {
+      "id": "LIFECYCLE",
+      "unload_implies_tensor_restore": false,
+      "bundle_rollback_implies_tensor_restore": false,
+      "callback_return_implies_owned_process_terminal": false
+    }
+  ],
+  "minimum_next_work": [
+    {
+      "step": 1,
+      "kind": "new_versioned_F32_owner_schema",
+      "requirement": "Original intent before effects; independently admitted profile; bounded raw sidecars; preserved partial/invalid returns; same-identity readback",
+      "old_profile_caps_unchanged": true
+    },
+    {
+      "step": 2,
+      "kind": "authenticated_payload_bridge",
+      "requirement": "Use real ArtifactCasOwnerV1 load receipts/current registry and from_payloads; distinguish byte-valid field from execution authority"
+    },
+    {
+      "step": 3,
+      "kind": "concrete_F32_execution_backend",
+      "requirement": "Actual fixed-body hidden, boolean12 gate and original full-head native kernel under one resident model owner; pinned shape/arithmetic/software"
+    },
+    {
+      "step": 4,
+      "kind": "real_generation_and_terminal_lease",
+      "requirement": "Held across body/gate/full_head/finish, exact original request, no repeat after late/unknown, explicit actual terminal and restoration/invariance facts"
+    },
+    {
+      "step": 5,
+      "kind": "future_finite_integration_acceptance",
+      "requirement": "Only new owner/backend boundaries; all raw/terminal/cost evidence; no inherited synthetic/model qualification",
+      "executed": false
+    }
+  ],
+  "retention_semantics": {
+    "attempted_returned_validated_distinct": true,
+    "unknown_cost_is_null_not_zero": true,
+    "stage_cost_is_whole_job_cost": false,
+    "unknown_redispatch_allowed": false,
+    "publication_rollback_is_new_generation": true,
+    "per_call_restore_is_separate": true,
+    "immutable_parent_and_candidate_source": true
+  },
+  "activity": {
+    "metadata_hash_and_JSON": true,
+    "source_execution": 0,
+    "imports": 0,
+    "builds": 0,
+    "tests": 0,
+    "model_forwards": 0,
+    "native_calls": 0,
+    "H_calls": 0,
+    "cloud_jobs": 0,
+    "production_changes": 0,
+    "commits_created": 0,
+    "refs_updated": 0,
+    "scope": "Only this integration audit; historical tasks retain their own records."
+  },
+  "privacy": {
+    "public_source_only": true,
+    "private_inputs_copied": false,
+    "credentials_copied": false,
+    "host_sessions_copied": false
+  },
+  "storage": {
+    "target": "unreferenced public Git tree in the existing project",
+    "library_duplicate": false,
+    "reason": "Existing Git project retention exception"
+  }
+}

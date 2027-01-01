@@ -1,0 +1,70 @@
+{
+  "schema": "pft.f32-ci.saved-review-partial-record.v1",
+  "status": "PARTIAL_RECORD",
+  "metadata_review_attempt": 1,
+  "original_reviewer_status": "completed_passed",
+  "original_full_result_json_persisted": false,
+  "original_full_result_bytes_observed": 81619,
+  "reason": "functions runtime replaced after the single reviewer returned and after original-file hashes were checked; the 81,619-byte full result existed only in volatile store and is lost. This file transcribes previously visible tool outputs; it is not a reconstructed replacement for the lost result.",
+  "prepared_tree": "2416e83b3232a458c37ffcb57514eae8b877ca31",
+  "source_blob": "0a7f55e73be29040a8187948bca1bc4678e2c89d",
+  "source_sha256": "9e9cbac08dc3a91f56f8d31488a768407efe6b1138a6109cbbd5e8f314879a6f",
+  "visible_result_summary": {
+    "status": "completed_passed",
+    "checks": 929,
+    "passed": 929,
+    "failed": 0,
+    "error": null,
+    "failed_checks": [],
+    "elapsed_ms": 2974,
+    "result_bytes": 81619,
+    "costs": 6667450
+  },
+  "visible_execution_record": {
+    "entered": true,
+    "invocations": 1,
+    "compiled": true,
+    "status": "completed_passed",
+    "host_javascript_elapsed_ms": 2974,
+    "os_cpu_seconds": null,
+    "os_peak_rss": null,
+    "new_processes": 0,
+    "original_code_invocations": 0
+  },
+  "visible_originals_after_hash_summary": {
+    "files": 28,
+    "all_unchanged": true,
+    "exit_code": 0
+  },
+  "visible_selected_findings": {
+    "input_text_bytes": 1599921,
+    "source_counts": {
+      "candidate": 4,
+      "ci": 9,
+      "production": 226,
+      "staged": 228
+    },
+    "total_reaped_child_cpu_microseconds": 6667450,
+    "parent_cpu_microseconds_to_cutoff": 531498,
+    "known_cpu_microseconds_child_plus_parent_cutoff": 7198948,
+    "sum_sequential_stage_wall_seconds": 18.91990058200001,
+    "outer_wall_seconds_to_cutoff": 19.692961631000003,
+    "max_individual_child_rss_kib": 221796,
+    "parent_maxrss_kib_to_cutoff": 58776,
+    "log_bytes": 24193,
+    "artifact_members": 27,
+    "artifact_uncompressed_bytes": 1374271,
+    "archive_bytes": 1378043,
+    "compressed_cached_crate_bytes": 1452854,
+    "cargo_home_logical_bytes": 10265709,
+    "compiler_artifact_records": 21,
+    "sha2_asm_compiled": true,
+    "hia_native_compiled": false,
+    "test_binary_bytes": 10504368,
+    "test_binary_sha256": "39e8a2e88d55ac99a5c09a519eba744d953a9364d3f504db5880811ad95176ca",
+    "test_binary_body_retained": false,
+    "crate_bodies_retained": false
+  },
+  "scope": "Original CI author; one original metadata reviewer call, no Rust/Cargo/test/CI/model/HIA rerun.",
+  "subsequent_recovery_authorized_but_not_yet_run": true
+}

@@ -1,0 +1,197 @@
+[
+  {
+    "name": "PFT_Native88_Run_53119762639.zip",
+    "bytes": 2152,
+    "sha256": "bd74fb3c4233ac613038d5142c92b6c473896251d8530fea086ce23faf8cc5af",
+    "members": [
+      {
+        "name": "RUN_RECEIPT.json",
+        "bytes": 2006,
+        "sha256": "9a87ad43e2bb9dc0d23312cadfad049aa1bc96ad59cb5a3976d3adcd239182d7",
+        "parsed": {
+          "actions_context": {
+            "event": "push",
+            "head_sha": "a493f7a5fe8c8768dc22f423a425dfc6823bbbd1",
+            "ref": "refs/heads/research/pft-joint-transport-20261229-9712",
+            "repository": "TrillionniumFoundation/hepta-private-ci",
+            "run_attempt": 1,
+            "run_id": "53119762639"
+          },
+          "artifact_inventory": {},
+          "artifact_total_before_final_receipt": 0,
+          "automatic_retry": false,
+          "completed": false,
+          "disk_before": {
+            "available_bytes": 91071352832,
+            "minimum_bytes": 6442450944,
+            "space_reserved": false
+          },
+          "environment_package_model_imports_by_owner": 0,
+          "errors": [
+            {
+              "errno": 40,
+              "stage": "actions_run",
+              "type": "OSError"
+            }
+          ],
+          "inventory_complete": true,
+          "io": {
+            "read_open_attempted": 1
+          },
+          "normal_hepta_compute_request": false,
+          "old_cloud_request_replayed": false,
+          "owner_cost_before_final_receipt": {
+            "cpu_system_seconds": 0.008924999999999999,
+            "cpu_user_seconds": 0.044625,
+            "includes_setup_python_action": false,
+            "peak_rss_kib": 20652,
+            "wall_seconds": 0.00226012000000253
+          },
+          "owner_limits": {
+            "AS_bytes": 8589934592,
+            "AS_is_not_RSS": true,
+            "FSIZE_bytes": 1073741824,
+            "affinity": [
+              0
+            ],
+            "cpu_seconds": [
+              1200,
+              1260
+            ],
+            "nice": 15,
+            "one_affinity_cpu_is_not_a_cgroup_quota": true
+          },
+          "ownership": {
+            "pidfd_required": true,
+            "preexisting_children": 0,
+            "subreaper": true
+          },
+          "phases": [],
+          "provider": "github_actions",
+          "provider_cost_or_monetary_cost": null,
+          "provisioning_outside_scientific_600_seconds": true,
+          "receipt_cutoff": "Before final encode/write/fsync/stdout; Actions step duration is wider.",
+          "retention_scope": "All listed artifacts are uploaded by the following always() step, subject to its actual terminal. Verified supply objects and installed environment stay on the disposable runner; their full hashes and original URLs are retained, not duplicate large blobs. Failed .part download bytes receive a separate bounded environment-partials artifact. Unavailable artifact upload is retention incomplete.",
+          "schema": "pft.rankone.actions-native88.owner.v1",
+          "scientific_completed": false,
+          "scientific_gates_passed": false,
+          "setup_python_cpu_rss_download_attempts": null,
+          "source_unchanged": false,
+          "status": "failed",
+          "terminal_unknown": false
+        }
+      }
+    ]
+  },
+  {
+    "name": "PFT_Native88_Delivery_53119762639.zip",
+    "bytes": 2850,
+    "sha256": "c86d20ef0921489c329bc1fb10489853f8cf79ea09bb44ba439d161dd96313e2",
+    "members": [
+      {
+        "name": "DELIVERY_SEAL.json",
+        "bytes": 550,
+        "sha256": "ed44c22031272bd8c97f611dd9ebea445094a062d9da99b08f179e8d47d5a2b5",
+        "parsed": {
+          "artifact_bytes": 2006,
+          "artifact_ready": true,
+          "cost_before_output": {
+            "peak_rss_kib": 15280,
+            "system_seconds": 0.005765999999999999,
+            "user_seconds": 0.015375999999999999,
+            "wall_seconds": 0.0005731789999998682
+          },
+          "errors": [],
+          "members": [
+            {
+              "bytes": 2006,
+              "path": "RUN_RECEIPT.json",
+              "sha256": "9a87ad43e2bb9dc0d23312cadfad049aa1bc96ad59cb5a3976d3adcd239182d7"
+            }
+          ],
+          "partial_downloads": [],
+          "schema": "pft.rankone.actions-delivery.v1",
+          "science_calls": 0,
+          "scope": "Metadata/opaque byte hashes after owner exit; no array/model execution. Actual upload terminal is still required."
+        }
+      },
+      {
+        "name": "artifacts/RUN_RECEIPT.json",
+        "bytes": 2006,
+        "sha256": "9a87ad43e2bb9dc0d23312cadfad049aa1bc96ad59cb5a3976d3adcd239182d7",
+        "parsed": {
+          "actions_context": {
+            "event": "push",
+            "head_sha": "a493f7a5fe8c8768dc22f423a425dfc6823bbbd1",
+            "ref": "refs/heads/research/pft-joint-transport-20261229-9712",
+            "repository": "TrillionniumFoundation/hepta-private-ci",
+            "run_attempt": 1,
+            "run_id": "53119762639"
+          },
+          "artifact_inventory": {},
+          "artifact_total_before_final_receipt": 0,
+          "automatic_retry": false,
+          "completed": false,
+          "disk_before": {
+            "available_bytes": 91071352832,
+            "minimum_bytes": 6442450944,
+            "space_reserved": false
+          },
+          "environment_package_model_imports_by_owner": 0,
+          "errors": [
+            {
+              "errno": 40,
+              "stage": "actions_run",
+              "type": "OSError"
+            }
+          ],
+          "inventory_complete": true,
+          "io": {
+            "read_open_attempted": 1
+          },
+          "normal_hepta_compute_request": false,
+          "old_cloud_request_replayed": false,
+          "owner_cost_before_final_receipt": {
+            "cpu_system_seconds": 0.008924999999999999,
+            "cpu_user_seconds": 0.044625,
+            "includes_setup_python_action": false,
+            "peak_rss_kib": 20652,
+            "wall_seconds": 0.00226012000000253
+          },
+          "owner_limits": {
+            "AS_bytes": 8589934592,
+            "AS_is_not_RSS": true,
+            "FSIZE_bytes": 1073741824,
+            "affinity": [
+              0
+            ],
+            "cpu_seconds": [
+              1200,
+              1260
+            ],
+            "nice": 15,
+            "one_affinity_cpu_is_not_a_cgroup_quota": true
+          },
+          "ownership": {
+            "pidfd_required": true,
+            "preexisting_children": 0,
+            "subreaper": true
+          },
+          "phases": [],
+          "provider": "github_actions",
+          "provider_cost_or_monetary_cost": null,
+          "provisioning_outside_scientific_600_seconds": true,
+          "receipt_cutoff": "Before final encode/write/fsync/stdout; Actions step duration is wider.",
+          "retention_scope": "All listed artifacts are uploaded by the following always() step, subject to its actual terminal. Verified supply objects and installed environment stay on the disposable runner; their full hashes and original URLs are retained, not duplicate large blobs. Failed .part download bytes receive a separate bounded environment-partials artifact. Unavailable artifact upload is retention incomplete.",
+          "schema": "pft.rankone.actions-native88.owner.v1",
+          "scientific_completed": false,
+          "scientific_gates_passed": false,
+          "setup_python_cpu_rss_download_attempts": null,
+          "source_unchanged": false,
+          "status": "failed",
+          "terminal_unknown": false
+        }
+      }
+    ]
+  }
+]

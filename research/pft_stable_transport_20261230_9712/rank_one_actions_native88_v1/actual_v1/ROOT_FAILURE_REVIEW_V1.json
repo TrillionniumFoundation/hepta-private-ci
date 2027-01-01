@@ -1,0 +1,47 @@
+{
+  "schema": "pft.native88.root-pre-science-failure.v1",
+  "run_id": 53119762639,
+  "job_id": 164492149232,
+  "source_commit": "a493f7a5fe8c8768dc22f423a425dfc6823bbbd1",
+  "state": "FAILED_BEFORE_FIRST_PHASE",
+  "original_error": [
+    {
+      "errno": 40,
+      "stage": "actions_run",
+      "type": "OSError"
+    }
+  ],
+  "scientific_phases": 0,
+  "scientific_model_calls": 0,
+  "owned_direct_child_phases": 0,
+  "retained_receipt": {
+    "bytes": 2006,
+    "sha256": "9a87ad43e2bb9dc0d23312cadfad049aa1bc96ad59cb5a3976d3adcd239182d7",
+    "git_blob": "b4b9a34049167c5538d2a60e221a94ac2a232dea"
+  },
+  "original_zip": {
+    "bytes": 2152,
+    "sha256": "bd74fb3c4233ac613038d5142c92b6c473896251d8530fea086ce23faf8cc5af",
+    "git_blob": "5e392c82ff007027ebdcaef14eceb3e3b74ae833"
+  },
+  "delivery_zip": {
+    "bytes": 2850,
+    "sha256": "c86d20ef0921489c329bc1fb10489853f8cf79ea09bb44ba439d161dd96313e2",
+    "git_blob": "54360aef858b7f9e066a53db5622df0423b02c0c"
+  },
+  "owner_source_blob": "2cbd1bb7891a04d888c12d1d021199cbe5ed8259",
+  "source_localization": "The first counted read is /etc/os-release at line 557; sys.executable is resolved later at line 593. ELOOP is observed; the runner link target/lstat was not retained.",
+  "cost_prefix": {
+    "cpu_system_seconds": 0.008924999999999999,
+    "cpu_user_seconds": 0.044625,
+    "includes_setup_python_action": false,
+    "peak_rss_kib": 20652,
+    "wall_seconds": 0.00226012000000253
+  },
+  "whole_workflow_cost": null,
+  "source_unchanged_flag": false,
+  "source_flag_meaning": "Source verification was not reached; false does not establish source mutation.",
+  "automatic_retry": false,
+  "original_job_rerun": false,
+  "old_H_or_cloud_unknown_reinterpreted": false
+}

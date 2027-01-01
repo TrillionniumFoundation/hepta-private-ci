@@ -1,0 +1,28 @@
+{
+  "schema": "pft.f32-ci.saved-review-protocol.v1",
+  "state": "prepared_before_single_record_review",
+  "purpose": "Original CI author's independent saved-record consistency review, not a new scientific qualification or an independent implementation audit.",
+  "reviewer_entry": "reviewSavedF32CIRecordsV1(texts, manifest)",
+  "execution_environment": "functions V8 JavaScript; no original source import/eval, no subprocess, filesystem writes, network calls, Rust, Cargo, CI, model or original tests inside reviewer",
+  "planned_calls": 1,
+  "inputs": 46,
+  "input_bytes": 1599921,
+  "maximum_input_files": 64,
+  "maximum_input_bytes": 4194304,
+  "maximum_single_input_bytes": 524288,
+  "maximum_check_records": 4096,
+  "maximum_check_id_chars": 128,
+  "maximum_lock_package_records": 3000,
+  "maximum_compiler_events": 100,
+  "retention": "Store complete result including failed checks or ordinary exception before reporting; do not silently rerun. Hash original ZIP plus all 27 local artifact members before and after this review using read-only sha256sum.",
+  "evidence_scope": [
+    "4 candidate, 9 CI, 226 production, 228 staging identities are compared as saved records; four candidate and nine CI source texts are also present and hashed.",
+    "Seven owned stage receipts, seven sequential snapshots, fourteen complete stdout/stderr logs, dependency lock metadata, and run API are bound.",
+    "Root's exact 35-byte removal of an unnecessary future import is separately admitted; candidate Rust bytes unchanged.",
+    "No direct job or artifact API observation is claimed: those connector routes were unsupported; original Root download receipt is retained.",
+    "ELF, crate bodies and production source bodies are not in the collected artifact; corresponding hashes are run-reported identities. Published source text is separate evidence."
+  ],
+  "cost_scope": "Reviewer records are metadata computation only. Its Date.now elapsed time is host-observed JavaScript wall time, not an OS wait4 CPU/RSS measurement. Original stage CPU values are summed from integer microseconds; parent time is only its published serialization cutoff. Checkout/upload/network wire costs remain null. Stage wall totals are inside the outer wall and not added twice.",
+  "author_disclosure": "Reviewer is original F32 CI author.",
+  "ref_changes": 0
+}
