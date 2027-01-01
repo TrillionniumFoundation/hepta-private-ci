@@ -748,3 +748,6 @@ async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
     task.abort();
     let _ = task.await;
 }
+
+#[path = "https_consumer_settlement_failure_tests.rs"]
+mod settlement_failures;

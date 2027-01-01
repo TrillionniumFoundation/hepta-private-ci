@@ -320,11 +320,15 @@ impl BaoClient {
                 ))
             }
             Err(error) if ambiguous_after_dispatch(error) => {
-                let time = authbus
-                    .observe_trusted_time_attestation(&evidence.trusted_time()?)
-                    .await;
+                let time = match evidence.trusted_time() {
+                    Ok(observed) => authbus
+                        .observe_trusted_time_attestation(&observed)
+                        .await
+                        .ok(),
+                    Err(_) => None,
+                };
                 match time {
-                    Ok(time) => {
+                    Some(time) => {
                         let _ = authbus
                             .mark_indeterminate(
                                 &dispatched.reservation_id,
@@ -333,9 +337,10 @@ impl BaoClient {
                             )
                             .await;
                     }
-                    Err(_) => {
-                        // The durable DispatchAttempted row remains conservative;
-                        // restart reconciliation promotes it to Indeterminate.
+                    None => {
+                        // A missing or rejected time sample cannot erase the
+                        // original provider uncertainty. The durable dispatch
+                        // remains held; restart promotes it to Indeterminate.
                     }
                 }
                 Err(BaoAuthBusError::Indeterminate {
@@ -515,8 +520,18 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
     terminal_evidence_digest: Digest32,
     receipt: Option<BaoSecretReceipt>,
 ) -> Result<Option<BaoSecretReceipt>, BaoAuthBusError> {
+    let observed = match evidence.trusted_time() {
+        Ok(observed) => observed,
+        Err(error) => {
+            return Err(BaoAuthBusError::SettlementPending {
+                reservation_id: reservation.reservation_id.clone(),
+                receipt,
+                control_error: error.to_string(),
+            });
+        }
+    };
     let time = match authbus
-        .observe_trusted_time_attestation(&evidence.trusted_time()?)
+        .observe_trusted_time_attestation(&observed)
         .await
     {
         Ok(time) => time,
@@ -528,13 +543,22 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
             });
         }
     };
-    let signed = evidence.settlement_evidence(
+    let signed = match evidence.settlement_evidence(
         reservation,
         status,
         observed_cost,
         terminal_evidence_digest,
         time.wall_time_ms(),
-    )?;
+    ) {
+        Ok(signed) => signed,
+        Err(error) => {
+            return Err(BaoAuthBusError::SettlementPending {
+                reservation_id: reservation.reservation_id.clone(),
+                receipt,
+                control_error: error.to_string(),
+            });
+        }
+    };
     let issuer = match authbus
         .settlement_issuer(&signed.claims.issuer_id, signed.claims.key_epoch)
         .await
