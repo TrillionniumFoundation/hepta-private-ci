@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.current84.gate-r0.public-result.v1",
+  "status": "rejected_before_test_execution",
+  "upstream_commit": "940591e536be9246361b7aa846f15993f1ac767b",
+  "upstream_codex_tree": "c3a598f7b0b10a6e64ee03b4def32a1d52c5541c",
+  "candidate_sources": 84,
+  "qualification_source_capsule_sha256": "4d79e2e07e2f5f1403c6193c1010204b7865d901661f46058bbe97d505e638cc",
+  "post_clippy_84_source_sha256": "8e513ae9a49cf2b44da4a4c3fdc19c0d96afe9c7d618dcaab87b557a726f6684",
+  "platform": "aarch64-apple-darwin",
+  "outer_exit_code": 1,
+  "elapsed_seconds_before_terminal_publication": 993.3562976659741,
+  "binaries": [
+    {
+      "name": "codex",
+      "bytes": 551346072,
+      "sha256": "f7022298c23d27a42f7418d309f40f1116a9a0e2420392b77938bd75c7354387"
+    },
+    {
+      "name": "hepta-infer-worker",
+      "bytes": 502520320,
+      "sha256": "b9fad1f5912e31cb7b03921dec189366f7a96eff730b06b9ad6eccb2f6d3d8b2"
+    }
+  ],
+  "completed_commands": [
+    {
+      "label": "format_check_before",
+      "exit_code": 0,
+      "elapsed_seconds": 1.4833910840097815,
+      "output_complete": true
+    },
+    {
+      "label": "build_codex",
+      "exit_code": 0,
+      "elapsed_seconds": 421.1364207910374,
+      "output_complete": true
+    },
+    {
+      "label": "build_worker",
+      "exit_code": 0,
+      "elapsed_seconds": 228.6148215830326,
+      "output_complete": true
+    },
+    {
+      "label": "cargo_metadata",
+      "exit_code": 0,
+      "elapsed_seconds": 0.10463854088447988,
+      "output_complete": true
+    },
+    {
+      "label": "list_lib",
+      "exit_code": 0,
+      "elapsed_seconds": 248.09744108305313,
+      "output_complete": true
+    },
+    {
+      "label": "list_integration",
+      "exit_code": 0,
+      "elapsed_seconds": 61.78060937486589,
+      "output_complete": true
+    }
+  ],
+  "listed_nonignored_library_cases": 1323,
+  "listed_ignored_library_cases": 2,
+  "required_library_cases": 73,
+  "listed_integration_targets": 3,
+  "listed_integration_cases": 7,
+  "integration_case_identities": [
+    {
+      "binary_id": "codex-hepta-agentd::native_retrieval_physical_continuation",
+      "name": "original_retrieval_ack_reaches_one_real_turn_and_cold_history_cannot_send_again"
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends"
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "name": "host::retirement_tests::retirement_probe_rejects_a_live_prompt_runtime_owner"
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+      "name": "host::retirement_tests::retirement_probe_requires_daemon_release_and_both_existing_lock_files"
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission"
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "name": "host::retirement_tests::retirement_probe_rejects_a_live_prompt_runtime_owner"
+    },
+    {
+      "binary_id": "codex-hepta-agentd::native_terminal_capture_durable_history",
+      "name": "host::retirement_tests::retirement_probe_requires_daemon_release_and_both_existing_lock_files"
+    }
+  ],
+  "test_execution_calls": 0,
+  "executed_testcases": 0,
+  "failure": {
+    "kind": "ValueError",
+    "stage": "integration_inventory_guard",
+    "expected_by_incorrect_guard": 3,
+    "actual_complete_case_count": 7,
+    "cause": "The envelope confused three integration targets with three total cases; two existing retirement checks are included by each capture target."
+  },
+  "source_custody": {
+    "original_source_guard_complete": true,
+    "original_source_unchanged": true,
+    "failure_source_capture_complete": true,
+    "after_failure_diff_empty": true,
+    "original_records": 143,
+    "archive_members": 144,
+    "all_archived_member_bytes_rechecked_locally": true,
+    "failure_present": true,
+    "success_result_absent": true,
+    "archive_bytes": 5133292,
+    "archive_sha256": "d8c85285aebda79cbeb0f214b949169bf19d84068024478f82b5c179fc2319bd"
+  },
+  "success_claims_excluded": [
+    "Rust test pass",
+    "current-main qualification",
+    "full-workspace qualification",
+    "Linux qualification",
+    "ordinary selected-startup qualification",
+    "RSI closure"
+  ],
+  "next_revision": {
+    "source_changes": 0,
+    "test_filter_changes": 0,
+    "required_change": "Preserve all seven full binary/name identities from the original successful listing; reuse source-built products with complete source/artifact guards.",
+    "frozen": false,
+    "dispatches": 0
+  }
+}

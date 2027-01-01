@@ -58,11 +58,11 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 
 ### 3.4 真实执行链仍在推进
 
-原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较。R3原执行现已outer0，全部24阶段成功，Clippy约285.98秒、完整outer约312.34秒；143个原件成员保管完整。此阶段测试仍为0。[原结果](native_current84_fix_r3/RESULT_PUBLIC_R3.json)。固定最终84源后的完整五库、三个集成目标及codex/worker实际构建已在独立环境启动；门内将按真实listing核对73个必选lib用例和3个必选集成用例，不能把旧797总数当作新结果。
+原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较。R3原执行现已outer0，全部24阶段成功，Clippy约285.98秒、完整outer约312.34秒；143个原件成员保管完整。此阶段测试仍为0。[原结果](native_current84_fix_r3/RESULT_PUBLIC_R3.json)。固定84源的R0完整门现已完成codex与worker实际构建（约421.14/228.61秒）及五lib、三integration全部编译/list；完整清单有1323非ignored lib、2 ignored和7 integration，73必现lib均找到。外层错误地将3个target当作3个case，在实际测试前exit1，测试数0。[原失败](native_current84_gate_r0/CURRENT84_GATE_R0_REVIEW_ZH.md)完整保留。修订R1只改封套、复用同一源码/锁/flags及10个已核产物，但被原完整编译后实际target大小触发32GiB自设上限，8.21秒退出1，实际测试仍0。根端已据只读stat准入R2有限target容量45GiB：原逻辑42.24GiB、独立inode实际37.63GiB、磁盘余量约185.31GiB，保留80GiB余量底线；不重建、不删旧产物、不改测试范围。[R1原失败与容量依据](native_current84_gate_r0/CURRENT84_GATE_R1_RESULT.json)。
 
-生产Gaussian单入口已修复原自举parser空行问题，并在正式B0/B1/B2/B3固定点构建完成191模块与2个平台组件。新显式`libc-calloc-free-v1` profile检查七节ET_REL和calloc/free重定位，旧六节合同保持不变。首个真实两包Rust门运行530项、529通过、1失败，nextest另报跳过1项（此观察尚未核定名称）；新65次连续native用例和单独重放用例中的3次调用通过。失败来自拒绝夹具把NaN写在opaque pin的offset96，已改为首个p数值offset160；原失败保存。随后scoped fix改动helper摘要，源绑定正确拒绝旧链接收据，新正式绑定正重建。不能把此前构建或局部通过当成修订后完整资格。[固定旧版helper独立静审](gaussian_owned_allocator_r2/ROOT_STATIC_REVIEW_R0.json)另记：calloc失败会触发进程trap，生产owner故障隔离和本地成本回执仍需处理。[原构建与失败分层记录](gaussian_owned_allocator_r2/PUBLIC_ALLOCATOR_OBSERVATION_R0.json)。
+生产Gaussian单入口已修复原自举parser空行问题，并在正式B0/B1/B2/B3固定点构建完成191模块与2个平台组件。新显式`libc-calloc-free-v1` profile检查七节ET_REL和calloc/free重定位，旧六节合同保持不变。首个真实两包Rust门运行530项、529通过、1失败，nextest另报跳过1项，已核为依赖原E64私密整包及其SHA的`saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet`；新65次连续native用例和单独重放用例中的3次调用通过。失败来自拒绝夹具把NaN写在opaque pin的offset96，已改为首个p数值offset160；原失败保存。随后scoped fix改动helper摘要，源绑定正确拒绝旧链接收据；另一次测试文件auto-fix也触发源快照拒绝。R3正式重绑定现已outer0，仍为固定e6d下191模块/2组件，Gaussian机器码与归档字节未变。真实focused恢复仅1/1通过、4次静态拒绝且输出不变，全530未重跑。[分层结果与完整24源](gaussian_owned_allocator_r3/PUBLIC_ALLOCATOR_RECOVERY_R3.json)保留每次失败。当前main含Phase及新锁的三方组合已作父差审查，仍待自身资格；旧e6d通过不能转授该组合。[固定旧版helper独立静审](gaussian_owned_allocator_r2/ROOT_STATIC_REVIEW_R0.json)另记：calloc失败会触发进程trap，生产owner故障隔离和本地成本回执仍需处理。[原构建与失败分层记录](gaussian_owned_allocator_r2/PUBLIC_ALLOCATOR_OBSERVATION_R0.json)。
 
-普通启动的selected-ranker组合正在补真实适配：原ranker loader把compat manifest的support_digest当成dataset digest，原artifact owner却将它绑定完整V2 manifest digest。应由同一owner证明rich provenance到payload dataset的对应，并同时核实时withdrawal/current；不能改写旧registry或仅加载一个历史快照来消除此差异。新启动草案尚未作为生产通过项发布。
+普通启动的selected-ranker组合正在补真实适配：原ranker loader把compat manifest的support_digest当成dataset digest，原artifact owner却将它绑定完整V2 manifest digest。应由同一owner证明rich provenance到payload dataset的对应，并同时核实时withdrawal/current；不能改写旧registry或仅加载一个历史快照来消除此差异。新启动草案尚未作为生产通过项发布。进一步源码审查发现冷启动撤销前沿缺口：Artifact原install只更新内存，原open直接接受config中的withdrawal registry，旧descriptor冷重开可能再次绑定；旧Weak失效只能约束旧实例。原Ledger同writer revalidate可拒绝其自身已撤销源，但不能代替Artifact独立撤销前沿。正在补原owner冷反例、持久前沿方案和真实启动验证。
 
 ### 3.5 新恢复HCSN路线与主树Phase HIA增量
 
@@ -81,6 +81,12 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 [T64→T128参考](pred_horizon_reprojection_r0/THEORY_AND_MIGRATION_ZH.md)从原17,584B实际帧中的64位完整历史重新构造同一连续先验的整数计数多项式，保持cursor=64后继续。一次真实有界参考exit0，13项汇总检查通过，包含255短历史/21,844唯一隐路径、90个积分、252个固定参数比较、127对后继补全。原T64的六矩与精确值最大差约1.02184e-16；四个T66与两个T128状态逐项等于完整历史重放，全部数组保留。T129拒绝且T128不变。
 
 该数学路线已独立静审；时间约36.26秒核心、36.85秒外层。系数槽位O(t²)、总位数O(t³)，不是常数内存无限续用。q65对T128所列积分给出统一充分次数条件，但新规则、F64下溢与HIA迁移尚未资格化。没有清零旧cursor、重复seed或给临时参考分配新generation。
+
+### 3.8 学习门控与编辑后状态
+
+[门控参考](plasticity_gate_reference_r0/THEORY_AND_HIA_PLAN_ZH.md)实际10项汇总/120个精确条件律通过并独立静审。在p=1/4、q=2/5时，当前错误门把Brier平均梯度从+3/10变成−3/10；正概率加权恢复均值，但7/16的更新次数伴随更大方差，原步长会使风险变坏。减少更新次数不是净能耗或目标收益证明。最新Neuron、Nature、Neural Computation及ICML研究仅用于生成可检验机制，具体接线与原文范围见[研究增量](plasticity_gate_reference_r0/NEUROSCIENCE_UPDATE_20261231_ZH.md)。
+
+[纯先验迁移参考](prior_edit_state_reference_r0/THEORY_AND_HIA_MIGRATION_ZH.md)实际13项汇总、252完整joint迁移、248一步交换式通过；新状态逐项等于独立隐路径oracle和新模型重放，cursor不变。扩大支持、改动力学或零新证据必须另行重建或拒绝。它为Weight-Space编辑提供条件明确的状态迁移路线，未执行HIA或生产采用；有限节点精确性不自动扩展为任意连续先验和既有q33规则的资格。
 
 ## 4. 对框架的三项增量重构
 
