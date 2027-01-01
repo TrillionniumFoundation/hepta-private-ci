@@ -1,0 +1,176 @@
+--- V1R1/source/actions_once.py
++++ V1R2/source/actions_once.py
+@@ -1,6 +1,7 @@
+ """New Actions supply and two separately admitted indexed12 owner modes; no old science replay."""
+ import argparse
+ import ctypes
++import errno
+ import hashlib
+ import io
+ import json
+@@ -14,6 +15,7 @@
+ import subprocess
+ import sys
+ import time
++import traceback
+ import zipfile
+ 
+ SOURCE = Path(__file__).resolve().parent
+@@ -22,7 +24,7 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r2"
+ LOCK_SHA = "4eed8ab761f9b974b0bee2801a75a559b8d932912b73fc98b0f53d034dbebc3a"
+ LOCK_BYTES = 65707
+ INDEXED_FREEZE = {'bytes': 87967, 'sha256': 'ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f'}
+@@ -258,25 +260,111 @@
+             os.nice(15 - os.nice(0))
+     return apply
+ 
+-def disk_usage():
+-    total, count, pending = 0, 0, [OUT]
+-    while pending:
+-        folder = pending.pop()
+-        with os.scandir(folder) as entries:
+-            for e in entries:
+-                count += 1
+-                need(count <= 150000, "DISK_ENTRY_CAP")
+-                st = e.stat(follow_symlinks=False)
+-                if stat.S_ISDIR(st.st_mode):
+-                    pending.append(Path(e.path))
+-                elif stat.S_ISREG(st.st_mode):
+-                    total += st.st_size
+-                elif stat.S_ISLNK(st.st_mode):
+-                    need(Path(e.path).resolve(strict=False).is_relative_to(OUT), "DISK_SYMLINK_SCOPE")
+-                else:
+-                    need(False, "DISK_FILE_TYPE")
+-                need(total <= TASK_DISK_CAP, "TASK_DISK_CAP")
+-    return {"logical_bytes": total, "entries": count, "hard_aggregate_quota": False}
++def disk_scan_error(error, stage):
++    """Bounded file observation evidence; never serializes environment or locals."""
++    frames = traceback.extract_tb(error.__traceback__)
++    record = {"stage": stage, "type": type(error).__name__,
++              "errno": getattr(error, "errno", None),
++              "filename": None if getattr(error, "filename", None) is None else str(error.filename),
++              "traceback": [{"file": f.filename, "line": f.lineno, "function": f.name}
++                            for f in frames[-16:]],
++              "traceback_complete": len(frames) <= 16}
++    raw = encoded(record)
++    if len(raw) > 8192:
++        return {"stage": stage, "type": type(error).__name__,
++                "errno": getattr(error, "errno", None),
++                "diagnostic_complete": False, "diagnostic_bytes": len(raw),
++                "diagnostic_sha256": hashlib.sha256(raw).hexdigest(),
++                "failure": "FILE_DIAGNOSTIC_CAP"}
++    record["diagnostic_complete"] = True
++    return record
++
++def disk_usage(deadline=None):
++    # Sampling is not an atomic snapshot or a hard aggregate quota. Each accepted
++    # result must be one complete traversal, never an old or partial byte total.
++    counters = RESULT.setdefault("disk_scan_accounting", {
++        "calls": 0, "attempts": 0, "complete_traversals": 0, "returned": 0,
++        "entries_enumerated": 0, "stat_attempted": 0, "stat_returned": 0,
++        "directory_open_attempted": 0, "directory_open_returned": 0,
++        "recoverable_enoent": 0, "restarts": 0, "failed_calls": 0,
++        "wall_seconds": 0.0, "cpu_seconds": 0.0, "races": [],
++        "cost_included_in_owner_process_cost": True,
++        "max_attempts_per_call": 4, "global_retained_race_cap": 32,
++        "hard_aggregate_quota": False})
++    counters["calls"] += 1
++    call_number = counters["calls"]
++    began_wall, began_cpu = time.monotonic(), time.process_time()
++    returned = False
++    try:
++        for attempt in range(1, 5):
++            if deadline is not None: tick(deadline)
++            counters["attempts"] += 1
++            total, count, pending = 0, 0, [(OUT, False)]
++            retry_eligible, operation = False, "root_lstat"
++            try:
++                root_stat = os.lstat(OUT)
++                need(stat.S_ISDIR(root_stat.st_mode), "DISK_ROOT_TYPE")
++                while pending:
++                    if deadline is not None: tick(deadline)
++                    folder, enumerated_child = pending.pop()
++                    retry_eligible = enumerated_child
++                    operation = "enumerated_child_scandir" if enumerated_child else "root_scandir"
++                    counters["directory_open_attempted"] += 1
++                    iterator = os.scandir(folder)
++                    counters["directory_open_returned"] += 1
++                    retry_eligible = False
++                    with iterator as entries:
++                        for e in entries:
++                            if deadline is not None: tick(deadline)
++                            count += 1
++                            counters["entries_enumerated"] += 1
++                            need(count <= 150000, "DISK_ENTRY_CAP")
++                            retry_eligible, operation = True, "enumerated_child_stat"
++                            counters["stat_attempted"] += 1
++                            st = e.stat(follow_symlinks=False)
++                            counters["stat_returned"] += 1
++                            retry_eligible = False
++                            if stat.S_ISDIR(st.st_mode):
++                                pending.append((Path(e.path), True))
++                            elif stat.S_ISREG(st.st_mode):
++                                total += st.st_size
++                            elif stat.S_ISLNK(st.st_mode):
++                                need(Path(e.path).resolve(strict=False).is_relative_to(OUT),
++                                     "DISK_SYMLINK_SCOPE")
++                            else:
++                                need(False, "DISK_FILE_TYPE")
++                            need(total <= TASK_DISK_CAP, "TASK_DISK_CAP")
++                if deadline is not None: tick(deadline)
++                counters["complete_traversals"] += 1
++                counters["returned"] += 1
++                returned = True
++                return {"logical_bytes": total, "entries": count,
++                        "hard_aggregate_quota": False, "complete_traversal": True,
++                        "attempts_this_call": attempt,
++                        "rescan_reasons_this_call": attempt - 1,
++                        "call_number": call_number}
++            except FileNotFoundError as error:
++                # Only a child that this attempt already enumerated can race.
++                # Missing root, permissions, EIO, etc. remain ordinary failures.
++                if error.errno != errno.ENOENT or not retry_eligible:
++                    raise
++                root_after = os.lstat(OUT)
++                need(stat.S_ISDIR(root_after.st_mode), "DISK_ROOT_TYPE")
++                need(len(counters["races"]) < 32, "DISK_RACE_RETENTION_CAP")
++                detail = disk_scan_error(error, operation)
++                detail.update(call_number=call_number, attempt=attempt,
++                              entries_before_failure=count, discarded_partial_bytes=total)
++                counters["races"].append(detail)
++                counters["recoverable_enoent"] += 1
++                need(detail.get("diagnostic_complete") is True, "FILE_DIAGNOSTIC_CAP")
++                need(attempt < 4, "DISK_SCAN_RESTART_EXHAUSTED")
++                counters["restarts"] += 1
++                # The next attempt starts from zero; no missing entry is ignored.
++        raise ValueError("DISK_SCAN_RESTART_EXHAUSTED")
++    finally:
++        counters["wall_seconds"] += time.monotonic() - began_wall
++        counters["cpu_seconds"] += time.process_time() - began_cpu
++        if not returned: counters["failed_calls"] += 1
+ 
+ def log_usage():
+     total = 0
+@@ -321,7 +409,7 @@
+             log_usage()
+             now = time.monotonic()
+             if now - last_disk >= 1.0:
+-                record["disk_last"] = disk_usage()
++                record["disk_last"] = disk_usage(deadline)
+                 last_disk = now
+             tick(deadline)
+             if terminal:
+@@ -331,7 +419,7 @@
+             time.sleep(min(0.05, max(0.0, deadline - time.monotonic())))
+         need(record["primary_exit_code"] == 0, "CHILD_EXIT")
+     except BaseException as error:
+-        record["errors"].append({"type": type(error).__name__,
++        record["errors"].append({**disk_scan_error(error, "phase_observation"),
+             **({"code": str(error)[:128]} if isinstance(error, ValueError) else {})})
+     finally:
+         try:

@@ -1,0 +1,459 @@
+--- V1R1/source/actions_once.py
++++ V1R2/source/actions_once.py
+@@ -1,6 +1,7 @@
+ """New Actions supply and two separately admitted indexed12 owner modes; no old science replay."""
+ import argparse
+ import ctypes
++import errno
+ import hashlib
+ import io
+ import json
+@@ -14,6 +15,7 @@
+ import subprocess
+ import sys
+ import time
++import traceback
+ import zipfile
+ 
+ SOURCE = Path(__file__).resolve().parent
+@@ -22,7 +24,7 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r2"
+ LOCK_SHA = "4eed8ab761f9b974b0bee2801a75a559b8d932912b73fc98b0f53d034dbebc3a"
+ LOCK_BYTES = 65707
+ INDEXED_FREEZE = {'bytes': 87967, 'sha256': 'ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f'}
+@@ -258,25 +260,111 @@
+             os.nice(15 - os.nice(0))
+     return apply
+ 
+-def disk_usage():
+-    total, count, pending = 0, 0, [OUT]
+-    while pending:
+-        folder = pending.pop()
+-        with os.scandir(folder) as entries:
+-            for e in entries:
+-                count += 1
+-                need(count <= 150000, "DISK_ENTRY_CAP")
+-                st = e.stat(follow_symlinks=False)
+-                if stat.S_ISDIR(st.st_mode):
+-                    pending.append(Path(e.path))
+-                elif stat.S_ISREG(st.st_mode):
+-                    total += st.st_size
+-                elif stat.S_ISLNK(st.st_mode):
+-                    need(Path(e.path).resolve(strict=False).is_relative_to(OUT), "DISK_SYMLINK_SCOPE")
+-                else:
+-                    need(False, "DISK_FILE_TYPE")
+-                need(total <= TASK_DISK_CAP, "TASK_DISK_CAP")
+-    return {"logical_bytes": total, "entries": count, "hard_aggregate_quota": False}
++def disk_scan_error(error, stage):
++    """Bounded file observation evidence; never serializes environment or locals."""
++    frames = traceback.extract_tb(error.__traceback__)
++    record = {"stage": stage, "type": type(error).__name__,
++              "errno": getattr(error, "errno", None),
++              "filename": None if getattr(error, "filename", None) is None else str(error.filename),
++              "traceback": [{"file": f.filename, "line": f.lineno, "function": f.name}
++                            for f in frames[-16:]],
++              "traceback_complete": len(frames) <= 16}
++    raw = encoded(record)
++    if len(raw) > 8192:
++        return {"stage": stage, "type": type(error).__name__,
++                "errno": getattr(error, "errno", None),
++                "diagnostic_complete": False, "diagnostic_bytes": len(raw),
++                "diagnostic_sha256": hashlib.sha256(raw).hexdigest(),
++                "failure": "FILE_DIAGNOSTIC_CAP"}
++    record["diagnostic_complete"] = True
++    return record
++
++def disk_usage(deadline=None):
++    # Sampling is not an atomic snapshot or a hard aggregate quota. Each accepted
++    # result must be one complete traversal, never an old or partial byte total.
++    counters = RESULT.setdefault("disk_scan_accounting", {
++        "calls": 0, "attempts": 0, "complete_traversals": 0, "returned": 0,
++        "entries_enumerated": 0, "stat_attempted": 0, "stat_returned": 0,
++        "directory_open_attempted": 0, "directory_open_returned": 0,
++        "recoverable_enoent": 0, "restarts": 0, "failed_calls": 0,
++        "wall_seconds": 0.0, "cpu_seconds": 0.0, "races": [],
++        "cost_included_in_owner_process_cost": True,
++        "max_attempts_per_call": 4, "global_retained_race_cap": 32,
++        "hard_aggregate_quota": False})
++    counters["calls"] += 1
++    call_number = counters["calls"]
++    began_wall, began_cpu = time.monotonic(), time.process_time()
++    returned = False
++    try:
++        for attempt in range(1, 5):
++            if deadline is not None: tick(deadline)
++            counters["attempts"] += 1
++            total, count, pending = 0, 0, [(OUT, False)]
++            retry_eligible, operation = False, "root_lstat"
++            try:
++                root_stat = os.lstat(OUT)
++                need(stat.S_ISDIR(root_stat.st_mode), "DISK_ROOT_TYPE")
++                while pending:
++                    if deadline is not None: tick(deadline)
++                    folder, enumerated_child = pending.pop()
++                    retry_eligible = enumerated_child
++                    operation = "enumerated_child_scandir" if enumerated_child else "root_scandir"
++                    counters["directory_open_attempted"] += 1
++                    iterator = os.scandir(folder)
++                    counters["directory_open_returned"] += 1
++                    retry_eligible = False
++                    with iterator as entries:
++                        for e in entries:
++                            if deadline is not None: tick(deadline)
++                            count += 1
++                            counters["entries_enumerated"] += 1
++                            need(count <= 150000, "DISK_ENTRY_CAP")
++                            retry_eligible, operation = True, "enumerated_child_stat"
++                            counters["stat_attempted"] += 1
++                            st = e.stat(follow_symlinks=False)
++                            counters["stat_returned"] += 1
++                            retry_eligible = False
++                            if stat.S_ISDIR(st.st_mode):
++                                pending.append((Path(e.path), True))
++                            elif stat.S_ISREG(st.st_mode):
++                                total += st.st_size
++                            elif stat.S_ISLNK(st.st_mode):
++                                need(Path(e.path).resolve(strict=False).is_relative_to(OUT),
++                                     "DISK_SYMLINK_SCOPE")
++                            else:
++                                need(False, "DISK_FILE_TYPE")
++                            need(total <= TASK_DISK_CAP, "TASK_DISK_CAP")
++                if deadline is not None: tick(deadline)
++                counters["complete_traversals"] += 1
++                counters["returned"] += 1
++                returned = True
++                return {"logical_bytes": total, "entries": count,
++                        "hard_aggregate_quota": False, "complete_traversal": True,
++                        "attempts_this_call": attempt,
++                        "rescan_reasons_this_call": attempt - 1,
++                        "call_number": call_number}
++            except FileNotFoundError as error:
++                # Only a child that this attempt already enumerated can race.
++                # Missing root, permissions, EIO, etc. remain ordinary failures.
++                if error.errno != errno.ENOENT or not retry_eligible:
++                    raise
++                root_after = os.lstat(OUT)
++                need(stat.S_ISDIR(root_after.st_mode), "DISK_ROOT_TYPE")
++                need(len(counters["races"]) < 32, "DISK_RACE_RETENTION_CAP")
++                detail = disk_scan_error(error, operation)
++                detail.update(call_number=call_number, attempt=attempt,
++                              entries_before_failure=count, discarded_partial_bytes=total)
++                counters["races"].append(detail)
++                counters["recoverable_enoent"] += 1
++                need(detail.get("diagnostic_complete") is True, "FILE_DIAGNOSTIC_CAP")
++                need(attempt < 4, "DISK_SCAN_RESTART_EXHAUSTED")
++                counters["restarts"] += 1
++                # The next attempt starts from zero; no missing entry is ignored.
++        raise ValueError("DISK_SCAN_RESTART_EXHAUSTED")
++    finally:
++        counters["wall_seconds"] += time.monotonic() - began_wall
++        counters["cpu_seconds"] += time.process_time() - began_cpu
++        if not returned: counters["failed_calls"] += 1
+ 
+ def log_usage():
+     total = 0
+@@ -321,7 +409,7 @@
+             log_usage()
+             now = time.monotonic()
+             if now - last_disk >= 1.0:
+-                record["disk_last"] = disk_usage()
++                record["disk_last"] = disk_usage(deadline)
+                 last_disk = now
+             tick(deadline)
+             if terminal:
+@@ -331,7 +419,7 @@
+             time.sleep(min(0.05, max(0.0, deadline - time.monotonic())))
+         need(record["primary_exit_code"] == 0, "CHILD_EXIT")
+     except BaseException as error:
+-        record["errors"].append({"type": type(error).__name__,
++        record["errors"].append({**disk_scan_error(error, "phase_observation"),
+             **({"code": str(error)[:128]} if isinstance(error, ValueError) else {})})
+     finally:
+         try:
+--- V1R1/source/seal_delivery.py
++++ V1R2/source/seal_delivery.py
+@@ -10,7 +10,7 @@
+ import sys
+ import time
+ 
+-NAMESPACE = "pft971240-runtime-indexed152-actions-v1r1"
++NAMESPACE = "pft971240-runtime-indexed152-actions-v1r2"
+ CAP = 160 << 20
+ 
+ def need(ok, code):
+--- V1R1/source/SOURCE_FREEZE_ACTIONS_V1.json
++++ V1R2/source/SOURCE_FREEZE_ACTIONS_V1.json
+@@ -1,6 +1,15 @@
+ {
+   "schema": "pft.indexed152-actions.source-freeze.v1",
+-  "status": "SOURCE_ONLY",
++  "original_indexed_source_freeze": {
++    "bytes": 87614,
++    "sha256": "8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a"
++  },
++  "original_indexed_files": 381,
++  "admitted_indexed_source_freeze": {
++    "bytes": 87967,
++    "sha256": "ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f"
++  },
++  "status": "SOURCE_ONLY_FOR_R2_ACTIONS",
+   "files": {
+     "ENVIRONMENT_SUPPLY_LOCK_V1.json": {
+       "bytes": 65707,
+@@ -23,8 +32,8 @@
+       "sha256": "fd4186ac23c6b4ee79fce6e10f4f6d6fb691bd5e8743abb1dc3e47959d99dcfa"
+     },
+     "actions_once.py": {
+-      "bytes": 50861,
+-      "sha256": "483a655b3bedda9635584eb27b53121ad0d702ce438ae22dcdbc06cdf4d97056"
++      "bytes": 55993,
++      "sha256": "3247daf8d71871dbc9ee936f0068c024301cb59af90317283b854a3cd752772d"
+     },
+     "actions_owned_children.py": {
+       "bytes": 5784,
+@@ -48,28 +57,34 @@
+     },
+     "seal_delivery.py": {
+       "bytes": 7276,
+-      "sha256": "83703b36002b523261ae53d653eb5203d644709c44d1064514d28206c4616a75"
++      "sha256": "94c5d2179d62333020e984d0c6e968241345031882756a99fd05faf1a1b285b1"
+     }
+   },
+   "bound_files": 12,
+-  "original_indexed_source_freeze": {
+-    "bytes": 87614,
+-    "sha256": "8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a"
+-  },
+-  "original_indexed_files": 381,
+-  "science_source_modified": true,
+-  "new_science_executions": 0,
++  "science_source_modified_relative_to_admitted_v1r1": false,
++  "new_R2_science_executions": 0,
+   "native_ELF_invocations": 0,
+-  "functions_imported_or_invoked_for_preparation": false,
+-  "admitted_indexed_source_freeze": {
+-    "bytes": 87967,
+-    "sha256": "ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f"
+-  },
+-  "original_v1_files_unchanged": true,
+-  "revision_r1": {
+-    "namespace": "pft971240-runtime-indexed152-actions-v1r1",
+-    "original_run_preserved": 53157088861,
+-    "only_provider_executable_change": "pythia_indexed12_hia.py roster predicate",
+-    "candidate_profile_fixture_generation_and_limits_unchanged": true
++  "original_v1_and_v1r1_files_unchanged": true,
++  "revision_r2": {
++    "namespace": "pft971240-runtime-indexed152-actions-v1r2",
++    "original_runs_preserved": [
++      53157088861,
++      53167599817
++    ],
++    "provider_381_files_unchanged": true,
++    "candidate_profile_fixture_generation_and_limits_unchanged": true,
++    "changed_bound_files": [
++      "actions_once.py",
++      "seal_delivery.py"
++    ],
++    "disk_attempts_per_call": 4,
++    "global_retained_disk_races": 32,
++    "only_recoverable_error": "ENOENT for a child enumerated in the same attempt; root absence and other errors fail",
++    "root_executed_filesystem_controls": {
++      "old_race_demonstrations": 1,
++      "new_groups": 8,
++      "helper_entries": 9,
++      "model_HIA_network_child_processes": 0
++    }
+   }
+ }
+--- V1R1/ROOT_ADMISSION_TEMPLATE_V1.json
++++ V1R2/ROOT_ADMISSION_TEMPLATE_V1.json
+@@ -1,12 +1,12 @@
+ {
+   "schema": "pft.runtime-indexed152-actions.admission.v1",
+   "root_admitted": false,
+-  "namespace": "pft971240-runtime-indexed152-actions-v1r1",
++  "namespace": "pft971240-runtime-indexed152-actions-v1r2",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "ref": "refs/heads/research/pft-joint-transport-20261229-9712",
+   "expected_before": "__ROOT_FRESH_RESEARCH_PARENT_40HEX__",
+-  "source_freeze_sha256": "21b9765f5fa1f4376fbc3287490588a252a90c08e7d00a3d7fb6b2c69db745cc",
+-  "source_freeze_bytes": 2645,
++  "source_freeze_sha256": "523a21440fb0f69267a98c84a3de9d05227b4fbb26e75dcfb1935f27936eece9",
++  "source_freeze_bytes": 3091,
+   "indexed_source_freeze": {
+     "bytes": 87967,
+     "sha256": "ed57ee1b50c2bfaea7089ad6f76f80fb70fe34ffeab63a947f11bf08d3fa2a7f"
+@@ -28,7 +28,10 @@
+   "production_adoption": false,
+   "old_unknown_requests_replayed": false,
+   "scope": "Template only. Root must independently admit a fresh push; the two modes remain separately observed. No local or cloud operation is authorized by this unfilled template.",
+-  "source_only_payload_tree": "2a473bb2af5efc18f388e6bafec4add6f4dddbe4",
+-  "original_actual_run_preserved": 53157088861,
+-  "roster_expression_regression_is_a_separate_source_only_candidate": true
++  "source_only_payload_tree": null,
++  "original_actual_runs_preserved": [
++    53157088861,
++    53167599817
++  ],
++  "filesystem_controls_are_separate_from_model_admission": true
+ }
+--- V1R1/RESOURCE_BOUNDS_V1.json
++++ V1R2/RESOURCE_BOUNDS_V1.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "pft.indexed152-actions.resource-bounds.v1",
+-  "status": "SOURCE_ONLY",
+-  "namespace": "pft971240-runtime-indexed152-actions-v1",
++  "status": "SCIENCE_SOURCE_ONLY_FILESYSTEM_CONTROLS_PASSED",
++  "namespace": "pft971240-runtime-indexed152-actions-v1r2",
+   "provider": "github_actions",
+   "runner": "ubuntu-24.04",
+   "job_wall_minutes": 44,
+@@ -163,5 +163,19 @@
+     "monetary_cost": null,
+     "aggregate_logical_caps_are_not_hard_disk_reservations": true,
+     "deadline_scope": "Per-phase limits and workflow/job limits all apply; reaching any earlier outer bound may prevent complete final artifact retention and is not success."
++  },
++  "filesystem_observation": {
++    "max_attempts_per_call": 4,
++    "max_restarts_per_call": 3,
++    "entry_cap_each_attempt": 150000,
++    "retained_race_cap_whole_owner": 32,
++    "per_error_diagnostic_bytes": 8192,
++    "accepted_result_requires_complete_traversal": true,
++    "partial_or_old_count_fallback": false,
++    "root_missing_is_retryable": false,
++    "other_errors_are_retryable": false,
++    "stat_counter_scope": "DirEntry.stat; root lstat is included in elapsed CPU/wall but not this operation counter",
++    "cost_scope": "All failed and complete scans are inside original phase deadline and owner CPU; reported separately without double-add.",
++    "hard_aggregate_quota": false
+   }
+ }
+--- V1R1/pft-runtime-indexed152-v1r1.yml.template
++++ V1R2/pft-runtime-indexed152-v1r2.yml.template
+@@ -1,13 +1,13 @@
+-name: PFT runtime indexed12 interfaces then model152 V1R1
++name: PFT runtime indexed12 interfaces then model152 V1R2
+ on:
+   push:
+     branches: [research/pft-joint-transport-20261229-9712]
+     paths:
+-      - research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1/ADMISSION.json
++      - research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/ADMISSION.json
+ permissions:
+   contents: read
+ concurrency:
+-  group: pft971240-runtime-indexed152-actions-v1r1
++  group: pft971240-runtime-indexed152-actions-v1r2
+   cancel-in-progress: false
+ jobs:
+   once:
+@@ -15,9 +15,9 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 44
+     env:
+-      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1
++      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2
+       PFT_ADMISSION_SHA: __ROOT_ADMITTED_JSON_SHA256__
+-      PFT_FREEZE_SHA: 21b9765f5fa1f4376fbc3287490588a252a90c08e7d00a3d7fb6b2c69db745cc
++      PFT_FREEZE_SHA: 523a21440fb0f69267a98c84a3de9d05227b4fbb26e75dcfb1935f27936eece9
+     steps:
+       - name: Sparse checkout new supply and fixed roster indexed12 source
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -26,7 +26,7 @@
+           fetch-depth: 1
+           persist-credentials: false
+           sparse-checkout: |
+-            /research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r1/
++            /research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/
+             /research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1r1/
+           sparse-checkout-cone-mode: false
+       - name: Check independent Root admission before provisioning
+@@ -43,7 +43,7 @@
+           assert ep.stat().st_size<=1048576
+           e=json.loads(ep.read_bytes())
+           assert a['schema']=='pft.runtime-indexed152-actions.admission.v1' and a['root_admitted'] is True
+-          assert a['namespace']=='pft971240-runtime-indexed152-actions-v1r1'
++          assert a['namespace']=='pft971240-runtime-indexed152-actions-v1r2'
+           assert a['interfaces8_authorized'] is True and a['model152_authorized'] is True
+           assert a['repository']==os.environ['GITHUB_REPOSITORY']=='TrillionniumFoundation/hepta-private-ci'
+           assert a['ref']==os.environ['GITHUB_REF']=='refs/heads/research/pft-joint-transport-20261229-9712'
+@@ -77,7 +77,7 @@
+           "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+             --mode interfaces --admission "$PACKAGE/ADMISSION.json" \
+             --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+-            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r1-$GITHUB_RUN_ID-interfaces"
++            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r2-$GITHUB_RUN_ID-interfaces"
+       - name: Seal interface raw records before any model supply
+         id: interfaces_delivery
+         if: always() && steps.interfaces.outcome != 'skipped'
+@@ -92,7 +92,7 @@
+         timeout-minutes: 2
+         with:
+           name: pft971240-indexed12-interfaces-${{ github.run_id }}
+-          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/
++          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-interfaces/artifacts/
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
+@@ -103,9 +103,9 @@
+         with:
+           name: pft971240-indexed12-interfaces-delivery-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/DELIVERY_SEAL.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/RUN_RECEIPT.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-interfaces/artifacts/FINALIZATION_FAILURE.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-interfaces/DELIVERY_SEAL.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-interfaces/artifacts/RUN_RECEIPT.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-interfaces/artifacts/FINALIZATION_FAILURE.json
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: warn
+@@ -120,7 +120,7 @@
+           "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+             --mode model --admission "$PACKAGE/ADMISSION.json" \
+             --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+-            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r1-$GITHUB_RUN_ID-model"
++            --out "$RUNNER_TEMP/pft971240-runtime-indexed152-actions-v1r2-$GITHUB_RUN_ID-model"
+       - name: Seal all model owner records without rerunning science
+         id: model_delivery
+         if: always() && steps.model.outcome != 'skipped'
+@@ -134,7 +134,7 @@
+         timeout-minutes: 3
+         with:
+           name: pft971240-indexed152-combination-${{ github.run_id }}
+-          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/
++          path: ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/artifacts/
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
+@@ -145,9 +145,9 @@
+         with:
+           name: pft971240-indexed152-delivery-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/DELIVERY_SEAL.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/RUN_RECEIPT.json
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/artifacts/FINALIZATION_FAILURE.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/DELIVERY_SEAL.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/artifacts/RUN_RECEIPT.json
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/artifacts/FINALIZATION_FAILURE.json
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: warn
+@@ -158,9 +158,9 @@
+         with:
+           name: pft971240-indexed152-environment-prefix-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/downloads/*.part
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/wheelhouse/*.part
+-            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r1-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/assets/*.part
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/downloads/*.part
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/wheelhouse/*.part
++            ${{ runner.temp }}/pft971240-runtime-indexed152-actions-v1r2-${{ github.run_id }}-model/environment/pft971240-indexed152-exact-env-v1/assets/*.part
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
