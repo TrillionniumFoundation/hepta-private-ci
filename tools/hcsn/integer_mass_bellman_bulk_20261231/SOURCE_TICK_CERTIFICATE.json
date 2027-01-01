@@ -1,0 +1,101 @@
+{
+  "CoreVM_calls": 0,
+  "HIA_compiler_calls": 0,
+  "bounds": {
+    "conditional_frozen_head_4_active_limbs:candidate": {
+      "function_maxima": {
+        "im_node_0": 293096,
+        "im_node_1": 1140080,
+        "im_node_2": 2834048,
+        "im_node_3": 6221984,
+        "im_normal_sign": 7614,
+        "im_prepare": 1261695,
+        "im_signed_add": 41925,
+        "im_signed_compare": 13641,
+        "im_signed_max": 13679,
+        "im_signed_multiply": 30740,
+        "integer_mass_bellman": 7540370
+      },
+      "max_vm_ticks": 7540370
+    },
+    "conditional_frozen_head_4_active_limbs:original": {
+      "function_maxima": {
+        "im_node_0": 546522,
+        "im_node_1": 2044266,
+        "im_node_2": 5039754,
+        "im_node_3": 11030730,
+        "im_normal_sign": 7614,
+        "im_prepare": 2791306,
+        "im_signed_add": 41925,
+        "im_signed_compare": 13641,
+        "im_signed_max": 26224,
+        "im_signed_multiply": 66717,
+        "integer_mass_bellman": 14908847
+      },
+      "max_vm_ticks": 14908847
+    },
+    "full_limb_width:candidate": {
+      "function_maxima": {
+        "im_node_0": 11463344,
+        "im_node_1": 38168056,
+        "im_node_2": 91577480,
+        "im_node_3": 198396328,
+        "im_normal_sign": 7614,
+        "im_prepare": 3425979,
+        "im_signed_add": 41925,
+        "im_signed_compare": 13641,
+        "im_signed_max": 13679,
+        "im_signed_multiply": 2668080,
+        "integer_mass_bellman": 201933698
+      },
+      "max_vm_ticks": 201933698
+    },
+    "full_limb_width:original": {
+      "function_maxima": {
+        "im_node_0": 11716770,
+        "im_node_1": 39072242,
+        "im_node_2": 93783186,
+        "im_node_3": 203205074,
+        "im_normal_sign": 7614,
+        "im_prepare": 4955590,
+        "im_signed_add": 41925,
+        "im_signed_compare": 13641,
+        "im_signed_max": 26224,
+        "im_signed_multiply": 2704057,
+        "integer_mass_bellman": 209302175
+      },
+      "max_vm_ticks": 209302175
+    }
+  },
+  "candidate_HIA_verified": false,
+  "candidate_fast_helper_ticks": {
+    "im_copy_max": 29,
+    "im_multiply_176_by_176_cap4": 24976,
+    "im_zero_max": 19
+  },
+  "candidate_primitive_ticks": {
+    "load32ro": 31,
+    "load32rw": 31,
+    "store32": 27
+  },
+  "candidate_sha256": "9ab814164f9dd60b3ca60fd955a2dc97bde4657e8e28ec5547118bfac68e9444",
+  "changed_functions": [
+    "im_zero",
+    "im_copy",
+    "im_multiply"
+  ],
+  "native_calls": 0,
+  "original_sha256": "50ed655ca6abc5a821bc1ac5014cb98d654600b37f5d007f66d156e384e24390",
+  "preconditions": [
+    "all im_zero/im_copy call sites satisfy the fast-path range/overlap conditions",
+    "all im_multiply destinations satisfy product/overflow-disjoint fast-path ranges",
+    "small-head certificate additionally requires every multiplication operand below 2^128",
+    "small-head magnitude assumption applies only to frozen ordinary 1/2,3/4,1/64,H3 query"
+  ],
+  "producer_sha256": "6851cf11113d2e0043d09b0b6f04646237c6c31da6d28d3f106bd958219d6cf1",
+  "runtime_git_blob": "fc63fc236a4cbf56e4445c6b7e14ffc5e08feae4",
+  "schema": "hepta.audit.bulk-candidate-source-tick-certificate.v1",
+  "source_cost_model_sha256": "bd3cc555d020dc20a486b99b5708ac13caeb97f856549e8524619e3ef16576ca",
+  "static_budget_rule_source_git_blob": "d1933d7f903770ca68b5cee99bc9a2617a5bf369",
+  "tick_rule": "one tick per invoke, opcode and terminator; no chain/drop in this source"
+}

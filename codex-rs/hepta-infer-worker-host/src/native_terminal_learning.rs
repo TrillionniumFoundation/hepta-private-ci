@@ -296,13 +296,9 @@ impl AppServerModelDriver {
                 "capture requires exact terminal correlation and observed ready owner".into(),
             );
         }
-        let record = control
-            .native_record(request_id)
-            .ok_or("missing durable native record")?;
-        let dispatch = record
-            .dispatch
-            .as_ref()
-            .ok_or("missing durable native dispatch")?;
+        let read = control.native_terminal_read(request_id)?;
+        let record = read.record();
+        let dispatch = read.dispatch();
         if record.observation.as_ref() != Some(output)
             || record.request.principal_id != self.config.agent_id.as_str()
             || record.request.worker_generation != self.config.generation

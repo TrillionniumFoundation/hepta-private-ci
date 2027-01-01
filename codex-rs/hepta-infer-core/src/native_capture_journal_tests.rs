@@ -431,3 +431,6 @@ fn uncertain_append_poison_fences_both_query_and_further_capture() -> TestResult
     assert_eq!(recovered.response, None);
     Ok(())
 }
+
+#[path = "native_terminal_read_tests.rs"]
+mod terminal_read;

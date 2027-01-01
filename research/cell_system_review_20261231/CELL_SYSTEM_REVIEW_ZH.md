@@ -1,6 +1,6 @@
 # Hepta Cell 系统：架构、研究进度与实际推进
 
-日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；早期功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`；后续实际推进与当前判断见第11、12节。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
+日期：2026-12-31。主审基线：`8e5869608ec18e94b997001865ef5b191c901176`；62个上游提交的增量复核至`ec32807cbe5e5410f1e1dade0e5117c2612612c4`；早期功能发布头为`babf43ee70f29270bc89db8b8c0dc7796c5d0bf3`；后续实际推进与当前判断见第11、12、13、14节。本文是研究与交付记录，唯一全局开发计划仍为 [docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。[README.md](README.md)提供阅读索引，[VALIDATION.md](VALIDATION.md)统一列出实测、静审、未知与待执行的资格范围；不同固定版本的成绩不合并计算。
 
 ## 1. 三个核心问题
 
@@ -258,6 +258,108 @@ ICML2026 Self-Evolvers的因果经验干预支持检验经验是否真正被使�
 
 这支持沿现有框架定向改造：统一干细胞协议及生命周期，容纳连续/事件态、精确离散控制态、精确记忆三类状态语义；暂保留七个功能族，以消融收益决定进一步分化。新增细胞数和仿生名称本身不是能力证据。
 
-下一条连接是 typed retrieval commit/ACK 穿过 core、wrapper、State、socket，再把原 assignment、实际送达 context、physical request、RunStart/Decision 和独立 Outcome 显式关联。当前 typed carrier 源码候选与借用式 NativeTerminalRead 草案仍须各自独立资格，不能继承前述 23 或 2 项成绩。历史读取保留未确认 ACK 和实际失败状态；它不补造原输入、不恢复预算，也不赋予当前权限。
+下一条连接是 typed retrieval commit/ACK 穿过 core、wrapper、State、socket，再把原 assignment、实际送达 context、physical request、RunStart/Decision 和独立 Outcome 显式关联。typed carrier R1 的14项新增用例仍待干净组合执行；借用式 NativeTerminalRead 已取得另一原唯一执行的限定资格：infer-core 122 PASS（7新增）、两个同源 Codex capture 集成 2 PASS，最终五源与受测字节相同。该成绩属于固定9e加阶段组合，不继承前述23/2项，也不代表当前主线整合已通过。[TerminalRead原结果](terminal_read_qualification/RESULTS_ZH.md)保留原ignored1及完整执行范围。历史读取保留未确认 ACK 和实际失败状态；它不补造原输入、不恢复预算，也不赋予当前权限。
 
 h/a 有限尝试参考另已完成 1800 posterior、1800 joint-history 与 54 个小状态完整枚举；它解决已知观察律的有限决策计算。新的 HIA 主机环境要先冻结真实 compiler/loader/source/预算，再取得原生运行结果。系统递归自我改进仍需可版本化改进器、多代未来任务、完整成本下的强基线、因果消融和实际采用；由外部开发者持续提交代码不能代替这些实验。
+
+
+## 13. 完整数值帧、当前组合缺口与下一步分化
+
+### 13.1 本轮新增的实际结果
+
+HIA bulk 正常 case 已在原 10M 门下完成，实际参考步数为 6,663,754；随后另一个冻结资格把完整 15 节点输出接到原 owner。新资格有 2 次编译发射、6 个 CoreVM case、6 次 admission native 调用及 1 次 owned 调用，outer 0。原 106136 字节输出与完整 artifact 身份保留，272 项只读检查确认质量、尺度、Q、动作、终态和孩子索引；三步头的 V=413/512，动作 observe。completed=1、pending 为空、lease 释放。这闭合了特定数值核到原运行时 owner 的一段连接，真实输入 decoder、当前 observation 接受、生产权重采用和 Agent 未来收益仍须分别接通。[完整结果](finite_native_bridge/FULL_FRAME_R1_RESULT_ZH.md)
+
+这条实现仍包含 Python admission/bridge/保管层及既有 host/runtime。HIA 数值核实跑不能改称整个 framework 已经 HIA 原生。0.269662071 秒是 owned host 调用加解码与保管，不能用作纯指令延迟或完整 Agent 加速比；与旧/new ELF 的比较也未由两个相同新 ELF 的角色执行建立。
+
+PRED 的新冻结诊断现已有完整原数组，而不再只有启动记录。两家族各 64 个独立 seed 及其镜像、每流 64 观察；镜像不增大独立样本数。相较 rho=0，rho=1/128 的全时点准确率只增加 0.09765625 与 0.0732421875 个百分点；末端两族各多对 3/64。事后已知律 oracle 给出的分类条件超额约从 2.05 降至 1.85 个百分点、从 4.99 降至 4.88 个百分点。平均末端改善尚不能抵消旧任务门或证明自然任务的收益。[原始结果](pred_fresh_diagnostic_r1/RESULTS_ZH.md)及[事后分析独审](pred_fresh_diagnostic_r1/SAVED_CONDITIONAL_RISK_INDEPENDENT_REVIEW_ZH.md)
+
+固定参数二元模型的观察矩研究另实际完成一次 29581 项整数/Fraction 检查。它给出 R_k=(2p−1)^2(1−2h)^k 的可辨识域、重叠窗口协方差和颜色组置信设计；p=1/2 或 h=1/2 等退化边界不能靠增加同类矩反演。共享参数和跨轨迹混合反例明确了适用范围。[数学结果](pred_moment_identifiability/RESULT_ZH.md)不增加实际 PRED 样本，不是新的采用门。
+
+### 13.2 分化的重点是状态和学习机制
+
+七功能族继续保留。需要增加的是可验证的状态表达和跨模块事实连接，而不是先增加生物学名称。
+
+| 功能族 | 现有基础及本轮可确认进度 | 下一项研究与 HIA 开发对象 |
+| --- | --- | --- |
+| PERC | 具名 encoder 与结构化表示接口已有；当前 HCSN 数值输入不等于自然语言或多模态语义充分状态 | 同任务 encoder/压缩/控制损失消融；固定输入身份、精度和工作量后再下沉数值核 |
+| MEM | 原 writer 与历史读取有各自实际限定测试；新的 typed reply receipt 和新鲜窗口连接仍为源阶段 | 让原持久 ACK、已送达 context 与真实 RunStart/Outcome 相连；精确事实和概率记忆保留不同语义 |
+| PRED | 完整联合态诊断和精确矩研究已有；固定离散参数 bank 不含本次生成真值 | 研究只依赖观察的联合参数/隐态后验，比较同信息与总成本；计数核、积分精度、校准与采用分别验证 |
+| CTRL | 有限 h/a 决策参考与完整 HIA 帧实跑；NDU 有固定模型的求解和各组有限测试 | 把实际尝试、费用、绝对期限和未知效果留在原 owner；按明确目标接入真实后继 |
+| ACT | 原执行/状态机存在，TerminalRead 有固定组合的实测；新的 native retrieval 连接待组合验证 | 原权限、Memory/FinalUse、一次派发与当前上下文共同绑定；冷恢复只保留事实，不凭历史票据新发请求 |
+| VERIFY | 数值拒绝、完整原件、恢复审查和多代采用数学已有局部结果 | 同信息强基线、独立未来任务、全部成本与失败保留；评价数据和目标不能由被评价候选自行改写 |
+| LEARN | 有限读出编辑、eligibility 和局部 plasticity 已有实现；系统级改进器收益未建立 | 版本化提出/定位/编辑过程，验证其对后续任务学习效率的因果贡献，并保留回退与旧能力 |
+
+下一种 PRED 表示的静态候选以 N_t(z,f,c) 保留当前隐态 z、累计翻转 f 和累计正确发射 c 的联合路径计数，再以独立截断 Beta 先验的积分得到后验质量。第一观察不施加状态翻转；不能把真参数从模拟器注入候选。对至多 64 次观察，每个计数至多 2^63；8320 个 u64 槽的一份缓冲区为 66560 字节。总和在第 64 步可到 2^64，需要更宽累计或分符号求和；Beta 积分的有理数大小另论。这里记录的是推导和实现设计，新增候选执行、HIA 编译及能力结果均为 0。Core v9 的 u64 LE 内存 opcode 与既有 v8 数值资格分别绑定，不能直接继承上述 R1。
+
+如果该候选在相同信息下减少模型失配，仍要支付比旧 24 质量状态更大的内存和计算成本。固定参数模型的闭合也不证明任意非平稳环境。重置、遗忘、参数漂移与有限窗口分别需要自己的生成假设及对照；不能用一条漂亮后验公式省略这些问题。
+
+### 13.3 干净组合测试暴露的是真实输入缺口
+
+Rust clean39 R3 的同源 Codex 构建成功，库测试编译因缺少根目录 MODULES.json 失败；实际测试数 0。原 10802 路径已按声明清单恢复，失败表明清单遗漏了一个外部 include 输入。现有全文件身份记录、局部 crate 通过和完整依赖闭包是三个不同的验收对象。[R3 原终态](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)
+
+后续 57 源组合将 C1、N1、N2a、N2b.1 的 typed 连接放在同一冻结基底上，分别构建同源 Codex 与 hepta-infer-worker，再执行五个完整库、两项 capture 和 54 项必选新增用例。该新组合尚未执行。原 writer、NativeTerminalRead、旧 Stage2 的通过和失败均按其原版本保留，不能拼成当前主线全绿。
+
+N2b.1 源码把成功的 retrieval reply append/fsync 与不可克隆、不可反序列化的同 writer receipt 绑定，并保留原新鲜窗口和父取消关系。重复只读核验可以成立，但不能凭它获得新的派发权。下一层仍需原 journal 中一次完整 prepare/dispatch 提交与一次消费证明，且必须通过原 RunStart、Memory、FinalUse 和当前 deadline。这个方向保持现有 ownership，不增加一个拥有所有事实的全局控制器。N2b.1 的六项新增用例已写，Rust 执行仍为 0。
+
+### 13.4 并发 NDU 增量如何改变当前判断
+
+固定 99041e08440d9952b81fee198cb62eea6642189c 的 [NDU V10 说明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/99041e08440d9952b81fee198cb62eea6642189c/research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md)已不再把所有 DAG 连接描述成 source-only。其发布记录包含八套共 72 项普通测试的各自原执行。完整 H36 图新增的原 8 项低层测试通过，132 份源前后相同、142 成员完整归档已保留；与此前固定策略族的原 7 项分别记账。本轮核对的是该说明、原接受记录及具体结果 README，没有重复原套件或把它们合并为本会话新实测。
+
+完整图实现给出已声明成功条件模型内的值包围和具体下界政策，但真实 owner 的全部约束、完整 2478 节点 public entry 实际运行、自然校准和新目标收益仍未由这组低层测试建立。它继续支持沿原 JointOwner/FourRegistry 接通完整控制问题，而非另造一套全局 owner。第11节的 V6 SOURCE_ONLY 描述是当时固定版本的历史状态，后续实际成绩以 V10 的具名来源为准。
+
+### 13.5 距离原目标还缺什么
+
+现阶段能确认的进展是：共同 Cell 协议、部分持久状态和恢复、若干精确控制子问题、HIA 数值核与原 owner 的连接，以及逐步完善的 typed retrieval 接线。仍需完成一条完整的普通任务链：原 assignment → 实际送达 context → 真实 request/RunStart/Decision → 独立 Outcome/延迟修正 → 有来源的学习 credit → 候选 artifact → 原 owner 采用 → 后继冷消费及回退。
+
+在此之后，真正 RSI 的实验对象是改进器本身的版本变化，而不只是被改模型参数。在固定父代、可见信息、计算和外部作用总预算下，需要新任务、多代对照、经验删除/打乱/替换等因果消融，证明新改进器更有效地产生后续改进。生物学机制为状态、时间尺度和学习规则提供候选，跨任务优势和成本则由 Hepta 的实际结果决定。当前没有依据宣称全面超越现存 Agent、全部 blocker 闭合或一次工具会话已经持续自主研究超过 40 小时。
+
+
+## 14. 从固定 bank 诊断推进到联合后验与新的 HIA 内核
+
+### 14.1 PRED 的下一步已有具体源码
+
+此前两族诊断的全时点收益不足，仍需解释表示与校准差距。本轮新增连续先验参考，保留隐符号、翻转计数、发射匹配计数的完整联合；分量内使用截断 Beta 条件矩，跨分量保留参数–状态及参数–参数相关。初次观察没有潜在翻转，预测在观察前计分，符号后验在观察后计分。源码与独立短路径有理数 oracle 均已固定并审读，实际数学执行门另列，不以源码存在计算完成率。
+
+新 HIA 计数核把先验无关的有序路径计数作为独立数值对象，使用真实 Core v9 u64 buffer 指令。它与 F64 联合质量参考承担不同角色：前者的整数守恒和边界可精确核查，后者完成给定连续先验下的预测与后验。两者都不能凭借合法数组自行取得真实观察或宿主状态的写入权限。
+
+### 14.2 有限参数节点不必等于先验支持错设
+
+新增有限求积推导说明：在这个固定参数、多项式似然、64步范围内，有限节点可以对明确的一组积分精确，即便真参数不等于任何节点。40×40 Legendre 是统一充分规则；若对先验测度直接构造 Gaussian，33×33 即覆盖一步预测与所列参数交叉矩。因此不能仅以“bank没有真参数”解释所有误差；旧任意bank也不会因此自动得到求积资格。
+
+这给出可检验的三条表示路线：整数计数及后续积分、连续计数联合质量、经明确精度核查的节点联合质量。比较必须同模型、同观察过滤、同先验、同终止规则，并记录构造、执行、校验和保管成本。候选代码静审、有限数学命题、浮点数值门及真实任务收益分别结论。
+
+### 14.3 架构与七族分工保持一致
+
+这些新路线属于PRED内部kernel替换。MEM保管原状态和有序观察；VERIFY核完整数值结果、观察时点及独立任务指标；CTRL在原预算内选择动作；LEARN生成候选并申请原owner的后继采用。无需为了新增一个积分表示而增加Cell family，也不能让PRED顺便接管记忆、执行或采用。
+
+工程线上，缺失的外部构建输入已进入新10803基底；57份typed retrieval源已完成真实格式门及完整差异核对。五库与两项capture的正式门尚需其原执行结果。另行推进的N2b.2继续处理原native journal派发与生命周期限界；真正的物理consumer、原deadline、Decision与episode映射、独立Outcome和下一版本采用仍是完整改进闭环的必要连接。
+
+数学工作的作用是缩小需要凭经验搜索的空间，同时把可计算条件写成实际接口。它没有改变第1节对RSI的判断：整体方向可行，当前仍需普通任务完整闭环和改进器多代因果收益，而不是以局部公式、节点数量或新代码行数宣布全面超越。
+
+具体源码、原格式终态和各项资格见[验证记录第64—65节](VALIDATION.md)、[连续先验理论](pred_continuous_prior/THEORY_ZH.md)、[计数核证明](pred_count_kernel/COUNT_KERNEL_PROOF_ZH.md)及[先验Gaussian附加命题](pred_continuous_prior/PRIOR_GAUSSIAN_BOUND_ZH.md)。
+
+
+## 15. 数学参考开始取得执行证据，生产闭环继续按原owner推进
+
+连续先验参考的第一个小规模资格现已实际通过：三个先验、完整短前缀与独立有理隐路径oracle共73,686次比较，最大误差约2.98e-16；原执行和全部逐案结果已保存。这把PRED的一项源阶段候选推进到明确的短流数值资格。64步浮点完整轨迹、四千余先验组合和自然任务优势仍须各自检验，不能按局部通过推算系统完成率。
+
+另一个独立BigInt参考以游程组合数直接生成长计数帧，包含真实63→64转移与超过2^53的计数。它给HIA整数实现提供了不同算法来源的期望输出：公式、字节和新内核实跑成为可逐项比较的对象，而非递推与自身互证。有限求积的两份理论也已由另一审查者逐式核对，节点构造及浮点运行仍待实际结果。
+
+MEM→ACT连接方面，N2b.2原journal准备核心先处理新生命周期代码的分配前限界，再保留原native状态机、当前writer及一次proof。它并不赋予历史receipt新的执行权；physical send消费者、原deadline/currentness与独立Outcome继续是核心工作。57源原组合门中两同源binary构建成功，但lib --no-run发现新fixture误用摘要Display接口，实际测试仍0；最小修复与新门分版本推进。N2b.2后继研究源另行保管，不将不同版本成绩拼成生产通过。
+
+对干细胞与重构选择，这些结果支持原有结论：统一生命期/版本/成本/权限协议，保留不同状态和学习语义的kernel；PRED的三条表示路线可在同一族内竞争，不需要新增一套Cell分类或全局owner。真正RSI必须在任务完整闭环之后，证明改进器版本对未来多代改进具有可归因、计入成本的收益。
+
+参见[验证记录第66—68节](VALIDATION.md)、[连续参考实际结果](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)及[独立长流参考](pred_count_kernel/COMBINATORIAL_ORACLE_PROOF_ZH.md)。
+
+
+## 16. 64 步数值资格与工程集成的当前进展
+
+连续先验PRED已通过真实Colab长流资格：5先验、20条固定常量/交替流、64步，140检查点、280状态、452,440比较，完整保存状态另经只读复核。直接互补候选把该面板最大非零joint相对误差从约6.22e-15降到2.55e-15，两版最大绝对误差相同。这改善同一数学模型的数值实现；任务预测能力仍需同信息、同总成本的独立实验。
+
+条件误差推导保留共同归一化因子，并补齐独审指出的摘要额外乘法下溢余量。它为Gaussian节点表示和HIA实现提供明确比较对象，尚未决定哪一种表示在任务上更优。整数count核取得原compile-only通过：Core admission与两次机器码发射成功，ELF38,720B；VM/native数值资格仍待自身实际输出。
+
+工程连接方面，修复一个摘要Display误用后，57源五库门实跑797项，779通过、18失败；54必现例全部出现，其中14失败。定位已落到配置/运行阶段、V2输入解析和旧路径fixture。保持生产约束的最小修订继续推进，capture与physical consumer未由本门覆盖。
+
+这些结果继续支持共同干细胞协议、多种kernel语义和七个功能族。差异应落在状态表示、学习规则与成本上，由原owner生命期及采用协议组合。决定性工作仍是任务完整消费闭环，以及改进器对未来多代改进的可归因收益。
+
+[验证第69—72节](VALIDATION.md)、[长流原报告](pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md)、[HIA编译](pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md)、[五库实际结果](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)。

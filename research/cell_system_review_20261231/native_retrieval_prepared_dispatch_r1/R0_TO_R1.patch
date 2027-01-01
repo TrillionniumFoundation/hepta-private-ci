@@ -1,0 +1,235 @@
+--- a/codex-rs/hepta-infer-core/src/native_retrieval_delivery_binding.rs
++++ b/codex-rs/hepta-infer-core/src/native_retrieval_delivery_binding.rs
+@@ -2,7 +2,13 @@
+ //! These checks do not authenticate a typed retrieval reply or a provider.
+ use codex_hepta_types::Digest32;
+ 
++use super::NativeEvent;
+ use super::NativeRetrievalDispatchInputV1;
++use super::super::super::native::NativeDispatchRejection;
++use super::super::super::native::NativeOwnerAuthority;
++use super::super::super::native::NativeRunOutput;
++use super::super::super::validate_digest;
++use super::super::super::validate_identity;
+ use super::super::NativeRetrievalIntentV1;
+ use super::super::super::Error;
+ 
+@@ -126,3 +132,71 @@
+         .map_err(|_| Error::CorruptJournal("retrieval preparation encode"))?;
+     Ok(Digest32::of_parts(&[b"hepta.native-retrieval.prepared-dispatch.v1\0", &bytes]).to_string())
+ }
++
++/// Borrowed preallocation guards. The original native validator still decides
++/// state transitions and outcome semantics after these accepted-size bounds.
++pub(super) fn lifecycle_request(request_id: &str) -> Result<(), Error> {
++    validate_identity(request_id, "native request")
++}
++
++pub(super) fn lifecycle_started(request_id: &str, turn_id: &str) -> Result<(), Error> {
++    lifecycle_request(request_id)?;
++    validate_identity(turn_id, "native turn")
++}
++
++pub(super) fn lifecycle_reason(request_id: &str, reason: &str) -> Result<(), Error> {
++    lifecycle_request(request_id)?;
++    if reason.is_empty() || reason.len() > 4096 {
++        return Err(Error::InvalidTransition);
++    }
++    Ok(())
++}
++
++pub(super) fn lifecycle_rejection(
++    request_id: &str,
++    rejection: &NativeDispatchRejection,
++) -> Result<(), Error> {
++    lifecycle_reason(request_id, &rejection.reason)?;
++    validate_digest(&rejection.response_digest, "native dispatch rejection")
++}
++
++pub(super) fn lifecycle_observation(
++    request_id: &str,
++    output: &NativeRunOutput,
++) -> Result<(), Error> {
++    lifecycle_request(request_id)?;
++    // NativeDispatch identities and NativeRequest.model have these original
++    // byte limits. Output must match them, so this rejects no valid transition.
++    if output.thread_id.len() > 128 || output.model_provider.len() > 128
++        || output.model.len() > 256 || output.turn_id.len() > 128
++        || output.output.len() > 1024 * 1024
++        || output.stop_reason.as_ref().is_some_and(|reason| reason.len() > 4096)
++    {
++        return Err(Error::CapacityExceeded);
++    }
++    if !output.turn_id.is_empty() {
++        validate_identity(&output.turn_id, "native turn")?;
++    }
++    if let Some(digest) = &output.codex_terminal_correlation_digest {
++        validate_digest(digest, "native codex terminal correlation")?;
++    }
++    if let NativeOwnerAuthority::Lost { reason } = &output.owner_authority
++        && (reason.is_empty() || reason.len() > 4096)
++    {
++        return Err(Error::InvalidIdentity("owner authority loss reason"));
++    }
++    Ok(())
++}
++
++pub(super) fn lifecycle(event: &NativeEvent) -> Result<(), Error> {
++    match event {
++        NativeEvent::Started { request_id, turn_id } => lifecycle_started(request_id, turn_id),
++        NativeEvent::RejectBeforeStart { request_id, rejection } =>
++            lifecycle_rejection(request_id, rejection),
++        NativeEvent::AbortBeforeEffect { request_id, reason } => lifecycle_reason(request_id, reason),
++        NativeEvent::Observe { request_id, output } => lifecycle_observation(request_id, output),
++        NativeEvent::Cancel { request_id } => lifecycle_request(request_id),
++        NativeEvent::Reserve { .. } | NativeEvent::Dispatch { .. } | NativeEvent::Stop { .. } =>
++            Err(Error::InvalidTransition),
++    }
++}
+--- a/codex-rs/hepta-infer-core/src/native_retrieval_delivery.rs
++++ b/codex-rs/hepta-infer-core/src/native_retrieval_delivery.rs
+@@ -116,6 +116,7 @@
+         proof: NativeRetrievalSendProofV1,
+         reason: String,
+     ) -> Result<NativeRunRecord, Error> {
++        binding::lifecycle_reason(&proof.native_request_id, &reason)?;
+         self.require_retrieval_send_proof(&proof)?;
+         self.commit_retrieval_lifecycle(&proof.native_request_id, NativeEvent::AbortBeforeEffect {
+             request_id: proof.native_request_id.clone(), reason,
+@@ -146,6 +147,9 @@
+     }
+ 
+     fn commit_retrieval_delivery(&mut self, event: Event) -> Result<(), Error> {
++        if let Event::Transition { transition, .. } = &event {
++            binding::lifecycle(transition)?;
++        }
+         self.require_retrieval_writer()?;
+         let is_prepare = matches!(&event, Event::Prepare { .. });
+         let encoded = format!("{JOURNAL_PREFIX}{}\n",
+--- a/codex-rs/hepta-infer-core/src/native_retrieval_delivery_lifecycle.rs
++++ b/codex-rs/hepta-infer-core/src/native_retrieval_delivery_lifecycle.rs
+@@ -1,6 +1,7 @@
+ //! Reuse the original native transition validator under the dedicated profile.
+ //! These trusted host ports retain unknown execution and unknown token usage.
+ use super::NativeEvent;
++use super::binding;
+ use super::journal::Event;
+ use super::super::super::DurableInferenceControl;
+ use super::super::super::Error;
+@@ -12,6 +13,7 @@
+     pub fn native_retrieval_started_v1(
+         &mut self, request_id: &str, turn_id: String,
+     ) -> Result<NativeRunRecord, Error> {
++        binding::lifecycle_started(request_id, &turn_id)?;
+         self.commit_retrieval_lifecycle(request_id, NativeEvent::Started {
+             request_id: request_id.to_string(), turn_id,
+         })
+@@ -20,6 +22,7 @@
+     pub fn reject_native_retrieval_before_start_v1(
+         &mut self, request_id: &str, rejection: NativeDispatchRejection,
+     ) -> Result<NativeRunRecord, Error> {
++        binding::lifecycle_rejection(request_id, &rejection)?;
+         self.commit_retrieval_lifecycle(request_id, NativeEvent::RejectBeforeStart {
+             request_id: request_id.to_string(), rejection,
+         })
+@@ -29,6 +32,7 @@
+     pub fn cancel_native_retrieval_v1(
+         &mut self, request_id: &str,
+     ) -> Result<NativeRunRecord, Error> {
++        binding::lifecycle_request(request_id)?;
+         let prepared = self.native_retrieval_prepared_dispatch_v1(request_id)?
+             .ok_or(Error::RequestNotFound)?;
+         if prepared.current().cancel_requested {
+@@ -44,6 +48,7 @@
+     pub fn settle_native_retrieval_v1(
+         &mut self, request_id: &str, output: NativeRunOutput,
+     ) -> Result<NativeRunRecord, Error> {
++        binding::lifecycle_observation(request_id, &output)?;
+         self.commit_retrieval_lifecycle(request_id, NativeEvent::Observe {
+             request_id: request_id.to_string(), output,
+         })
+@@ -52,6 +57,8 @@
+     pub(super) fn commit_retrieval_lifecycle(
+         &mut self, request_id: &str, transition: NativeEvent,
+     ) -> Result<NativeRunRecord, Error> {
++        binding::lifecycle(&transition)?;
++        binding::lifecycle_request(request_id)?;
+         let prepared = self.native_retrieval_prepared_dispatch_v1(request_id)?
+             .ok_or(Error::RequestNotFound)?;
+         let preparation_digest = prepared.preparation_digest().to_string();
+--- a/codex-rs/hepta-infer-core/src/native_retrieval_delivery_tests.rs
++++ b/codex-rs/hepta-infer-core/src/native_retrieval_delivery_tests.rs
+@@ -6,6 +6,8 @@
+ use std::io::Write;
+ 
+ use crate::durable_control::native::NativeBoundaryStatus;
++use crate::durable_control::native::NativeDispatchRejection;
++use crate::durable_control::native::NativeDispatchRejectionStatus;
+ use crate::durable_control::native::NativeOwnerAuthority;
+ use crate::durable_control::native::NativeRunOutput;
+ use crate::durable_control::native::NativeRunStatus;
+@@ -264,3 +266,64 @@
+     assert!(matches!(prepare(&mut a, &a_custody, &input).unwrap(),
+         NativeRetrievalPreparedV1::Existing(_)));
+ }
++
++#[test]
++fn oversized_lifecycle_inputs_reject_without_changing_journal_facts_or_reserve() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.open();
++    let custody = admitted(&mut owner, "a");
++    let input = input(&custody);
++    let NativeRetrievalPreparedV1::Fresh { record, proof } =
++        prepare(&mut owner, &custody, &input).unwrap() else { panic!("fresh prepare") };
++    let before = fs::read(fixture.path()).unwrap();
++    let reserved = owner.native_retrieval.pending_response_bytes();
++    assert_eq!(reserved, crate::durable_control::MAX_JOURNAL_LINE_BYTES as u64);
++    assert!(owner.native_retrieval_started_v1("a", "t".repeat(129)).is_err());
++    assert!(owner.cancel_native_retrieval_v1(&"x".repeat(129)).is_err());
++    for index in 0..2 {
++        let rejection = NativeDispatchRejection {
++            status: NativeDispatchRejectionStatus::Overloaded,
++            reason: if index == 0 { "r".repeat(4097) } else { "bounded reason".into() },
++            response_digest: if index == 1 { "a".repeat(65) } else { "a".repeat(64) },
++            retry_safe_before_admission: true,
++        };
++        assert!(owner.reject_native_retrieval_before_start_v1("a", rejection).is_err());
++        assert_eq!(fs::read(fixture.path()).unwrap(), before);
++    }
++    for index in 0..8 {
++        let mut output = NativeRunOutput {
++            thread_id: input.dispatch.thread_id.clone(), turn_id: String::new(),
++            model: "original".into(), model_provider: input.dispatch.model_provider.clone(),
++            status: NativeRunStatus::Indeterminate, boundary_status: NativeBoundaryStatus::Indeterminate,
++            output: String::new(), observed_output_tokens: None, terminal_observed: false,
++            stop_reason: None, owner_authority: NativeOwnerAuthority::Unverified,
++            codex_terminal_correlation_digest: None,
++        };
++        match index {
++            0 => output.output = "o".repeat(1024 * 1024 + 1),
++            1 => output.stop_reason = Some("s".repeat(4097)),
++            2 => output.owner_authority = NativeOwnerAuthority::Lost { reason: "l".repeat(4097) },
++            3 => output.turn_id = "t".repeat(129),
++            4 => output.thread_id = "t".repeat(129),
++            5 => output.model_provider = "p".repeat(129),
++            6 => output.model = "m".repeat(257),
++            7 => output.codex_terminal_correlation_digest = Some("a".repeat(65)),
++            _ => unreachable!(),
++        }
++        assert!(owner.settle_native_retrieval_v1("a", output).is_err());
++        assert_eq!(fs::read(fixture.path()).unwrap(), before);
++        assert_eq!(owner.native_retrieval_prepared_dispatch_v1("a").unwrap(), Some(&record));
++        assert_eq!(owner.native_retrieval.pending_response_bytes(), reserved);
++        assert_eq!(owner.native_retrieval_exchange_v1("a", 1).unwrap().unwrap().reply_bytes(),
++            Some(custody.reply.as_slice()));
++    }
++    assert!(owner.abort_native_retrieval_before_effect_v1(proof, "a".repeat(4097)).is_err());
++    assert_eq!(fs::read(fixture.path()).unwrap(), before);
++    assert_eq!(owner.native_record("a"), Some(record.current()));
++    assert_eq!(owner.native_retrieval.pending_response_bytes(), reserved);
++    drop(owner);
++    let cold = fixture.open();
++    assert_eq!(cold.native_retrieval_prepared_dispatch_v1("a").unwrap(), Some(&record));
++    assert_eq!(cold.native_retrieval.pending_response_bytes(), reserved);
++    assert_eq!(fs::read(fixture.path()).unwrap(), before);
++}

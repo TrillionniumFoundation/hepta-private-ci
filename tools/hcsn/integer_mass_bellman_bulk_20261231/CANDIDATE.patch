@@ -1,0 +1,152 @@
+--- original/integer_mass_bellman.hepta
++++ candidate/integer_mass_bellman_bulk_v1.hepta
+@@ -94,8 +94,31 @@
+   v23:u32 = const() {"value":0}
+   ret(v23)
+ end
+-fn im_zero(v0:mutbuf,v1:usize,v2:usize) -> (u32) effects(write,trap) entry(entry)
+-block entry(v0:mutbuf,v1:usize,v2:usize)
++fn im_zero(v100:mutbuf,v101:usize,v102:usize) -> (u32) effects(write,trap) entry(entry)
++block entry(v100:mutbuf,v101:usize,v102:usize)
++  v103:usize = const() {"value":0}
++  v104:bool = compare.eq(v102,v103)
++  branch v104 fast_done() extent(v100,v101,v102)
++block extent(v105:mutbuf,v106:usize,v107:usize)
++  v108:usize = buffer.len(v105)
++  v109:bool = compare.le(v106,v108)
++  branch v109 range(v105,v106,v107,v108) scalar_entry(v105,v106,v107)
++block range(v110:mutbuf,v111:usize,v112:usize,v113:usize)
++  v114:usize = int.sub.checked(v113,v111)
++  v115:usize = const() {"value":4}
++  v116:usize = int.div.checked(v114,v115)
++  v117:bool = compare.le(v112,v116)
++  branch v117 fill(v110,v111,v112) scalar_entry(v110,v111,v112)
++block fill(v118:mutbuf,v119:usize,v120:usize)
++  v121:usize = const() {"value":4}
++  v122:usize = int.mul.checked(v120,v121)
++  v123:u8 = const() {"value":0}
++  _ = buffer.fill_range(v118,v119,v122,v123)
++  jump fast_done()
++block fast_done()
++  v124:u32 = const() {"value":0}
++  ret(v124)
++block scalar_entry(v0:mutbuf,v1:usize,v2:usize)
+   v3:usize = const() {"value":0}
+   jump loop(v0,v1,v2,v3)
+ block loop(v4:mutbuf,v5:usize,v6:usize,v7:usize)
+@@ -114,8 +137,43 @@
+   v20:u32 = const() {"value":0}
+   ret(v20)
+ end
+-fn im_copy(v0:mutbuf,v1:usize,v2:usize,v3:usize) -> (u32) effects(read,write,trap) entry(entry)
+-block entry(v0:mutbuf,v1:usize,v2:usize,v3:usize)
++fn im_copy(v100:mutbuf,v101:usize,v102:usize,v103:usize) -> (u32) effects(read,write,trap) entry(entry)
++block entry(v100:mutbuf,v101:usize,v102:usize,v103:usize)
++  v104:usize = const() {"value":0}
++  v105:bool = compare.eq(v103,v104)
++  branch v105 fast_done() extent(v100,v101,v102,v103)
++block extent(v106:mutbuf,v107:usize,v108:usize,v109:usize)
++  v110:usize = buffer.len(v106)
++  v111:bool = compare.le(v107,v110)
++  v112:bool = compare.le(v108,v110)
++  v113:bool = bool.and(v111,v112)
++  branch v113 range(v106,v107,v108,v109,v110) scalar_entry(v106,v107,v108,v109)
++block range(v114:mutbuf,v115:usize,v116:usize,v117:usize,v118:usize)
++  v119:usize = int.sub.checked(v118,v115)
++  v120:usize = int.sub.checked(v118,v116)
++  v121:usize = const() {"value":4}
++  v122:usize = int.div.checked(v119,v121)
++  v123:usize = int.div.checked(v120,v121)
++  v124:bool = compare.le(v117,v122)
++  v125:bool = compare.le(v117,v123)
++  v126:bool = bool.and(v124,v125)
++  branch v126 direction(v114,v115,v116,v117) scalar_entry(v114,v115,v116,v117)
++block direction(v127:mutbuf,v128:usize,v129:usize,v130:usize)
++  v131:usize = const() {"value":4}
++  v132:usize = int.mul.checked(v130,v131)
++  v133:bool = compare.le(v128,v129)
++  branch v133 move(v127,v128,v129,v132) overlap(v127,v128,v129,v130,v132)
++block overlap(v134:mutbuf,v135:usize,v136:usize,v137:usize,v138:usize)
++  v139:usize = int.sub.checked(v135,v136)
++  v140:bool = compare.ge(v139,v138)
++  branch v140 move(v134,v135,v136,v138) scalar_entry(v134,v135,v136,v137)
++block move(v141:mutbuf,v142:usize,v143:usize,v144:usize)
++  _ = buffer.move_within(v141,v142,v143,v144)
++  jump fast_done()
++block fast_done()
++  v145:u32 = const() {"value":0}
++  ret(v145)
++block scalar_entry(v0:mutbuf,v1:usize,v2:usize,v3:usize)
+   v4:usize = const() {"value":0}
+   jump loop(v0,v1,v2,v3,v4)
+ block loop(v5:mutbuf,v6:usize,v7:usize,v8:usize,v9:usize)
+@@ -370,7 +428,7 @@
+ block outer(v12:mutbuf,v13:usize,v14:usize,v15:usize,v16:usize,v17:usize,v18:usize)
+   v19:bool = compare.lt(v18,v15)
+   v20:usize = const() {"value":0}
+-  branch v19 row(v12,v13,v14,v15,v16,v17,v18) copy(v12,v13,v20)
++  branch v19 row(v12,v13,v14,v15,v16,v17,v18) copy_dispatch(v12,v13,v20)
+ block row(v21:mutbuf,v22:usize,v23:usize,v24:usize,v25:usize,v26:usize,v27:usize)
+   v28:usize = const() {"value":4}
+   v29:usize = int.mul.checked(v27,v28)
+@@ -417,6 +475,60 @@
+   v92:usize = const() {"value":1}
+   v93:usize = int.add.checked(v83,v92)
+   jump outer(v77,v78,v79,v80,v81,v82,v93)
++block copy_dispatch(v200:mutbuf,v201:usize,v202:usize)
++  v203:usize = buffer.len(v200)
++  v204:usize = const() {"value":106136}
++  v205:bool = compare.ge(v203,v204)
++  v206:bool = compare.le(v201,v203)
++  v207:bool = bool.and(v205,v206)
++  branch v207 copy_range(v200,v201,v202,v203) copy(v200,v201,v202)
++block copy_range(v208:mutbuf,v209:usize,v210:usize,v211:usize)
++  v212:usize = int.sub.checked(v211,v209)
++  v213:usize = const() {"value":704}
++  v214:bool = compare.ge(v212,v213)
++  branch v214 copy_alias(v208,v209,v210) copy(v208,v209,v210)
++block copy_alias(v215:mutbuf,v216:usize,v217:usize)
++  v218:usize = const() {"value":704}
++  v219:usize = int.add.checked(v216,v218)
++  v220:usize = const() {"value":104728}
++  v221:usize = const() {"value":106136}
++  v222:bool = compare.le(v219,v220)
++  v223:bool = compare.ge(v216,v221)
++  v224:bool = bool.or(v222,v223)
++  v225:usize = const() {"value":1484}
++  v226:usize = const() {"value":1488}
++  v227:bool = compare.le(v219,v225)
++  v228:bool = compare.ge(v216,v226)
++  v229:bool = bool.or(v227,v228)
++  v230:bool = bool.and(v224,v229)
++  branch v230 copy_bulk(v215,v216) copy(v215,v216,v217)
++block copy_bulk(v231:mutbuf,v232:usize)
++  v233:usize = const() {"value":104728}
++  v234:usize = const() {"value":704}
++  _ = buffer.move_within(v231,v232,v233,v234)
++  v235:usize = const() {"value":1484}
++  v236:u32 = call(v231,v235) {"function":"load32rw"}
++  v237:usize = const() {"value":0}
++  jump high_loop(v231,v237,v236)
++block high_loop(v238:mutbuf,v239:usize,v240:u32)
++  v241:usize = const() {"value":176}
++  v242:bool = compare.lt(v239,v241)
++  branch v242 high_item(v238,v239,v240) high_done(v238,v240)
++block high_item(v243:mutbuf,v244:usize,v245:u32)
++  v246:usize = const() {"value":4}
++  v247:usize = int.mul.checked(v244,v246)
++  v248:usize = const() {"value":105432}
++  v249:usize = int.add.checked(v248,v247)
++  v250:u32 = call(v243,v249) {"function":"load32rw"}
++  v251:u32 = bit.or(v245,v250)
++  v252:usize = const() {"value":1}
++  v253:usize = int.add.checked(v244,v252)
++  jump high_loop(v243,v253,v251)
++block high_done(v254:mutbuf,v255:u32)
++  v256:usize = const() {"value":1484}
++  v257:u32 = call(v254,v256,v255) {"function":"store32"}
++  v258:u32 = const() {"value":0}
++  ret(v258)
+ block copy(v94:mutbuf,v95:usize,v96:usize)
+   v97:usize = const() {"value":176}
+   v98:bool = compare.lt(v96,v97)

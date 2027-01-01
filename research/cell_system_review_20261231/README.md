@@ -1,5 +1,29 @@
 # Hepta Cell系统审计与研究索引
 
+## 本次追加的实际验证
+
+[连续先验短流数学门](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)已完成唯一原执行：outer/child均0，765个前缀、73,686次比较、196,602个精确隐路径权重，最大绝对误差2.983724378680108e-16，低于固定2e-12。root完整读取231,143B原结果并核全部前缀与聚合；公有原件、执行封套和独立归档检查一并保存。归档collector的outer125保留，后续只读ZIP核验outer0；未重跑数学。
+
+[独立长流组合参考](pred_count_kernel/COMBINATORIAL_ORACLE_PROOF_ZH.md)直接按游程分拆计数，实际V8 BigInt检查通过：65,520条隐路径、798,720个逐格对照，长度1—64面板的85,760项边缘恒等式，以及74,880个u64字节读回。8例完整输入/期望已冻结，含四个真实63→64转移及超过2^53的计数；HIA/VM/native执行仍须新内核自身的原结果。
+
+[N2b.2准备核心R1](native_retrieval_prepared_dispatch_r1/REVIEW_ZH.md)已修复生命周期校验晚于克隆/序列化的问题，两份独审核对原状态规则和全部补丁。研究交付含完整10源、9个尚未编译的用例和三方合并前提；没有覆盖正在验证的57源或安装成生产consumer。57源格式差异的[另一份独立审查](canonical_rust_materialization/NATIVE_N2B57_FORMAT_INDEPENDENT_REVIEW_ZH.md)也已保存。五库原门现已outer1：同源Codex和worker构建通过，lib --no-run因新增fixture对Sha256Digest误用Display转换报E0599，实际测试0；最小修复与新版本门继续推进。
+
+以下保留上次发布时点的源阶段描述；新增实际资格见[验证记录第66—68节](VALIDATION.md)。
+
+## 上次发布的源阶段与既有结果
+
+新增[连续先验联合参考](pred_continuous_prior/THEORY_ZH.md)与[Core v9 整数计数核](pred_count_kernel/COUNT_KERNEL_PROOF_ZH.md)，两者均保留首观察无 hazard、完整参数–状态相关和 64 步上限。三份 Python 源已 AST 检查，HIA 的九函数已独立静审且生成器逐字复现；此处发布时的新候选 import、forward、官方 HIA 解析、编译与 native 均为 0。[有限求积推导](pred_continuous_prior/FINITE_QUADRATURE_THEORY_ZH.md)及[33×33 先验 Gaussian 附加命题](pred_continuous_prior/PRIOR_GAUSSIAN_BOUND_ZH.md)给出另一种有限积分表示，尚无节点构造、机器精度或速度成绩。真实参数不在节点集内，本身不是有限积分错误的充分证据。
+
+[HIA bulk 数值资格](finite_native_bridge/bulk_numeric_v1/NUMERIC_RESULT_V1_ZH.md)与后续[完整输出帧 R1](finite_native_bridge/FULL_FRAME_R1_RESULT_ZH.md)各自保留原始终态。后者实际 outer 0：2 次编译发射、6 个 CoreVM case、6 次 admission native 调用，再进行 1 次原 owner 调用；正常路径 6,663,754 步。原 106,136 字节输出、15 个节点及头部通过 272 项独立只读检查，root Q 为 (1/2,1/2,413/512)，动作 observe；原调用完成、pending 为空、lease 释放。完整 162 成员私密归档已经原宿主持久化。该资格限于固定数值核、ABI 和原 owner 接口，生产模型采用为 0。
+
+[PRED 新诊断完整结果](pred_fresh_diagnostic_r1/RESULTS_ZH.md)已取回全部原始数组并核对 12 个成员 hash、1,257,728 个有限数值和 3,120 项聚合。两族全时点准确率仅增加 0.09765625 和 0.0732421875 个百分点；事后条件风险仍显示约 1.85 和 4.88 个百分点的分类超额。固定 bank 不含真参数，下一步检验观察驱动的参数表示与联合后验。[只读分析独审](pred_fresh_diagnostic_r1/SAVED_CONDITIONAL_RISK_INDEPENDENT_REVIEW_ZH.md)保留 64 独立 seed 对、特权 oracle 与事后分析的边界。
+
+[PRED 可辨识性与采样设计](pred_moment_identifiability/RESULT_ZH.md)完成一次 29,581 项精确检查，给出固定参数模型的反演条件、重叠协方差、颜色组界与共享参数反例；这不是实际 PRED 样本的模型资格或新采用决定。
+
+[Rust 39 源 R2](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)的监督失败和[R3](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)的缺输入编译失败保留。现已将原 docs/modules/MODULES.json 加入独立的[10,803 路径基底](canonical_rust_materialization/RUST_EXTERNAL_INPUT_R1_PUBLIC_RESULT.json)，原基底及 Git 元数据保持不变。随后[57 源 FORMAT R1](canonical_rust_materialization/NATIVE_N2B57_FORMAT_R1_RESULT.md)的 fmt 与 fmt --check 均真实 exit 0；36 文件格式变化、21 不变，全 57 源已取回并核对。该次调用实际 Rust 编译和测试仍为 0；五库、两个完整 capture 目标及 54 项必选新增用例另行执行。旧 UNKNOWN 与 SOURCE_ONLY 段落保留历史时点，最新状态见[验证记录第58—65节](VALIDATION.md)。
+
+并发主线已推进至 99041e08440d9952b81fee198cb62eea6642189c。其 NDU V10 发布记录包含完整 H36 图的原 8 项低层普通测试通过，原 7 项固定策略族测试另存；完整 2,478 节点 public entry、真实 owner 全图运行与新目标自然收益仍未由这两套测试建立。本轮读取原公开接受和说明，没有重跑这些套件。
+
 本目录汇集2026-12-31的仓库审计、机制研究、局部实现、数学资格及执行证据。**Cell路线延续既有DEVELOPMENT规划：保留ownership、稳定organ port与恢复协议，完善可替换kernel及真实consumer。** 七功能族、十一角色、十七合法绑定是现有实现，不是本目录新建的全局计划。
 
 唯一全局开发计划仍为[docs/DEVELOPMENT.md](../../docs/DEVELOPMENT.md)。本文档集回答三个问题：能否构建以Cell为单位的可改进系统、如何选择干细胞与分化数量、哪些现有框架连接必须补齐。结论是可以沿当前基础推进，但真正RSI、自然任务优势和端到端经济性需要各自独立证据，不能由角色名称、局部算术或单次编辑推出。
@@ -200,3 +224,33 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [多代采用判据](rsi_acceptance_r0/RSI_ACCEPTANCE_SEQUENCE_THEORY_ZH.md)补充跨确认轮次的错误预算、完整任务流统计单位和未决区间处理；精确有理数参考的原46项算术检查通过，独立静态审查完成，真实Agent任务/HIA调用/采用均为0。[HIA R2原件核对](finite_native_bridge/NATIVE_R2_RESULT_ZH.md)确认首个CoreVM case达到10M步上限，outer1、native0；接口复核已定位固定预算入口，下一步推进ABI保持优化。
 
 [共享写入器 scoped lint 收尾](c1_retrieval_actual_r1/LINT_RESOLUTION_ZH.md)：原fix0但范围守卫wrapper1保持；逐段审查两处等价poison写法后，新format-only原执行fmt0/outer0、13源不变，0重跑测试。干净main整合仍单独执行，不能沿用缺少Stage1模块的组合源覆盖主线。
+
+
+## 原 owner TerminalRead 的实际限定资格
+
+[TerminalRead 结果](terminal_read_qualification/RESULTS_ZH.md)：原唯一执行 outer0，infer-core 122 PASS、两项同源 Codex capture 集成 2 PASS，7 项新增只读视图用例各运行一次；保留原 core 1 项既有 ignored 历史测量。最终五源与受测字节相同，scoped fix/最终 fmt 无变化。三份主线父文件与冻结候选逐字匹配后纳入实现；资格仍为固定 9e 加阶段组合，干净 Rust workspace 的整合另行验证。该接口提供原终态与 capture 的借用读取，不赋予重派、当前权限或任务收益。
+
+
+## HIA bulk 候选完成实际编译
+
+[三 helper 的 ABI 保持优化](finite_native_bridge/BULK_KERNEL_SOURCE_REVIEW_ZH.md)及完整源码已保留。新 [compile-only 原执行](finite_native_bridge/bulk_compile_only_v1/BUILD_ONLY_RESULT_ZH.md) outer0：Core admission、同安装encoding重发检查通过，ELF150008B/SHA `e3848ba6d5064a141ab3fbdfd90136dddf9dbc464695c168ae8cbf30bd2959f2`；2次发射，CoreVM/native/owner/采用均0。固定H3头的7,540,370步是有前提的静态上界，尚无新参考执行步数。原R2的10M失败保留，下一独立资格继续使用原3case与10M门。
+
+
+## 历史记录：干净 Rust 源、PRED 诊断与下一资格（后续状态见第63—65节）
+
+[原内容基底恢复](canonical_rust_materialization/RESULTS_ZH.md)实际outer0：10,802路径全部核对，codex-rs子树与固定57a一致，独立local HEAD和原失败历史分别保留；构建/测试0。[39源组合协议R2](canonical_rust_materialization/CLEAN39_PROTOCOL_R2.json)保持4全lib、31必选新例和2个完整capture集成，使用同源Codex，最终字节必须等于受测源。唯一请求的观察通道报错，尚无可核终态或测试数；旧23或122+2不能代替它。
+
+[PRED新固定输入诊断](pred_fresh_diagnostic_r1/README.md)已取得原outer0/child0和完整冻结计数，1,257,728保存数值的独立核对通过，权重未变。root已取回小回执；两家族性能指标和大归档保管仍待原通道恢复，因此没有宣称性能提升或采用，旧诊断UNKNOWN不变。
+
+[完整HIA输出帧接口审查](finite_native_bridge/FULL_FRAME_INTERFACE_REVIEW_ZH.md)确认原owned invocation已有终止后完整buffer保管路径，不能从evaluate摘要反推已读原帧。新bulk数值请求已按[冻结协议](finite_native_bridge/bulk_numeric_v1/PUBLIC_NUMERIC_PROTOCOL_V1.json)提交，终态查询仍失败；不能继承compile-only通过或追加owner调用。
+
+
+## 当前增量：长流数值、HIA 编译与 Rust 实际失败
+
+[连续先验长流](pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md)通过一次 HeptaRuntime Colab 原执行：5个先验、20条固定观察流、64步，140精确检查点、280实现状态、452,440项比较。完整原始状态另经只读复核。直接互补候选的最大非零joint相对误差由约6.22e-15降至2.55e-15；两版最大绝对误差相同，尚未测试任务收益。
+
+[HIA count编译R1](pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md)原outer0，完成Core admission与两次机器码发射；ELF38,720B，CoreVM/native均0。此前R0在原service构造中超预算的失败保留。
+
+[Rust 57源R1](canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)实际五库797项：779 PASS、18 FAIL；54必现用例全部出现一次，40 PASS、14 FAIL。另有2项原ignored测量，capture未开始。最小修订正在处理配置/运行阶段、V2摘要输入和旧路径fixture。
+
+[条件误差推导R1](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_THEORY_R1_ZH.md)保留共同归一化因子，并补齐独审指出的额外摘要乘法下溢余量；[精确不等式](pred_continuous_prior/DIRECT_COMPLEMENT_ROUNDOFF_INEQUALITIES_R1.json)实际通过。详见[验证第69—72节](VALIDATION.md)。
