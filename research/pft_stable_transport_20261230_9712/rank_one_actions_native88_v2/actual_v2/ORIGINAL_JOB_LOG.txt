@@ -1,0 +1,356 @@
+﻿2027-01-01T10:19:31.8119986Z Current runner version: '2.338.2'
+2027-01-01T10:19:31.8144103Z ##[group]Runner Image Provisioner
+2027-01-01T10:19:31.8145004Z Hosted Compute Agent
+2027-01-01T10:19:31.8145554Z Version: 20261111.635
+2027-01-01T10:19:31.8146106Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-01T10:19:31.8146796Z Build Date: 2026-11-11T01:49:01Z
+2027-01-01T10:19:31.8147402Z Worker ID: {490c469f-3763-4eee-a737-fa8bad111ff8}
+2027-01-01T10:19:31.8148043Z Region: westus
+2027-01-01T10:19:31.8148559Z Cloud: Azure
+2027-01-01T10:19:31.8149043Z ##[endgroup]
+2027-01-01T10:19:31.8150323Z ##[group]Operating System
+2027-01-01T10:19:31.8150900Z Ubuntu
+2027-01-01T10:19:31.8151385Z 24.04.5
+2027-01-01T10:19:31.8151885Z LTS
+2027-01-01T10:19:31.8152336Z ##[endgroup]
+2027-01-01T10:19:31.8152841Z ##[group]Runner Image
+2027-01-01T10:19:31.8153584Z Image: ubuntu-24.04
+2027-01-01T10:19:31.8154084Z Version: 20261129.29.1
+2027-01-01T10:19:31.8155415Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-01T10:19:31.8156848Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-01T10:19:31.8157714Z ##[endgroup]
+2027-01-01T10:19:31.8158771Z ##[group]GITHUB_TOKEN Permissions
+2027-01-01T10:19:31.8160655Z Contents: read
+2027-01-01T10:19:31.8161162Z Metadata: read
+2027-01-01T10:19:31.8161719Z ##[endgroup]
+2027-01-01T10:19:31.8163942Z Secret source: Actions
+2027-01-01T10:19:31.8164878Z Cache mode: write
+2027-01-01T10:19:31.8165497Z Prepare workflow directory
+2027-01-01T10:19:31.8540644Z Prepare all required actions
+2027-01-01T10:19:31.8611944Z Getting action download info
+2027-01-01T10:19:32.3503239Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-01T10:19:32.5452274Z Download action repository 'actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d' (SHA:bb5e5575e12eb054fcabfc659449102a2e4d0c9d)
+2027-01-01T10:19:33.0392605Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-01T10:19:33.2583005Z Complete job name: once
+2027-01-01T10:19:33.3528512Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2027-01-01T10:19:33.3529603Z with:
+2027-01-01T10:19:33.3530098Z   fetch-depth: 1
+2027-01-01T10:19:33.3530639Z   persist-credentials: false
+2027-01-01T10:19:33.3531553Z   sparse-checkout: /research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2/
+
+2027-01-01T10:19:33.3532512Z   sparse-checkout-cone-mode: false
+2027-01-01T10:19:33.3533639Z   repository: TrillionniumFoundation/hepta-private-ci
+2027-01-01T10:19:33.3538686Z   token: ***
+2027-01-01T10:19:33.3539187Z   ssh-strict: true
+2027-01-01T10:19:33.3539689Z   ssh-user: git
+2027-01-01T10:19:33.3540176Z   clean: true
+2027-01-01T10:19:33.3540660Z   fetch-tags: false
+2027-01-01T10:19:33.3541277Z   show-progress: true
+2027-01-01T10:19:33.3541824Z   lfs: false
+2027-01-01T10:19:33.3542570Z   submodules: false
+2027-01-01T10:19:33.3543385Z   set-safe-directory: true
+2027-01-01T10:19:33.3544026Z   allow-unsafe-pr-checkout: false
+2027-01-01T10:19:33.3545070Z env:
+2027-01-01T10:19:33.3545797Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:33.3546899Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:33.3548001Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:33.3548829Z ##[endgroup]
+2027-01-01T10:19:33.8104845Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2027-01-01T10:19:33.8107779Z ##[group]Getting Git version info
+2027-01-01T10:19:33.8109350Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-01T10:19:33.8348414Z [command]/usr/bin/git version
+2027-01-01T10:19:33.8462919Z git version 2.56.1
+2027-01-01T10:19:33.8485218Z ##[endgroup]
+2027-01-01T10:19:33.8498813Z Temporarily overriding HOME='/home/runner/work/_temp/7a51c56b-03b9-4f2f-8398-e4e822256d1f' before making global git config changes
+2027-01-01T10:19:33.8504897Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T10:19:33.8509980Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-01T10:19:33.8557017Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-01T10:19:33.8561794Z ##[group]Initializing the repository
+2027-01-01T10:19:33.8565322Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-01T10:19:33.8872791Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-01T10:19:33.8876315Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-01T10:19:33.8878825Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-01T10:19:33.8880818Z hint: call:
+2027-01-01T10:19:33.8881969Z hint:
+2027-01-01T10:19:33.8883515Z hint: 	git config --global init.defaultBranch <name>
+2027-01-01T10:19:33.8885198Z hint:
+2027-01-01T10:19:33.8886858Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-01T10:19:33.8889324Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-01T10:19:33.8891302Z hint:
+2027-01-01T10:19:33.8892452Z hint: 	git branch -m <name>
+2027-01-01T10:19:33.8894392Z hint:
+2027-01-01T10:19:33.8897192Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-01T10:19:33.8911678Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2027-01-01T10:19:33.8930270Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-01T10:19:33.9001571Z ##[endgroup]
+2027-01-01T10:19:33.9005090Z ##[group]Disabling automatic garbage collection
+2027-01-01T10:19:33.9009789Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-01T10:19:33.9049188Z ##[endgroup]
+2027-01-01T10:19:33.9052082Z ##[group]Setting up auth
+2027-01-01T10:19:33.9067811Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T10:19:33.9128120Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T10:19:33.9764946Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T10:19:33.9799515Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T10:19:33.9984769Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T10:19:34.0019072Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T10:19:34.0206032Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-01T10:19:34.0243749Z ##[endgroup]
+2027-01-01T10:19:34.0245642Z ##[group]Fetching the repository
+2027-01-01T10:19:34.0258772Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +a00047986ed6f6848262ddc008c7c70219220288:refs/remotes/origin/research/pft-joint-transport-20261229-9712
+2027-01-01T10:19:34.6127029Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-01T10:19:34.6130096Z  * [new ref]         a00047986ed6f6848262ddc008c7c70219220288 -> origin/research/pft-joint-transport-20261229-9712
+2027-01-01T10:19:34.6135268Z ##[endgroup]
+2027-01-01T10:19:34.6137258Z ##[group]Determining the checkout info
+2027-01-01T10:19:34.6139122Z ##[endgroup]
+2027-01-01T10:19:34.6140711Z ##[group]Setting up sparse checkout
+2027-01-01T10:19:34.6145882Z [command]/usr/bin/git config core.sparseCheckout true
+2027-01-01T10:19:34.6186724Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2027-01-01T10:19:34.6220203Z .git/info/sparse-checkout
+2027-01-01T10:19:34.6228927Z ##[endgroup]
+2027-01-01T10:19:34.6235722Z ##[group]Checking out the ref
+2027-01-01T10:19:34.6238525Z [command]/usr/bin/git checkout --progress --force -B research/pft-joint-transport-20261229-9712 refs/remotes/origin/research/pft-joint-transport-20261229-9712
+2027-01-01T10:19:35.3140312Z Switched to a new branch 'research/pft-joint-transport-20261229-9712'
+2027-01-01T10:19:35.3145898Z branch 'research/pft-joint-transport-20261229-9712' set up to track 'origin/research/pft-joint-transport-20261229-9712'.
+2027-01-01T10:19:35.3157837Z ##[endgroup]
+2027-01-01T10:19:35.3214145Z [command]/usr/bin/git log -1 --format=%H
+2027-01-01T10:19:35.3232112Z a00047986ed6f6848262ddc008c7c70219220288
+2027-01-01T10:19:35.3244504Z ##[group]Removing auth
+2027-01-01T10:19:35.3249662Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T10:19:35.3281658Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T10:19:35.3564606Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T10:19:35.3577138Z http.https://github.com/.extraheader
+2027-01-01T10:19:35.3585773Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-01T10:19:35.3617350Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T10:19:35.3872647Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T10:19:35.3905036Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T10:19:35.4148744Z ##[endgroup]
+2027-01-01T10:19:35.4341926Z ##[group]Run python3 -I -B -S - <<'PY'
+2027-01-01T10:19:35.4342392Z [36;1mpython3 -I -B -S - <<'PY'[0m
+2027-01-01T10:19:35.4342724Z [36;1mimport hashlib,json,os,pathlib[0m
+2027-01-01T10:19:35.4343242Z [36;1mp=pathlib.Path(os.environ["PACKAGE"])[0m
+2027-01-01T10:19:35.4343632Z [36;1mraw=(p/"ADMISSION.json").read_bytes()[0m
+2027-01-01T10:19:35.4344202Z [36;1massert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==os.environ["PFT_ADMISSION_SHA"][0m
+2027-01-01T10:19:35.4344736Z [36;1ma=json.loads(raw)[0m
+2027-01-01T10:19:35.4345102Z [36;1mep=pathlib.Path(os.environ["GITHUB_EVENT_PATH"])[0m
+2027-01-01T10:19:35.4345505Z [36;1massert ep.stat().st_size<=1048576[0m
+2027-01-01T10:19:35.4345828Z [36;1me=json.loads(ep.read_bytes())[0m
+2027-01-01T10:19:35.4346140Z [36;1massert a["root_admitted"] is True[0m
+2027-01-01T10:19:35.4346562Z [36;1massert a["namespace"]=="pft971240-rankone-actions-native88-v2"[0m
+2027-01-01T10:19:35.4347308Z [36;1massert a["repository"]==os.environ["GITHUB_REPOSITORY"]=="TrillionniumFoundation/hepta-private-ci"[0m
+2027-01-01T10:19:35.4347983Z [36;1massert a["ref"]==os.environ["GITHUB_REF"]=="refs/heads/research/pft-joint-transport-20261229-9712"[0m
+2027-01-01T10:19:35.4348603Z [36;1massert os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"[0m
+2027-01-01T10:19:35.4349254Z [36;1massert e["before"]==a["expected_before"] and e["after"]==os.environ["GITHUB_SHA"] and e["deleted"] is False[0m
+2027-01-01T10:19:35.4349777Z [36;1mf=(p/"source/SOURCE_FREEZE_ACTIONS_V2.json").read_bytes()[0m
+2027-01-01T10:19:35.4350328Z [36;1massert hashlib.sha256(f).hexdigest()==a["source_freeze_sha256"]==os.environ["PFT_FREEZE_SHA"][0m
+2027-01-01T10:19:35.4350916Z [36;1mprint(json.dumps({"admission_verified":True,"models":0,"run_attempt":1},sort_keys=True))[0m
+2027-01-01T10:19:35.4351329Z [36;1mPY[0m
+2027-01-01T10:19:35.4384011Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T10:19:35.4384366Z env:
+2027-01-01T10:19:35.4384715Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:35.4385248Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:35.4385849Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:35.4386235Z ##[endgroup]
+2027-01-01T10:19:35.4674106Z {"admission_verified": true, "models": 0, "run_attempt": 1}
+2027-01-01T10:19:35.4816029Z ##[group]Run actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+2027-01-01T10:19:35.4816425Z with:
+2027-01-01T10:19:35.4816628Z   python-version: 3.13.18
+2027-01-01T10:19:35.4816853Z   architecture: x64
+2027-01-01T10:19:35.4817055Z   check-latest: false
+2027-01-01T10:19:35.4817279Z   allow-prereleases: false
+2027-01-01T10:19:35.4817503Z   freethreaded: false
+2027-01-01T10:19:35.4817977Z   mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+2027-01-01T10:19:35.4820810Z   token: ***
+2027-01-01T10:19:35.4821017Z   update-environment: true
+2027-01-01T10:19:35.4821247Z env:
+2027-01-01T10:19:35.4821567Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:35.4822094Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:35.4822616Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:35.4823033Z ##[endgroup]
+2027-01-01T10:19:35.6026387Z ##[group]Installed versions
+2027-01-01T10:19:35.6106975Z Successfully set up CPython (3.13.18)
+2027-01-01T10:19:35.6107877Z ##[endgroup]
+2027-01-01T10:19:35.6270734Z ##[group]Run "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+2027-01-01T10:19:35.6271277Z [36;1m"$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \[0m
+2027-01-01T10:19:35.6271698Z [36;1m  --admission "$PACKAGE/ADMISSION.json" \[0m
+2027-01-01T10:19:35.6272029Z [36;1m  --admission-sha256 "$PFT_ADMISSION_SHA" \[0m
+2027-01-01T10:19:35.6272345Z [36;1m  --freeze-sha256 "$PFT_FREEZE_SHA" \[0m
+2027-01-01T10:19:35.6272746Z [36;1m  --out "$RUNNER_TEMP/pft971240-rankone-actions-native88-v2-$GITHUB_RUN_ID"[0m
+2027-01-01T10:19:35.6399795Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T10:19:35.6400495Z env:
+2027-01-01T10:19:35.6401158Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:35.6402496Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:35.6403904Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:35.6405116Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:35.6406354Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-01T10:19:35.6407543Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:35.6408383Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:35.6409021Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:35.6409713Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-01T10:19:35.6410442Z   PFT_EXACT_PYTHON: /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+2027-01-01T10:19:35.6411077Z ##[endgroup]
+2027-01-01T10:19:41.9256392Z PFT_RANKONE_ACTIONS_RUN_RECEIPT_BEGIN
+2027-01-01T10:19:41.9317483Z {"actions_context":{"event":"push","head_sha":"a00047986ed6f6848262ddc008c7c70219220288","ref":"refs/heads/research/pft-joint-transport-20261229-9712","repository":"TrillionniumFoundation/hepta-private-ci","run_attempt":1,"run_id":"53124661446"},"admission_identity":{"bytes":1275,"sha256":"603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748"},"artifact_inventory":{"INTENT.json":{"bytes":3783,"sha256":"6671be8093a97f98f27b66b5bc0ec462b64e8b354fa1f1978396638306ae82cb"},"logs/A.stderr":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"logs/A.stdout":{"bytes":26357,"sha256":"fb940a7a34fb495bbc6057723191ea1337905cde934a46a4b0006e392d4c1ec7"},"logs/B.stderr":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"logs/B.stdout":{"bytes":8860,"sha256":"b73ad68e9e6b67cdd9cdd15ef6aa70760ffaf64a65b1416d2f7f6d11ffdcb798"}},"artifact_total_before_final_receipt":39000,"automatic_retry":false,"base_executable_before":{"bytes":17752,"sha256":"5d782b88e6d48cc376d3e4b890539876ccaf7235acb1a265b7880ba471432cba"},"completed":false,"disk_before":{"available_bytes":91071160320,"minimum_bytes":6442450944,"space_reserved":false},"environment_package_model_imports_by_owner":0,"errors":[{"code":"PHASE_FAILED_B","stage":"actions_run","type":"ValueError"}],"intent_identity":{"bytes":3783,"sha256":"6671be8093a97f98f27b66b5bc0ec462b64e8b354fa1f1978396638306ae82cb"},"inventory_complete":true,"io":{"directory_fsync_returned":1,"file_fsync_returned":1,"os_release_lstat_attempted":4,"os_release_lstat_returned":4,"os_release_readlink_attempted":2,"os_release_readlink_returned":2,"os_release_resolve_attempted":2,"os_release_resolve_returned":2,"read_bytes_returned":926563,"read_close_returned":68,"read_open_attempted":68,"read_open_returned":68,"reads_attempted":135,"reads_returned":135,"reads_validated":68,"write_bytes_returned":3783,"write_close_returned":1,"write_open_attempted":1,"write_open_returned":1,"writes_attempted":1,"writes_returned":1},"normal_hepta_compute_request":false,"old_cloud_request_replayed":false,"os_release_resolution":{"completed":true,"entry":"/etc/os-release","entry_after":[2049,602,41471,21,1788704983000000000,1794942632123735032],"entry_before":[2049,602,41471,21,1788704983000000000,1794942632123735032],"generic_read_nofollow_unchanged":true,"identity":{"bytes":400,"sha256":"87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763"},"link_after":"../usr/lib/os-release","link_before":"../usr/lib/os-release","resolved_path":"/usr/lib/os-release","target_after":[2049,7777,33188,400,1788704983000000000,1794942633291741724],"target_before":[2049,7777,33188,400,1788704983000000000,1794942633291741724],"vendor":"/usr/lib/os-release"},"owner_cost_before_final_receipt":{"cpu_system_seconds":0.034849,"cpu_user_seconds":0.077898,"includes_setup_python_action":false,"peak_rss_kib":21272,"wall_seconds":5.521119248999998},"owner_limits":{"AS_bytes":8589934592,"AS_is_not_RSS":true,"FSIZE_bytes":1073741824,"affinity":[0],"cpu_seconds":[1200,1260],"nice":15,"one_affinity_cpu_is_not_a_cgroup_quota":true},"ownership":{"pidfd_required":true,"preexisting_children":0,"subreaper":true},"phases":[{"argv":["/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13","-I","-B","-S","/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2/source/env_supply_worker.py","--task-root","/home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446/environment/pft971240-rankone-exact-env-v1","--lock-sha","49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059","--lock-bytes","69357","--stage","acquire","--deadline","606.227204837"],"automatic_retry":false,"cleanup_errors":[],"complete_owned_cost_available":true,"completed":true,"cost_scope":"Owner wait4 records only; do not add inner scientific wait4 again. Maximum RSS is a maximum of recorded process-tree high-water marks, not simultaneous aggregate RSS. No-handle launches remain UNKNOWN even when no child is subsequently observed.","disk_last":{"entries":66,"hard_aggregate_quota":false,"logical_bytes":335682970},"errors":[],"handle_returned":true,"limits":{"address_space_bytes":536870912,"cpu_seconds":[60,90],"nice_at_least":15,"one_affinity_cpu":true,"per_file_bytes":209715200},"name":"A","owned_tree_empty":true,"pid":2366,"primary_exit_code":0,"primary_terminal_received":true,"raw_wait4_cpu_sum_seconds":1.0776309999999998,"raw_wait4_peak_rss_max_kib":31432,"start_attempted":true,"stderr":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"stderr_cap":4194304,"stdout":{"bytes":26357,"sha256":"fb940a7a34fb495bbc6057723191ea1337905cde934a46a4b0006e392d4c1ec7"},"stdout_cap":4194304,"terminal_unknown":false,"wait4":[{"exit_code":0,"input_blocks":6432,"involuntary_switches":226,"major_faults":12,"minor_faults":5286,"origin":"normal_poll","output_blocks":655864,"peak_rss_kib":31432,"pid":2366,"status":0,"system_seconds":0.319109,"user_seconds":0.7585219999999999,"voluntary_switches":4207}],"wall_seconds_through_cleanup":5.040306494000003,"whole_owned_cpu_seconds":1.0776309999999998,"worker_file_content_preserved_as_stdout":true,"worker_file_identity":{"bytes":26357,"sha256":"fb940a7a34fb495bbc6057723191ea1337905cde934a46a4b0006e392d4c1ec7"}},{"argv":["/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13","-I","-B","-S","/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2/source/env_supply_worker.py","--task-root","/home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446/environment/pft971240-rankone-exact-env-v1","--lock-sha","49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059","--lock-bytes","69357","--stage","verify","--deadline","76.268276961","--acquired-bytes","9213","--acquired-sha","8d4dd334409e9cf1bb6ef325cb43f82ea63f695dd39f8c1c448c7cc76bb59024"],"automatic_retry":false,"cleanup_errors":[],"complete_owned_cost_available":true,"completed":false,"cost_scope":"Owner wait4 records only; do not add inner scientific wait4 again. Maximum RSS is a maximum of recorded process-tree high-water marks, not simultaneous aggregate RSS. No-handle launches remain UNKNOWN even when no child is subsequently observed.","disk_last":{"entries":68,"hard_aggregate_quota":false,"logical_bytes":335682970},"errors":[{"code":"CHILD_EXIT","type":"ValueError"}],"handle_returned":true,"limits":{"address_space_bytes":536870912,"cpu_seconds":[30,45],"nice_at_least":15,"one_affinity_cpu":true,"per_file_bytes":1073741824},"name":"B","owned_tree_empty":true,"pid":2377,"primary_exit_code":1,"primary_terminal_received":true,"raw_wait4_cpu_sum_seconds":0.411168,"raw_wait4_peak_rss_max_kib":29156,"start_attempted":true,"stderr":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"stderr_cap":4194304,"stdout":{"bytes":8860,"sha256":"b73ad68e9e6b67cdd9cdd15ef6aa70760ffaf64a65b1416d2f7f6d11ffdcb798"},"stdout_cap":4194304,"terminal_unknown":false,"wait4":[{"exit_code":1,"input_blocks":0,"involuntary_switches":9,"major_faults":0,"minor_faults":5224,"origin":"normal_poll","output_blocks":48,"peak_rss_kib":29156,"pid":2377,"status":256,"system_seconds":0.045906999999999996,"user_seconds":0.365261,"voluntary_switches":3}],"wall_seconds_through_cleanup":0.458059617,"whole_owned_cpu_seconds":0.411168}],"provider":"github_actions","provider_cost_or_monetary_cost":null,"provisioning_outside_scientific_600_seconds":true,"push_event_identity":{"bytes":11915,"sha256":"126662240e2dfb77ca8f1bd0afab386436d259e46e6e0c29a8b86521a629aad7"},"receipt_cutoff":"Before final encode/write/fsync/stdout; Actions step duration is wider.","retention_scope":"All listed artifacts are uploaded by the following always() step, subject to its actual terminal. Verified supply objects and installed environment stay on the disposable runner; their full hashes and original URLs are retained, not duplicate large blobs. Failed .part download bytes receive a separate bounded environment-partials artifact. Unavailable artifact upload is retention incomplete.","runner_image":{"ID":"ubuntu","ImageOS":"ubuntu24","ImageVersion":"20261129.29.1","VERSION_ID":"24.04","image_binary_not_pinned":true,"os_release_identity":{"bytes":400,"sha256":"87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763"}},"schema":"pft.rankone.actions-native88.owner.v2","scientific_completed":false,"scientific_gates_passed":false,"setup_python_cpu_rss_download_attempts":null,"setup_runtime":{"base_prefix":"/opt/hostedtoolcache/Python/3.13.18/x64","compiler":"GCC 13.3.0","executable":"/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13","implementation":"CPython","manifest_commit":"955bee08215d4a64ebeed41119915bb55c1af231","official_release_digest_not_independently_observed":true,"old_colab_binary_same_claim":false,"python":"3.13.18","setup_python_action":"bb5e5575e12eb054fcabfc659449102a2e4d0c9d"},"source_after":{"ENVIRONMENT_SUPPLY_LOCK_V1.json":{"bytes":69357,"sha256":"49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059"},"PROVISION_BINDING_V1.json":{"bytes":10599,"sha256":"32fc9ef765e56f7ae6c1bc3926712debda627a8c3e1f926c3b276fafda1408ff"},"REQUIREMENTS_LOCK_V1.txt":{"bytes":3745,"sha256":"30e48e2270c6e86003849fe290e4dfb509e99ee5185855eb800ef549ac9d2ee3"},"SOFTWARE_LOCK_ORIGINAL.json":{"bytes":1399,"sha256":"834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"},"actions_metadata.py":{"bytes":10969,"sha256":"8c7031ebe2045106d4951c3e245b473bcc01b8c9691b7968ab74f6878bb62a59"},"actions_once.py":{"bytes":40000,"sha256":"db7572ba71bb61c0ae45d1c6bec3ad4db91862ed73d757eb6d9f0401f0d6191e"},"actions_owned_children.py":{"bytes":5784,"sha256":"bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"},"env_supply_worker.py":{"bytes":29123,"sha256":"822fe0c0f2a45645f5d513b3453d7a2d9c8ddad34d9da06b02a0fb495fc281c2"},"science/PROTOCOL_V1.json":{"bytes":12764,"sha256":"b5b5970a98f21de1e3b060770e1eab91c385af14ee72291ec7fbda620d0853c1"},"science/SOURCE_FREEZE_V1.json":{"bytes":2289,"sha256":"3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"},"science/frozen_cell_router.py":{"bytes":8822,"sha256":"064f96bb42698419478051524ca53c70846cc0fc1af164c2942afae852ba08dc"},"science/gated_native_driver.py":{"bytes":42427,"sha256":"8aaa782ce299fee276fe00dcf8d21e6675e67b33ff6cfa23462253d72f500032"},"science/gated_native_inputs.py":{"bytes":15645,"sha256":"e57735dd68144fb7763265df2790485d82b7a6902c11f5d7248a1afd65dbae1d"},"science/gated_native_outer.py":{"bytes":26205,"sha256":"897444d090a3e04241a8cf76d4303ce213793edddb738f901511a6e4898c00f9"},"science/reuse/config.json":{"bytes":698,"sha256":"f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"},"science/reuse/data/SOFTWARE_LOCK.json":{"bytes":1399,"sha256":"834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"},"science/reuse/science/greedy_io.py":{"bytes":3909,"sha256":"4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"},"science/reuse/science/greedy_loader_compat.py":{"bytes":9194,"sha256":"0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"},"science/reuse/science/kl_io.py":{"bytes":6976,"sha256":"9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"},"science/reuse/science/kl_metrics.py":{"bytes":7843,"sha256":"8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"},"science/reuse/science/kl_native.py":{"bytes":9432,"sha256":"0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"},"science/reuse/science/retention64_inputs.py":{"bytes":8460,"sha256":"9d6e887a9bfa1bf4ed7c5173a0a7bcd0bb929231b1217f80164838c4210a3e51"},"science/reuse/science/retention64_metrics.py":{"bytes":3911,"sha256":"cf0c7be821eb66d1b79cf5a74af2c6dbae81b441b5f65da6c1d157e0f6bbe743"},"science/wire_process_cleanup_v2.py":{"bytes":5292,"sha256":"68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"}},"source_before":{"ENVIRONMENT_SUPPLY_LOCK_V1.json":{"bytes":69357,"sha256":"49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059"},"PROVISION_BINDING_V1.json":{"bytes":10599,"sha256":"32fc9ef765e56f7ae6c1bc3926712debda627a8c3e1f926c3b276fafda1408ff"},"REQUIREMENTS_LOCK_V1.txt":{"bytes":3745,"sha256":"30e48e2270c6e86003849fe290e4dfb509e99ee5185855eb800ef549ac9d2ee3"},"SOFTWARE_LOCK_ORIGINAL.json":{"bytes":1399,"sha256":"834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"},"actions_metadata.py":{"bytes":10969,"sha256":"8c7031ebe2045106d4951c3e245b473bcc01b8c9691b7968ab74f6878bb62a59"},"actions_once.py":{"bytes":40000,"sha256":"db7572ba71bb61c0ae45d1c6bec3ad4db91862ed73d757eb6d9f0401f0d6191e"},"actions_owned_children.py":{"bytes":5784,"sha256":"bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"},"env_supply_worker.py":{"bytes":29123,"sha256":"822fe0c0f2a45645f5d513b3453d7a2d9c8ddad34d9da06b02a0fb495fc281c2"},"science/PROTOCOL_V1.json":{"bytes":12764,"sha256":"b5b5970a98f21de1e3b060770e1eab91c385af14ee72291ec7fbda620d0853c1"},"science/SOURCE_FREEZE_V1.json":{"bytes":2289,"sha256":"3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"},"science/frozen_cell_router.py":{"bytes":8822,"sha256":"064f96bb42698419478051524ca53c70846cc0fc1af164c2942afae852ba08dc"},"science/gated_native_driver.py":{"bytes":42427,"sha256":"8aaa782ce299fee276fe00dcf8d21e6675e67b33ff6cfa23462253d72f500032"},"science/gated_native_inputs.py":{"bytes":15645,"sha256":"e57735dd68144fb7763265df2790485d82b7a6902c11f5d7248a1afd65dbae1d"},"science/gated_native_outer.py":{"bytes":26205,"sha256":"897444d090a3e04241a8cf76d4303ce213793edddb738f901511a6e4898c00f9"},"science/reuse/config.json":{"bytes":698,"sha256":"f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"},"science/reuse/data/SOFTWARE_LOCK.json":{"bytes":1399,"sha256":"834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"},"science/reuse/science/greedy_io.py":{"bytes":3909,"sha256":"4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"},"science/reuse/science/greedy_loader_compat.py":{"bytes":9194,"sha256":"0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"},"science/reuse/science/kl_io.py":{"bytes":6976,"sha256":"9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"},"science/reuse/science/kl_metrics.py":{"bytes":7843,"sha256":"8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"},"science/reuse/science/kl_native.py":{"bytes":9432,"sha256":"0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"},"science/reuse/science/retention64_inputs.py":{"bytes":8460,"sha256":"9d6e887a9bfa1bf4ed7c5173a0a7bcd0bb929231b1217f80164838c4210a3e51"},"science/reuse/science/retention64_metrics.py":{"bytes":3911,"sha256":"cf0c7be821eb66d1b79cf5a74af2c6dbae81b441b5f65da6c1d157e0f6bbe743"},"science/wire_process_cleanup_v2.py":{"bytes":5292,"sha256":"68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"}},"source_unchanged":true,"status":"failed","terminal_unknown":false}
+2027-01-01T10:19:41.9371759Z PFT_RANKONE_ACTIONS_RUN_RECEIPT_END
+2027-01-01T10:19:41.9381631Z ##[error]Process completed with exit code 1.
+2027-01-01T10:19:41.9433530Z ##[group]Run python3 -I -B -S - <<'PY'
+2027-01-01T10:19:41.9433929Z [36;1mpython3 -I -B -S - <<'PY'[0m
+2027-01-01T10:19:41.9434252Z [36;1mimport hashlib,json,os,pathlib,resource,stat,time[0m
+2027-01-01T10:19:41.9434596Z [36;1mstart=time.monotonic()[0m
+2027-01-01T10:19:41.9434900Z [36;1mos.sched_setaffinity(0,{min(os.sched_getaffinity(0))})[0m
+2027-01-01T10:19:41.9435247Z [36;1mif os.nice(0)<15: os.nice(15-os.nice(0))[0m
+2027-01-01T10:19:41.9435594Z [36;1mresource.setrlimit(resource.RLIMIT_CPU,(10,15))[0m
+2027-01-01T10:19:41.9436002Z [36;1mresource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))[0m
+2027-01-01T10:19:41.9436425Z [36;1mresource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))[0m
+2027-01-01T10:19:41.9436814Z [36;1mresource.setrlimit(resource.RLIMIT_CORE,(0,0))[0m
+2027-01-01T10:19:41.9437386Z [36;1mroot=pathlib.Path(os.environ["RUNNER_TEMP"])/("pft971240-rankone-actions-native88-v2-"+os.environ["GITHUB_RUN_ID"])[0m
+2027-01-01T10:19:41.9438331Z [36;1mart=root/"artifacts"; seal={"schema":"pft.rankone.actions-delivery.v1","artifact_ready":False,"members":[],"partial_downloads":[],"errors":[],"science_calls":0}[0m
+2027-01-01T10:19:41.9438951Z [36;1mtry:[0m
+2027-01-01T10:19:41.9439170Z [36;1m    receipt=art/"RUN_RECEIPT.json"[0m
+2027-01-01T10:19:41.9439597Z [36;1m    assert receipt.is_file() and not receipt.is_symlink() and receipt.stat().st_size<=524288[0m
+2027-01-01T10:19:41.9440042Z [36;1m    doc=json.loads(receipt.read_bytes())[0m
+2027-01-01T10:19:41.9440353Z [36;1m    assert doc["terminal_unknown"] is False[0m
+2027-01-01T10:19:41.9440762Z [36;1m    total=0[0m
+2027-01-01T10:19:41.9441047Z [36;1m    for folder,dirs,files in os.walk(art,followlinks=False):[0m
+2027-01-01T10:19:41.9441481Z [36;1m        assert all(not (pathlib.Path(folder)/d).is_symlink() for d in dirs)[0m
+2027-01-01T10:19:41.9441857Z [36;1m        for name in files:[0m
+2027-01-01T10:19:41.9442149Z [36;1m            p=pathlib.Path(folder)/name; a=p.lstat()[0m
+2027-01-01T10:19:41.9442533Z [36;1m            assert stat.S_ISREG(a.st_mode) and not p.is_symlink()[0m
+2027-01-01T10:19:41.9442865Z [36;1m            total+=a.st_size[0m
+2027-01-01T10:19:41.9443427Z [36;1m            assert total+655360<=33554432 and len(seal["members"])<40[0m
+2027-01-01T10:19:41.9443798Z [36;1m            h=hashlib.sha256()[0m
+2027-01-01T10:19:41.9444073Z [36;1m            with p.open("rb") as f:[0m
+2027-01-01T10:19:41.9444427Z [36;1m                for b in iter(lambda:f.read(65536),b""): h.update(b)[0m
+2027-01-01T10:19:41.9444762Z [36;1m            b=p.lstat()[0m
+2027-01-01T10:19:41.9445181Z [36;1m            assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)[0m
+2027-01-01T10:19:41.9445815Z [36;1m            seal["members"].append({"path":p.relative_to(art).as_posix(),"bytes":a.st_size,"sha256":h.hexdigest()})[0m
+2027-01-01T10:19:41.9446357Z [36;1m    seal["artifact_bytes"]=total; seal["artifact_ready"]=True[0m
+2027-01-01T10:19:41.9446702Z [36;1mexcept BaseException as e:[0m
+2027-01-01T10:19:41.9447051Z [36;1m    seal["errors"].append({"stage":"main_artifact","type":type(e).__name__})[0m
+2027-01-01T10:19:41.9447405Z [36;1mtry:[0m
+2027-01-01T10:19:41.9447669Z [36;1m    env=root/"environment/pft971240-rankone-exact-env-v1"[0m
+2027-01-01T10:19:41.9448150Z [36;1m    parts=[p for d in ("downloads","wheelhouse","assets") for p in (env/d).glob("*.part")][0m
+2027-01-01T10:19:41.9448557Z [36;1m    assert len(parts)<=1[0m
+2027-01-01T10:19:41.9448800Z [36;1m    for p in parts:[0m
+2027-01-01T10:19:41.9449029Z [36;1m        a=p.lstat()[0m
+2027-01-01T10:19:41.9449382Z [36;1m        assert stat.S_ISREG(a.st_mode) and not p.is_symlink() and a.st_size<=209715200[0m
+2027-01-01T10:19:41.9449769Z [36;1m        h=hashlib.sha256()[0m
+2027-01-01T10:19:41.9450018Z [36;1m        with p.open("rb") as f:[0m
+2027-01-01T10:19:41.9450327Z [36;1m            for b in iter(lambda:f.read(65536),b""): h.update(b)[0m
+2027-01-01T10:19:41.9450791Z [36;1m        b=p.lstat()[0m
+2027-01-01T10:19:41.9451198Z [36;1m        assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)[0m
+2027-01-01T10:19:41.9451867Z [36;1m        seal["partial_downloads"].append({"path":p.relative_to(root).as_posix(),"bytes":a.st_size,"sha256":h.hexdigest()})[0m
+2027-01-01T10:19:41.9452382Z [36;1mexcept BaseException as e:[0m
+2027-01-01T10:19:41.9452762Z [36;1m    seal["errors"].append({"stage":"environment_partial","type":type(e).__name__})[0m
+2027-01-01T10:19:41.9453342Z [36;1m    seal["partial_downloads"]=[][0m
+2027-01-01T10:19:41.9453671Z [36;1mu=resource.getrusage(resource.RUSAGE_SELF)[0m
+2027-01-01T10:19:41.9454298Z [36;1mseal["cost_before_output"]={"wall_seconds":time.monotonic()-start,"user_seconds":u.ru_utime,"system_seconds":u.ru_stime,"peak_rss_kib":u.ru_maxrss}[0m
+2027-01-01T10:19:41.9455179Z [36;1mseal["scope"]="Metadata/opaque byte hashes after owner exit; no array/model execution. Actual upload terminal is still required."[0m
+2027-01-01T10:19:41.9455874Z [36;1mraw=(json.dumps(seal,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()[0m
+2027-01-01T10:19:41.9456292Z [36;1massert len(raw)<=65536[0m
+2027-01-01T10:19:41.9456534Z [36;1mif root.is_dir():[0m
+2027-01-01T10:19:41.9456933Z [36;1m    with (root/"DELIVERY_SEAL.json").open("xb") as f: f.write(raw);f.flush();os.fsync(f.fileno())[0m
+2027-01-01T10:19:41.9457366Z [36;1mprint(raw.decode(),end="")[0m
+2027-01-01T10:19:41.9457674Z [36;1mwith open(os.environ["GITHUB_OUTPUT"],"a") as f:[0m
+2027-01-01T10:19:41.9458180Z [36;1m    f.write("artifact_ready="+str(seal["artifact_ready"]).lower()+"\n")[0m
+2027-01-01T10:19:41.9458660Z [36;1m    f.write("partials_ready="+str(bool(seal["partial_downloads"])).lower()+"\n")[0m
+2027-01-01T10:19:41.9459032Z [36;1mPY[0m
+2027-01-01T10:19:41.9484548Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-01T10:19:41.9484932Z env:
+2027-01-01T10:19:41.9485290Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:41.9485818Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:41.9486349Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:41.9486813Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:41.9487220Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-01T10:19:41.9487622Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:41.9487987Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:41.9488359Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:41.9488726Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-01T10:19:41.9489035Z ##[endgroup]
+2027-01-01T10:19:41.9791004Z {"artifact_bytes":54105,"artifact_ready":true,"cost_before_output":{"peak_rss_kib":15184,"system_seconds":0.007025,"user_seconds":0.017062,"wall_seconds":0.0011874709999979416},"errors":[],"members":[{"bytes":3783,"path":"INTENT.json","sha256":"6671be8093a97f98f27b66b5bc0ec462b64e8b354fa1f1978396638306ae82cb"},{"bytes":15105,"path":"RUN_RECEIPT.json","sha256":"f99e5e586f52f2d2539d3bee529a9ba88e53a6db0a82740b15a0ae67d179854d"},{"bytes":26357,"path":"logs/A.stdout","sha256":"fb940a7a34fb495bbc6057723191ea1337905cde934a46a4b0006e392d4c1ec7"},{"bytes":0,"path":"logs/B.stderr","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"bytes":8860,"path":"logs/B.stdout","sha256":"b73ad68e9e6b67cdd9cdd15ef6aa70760ffaf64a65b1416d2f7f6d11ffdcb798"},{"bytes":0,"path":"logs/A.stderr","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}],"partial_downloads":[],"schema":"pft.rankone.actions-delivery.v1","science_calls":0,"scope":"Metadata/opaque byte hashes after owner exit; no array/model execution. Actual upload terminal is still required."}
+2027-01-01T10:19:41.9910009Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-01T10:19:41.9910398Z with:
+2027-01-01T10:19:41.9910655Z   name: pft971240-rankone-actions-native88-53124661446
+2027-01-01T10:19:41.9911145Z   path: /home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446/artifacts/
+2027-01-01T10:19:41.9911571Z   retention-days: 30
+2027-01-01T10:19:41.9911781Z   compression-level: 0
+2027-01-01T10:19:41.9911992Z   if-no-files-found: error
+2027-01-01T10:19:41.9912205Z   overwrite: false
+2027-01-01T10:19:41.9912406Z   include-hidden-files: false
+2027-01-01T10:19:41.9912645Z env:
+2027-01-01T10:19:41.9912945Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:41.9913710Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:41.9914240Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:41.9914724Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:41.9915130Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-01T10:19:41.9915533Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:42.0003016Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:42.0003809Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:42.0004252Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-01T10:19:42.0004592Z ##[endgroup]
+2027-01-01T10:19:42.1711829Z (node:2380) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T10:19:42.1713923Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T10:19:42.1809509Z With the provided path, there will be 6 files uploaded
+2027-01-01T10:19:42.1818080Z Artifact name is valid!
+2027-01-01T10:19:42.1818814Z Root directory input is valid!
+2027-01-01T10:19:42.5859665Z Beginning upload of artifact content to blob storage
+2027-01-01T10:19:42.6155172Z (node:2380) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-01T10:19:42.9936795Z Uploaded bytes 54837
+2027-01-01T10:19:43.0684634Z Finished uploading artifact content to blob storage!
+2027-01-01T10:19:43.0685670Z SHA256 digest of uploaded artifact zip is 62a66a9c149753493fb11139e6f9f244c373d94145241fa80a9f55e2f756ff1f
+2027-01-01T10:19:43.0688026Z Finalizing artifact upload
+2027-01-01T10:19:43.4250773Z Artifact pft971240-rankone-actions-native88-53124661446.zip successfully finalized. Artifact ID 18395458495
+2027-01-01T10:19:43.4252052Z Artifact pft971240-rankone-actions-native88-53124661446 has been successfully uploaded! Final size is 54837 bytes. Artifact ID is 18395458495
+2027-01-01T10:19:43.4260156Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53124661446/artifacts/18395458495
+2027-01-01T10:19:43.4407723Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-01T10:19:43.4408191Z with:
+2027-01-01T10:19:43.4408496Z   name: pft971240-rankone-actions-delivery-53124661446
+2027-01-01T10:19:43.4409991Z   path: /home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446/DELIVERY_SEAL.json
+/home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446/artifacts/RUN_RECEIPT.json
+/home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446/artifacts/FINALIZATION_FAILURE.json
+
+2027-01-01T10:19:43.4411406Z   retention-days: 30
+2027-01-01T10:19:43.4411665Z   compression-level: 0
+2027-01-01T10:19:43.4411923Z   if-no-files-found: warn
+2027-01-01T10:19:43.4412186Z   overwrite: false
+2027-01-01T10:19:43.4412438Z   include-hidden-files: false
+2027-01-01T10:19:43.4412713Z env:
+2027-01-01T10:19:43.4413286Z   PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v2
+2027-01-01T10:19:43.4413975Z   PFT_ADMISSION_SHA: 603bd16997bba124d6cc655e7e93e5e23bf813622b84941e7fe1136c8d756748
+2027-01-01T10:19:43.4414624Z   PFT_FREEZE_SHA: a50108ab8cf7bc79bf2a118c76dc3c042d691c25d28b925028ee96fd3fe1df8f
+2027-01-01T10:19:43.4415170Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:43.4415667Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-01T10:19:43.4416155Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:43.4416599Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:43.4417048Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-01T10:19:43.4417505Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-01T10:19:43.4417877Z ##[endgroup]
+2027-01-01T10:19:43.6155048Z (node:2393) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-01T10:19:43.6156286Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-01T10:19:43.6235174Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-01T10:19:43.6247324Z The least common ancestor is /home/runner/work/_temp/pft971240-rankone-actions-native88-v2-53124661446. This will be the root directory of the artifact
+2027-01-01T10:19:43.6248708Z With the provided path, there will be 2 files uploaded
+2027-01-01T10:19:43.6249539Z Artifact name is valid!
+2027-01-01T10:19:43.6249975Z Root directory input is valid!
+2027-01-01T10:19:44.0085027Z Beginning upload of artifact content to blob storage
+2027-01-01T10:19:44.0269649Z (node:2393) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-01T10:19:44.3403801Z Uploaded bytes 16490
+2027-01-01T10:19:44.4109933Z Finished uploading artifact content to blob storage!
+2027-01-01T10:19:44.4110670Z SHA256 digest of uploaded artifact zip is 8dc7638913fca708f9fcbaee3dd273e52f2455e2aafd7205994f058bd565f2f3
+2027-01-01T10:19:44.4112855Z Finalizing artifact upload
+2027-01-01T10:19:44.7742558Z Artifact pft971240-rankone-actions-delivery-53124661446.zip successfully finalized. Artifact ID 18395597069
+2027-01-01T10:19:44.7743911Z Artifact pft971240-rankone-actions-delivery-53124661446 has been successfully uploaded! Final size is 16490 bytes. Artifact ID is 18395597069
+2027-01-01T10:19:44.7750422Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53124661446/artifacts/18395597069
+2027-01-01T10:19:44.7941851Z Post job cleanup.
+2027-01-01T10:19:44.8785654Z [command]/usr/bin/git version
+2027-01-01T10:19:44.8825663Z git version 2.56.1
+2027-01-01T10:19:44.8861910Z Temporarily overriding HOME='/home/runner/work/_temp/2f0c090c-89d0-49df-b044-b70f18aecbea' before making global git config changes
+2027-01-01T10:19:44.8863443Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-01T10:19:44.8868261Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-01T10:19:44.8907738Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-01T10:19:44.8941637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-01T10:19:44.9272646Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-01T10:19:44.9320044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-01T10:19:44.9602504Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-01T10:19:44.9653264Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-01T10:19:45.0081428Z Cleaning up orphan processes
+2027-01-01T10:19:45.0397312Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

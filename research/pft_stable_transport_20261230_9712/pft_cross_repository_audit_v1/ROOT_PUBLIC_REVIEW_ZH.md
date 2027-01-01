@@ -1,0 +1,13 @@
+# 固定版本跨仓审计：Root 发布复核
+
+公开包固定6个完整主分支和1个完整PFT研究子树，合计438693条路径。语义阅读范围为34件全文和2件定点，另有Runtime Provider后续7件全文，其中2件与之前重合。完整路径库存不等于每个源码均已审过。
+
+Root全文读取公开主报告和后续Provider差异说明；对24个库存checkpoint的原tree映射、Git blob、长度、固定refs总数与路径总数做了独立保存记录核对。Root未重新取得88.4MB全部库存正文；原作者明确仅4个公开checkpoint完成全文读回，其余保留原写入和tree身份。这一读取边界随原索引保留。
+
+公开原包tree为4f8d37a30f1b2d9901538e1f39897d0d06668346，31件文件88400961 B；后续Provider原包tree为a865350df95e571a17b96cf47c8a3c1387361e33。发布将两包原相对路径整体放入research/pft_stable_transport_20261230_9712/，内部来源身份不改；库存内记录的pft_cross_repository_audit_v1/...是原包相对路径，可在此前缀下解析。
+
+可复用的真实TorchProvider、Qwen完整logits和HeptaTorch F32路径均已找到。具体剩余接口是Pythia固定模型/软件身份、hidden出现后选择同代际patch、全词表原字节与完整恢复；旧Q24/action16和linear4096限制保持其原类型。原正面native结果与严格新输入保持0/64负结果均保留。main与研究分支的来源固定值分开，没有把研究分支改动宣布为已合入main。
+
+本次发布同批保留Native88 V2的实际失败与独立静态peer：系统链接读取和52对象取得已实际通过，B停在wheel依赖声明比较，0模型/安装。该结果不是上述审计时点已有内容，独立保存在rank_one_actions_native88_v2/actual_v2/。
+
+源代码开发继续针对实际接口；本记录本身不授权生产采用或宣称所有研究阻塞已闭合。
