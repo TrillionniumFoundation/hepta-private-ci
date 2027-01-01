@@ -27,6 +27,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from hepta_legacy_documents import legacy_path_hits
+from hepta_ci_event_pair import verify_pair_candidate
 from hepta_ci_merge_identity import verify_event_merge
 from hepta_workflow_commands import verify_owner_self_tests
 from hepta_workflow_commands import verify_synthetic_merge
@@ -657,40 +658,63 @@ def pull_request_changed_paths():
         need(
             re.fullmatch(r"[0-9a-f]{40}", expected_tree), "exact recomputed merge tree"
         )
-        # The immutable object itself must exist and match the event tuple.
-        # Equal environment strings alone do not establish this identity.
-        event_commit = {
-            "sha": git("rev-parse", event_sha + "^{commit}"),
-            "parents": [
-                {"sha": parent}
-                for parent in git(
-                    "rev-list", "--parents", "-n", "1", event_sha
-                ).split()[1:]
-            ],
-            "tree": {"sha": git("rev-parse", event_sha + "^{tree}")},
-        }
-        try:
-            verify_event_merge(
-                event_commit,
-                event_sha=event_sha,
-                base=base,
-                source=source,
-                expected_tree=expected_tree,
-            )
-        except ValueError as error:
-            die("pull-request event object identity: " + str(error))
-        tested = event_sha
-        if os.environ.get("HEPTA_CI_LANE") == "base-merge":
-            # The architecture lane builds a local synthetic commit with its own
-            # metadata. Its tree was bound to the immutable event by the shared
-            # identity step; retain both identities instead of equating their SHAs.
+        contract = os.environ.get("HEPTA_CI_MERGE_CONTRACT", "")
+        need(contract in ("", "event-pair-v1"), "known merge identity contract")
+        if contract == "event-pair-v1":
             need(
-                os.environ.get("GITHUB_PROSPECTIVE_MERGE_SHA") == event_sha
-                and os.environ.get("GITHUB_PROSPECTIVE_MERGE_TREE") == expected_tree,
-                "synthetic checkout requires the verified event tree binding",
+                os.environ.get("HEPTA_CI_LANE") == "base-merge"
+                and os.environ.get("TESTED_SHA") == actual
+                and os.environ.get("HEPTA_EVENT_PAIR_MERGE_SHA") == actual
+                and os.environ.get("HEPTA_EVENT_PAIR_MERGE_TREE") == expected_tree,
+                "synthetic checkout requires the exact event-pair binding",
             )
-            tested = os.environ.get("TESTED_SHA", "")
-            need(re.fullmatch(r"[0-9a-f]{40}", tested), "exact synthetic tested SHA")
+            try:
+                verify_pair_candidate(
+                    event_sha=event_sha,
+                    base=base,
+                    source=source,
+                    candidate_sha=actual,
+                    candidate_tree=expected_tree,
+                    run_git=lambda *args: git("--no-replace-objects", *args),
+                )
+            except ValueError as error:
+                die("pull-request event-pair identity: " + str(error))
+            tested = actual
+        else:
+            # The immutable object itself must exist and match the event tuple.
+            # Equal environment strings alone do not establish this identity.
+            event_commit = {
+                "sha": git("rev-parse", event_sha + "^{commit}"),
+                "parents": [
+                    {"sha": parent}
+                    for parent in git(
+                        "rev-list", "--parents", "-n", "1", event_sha
+                    ).split()[1:]
+                ],
+                "tree": {"sha": git("rev-parse", event_sha + "^{tree}")},
+            }
+            try:
+                verify_event_merge(
+                    event_commit,
+                    event_sha=event_sha,
+                    base=base,
+                    source=source,
+                    expected_tree=expected_tree,
+                )
+            except ValueError as error:
+                die("pull-request event object identity: " + str(error))
+            tested = event_sha
+            if os.environ.get("HEPTA_CI_LANE") == "base-merge":
+                # The architecture lane builds a local synthetic commit with its own
+                # metadata. Its tree was bound to the immutable event by the shared
+                # identity step; retain both identities instead of equating their SHAs.
+                need(
+                    os.environ.get("GITHUB_PROSPECTIVE_MERGE_SHA") == event_sha
+                    and os.environ.get("GITHUB_PROSPECTIVE_MERGE_TREE") == expected_tree,
+                    "synthetic checkout requires the verified event tree binding",
+                )
+                tested = os.environ.get("TESTED_SHA", "")
+                need(re.fullmatch(r"[0-9a-f]{40}", tested), "exact synthetic tested SHA")
         parents = git("rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
         try:
             verify_event_merge(

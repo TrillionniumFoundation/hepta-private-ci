@@ -55,21 +55,6 @@ jobs:
             args+=(--commit "$EVENT_MERGE_SHA")
           fi
           python3 scripts/hepta_ci_history.py "${args[@]}"
-      - name: Verify immutable event merge identity
-        if: matrix.lane == 'base-merge'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/hepta_ci_merge_identity.py event \
-            --repository "$REPO" --pr-number "$PR_NUMBER" \
-            --event-name "$EVENT_NAME" --event-merge-sha "$EVENT_MERGE_SHA" \
-            --base-sha "$BASE_SHA" --source-sha "$SOURCE_SHA" \
-            --github-env "$GITHUB_ENV" \
-            --output "$RUNNER_TEMP/hepta-command-records/event-merge-identity.json"
       - name: Construct the canonical prospective merge
         id: synthetic
         if: matrix.lane == 'base-merge'
@@ -81,6 +66,24 @@ jobs:
           author-name: Hepta Docs CI
           author-email: hepta-docs-ci@users.noreply.github.com
           message: Synthetic merge
+      - name: Verify exact event-pair merge identity
+        if: matrix.lane == 'base-merge'
+        env:
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CANDIDATE: ${{ steps.synthetic.outputs.sha }}
+          CANDIDATE_TREE: ${{ steps.synthetic.outputs.tree }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_event_pair.py \
+            --repository "$REPO" --pr-number "$PR_NUMBER" \
+            --event-name "$EVENT_NAME" --event-merge-sha "$EVENT_MERGE_SHA" \
+            --event-path "$GITHUB_EVENT_PATH" --base-ref "$EVENT_BASE_REF" \
+            --base-sha "$BASE_SHA" --source-sha "$SOURCE_SHA" \
+            --candidate-sha "$CANDIDATE" --candidate-tree "$CANDIDATE_TREE" \
+            --github-env "$GITHUB_ENV" \
+            --output "$RUNNER_TEMP/hepta-command-records/event-pair-identity.json"
       - name: Bind tested identity
         env:
           CANDIDATE: ${{ steps.synthetic.outputs.sha || env.SOURCE_SHA }}
@@ -90,8 +93,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           if [[ "$LANE" == "base-merge" ]]; then
-            test "$CANDIDATE_TREE" = "$GITHUB_PROSPECTIVE_MERGE_TREE"
-            test "$(git rev-parse HEAD^{tree})" = "$GITHUB_PROSPECTIVE_MERGE_TREE"
+            test "$HEPTA_CI_MERGE_CONTRACT" = event-pair-v1
+            test "$CANDIDATE" = "$HEPTA_EVENT_PAIR_MERGE_SHA"
+            test "$CANDIDATE_TREE" = "$HEPTA_EVENT_PAIR_MERGE_TREE"
+            test "$(git rev-parse HEAD^{tree})" = "$HEPTA_EVENT_PAIR_MERGE_TREE"
           fi
           git diff --check
           printf 'TESTED_SHA=%s\n' "$CANDIDATE" >> "$GITHUB_ENV"
@@ -99,7 +104,7 @@ jobs:
       - name: Test immutable event and final freshness rejection
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/merge-identity-tests.json" --minimum-tests 1 -- python3 -m unittest -v scripts.test_hepta_ci_merge_identity
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/merge-identity-tests.json" --minimum-tests 1 -- python3 -m unittest -v scripts.test_hepta_ci_merge_identity scripts.test_hepta_ci_event_pair
       - name: Select exact-tree native execution
         id: execution
         env:
