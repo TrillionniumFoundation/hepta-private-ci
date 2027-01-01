@@ -885,3 +885,36 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 配套标准库程序真实exit0、19项Fraction/有理log区间检查通过，结果11,221B/SHA117bfc33ac654d46cd814b7a28680b0d0538382202089d8bf15b5f342bf73b1f。第一例检验单节点保持第一矩但第二矩相差1/48；第二例真实p=.51、baseline=.9、candidate=.49时，NLL/Brier改善但阈值动作奖励由.51降至.49。log比较使用64项atanh级数及精确有理尾界；展示浮点数不参与证明比较。
 
 并行审阅核对推导和脚本，未发现阻断，并补明t=0矩条件。此次模型import、随机样本、训练、候选执行与业务采用均为0；这是明确数学反例及条件命题，不是任务实验成功或无限时域资格。[核验脚本](verify_observable_action_examples.py)、[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)、[审阅范围](OBSERVABLE_ACTION_REVIEW.json)。
+
+
+## 93. 联合状态充分性反例与新种子诊断的完整输入冻结
+
+联合状态推导按条件期望给出下一观察对 E[phS] 的依赖，构造全正的八原子belief：全部一元/二元边缘一致，下一观察概率却为31/64与33/64，最优动作相反。只见共同摘要的确定性规则最坏regret至少1/32，随机规则至少1/64。标准库Fraction检查真实exit0，21项通过，原结果11,947B/SHA b132fa246af778e54e0b8c21fd960e0817390a2e395dd949d580910ac254a937。未声称两种belief均可从本项目固定连续先验到达。
+
+独立静审发现并纠正有限支持例外：此八原子支持的六摘要加三阶矩恰好确定全部质量，高次幂可约化，因而本例确实闭合。该结论不推广到任意连续参数族；当前完整联合状态实现亦未被证明存在投影误用。[推导](PRED_JOINT_STATE_SUFFICIENCY_ZH.md)、[原结果](PRED_JOINT_STATE_SUFFICIENCY_RESULT.json)、[审阅](PRED_JOINT_STATE_SUFFICIENCY_REVIEW.json)。
+
+新种子科学源冻结协议15,932B/SHA c09ad228b649ee8c9844457f60ba35287c4c5c554c9952d7d868f26c1789b85a，完整输入ZIP641,712B/SHA05e614feddb0c08d7204cc9610fd0f220fca9307e61992cc8f13fd7c70e78e5b。root逐字核对18源、19归档负载的SHA/Git身份/CRC和协议/packet等价，完整读取5份新源码及最终verifier。两族各16镜像对、4非特权方法加独立known-law参考；16对的bootstrap区间仅描述性、不作采用门。true p/h及latent不进入非特权actor。两个原权重逐字固定，只在原reset词不同。
+
+容量按新随机流支持重新推导：两族各4,160帧/10,387,584个F64槽，每族完整trace上界92,452,972B，合计184,905,944B；不能沿用旧常值/交替面板容量。单族archive上界120MiB、单文件资源边界128MiB；要求同一原执行两族都完整结束，不能只交小面板或scalar替代状态。源审阅和静态审计没有import actor、生成RNG或运行新科学；实际执行身份、环境、全部成本与终态在后续独立记录。[范围与容量](pred_new_seed_diagnostic_r1/SCOPE_AND_CAPACITY_ZH.md)、[主审完整源校验](pred_new_seed_diagnostic_r1/ROOT_FROZEN_SOURCE_REVIEW_R1.json)。
+
+
+## 94. 固定终点PRED→CTRL精确参考及主树两条内核增量
+
+新参考的所有动作均预测同一个deadline隐状态；wait推进隐状态但不取得发射，observe先推进再取得发射，两者扣声明费用。完整联合belief作Bayes更新，零证据分支不构造后验。至多4参数对/8原子、深度6；1093/728是节点/观察分支数量界，不是任意有理输入的CPU界。
+
+最终实际标准库检查exit0、15项通过；完整结果159,144B/SHA53d81af87fe78dacde2749c6ccd79807e2e0ecaa81b3616567b769a6875cf2cd。独立完整路径解释器枚举全部243个深度2策略，在32条正质量潜在路径上保存所有精确值，最优139/200。另核三步自适应值637/800、期望观察19/8、弃权值329/400，以及“当前S确定但终点S均匀”的身份反例。首轮14项结果保留，后续仅缩窄两个检查名并增加该反例；solver源码相同。
+
+并行静审未执行程序，核对了完整两份源码和理论。逐路径次数证明还表明：t>=1、被动生成律和同一有限历史策略集合下，若t+H<=2q_p−1且t−1+H<=2q_h−1，精确Gaussian规则保持每个策略的条件价值与有限最大值。F64、改变动力学的动作、无限时域与实际计算费用仍需独立处理。此次随机样本、训练、Gaussian/HIA内核、生产采用均为0。[源与理论](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)、[完整结果](pred_control_reference_r1/RESULT_R1.json)、[独立静审](pred_control_reference_r1/INDEPENDENT_REVIEW_R1.json)。
+
+另读取85abeee固定树8份HCSN材料，逐字Git/SHA身份相同；对公开721check/39call结果只做结构核对，不冒充新的高精度复算。其82方法原报告与历史18次训练缺失回执分别保留范围。fa4b030e又新增Phase HIA的18路径；生产adapter和配置/谱系/构建差异已审，新增测试未由本审阅运行。当前Gaussian的6个重叠父文件须三方合并并重新给出组合资格，旧516测试不自动延展到这批活动改动。
+
+
+## 95. 保留原历史的T128参考、新seed原终态与84源修复
+
+固定历史参考唯一实际执行exit0，13项汇总检查通过，原6,512,623B完整结果SHA187dd85c3986b2c2e04406b962a7a11c205dde14dacc308de685be954ba0f1ba不变。255条观察历史中的21,844条唯一隐路径实例、90个正项/有号积分对照、252个固定参数滤波比较、127对后继evidence完备性检查保存。原T64输入及模型、四个T66和两个T128完整系数数组/分数、执行stdout/stderr均进入[完整归档](pred_horizon_reprojection_r0/EXACT_HISTORY_REFERENCE_R1.zip)。独立静审只修t≥1公式域和q65充分条件的量词，不改三源码或原执行，不重跑。所有归档成员CRC、逐字与SHA已核。真实HIA/VM/native/owner迁移均0。
+
+新seed原Colab科学child exit0、原outer/provider exit1分别保留。root读取完整小元数据及失败原因，机械核29类entered/completed等于冻结计数、failed全0；原保存件checker报告8,320帧/20,775,168槽、4,096个精确oracle步、20,480分数行。外层失败只定位为事前canonical输出与缩进输入逐字比较不相等；不由此自动接受科学结果。两个完整族归档仍需独立读回。有限分族指标、逐镜像对差值和负结果均在[小结果审阅](pred_new_seed_wrapper_fix_r0/ORIGINAL_TERMINAL_METADATA_REVIEW_R1.json)，所列bootstrap为描述性。未来validator独立5项格式回归exit0：保留原输入SHA、严格拒绝重复键/非有限值/非UTF8/更改字段/非canonical副本；原outer失败与原输入均不变，科学重跑0。
+
+84源R3 scoped修复原outer0，24阶段完成；Clippy285.984秒、全outer312.339秒。固定最终源码1,258,764B/SHA8e513ae9a49cf2b44da4a4c3fdc19c0d96afe9c7d618dcaab87b557a726f6684。该阶段实际测试0，143原成员保管完整；旧离线依赖、AttachedCognitive和lib-test失败保留。独立完整五库与三集成原门已启动，测试总数及结论等自身终态，不挪用旧资格。
+
+另记录Gaussian owned分配器的固定源码静审和正式191模块构建进展。首个Rust门真实529通过/1失败及随后的helper摘要拒绝均保持失败；本条发布没有重新执行Rust或将后续修订源码标为通过。

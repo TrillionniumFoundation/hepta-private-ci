@@ -15,7 +15,13 @@ codex_rust_crate(
     build_script_env = {
         "CODEX_HIA_TOOLCHAIN_JSON": "$(execpath //hia:toolchain.json)",
     },
+    compile_data = ["fixtures/phase_belief_oracle_v1.tsv"],
     crate_name = "codex_utils_hia_native",
 )
 
 hia_gnu_crate(role = "bridge")
+
+exports_files(
+    ["fixtures/phase_belief_oracle_v1.tsv"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)

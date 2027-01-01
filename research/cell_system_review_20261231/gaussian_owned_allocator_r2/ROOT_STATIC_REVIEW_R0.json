@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.gaussian.owned-allocator.root-static-review.r0",
+  "status": "no_new_blocker_for_bounded_link_and_separate_execution_gates",
+  "readset": [
+    {
+      "path": "hia/owned_allocator_backend.py",
+      "bytes": 8642,
+      "sha256": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab",
+      "read_scope": "full source"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "bytes": 7964,
+      "sha256": "d2373f4ad0dec9fec767b243be02f70b1658de7c39653d3a4becaaef2e61791a",
+      "read_scope": "full source"
+    },
+    {
+      "path": "hia/cargo_owned_build.rs",
+      "bytes": 6799,
+      "sha256": "a2d1b4b5adea94856590ff71b3ddf2764cb90099de676d747a2e37e4270b3631",
+      "read_scope": "full source"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 46808,
+      "sha256": "266879e42fdbfa4bab18fdb4805680e5b3f9faefb3f49b2a23b074bc9bf225fc",
+      "read_scope": "complete change patch against retained parent, with frozen result hash"
+    }
+  ],
+  "profile": "libc-calloc-free-v1",
+  "module": "gaussian_pairwise_frame",
+  "findings": [
+    "Legacy six-section admission remains unchanged; new profile is explicit and rejects seed-only/native postprocessing variants.",
+    "Python and Rust enforce the same seven sections, one export, calloc/free only, nonexecuting stack and nonoverlapping CALL rel32 relocations with addend -4.",
+    "Named text and relocations equal original; receipt binds source, lock, three new helpers, B1/B2/B3 images, report and archive.",
+    "Target is 64-bit little-endian x86_64 Linux GNU only.",
+    "Typed requests preserve all 2178 masses, original generation/sequence/history and prior-frame digest. Numeric decoding is not owner admission.",
+    "calloc NULL traps the process; a returned local-cost/error object and process survival are not guaranteed on allocation failure."
+  ],
+  "actual_build_small_receipt": {
+    "modules": 191,
+    "platform_components": 2,
+    "candidate_native_calls": 0,
+    "candidate_VM_calls": 0,
+    "business_owner_calls": 0,
+    "raw_zip_sha256": "c87bb539cc36a1a2c7dd59aa1dfd62bd91f2e89f5e1e9fa2c7d3793ed019409f"
+  },
+  "reviewer_new_executions": 0,
+  "pending": [
+    "Same-source Rust/static ABI tests",
+    "Full original build archive readback",
+    "Three-way combination with concurrent Phase HIA changes and its own gate",
+    "Allocation-failure containment for an in-process production owner"
+  ]
+}
