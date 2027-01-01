@@ -1,0 +1,147 @@
+--- V3/env_supply_worker.py
++++ V4/env_supply_worker.py
+@@ -19,7 +19,7 @@
+ import urllib.request
+ import zipfile
+ 
+-SCHEMA = "pft.rankone.environment-worker.v2"
++SCHEMA = "pft.rankone.environment-worker.v3"
+ ROOT_NAME = "pft971240-rankone-exact-env-v1"
+ SOURCE = Path(__file__).resolve().parent
+ CHUNK = 65536
+@@ -30,6 +30,7 @@
+ DEADLINE = None
+ REQUIREMENT = None
+ INVALID_REQUIREMENT = None
++PARSE_TAG = None
+ RESULT = {"schema": SCHEMA, "completed": False, "errors": [], "cleanup_errors": [],
+           "io": {}, "objects": [], "http_open_attempted": 0, "http_body_bytes_returned": 0,
+           "body_get_attempts": 0, "redirect_hops": 0, "large_file_content_executed": False,
+@@ -406,7 +407,7 @@
+ 
+ 
+ def load_requirement_parser(root, lock):
+-    global REQUIREMENT, INVALID_REQUIREMENT
++    global REQUIREMENT, INVALID_REQUIREMENT, PARSE_TAG
+     need(REQUIREMENT is None and not any(
+         name == "packaging" or name.startswith("packaging.") for name in sys.modules),
+         "REQUIREMENT_PARSER_ALREADY_LOADED")
+@@ -427,13 +428,15 @@
+              "REQUIREMENT_PARSER_ARCHIVE_SHAPE")
+     original_path = list(sys.path)
+     RESULT["large_file_content_executed"] = True
+-    RESULT["artifact_python_execution_scope"] = "hash-pinned packaging 25.0 dependency parser only"
++    RESULT["artifact_python_execution_scope"] = "hash-pinned packaging 25.0 dependency and compatibility-tag parsers only"
+     try:
+         sys.path.insert(0, str(path))
+         module = __import__("packaging.requirements", fromlist=["Requirement", "InvalidRequirement"])
+         package = sys.modules["packaging"]
+         need(package.__version__ == "25.0", "REQUIREMENT_PARSER_VERSION")
+         REQUIREMENT, INVALID_REQUIREMENT = module.Requirement, module.InvalidRequirement
++        tag_module = __import__("packaging.tags", fromlist=["parse_tag"])
++        PARSE_TAG = tag_module.parse_tag
+     finally:
+         sys.path[:] = original_path
+     RESULT["requirement_parser"] = {"version": "25.0", "wheel_before": before,
+@@ -475,7 +478,75 @@
+         need(rejected, "REQUIREMENT_PARSER_INVALID_CONTROL")
+     RESULT["requirement_parser_controls_passed"] = len(controls) == 12 and all(
+         item["passed"] for item in controls)
++    run_tag_controls()
+     return path
++
++
++def expanded_tags(raw_values):
++    """Compare complete finite tag sets, without host filtering or alias removal."""
++    need(PARSE_TAG is not None and type(raw_values) is list
++         and 1 <= len(raw_values) <= 32, "TAG_LIST_BOUND")
++    expanded = set()
++    for value in raw_values:
++        need(type(value) is str and len(value) <= 512, "TAG_TEXT_BOUND")
++        value = value.strip()
++        fields = value.split("-")
++        need(len(fields) == 3, "TAG_TRIPLE")
++        components = [field.split(".") for field in fields]
++        need(all(1 <= len(part) <= 8 and all(
++            re.fullmatch(r"[a-z0-9_]{1,64}", word) is not None for word in part)
++            for part in components), "TAG_COMPONENT")
++        count = len(components[0]) * len(components[1]) * len(components[2])
++        need(count <= 64, "TAG_EXPANSION_BOUND")
++        expanded.update(PARSE_TAG(value))
++        bump("tag_parse_calls")
++        need(len(expanded) <= 256, "TAG_UNION_BOUND")
++    return expanded
++
++
++def run_tag_controls():
++    cases = [
++        ("single", ["py3-none-any"], ["py3-none-any"], True),
++        ("python_compression", ["py2.py3-none-any"],
++         ["py2-none-any", "py3-none-any"], True),
++        ("observed_pydantic_platform_compression",
++         ["cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64"],
++         ["cp313-cp313-manylinux2014_x86_64", "cp313-cp313-manylinux_2_17_x86_64"], True),
++        ("three_axis_cartesian_set", ["py2.py3-abi3.none-linux_x86_64.any"],
++         ["py2-abi3-linux_x86_64", "py2-abi3-any", "py2-none-linux_x86_64", "py2-none-any",
++          "py3-abi3-linux_x86_64", "py3-abi3-any", "py3-none-linux_x86_64", "py3-none-any"], True),
++        ("changed_interpreter", ["cp313-cp313-linux_x86_64"],
++         ["cp314-cp313-linux_x86_64"], False),
++        ("changed_abi", ["cp313-cp313-linux_x86_64"],
++         ["cp313-abi3-linux_x86_64"], False),
++        ("changed_architecture", ["cp313-cp313-linux_x86_64"],
++         ["cp313-cp313-linux_aarch64"], False),
++        ("missing_platform_member", ["cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64"],
++         ["cp313-cp313-manylinux_2_17_x86_64"], False),
++    ]
++    records = RESULT["tag_parser_controls"] = []
++    for name, left, right, expected in cases:
++        observed = expanded_tags(left) == expanded_tags(right)
++        records.append({"name": name, "left": left, "right": right,
++                        "expected_equal": expected, "observed_equal": observed,
++                        "passed": observed is expected})
++        need(observed is expected, "TAG_PARSER_CONTROL")
++    for name, raw, code in [
++        ("missing_axis", "py3-none", "TAG_TRIPLE"),
++        ("empty_axis", "py3--any", "TAG_COMPONENT"),
++        ("invalid_component", "py3-none-any;os_name", "TAG_COMPONENT"),
++        ("bounded_cartesian_expansion", "p1.p2.p3.p4.p5-a1.a2.a3.a4.a5-x.y.z", "TAG_EXPANSION_BOUND"),
++    ]:
++        rejected = False
++        try:
++            expanded_tags([raw])
++        except SupplyFailure as error:
++            rejected = str(error) == code
++        records.append({"name": name, "raw": raw, "expected_rejection": code,
++                        "rejected": rejected, "passed": rejected})
++        need(rejected, "TAG_PARSER_INVALID_CONTROL")
++    RESULT["tag_parser_controls_passed"] = len(records) == 12 and all(x["passed"] for x in records)
++
+ 
+ def inspect_wheel(root, wheel):
+     tick()
+@@ -519,15 +590,21 @@
+         need(not wm.defects, "WHEEL_TAG_PARSE_DEFECT")
+         fields = wheel["filename"][:-4].rsplit("-", 3)
+         need(len(fields) == 4, "WHEEL_FILENAME_TAGS")
+-        wanted = {a + "-" + b + "-" + c for a in fields[1].split(".")
+-                  for b in fields[2].split(".") for c in fields[3].split(".")}
+-        actual = {str(x).strip() for x in wm.get_all("Tag", [])}
++        raw_tags = [str(x) for x in wm.get_all("Tag", [])]
++        record.update(wheel_metadata_bytes=len(wheel_bytes),
++                      wheel_metadata_sha256=hashlib.sha256(wheel_bytes).hexdigest(),
++                      wheel_metadata_utf8=wheel_bytes.decode("utf-8"),
++                      tags_original=raw_tags, filename_tags_original="-".join(fields[1:]))
++        wanted = expanded_tags(["-".join(fields[1:])])
++        actual = expanded_tags(raw_tags)
++        record.update(filename_tags_expanded=sorted(str(x) for x in wanted),
++                      metadata_tags_expanded=sorted(str(x) for x in actual))
+         need(wanted == actual, "WHEEL_TAGS")
+         record.update(validated=True, member_count=len(infos),
+                       uncompressed_bytes=sum(x.file_size for x in infos),
+                       metadata_bytes=len(metadata), metadata_sha256=hashlib.sha256(metadata).hexdigest(),
+                       wheel_metadata_sha256=hashlib.sha256(wheel_bytes).hexdigest(),
+-                      requires_dist_count=len(requires), tags=sorted(actual),
++                      requires_dist_count=len(requires), tags=sorted(str(x) for x in actual),
+                       member_crc_scope="ZIP reader verified CRC for METADATA/WHEEL; whole wheel SHA is separately exact.")
+     return record
+ 

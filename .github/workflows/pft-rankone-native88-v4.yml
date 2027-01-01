@@ -1,0 +1,179 @@
+name: PFT rank-one native88 exact Actions fallback V4
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v4/ADMISSION.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-rankone-actions-native88-v4
+  cancel-in-progress: false
+jobs:
+  once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v4
+      PFT_ADMISSION_SHA: 17ceadef494bc45003da965e8453f87a84e00a302c8f10a14d338d7d5664251d
+      PFT_FREEZE_SHA: 6b308b6cd04b0066a426ed3c46208494877825b37a1969f2d3020159da7cc976
+    steps:
+      - name: Sparse checkout the admitted package
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v4/
+          sparse-checkout-cone-mode: false
+      - name: Check exact admission before provisioning
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S - <<'PY'
+          import hashlib,json,os,pathlib
+          p=pathlib.Path(os.environ["PACKAGE"])
+          raw=(p/"ADMISSION.json").read_bytes()
+          assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==os.environ["PFT_ADMISSION_SHA"]
+          a=json.loads(raw)
+          ep=pathlib.Path(os.environ["GITHUB_EVENT_PATH"])
+          assert ep.stat().st_size<=1048576
+          e=json.loads(ep.read_bytes())
+          assert a["root_admitted"] is True
+          assert a["namespace"]=="pft971240-rankone-actions-native88-v4"
+          assert a["repository"]==os.environ["GITHUB_REPOSITORY"]=="TrillionniumFoundation/hepta-private-ci"
+          assert a["ref"]==os.environ["GITHUB_REF"]=="refs/heads/research/pft-joint-transport-20261229-9712"
+          assert os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+          assert e["before"]==a["expected_before"] and e["after"]==os.environ["GITHUB_SHA"] and e["deleted"] is False
+          f=(p/"source/SOURCE_FREEZE_ACTIONS_V4.json").read_bytes()
+          assert hashlib.sha256(f).hexdigest()==a["source_freeze_sha256"]==os.environ["PFT_FREEZE_SHA"]
+          print(json.dumps({"admission_verified":True,"models":0,"run_attempt":1},sort_keys=True))
+          PY
+      - name: Set up exact official CPython 3.13.18
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Acquire, verify, install offline, and run original outer once
+        id: once
+        timeout-minutes: 26
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_once.py" \
+            --admission "$PACKAGE/ADMISSION.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" \
+            --freeze-sha256 "$PFT_FREEZE_SHA" \
+            --out "$RUNNER_TEMP/pft971240-rankone-actions-native88-v4-$GITHUB_RUN_ID"
+      - name: Seal bounded delivery without running science
+        id: delivery
+        if: always()
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python3 -I -B -S - <<'PY'
+          import hashlib,json,os,pathlib,resource,stat,time
+          start=time.monotonic()
+          os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+          if os.nice(0)<15: os.nice(15-os.nice(0))
+          resource.setrlimit(resource.RLIMIT_CPU,(10,15))
+          resource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))
+          resource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))
+          resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/("pft971240-rankone-actions-native88-v4-"+os.environ["GITHUB_RUN_ID"])
+          art=root/"artifacts"; seal={"schema":"pft.rankone.actions-delivery.v1","artifact_ready":False,"members":[],"partial_downloads":[],"errors":[],"science_calls":0}
+          try:
+              receipt=art/"RUN_RECEIPT.json"
+              assert receipt.is_file() and not receipt.is_symlink() and receipt.stat().st_size<=524288
+              doc=json.loads(receipt.read_bytes())
+              assert doc["terminal_unknown"] is False
+              total=0
+              for folder,dirs,files in os.walk(art,followlinks=False):
+                  assert all(not (pathlib.Path(folder)/d).is_symlink() for d in dirs)
+                  for name in files:
+                      p=pathlib.Path(folder)/name; a=p.lstat()
+                      assert stat.S_ISREG(a.st_mode) and not p.is_symlink()
+                      total+=a.st_size
+                      assert total+655360<=33554432 and len(seal["members"])<40
+                      h=hashlib.sha256()
+                      with p.open("rb") as f:
+                          for b in iter(lambda:f.read(65536),b""): h.update(b)
+                      b=p.lstat()
+                      assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)
+                      seal["members"].append({"path":p.relative_to(art).as_posix(),"bytes":a.st_size,"sha256":h.hexdigest()})
+              seal["artifact_bytes"]=total; seal["artifact_ready"]=True
+          except BaseException as e:
+              seal["errors"].append({"stage":"main_artifact","type":type(e).__name__})
+          try:
+              env=root/"environment/pft971240-rankone-exact-env-v1"
+              parts=[p for d in ("downloads","wheelhouse","assets") for p in (env/d).glob("*.part")]
+              assert len(parts)<=1
+              for p in parts:
+                  a=p.lstat()
+                  assert stat.S_ISREG(a.st_mode) and not p.is_symlink() and a.st_size<=209715200
+                  h=hashlib.sha256()
+                  with p.open("rb") as f:
+                      for b in iter(lambda:f.read(65536),b""): h.update(b)
+                  b=p.lstat()
+                  assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)
+                  seal["partial_downloads"].append({"path":p.relative_to(root).as_posix(),"bytes":a.st_size,"sha256":h.hexdigest()})
+          except BaseException as e:
+              seal["errors"].append({"stage":"environment_partial","type":type(e).__name__})
+              seal["partial_downloads"]=[]
+          u=resource.getrusage(resource.RUSAGE_SELF)
+          seal["cost_before_output"]={"wall_seconds":time.monotonic()-start,"user_seconds":u.ru_utime,"system_seconds":u.ru_stime,"peak_rss_kib":u.ru_maxrss}
+          seal["scope"]="Metadata/opaque byte hashes after owner exit; no array/model execution. Actual upload terminal is still required."
+          raw=(json.dumps(seal,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+          assert len(raw)<=65536
+          if root.is_dir():
+              with (root/"DELIVERY_SEAL.json").open("xb") as f: f.write(raw);f.flush();os.fsync(f.fileno())
+          print(raw.decode(),end="")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("artifact_ready="+str(seal["artifact_ready"]).lower()+"\n")
+              f.write("partials_ready="+str(bool(seal["partial_downloads"])).lower()+"\n")
+          PY
+      - name: Preserve full bounded scientific and setup records
+        if: always() && steps.delivery.outputs.artifact_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-rankone-actions-native88-${{ github.run_id }}
+          path: ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/artifacts/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - name: Preserve delivery status and bounded failure receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 1
+        with:
+          name: pft971240-rankone-actions-delivery-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/DELIVERY_SEAL.json
+            ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/artifacts/RUN_RECEIPT.json
+            ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/artifacts/FINALIZATION_FAILURE.json
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
+      - name: Preserve the sole failed environment download prefix
+        if: always() && steps.delivery.outputs.partials_ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-rankone-actions-environment-partial-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/downloads/*.part
+            ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/wheelhouse/*.part
+            ${{ runner.temp }}/pft971240-rankone-actions-native88-v4-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/assets/*.part
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error

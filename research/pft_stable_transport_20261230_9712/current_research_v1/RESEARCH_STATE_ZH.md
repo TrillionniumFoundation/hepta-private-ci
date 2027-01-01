@@ -251,3 +251,16 @@ run53124661446/job164507499824已完整回收：os-release实际相对vendor链�
 - 冻结准备tree00f5e69，五Rust源码未改。Root已读取完整owner/seal/workflow/协议和5份Rust源，12件freeze完整SHA复核；当前只批准首次运行，未预写成功。
 - baseline92d728、Rust1.96.0、原426853B Cargo.lock完整workspace，1setup→1lockedfetch→1offlinebuild→1新filter；12父控制含4ownedSIGKILL/1ignored入口，0旧suite、0模型、0H。
 - 固定父144034f；只新ADMISSION触发，旧UNKNOWN不重放。实际CI及main冲突接线仍待回收。
+
+
+## Native88 V4：按原件修正压缩标签比较，原科学合同继续
+
+V3 run53126076568 在第23个固定 wheel 的 WHEEL_TAGS 失败，模型执行0。单件只读诊断 run53127314397 已成功取得原锁 pydantic_core2.41.5 完整2073164B wheel（SHA406bf18d345822d6c21366031003612b9c77b3e29ffdb0f612367352aab7d586）。原129B WHEEL 把两个平台压缩在同一Tag中，旧逻辑只展开文件名侧。V4 对两侧均用原锁packaging25.0 parse_tag展开并作完整集合相等，保留原始字节和失败前差异；不删平台、不变ABI、不用当前主机筛选差异。旧12依赖控制保留，新增12标签固定控制随B阶段执行。24供应/owner输入22件同V3，16件科学输入全同原freeze。
+
+新namespace pft971240-rankone-actions-native88-v4，expected_before30d4d4343b9307c660179ead34f2d846726d432a；仍是52对象335617260B、39wheels、12模型资产、CPython3.13.18/Torch2.14.1+cpu/Transformers5.24.1及原12rank-one补丁。88forward/1136位置/6次完整76参数恢复/7门保持，64条输入已曝光，不能作新鲜泛化样本。此条记录准入和源码，执行成功与完整成本需实际终态。
+
+诊断实际仅1GET，无安装/模型；CPU.063703s、wall.073389370s是RESULT写出前范围，整workflow成本未知。完整原始诊断ZIP2083783B SHA cc0c6dff30ac6a2ba57783dfd490b6d49d16ef32d70b69208537afddb15f5884；原件与V3源码/日志/6+2artifact成员已保存Library PFT_Native88_V3_And_Wheel_Tag_Diagnosis_20261230.zip，2311503B、67成员、SHA a54a22fe0b530f5876d1dbc229ae49899d413c6e7a4fcfacfbc953fabd879894、Library libfile_fde3_f-eb00508a44808191bce16ce22f05c6ed_8da960a3c0b48191a74898256d846263。全67成员CRC/SHA及上传后本地SHA已核；Library返回长度/version0并已回写xattr，不声称独立服务器SHA。
+
+真实F32 sidecar首次Actions run53127722531 已 completed failure，job164517030289；保留artifact18396442734，3679973B、SHA a53fbe67cad4b371fc3d409cc841d318ae15027ec720e82c7c5792b03b7b2503，平台日志seal full=true/55上传文件。实际错误与阶段成本正按完整原件分析，不能把前述pending写成通过；原源码、锁和运行不改写。当前main集成候选由独立审阅者报告135接口blobs相等、18并发Cell/Neuron改动保留；Root尚未完成全部生产集成原件复核与执行。
+
+本地工作盘满时，只将本任务四个已完成证据目录逐文件哈希/xattr核对后移至/tmp/pft971240-retained-evidence并保留原路径symlink；未改科学源或其它任务文件。该运维处理不是科学计算或20小时连续工作证明。
