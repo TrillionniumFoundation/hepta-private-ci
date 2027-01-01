@@ -689,6 +689,13 @@ impl AgentdState {
             inputs,
             intuition_product,
         } = invocation;
+        let memory_cells = provider.memory_cells_for_run_start(&self.identity, record)?;
+        if let Some(cells) = &memory_cells {
+            cells.require_invocation(&self.identity, record, &request)?;
+        }
+        // Resource loading may have taken time. It cannot replace current
+        // original AuthBus/Fleet authorization at the numerical owner boundary.
+        self.require_current_run_start(record)?;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
         let intuition_request = inputs.intuition_request.clone();
@@ -696,7 +703,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_for_run_start(record, request, inputs, memory_cells)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(

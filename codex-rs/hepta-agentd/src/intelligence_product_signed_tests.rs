@@ -6,7 +6,15 @@ pub(super) fn signed_fixture() -> (
     Fixture,
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
-    let mut value = fixture();
+    signed_fixture_from(fixture())
+}
+
+pub(super) fn signed_fixture_from(
+    mut value: Fixture,
+) -> (
+    Fixture,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+) {
     value.request.legal_candidates.candidates.insert(
         /*index*/ 0,
         LegalActionCandidateV1 {

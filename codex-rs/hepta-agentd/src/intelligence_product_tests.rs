@@ -380,9 +380,17 @@ fn fixture() -> Fixture {
 }
 
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+    fixture_for_objective(owners, objective_envelope(), NOW_MICROS)
+}
+
+fn fixture_for_objective(
+    owners: Vec<OwnerBindingV1>,
+    envelope: ObjectiveSourceEnvelopeV1,
+    now_unix_micros: u64,
+) -> Fixture {
     let profile = objective_profile();
-    let envelope = objective_envelope();
-    let objective_context = objective_context(&profile, &envelope);
+    let mut objective_context = objective_context(&profile, &envelope);
+    objective_context.now_unix_micros = now_unix_micros;
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -1088,7 +1096,12 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
     let outcome = runner
-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+        .prepare_for_run_start(
+            &record,
+            invocation.request,
+            invocation.inputs,
+            /*memory_cells*/ None,
+        )
         .await
         .expect("owner preparation");
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
@@ -1099,3 +1112,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
+
+#[path = "memory_cell_run_tests.rs"]
+mod memory_cells;

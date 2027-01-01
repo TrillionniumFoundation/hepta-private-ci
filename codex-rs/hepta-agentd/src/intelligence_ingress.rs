@@ -131,4 +131,15 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Optional host-installed Cell resource for this exact durable RunStart.
+    /// This supplies no authority: State revalidates the original signed run,
+    /// while the resource consumes independently selected model bytes.
+    fn memory_cells_for_run_start(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>, AgentdError> {
+        Ok(None)
+    }
 }

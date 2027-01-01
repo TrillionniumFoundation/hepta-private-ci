@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.memory004.added-test-source-catalog.v1",
+  "baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+  "candidate": "d7f2d8d4c350299ae7d3a8ecbc908ee300eaee25",
+  "catalog": [
+    {
+      "stage": "A",
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_source_tests.rs",
+      "methods": [
+        "actual_memory_control_preserves_request_tuple_and_rejects_stale_model",
+        "actual_memory_cell_frame_enters_original_history_resolver_without_owner_conversion"
+      ],
+      "source_patch_blob": "789ae9fe29e1c74a00c68413cf98ace5d8a7cdfc",
+      "source_patch_sha256": "b41477abcd09911a25e3d66d136640bac0ce89d3552864d9f9e29ccc1d390a2c",
+      "qualification": "source declaration only; no result inferred"
+    },
+    {
+      "stage": "E2",
+      "path": "codex-rs/hepta-agentd/src/memory_cell_run_tests.rs",
+      "methods": [
+        "selected_memory_new_runs_keep_original_tuples_and_exact_per_cell_retry",
+        "selected_memory_old_token_cannot_bind_changed_operation_or_source_bytes",
+        "selected_memory_missing_or_revoked_current_closes_without_sparse_fallback",
+        "selected_memory_partial_failure_preserves_commit_and_real_pending_request",
+        "selected_memory_clock_epoch_and_canonical_predecessor_are_checked_before_encoding",
+        "selected_memory_actual_canonical_runner_consumes_commits_and_keeps_owner_freshness",
+        "selected_memory_port_failure_stays_closed_without_sparse_fallback",
+        "selected_memory_binds_legal_support_at_invocation_and_port"
+      ],
+      "source_patch_blob": "226feea91541ff40818dd5686ae2b4c04da7b463",
+      "source_patch_sha256": "5929beb6be2895cebac3e2c3a39c9507884049463b30dfe263b67f33f30cf46d",
+      "qualification": "source declaration only; no result inferred"
+    }
+  ],
+  "notes": [
+    "Regex catalog is an aid for matching actual logs, not executable test discovery.",
+    "Stage A contains two Memory-control/source methods and E2 contains eight selected-Memory run methods; this catalog does not classify any other final-file tests as newly authored.",
+    "The actual qualification remains both complete default package test targets."
+  ]
+}
