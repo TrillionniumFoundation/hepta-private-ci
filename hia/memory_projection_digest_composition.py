@@ -60,6 +60,80 @@ def source_fields(content):
     return {"source_sha256": row["sha256"], "source_git_blob": row["git_blob"]}
 
 
+# BEGIN EXACT PHASE REGISTRATION LAYER
+PHASE_MODULE = "neuron_phase_belief"
+PHASE_PROFILE = "borrowed-buffers-u32-v1"
+PHASE_IDENTITY = {
+    "bytes": 54770,
+    "sha256": "beac222d8b231031ab7fc416cda47fe6de993db3242737e38e7f34f5ae155676",
+    "git_blob": "e6094b9d7f16dfe103a17a98dace3824f279a52d",
+}
+PHASE_ROLE = json.loads(r'''{
+  "module": "neuron_phase_belief",
+  "role": "retained_oracle_only",
+  "production_protocol_superseded": false,
+  "replacement": null,
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "hia_source": "hia/neuron_phase_belief.hepta",
+  "production_link_sites": [],
+  "production_entry": "Retained static Phase kernel generated from the exact original numeric source. The locked module is built with the complete current inventory; no Rust owner or production link site is registered by this source change. Static native ABI, numerical comparison, owner commit/replay and performance qualifications remain independent and are not inherited from prior shared-library or research results.",
+  "consumer_packages": [],
+  "source_git_blob": "e6094b9d7f16dfe103a17a98dace3824f279a52d",
+  "source_sha256": "beac222d8b231031ab7fc416cda47fe6de993db3242737e38e7f34f5ae155676",
+  "authored_from_revision": "e6d6f5762658bcf672ebe6f77546613b0cd2b2e8",
+  "historical_qualification_transferred": false,
+  "performance_qualified": false,
+  "production_owner_linked": false,
+  "static_native_qualification_required": true
+}''')
+
+
+def project_phase_registration(root, lock, roles):
+    """Undo only the declared Phase layer before the original Memory proof."""
+    if sys.flags.optimize:
+        raise RuntimeError("Phase registration admission requires active assertions")
+    assert type(lock) is dict and type(roles) is dict
+    lock, roles = copy.deepcopy(lock), copy.deepcopy(roles)
+    modules, rows = lock["modules"], roles["modules"]
+    assert type(modules) is list and type(rows) is list
+    assert all(type(name) is str for name in modules)
+    assert all(type(row) is dict and type(row.get("module")) is str for row in rows)
+    names = [row["module"] for row in rows]
+    assert len(modules) == len(set(modules))
+    assert len(names) == len(set(names))
+    assert len(modules) == len(rows) and set(modules) == set(names)
+    profiles, memory = lock["entry_profiles"], lock["memory_profiles"]
+    assert type(profiles) is dict and type(memory) is dict
+    if PHASE_MODULE not in modules:
+        assert PHASE_MODULE not in profiles and PHASE_MODULE not in memory
+        return lock, roles
+    assert len(modules) == len(rows) == 191
+    assert modules[-1] == names[-1] == PHASE_MODULE
+    assert modules[-2] == names[-2] == CANONICAL_MODULE
+    assert profiles[PHASE_MODULE] == PHASE_PROFILE
+    assert PHASE_MODULE not in memory
+    row = rows[-1]
+    for field in (
+        "production_protocol_superseded",
+        "historical_qualification_transferred",
+        "performance_qualified",
+        "production_owner_linked",
+    ):
+        assert row[field] is False
+    assert row["static_native_qualification_required"] is True
+    assert json.dumps(
+        row, sort_keys=True, ensure_ascii=False, allow_nan=False
+    ) == json.dumps(
+        PHASE_ROLE, sort_keys=True, ensure_ascii=False, allow_nan=False
+    )
+    exact(PHASE_IDENTITY, (Path(root) / PHASE_ROLE["hia_source"]).read_bytes())
+    assert modules.pop() == PHASE_MODULE
+    assert rows.pop()["module"] == PHASE_MODULE
+    assert profiles.pop(PHASE_MODULE) == PHASE_PROFILE
+    return lock, roles
+# END EXACT PHASE REGISTRATION LAYER
+
+
 class Composition:
     def __init__(self, root, *, manifest_bytes=None):
         if sys.flags.optimize:
@@ -116,6 +190,8 @@ class Composition:
         assert len(names) == len(set(names))
         assert len(module_roles) == len(modules)
         assert set(names) == set(modules)
+        lock, roles = project_phase_registration(self.root, lock, roles)
+        modules, module_roles = lock["modules"], roles["modules"]
         assert len(modules) in (189, 190)
         composed = len(modules) == 190
         if composed:
