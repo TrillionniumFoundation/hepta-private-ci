@@ -1,0 +1,656 @@
+{
+  "HIA_native_calls": 0,
+  "changed_dynamics": {
+    "correct_replay": {
+      "atoms": [
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ],
+        [
+          {
+            "denominator": "4",
+            "numerator": "3"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ]
+      ],
+      "cursor": 5,
+      "evidence": {
+        "denominator": "4194304",
+        "numerator": "106871"
+      },
+      "joint": [
+        [
+          {
+            "denominator": "427484",
+            "numerator": "54375"
+          },
+          {
+            "denominator": "427484",
+            "numerator": "64125"
+          }
+        ],
+        [
+          {
+            "denominator": "106871",
+            "numerator": "19125"
+          },
+          {
+            "denominator": "106871",
+            "numerator": "12735"
+          }
+        ],
+        [
+          {
+            "denominator": "106871",
+            "numerator": "9477"
+          },
+          {
+            "denominator": "106871",
+            "numerator": "11601"
+          }
+        ],
+        [
+          {
+            "denominator": "106871",
+            "numerator": "20251"
+          },
+          {
+            "denominator": "106871",
+            "numerator": "4057"
+          }
+        ]
+      ],
+      "summaries": {
+        "evidence": {
+          "denominator": "4194304",
+          "numerator": "106871"
+        },
+        "forecast_plus": {
+          "denominator": "13679488",
+          "numerator": "6713453"
+        },
+        "posterior_plus": {
+          "denominator": "427484",
+          "numerator": "177697"
+        }
+      },
+      "weights": [
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      ]
+    },
+    "old": {
+      "atoms": [
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ]
+      ],
+      "cursor": 5,
+      "evidence": {
+        "denominator": "2097152",
+        "numerator": "47783"
+      },
+      "joint": [
+        [
+          {
+            "denominator": "382264",
+            "numerator": "54375"
+          },
+          {
+            "denominator": "382264",
+            "numerator": "64125"
+          }
+        ],
+        [
+          {
+            "denominator": "95566",
+            "numerator": "19125"
+          },
+          {
+            "denominator": "95566",
+            "numerator": "12735"
+          }
+        ],
+        [
+          {
+            "denominator": "382264",
+            "numerator": "21049"
+          },
+          {
+            "denominator": "382264",
+            "numerator": "18043"
+          }
+        ],
+        [
+          {
+            "denominator": "95566",
+            "numerator": "20251"
+          },
+          {
+            "denominator": "95566",
+            "numerator": "4057"
+          }
+        ]
+      ],
+      "summaries": {
+        "evidence": {
+          "denominator": "2097152",
+          "numerator": "47783"
+        },
+        "forecast_plus": {
+          "denominator": "6116224",
+          "numerator": "2949449"
+        },
+        "posterior_plus": {
+          "denominator": "47783",
+          "numerator": "18667"
+        }
+      },
+      "weights": [
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        },
+        {
+          "denominator": "4",
+          "numerator": "1"
+        }
+      ]
+    }
+  },
+  "checks": [
+    "joint_reweight_equals_independent_path_oracle",
+    "joint_reweight_equals_new_model_recursive_replay",
+    "identity_edit",
+    "composition_of_positive_prior_edits",
+    "advance_reweight_commutation",
+    "all_observation_evidence_sums_to_one",
+    "support_expansion_rejected",
+    "changed_dynamics_rejected_and_stale_state_differs",
+    "reset_is_not_migration",
+    "zero_candidate_evidence_rejected",
+    "malformed_inputs_rejected",
+    "equal_marginals_do_not_determine_prior_edit",
+    "likelihood_improves_one_history_and_worsens_another"
+  ],
+  "commutation_checks": 248,
+  "composition_checks": 63,
+  "equal_marginals": {
+    "law_a": [
+      [
+        {
+          "denominator": "8",
+          "numerator": "3"
+        },
+        {
+          "denominator": "8",
+          "numerator": "1"
+        }
+      ],
+      [
+        {
+          "denominator": "8",
+          "numerator": "1"
+        },
+        {
+          "denominator": "8",
+          "numerator": "3"
+        }
+      ]
+    ],
+    "law_b": [
+      [
+        {
+          "denominator": "8",
+          "numerator": "1"
+        },
+        {
+          "denominator": "8",
+          "numerator": "3"
+        }
+      ],
+      [
+        {
+          "denominator": "8",
+          "numerator": "3"
+        },
+        {
+          "denominator": "8",
+          "numerator": "1"
+        }
+      ]
+    ],
+    "new_plus_a": {
+      "denominator": "8",
+      "numerator": "3"
+    },
+    "new_plus_b": {
+      "denominator": "8",
+      "numerator": "5"
+    },
+    "prior_ratios": [
+      {
+        "denominator": "2",
+        "numerator": "3"
+      },
+      {
+        "denominator": "2",
+        "numerator": "1"
+      }
+    ],
+    "scope": "Algebraic joint laws, no claim of common-history reachability."
+  },
+  "exact_migration_cases": 252,
+  "full_result": {
+    "bytes": 1421546,
+    "full_exact_joint_cases": 252,
+    "path": "RESULT_R0.json",
+    "sha256": "6601354c2addda65452ded76ec6dc8a99afe5a56e24233612910ca0bf805f8d6"
+  },
+  "identity_checks": 63,
+  "independent_hidden_path_visits_including_initial_signs": 21856,
+  "likelihood_diagnostic": {
+    "calibration": {
+      "candidate_evidence": {
+        "denominator": "524288",
+        "numerator": "106411"
+      },
+      "history": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "old_evidence": {
+        "denominator": "524288",
+        "numerator": "44343"
+      }
+    },
+    "contrast": {
+      "candidate_evidence": {
+        "denominator": "1048576",
+        "numerator": "6623"
+      },
+      "history": [
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "old_evidence": {
+        "denominator": "2097152",
+        "numerator": "42741"
+      }
+    }
+  },
+  "observation_evidence_normalizations": 24,
+  "original_state_unchanged": true,
+  "owner_adoptions": 0,
+  "random_draws": 0,
+  "rejections": {
+    "dynamics_edit": "dynamics or coordinate edit requires a different migration",
+    "malformed": [
+      "normalized nonnegative exact prior required",
+      "normalized nonnegative exact prior required",
+      "exact probability atoms required",
+      "exact sign observation required",
+      "bounded immutable history required",
+      "bounded immutable model required"
+    ],
+    "support_expansion": "new support has no recoverable likelihood",
+    "zero_evidence": "candidate has zero evidence on retained observations"
+  },
+  "reset_counterexample": {
+    "migration": {
+      "atoms": [
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ]
+      ],
+      "cursor": 5,
+      "evidence": {
+        "denominator": "1048576",
+        "numerator": "9773"
+      },
+      "joint": [
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "39092",
+            "numerator": "21049"
+          },
+          {
+            "denominator": "39092",
+            "numerator": "18043"
+          }
+        ],
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ]
+      ],
+      "summaries": {
+        "evidence": {
+          "denominator": "1048576",
+          "numerator": "9773"
+        },
+        "forecast_plus": {
+          "denominator": "1250944",
+          "numerator": "593909"
+        },
+        "posterior_plus": {
+          "denominator": "39092",
+          "numerator": "18043"
+        }
+      },
+      "weights": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ]
+    },
+    "reset": {
+      "atoms": [
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "5"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "16",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "8",
+            "numerator": "7"
+          },
+          {
+            "denominator": "8",
+            "numerator": "3"
+          }
+        ]
+      ],
+      "cursor": 0,
+      "evidence": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "joint": [
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        [
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ]
+      ],
+      "summaries": {
+        "evidence": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "forecast_plus": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "posterior_plus": {
+          "denominator": "2",
+          "numerator": "1"
+        }
+      },
+      "weights": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      ]
+    }
+  },
+  "schema": "hepta.prior-only-edit.exact-reference.r0",
+  "scientific_samples": 0,
+  "scope": "Finite mathematical reference, not native execution, training, or business-owner migration.",
+  "source_model_replaced": false,
+  "source_sha256": {
+    "path_oracle.py": "b5f6ce023a73751d286d4c22be7f0ffd436b126e606f2cd9727c54275382151b",
+    "prior_edit_exact.py": "9b98d3b01f2267bd1e3d082f093e7c8dba31d3aa662ffdf861828c16aec02a9a",
+    "verify_prior_edits.py": "b43f05113091203084950882b80b5b4ab19a328881aa4ab01f42cb2f3672e682"
+  },
+  "status": "passed",
+  "summary_check_count": 13,
+  "unique_histories": 63,
+  "wall_seconds_before_result": 1.1081819760001963
+}

@@ -2,6 +2,10 @@
 
 ## 当前综合结论、数值资格与真实 native 历史
 
+[最新计算神经科学增量](plasticity_gate_reference_r0/NEUROSCIENCE_UPDATE_20261231_ZH.md)将上下文树突门控、分布式credit、保持与稀疏更新映射到已有七族。相邻[门控精确参考](plasticity_gate_reference_r0/THEORY_AND_HIA_PLAN_ZH.md)一次实际完成10项汇总/120个条件律：错误门可以反转梯度，无偏校正后仍需处理方差和全部费用。独立静审完成；没有将论文摘要或更新次数当成Hepta生产收益。
+
+[纯先验编辑与状态迁移](prior_edit_state_reference_r0/THEORY_AND_HIA_MIGRATION_ZH.md)一次实际完成13项汇总/252个完整联合状态对照、248个更新交换式，并保存支持扩张、动力学变化和零新证据拒绝。全部分数、前后状态与独立静审在[完整原件包](prior_edit_state_reference_r0/PRIOR_EDIT_STATE_REFERENCE_R0.zip)。[最新Weight-Space原文与现有研究的对应](plasticity_gate_reference_r0/WSP_STEM_STATE_SEMANTICS_20261231_ZH.md)区分先验、动力学、读出与坐标编辑。
+
 [当前 Cell 系统综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)直接回答干细胞选择、七族/十一角色、框架保留与重构、最新研究映射和后续真实开发终点。[收益与谱系推导](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)说明有限候选/任务族下的净收益充分条件，并显式写出评价后部署条件均值；它不把外部开发或数值一致性当作自主 RSI。
 
 [可观测分布与行动收益推导](OBSERVABLE_LAW_AND_ACTION_GAIN_ZH.md)补齐有限后验表示到CTRL的条件：逐路径积分次数、任务TV到价值区间，以及proper score改善而动作收益下降的反例。配套纯有理核验实际19项通过；这不是新增任务样本。[完整结果](OBSERVABLE_ACTION_EXAMPLES_RESULT.json)
@@ -12,7 +16,7 @@
 
 [保留完整历史的T64→T128精确参考](pred_horizon_reprojection_r0/THEORY_AND_MIGRATION_ZH.md)已实际通过13项检查：255条短历史、21,844条唯一隐路径实例、90个积分和252个固定参数对照；T64、全部4个T66分支及2个T128分支的完整整数数组/分数保留。独立静审完成，原HIA上限未变，生产迁移仍需同一owner接管。[完整原件包](pred_horizon_reprojection_r0/EXACT_HISTORY_REFERENCE_R1.zip)
 
-[84文件集合的scoped修复](native_current84_fix_r3/RESULT_PUBLIC_R3.json)现已实际完成24阶段、outer0，Clippy约285.98秒；此阶段实际测试0。后继完整五库、三个集成目标和实际二进制构建已经启动，须以其自身原终态确定通过范围。
+[84文件集合的scoped修复](native_current84_fix_r3/RESULT_PUBLIC_R3.json)现已实际完成24阶段、outer0，Clippy约285.98秒；此阶段实际测试0。后继R0已完成codex/worker真实构建和完整测试编译/list，却把3个target误当3个case，在任何测试执行前exit1；原清单为1323非ignored lib、2 ignored和7 integration。[原失败和原件身份](native_current84_gate_r0/CURRENT84_GATE_R0_REVIEW_ZH.md)保留。R1只修封套并复用同源产物，但开始时被自设32GiB target容量守卫拒绝，仍测试0；后续按原完整编译产物实际占用修订容量，不改源码或测试范围。
 
 [PRED→CTRL固定终点决策参考](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)已实现完整belief上的commit/abstain/wait/observe动态规划。真实15项Fraction检查通过；全部243个两步策略用32条完整潜在路径核对，保存所有值。已独立静审，但没有Gaussian/HIA/生产owner执行。[完整结果](pred_control_reference_r1/RESULT_R1.json)
 
