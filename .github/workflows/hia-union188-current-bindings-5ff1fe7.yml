@@ -19,7 +19,7 @@ jobs:
     if: >-
       github.event_name == 'push' &&
       github.ref == 'refs/heads/rewrite/hia-knowledge-support-wiring-5ff1fe7-v1' &&
-      github.event.before == '33b63dd09444742fa2329df2c0ab58c54d8f0bc5' &&
+      github.event.before == '93b18b1dbb9bdc0b9cd1cc933caa7769d4e583d1' &&
       github.event.created == false &&
       github.event.deleted == false &&
       github.event.forced == false &&
@@ -29,10 +29,10 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONUNBUFFERED: "1"
+      TRIGGER_PARENT: 93b18b1dbb9bdc0b9cd1cc933caa7769d4e583d1
       SOURCE_COMMIT: 33b63dd09444742fa2329df2c0ab58c54d8f0bc5
       SOURCE_TREE: cda2c0d91be5333e9d89ca27b790fa6b4281a16f
       AUTHOR_SHA256: 260cfdb46c3eb284a199d09c595efe47648978f341f532b6ed0241eec1d317e3
-      EVIDENCE_DIR: ${{ runner.temp }}/hia-union188-dag-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Initialize external evidence
         id: evidence
@@ -40,8 +40,10 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          EVIDENCE_DIR="$RUNNER_TEMP/hia-union188-dag-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           test ! -e "$EVIDENCE_DIR"
           mkdir "$EVIDENCE_DIR"
+          printf 'EVIDENCE_DIR=%s\n' "$EVIDENCE_DIR" >> "$GITHUB_ENV"
           cp "$GITHUB_EVENT_PATH" "$EVIDENCE_DIR/push-event.json"
           printf '%s\n' "$GITHUB_SHA" > "$EVIDENCE_DIR/controller-commit.txt"
           printf '%s\n' "$GITHUB_RUN_ID" > "$EVIDENCE_DIR/run-id.txt"
@@ -105,7 +107,7 @@ jobs:
                       and os.environ["GITHUB_REF"] ==
                           "refs/heads/rewrite/hia-knowledge-support-wiring-5ff1fe7-v1"
                       and event["ref"] == os.environ["GITHUB_REF"]
-                      and event["before"] == os.environ["SOURCE_COMMIT"]
+                      and event["before"] == os.environ["TRIGGER_PARENT"]
                       and event["after"] == os.environ["GITHUB_SHA"]
                       and event["created"] is False and event["deleted"] is False
                       and event["forced"] is False and os.environ["GITHUB_RUN_ATTEMPT"] == "1",
