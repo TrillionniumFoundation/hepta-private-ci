@@ -176,3 +176,9 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [Retrieval ACK 恢复审查](RETRIEVAL_ACK_RECOVERY_REVIEW_ZH.md)沿24个固定来源核到 core、context wrapper、State 和 socket 的提交后失败边界。既有历史接口可恢复完整的原学习事件、原前驱及 witness 状态；拟新增 retrieval 专属只读入口，不能用 append_current 代替查询。暂未找到记录只表示 NotObserved，不能授权重派仍可能晚完成的 blocking worker。
 
 新合同须保留外层 control schema=2 与旧方法形状，分别处理 typed 内部提交知识和版本化外部查询。原 ledger 未保存的 query/limit、上下文正文和进程 lease 无法由旧事实追溯补齐。该报告仍为源码审计，生产修改与新 Rust 执行均0；共享 writer 实现和此恢复接口分片审阅。[验证第39节](VALIDATION.md)记录审查边界。
+
+## 共享 writer、历史入口与原 Stage2 终态
+
+[共享writer七文件PR8921](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8921) head f011f614ad0b60f0bea0e71ac86bfcc0fab27747、[历史入口五文件PR8922](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8922) head efb0264b69a792a16ed1e86c64c652ae34dbe606均已发布并全量读回。两项root实际git apply检查通过，最终7/5件逐字相同；Rust/fmt/新测试尚待执行，draft未合并。[应用记录](RETRIEVAL_SOURCE_APPLICATION_ACTUAL_R0.json)与[共享实现](SHARED_RETRIEVAL_WRITER_IMPLEMENTATION_R0_ZH.md)、[历史实现](retrieval_history/RETRIEVAL_HISTORY_READONLY_R0_ZH.md)分别保留时间与范围。String提交知识、版本化control消费、原request/body缺失和当前权限仍独立处理。
+
+[原Stage2终态](STAGE2_ORIGINAL_TERMINAL_RECOVERY_ZH.md)现已完整恢复：exit100、942run、928pass、14fail、7skipped。12项父目录规范化与2项旧worker/profile错配正按新隔离资格修复；不重投原作业，不合成一次全套通过。此前未观察状态由此更新。

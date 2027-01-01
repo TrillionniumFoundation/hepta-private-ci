@@ -435,3 +435,15 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 原historical_record经同一backend的索引、frontier与validate_witness_state；historical_receipt仅作纯prepare并要求原IdempotentReplay，不写ledger/witness。拟议retrieval查询先核expected ledger binding、record/episode，再返回完整原RetrievalAssignmentFact、原predecessor和既有HistoricalAppendReceiptV1。poison拒绝，合法落后一条保持LedgerCommittedUnacknowledged；已有A后的B不替换A身份。
 
 现有String错误、成功receipt丢弃，以及core之后wrapper/State/socket失败均仍是实际缺口。原V1持久事件压缩候选身份且未保存原query/limit/上下文正文/完整request-binding；历史查询不补造这些内容、不恢复lease或当前使用权。spawn_blocking的接收future丢失不代表工作已取消，NotObserved不得当作未提交或重试授权。新wire方法需遵守当前外层schema2、严格未知字段和64KiB frame；六组测试义务尚待实现。本片生产修改、Rust测试、模型、provider均0。
+
+## 40. 共享 retrieval writer 的实际源码发布
+
+[PR8921](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8921) head f011f614ad0b60f0bea0e71ac86bfcc0fab27747，父8baf4a9d，tree efa9f3652ee266e3974c2fdc2c11b1cb93cbc6cd；7Rust文件+576/−37，生产+51/−14。迁移5原测试，新增6项真实writer/SQLite/witness/同文件reopen测试。[作者](SHARED_RETRIEVAL_WRITER_IMPLEMENTATION_R0_ZH.md)与[独审](SHARED_RETRIEVAL_WRITER_INDEPENDENT_REVIEW_R0_ZH.md)保留执行前快照。Root后来实际git init/check/apply全exit0，七件bytes/blob/SHA精确，原外层exit0且日志完整；内部0.04620025秒非完整外层成本。Rust/fmt/Clippy仍0、draft未合并。[实际记录](RETRIEVAL_SOURCE_APPLICATION_ACTUAL_R0.json)。
+
+## 41. 原 Stage2 终态已恢复
+
+[报告](STAGE2_ORIGINAL_TERMINAL_RECOVERY_ZH.md)与[原身份/失败清单](STAGE2_ORIGINAL_TERMINAL_RECOVERY.json)：9e729加34overlay，原job exit100；942run=928pass+14fail，7skipped。test命令414.7832624169532秒，其中nextest112.129秒；fmt1.5425019168760628秒、exit0。全部905B/236366B原输出已无缺口读回，原outer无timeout/cancel/retry，失败用例保留TRY1/TRY2。12项test父目录问题与2项旧fallback worker问题分别进入新隔离资格，结果待其原回执；不能继续称原Stage2未知或合成942/942。
+
+## 42. Retrieval 历史只读源码
+
+[PR8922](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8922) head efb0264b69a792a16ed1e86c64c652ae34dbe606，父8baf4a9d，tree2a8a9a5865e47af81930507ad4973daf3c4e2d9c；5Rust文件+318/−0。复用原binding/index/witness和pure prepare，返回完整原fact/predecessor/receipt，不写入、不隐式重开；None为NotObserved、poison拒绝、lag-one保留未ACK。三portable与一Unix测试尚未运行。[独审](LEDGER_RETRIEVAL_HISTORY_INDEPENDENT_REVIEW_R0_ZH.md)无静态阻断；root真实git check/apply均0、五件精确、外层exit0/完整日志；内部0.05110275秒非端到端。Rust/fmt/Clippy仍0、draft未合并；typed carrier、版本化control与当前权限义务仍在。
