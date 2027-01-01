@@ -480,3 +480,6 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
 
 #[path = "cell_phase_belief_parent_process_tests.rs"]
 mod process_tests;
+
+#[path = "cell_phase_forecast_tests.rs"]
+mod forecast;

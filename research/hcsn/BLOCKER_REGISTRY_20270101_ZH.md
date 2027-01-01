@@ -63,12 +63,23 @@ Source02原FROZEN继续写not executed，表示冻结时点；新增实际终态
 
 七项各有独立 source/run 身份。原构建条目的 native=0 属于其历史时点，不能读成当前后继仍未执行。旧Rust/clone同进程范围不回写成新进程资格；精确提交、blob及分母见机器台账和规范证据。
 
+## 精确余时与forecast owner：两项新增范围
+
+本次从main `8e5390d23fde8261f67c2dddbd7ead86122358da` 新读四个前像，保留原26包全部字段、旧失败与UNKNOWN，仅追加以下两包；索引维护新增科学执行为0。Phase生产源码、测试与[完整执行证据](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4b71869dc6d1f85105c24d0765db408c86e28aad/research/hcsn/20270101_phase_type_stem/evidence/rust_phase_forecast_v1/README_ZH.md)均已发布，真实V2记录与格式后身份分别保留。
+
+| scope / 固定来源 | 实际结果 | 仍开放 |
+|---|---|---|
+| [B2.exact_elapsed_core_entropy_v1](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87f663968c4e137cf6de5ce6df21fd2d4408c2/tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md)，9a87f663 | 共享core/entropy精确E及逐层余时；16配置、34 entered/30返回/4拒绝，820检查、526数值，max scaled约1.0648e-15；真实活动/年龄/计数与控制读出；初始20%及第二层2^-53反例关闭 | 仅已核范围；旧341/299/726/3265/3300不继承，Scheduled/冻结reference及全域误差不关闭 |
+| [PHASE_BELIEF.rust_forecast_owner_v2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbb9e0baf08b65643442136f7ff8ae73a958d51d/codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs)，生产bbb9e0ba／[测试8e5390d2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8e5390d23fde8261f67c2dddbd7ead86122358da/codex-rs/hepta-neuron/src/cell_phase_forecast_tests.rs) | 17 F32不变，仅H=0/1.6秒；真实owner决定a/b，同H异标签数值和决定相同；V2定向4、全包512过/1 skip，四案包含在512中；fix/fmt exit0 | 异权重滤波迁移、正式准入、HIA-owner、父cutover及设备仍开放；格式后未重测；[证据4b71869d](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4b71869dc6d1f85105c24d0765db408c86e28aad/research/hcsn/20270101_phase_type_stem/evidence/rust_phase_forecast_v1/README_ZH.md)已发布 |
+
+R19原像过程35项PASS仅表示反例复现/兼容记录完成；旧85个数值比较中69个超新门。Phase初版V1宏导入编译失败exit101、未执行测试，原件保留；V2只修显式测试宏导入。其Q24来自同tick只读数值重评并核对实际proposal完整checkpoint，不声称decision receipt直接存预测概率，也未增加新任务episode或forecast专用新进程案例。
+
 ## 剩余 blocker 与可验收下一步
 
 | ID | 当前状态与缺口 | 退出证据 |
 | --- | --- | --- |
 | B1 | 固定域、有界整数赔率构造及费用区域已过；任意观察律和实际应用连接开放 | 真实观察/费用/owner，同任务强基线和保持门 |
-| B2 | 常/预定时钟、单细胞控制及两项初始释放分类修复各自已过；微小正余时精度、一般误差与反馈组合开放 | 不把5·2^-54→4·2^-54的结构检查当精度修复；另验完整年龄、受控质量/组合及参数切换 |
+| B2 | 新精确E/逐层余时820门已关闭已核两反例及16配置；全参数/任意层数误差、Scheduled自身余时与反馈组合仍开放 | 不重复旧反例；另验未覆盖域的完整年龄、受控质量/组合与参数切换；不转移旧资格 |
 | B3 | 真实观察接纳尚缺原owner同链 | operation/attempt/decoder/head/state/费用/pending/绝对D；收费失败、UNKNOWN、丢ACK、重开及rebase |
 | B4 | 固定24案VM/native完整帧及原HIA代码owner生命周期已过；业务owner与后验消费开放 | 接PRED/Agentd真实观察，完成Beta积分/后验归一化、费用/待定/撤销及恢复；不重做旧帧门充新能力 |
 | B5 | 数学参考扩大；原任务采用未过 | 新确认集、原任务/保持门、同信息同真实成本；旧512 UNKNOWN保持 |
@@ -78,7 +89,7 @@ Source02原FROZEN继续写not executed，表示冻结时点；新增实际终态
 | B9 | 旧任意先验v3仍UNKNOWN | 恢复原provisioning journal/绑定，取得原科学产物与自有资源释放证据；新任务成功不覆盖 |
 | B10 | **固定v4云端门已闭合** | 726项、五输入核源、实际终态、回取及原资源释放均已确认；全域误差仍属B2 |
 | B11 | 真实应用与foundation采用未证明 | 观察/encoder校准、强基线、未暴露保持、多源任务、真实消费/回滚 |
-| B12 | 两批已知律面板、有限Rust kernel/journal、shadow clone、完整HIA及固定d10+V2新进程恢复已过；真实准入/差参分化/设备开放 | 保持不同模型、测试前/格式后与两套507身份；接真实artifact/clock/calibration及HIA-owner消费 |
+| B12 | 新增同滤波器forecast目标分化，真实owner V2定向4/全包512；异权重滤波迁移、正式准入/设备仍开放 | 同H标签对照已过；另验变化rate/emission后的后验迁移，接artifact/clock/calibration及HIA-owner；格式后未测 |
 
 B6仅描述冻结57源候选，不声称当前整个main已被同样测试或构建失败，详见[实际门](../cell_system_review_20261231/canonical_rust_materialization/NATIVE_N2B57_GATE_R1_RESULT.json)。
 

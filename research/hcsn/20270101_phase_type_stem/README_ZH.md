@@ -17,7 +17,9 @@
 - [分裂后证据融合、共同历史与时间传播](FUSION_CONTRACT_ZH.md)
 - [父与两个子代的实际新进程恢复](evidence/rust_phase_parent_process_ci_v2/README_ZH.md)
 - [可忽略自适应采样的证明与观察API边界](gamma_adaptive_sampling_v1/PROOF_ZH.md)
-- [forecast/readout分化的现有接口边界](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)
+- [forecast/readout原接口边界及后继实现](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)
+- [真实预测目标分化与512项包回归原件](evidence/rust_phase_forecast_v1/README_ZH.md)
+- [HIA数值核接入既有owner的安全桥、ABI和恢复合同](HIA_OWNER_ADAPTER_REVIEW_ZH.md)
 - [严格Gamma入口、Gaussian编译失败与NDU控制的固定增量](LATEST_FINITE_INCREMENT_REVIEW_ZH.md)
 - [审计期间新合入的主线研究](MAIN_DELTA_REVIEW_ZH.md)
 - [独立架构分支、手机 GPU/NPU 与多模态补查](BRANCH_ARCHITECTURE_REVIEW_ZH.md)
@@ -146,7 +148,7 @@ v1 原始记录保留；v2 使用新源码身份。`runtime_id` 只绑定模型�
 | 工作 | 当前状态 | 完成条件 |
 | --- | --- | --- |
 | 已知律直接赋权及连续相位贡献 | 本组件已验证 | 保留公开协议、强基线与真实参数消费 |
-| 正式 HCSN CellKernel | 有界Phase原journal/clone已有506项历史门；父与两子新OS进程固定候选507通过/1跳过，fix/fmt成功 | 真实artifact／daemon准入、校准、不同权重分化与业务消费；整合main另有明确资格边界 |
+| 正式 HCSN CellKernel | 原journal/clone、父与两子新OS进程已实测；新forecast目标分化V2为512通过/1跳过、4项定向通过，fix/fmt成功 | 真实artifact／daemon准入、新目标校准、不同过滤权重分化与业务消费 |
 | 原始多模态 Encoder | 尚未由本次构权建立 | 从实际像素／语音／文本取得任务语义，独立验证 |
 | 多模态 Decoder 与器官 | 尚未建立通用输出能力 | 真实文本／图像／音视频 artifact 和任务完成指标 |
 | 未知世界与模型失配 | 任务面板采用已知律；另有声明先验族内Gamma完整后验原型 | 先验外失配、非平稳性、相关噪声和实际费用下评价 |
@@ -168,7 +170,7 @@ R19 已有常数时钟完整瞬态参考；H/M 固定多通道 profile 已实际
 ### R19 后继边界修复（单独记账）
 
 [ScheduledLaw 修复][S10]以 17 新例及 94 个仅构造兼容窗口通过 299 项检查；[共享核心与 entropy 消费修复][S11]以 21 新案、旧 34 案仅构造及独立参考通过 341 项检查，均为首次本地 CPU gate。
-两者精确区分初始物理释放类别，拒绝被舍入吞掉的正窗口，同时保留普通 `age=.1, h=T=1` 的正窗口。共享核心 resolved-tiny 案仍有 20% 有效时间相对差，仅验非原子结构。
+这两个历史版本精确区分初始释放类别，但共享核心 resolved-tiny 案仍有20%有效时间相对差，仅验非原子结构。后继[精确有效时间修复][S12]保留完整E及逐层余时，16配置首次820项通过；原20%窗口及第二事件正余时丢失都已复现并在新候选数值验证。
 旧 v4／3300／3265 项资格不自动转给新源；冻结 `FixedQuadrature` 未修复。完整数量、原反例、独立审阅及公开原件见[统一执行进展](INTEGRATION_PROGRESS_ZH.md)。
 
 [S1]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn/README_ZH.md
@@ -182,3 +184,9 @@ R19 已有常数时钟完整瞬态参考；H/M 固定多通道 profile 已实际
 [S9]: https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/tools/hcsn/replayed_feature_edit_20261230
 [S10]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/568c2bc90ec6acc2283d3c89fbeff34e8fc19c8f/tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md
 [S11]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c163eab353dd98356bfe4a7c7d5dd99355f91943/tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md
+
+### 实际预测目标分化
+
+[生产接口](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/bbb9e0baf08b65643442136f7ff8ae73a958d51d)与[生命周期测试](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e5390d23fde8261f67c2dddbd7ead86122358da)沿用原owner/journal，保留17 F32过滤参数和完整潜态，分别绑定H=0及H=1.6秒。相同观测后潜态逐bit相同，实际选择为a与b；同H、不同标签对照读出相同。V2真实定向4通过、包512通过/1默认跳过，fix/fmt均exit0。tested/final身份分别保存，格式后未重测；新H校准、业务收益、异过滤权重迁移和采用仍分别验收。[完整原件](evidence/rust_phase_forecast_v1/README_ZH.md)
+
+[S12]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87f663968c4e137cf6de5ce6df21fd2d4408c2/tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md

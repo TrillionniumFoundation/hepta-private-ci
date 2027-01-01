@@ -17,7 +17,7 @@ TV(P_T,Q_T)\le TV(P,Q)\le\frac{(M-Z)(Z-m)}{(M-m)Z}
 
 固定Z的界由|L−Z|端点弦线得到，最大点是Z=√(mM)。M=m单独处理为0。二元恒等演化可达等号，所以只给m,M的普适界紧；不表示每个固定混合过程都能达等号。本轮另有path TV=1/2而当前marginal TV=0的完全混合例。
 
-独立程序构造00、01、10、11四条路径，遍历4先验×9转移×4因子缩放=144例，全部验证marginal≤path≤range bound，144例投影都严格；另有恒等转移等号例。程序不调用原过滤/推进/归一化函数。
+独立程序构造00、01、10、11四条路径，遍历4先验×9转移×4因子行=144次检查，全部验证marginal≤path≤range bound，144次投影都严格；另有恒等转移等号例。4个因子行中第3、4行相同，整体只有2种归一化似然比，所以144不表示144种不同模型。程序不调用原过滤/推进/归一化函数。
 
 ## 3. 条件反例
 
@@ -67,7 +67,7 @@ Q±d非负，开平方移项即得。左乘积最大2^62−2^50，右乘积小�
 
 当前commit保留tick数值和receipt，但未直接证明原sensor occurrence ID、依赖组和到达机制。legacy应返回RetainedNumericsOnly；不能把operation_id、input_digest或child scope自动作为独立观测身份。材料充分后才由无副作用派生重放器输出诊断posterior，不写live checkpoint或授权adoption。
 
-Phase step要求dt≥1，每tick仅两个sensor的−1/0/+1。任意同刻多观测或同sensor多采样不能压成一个符号或伪造1微秒间隔，未支持的因子分组应明确拒绝。
+Phase首次step以dt=0初始化；已有时间游标后的step要求dt≥1微秒，每tick仅两个sensor的−1/0/+1。任意同刻多观测或同sensor多采样不能压成一个符号或伪造1微秒间隔，未支持的因子分组应明确拒绝。
 
 ## 7. 最小测试建议（未执行）
 
