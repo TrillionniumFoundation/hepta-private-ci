@@ -447,3 +447,11 @@ H0/1/3/6是实际实验范围；H≤64为输入/证明范围，不宣称穷举�
 ## 42. Retrieval 历史只读源码
 
 [PR8922](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8922) head efb0264b69a792a16ed1e86c64c652ae34dbe606，父8baf4a9d，tree2a8a9a5865e47af81930507ad4973daf3c4e2d9c；5Rust文件+318/−0。复用原binding/index/witness和pure prepare，返回完整原fact/predecessor/receipt，不写入、不隐式重开；None为NotObserved、poison拒绝、lag-one保留未ACK。三portable与一Unix测试尚未运行。[独审](LEDGER_RETRIEVAL_HISTORY_INDEPENDENT_REVIEW_R0_ZH.md)无静态阻断；root真实git check/apply均0、五件精确、外层exit0/完整日志；内部0.05110275秒非端到端。Rust/fmt/Clippy仍0、draft未合并；typed carrier、版本化control与当前权限义务仍在。
+
+## 43. 有限成功槽h与尝试槽a的唯一实际资格
+
+[R1完整结果](finite_attempt_reference_r1_results/RESULTS_ZH.md)固定协议253b30adde8e30c63fcca671a5b9d25e8d1557336985a76b50c59996082d93b2；HeptaRuntime Linux/Python3.14.4一次进程，outer exit0，stdout659B/stderr0完整。1800DP、1800joint-history、54完整枚举/18972策略完成；实际11466/26100/206892展开节点。原RESULT466108B/SHA b1be6a177c3972c4b3f2fd139ebc18591dd35523ea520b7786cfbcfb5c20dc70，八段同version取回，五实际源逐字相同，终态后精确FAILURE路径ENOENT。
+
+RESULT前0.801341363秒、出版后0.815738139秒、runtime创建至终态1.342秒分列。R1保持原timer贯穿结果fsync与stdout flush；本次无超时故障注入。冻结源码中科学0为冻结时历史，实际执行另记为1。全部h/a保存态由root在V8做73673项精确字段/代数检查（含形状检查），全部通过；新solver/model/native/physical调用0。完整策略枚举仅三个小状态，H3A4不是全策略穷举。
+
+指定收费失败反例：b1/2、p3/4、c1/5、h=a1，η1/2时Q17/40应停止，错误η1时Q11/20会观察。理论要求已知标签独立η、已解析尝试；未知physical attempt不进入失败分支。真实source/decoder/费用/额度/deadline及HIA/owner采用未由该数学资格成立。

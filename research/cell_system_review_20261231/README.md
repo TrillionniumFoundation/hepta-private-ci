@@ -182,3 +182,7 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [共享writer七文件PR8921](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8921) head f011f614ad0b60f0bea0e71ac86bfcc0fab27747、[历史入口五文件PR8922](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8922) head efb0264b69a792a16ed1e86c64c652ae34dbe606均已发布并全量读回。两项root实际git apply检查通过，最终7/5件逐字相同；Rust/fmt/新测试尚待执行，draft未合并。[应用记录](RETRIEVAL_SOURCE_APPLICATION_ACTUAL_R0.json)与[共享实现](SHARED_RETRIEVAL_WRITER_IMPLEMENTATION_R0_ZH.md)、[历史实现](retrieval_history/RETRIEVAL_HISTORY_READONLY_R0_ZH.md)分别保留时间与范围。String提交知识、版本化control消费、原request/body缺失和当前权限仍独立处理。
 
 [原Stage2终态](STAGE2_ORIGINAL_TERMINAL_RECOVERY_ZH.md)现已完整恢复：exit100、942run、928pass、14fail、7skipped。12项父目录规范化与2项旧worker/profile错配正按新隔离资格修复；不重投原作业，不合成一次全套通过。此前未观察状态由此更新。
+
+## 成功观察与尝试额度：一次真实精确资格
+
+[h/a参考R1原结果](finite_attempt_reference_r1_results/RESULTS_ZH.md)已在HeptaRuntime AI395执行一次：1800 posterior与1800独立joint-history查询、54组完整枚举/18972策略全部完成，原outer exit0及完整原件保留。Root另对全部保存状态与枚举做[精确只读复核](finite_attempt_reference_r1_results/ROOT_SAVED_RESULT_REVIEW_ZH.md)，未重跑候选。固定已知、标签独立η和每次已解析尝试收费模型下，忽略η会把17/40的观察Q错写为11/20，翻转动作。真实UNKNOWN、余额、decoder、校准和时钟仍须原owner绑定；Python参考不继承HIA或RSI资格。

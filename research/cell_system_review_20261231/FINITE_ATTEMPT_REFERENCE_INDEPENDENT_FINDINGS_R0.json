@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.finite-attempt-reference.r0.independent-static-review.v1",
+  "scope": "formula-and-source-static-only",
+  "blocking_findings": [],
+  "python_executions": 0,
+  "science_executions": 0,
+  "native_executions": 0,
+  "provider_executions": 0,
+  "reviewed_objects": {
+    "report": "43c8c2d3d492a57b580f84099fbd14625f52f102",
+    "transport": "67eb87268cba19d7d9c9fc2717d30bacb5cfed6a",
+    "posterior": "ba8e29c2ab2b61d279aed086b82326a36364bdc9",
+    "oracle": "6e8a937224bb13ba755051dc7bc85fa45ad968d5"
+  },
+  "report_sha256": "578b9556ec1a02b723d3d478c4ccb66cf49ac5cd15ed5cc5cda60896f605c6b4",
+  "conditions": [
+    "eta known and independent of label/history",
+    "all previous physical attempts resolved",
+    "fixed nonnegative per-attempt cost",
+    "finite success budget for infinite-attempt integrability",
+    "Python >=3.10 for future execution",
+    "Linux execution envelope must match frozen protocol"
+  ],
+  "independence": "normalized Fraction DP versus joint-label path-mass oracle; oracle modes share branch and merge helpers",
+  "expected_counts_not_observed": {
+    "dp_queries": 1800,
+    "joint_history_queries": 1800,
+    "complete_policy_queries": 54,
+    "complete_policies": 18972
+  },
+  "not_established": [
+    "numerical qualification",
+    "physical attempt ownership",
+    "observation law calibration",
+    "decoder correctness",
+    "deadline authority"
+  ]
+}

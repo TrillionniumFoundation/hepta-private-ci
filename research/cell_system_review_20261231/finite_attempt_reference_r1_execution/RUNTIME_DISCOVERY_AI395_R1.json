@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.finite-attempt-runtime-discovery.v1",
+  "scope": "read-only runtime/resource discovery, no solver imports or numerical queries",
+  "host_health": [
+    {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "ai395",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 35.848083,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    {
+      "authenticated": false,
+      "diagnostics_redacted": true,
+      "host": "desktop",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": false,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 372.007917,
+      "status": "ssh_failed",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "pocket4",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 49.119667,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    {
+      "authenticated": true,
+      "diagnostics_redacted": true,
+      "host": "x230",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": true,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 30.811374999999998,
+      "status": "healthy",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    }
+  ],
+  "probe": {
+    "host": "ai395",
+    "job_id": "1a2ceb9718f-13a23-5fab",
+    "request_digest": "cb2f8641f863e84939e922481aabab981981981e00c8624cff23ee3a9163e4d7",
+    "idempotency_key": "a77714-finite-attempt-r0-ai395-runtime-absolute-20270101-v1",
+    "status": {
+      "at_unix_ms": 1798764589917,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2ceb9718f-13a23-5fab",
+      "launch_nonce": "a3d86ac8f3c280f003019d0b8150ce6b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 648,
+          "stored": 648
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"disk\": {\"free_bytes\": 266392100864, \"path\": \"/var/tmp\", \"writable\": true}, \"memory\": {\"MemAvailable_bytes\": 41001910272, \"MemTotal_bytes\": 131738578944}, \"native_calls\": 0, \"numerical_queries\": 0, \"platform\": \"linux\", \"provider_calls\": 0, \"python_executable\": \"/usr/bin/python3.14\", \"python_sha256\": \"52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41\", \"python_version\": \"3.14.4\", \"resource_limits\": {\"as\": [-1, -1], \"cpu\": [-1, -1], \"fsize\": [-1, -1]}, \"scope\": \"bounded_runtime_discovery_no_math_or_provider\", \"single_cpu_probe\": {\"actual_single_cpu_affinity\": [0], \"available_cpu_count\": 32, \"chosen_cpu\": 0, \"verified\": true}}\n",
+    "stdout_sha256": "18a4ded50d7cbaa7fe92c6a8793af463fc1e40af88f28679478eedded108b5d0",
+    "stderr": "",
+    "stdout_complete": true,
+    "stderr_complete": true
+  },
+  "original_argument_rejection": {
+    "executable": "python3",
+    "error_code": "INVALID_ARGUMENT",
+    "message": "absolute executable path required",
+    "process_created": false
+  },
+  "preferred_cloud_discovery": {
+    "source": "/root/neuroscience direct message",
+    "read_only": true,
+    "main_python": "/opt/homebrew/bin/python3 3.14.3; /usr/bin/python3 3.9.6",
+    "main_compute_cli": "hepta-compute not on PATH; ~/.local/bin/hepta-compute absent",
+    "cloud_auth_status": "not established; HEAD responses are not account readiness",
+    "known_historical_compute_cli": {
+      "host": "rog",
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "current_reachability": "root reports SSH authentication failed"
+    },
+    "cloud_plan_execute": 0
+  },
+  "numerical_queries": 0,
+  "native_calls": 0,
+  "cloud_plan_execute": 0
+}
