@@ -1,0 +1,49 @@
+{
+  "schema": "pft.q16.variable24.failed_first_rpc.v1",
+  "namespace": "pft971240-q16-variable24-v2",
+  "prepared_tree": "d66872719ddb52f9d1c928893af7752807c2fe24",
+  "root_admission_blob": "41c614e82f0c8f1c5164bcb6bf067200ad1bb861",
+  "source_freeze": {
+    "bytes": 4232,
+    "sha256": "716b0d8f87b22ba8a451686f73d104d27d5f222f49c2cff21f0b1d99d63a2b62"
+  },
+  "state": {
+    "status": "STOPPED_SyntaxError",
+    "bytes": 81533,
+    "sha256": "fa0e4524facde3118e1210d9d9f2728b048b13ec2ed8426f1e9cb9c83ac77f35"
+  },
+  "original_request_key": "pft971240-q16-variable24-v2-core-artifact",
+  "first_rpc": {
+    "tool": "hia_artifact",
+    "attempted": 1,
+    "returned": 1,
+    "is_error": true,
+    "transport_error_code": -32603,
+    "error": "MCP request timed out",
+    "client_round_trip_wall_ms": 120082,
+    "server_registration_outcome": "UNKNOWN",
+    "issued_reference": null
+  },
+  "parser_error": {
+    "name": "SyntaxError",
+    "message": "Unexpected token 'o', \"tool call e\"... is not valid JSON"
+  },
+  "context_creation_attempts": 0,
+  "remaining_mutation_attempts": 0,
+  "reference_calls_dispatched_by_this_chain": 0,
+  "native_calls_dispatched_by_this_chain": 0,
+  "build_calls_dispatched_by_this_chain": 0,
+  "model_calls": 0,
+  "adopt_calls": 0,
+  "server_total_cpu_seconds": null,
+  "server_peak_rss_bytes": null,
+  "server_cost_complete": false,
+  "retained_checker": {
+    "calls": 0,
+    "reason": "Eight-stage success precondition absent; no artifacts or scientific results returned"
+  },
+  "no_retry": true,
+  "old_states_unchanged": true,
+  "qualifier_outcome": "NOT_RUN",
+  "public_scope": "Only this fixed Core registration request, transport error, local parse failure, identities and derived summary; no global ledger or unrelated history."
+}

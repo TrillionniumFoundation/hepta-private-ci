@@ -1,0 +1,83 @@
+{
+  "schema": "pft.hia-response-envelope.controls.v1",
+  "cases": [
+    {
+      "name": "saved_actual_timeout",
+      "reason": "MCP_TOOL_ERROR",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "error_over_structured_payload",
+      "reason": "MCP_TOOL_ERROR",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "plain_non_json",
+      "reason": "MCP_JSON_TEXT_INVALID",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "ambiguous_text",
+      "reason": "MCP_JSON_TEXT_MISSING_OR_AMBIGUOUS",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "missing_text",
+      "reason": "MCP_JSON_TEXT_MISSING_OR_AMBIGUOUS",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "array_payload",
+      "reason": "MCP_PAYLOAD_NOT_OBJECT",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "null_payload",
+      "reason": "MCP_PAYLOAD_NOT_OBJECT",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "boolean_payload",
+      "reason": "MCP_PAYLOAD_NOT_OBJECT",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "bad_error_flag",
+      "reason": "MCP_ERROR_FLAG_INVALID",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "non_object_envelope",
+      "reason": "MCP_ENVELOPE_NOT_OBJECT",
+      "passed": true,
+      "continuation_calls": 0
+    },
+    {
+      "name": "structured_object",
+      "passed": true,
+      "application_acceptance_claimed": false
+    },
+    {
+      "name": "json_text_object",
+      "passed": true,
+      "application_acceptance_claimed": false
+    }
+  ],
+  "total": 12,
+  "passed": 12,
+  "actual_saved_envelope_cases": 1,
+  "new_tool_calls": 0,
+  "new_server_operations": 0,
+  "original_state_modified": false,
+  "application_schema_validation_executed": false,
+  "scope": "Envelope decoding and fail-stop controls only"
+}

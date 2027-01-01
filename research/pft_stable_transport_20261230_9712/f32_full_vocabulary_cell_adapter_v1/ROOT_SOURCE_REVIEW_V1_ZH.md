@@ -1,0 +1,13 @@
+# F32 全词表适配器：Root 独立源码审阅
+
+完整读取准备树 7fa4d34c39d4b428eadf8334bd8f942c9a46c3fe 的12文件，逐行审查四个Rust源；21项delivery/freeze字节核对及固定生产Digest32源身份核对通过。完整记录见 ROOT_SOURCE_REVIEW_V1.json。
+
+构造路径先检查四份完整长度及摘要，再检查父头/patch的全部有限F32字，核完1536中心、12半径和field中的1536B绝对patch。全部slice边界由固定长度和循环界覆盖；连续完整头仅在构造时复制并覆盖三行。generation高位进入绑定，父头和新头只以不可变Arc借用。完整父头25,755,648B，两头及四类逻辑payload合51,532,992B；这不是实测RSS。
+
+派发路径以真实owner实现为信任前提：一次admission之后，每阶段先看live/fence，body/gate/full-head各至多调用一次，原正常返回先保存再检查。full-head收到整个50304×128权重缓冲；route0选父头且保留全部返回bits。未知持久写入不被接受或重新执行。代码本身不提供真实owner、模型后端或HIA ABI实现。
+
+九组测试使用完整形状、独立字面绝对行和完整原始logits，含最后坐标/半径、无效route、返回后拒绝、前后fence和finish未知。它们是有限合成接口测试，尚未编译或执行。没有把mock的内存duplicate记录算作持久CAS。
+
+实际生产digest.rs中的is_zero(self)与本源any/is_some_and使用兼容；完整crate编译仍须验证。四源依赖codex_hepta_types，测试另用pretty_assertions，不能称std-only。当前本地未发现rustc/cargo；正准备使用项目真实类型和固定依赖的独立CI入口。产品lib.rs、旧Q24类型和旧冻结实验不变。
+
+后续待检的是实际编译结果、真实父头/执行manifest与持久owner接线、完整模型输出与成本；本次没有新模型或服务调用。

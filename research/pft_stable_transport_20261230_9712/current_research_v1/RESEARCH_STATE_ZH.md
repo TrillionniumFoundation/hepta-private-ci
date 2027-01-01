@@ -1,4 +1,12 @@
-# 当前研究状态：有限生成证明、typed-owner资格及可变Cell原生接线
+# 当前研究状态：有限生成证明、F32全词表接口与可变Cell接线
+
+## F32接口与原HIA超时的最新进展
+
+[独立F32全词表适配器](../f32_full_vocabulary_cell_adapter_v1/README_V1_ZH.md)已形成四个Rust源和九组合成测试，Root完整审阅12文件及22项身份核对见[独立审阅](../f32_full_vocabulary_cell_adapter_v1/ROOT_SOURCE_REVIEW_V1_ZH.md)。构造完整不可变父头与三行绝对替换头；一次持久准入后单次body→布尔gate→完整50304词表head，保留原F32结果与未知失败。它依赖真实codex_hepta_types和测试pretty_assertions，当前尚未编译/执行或接上真实owner/native模型，不改现有Q24接口。固定旧bool12/shared-W1语义，未把indexed/variable-N混入。
+
+[Variable24唯一首请求的实际回执](../hia_variable24_actual_first_timeout_v1/REPORT_V1_ZH.md)返回MCP -32603超时，随后旧解析器产生STOPPED_SyntaxError；工件登记结果UNKNOWN、issued ref缺失。context及其余7mutation均未派发，0 VM/native/build/model；不能称Core拒绝或机器资格失败。Root比对保存的原请求、原33359B Core、freeze和4件manifest均一致，未重发或改变原key。
+
+针对实际解析缺陷，新[返回包解析模块](../hia_response_envelope_guard_v1/README_V1_ZH.md)先检查MCP错误再解析，错误明确保留serverOutcome=UNKNOWN并禁止自动重试。一次本地12/12有限控制通过，含逐字原超时回执；0服务调用。原冻结协调器及其唯一实际状态保持原样，这个独立解析器测试不补写Variable24的机器成功。
 
 ## 本次连续推进增量
 
@@ -147,13 +155,13 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 
 [140条真实raw-F32准备](../hia_q16_gate140_prepared_v1/README_ZH.md)完成：原71680B query、216项已存SHA绑定、12384B biased-u64门体，3.67MB workload全文Git回读。未运行140门、VM或native；当前artifact profile仅给出一个允许capture根的摘要而不提供路径，host/path保持null，未猜路径或改配置。另准备合法inline边界资格以验证完整Core机器执行，不能将其称140原数据验证。
 
-[Typed-owner研究接口](../field_owner_binding_v1/DESIGN_AND_INTERFACE_MAP_V1_ZH.md)已形成纯stdlib源码，绑定完整field generation/lease/原pending/发布CAS/Outcome引用，并明确当前生产Q24最多16动作与研究F32/50304词表的类型差异。该包尚未import/执行或生产采纳；结构检查通过也不生成authority/durability/native/adoption事实。真实owner记录缺口保留为null。
+[Typed-owner研究接口](../field_owner_binding_v1/DESIGN_AND_INTERFACE_MAP_V1_ZH.md)已形成纯stdlib源码，绑定完整field generation/lease/原pending/发布CAS/Outcome引用，并明确当前生产Q24最多16动作与研究F32/50304词表的类型差异。该接口随后完成独立64例合成资格，实际结果见本文件开头；生产采纳仍未发生，结构检查不生成authority/durability/native/adoption事实。真实owner记录缺口保留为null。
 
 ## 新增：保持全部旧支持的追加条件与实际资格
 
 [完整证明及源码](../append_only_cell_geometry_v1/THEORY_AND_SCOPE_V1_ZH.md)给出D>Ri+R且(D−Ri−R)²>4RiR的无平方根严格闭球分离判据、至多57轮的最大整数平方半径搜索、R+1阻断见证和同批新新冲突检查。旧条目顺序和字节合同保持；支持内逐点保持来自证明，24项合成资格验证实现及拒绝路径。
 
-旧V1 factor codec要求12项且R>0，旧HIA固定12项且R≤2^55；几何上合法的R0或第13项不能直接发给旧decoder。新V2格式与46例资格已完成，V2 HIA gate仍需自己的实现/机器验收；原V1与所有既有候选不改。局部提议可以独立，发布完整generation仍须真实owner原子CAS。
+旧V1 factor codec要求12项且R>0，旧HIA固定12项且R≤2^55；几何上合法的R0或第13项不能直接发给旧decoder。新V2格式与46例资格已完成，V2 HIA gate源码及独立静态审阅也已完成，24例机器资格停在首RPC超时且尚未派发；原V1与所有既有候选不改。局部提议可以独立，发布完整generation仍须真实owner原子CAS。
 
 ## 新增：连续场逼近的条件性构造
 
