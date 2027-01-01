@@ -1,0 +1,253 @@
+{
+  "schema": "hepta.gap22.transport-root-source-review.v1",
+  "status": "SOURCE_ACCEPTED_FOR_METADATA_BUILD_ONLY",
+  "reviewer": "/root",
+  "complete_packet": {
+    "git_blob": "a437961b06d6822f63752bf10292dda0ba93be02",
+    "bytes": 720625,
+    "sha256": "f6899c65e12f9d9980d476bc4cee73e33e1ff63748b516906df1749165678470",
+    "files": 64,
+    "payload_bytes": 656717
+  },
+  "original_scientific_packet": "28892789db6e76fc87d64dcaecc3e12a669e202b",
+  "original_scientific_acceptance": "12c05d64e8682a4f02b94154d3434038f5c8e38f",
+  "independent_reviews": {
+    "checker": {
+      "blob": "18006994aec3a9deb7b08f9b1abab4ea9b6720a8",
+      "identity_blob": "7e2c09f93e9cfc4a72a33ac5bc0ef63323473744",
+      "full_review_read_by_root": true,
+      "source_checks": 24,
+      "metadata_checks": 246,
+      "all_passed": true
+    },
+    "delivery": {
+      "reviewer": "/root/restart_ledger",
+      "form": "Direct task message retained in the active collaboration record; no extra artifact requested.",
+      "full_read": [
+        "transport/archive_delivery.py",
+        "BUILD_RUN.py",
+        "ORCHESTRATE_ONCE.js",
+        "RUN_PROTOCOL_V1_ZH.md"
+      ],
+      "finding": "No definite must-fix found. Source-only acceptance of ECHILD, bounded complete originals, terminal clock and same-invocation Library delivery."
+    }
+  },
+  "root_read_scope": {
+    "full_text": [
+      "transport/route_support.py",
+      "transport/LAUNCH_ONCE.py",
+      "transport/CAPTURE_ONCE.py",
+      "transport/archive_delivery.py",
+      "transport/science_child.py",
+      "transport/transport_limits.py",
+      "transport/result_checks.py",
+      "BUILD_RUN.py",
+      "ORCHESTRATE_ONCE.js",
+      "RUN_PROTOCOL_V1_ZH.md"
+    ],
+    "unchanged_inherited_runtime": [
+      "transport/actions_io.py",
+      "transport/completion_supervisor.py"
+    ],
+    "scientific_scope": "Original frozen source accepted earlier; this review establishes transport compatibility and exact preservation, not a new scientific qualification."
+  },
+  "identity_checks": {
+    "scientific_files": 45,
+    "all_original_full_strings_and_blob_size_sha_fields_exact": true,
+    "prebuild_members": 63,
+    "all_prebuild_metadata_exact": true,
+    "full_before_after_delta_reconstructions": [
+      {
+        "path": "transport/route_support.py",
+        "one_hunk": true,
+        "header": "@@ -1,156 +1,160 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "transport/LAUNCH_ONCE.py",
+        "one_hunk": true,
+        "header": "@@ -1,136 +1,136 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "transport/CAPTURE_ONCE.py",
+        "one_hunk": true,
+        "header": "@@ -1,130 +1,130 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "transport/archive_delivery.py",
+        "one_hunk": true,
+        "header": "@@ -1,166 +1,168 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "transport/science_child.py",
+        "one_hunk": true,
+        "header": "@@ -1,46 +1,46 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "transport/transport_limits.py",
+        "one_hunk": true,
+        "header": "@@ -1,2 +1,2 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "transport/result_checks.py",
+        "one_hunk": true,
+        "header": "@@ -1,286 +1,266 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "BUILD_RUN.py",
+        "one_hunk": true,
+        "header": "@@ -1,217 +1,262 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "ORCHESTRATE_ONCE.js",
+        "one_hunk": true,
+        "header": "@@ -1,163 +1,163 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      },
+      {
+        "path": "RUN_PROTOCOL_V1_ZH.md",
+        "one_hunk": true,
+        "header": "@@ -1,21 +1,37 @@",
+        "before_exact": true,
+        "after_exact": true,
+        "before_identity": true,
+        "after_identity": true
+      }
+    ],
+    "unchanged_parent": [
+      {
+        "path": "transport/actions_io.py",
+        "text_equal": true,
+        "identity": true
+      },
+      {
+        "path": "transport/completion_supervisor.py",
+        "text_equal": true,
+        "identity": true
+      }
+    ],
+    "metadata_bound": "Full immutable package and parent/delta texts were read. Standalone archive_delivery and ORCHESTRATE lookups returned 404 during peer review; runtime must materialize the declared exact bytes before claiming independent standalone Git readback. The embedded originals remain authoritative.",
+    "standalone_unavailable_observed": [
+      "7dba715d97955ba5e91993e2819341972d9a9607",
+      "76c008048e9a6bd0f8c67080acc05762a8e5164a"
+    ]
+  },
+  "accepted_contract": {
+    "scientific_calls": {
+      "candidate": 22,
+      "returns": 8,
+      "refusals": 14,
+      "reference": 8,
+      "preseal_files": 119,
+      "normal_files": 180,
+      "allowed_names": 196,
+      "events": 62,
+      "primitive_attempts": 829,
+      "primitive_completed": 824,
+      "checkpoint_attempts": 1683,
+      "checkpoint_completed": 1681,
+      "reference_steps": 2340,
+      "model": 0,
+      "training": 0
+    },
+    "call_counts_are_source_plans_until_actual": true,
+    "scientific_source_unchanged": true,
+    "original_phase_alarm_preserved": true,
+    "no_extra_candidate_reference_fixture_or_warmup": true,
+    "time_seconds": {
+      "original_science": 180,
+      "per_public_call": 5,
+      "cleanup_absolute": 210,
+      "supervisor": 215,
+      "launcher": 225,
+      "capture": 240
+    },
+    "timing_scope": "Original child Phase owns its signal; supervisor/launcher/capture are separate processes or restored outer alarm scopes. Final writes, cleanup, flush, disarm and post-disarm checks remain required. Library transfer occurs after producer termination and is data-only work.",
+    "resources": {
+      "cpu_affinity": [
+        0
+      ],
+      "threads_each": 1,
+      "science_rlimit_as_bytes": 536870912,
+      "science_rlimit_cpu_seconds": 210,
+      "science_rlimit_fsize_bytes": 4194304,
+      "outer_rlimit_as_bytes": 1073741824,
+      "outer_rlimit_cpu_seconds": 240,
+      "outer_rlimit_fsize_bytes": 167772160,
+      "memory_scope": "PER_PROCESS_AS_ONLY",
+      "aggregate_cgroup_verified": false,
+      "aggregate_bytes": null
+    },
+    "capacity": {
+      "science_bytes": 134217728,
+      "science_files": 256,
+      "actual_bytes": 146800640,
+      "actual_files": 224,
+      "source_static_bytes": 2097152,
+      "source_files_max": 92,
+      "host_each_stream": 1048576,
+      "host_total": 2129920,
+      "archive_payload_bytes": 155189248,
+      "archive_file_bytes": 167772160,
+      "archive_members": 320,
+      "whole_worker_bytes": 335544320,
+      "free_before_build_bytes": 536870912
+    },
+    "retention": "Archive after complete ECHILD only. Success requires original SUPERVISION/TERMINAL_GATE/RESULT_READBACK and scientific QUALIFICATION/RESOURCE gates. Failure preserves an existing prefix without inventing absent files. Complete source/static controls, actual outputs and host streams are included once; every ZIP member is read and compared to original bytes, then source files are re-read.",
+    "delivery": "The same orchestration saves nonempty ZIP and receipt to Library and verifies both returned identities/sizes plus local xattrs before marking complete delivery. Tool exit and delivery status remain separate. Unknown submission or any delivery failure does not permit scientific replay.",
+    "authoritative_scope": "A checker pass or pre-final resource record never supersedes the final actual outer process exit."
+  },
+  "metadata_build_conditions": [
+    "Materialize all 64 embedded files exactly at the fresh declared preparation root, retaining package identity and standalone child blob corrections.",
+    "Execute only the frozen BUILD_RUN metadata program once; it may parse Python AST and inspect bytes, interpreter/selected stdlib identities, manifests, affinity and free space, but must not import scientific modules or execute fixtures/candidates/references.",
+    "Return exact generated environment, source freeze, RUN, invocation and BUILD receipt with their bytes/SHA and actual tool terminal.",
+    "Do not create positive scientific authorization from this source-only review. A subsequent explicit ROOT record must bind the exact concrete RUN, request, complete packet and AS-only limits.",
+    "Keep existing unavailable/busy/UNKNOWN provider observations and all-route scientific count; no fresh retry is inferred from a healthy local probe."
+  ],
+  "actual_at_source_review": {
+    "metadata_build": 0,
+    "python_ast": 0,
+    "scientific_candidate": 0,
+    "scientific_reference": 0,
+    "root_provider_calls": 0,
+    "root_git_ref_writes": 0
+  },
+  "execution_permission": "METADATA_BUILD_ONLY",
+  "natural_calibration": null,
+  "physical_model_feasibility": null,
+  "physical_cost": null
+}
