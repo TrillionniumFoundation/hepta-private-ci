@@ -1,0 +1,67 @@
+{
+  "checks_total": 16,
+  "identities": {
+    "FORWARD_EVENTS.jsonl": {
+      "bytes": 72188,
+      "sha256": "47c7b368fde1e377543afbf81b8df6706628a91a90a0d5d39e27aa3fd1638c43"
+    },
+    "GATED_NATIVE_RESULTS.json": {
+      "bytes": 474359,
+      "sha256": "1848f9c93a0e04a302d772991750af155ea000dea6ac952dcc92526753284cfa"
+    },
+    "GATE_TRACE.json": {
+      "bytes": 303937,
+      "sha256": "0f7be5d52503ef6c4aedfde1dbf96cd84dae3e94f5c2b33d42c17aa91240d432"
+    },
+    "LOAD_SCHEMA.private.json": {
+      "bytes": 44090,
+      "sha256": "f186fffdbfa5167ea90ef934e4a21de301f8a02ddf526db6b4390576ee9d33f1"
+    },
+    "PROCESS_LIMITS.json": {
+      "bytes": 324,
+      "sha256": "8460abbeeaf90002b6a02db9095ecb8034c78a3d68aa231f679855b30fae5a16"
+    },
+    "ROUTE_EVENTS.jsonl": {
+      "bytes": 165131,
+      "sha256": "d0d07146e90fb3226e965724b96e149486fe646e75ebb3d76bf30f075d445dad"
+    }
+  },
+  "metadata_checks": {
+    "all_64_identity_failure_reason": true,
+    "all_64_no_exact_max_value": true,
+    "all_hook_calls_match_returned_shape": true,
+    "all_model_returns_and_validations": true,
+    "all_parameter_stage_states_match": true,
+    "all_routes_match_forward_hidden": true,
+    "call_ids_contiguous": true,
+    "forward_lifecycle_count_and_order": true,
+    "loader_record_full_object_equal": true,
+    "returned_forward_records_full_object_equal": true,
+    "route_ids_contiguous": true,
+    "route_records_full_hook_equal": true,
+    "route_records_full_query_equal": true,
+    "same_software_source_before_after": true,
+    "source_input_before_after_equal": true,
+    "teacher_free_full_metadata_capture_digest_equal": true
+  },
+  "outer_native_stderr": "[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.\n",
+  "scope": "JSON/JSONL metadata only; no NPZ decode, logits arithmetic, model, or reconstruction",
+  "read_attempt_history": [
+    {
+      "kind": "truncated_large_text",
+      "resolved_by": "15 fixed 32768-character slices; final full size/hash matched"
+    },
+    {
+      "kind": "KeyError_hidden_sha256",
+      "cause": "started lifecycle rows mistaken for returned rows",
+      "scientific_execution": false
+    },
+    {
+      "kind": "wrong_event_label",
+      "cause": "validated is a flag; actual terminal event name is returned",
+      "scientific_execution": false
+    }
+  ],
+  "scientific_execution": false,
+  "NPZ_numeric_decode": false
+}

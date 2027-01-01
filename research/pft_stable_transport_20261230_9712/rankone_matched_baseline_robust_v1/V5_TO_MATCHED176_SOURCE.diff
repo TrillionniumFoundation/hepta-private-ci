@@ -1,0 +1,1716 @@
+--- V5/source/gated_native_inputs.py
++++ matched176/source/gated_native_inputs.py
+@@ -1,4 +1,4 @@
+-"""Frozen gated-native88 source/input admission. Stdlib only; no model work."""
++"""Matched176 admission; old input evidence is preserved, new same-device construction declared."""
+ import hashlib
+ import json
+ import os
+@@ -7,7 +7,8 @@
+ 
+ ROWS = (0, 2502, 4797)
+ V, D = 50304, 128
+-STAGES = {"kl_teacher": 12, "kl_protect": 32, "kl_new32": 32, "kl_free": 12}
++CANDIDATE_STAGES = {"kl_teacher": 12, "kl_protect": 32, "kl_new32": 32, "kl_free": 12}
++STAGES = {**CANDIDATE_STAGES, **{"parent_" + key: value for key, value in CANDIDATE_STAGES.items()}}
+ INPUT_NAMES = {"model", "gate_body", "patch_bundle", "native88_results", "retention64_results",
+                "retention64_inputs", "teacher_gold", "free_gold",
+                "parent_a", "parent_b", "candidate_a", "candidate_b"}
+@@ -94,7 +95,7 @@
+     raw = read_bound(path, {"bytes": size, "sha256": freeze_sha}, counts, 65536)
+     freeze = parse(raw)
+     require(set(freeze) == {"schema", "files"} and
+-            freeze["schema"] == "pft.cell.disjoint-rank-one-native88.source-freeze.v1", "SOURCE_FREEZE_SCHEMA")
++            freeze["schema"] == "pft.cell.matched-robust-rankone176.source-freeze.v1", "SOURCE_FREEZE_SCHEMA")
+     require(type(freeze["files"]) is dict and 1 <= len(freeze["files"]) <= 32, "SOURCE_ROSTER_CAP")
+     return freeze
+ 
+@@ -140,16 +141,16 @@
+     counts = result["io"]
+     protocol = parse(read_bound(source / "PROTOCOL_V1.json",
+                                freeze["files"]["PROTOCOL_V1.json"], counts, 65536))
+-    require(protocol["schema"] == "pft.cell.disjoint-rank-one-native88.protocol.v1" and
++    require(protocol["schema"] == "pft.cell.matched-robust-rankone176.protocol.v1" and
+             protocol["stage_caps"] == STAGES and set(protocol["inputs"]) == INPUT_NAMES and
+-            protocol["policy"]["maximum_forwards"] == 88 and
+-            protocol["policy"]["maximum_positions"] == 1136, "FIXED_PROTOCOL")
++            protocol["policy"]["maximum_forwards"] == 176 and
++            protocol["policy"]["maximum_positions"] == 2272, "FIXED_PROTOCOL")
+     manifest_raw = read_bound(manifest_path,
+                              {"bytes": manifest_path.stat().st_size, "sha256": manifest_sha},
+                              counts, 65536)
+     manifest = parse(manifest_raw)
+     require(set(manifest) == {"schema", "paths"} and
+-            manifest["schema"] == "pft.cell.disjoint-rank-one-native88.input-paths.v1" and
++            manifest["schema"] == "pft.cell.matched-robust-rankone176.input-paths.v1" and
+             set(manifest["paths"]) == INPUT_NAMES, "INPUT_PATH_ROSTER")
+     paths = {name: Path(value) for name, value in manifest["paths"].items()
+              if type(value) is str and 0 < len(value) <= 4096}
+@@ -297,4 +298,4 @@
+         captures[name] = {"artifact": artifact, "records": records}
+     return {"old": old, "prior": prior, "new64": new, "teacher": teacher,
+             "free": free, "targets": targets, "captures": captures,
+-            "positions_by_stage": dict(zip(STAGES, positions))}
++            "positions_by_stage": dict(zip(CANDIDATE_STAGES, positions))}
+--- V5/source/frozen_cell_router.py
++++ matched176/source/frozen_cell_router.py
+@@ -1,4 +1,4 @@
+-"""Frozen disjoint 12-cell native router. No loading, solving or weight rounding."""
++"""Fixed disjoint geometry with explicit parent-reference and frozen-new-patch roles."""
+ import hashlib
+ import struct
+ import time
+@@ -105,15 +105,17 @@
+     This is not a concurrency lock. No prompt label, target or golden logits
+     enter this class. Every valid call records all 12 distances.
+     """
+-    def __init__(self, head, torch, np, body, patches, setup):
++    def __init__(self, head, torch, np, body, patches, setup, patch_pin):
+         require(tuple(head.weight.shape) == (50304, 128) and head.bias is None, "HEAD_SHAPE")
+         require(head.weight.device.type == "cpu" and head.weight.dtype == torch.float32,
+                 "HEAD_CPU_F32")
+         require(not head.training and not head.weight.requires_grad, "INFERENCE_HEAD")
+         self.head, self.torch, self.np = head, torch, np
+         self.router = FrozenCellRouter(body, setup)
+-        require(type(patches) is bytes and len(patches) == 18432 and digest(patches) == PATCH_SHA,
+-                "FROZEN_TWELVE_ABSOLUTE_PATCHES")
++        require(type(patches) is bytes and len(patches) == 18432 and
++                type(patch_pin) is dict and patch_pin == {"bytes": 18432, "sha256": digest(patches)},
++                "FROZEN_NEW_TWELVE_ABSOLUTE_PATCHES")
++        self.patch_pin = dict(patch_pin)
+         patch_array = np.frombuffer(patches, dtype="<f4").reshape(12,3,128).copy()
+         require(np.isfinite(patch_array).all(), "FINITE_ABSOLUTE_PATCHES")
+         setup["patch_words_finite_checked"] = 4608
+@@ -125,10 +127,18 @@
+                 b"".join(self.raw_rows[1:]) == patches, "NATIVE_PARENT_AND_PATCH_IDENTITIES")
+         self.current_route, self.records, self.handle = 0, [], None
+         self.installed = self.removed = False
++        self.armed_role = None
++
++    def arm(self, role):
++        require(self.installed and not self.removed and self.armed_role is None and
++                role in ("parent", "candidate"), "ONE_EXPLICIT_REFERENCE_OR_FIELD_ROLE")
++        self.armed_role = role
+ 
+     def _hook(self, module, args):
+         start = time.monotonic_ns()
+-        rec = dict(hook=len(self.records)+1, returned=False, copy_attempted=False,
++        role, self.armed_role = self.armed_role, None
++        require(role in ("parent", "candidate") and len(self.records) < 164, "ARMED_NATIVE_HOOK_CAP")
++        rec = dict(hook=len(self.records)+1, role=role, returned=False, copy_attempted=False,
+                    copy_returned=False, router_wall_ns=None, copy_wall_ns=None)
+         self.records.append(rec)
+         try:
+@@ -140,7 +150,9 @@
+             rec.update(input_shape=list(h.shape), input_stride=list(h.stride()))
+             raw = h[0,-1].detach().contiguous().numpy().tobytes(order="C")
+             tick = time.monotonic_ns()
+-            query = self.router.query(raw)
++            query = (self.router.query(raw) if role == "candidate" else
++                     {"query": None, "route": 0, "cell_index": None,
++                      "hidden_sha256": digest(raw)})
+             rec["router_wall_ns"] = time.monotonic_ns()-tick
+             rec.update(query=query["query"], route=query["route"], cell_index=query["cell_index"],
+                        selected_rows_sha256=digest(self.raw_rows[query["route"]]),
+@@ -168,5 +180,6 @@
+ 
+     def remove(self):
+         require(self.installed and not self.removed and self.handle is not None, "OWNED_REMOVE")
++        self.armed_role = None
+         self.handle.remove()
+         self.removed = True
+--- V5/source/reuse/science/kl_native.py
++++ matched176/source/matched_native.py
+@@ -1,12 +1,14 @@
+-"""A single official-model call path, bounded six-stage captures, and greedy EOS."""
++"""Explicit matched176 fork: one official-model call path, eight captures, no replay."""
+ import hashlib
+ import json
+ from pathlib import Path
+ from kl_io import ROWS, V, D, require, array_sha, save_npz
+ from kl_metrics import logits_metrics
+ 
+-STAGE_CAPS = {"parent_new32": 32, "v3_new32": 32, "kl_teacher": 12,
+-              "kl_protect": 32, "kl_free": 12, "kl_new32": 32}
++STAGE_CAPS = {"parent_kl_teacher": 12, "kl_teacher": 12,
++              "parent_kl_protect": 32, "kl_protect": 32,
++              "parent_kl_new32": 32, "kl_new32": 32,
++              "parent_kl_free": 12, "kl_free": 12}
+ 
+ 
+ def append_event(path, value, io):
+@@ -53,7 +55,7 @@
+         require(stage in STAGE_CAPS and type(ids) is list and 1 <= len(ids) <= 64 and
+                 all(type(i) is int and 0 < i < V for i in ids), "NATIVE_INPUT")
+         require(type(label) is str and 1 <= len(label) <= 64, "NATIVE_LABEL")
+-        require(self.attempted < 152 and self.positions+len(ids) <= self.position_cap and
++        require(self.attempted < 176 and self.positions+len(ids) <= self.position_cap and
+                 self.stage_counts[stage]["attempted"] < STAGE_CAPS[stage], "FORWARD_OR_POSITION_OR_STAGE_CAP")
+         self.attempted += 1
+         self.positions += len(ids)
+--- V5/source/gated_native_driver.py
++++ matched176/source/matched_native_driver.py
+@@ -1,171 +1,24 @@
+-"""One frozen per-hidden routed full-head native validation; no construction."""
++"""New same-process matched176 experiment. Source-only until Root admission."""
+ import argparse
+ import encodings.cp437
+-import io
+ import os
+ from pathlib import Path
+ import resource
+ import sys
+ import time
+-import zipfile
+ 
+ SOURCE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(SOURCE))
+ import gated_native_inputs as I
+-
+-
+-def lower(kind, soft, hard):
+-    a, b = resource.getrlimit(kind)
+-    cap = lambda old, new: new if old == resource.RLIM_INFINITY else min(old, new)
+-    hard = cap(b, hard)
+-    resource.setrlimit(kind, (min(cap(a, soft), hard), hard))
+-    return list(resource.getrlimit(kind))
+-
+-
+-def limits():
+-    out = {"CPU": lower(resource.RLIMIT_CPU, 450, 460),
+-           "AS": lower(resource.RLIMIT_AS, 8 << 30, 8 << 30),
+-           "FSIZE": lower(resource.RLIMIT_FSIZE, 32 << 20, 32 << 20),
+-           "CORE": lower(resource.RLIMIT_CORE, 0, 0),
+-           "NOFILE": lower(resource.RLIMIT_NOFILE, 128, 128)}
+-    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+-    if os.nice(0) < 15:
+-        os.nice(15 - os.nice(0))
+-    I.require(len(os.sched_getaffinity(0)) == 1 and os.nice(0) >= 15, "ACTUAL_AFFINITY_NICE")
+-    return {"rlimits": out, "affinity": sorted(os.sched_getaffinity(0)),
+-            "nice": os.nice(0), "AS_is_not_RSS_limit": True}
+-
+-
+-def install_guard(source, paths, out, result):
+-    cache = out / "empty_hf_cache"
+-    cache.mkdir(mode=0o700, exist_ok=False)
+-    os.environ.update(HF_HOME=str(cache), HF_HUB_CACHE=str(cache / "hub"), HF_HUB_OFFLINE="1",
+-                      TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", CUDA_VISIBLE_DEVICES="")
+-    for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS",
+-                 "VECLIB_MAXIMUM_THREADS", "BLIS_NUM_THREADS", "RAYON_NUM_THREADS"):
+-        os.environ[name] = "1"
+-    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+-    inputs = set(paths.values())
+-    weights = {paths[k] for k in ("model", "gate_body", "patch_bundle")}
+-    counts = {"network_attempts": 0, "process_attempts": 0,
+-              "unexpected_weight_attempts": 0, "input_write_attempts": 0,
+-              "allowed_weight_read_open_events": 0}
+-
+-    def audit(event, args):
+-        if event in ("socket.connect", "socket.connect_ex", "socket.getaddrinfo", "socket.bind"):
+-            counts["network_attempts"] += 1
+-            raise RuntimeError("OFFLINE_NETWORK_FORBIDDEN")
+-        if event in ("subprocess.Popen", "os.system", "os.posix_spawn", "os.posix_spawnp",
+-                     "os.fork", "os.forkpty") or event.startswith("os.exec"):
+-            counts["process_attempts"] += 1
+-            raise RuntimeError("OFFLINE_CHILD_PROCESS_FORBIDDEN")
+-        if event == "open" and args and isinstance(args[0], (str, bytes)):
+-            path = Path(os.fsdecode(args[0])).resolve()
+-            mode = args[1] if len(args) > 1 else None
+-            flags = args[2] if len(args) > 2 and type(args[2]) is int else 0
+-            writing = (isinstance(mode, str) and any(x in mode for x in ("w", "a", "+", "x"))) or \
+-                      bool(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND))
+-            if writing and (path in inputs or path == source or source in path.parents):
+-                counts["input_write_attempts"] += 1
+-                raise RuntimeError("BOUND_INPUT_WRITE_FORBIDDEN")
+-            if path.suffix.lower() in (".safetensors", ".bin", ".pt", ".pth"):
+-                if path not in weights:
+-                    counts["unexpected_weight_attempts"] += 1
+-                    raise RuntimeError("UNEXPECTED_WEIGHT_PATH")
+-                if writing:
+-                    counts["input_write_attempts"] += 1
+-                    raise RuntimeError("BOUND_WEIGHT_WRITE_FORBIDDEN")
+-                counts["allowed_weight_read_open_events"] += 1
+-    sys.addaudithook(audit)
+-    result["offline_guard"] = {"installed": True, "counts": counts,
+-        "scope": "Python audit events and fixed reviewed code; not native-library or OS isolation"}
+-    return counts
+-
+-
+-
+-def prepare_gold(np, raw, admitted, result):
+-    gold = {}
+-    for name in ("teacher_gold", "free_gold", "parent_a", "parent_b", "candidate_a", "candidate_b"):
+-        body, info = raw[name], admitted["captures"][name]
+-        count = 12 if name.endswith("_gold") else 32
+-        I.bump(result["setup_counts"], "prior_npz_layouts_attempted")
+-        with zipfile.ZipFile(io.BytesIO(body)) as z:
+-            members = z.infolist()
+-            I.require(len(members) == 3 and {m.filename for m in members} ==
+-                      {"call_ids.npy", "hidden.npy", "logits.npy"} and
+-                      all(m.compress_type == zipfile.ZIP_STORED and not m.flag_bits & 1 and
+-                          not m.extra and m.file_size <= 6456106 for m in members),
+-                      "GOLD_NPZ_LAYOUT")
+-        I.bump(result["setup_counts"], "prior_npz_layouts_validated")
+-        I.bump(result["setup_counts"], "prior_npz_opens_attempted")
+-        arrays = {}
+-        with np.load(io.BytesIO(body), allow_pickle=False, max_header_size=256) as z:
+-            I.bump(result["setup_counts"], "prior_npz_opens_returned")
+-            I.require(set(z.files) == {"call_ids", "hidden", "logits"}, "GOLD_NPZ_ARRAY_ROSTER")
+-            for key, shape, dtype in (("call_ids", (count,), np.int64),
+-                                      ("hidden", (count, I.D), np.float32),
+-                                      ("logits", (count, I.V), np.float32)):
+-                I.bump(result["setup_counts"], "prior_npz_arrays_attempted")
+-                value = z[key]
+-                I.bump(result["setup_counts"], "prior_npz_arrays_returned")
+-                I.require(value.shape == shape and value.dtype == dtype and value.flags.c_contiguous,
+-                          "GOLD_ARRAY_FORMAT")
+-                I.require({"shape": list(value.shape), "dtype": str(value.dtype),
+-                           **I.identity(value.tobytes(order="C"))} ==
+-                          info["artifact"]["arrays"][key], "GOLD_ARRAY_IDENTITY")
+-                I.require(np.isfinite(value).all(), "GOLD_ARRAY_FINITE")
+-                I.bump(result["setup_counts"], "prior_npz_values_finite_checked", int(value.size))
+-                I.bump(result["setup_counts"], "prior_npz_arrays_validated")
+-                arrays[key] = value
+-        I.require(arrays["call_ids"].tolist() == [r["call_id"] for r in info["records"]],
+-                  "GOLD_CALL_ID_BINDING")
+-        for index, rec in enumerate(info["records"]):
+-            I.require(I.identity(arrays["hidden"][index].tobytes())["sha256"] == rec["hidden_sha256"] and
+-                      I.identity(arrays["logits"][index].tobytes())["sha256"] == rec["logits_sha256"],
+-                      "GOLD_ROW_EVENT_BINDING")
+-            I.bump(result["setup_counts"], "prior_rows_validated")
+-        I.bump(result["setup_counts"], "prior_npz_decodes_completed")
+-        gold[name] = arrays
+-    for suffix in ("a", "b"):
+-        I.require(gold["parent_" + suffix]["hidden"].tobytes() ==
+-                  gold["candidate_" + suffix]["hidden"].tobytes(),
+-                  "PRIOR_PARENT_CANDIDATE_HIDDEN_BYTES")
+-    result["prior_capture_identities"] = {
+-        name: {"file": I.identity(raw[name]), "arrays": info["artifact"]["arrays"],
+-               "row_count": len(info["records"])}
+-        for name, info in admitted["captures"].items()}
+-    return gold
+-
+-
+-def pair_measurement(np, kl_io, kl_metrics, full_metrics, parent, actual, result):
+-    outside_equal = kl_io.outside_bytes(parent) == kl_io.outside_bytes(actual)
+-    full_equal = parent.tobytes(order="C") == actual.tobytes(order="C")
+-    work = result["metric_work"]
+-    if outside_equal:
+-        I.bump(work, "exact_native_pairs_attempted")
+-        exact = kl_metrics.measured_retention(parent, actual)
+-        I.bump(work, "exact_native_pairs_returned")
+-        I.bump(work, "exact_native_pairs_validated")
+-    else:
+-        # Keep the observed negative; the three-coordinate bound is unavailable.
+-        I.bump(work, "outside_mismatch_pairs")
+-        exact = {"passed": False, "max_difference_at_most_1_over_5000": False,
+-                 "argmax_unchanged": int(np.argmax(parent)) == int(np.argmax(actual)),
+-                 "before_argmax": int(np.argmax(parent)), "after_argmax": int(np.argmax(actual)),
+-                 "max_abs_difference_exact": None, "parent_to_candidate_kl_upper_exact": None,
+-                 "reason": "full_unedited_coordinate_identity_failed",
+-                 "three_coordinate_bound_applied": False}
+-    approximate = full_metrics.measured_full_kl(parent, actual, work)
+-    return {**exact, "outside_bitwise_equal": outside_equal,
+-            "full_vocabulary_parent_bitwise_equal": full_equal,
+-            "full_vocabulary_KL": approximate}
+-
+-
+-def validate_gate(args, result):
++from shared_native_setup import limits, install_guard, prepare_gold
++
++
++def validate(args, result):
+     source, out = SOURCE, Path(args.out).resolve()
+-    I.require(out != source and source not in out.parents, "OUTPUT_MUST_BE_OUTSIDE_SOURCE")
++    I.require(out != source and source not in out.parents, "OUTPUT_OUTSIDE_SOURCE")
+     freeze = protocol = paths = manifest_pin = before_state = model = head = parent_head = evaluator = gate = None
+-    modules, root_modules, module_before, root_before = [], [], {}, {}
++    modules, roots, module_before, root_before = [], [], {}, {}
++    construction_progress, construction_written = {}, False
+     try:
+         result["stage"] = "source_and_all_prior_input_metadata"
+         freeze = I.read_freeze(source, args.freeze_sha256, result["io"])
+@@ -176,17 +29,12 @@
+         admitted = I.admit_metadata(protocol, raw, freeze["files"])
+         result["input_manifest_identity"] = manifest_pin
+         result["gate_body_identity"] = protocol["inputs"]["gate_body"]
+-        result["candidate_rows_identity"] = protocol["patch_bundle"]
++        result["historical_rankone_patch_identity"] = protocol["inputs"]["patch_bundle"]
+         result["historical_shared_patch_identity"] = protocol["historical_shared_patch"]
+-        result["prior_observed_outcomes"] = {
+-            "constant_candidate_native88_passed": admitted["old"]["scientific_gates_passed"],
+-            "constant_candidate_retention64_status": admitted["prior"]["status"],
+-            "constant_candidate_retention64_aggregate": admitted["prior"]["aggregate"],
+-            "scope": "immutable prior evidence, not a fresh run or fitted input"}
+-        result["input_role"] = {"teacher": "12 fixed target prefixes",
+-            "protection": "64 already exposed development prefixes, unchanged tokens",
+-            "free": "four actual argmax chains, cap three each",
+-            "fixed_complete_positions": admitted["positions_by_stage"], "fresh_holdout": False}
++        result["input_role"] = {"teacher": "12 fixed teacher prefixes, current parent anchors",
++            "protection": "64 exposed development prefixes, no construction access",
++            "free": "four candidate-driven actual argmax chains, at most three steps",
++            "maximum_calls": 176, "maximum_positions": 2272, "fresh_holdout": False}
+         install_guard(source, paths, out, result)
+         result["stage"] = "official_import_and_identity"
+         sys.path.insert(0, str(source / "reuse/science"))
+@@ -198,17 +46,24 @@
+         from safetensors.torch import load_file
+         from transformers import GPTNeoXForCausalLM, GPTNeoXConfig, GPTNeoXTokenizerFast
+         import kl_metrics
+-        import kl_native
+         import retention64_inputs
+         import retention64_metrics
+         import frozen_cell_router
++        import matched_native
++        import matched_exact_metrics
++        import robust_rankone
++        import exact_binary32_rne
++        import shared_native_setup
+         modules = [(greedy_io, "greedy_io.py"), (greedy_loader_compat, "greedy_loader_compat.py"),
+-                   (kl_io, "kl_io.py"), (kl_metrics, "kl_metrics.py"), (kl_native, "kl_native.py"),
++                   (kl_io, "kl_io.py"), (kl_metrics, "kl_metrics.py"),
+                    (retention64_inputs, "retention64_inputs.py"),
+                    (retention64_metrics, "retention64_metrics.py")]
+-        root_modules = [(I, "gated_native_inputs.py"), (frozen_cell_router, "frozen_cell_router.py")]
++        roots = [(I, "gated_native_inputs.py"), (frozen_cell_router, "frozen_cell_router.py"),
++                 (matched_native, "matched_native.py"), (matched_exact_metrics, "matched_exact_metrics.py"),
++                 (robust_rankone, "robust_rankone.py"), (exact_binary32_rne, "exact_binary32_rne.py"),
++                 (shared_native_setup, "shared_native_setup.py")]
+         module_before = greedy_io.source_module_bindings(source / "reuse/science", modules)
+-        root_before = greedy_io.source_module_bindings(source, root_modules)
++        root_before = greedy_io.source_module_bindings(source, roots)
+         for name, digest in module_before.items():
+             I.require(freeze["files"]["reuse/science/" + name]["sha256"] == digest, "IMPORTED_SOURCE_PIN")
+         for name, digest in root_before.items():
+@@ -224,12 +79,12 @@
+         torch.set_num_interop_threads(1)
+         torch.use_deterministic_algorithms(True)
+         I.require(torch.get_num_threads() == torch.get_num_interop_threads() == 1, "TORCH_THREADS")
+-        result["stage"] = "six_prior_captures_before_model"
++        result["stage"] = "prior_captures_before_model"
+         gold = prepare_gold(np, raw, admitted, result)
+         for cell in range(12):
+-            prototype = raw["gate_body"][cell*544:cell*544+512]
+-            I.require(prototype == gold["teacher_gold"]["hidden"][cell].tobytes(order="C"),
+-                      "FACTOR_PROTOTYPE_TEACHER_ORDER")
++            I.require(raw["gate_body"][cell*544:cell*544+512] ==
++                      gold["teacher_gold"]["hidden"][cell].tobytes(order="C"),
++                      "FROZEN_GEOMETRY_OLD_ANCHOR_BINDING")
+             I.bump(result["setup_counts"], "factor_prototypes_bound")
+         result["stage"] = "single_model_load"
+         loads = result["load_counts"]
+@@ -261,7 +116,7 @@
+                   type(head) is torch.nn.Linear and "forward" not in head.__dict__ and head.bias is None and
+                   tuple(head.weight.shape) == (I.V, I.D) and
+                   head.weight.untyped_storage().data_ptr() != embed.weight.untyped_storage().data_ptr(),
+-                  "ACTUAL_ORIGINAL_FULL_UNTIED_LINEAR_HEAD")
++                  "ACTUAL_FULL_UNTIED_LINEAR_HEAD")
+         I.require(all(p.dtype == torch.float32 and p.device.type == "cpu" for p in model.parameters()) and
+                   not any(m.training for m in model.modules()) and
+                   not any(p.requires_grad for p in model.parameters()), "F32_CPU_EVAL")
+@@ -275,39 +130,63 @@
+         def state(label):
+             rec = {"label": label, "attempted": 1, "completed": 0}
+             result["parameter_state_observations"].append(rec)
+-            value = kl_native.parameter_state(model)
++            value = matched_native.parameter_state(model)
+             rec.update(completed=1, fields=len(value),
+                        raw_memory_bytes_hashed=sum(v["bytes"] for v in value.values()))
+             return value
+ 
+-        before_state = state("parent_before_gate_install")
++        before_state = state("parent_before_anchor_capture")
+         I.require(before_state == admitted["old"]["parent_parameter_state"] and
+                   kl_io.array_record(parent_head) == before_state[head_key], "FULL_PARENT_76")
+         result["parent_parameter_state"] = before_state
+-        result["stage"] = "install_fixed_router_and_readonly_capture"
+         result["capture_constructor_attempted"] += 1
+-        evaluator = kl_native.NativeEvaluator(model, torch, np, out, 1136, result["io"])
++        evaluator = matched_native.NativeEvaluator(model, torch, np, out, 2272, result["io"])
+         result["capture_constructor_returned"] += 1
++        result["stage"] = "current_parent_teacher12"
++        parent_teachers = []
++        for row in admitted["teacher"]:
++            result["baseline_model_forward_calls"] += 1
++            x = evaluator.call(row["input_ids"], "parent_kl_teacher", row["label"], None, None)
++            parent_teachers.append(x)
++        evaluator.flush("parent_kl_teacher")
++        I.require(state("parent_after_anchor_capture") == before_state, "PARENT_ANCHOR_STATE_UNCHANGED")
++        result["stage"] = "one_same_device_robust_construction"
++        parent_rows = parent_head[list(I.ROWS)].tobytes(order="C")
++        I.require(I.identity(parent_rows) == protocol["parent_rows"], "EXACT_PARENT_THREE_ROWS")
++        result["candidate_constructions"] += 1
++        patches, construction = robust_rankone.construct(parent_rows,
++            [{"hidden": x["hidden"].tobytes(order="C"),
++              "logits": x["logits"].tobytes(order="C"), "call_id": x["call_id"]}
++             for x in parent_teachers],
++            [row["metrics"]["target"] for row in admitted["teacher"]], result["construction_work"],
++            construction_progress)
++        result["candidate_weight_RNE"] = result["construction_work"]["rne_returned"]
++        result["candidate_rows_identity"] = I.identity(patches)
++        result["construction_record"] = I.write_bound(out / "ROBUST_CONSTRUCTION.json",
++            construction, result["io"], 4 << 20)
++        construction_written = True
++        I.require(evaluator.attempted == 12 and
++                  sum(evaluator.stage_counts[s]["attempted"] for s in I.CANDIDATE_STAGES) == 0,
++                  "CANDIDATE_FROZEN_BEFORE_FIRST_CANDIDATE")
++        result["candidate_frozen_before_first_candidate_forward"] = True
++        result["stage"] = "install_current_hidden_router"
+         result["gate_constructor_attempted"] += 1
+         gate = frozen_cell_router.ExclusiveCPUHeadGate(
+-            head, torch, np, raw["gate_body"], raw["patch_bundle"], result["router_setup"])
++            head, torch, np, raw["gate_body"], patches, result["router_setup"], result["candidate_rows_identity"])
+         result["gate_constructor_returned"] += 1
+         result["gate_install_attempted"] += 1
+         gate.install()
+         result["gate_install_returned"] += 1
+         I.require(set(head._forward_pre_hooks) == {evaluator.hook.id, gate.handle.id} and
+                   not head._forward_hooks, "ONLY_CAPTURE_AND_ROUTER_HOOKS")
+-        result["native_graph_contract"] = {"official_model_calls_only": True,
+-            "one_full_body_invocation_per_evaluator_call": True, "head_shape": [I.V, I.D],
+-            "head_forward_class": "torch.nn.Linear", "head_forward_replaced": False,
+-            "capture_is_readonly": True, "route_uses_only_current_hidden_and_frozen_body": True,
+-            "row_ids": list(I.ROWS), "exclusive_serial_model_owner": True,
+-            "cache_disabled": True, "separate_three_row_matmul": False,
+-            "hardware_kernel_graph_introspection": False}
+-        result["stage_parameter_states"] = []
++        result["native_graph_contract"] = {"one_full_body_per_model_call": True,
++            "head_shape": [I.V, I.D], "head_forward_class": "torch.nn.Linear",
++            "head_forward_replaced": False, "capture_is_readonly": True,
++            "candidate_route_uses_only_actual_hidden": True, "explicit_parent_counterfactual_role": True,
++            "cache_disabled": True, "exclusive_serial_model_owner": True,
++            "separate_three_row_matmul": False, "hardware_kernel_graph_introspection": False}
+         parent_raw = parent_head.tobytes(order="C")
+-        result["expected_selected_head_hash_work"] = {
+-            "attempted": 0, "returned": 0, "bytes_submitted": 0, "scope": "byte hashing only"}
++        result["expected_selected_head_hash_work"] = {"attempted": 0, "returned": 0, "bytes_submitted": 0}
+ 
+         def selected_state():
+             if gate.current_route == 0:
+@@ -315,17 +194,13 @@
+             import hashlib
+             work = result["expected_selected_head_hash_work"]
+             work["attempted"] += 1
+-            digest = hashlib.sha256()
+-            cursor = 0
++            digest, cursor = hashlib.sha256(), 0
+             patch = gate.raw_rows[gate.current_route]
+             for index, row in enumerate(I.ROWS):
+                 offset = row * I.D * 4
+-                segment = parent_raw[cursor:offset]
+-                digest.update(segment)
+-                work["bytes_submitted"] += len(segment)
+-                segment = patch[index*512:(index+1)*512]
+-                digest.update(segment)
+-                work["bytes_submitted"] += len(segment)
++                for segment in (parent_raw[cursor:offset], patch[index*512:(index+1)*512]):
++                    digest.update(segment)
++                    work["bytes_submitted"] += len(segment)
+                 cursor = offset + 512
+             segment = parent_raw[cursor:]
+             digest.update(segment)
+@@ -336,144 +211,159 @@
+             return expected
+ 
+         def stage_state(label):
+-            observed = state(label)
+-            expected = selected_state()
+-            result["stage_parameter_states"].append(
+-                {"label": label, "last_route": gate.current_route,
+-                 "last_cell_index": None if gate.current_route == 0 else gate.current_route-1,
+-                 "selected_rows_sha256": I.identity(gate.raw_rows[gate.current_route])["sha256"],
+-                 "expected_head_identity": expected[head_key], "state": observed,
+-                 "matches_bound_selected_state": observed == expected})
+-            I.require(observed == expected, "STAGE_ONLY_BOUND_THREE_ROWS_CHANGED")
+-
+-        def call(ids, stage, label, target=None):
+-            I.require(stage in I.STAGES and evaluator.attempted < 88 and
+-                      evaluator.positions + len(ids) <= 1136 and
+-                      evaluator.stage_counts[stage]["attempted"] < I.STAGES[stage],
+-                      "GATED_CALL_CAP")
+-            prior_count = evaluator.attempted
+-            I.require(len(gate.router.records) == len(gate.records) == prior_count,
+-                      "PRIOR_ONE_QUERY_PER_FORWARD")
++            observed, expected = state(label), selected_state()
++            result["stage_parameter_states"].append({"label": label, "state": observed,
++                "last_route": gate.current_route, "expected_head_identity": expected[head_key],
++                "matches_bound_selected_state": observed == expected})
++            I.require(observed == expected, "STAGE_ONLY_BOUND_ROWS_CHANGED")
++
++        def single(ids, stage, label, target, role):
++            I.require(stage in I.STAGES and evaluator.attempted < 176 and
++                      evaluator.positions + len(ids) <= 2272 and
++                      evaluator.stage_counts[stage]["attempted"] < I.STAGES[stage], "MATCHED_CALL_CAP")
++            prior_hooks, prior_queries = len(gate.records), len(gate.router.records)
++            gate.arm(role)
++            if role == "parent":
++                result["baseline_model_forward_calls"] += 1
+             x = evaluator.call(ids, stage, label, target, None)
+-            I.require(len(gate.router.records) == len(gate.records) == prior_count + 1,
+-                      "ONE_CURRENT_HIDDEN_QUERY_PER_FORWARD")
+-            query, hook = gate.router.records[-1], gate.records[-1]
+-            I.require(query["returned"] is True and hook["returned"] is True and
+-                      hook["copy_attempted"] is True and hook["copy_returned"] is True and
+-                      query["query"] == hook["query"] == x["call_id"] and
+-                      query["hidden_sha256"] == hook["hidden_sha256"] == x["record"]["hidden_sha256"] and
+-                      hook["input_shape"] == [1, len(ids), I.D] and
+-                      hook["route"] == query["route"] in range(13) and
+-                       hook["cell_index"] == query["cell_index"] ==
+-                       (None if query["route"] == 0 else query["route"]-1),
+-                       "ACTUAL_ROUTING_CALL_LINK")
+-            x["route"], x["cell_index"] = query["route"], query["cell_index"]
++            I.require(gate.armed_role is None and len(gate.records) == prior_hooks + 1,
++                      "ONE_ARMED_HOOK_PER_FORWARD")
++            hook = gate.records[-1]
++            expected_queries = prior_queries + int(role == "candidate")
++            I.require(len(gate.router.records) == expected_queries and hook["returned"] is True and
++                      hook["role"] == role and hook["copy_attempted"] and hook["copy_returned"] and
++                      hook["hidden_sha256"] == x["record"]["hidden_sha256"] and
++                      hook["input_shape"] == [1, len(ids), I.D], "REAL_HOOK_FORWARD_LINK")
++            query = gate.router.records[-1] if role == "candidate" else None
++            if query is not None:
++                I.require(query["returned"] is True and hook["query"] == query["query"] and
++                          hook["hidden_sha256"] == query["hidden_sha256"] and
++                          hook["route"] == query["route"] and hook["cell_index"] == query["cell_index"],
++                          "REAL_QUERY_FORWARD_LINK")
++            else:
++                I.require(hook["query"] is None and hook["route"] == 0 and hook["cell_index"] is None,
++                          "PARENT_ROLE_HAS_NO_FIELD_QUERY")
++            x["route"], x["cell_index"] = hook["route"], hook["cell_index"]
+             result["routing_call_links"].append({"call_id": x["call_id"], "stage": stage,
+-                "label": label, "query": query["query"], "route": query["route"],
+-                "cell_index": query["cell_index"], "selected_rows_sha256": hook["selected_rows_sha256"],
+-                "hidden_sha256": query["hidden_sha256"], "head_input_shape": hook["input_shape"],
+-                "head_input_stride": hook["input_stride"]})
+-            kl_native.append_event(out / "ROUTE_EVENTS.jsonl",
++                "role": role, "query": hook["query"], "route": hook["route"],
++                "cell_index": hook["cell_index"], "selected_rows_sha256": hook["selected_rows_sha256"],
++                "hidden_sha256": hook["hidden_sha256"], "head_input_shape": hook["input_shape"]})
++            matched_native.append_event(out / "ROUTE_EVENTS.jsonl",
+                 {"call_id": x["call_id"], "query": query, "hook": hook}, result["io"])
+             return x
+ 
+-        def compare_gold(x, name, index, available=True, full_required=False):
+-            rec = {"call_id": x["call_id"], "stage": x["record"]["stage"],
+-                   "label": x["record"]["label"], "actual_route": x["route"],
+-                   "actual_cell_index": x["cell_index"],
+-                   "reference_name": name if available else None,
+-                   "reference_row": index if available else None,
+-                   "reference_available_for_actual_prefix": bool(available),
+-                   "full_logits_required": bool(full_required),
+-                   "edited_rows_compared_as_gate": bool(full_required),
+-                   "expected_cell_index": index if available and not full_required else None,
+-                   "selected_cell_matches_reference": False,
+-                   "hidden_bitwise_equal": False, "full_logits_bitwise_equal": None,
+-                   "outside_bitwise_equal": False}
++        def paired(ids, stage, label, target=None, parent=None):
++            if parent is None:
++                parent = single(ids, "parent_" + stage, label, None, "parent")
++            I.require(parent["record"]["input_ids"] == ids, "MATCHED_EXACT_INPUT_PREFIX")
++            x = single(ids, stage, label, target, "candidate")
++            pair = matched_exact_metrics.matched_pair(parent, x, result["exact_metric_work"])
++            pair.update(stage=stage, label=label, route=x["route"], cell_index=x["cell_index"])
++            # For target-only patches, all non-target coordinates must also agree.
++            selected_target = (None if x["route"] == 0 else
++                               admitted["teacher"][x["cell_index"]]["metrics"]["target"])
++            a, b = parent["logits"].tobytes(), x["logits"].tobytes()
++            if selected_target is None:
++                other_equal = a == b
++            else:
++                offset = 4 * selected_target
++                other_equal = a[:offset] == b[:offset] and a[offset+4:] == b[offset+4:]
++            pair["selected_patch_target"] = selected_target
++            pair["all_unmodified_competitor_logits_bitwise"] = other_equal
++            result["matched_pairs"].append(pair)
++            x["matched_parent"], x["matched_pair"] = parent, pair
++            return x
++
++        def historical(x, name, index):
++            available = index is not None
++            rec = {"call_id": x["call_id"], "reference_name": name if available else None,
++                   "reference_row": index, "reference_available_for_actual_prefix": available,
++                   "actual_route": x["route"], "actual_cell_index": x["cell_index"],
++                   "historical_bitwise_gate": False}
+             if available:
+                 source_rec = admitted["captures"][name]["records"][index]
+-                I.require(source_rec["input_ids"] == x["record"]["input_ids"], "GOLD_ACTUAL_PREFIX_BINDING")
+-                h, logits = gold[name]["hidden"][index], gold[name]["logits"][index]
+-                rec.update(reference_call_id=source_rec["call_id"],
+-                    reference_hidden_sha256=source_rec["hidden_sha256"],
+-                    reference_logits_sha256=source_rec["logits_sha256"],
+-                    selected_cell_matches_reference=(x["route"] == 0 if full_required
+-                                                     else x["cell_index"] == index),
+-                    hidden_bitwise_equal=x["hidden"].tobytes() == h.tobytes(),
+-                    full_logits_bitwise_equal=(x["logits"].tobytes() == logits.tobytes()
+-                                               if full_required else None),
+-                    outside_bitwise_equal=kl_io.outside_bytes(x["logits"]) == kl_io.outside_bytes(logits))
++                I.require(source_rec["input_ids"] == x["record"]["input_ids"], "HISTORY_PREFIX_BINDING")
++                rec.update(matched_exact_metrics.historical_drift(
++                    gold[name]["hidden"][index], gold[name]["logits"][index], x,
++                    result["exact_metric_work"], full_parent=name.startswith("parent_")))
+             else:
+-                rec["reason"] = "no_saved_reference_for_actual_recursive_prefix"
+-            result["golden_comparisons"].append(rec)
+-            return rec
+-
+-        result["stage"] = "gated_teacher12"
++                rec["reason"] = "no_historical_capture_for_actual_recursive_prefix"
++            result["historical_comparisons"].append(rec)
++
++        result["stage"] = "matched_teacher12"
+         for index, row in enumerate(admitted["teacher"]):
+-            x = call(row["input_ids"], "kl_teacher", row["label"], row["metrics"]["target"])
+-            comparison = compare_gold(x, "teacher_gold", index)
++            x = paired(row["input_ids"], "kl_teacher", row["label"],
++                       row["metrics"]["target"], parent_teachers[index])
++            historical(x, "teacher_gold", index)
+             result["teacher"].append({"id": row["label"], "call_id": x["call_id"],
+-                "route": x["route"], "cell_index": x["cell_index"], "expected_cell_index": index,
+-                "gold_comparison_index": len(result["golden_comparisons"]) - 1,
+-                **x["record"]["metrics"]})
++                "parent_call_id": parent_teachers[index]["call_id"], "route": x["route"],
++                "cell_index": x["cell_index"], "expected_cell_index": index, **x["record"]["metrics"]})
+         evaluator.flush("kl_teacher")
+         stage_state("after_teacher12")
+         for suffix, start, stage in (("a", 0, "kl_protect"), ("b", 32, "kl_new32")):
+-            result["stage"] = "gated_exposed64_" + suffix
+-            for index, row in enumerate(admitted["new64"][start:start + 32]):
+-                x = call(row["input_ids"], stage, row["id"])
+-                name = "parent_" + suffix
+-                compare_gold(x, name, index, full_required=True)
+-                parent = gold["parent_" + suffix]["logits"][index]
+-                result["exposed64_protection"].append({"id": row["id"], "index": start + index,
+-                    "call_id": x["call_id"], "route": x["route"], "cell_index": x["cell_index"],
+-                    "reference_parent_capture": "parent_" + suffix, "reference_parent_row": index,
+-                    **pair_measurement(np, kl_io, kl_metrics, retention64_metrics, parent, x["logits"], result)})
++            result["stage"] = "matched_protection_" + suffix
++            for index, row in enumerate(admitted["new64"][start:start+32]):
++                x = paired(row["input_ids"], stage, row["id"])
++                historical(x, "parent_" + suffix, index)
++                exact = x["matched_pair"]["logits"]
++                approximate = retention64_metrics.measured_full_kl(
++                    x["matched_parent"]["logits"], x["logits"], result["metric_work"])
++                result["exposed64_protection"].append({"id": row["id"], "index": start+index,
++                    "call_id": x["call_id"], "parent_call_id": x["matched_parent"]["call_id"],
++                    "route": x["route"], "cell_index": x["cell_index"], **exact,
++                    "full_vocabulary_parent_bitwise_equal": exact["full_bitwise_equal"],
++                    "full_vocabulary_KL": approximate})
++            evaluator.flush("parent_" + stage)
+             evaluator.flush(stage)
+-            stage_state("after_exposed64_" + suffix)
++            stage_state("after_protection_" + suffix)
+         result["aggregate"] = retention64_metrics.aggregate(result["exposed64_protection"])
+-        result["stage"] = "gated_recursive_greedy"
++        result["stage"] = "matched_recursive_greedy"
+         free_lookup = {tuple(row["input_ids"]): index for index, row in enumerate(admitted["free"])}
+         for sequence in admitted["targets"]:
+             def predict(ids, step, wanted):
+-                x = call(ids, "kl_free", sequence["id"] + "_step_" + str(step), wanted)
+-                index = free_lookup.get(tuple(ids))
+-                compare_gold(x, "free_gold", index, index is not None)
++                x = paired(ids, "kl_free", sequence["id"] + "_step_" + str(step), wanted)
++                historical(x, "free_gold", free_lookup.get(tuple(ids)))
+                 return x
+-            decoded = kl_native.greedy_decode(predict, sequence["prompt_ids"], sequence["target_ids"], 0)
+-            result["free"].append({"id": sequence["id"], **decoded})
++            result["free"].append({"id": sequence["id"], **matched_native.greedy_decode(
++                predict, sequence["prompt_ids"], sequence["target_ids"], 0)})
++        evaluator.flush("parent_kl_free")
+         evaluator.flush("kl_free")
+-        stage_state("after_actual_recursive_greedy")
+-        expected_calls = dict(I.STAGES)
+-        expected_calls["kl_free"] = sum(row["forward_calls"] for row in result["free"])
+-        for stage, number in expected_calls.items():
+-            I.require(all(evaluator.stage_counts[stage][key] == number for key in
+-                          ("attempted", "returned", "invocations", "validated")), "GATED_STAGE_COVERAGE")
+-        I.require(all(evaluator.stage_counts[s]["attempted"] == 0 for s in ("parent_new32", "v3_new32")),
+-                  "NO_REFERENCE_MODEL_FORWARD")
+-        I.require(len(result["golden_comparisons"]) == len(result["routing_call_links"]) ==
+-                  len(gate.router.records) == len(gate.records) == evaluator.attempted,
+-                  "COMPLETE_ROUTING_REFERENCE_LINKS")
+-        comparisons = result["golden_comparisons"]
+-        result["scientific_gates"] = {
+-            "teacher12_margin_at_least_one": all(row["margin_at_least_one"] for row in result["teacher"]),
+-            "teacher12_select_corresponding_cell": all(
+-                row["cell_index"] == index and row["route"] == index+1
+-                for index, row in enumerate(result["teacher"])),
+-            "exposed64_select_parent": all(row["route"] == 0 for row in result["exposed64_protection"]),
+-            "exposed64_retention_threshold_and_argmax": all(row["passed"] for row in result["exposed64_protection"]),
+-            "exposed64_full_vocab_parent_bitwise": all(
+-                row["full_vocabulary_parent_bitwise_equal"] for row in result["exposed64_protection"]),
+-            "four_recursive_sequences_including_eos_and_margin": all(
+-                row["exact_sequence_including_eos"] and row["stopped_on_eos"] and
+-                all(step["margin_at_least_one"] for step in row["steps"]) for row in result["free"]),
+-            "actual_hidden_and_unedited_logits_bitwise": all(
+-                row["reference_available_for_actual_prefix"] and row["selected_cell_matches_reference"] and
+-                row["hidden_bitwise_equal"] and row["outside_bitwise_equal"] and
+-                (not row["full_logits_required"] or row["full_logits_bitwise_equal"])
+-                for row in comparisons)}
++        stage_state("after_recursive")
++        free_calls = sum(x["forward_calls"] for x in result["free"])
++        expected = {**I.CANDIDATE_STAGES, "kl_free": free_calls}
++        for stage, count in expected.items():
++            for key in (stage, "parent_" + stage):
++                I.require(all(evaluator.stage_counts[key][field] == count for field in
++                              ("attempted", "returned", "invocations", "validated")), "MATCHED_STAGE_COUNTS")
++        n = 76 + free_calls
++        I.require(evaluator.attempted == 2 * n and len(result["matched_pairs"]) == n and
++                  len(result["historical_comparisons"]) == n and len(gate.router.records) == n and
++                  len(gate.records) == 2*n-12 and result["baseline_model_forward_calls"] == n,
++                  "COMPLETE_MATCHED_PAIR_COVERAGE")
++        pairs = result["matched_pairs"]
++        result["matched_scientific_gates"] = {
++            "teacher12_margin_at_least_one": all(x["margin_at_least_one"] for x in result["teacher"]),
++            "teacher12_select_corresponding_cell": all(x["route"] == i+1 and x["cell_index"] == i
++                                                      for i, x in enumerate(result["teacher"])),
++            "all_matched_raw_hidden_equal": all(x["same_raw_hidden"] for x in pairs),
++            "all_matched_unmodified_logits_equal": all(x["all_unmodified_competitor_logits_bitwise"] for x in pairs),
++            "exposed64_select_parent": all(x["route"] == 0 for x in result["exposed64_protection"]),
++            "exposed64_full_vocab_parent_bitwise": all(x["full_bitwise_equal"] for x in result["exposed64_protection"]),
++            "exposed64_threshold_and_argmax": all(x["passed"] for x in result["exposed64_protection"]),
++            "four_recursive_sequences_including_eos_and_margin": all(x["exact_sequence_including_eos"] and
++                x["stopped_on_eos"] and all(s["margin_at_least_one"] for s in x["steps"]) for x in result["free"])}
++        result["historical_gates"] = {
++            "historical_actual_hidden_and_unedited_logits_bitwise": all(
++                x["historical_bitwise_gate"] for x in result["historical_comparisons"])}
+         result["all_stages_completed"] = True
+     finally:
++        if construction_progress and not construction_written:
++            try:
++                result["partial_construction_record"] = I.write_bound(
++                    out / "ROBUST_CONSTRUCTION.partial.json", construction_progress, result["io"], 4 << 20)
++            except BaseException as error:
++                result["cleanup_errors"].append({"stage": "partial_construction_retention",
++                    "type": type(error).__name__, "retention_incomplete": True})
+         if gate is not None:
+             if gate.installed and not gate.removed:
+                 result["gate_remove_attempted"] += 1
+@@ -481,57 +371,47 @@
+                     gate.remove()
+                     result["gate_remove_returned"] += 1
+                 except BaseException as error:
+-                    result["cleanup_errors"].append({"stage": "gate_remove",
+-                        "type": type(error).__name__, "message": str(error)[:2048]})
++                    result["cleanup_errors"].append({"stage": "gate_remove", "type": type(error).__name__})
+             result["gate_work"] = {
+                 "queries_attempted": len(gate.router.records),
+-                "queries_returned": sum(r["returned"] for r in gate.router.records),
+-                "domain_word_inspections": sum(r["words_inspected"] for r in gate.router.records),
+-                "exact_integer_quantizations_returned": sum(len(r["quantized"]) for r in gate.router.records),
+-                "distance_coordinates": sum(r["distance_coordinates"] for r in gate.router.records),
+-                "complete_distances": sum(len(r["distances"]) for r in gate.router.records),
+-                "parent_routes": sum(r["route"] == 0 for r in gate.router.records),
+-                "candidate_routes": sum(r["route"] is not None and r["route"] > 0 for r in gate.router.records),
+-                "cell_routes": [sum(r["cell_index"] == i for r in gate.router.records) for i in range(12)],
+-                "invalid_domain_parent_routes": sum(r["reason"] == "invalid_domain_parent" for r in gate.router.records),
+-                "hook_attempts": len(gate.records),
+-                "hook_returns": sum(r["returned"] for r in gate.records),
+-                "row_copy_attempts": sum(r["copy_attempted"] for r in gate.records),
+-                "row_copy_returns": sum(r["copy_returned"] for r in gate.records),
+-                "logical_copy_bytes_returned": 1536 * sum(r["copy_returned"] for r in gate.records),
+-                "native_memory_traffic_measurement": False}
++                "queries_returned": sum(x["returned"] for x in gate.router.records),
++                "distance_coordinates": sum(x["distance_coordinates"] for x in gate.router.records),
++                "domain_word_inspections": sum(x["words_inspected"] for x in gate.router.records),
++                "quantizations_returned": sum(len(x["quantized"]) for x in gate.router.records),
++                "hook_attempts": len(gate.records), "hook_returns": sum(x["returned"] for x in gate.records),
++                "parent_reference_hooks": sum(x["role"] == "parent" for x in gate.records),
++                "field_hooks": sum(x["role"] == "candidate" for x in gate.records),
++                "row_copy_attempts": sum(x["copy_attempted"] for x in gate.records),
++                "row_copy_returns": sum(x["copy_returned"] for x in gate.records),
++                "logical_copy_bytes_returned": 1536 * sum(x["copy_returned"] for x in gate.records)}
+             try:
+                 result["gate_trace"] = I.write_bound(out / "GATE_TRACE.json",
+-                    {"schema": "pft.cell.disjoint-rank-one-native88.gate-trace.v1",
+-                     "body": protocol["inputs"]["gate_body"], "patch_bundle": protocol["patch_bundle"],
+-                      "setup": result["router_setup"], "geometry": protocol["geometry"],
+-                     "queries": gate.router.records, "hooks": gate.records,
+-                     "work": result["gate_work"], "installed": gate.installed, "removed": gate.removed},
+-                    result["io"], 524288)
++                    {"schema": "pft.cell.matched-robust-rankone176.gate-trace.v1",
++                     "body": protocol["inputs"]["gate_body"], "candidate": result["candidate_rows_identity"],
++                     "setup": result["router_setup"], "geometry": protocol["geometry"],
++                     "queries": gate.router.records, "hooks": gate.records, "work": result["gate_work"],
++                     "installed": gate.installed, "removed": gate.removed}, result["io"], 1 << 20)
+             except BaseException as error:
+-                result["cleanup_errors"].append({"stage": "gate_trace",
+-                    "type": type(error).__name__, "message": str(error)[:2048]})
++                result["cleanup_errors"].append({"stage": "gate_trace", "type": type(error).__name__})
+         if evaluator is not None:
+             result["capture_close_attempted"] += 1
+             try:
+                 evaluator.close()
+                 result["capture_close_returned"] += 1
+             except BaseException as error:
+-                result["cleanup_errors"].append({"stage": "capture",
+-                    "type": type(error).__name__, "message": str(error)[:2048]})
+-            result["legacy_evaluator_counts"] = evaluator.counts()
+-            result["legacy_processed_token_positions_semantics"] = (
+-                "reserved before model invocation; forward_counts separates submitted/returned/validated")
++                result["cleanup_errors"].append({"stage": "capture", "type": type(error).__name__})
++            result["evaluator_counts"] = evaluator.counts()
+             result["native_capture_cleanup_details"] = list(evaluator.cleanup_errors)
+             records = evaluator.records
+             result["forward_records"], result["stage_artifacts"] = records, evaluator.artifacts
+             result["forward_counts"] = {"attempted": evaluator.attempted, "invoked": evaluator.invocations,
+                 "returned": evaluator.completed, "native_schema_validated": evaluator.validated,
+                 "reserved_input_positions": evaluator.positions,
+-                "invoked_input_positions": sum(r["input_length"] for r in records if r["invocation_attempted"]),
+-                "returned_input_positions": sum(r["input_length"] for r in records if r["returned"]),
+-                "validated_input_positions": sum(r["input_length"] for r in records if r["validated"]),
+-                "scope": "submitted lengths, not hardware operation or layer counters"}
++                "invoked_input_positions": sum(x["input_length"] for x in records if x["invocation_attempted"]),
++                "returned_input_positions": sum(x["input_length"] for x in records if x["returned"]),
++                "validated_input_positions": sum(x["input_length"] for x in records if x["validated"]),
++                "scope": "submitted input lengths, not hardware operation counters"}
++        result["candidate_weight_RNE"] = result["construction_work"].get("rne_returned", 0)
+         if head is not None and parent_head is not None:
+             result["parent_restore_attempted"] += 1
+             try:
+@@ -540,15 +420,14 @@
+                 result["parent_restore_completed"] += 1
+                 observation = {"label": "parent_after_restore", "attempted": 1, "completed": 0}
+                 result["parameter_state_observations"].append(observation)
+-                restored = kl_native.parameter_state(model)
++                restored = matched_native.parameter_state(model)
+                 observation.update(completed=1, fields=len(restored),
+-                    raw_memory_bytes_hashed=sum(v["bytes"] for v in restored.values()))
++                    raw_memory_bytes_hashed=sum(x["bytes"] for x in restored.values()))
+                 result["restored_parent_state"] = restored
+                 result["parent_restored_bitwise"] = before_state is not None and restored == before_state
+                 I.require(result["parent_restored_bitwise"], "FULL_PARENT_RESTORE")
+             except BaseException as error:
+-                result["cleanup_errors"].append({"stage": "restore",
+-                    "type": type(error).__name__, "message": str(error)[:2048]})
++                result["cleanup_errors"].append({"stage": "restore", "type": type(error).__name__})
+         if freeze is not None:
+             try:
+                 result["source_after"] = I.verify_sources(source, freeze, result["io"])
+@@ -556,23 +435,21 @@
+                 I.read_freeze(source, args.freeze_sha256, result["io"])
+                 if modules:
+                     result["module_after"] = greedy_io.source_module_bindings(source / "reuse/science", modules)
+-                    result["root_module_after"] = greedy_io.source_module_bindings(source, root_modules)
+-                    I.require(result["module_after"] == module_before and
+-                              result["root_module_after"] == root_before, "MODULE_AFTER")
++                    result["root_module_after"] = greedy_io.source_module_bindings(source, roots)
++                    I.require(result["module_after"] == module_before and result["root_module_after"] == root_before,
++                              "MODULE_AFTER")
+                     I.require(greedy_io.software_identity(GPTNeoXForCausalLM, GPTNeoXTokenizerFast, GPTNeoXConfig)
+                               == result["software"], "SOFTWARE_AFTER")
+             except BaseException as error:
+-                result["cleanup_errors"].append({"stage": "source_after",
+-                    "type": type(error).__name__, "message": str(error)[:2048]})
++                result["cleanup_errors"].append({"stage": "source_after", "type": type(error).__name__})
+         if paths is not None:
+             try:
+                 result["input_after"] = {name: I.identity(I.read_bound(paths[name], pin, result["io"]))
+-                                        for name, pin in protocol["inputs"].items()}
++                                       for name, pin in protocol["inputs"].items()}
+                 I.require(result["input_after"] == result["input_before"], "INPUT_AFTER")
+                 I.read_bound(Path(args.inputs).resolve(), manifest_pin, result["io"], 65536)
+             except BaseException as error:
+-                result["cleanup_errors"].append({"stage": "input_after",
+-                    "type": type(error).__name__, "message": str(error)[:2048]})
++                result["cleanup_errors"].append({"stage": "input_after", "type": type(error).__name__})
+ 
+ 
+ def main():
+@@ -586,13 +463,14 @@
+         "exp_batches_validated", "exp_arguments_submitted", "exp_arguments_returned",
+         "underflowed_exp_arguments", "normalization_sums_attempted", "normalization_sums_returned",
+         "normalization_sums_validated", "scalar_logs_attempted", "scalar_logs_returned",
+-        "scalar_logs_validated", "KL_sum_batches_attempted", "KL_sum_batches_returned",
+-        "KL_sum_batches_validated", "exact_native_pairs_attempted", "exact_native_pairs_returned",
+-        "exact_native_pairs_validated", "outside_mismatch_pairs")
+-    result = {"schema": "pft.cell.disjoint-rank-one-native88.result.v1", "stage": "entry", "completed": False,
+-        "all_stages_completed": False, "scientific_gates_passed": False, "scientific_gates": {},
++        "scalar_logs_validated", "KL_sum_batches_attempted", "KL_sum_batches_returned", "KL_sum_batches_validated")
++    result = {"schema": "pft.cell.matched-robust-rankone176.result.v1", "stage": "entry", "completed": False,
++        "all_stages_completed": False, "matched_scientific_gates_passed": False,
++        "historical_gates_passed": False, "combined_gates_passed": False,
++        "matched_scientific_gates": {}, "historical_gates": {},
+         "io": {}, "setup_counts": {}, "metric_work": {key: 0 for key in metric_keys},
+-        "cleanup_errors": [], "source_freeze_sha256": args.freeze_sha256,
++        "exact_metric_work": {}, "construction_work": {}, "cleanup_errors": [],
++        "source_freeze_sha256": args.freeze_sha256,
+         "load_counts": {key: 0 for key in ("config_attempted", "config_completed",
+             "model_init_attempted", "model_init_completed", "model_to_f32_cpu_attempted",
+             "model_to_f32_cpu_completed", "safetensors_load_attempted", "safetensors_load_completed",
+@@ -603,17 +481,17 @@
+         "capture_constructor_attempted": 0, "capture_constructor_returned": 0,
+         "capture_close_attempted": 0, "capture_close_returned": 0,
+         "parent_restore_attempted": 0, "parent_restore_completed": 0, "parent_restored_bitwise": False,
+-        "teacher": [], "exposed64_protection": [], "free": [], "golden_comparisons": [],
+-        "routing_call_links": [], "parameter_state_observations": [], "forward_records": [],
+-        "forward_counts": {"attempted": 0, "invoked": 0, "returned": 0, "native_schema_validated": 0,
+-            "reserved_input_positions": 0, "invoked_input_positions": 0,
+-            "returned_input_positions": 0, "validated_input_positions": 0},
++        "teacher": [], "exposed64_protection": [], "free": [], "historical_comparisons": [],
++        "matched_pairs": [], "routing_call_links": [], "parameter_state_observations": [],
++        "stage_parameter_states": [], "forward_records": [], "forward_counts": {},
+         "tokenizer_operations": 0, "candidate_constructions": 0, "candidate_weight_RNE": 0,
+-        "solver_calls": 0, "optimizer_or_backprop_calls": 0, "reference_model_forward_calls": 0,
+-        "baseline_model_forward_calls": 0, "radius_changes": 0, "HIA_calls": 0,
+-        "automatic_retry": False, "general_knowledge_or_fresh_holdout_claim": False,
+-        "scope": "one fixed field, one body/full-head graph per invocation; no reference forward",
+-        "io_cutoff": "serialized before this result's own write/fsync/stdout; outer wait4 covers child completion"}
++        "solver_calls": 0, "optimizer_or_backprop_calls": 0, "baseline_model_forward_calls": 0,
++        "radius_changes": 0, "HIA_calls": 0, "automatic_retry": False,
++        "candidate_frozen_before_first_candidate_forward": False,
++        "general_knowledge_or_fresh_holdout_claim": False,
++        "native_arithmetic_contract_verified": False,
++        "scope": "new current-parent anchors and exact rank-one construction; fixed-fixture native measurement",
++        "io_cutoff": "serialized before this result's own write/fsync/stdout"}
+     os.umask(0o077)
+     out.mkdir(mode=0o700, parents=False, exist_ok=False)
+     try:
+@@ -621,14 +499,16 @@
+         I.require(sys.platform.startswith("linux") and sys.flags.isolated == 1 and
+                   sys.dont_write_bytecode, "RUNTIME_FLAGS")
+         I.write_bound(out / "PROCESS_LIMITS.json", result["limits"], result["io"], 16384)
+-        validate_gate(args, result)
++        validate(args, result)
+         I.require(result["all_stages_completed"] and not result["cleanup_errors"] and
+                   result["parent_restored_bitwise"] and result["gate_remove_returned"] == 1 and
+                   result["capture_close_returned"] == 1, "COMPLETE_AFTER_CLEANUP")
+         guard = result["offline_guard"]["counts"]
+-        I.require(all(guard[key] == 0 for key in ("network_attempts", "process_attempts",
++        I.require(all(guard[k] == 0 for k in ("network_attempts", "process_attempts",
+                   "unexpected_weight_attempts", "input_write_attempts")), "GUARD_REJECTIONS")
+-        result["scientific_gates_passed"] = all(result["scientific_gates"].values())
++        result["matched_scientific_gates_passed"] = all(result["matched_scientific_gates"].values())
++        result["historical_gates_passed"] = all(result["historical_gates"].values())
++        result["combined_gates_passed"] = result["matched_scientific_gates_passed"] and result["historical_gates_passed"]
+         result["completed"] = True
+     except BaseException as error:
+         import traceback
+@@ -644,22 +524,24 @@
+         except BaseException as problem:
+             result["failure_record_error_type"] = type(problem).__name__
+             sys.stderr.write(I.encoded(detail).decode())
+-    result["status"] = ("completed_passed" if result["completed"] and result["scientific_gates_passed"]
+-        else "completed_with_failed_scientific_gates" if result["completed"] else "execution_failed")
++    result["status"] = ("completed_all_gates_passed" if result["completed"] and result["combined_gates_passed"] else
++        "completed_matched_pass_historical_drift" if result["completed"] and result["matched_scientific_gates_passed"] else
++        "completed_with_failed_matched_gates" if result["completed"] else "execution_failed")
+     usage = resource.getrusage(resource.RUSAGE_SELF)
+     result["cost_before_receipt"] = {"wall_seconds": time.monotonic() - started,
+         "self_cpu_seconds": time.process_time() - cpu, "cpu_user_seconds": usage.ru_utime,
+         "cpu_system_seconds": usage.ru_stime, "peak_rss_kib": usage.ru_maxrss,
+         "scope": "inside whole outer wait4 child; excludes final serialization/stdout/exit"}
+     try:
+-        pin = I.write_bound(out / "GATED_NATIVE_RESULTS.json", result, result["io"], 1048576)
++        pin = I.write_bound(out / "MATCHED_NATIVE_RESULTS.json", result, result["io"], 2 << 20)
+         print(I.encoded({"status": result["status"], "completed": result["completed"],
+-            "scientific_gates_passed": result["scientific_gates_passed"],
++            "matched_scientific_gates_passed": result["matched_scientific_gates_passed"],
++            "historical_gates_passed": result["historical_gates_passed"],
++            "combined_gates_passed": result["combined_gates_passed"],
+             "forward_counts": result["forward_counts"], "result": pin}).decode(), flush=True)
+     except BaseException as problem:
+         sys.stderr.write(I.encoded({"result_write_failed": type(problem).__name__,
+-            "completed": False, "retention_incomplete": True,
+-            "scope": "partial files retained; no claim that the final in-memory record was preserved"}).decode())
++            "completed": False, "retention_incomplete": True}).decode())
+         sys.stderr.flush()
+         return 1
+     return 0 if result["completed"] else 1
+--- V5/source/gated_native_outer.py
++++ matched176/source/matched_native_outer.py
+@@ -15,19 +15,25 @@
+ import gated_native_inputs as I
+ from wire_process_cleanup_v2 import cleanup_child, finalize_cost, observe_terminal
+ 
+-TOTAL = 24 << 20
+-META = 1572864
++TOTAL = 48 << 20
++META = 12 << 20
+ RECEIPT_CAP = 131072
+ LIMITS = {
+     "INTENT.json": 16384, "native.stdout": 262144, "native.stderr": 1048576,
+     "science/PROCESS_LIMITS.json": 16384, "science/LOAD_SCHEMA.private.json": 262144,
+-    "science/EXCEPTION.private.json": 262144, "science/GATED_NATIVE_RESULTS.json": 1048576,
++    "science/EXCEPTION.private.json": 262144, "science/MATCHED_NATIVE_RESULTS.json": 2 << 20,
++    "science/ROBUST_CONSTRUCTION.json": 4 << 20,
++    "science/ROBUST_CONSTRUCTION.partial.json": 4 << 20,
+     "science/FORWARD_EVENTS.jsonl": 1048576,
+-    "science/ROUTE_EVENTS.jsonl": 524288, "science/GATE_TRACE.json": 524288,
++    "science/ROUTE_EVENTS.jsonl": 1 << 20, "science/GATE_TRACE.json": 1 << 20,
+     "science/KL_TEACHER.npz": 12 * 201736 + 698,
+     "science/KL_PROTECT.npz": 32 * 201736 + 698,
+     "science/KL_NEW32.npz": 32 * 201736 + 698,
+     "science/KL_FREE.npz": 12 * 201736 + 698,
++    "science/PARENT_KL_TEACHER.npz": 12 * 201736 + 698,
++    "science/PARENT_KL_PROTECT.npz": 32 * 201736 + 698,
++    "science/PARENT_KL_NEW32.npz": 32 * 201736 + 698,
++    "science/PARENT_KL_FREE.npz": 12 * 201736 + 698,
+ }
+ 
+ 
+@@ -96,7 +102,7 @@
+             for entry in iterator:
+                 entries += 1
+                 I.bump(result["io"], "output_entries_examined")
+-                I.require(entries <= 32, "OUTPUT_ENTRY_CAP")
++                I.require(entries <= 48, "OUTPUT_ENTRY_CAP")
+                 name = str(Path(rel) / entry.name)
+                 s = entry.stat(follow_symlinks=False)
+                 if stat.S_ISDIR(s.st_mode):
+@@ -111,7 +117,7 @@
+                 I.require(s.st_size <= LIMITS[name], "OUTPUT_FILE_CAP")
+                 I.require(total + RECEIPT_CAP <= TOTAL and metadata + RECEIPT_CAP <= META,
+                           "OUTPUT_AGGREGATE_CAP")
+-                I.require(len(records) < 24, "OUTPUT_FILE_COUNT_CAP")
++                I.require(len(records) < 32, "OUTPUT_FILE_COUNT_CAP")
+                 records[name] = {"bytes": s.st_size}
+                 if hash_files:
+                     try:
+@@ -130,12 +136,16 @@
+ 
+ 
+ def check_child(result, raw, out):
++    """Verify retained completion metadata, never repeat a forward or construction."""
++    import base64
+     child = I.parse(raw)
+     result["child_reported"] = {key: child.get(key) for key in
+-        ("status", "completed", "all_stages_completed", "scientific_gates_passed",
+-         "scientific_gates", "stage", "forward_counts", "load_counts", "gate_work",
++        ("status", "completed", "all_stages_completed", "matched_scientific_gates_passed",
++         "historical_gates_passed", "combined_gates_passed", "matched_scientific_gates",
++         "historical_gates", "stage", "forward_counts", "load_counts", "gate_work",
++         "candidate_rows_identity", "construction_work", "exact_metric_work",
+          "parent_restored_bitwise", "failure", "cleanup_errors")}
+-    I.require(child.get("schema") == "pft.cell.disjoint-rank-one-native88.result.v1" and
++    I.require(child.get("schema") == "pft.cell.matched-robust-rankone176.result.v1" and
+               child.get("completed") is True and child.get("all_stages_completed") is True and
+               child.get("cleanup_errors") == [] and child.get("parent_restored_bitwise") is True,
+               "CHILD_COMPLETION_AND_RESTORE")
+@@ -146,28 +156,27 @@
+     I.require(child["input_before"] == child["input_after"] == protocol["inputs"] and
+               child["all_input_assets_present_and_hashed_before_numeric_imports"] is True and
+               child["gate_body_identity"] == protocol["inputs"]["gate_body"] and
+-              child["candidate_rows_identity"] == protocol["patch_bundle"] and
+-               child["historical_shared_patch_identity"] == protocol["historical_shared_patch"],
+-               "CHILD_INPUT_CHAIN")
++              child["historical_rankone_patch_identity"] == protocol["inputs"]["patch_bundle"] and
++              child["historical_shared_patch_identity"] == protocol["historical_shared_patch"],
++              "CHILD_INPUT_CHAIN")
+     f = child["forward_counts"]
+-    I.require(80 <= f["attempted"] <= 88 and
++    I.require(160 <= f["attempted"] <= 176 and
+               f["attempted"] == f["invoked"] == f["returned"] == f["native_schema_validated"] and
+               f["reserved_input_positions"] == f["invoked_input_positions"] ==
+-              f["returned_input_positions"] == f["validated_input_positions"] <= 1136,
++              f["returned_input_positions"] == f["validated_input_positions"] <= 2272,
+               "CHILD_CALL_COUNTS")
+-    stages = child["legacy_evaluator_counts"]["by_stage"]
+-    for name in ("kl_teacher", "kl_protect", "kl_new32"):
+-        I.require(all(stages[name][key] == I.STAGES[name] for key in
+-                      ("attempted", "returned", "invocations", "validated")), "CHILD_STAGE_COUNT")
++    stages = child["evaluator_counts"]["by_stage"]
+     free_calls = sum(row["forward_calls"] for row in child["free"])
++    n = 76 + free_calls
+     I.require(len(child["teacher"]) == 12 and len(child["exposed64_protection"]) == 64 and
+               [row["index"] for row in child["exposed64_protection"]] == list(range(64)) and
+-              len(child["free"]) == 4 and 4 <= free_calls <= 12 and
+-              f["attempted"] == 76 + free_calls and
+-              all(stages["kl_free"][key] == free_calls for key in
+-                  ("attempted", "returned", "invocations", "validated")) and
+-              all(stages[s]["attempted"] == 0 for s in ("parent_new32", "v3_new32")),
+-              "FOUR_STAGE_COMPLETE_COVERAGE")
++              len(child["free"]) == 4 and 4 <= free_calls <= 12 and f["attempted"] == 2*n and
++              set(stages) == set(I.STAGES), "EIGHT_STAGE_COMPLETE_COVERAGE")
++    for name, cap in I.CANDIDATE_STAGES.items():
++        count = free_calls if name == "kl_free" else cap
++        for stage in (name, "parent_" + name):
++            I.require(all(stages[stage][key] == count for key in
++                          ("attempted", "returned", "invocations", "validated")), "CHILD_STAGE_COUNTS")
+     I.require(all(child[key] == 1 for key in
+                   ("gate_constructor_attempted", "gate_constructor_returned",
+                    "gate_install_attempted", "gate_install_returned",
+@@ -175,24 +184,22 @@
+                    "capture_constructor_attempted", "capture_constructor_returned",
+                    "capture_close_attempted", "capture_close_returned",
+                    "parent_restore_attempted", "parent_restore_completed")) and
+-              all(child["load_counts"][key] == 1 for key in
+-                  ("config_attempted", "config_completed", "model_init_attempted", "model_init_completed",
+-                   "model_to_f32_cpu_attempted", "model_to_f32_cpu_completed",
+-                   "safetensors_load_attempted", "safetensors_load_completed",
+-                   "strict_state_load_attempted", "strict_state_load_completed")) and
++              all(value == 1 for value in child["load_counts"].values()) and
+               child["setup_counts"]["prior_npz_decodes_completed"] == 6 and
+               child["setup_counts"]["prior_npz_arrays_validated"] == 18 and
+               child["setup_counts"]["prior_rows_validated"] == 152 and
+-               child["setup_counts"]["factor_prototypes_bound"] == 12 and
+-               child["router_setup"] == {
+-                   "anchor_words_inspected": 1536, "anchor_quantizations_returned": 1536,
+-                   "centers_completed": 12, "radii_read": 12, "patch_words_finite_checked": 4608,
+-                   "weight_constructions": 0, "weight_roundings": 0}, "CHILD_SETUP_COUNTS")
+-    I.require(all(child[key] == 0 for key in ("tokenizer_operations", "candidate_constructions",
+-              "candidate_weight_RNE", "solver_calls", "optimizer_or_backprop_calls",
+-              "reference_model_forward_calls", "baseline_model_forward_calls", "radius_changes", "HIA_calls")),
+-              "CHILD_FORBIDDEN_WORK_COUNTS")
+-    I.require(len(child["parameter_state_observations"]) == 6 and
++              child["setup_counts"]["factor_prototypes_bound"] == 12 and
++              child["router_setup"] == {
++                  "anchor_words_inspected": 1536, "anchor_quantizations_returned": 1536,
++                  "centers_completed": 12, "radii_read": 12, "patch_words_finite_checked": 4608,
++                  "weight_constructions": 0, "weight_roundings": 0}, "CHILD_SETUP_COUNTS")
++    I.require(all(child[key] == 0 for key in ("tokenizer_operations", "solver_calls",
++              "optimizer_or_backprop_calls", "radius_changes", "HIA_calls")) and
++              child["baseline_model_forward_calls"] == n and child["candidate_constructions"] == 1 and
++              child["candidate_weight_RNE"] == 1536 and
++              child["candidate_frozen_before_first_candidate_forward"] is True,
++              "ONE_CONSTRUCTION_NO_UNDECLARED_WORK")
++    I.require(len(child["parameter_state_observations"]) == 7 and
+               all(row["completed"] == 1 and row["fields"] == 76 for row in child["parameter_state_observations"]) and
+               len(child["stage_parameter_states"]) == 4 and
+               all(row["matches_bound_selected_state"] is True for row in child["stage_parameter_states"]) and
+@@ -201,60 +208,126 @@
+     I.require(0 <= hash_work["attempted"] == hash_work["returned"] <= 4 and
+               hash_work["bytes_submitted"] == 25755648 * hash_work["returned"],
+               "SELECTED_EXPECTED_HEAD_HASH_COUNTS")
++    I.require(set(child["stage_artifacts"]) == set(I.STAGES), "EIGHT_NATIVE_ARTIFACTS")
+     for stage, artifact in child["stage_artifacts"].items():
+-        I.require(stage in I.STAGES, "CHILD_ARTIFACT_STAGE")
+         name = "science/" + stage.upper() + ".npz"
+         I.require(result["artifacts"][name] == I.artifact_pin(artifact), "CHILD_ARTIFACT_BINDING")
+-    I.require(set(child["stage_artifacts"]) == set(I.STAGES), "FOUR_NATIVE_ARTIFACTS")
+-    trace_pin, trace_raw = snapshot(out / "science/GATE_TRACE.json", 524288, result)
++    cpin, craw = snapshot(out / "science/ROBUST_CONSTRUCTION.json", 4 << 20, result)
++    I.require(cpin == child["construction_record"] == result["artifacts"]["science/ROBUST_CONSTRUCTION.json"],
++              "CONSTRUCTION_IDENTITY")
++    construction = I.parse(craw)
++    I.require(construction["schema"] == "pft.cell.same-device-robust-rankone.construction.v1" and
++              construction["completed"] is True and construction["parent_rows"] == protocol["parent_rows"] and
++              construction["candidate"] == child["candidate_rows_identity"] and
++              construction["candidate"]["bytes"] == 18432 and
++              construction["trace"] == child["construction_work"] and
++              construction["reserve_parameter"] == {"numerator": "1", "denominator": "64"} and
++              construction["candidate_frozen_before_first_candidate_forward"] is True and
++              construction["protection_data_used_in_construction"] is False and
++              construction["geometry_changed"] is False and
++              construction["native_arithmetic_contract_verified"] is False,
++              "CONSTRUCTION_SCOPE")
++    candidate = base64.b64decode(construction["candidate_base64"], validate=True)
++    I.require(I.identity(candidate) == construction["candidate"] and len(construction["cells"]) == 12,
++              "COMPLETE_CANDIDATE_BYTES")
++    cw = child["construction_work"]
++    I.require(cw["cells_attempted"] == cw["cells_completed"] == cw["conditional_certificates_passed"] == 12 and
++              cw["input_words_decoded"] == 605568 and cw["rne_attempted"] == cw["rne_returned"] == 1536 and
++              cw["copied_parent_words"] == 3072 and cw["max_fraction_bits"] <= 4096 and
++              cw["fraction_operations"] <= 50000, "CONSTRUCTION_WORK_COUNTS")
++    records = child["forward_records"]
++    I.require(len(records) == f["attempted"] and
++              [r["call_id"] for r in records] == list(range(1, f["attempted"]+1)),
++              "FORWARD_RECORD_ROSTER")
++    for cell, rec in enumerate(construction["cells"]):
++        I.require(rec["cell"] == cell and rec["parent_call_id"] == cell+1 and rec["completed"] is True and
++                  rec["target"] == child["teacher"][cell]["target"] and
++                  rec["conditional_certificate_passed"] is True and
++                  rec["anchor_hidden"]["sha256"] == records[cell]["hidden_sha256"] and
++                  rec["parent_native_logits"]["sha256"] == records[cell]["logits_sha256"] and
++                  I.identity(candidate[cell*1536:(cell+1)*1536]) == rec["absolute_patch"] and
++                  len(rec["rounding_records"]) == 128 and
++                  all(x["coordinate"] == k and x["rounding_status"] == "finite"
++                      for k, x in enumerate(rec["rounding_records"])), "CELL_ANCHOR_AND_RNE_METADATA")
++    trace_pin, trace_raw = snapshot(out / "science/GATE_TRACE.json", 1 << 20, result)
+     I.require(trace_pin == child["gate_trace"] == result["artifacts"]["science/GATE_TRACE.json"],
+               "GATE_TRACE_IDENTITY")
+     trace = I.parse(trace_raw)
+     work = child["gate_work"]
+-    I.require(trace["schema"] == "pft.cell.disjoint-rank-one-native88.gate-trace.v1" and
+-              trace["body"] == protocol["inputs"]["gate_body"] and trace["patch_bundle"] == protocol["patch_bundle"] and
+-               trace["setup"] == child["router_setup"] and trace["geometry"] == protocol["geometry"] and
++    I.require(trace["schema"] == "pft.cell.matched-robust-rankone176.gate-trace.v1" and
++              trace["body"] == protocol["inputs"]["gate_body"] and
++              trace["candidate"] == child["candidate_rows_identity"] and
++              trace["setup"] == child["router_setup"] and trace["geometry"] == protocol["geometry"] and
+               trace["installed"] is True and trace["removed"] is True and trace["work"] == work and
+-              len(trace["queries"]) == len(trace["hooks"]) ==
+-              len(child["routing_call_links"]) == len(child["golden_comparisons"]) == f["attempted"],
+-              "GATE_TRACE_COVERAGE")
+-    I.require(all(work[key] == f["attempted"] for key in
+-                  ("queries_attempted", "queries_returned", "hook_attempts", "hook_returns",
+-                   "row_copy_attempts", "row_copy_returns")) and
+-              work["logical_copy_bytes_returned"] == 1536 * f["attempted"] and
+-              work["parent_routes"] + work["candidate_routes"] == f["attempted"] and
+-               len(work["cell_routes"]) == 12 and sum(work["cell_routes"]) == work["candidate_routes"] and
+-              work["domain_word_inspections"] <= 128 * f["attempted"] and
+-              work["exact_integer_quantizations_returned"] <= 128 * f["attempted"] and
+-              work["distance_coordinates"] <= 1536 * f["attempted"], "GATE_WORK_SCOPE")
+-    for index, (query, hook, link, forward) in enumerate(zip(
+-            trace["queries"], trace["hooks"], child["routing_call_links"], child["forward_records"]), 1):
+-        I.require(query["query"] == hook["query"] == link["query"] == link["call_id"] ==
+-                  forward["call_id"] == index and query["returned"] is True and hook["returned"] is True and
+-                  hook["copy_returned"] is True and
+-                  query["hidden_sha256"] == hook["hidden_sha256"] ==
+-                  link["hidden_sha256"] == forward["hidden_sha256"] and
+-                  query["route"] == hook["route"] == link["route"] in range(13) and
+-                   query["cell_index"] == hook["cell_index"] == link["cell_index"] ==
+-                   (None if query["route"] == 0 else query["route"]-1) and
+-                   query["hits"] == ([] if query["route"] == 0 else [query["cell_index"]]) and
+-                   hook["selected_rows_sha256"] == link["selected_rows_sha256"] and
+-                  hook["input_shape"] == [1, forward["input_length"], I.D], "ROUTE_FORWARD_METADATA_LINK")
+-    gates = child["scientific_gates"]
++              len(trace["queries"]) == len(child["matched_pairs"]) == len(child["historical_comparisons"]) == n and
++              len(trace["hooks"]) == len(child["routing_call_links"]) == 2*n-12,
++              "REFERENCE_AND_FIELD_TRACE_COVERAGE")
++    I.require(all(work[key] == n for key in ("queries_attempted", "queries_returned", "field_hooks")) and
++              all(work[key] == 2*n-12 for key in
++                  ("hook_attempts", "hook_returns", "row_copy_attempts", "row_copy_returns")) and
++              work["parent_reference_hooks"] == n-12 and
++              work["logical_copy_bytes_returned"] == 1536*(2*n-12) and
++              work["domain_word_inspections"] <= 128*n and
++              work["quantizations_returned"] <= 128*n and
++              work["distance_coordinates"] <= 1536*n, "GATE_WORK_SCOPE")
++    qindex = 0
++    for index, (hook, link, forward) in enumerate(zip(
++            trace["hooks"], child["routing_call_links"], records[12:]), 13):
++        role = "parent" if forward["stage"].startswith("parent_") else "candidate"
++        I.require(link["call_id"] == forward["call_id"] == index and hook["returned"] is True and
++                  hook["copy_returned"] is True and hook["role"] == link["role"] == role and
++                  hook["hidden_sha256"] == link["hidden_sha256"] == forward["hidden_sha256"] and
++                  hook["route"] == link["route"] in range(13) and
++                  hook["cell_index"] == link["cell_index"] ==
++                  (None if hook["route"] == 0 else hook["route"]-1) and
++                  hook["selected_rows_sha256"] == link["selected_rows_sha256"] and
++                  hook["input_shape"] == [1, forward["input_length"], I.D], "HOOK_FORWARD_METADATA_LINK")
++        if role == "candidate":
++            query = trace["queries"][qindex]
++            qindex += 1
++            I.require(query["query"] == hook["query"] == link["query"] == qindex and
++                      query["returned"] is True and query["hidden_sha256"] == hook["hidden_sha256"] and
++                      query["route"] == hook["route"] and query["cell_index"] == hook["cell_index"] and
++                      query["hits"] == ([] if query["route"] == 0 else [query["cell_index"]]),
++                      "CANDIDATE_QUERY_LINK")
++        else:
++            I.require(hook["query"] is None and link["query"] is None and hook["route"] == 0,
++                      "PARENT_REFERENCE_NO_FIELD_QUERY")
++    I.require(qindex == n, "COMPLETE_FIELD_QUERY_LINKS")
++    for pair in child["matched_pairs"]:
++        parent, candidate_record = records[pair["parent_call_id"]-1], records[pair["candidate_call_id"]-1]
++        I.require(parent["stage"] == "parent_" + candidate_record["stage"] and
++                  parent["input_ids"] == candidate_record["input_ids"] and
++                  pair["logits"]["before_sha256"] == parent["logits_sha256"] and
++                  pair["logits"]["after_sha256"] == candidate_record["logits_sha256"] and
++                  pair["hidden"]["before_sha256"] == parent["hidden_sha256"] and
++                  pair["hidden"]["after_sha256"] == candidate_record["hidden_sha256"] and
++                  pair["logits"]["exact_max_was_computed"] is True, "MATCHED_RAW_METADATA")
++    I.require(child["exact_metric_work"]["coordinate_differences"] <= 8876032 and
++              child["native_arithmetic_contract_verified"] is False,
++              "BOUNDED_METRICS_NOT_KERNEL_PROOF")
++    gates, history = child["matched_scientific_gates"], child["historical_gates"]
+     I.require(set(gates) == {"teacher12_margin_at_least_one", "teacher12_select_corresponding_cell",
+-               "exposed64_select_parent",
+-              "exposed64_retention_threshold_and_argmax", "exposed64_full_vocab_parent_bitwise",
+-              "four_recursive_sequences_including_eos_and_margin",
+-              "actual_hidden_and_unedited_logits_bitwise"} and
+-              all(type(v) is bool for v in gates.values()) and
+-              child["scientific_gates_passed"] is all(gates.values()), "SCIENTIFIC_GATE_SCHEMA")
+-    expected = "completed_passed" if all(gates.values()) else "completed_with_failed_scientific_gates"
++              "all_matched_raw_hidden_equal", "all_matched_unmodified_logits_equal",
++              "exposed64_select_parent", "exposed64_full_vocab_parent_bitwise",
++              "exposed64_threshold_and_argmax", "four_recursive_sequences_including_eos_and_margin"} and
++              set(history) == {"historical_actual_hidden_and_unedited_logits_bitwise"} and
++              all(type(x) is bool for x in list(gates.values())+list(history.values())) and
++              child["matched_scientific_gates_passed"] is all(gates.values()) and
++              child["historical_gates_passed"] is all(history.values()) and
++              child["combined_gates_passed"] is (all(gates.values()) and all(history.values())),
++              "INDEPENDENT_MATCHED_AND_HISTORICAL_GATES")
++    expected = ("completed_all_gates_passed" if child["combined_gates_passed"] else
++        "completed_matched_pass_historical_drift" if child["matched_scientific_gates_passed"] else
++        "completed_with_failed_matched_gates")
+     I.require(child["status"] == expected, "SCIENTIFIC_STATUS")
+-    if all(gates.values()):
+-        I.require(f["attempted"] == 88 and f["validated_input_positions"] == 1136,
+-                  "POSITIVE_FULL_88_1136")
+-    result["scientific_completed"] = True
+-    result["scientific_gates_passed"] = child["scientific_gates_passed"]
++    if child["matched_scientific_gates_passed"]:
++        I.require(f["attempted"] == 176 and f["validated_input_positions"] == 2272,
++                  "POSITIVE_FULL_176_2272")
++    result.update(scientific_completed=True,
++        matched_scientific_gates_passed=child["matched_scientific_gates_passed"],
++        historical_gates_passed=child["historical_gates_passed"],
++        combined_gates_passed=child["combined_gates_passed"])
+     return child
+ 
+ def main():
+@@ -263,8 +336,9 @@
+         parser.add_argument("--" + name, required=True)
+     args = parser.parse_args()
+     started = time.monotonic()
+-    result = {"schema": "pft.cell.disjoint-rank-one-native88.outer.v1", "status": "preparing", "completed": False,
+-        "scientific_completed": False, "scientific_gates_passed": False,
++    result = {"schema": "pft.cell.matched-robust-rankone176.outer.v1", "status": "preparing", "completed": False,
++        "scientific_completed": False, "matched_scientific_gates_passed": False,
++        "historical_gates_passed": False, "combined_gates_passed": False,
+         "errors": [], "io": {}, "artifacts": {}, "automatic_retry": False,
+         "inventory_complete": False, "retention_incomplete": False,
+         "source_freeze_sha256": args.freeze_sha256, "owned_output_created": False, "child_start_attempted": 0,
+@@ -274,7 +348,7 @@
+         "runtime": {"python": platform.python_version(), "executable": sys.executable,
+                     "platform": sys.platform, "isolated": sys.flags.isolated,
+                     "dont_write_bytecode": sys.dont_write_bytecode},
+-        "scope": "one frozen routed native evaluation; no provider allocation, acquisition or installation"}
++        "scope": "one bounded matched-parent/current-anchor construction native experiment; no provider allocation or installation"}
+     process = freeze = manifest_pin = None
+     stdout = stderr = None
+     out, manifest = Path(args.out).resolve(), Path(args.inputs).resolve()
+@@ -302,13 +376,13 @@
+                     "sha256": args.inputs_sha256}, result["io"], 65536)
+         manifest_pin = I.identity(manifest_raw)
+         result["input_manifest_identity"] = manifest_pin
+-        result["argv"] = [sys.executable, "-I", "-B", str(SOURCE / "gated_native_driver.py"),
++        result["argv"] = [sys.executable, "-I", "-B", str(SOURCE / "matched_native_driver.py"),
+                          "--inputs", str(manifest), "--inputs-sha256", args.inputs_sha256,
+                          "--freeze-sha256", args.freeze_sha256, "--out", str(out / "science")]
+-        I.write_bound(out / "INTENT.json", {"schema": "pft.cell.disjoint-rank-one-native88.intent.v1",
++        I.write_bound(out / "INTENT.json", {"schema": "pft.cell.matched-robust-rankone176.intent.v1",
+             "argv": result["argv"], "source_freeze_sha256": args.freeze_sha256,
+             "source_before": result["source_before"], "input_manifest": manifest_pin,
+-            "stage_caps": I.STAGES, "max_forward_calls": 88, "max_reserved_positions": 1136,
++            "stage_caps": I.STAGES, "max_forward_calls": 176, "max_reserved_positions": 2272,
+             "resource_limits": result["protocol"]["resources"],
+             "automatic_retry": False, "created_before_child_start": True}, result["io"], 16384)
+         stdout = (out / "native.stdout").open("xb")
+@@ -382,10 +456,10 @@
+                 result["artifacts"] = scan(out, result, True)
+             except BaseException as error:
+                 fail(result, "artifact_inventory", error)
+-            child_pin = result["artifacts"].get("science/GATED_NATIVE_RESULTS.json", {})
++            child_pin = result["artifacts"].get("science/MATCHED_NATIVE_RESULTS.json", {})
+             if "sha256" in child_pin:
+                 try:
+-                    _, raw = snapshot(out / "science/GATED_NATIVE_RESULTS.json", 1048576, result)
++                    _, raw = snapshot(out / "science/MATCHED_NATIVE_RESULTS.json", 2 << 20, result)
+                     I.require(I.identity(raw) == child_pin, "CHILD_RESULT_SECOND_READ")
+                     result["child_result_identity"] = child_pin
+                     check_child(result, raw, out)
+@@ -401,7 +475,7 @@
+             if result["inventory_complete"] else "partial owned inventory; missing identities not inferred")
+         result["retention_incomplete"] = not result["inventory_complete"]
+         result["artifact_size_enforcement"] = (
+-            "32MiB kernel per-file limit; smaller per-output/24MiB aggregate admission polled at <=50ms; "
++            "32MiB kernel per-file limit; smaller per-output/48MiB aggregate admission polled at <=50ms; "
+             "an overshoot is retained and rejected, never reported as a budget-success")
+         u = resource.getrusage(resource.RUSAGE_SELF)
+         result["parent_cost_before_final_receipt"] = {
+@@ -415,8 +489,11 @@
+             I.require(len(raw) <= RECEIPT_CAP, "OUTER_RECEIPT_CAP")
+             if not result["owned_output_created"]:
+                 raise FileNotFoundError("OWNED_OUTPUT_DIRECTORY_UNAVAILABLE")
+-            I.write_bound(out / "OUTER_RECEIPT.json", result, result["io"], RECEIPT_CAP)
+-            # Exact pre-write serialization is also emitted; no claim of provider persistence.
++            # One serialization is the artifact and stdout; its own I/O is outside this cutoff.
++            with (out / "OUTER_RECEIPT.json").open("xb") as stream:
++                I.require(stream.write(raw) == len(raw), "SHORT_OUTER_RECEIPT_WRITE")
++                stream.flush()
++                os.fsync(stream.fileno())
+         except BaseException as error:
+             fail(result, "receipt_write", error)
+             result["completed"] = False
+--- V5/source/PROTOCOL_V1.json
++++ matched176/source/PROTOCOL_V1.json
+@@ -1,10 +1,14 @@
+ {
+-  "schema": "pft.cell.disjoint-rank-one-native88.protocol.v1",
++  "schema": "pft.cell.matched-robust-rankone176.protocol.v1",
+   "stage_caps": {
+     "kl_teacher": 12,
+     "kl_protect": 32,
+     "kl_new32": 32,
+-    "kl_free": 12
++    "kl_free": 12,
++    "parent_kl_teacher": 12,
++    "parent_kl_protect": 32,
++    "parent_kl_new32": 32,
++    "parent_kl_free": 12
+   },
+   "inputs": {
+     "model": {
+@@ -57,15 +61,20 @@
+     }
+   },
+   "policy": {
+-    "maximum_forwards": 88,
+-    "maximum_positions": 1136,
++    "maximum_forwards": 176,
++    "maximum_positions": 2272,
+     "complete_positions_by_stage": {
++      "parent_kl_teacher": 120,
+       "kl_teacher": 120,
++      "parent_kl_protect": 438,
+       "kl_protect": 438,
++      "parent_kl_new32": 458,
+       "kl_new32": 458,
++      "parent_kl_free": 120,
+       "kl_free": 120
+     },
+-    "new64_role": "already exposed development protection; fixed original 64 token sequences",
++    "minimum_completed_forwards_with_early_eos": 160,
++    "new64_role": "same exposed development protection; unchanged 64 original token sequences; not a new held-out test",
+     "maximum_greedy_steps_per_sequence": 3,
+     "eos_id": 0,
+     "edited_row_ids": [
+@@ -81,8 +90,23 @@
+       "numerator": 1,
+       "denominator": 5000
+     },
++    "construction_reserve_parameter": {
++      "numerator": 1,
++      "denominator": 64
++    },
++    "reserve_is_not_an_unconditional_native_error_bound": true,
++    "sequence": [
++      "12 parent teacher anchors, complete raw capture and unchanged full state",
++      "one exact target-only construction of twelve absolute patches, complete raw bytes and coefficients frozen",
++      "12 candidate teacher calls paired to first twelve parents",
++      "64 parent-then-candidate pairs on unchanged exposed prefixes",
++      "at most 12 parent-then-candidate recursive actual-argmax pairs"
++    ],
++    "construction_uses_protection_inputs_or_outputs": false,
++    "all_candidates_frozen_before_first_candidate_forward": true,
+     "route_only_from_actual_current_hidden": true,
+     "reference_outputs_not_visible_to_router": true,
++    "explicit_parent_role_selects_W0_without_field_query": true,
+     "full_original_head_shape": [
+       50304,
+       128
+@@ -90,11 +114,13 @@
+     "replace_head_forward": false,
+     "full_head_weight_copy_on_restore": true,
+     "exclusive_serial_model": true,
+-    "candidate_weight_construction_calls": 0,
+-    "candidate_weight_rounding_calls": 0,
++    "candidate_weight_construction_calls": 1,
++    "candidate_weight_RNE_calls": 1536,
++    "copied_parent_words": 3072,
+     "source_field_architecture_change": true,
+     "same_single_global_linear_head_claim": false,
+-    "new_forward_baselines": 0,
++    "new_parent_forward_calls_max": 88,
++    "new_candidate_forward_calls_max": 88,
+     "new_tokenizer_calls": 0,
+     "downloads_in_scientific_driver": 0,
+     "installations": 0,
+@@ -102,21 +128,20 @@
+     "automatic_retry": false,
+     "early_eos_stops_without_padding": true,
+     "normal_negative_is_complete_execution": true,
+-    "stage_roles": {
+-      "kl_teacher": "12 original teacher prefixes",
+-      "kl_protect": "first 32 exposed retention64 prefixes",
+-      "kl_new32": "last 32 exposed retention64 prefixes",
+-      "kl_free": "four actual recursive greedy chains"
+-    },
+-    "routing_scope": "last-token hidden selects one full head parameter state for this whole model call; only last-token logits are assessed",
+-    "teacher_and_matching_free_gold": "Only exact actual hidden and 50301 unedited logits. The three new rows are tested by actual margin, never matched to historical W1 logits.",
+-    "exposed64_gold": "Original complete parent captures; full 50304 logits byte comparison, unchanged 1/5000 and argmax gates.",
++    "historical_and_matched_gates_reported_independently": true,
++    "matched_pass_with_history_failure_status": "completed_matched_pass_historical_drift",
++    "combined_gate_requires_historical_gate": true,
++    "routing_scope": "last-token hidden selects one full head state for this entire model call; assessment is last-token logits",
++    "matched_target_contract": "same raw hidden and all 50303 non-target logits bitwise equal to current parent; actual all-vocabulary margin >= 1",
++    "matched_protection_contract": "all 50304 differences always calculated; current parent raw equality, original 1/5000 and argmax predicates separately retained",
++    "historical_contract": "unchanged historical hidden/50301 unedited-logit identity; historical protection also requires complete parent logits; adverse results are not discarded",
++    "recursive_history_absence": "a diverged actual prefix lacking an old capture is explicitly unavailable and fails the historical gate",
+     "parameter_states": 13,
+     "protection_must_select_parent": true,
+     "teacher_must_select_corresponding_cell": true,
+-    "historical_candidate_npz_role": "Immutable prior source/row lineage and hidden identity only; no comparison of new candidate logits to historical W1.",
+-    "numeric_gate_setup": "Exact F32-word to Q16 conversion of 1536 fixed prototype words; fixed radii are loaded unchanged. This is neither weight reconstruction nor a repeated rank-one solve.",
+-    "shared_old_candidate_native_pass_does_not_transfer": true
++    "history_assets_not_used_as_current_anchor": true,
++    "fixed_geometry_unchanged": true,
++    "old_patch_bundle_role": "immutable historical identity only; never installed by this experiment"
+   },
+   "gate": {
+     "body_layout": {
+@@ -154,7 +179,7 @@
+         }
+       ],
+       "patch_asset": {
+-        "name": "patch_bundle",
++        "name": "new_same_process_construction",
+         "bytes": 18432,
+         "shape": [
+           12,
+@@ -167,7 +192,10 @@
+           0,
+           2502,
+           4797
+-        ]
++        ],
++        "identity_known_before_first_candidate_forward": true,
++        "historical_asset": "patch_bundle",
++        "historical_asset_not_installed": true
+       }
+     },
+     "scale": 65536,
+@@ -177,7 +205,7 @@
+     "all_12_distances_for_valid_hidden": true,
+     "frozen_radius_squared": "floor(min(original protected-anchor squared distance, nearest other teacher squared distance)/16); the published 12 constants are loaded unchanged",
+     "radius_source_blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
+-    "overlap_policy": "zero hits selects parent; exactly one hit selects that cell's absolute three-row patch; more than one hit raises an error",
++    "overlap_policy": "zero hits selects W0; one hit selects indexed newly frozen target-only patch; more than one hit rejects",
+     "route_codes": {
+       "parent": 0,
+       "cell_index_plus_one": [
+@@ -189,10 +217,11 @@
+     "no_radius_change_in_this_program": true
+   },
+   "resources": {
+-    "normal_profile": "public-ml-600s-work1g-art32m-v1",
+-    "normal_total_wall_seconds": 600,
+-    "normal_artifact_cap_bytes": 33554432,
+-    "normal_work_file_cap_bytes": 1073741824,
++    "execution_provider": "not selected or dispatched by this prepared source",
++    "required_new_artifact_contract_bytes": 67108864,
++    "old_32MiB_profile_reused": false,
++    "total_execution_wall_seconds": 600,
++    "work_file_cap_bytes": 1073741824,
+     "child_cpu_soft_seconds": 450,
+     "child_cpu_hard_seconds": 460,
+     "child_wall_seconds": 480,
+@@ -206,16 +235,19 @@
+     "file_kernel_cap_bytes": 33554432,
+     "core_dump_bytes": 0,
+     "open_files": 128,
+-    "science_output_total_cap_bytes": 25165824,
+-    "metadata_cap_excluding_stdout_stderr_bytes": 1572864,
+-    "main_result_cap_bytes": 1048576,
+-    "gate_trace_cap_bytes": 524288,
+-    "route_events_cap_bytes": 524288,
++    "owned_output_total_cap_bytes": 50331648,
++    "metadata_cap_excluding_stdout_stderr_bytes": 12582912,
++    "main_result_cap_bytes": 2097152,
++    "construction_record_cap_bytes": 4194304,
++    "partial_construction_record_cap_bytes": 4194304,
++    "gate_trace_cap_bytes": 1048576,
++    "route_events_cap_bytes": 1048576,
++    "forward_events_cap_bytes": 1048576,
+     "outer_receipt_cap_bytes": 131072,
+     "native_stdout_cap_bytes": 262144,
+     "native_stderr_cap_bytes": 1048576,
+-    "source_cap_bytes": 262144,
+-    "source_cap_applies_to_future_normal_transport_entry": true
++    "source_file_cap_bytes": 1048576,
++    "future_transport_is_separate_review": true
+   },
+   "provenance": {
+     "original_native_source_tree": "a1d1594c72722d6c814f6f1b5180edac5e391420",
+@@ -274,41 +306,69 @@
+     },
+     "base_shared_gate_composition_theory_blob": "91e3b903661bf14d0839205dddefb1e09f73f491",
+     "base_shared_gate_composition_theory_sha256": "a1cdf54b7407b4a6beaa57da668c0524439ca0e23e09aa49b7ce4804f6f20199",
+-    "historical_shared_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4"
++    "historical_shared_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4",
++    "new_experiment_reason": "V5 completed all 88 forwards but failed 3 unit margins and historical byte comparisons; unchanged negative remains independent evidence",
++    "v5_saved_result": {
++      "bytes": 474359,
++      "sha256": "1848f9c93a0e04a302d772991750af155ea000dea6ac952dcc92526753284cfa"
++    },
++    "v5_outer_receipt": {
++      "bytes": 27571,
++      "sha256": "c534b9ddf04eae9d5de89a84e4c35524e41e708064e038cfc3f44005f7f1fa7f"
++    },
++    "rne": {
++      "blob": "940bc7f43ee62dfcc7a086901a7418ee19078590",
++      "bytes": 2541,
++      "source_path": "joint_schur_actual_v1/stored_f32_bridge_v1/reference/exact_binary32_rne.py",
++      "unchanged": true,
++      "execution_of_this_new_constructor": false
++    }
+   },
+   "setup_cost_scope": {
+     "input_file_bytes_per_complete_sweep": 59662304,
+     "full_input_sweeps_in_child": 2,
++    "input_files_per_complete_sweep": 12,
+     "prior_npz_files": 6,
+     "prior_npy_arrays": 18,
+     "prior_rows": 152,
+     "reference_logits_elements": 7646208,
+     "reference_hidden_elements": 19456,
+-    "expected_full_state_observations": 6,
+-    "output_capture_rows_max": 88,
+-    "output_raw_payload_bytes_max": 17752768,
+-    "output_npz_total_bytes_max": 17754984,
++    "expected_full_state_observations": 7,
++    "output_capture_rows_max": 176,
++    "output_raw_payload_bytes_max": 35505536,
++    "output_npz_total_bytes_expected_complete": 35509968,
++    "output_npz_total_conservative_cap_bytes": 35511120,
+     "gate_word_quantizations_max": 11264,
+     "gate_distance_coordinates_max": 135168,
+-    "three_row_copy_calls_max": 88,
++    "gate_queries_max": 88,
++    "parent_anchor_calls_without_router": 12,
++    "parent_reference_hooks_max": 76,
++    "field_hooks_max": 88,
++    "three_row_copy_calls_max": 164,
+     "logical_patch_bytes_per_copy": 1536,
+     "approximate_full_KL_pairs": 64,
+     "approximate_exp_arguments": 6438912,
+-    "kernel_hardware_operation_counts": null,
+-    "provider_cost": null,
+-    "input_files_per_complete_sweep": 12,
++    "metric_full_logit_comparisons_max": 176,
++    "metric_hidden_comparisons_max": 176,
++    "exact_metric_coordinate_difference_cap": 8876032,
++    "constructor_input_words_decoded": 605568,
++    "constructor_explicit_fraction_operations_complete": 17144,
++    "constructor_explicit_fraction_operation_cap": 50000,
++    "constructor_canonical_fraction_bit_cap": 4096,
++    "constructor_RNE_calls": 1536,
++    "RNE_helper_input_bit_cap": 32768,
++    "constructor_parent_words_copied": 3072,
+     "factor_anchor_quantizations": 1536,
+     "factor_prototype_byte_comparisons": 12,
+     "patch_words_finite_checked": 4608,
+-    "factor_payload_bytes": 6528,
+-    "absolute_patch_bundle_bytes": 18432,
+     "selected_head_expected_hashes_max": 4,
+     "selected_head_expected_hash_bytes_max": 103022592,
+     "parent_full_head_reference_copy_bytes": 25755648,
+     "parent_raw_for_expected_hash_bytes": 25755648,
+-    "patch_numpy_tensor_views_share_storage": true,
+-    "historical_npz_decodes_are_read_only": true,
+-    "factor_and_patch_asset_bytes": 24960
++    "all_setup_and_construction_inside_wait4_child": true,
++    "fraction_gcd_and_native_instruction_counts": null,
++    "kernel_hardware_operation_counts": null,
++    "provider_cost": null
+   },
+   "status": "prepared_source_only_not_dispatched",
+   "historical_shared_patch": {
+@@ -354,5 +414,27 @@
+     "radii_changed_by_this_program": false,
+     "setup_prototypes_bound_bitwise_to_teacher_hidden": true,
+     "weight_factor_decoder_executed": false
++  },
++  "construction": {
++    "target_only": true,
++    "unit_roundoff": "1/16777216",
++    "storage_absolute_rounding_term": "1/1427247692705959881058285969449495136382746624",
++    "storage_term_definition": "2^-150",
++    "native_absolute_node_term_definition": "2^-126",
++    "maximum_rounding_path_depth": 128,
++    "maximum_error_nodes_per_dot": 255,
++    "closed_form": "d=max(0,(M+1+1/64-a+alpha*A+(1+gamma)*2^-150*H+beta)/(1-alpha)); target w*=P_t+d*h/||h||^2",
++    "gamma": "128*u/(1-128*u)",
++    "alpha": "u+gamma*(1+u)",
++    "beta": "255*2^-126/(1-128*u)",
++    "assembly": "exact Fraction then unchanged scalar RNE reference; pack resulting u32 words without F64 intermediary",
++    "finite_current_anchor_required": true,
++    "anchor_absolute_domain_bound": 256,
++    "nonzero_anchor_required": true,
++    "no_nonzero_subnormal_anchor_or_stored_target_weights": true,
++    "no_first_overflow": "stored_absolute_products + conditional_native_error_bound < 2^127",
++    "native_arithmetic_contract_verified": false,
++    "native_acceptance_is_actual_measured_margin_not_conditional_certificate": true,
++    "all_12_exact_updates_and_1536_RNE_records_retained": true
+   }
+ }

@@ -1,0 +1,67 @@
+{
+  "schema": "pft.cell.matched-robust-rankone176.request-template.v1",
+  "status": "prepared_not_admitted_not_dispatched",
+  "new_request_namespace": "pft971240-rankone-matched176-robust-v1",
+  "provider": null,
+  "requires_new_64MiB_artifact_contract": true,
+  "reuses_old_request": false,
+  "python_version": "3.13.18",
+  "argv": [
+    "<fixed_exact_python>",
+    "-I",
+    "-B",
+    "<absolute_source>/matched_native_outer.py",
+    "--inputs",
+    "<absolute_new_input_manifest>",
+    "--inputs-sha256",
+    "<root_staged_manifest_sha256>",
+    "--freeze-sha256",
+    "30ce92db90b202415855f09d7a880a752b9e7ca6cd7af8998cccb986a88a6047",
+    "--out",
+    "<absolute_create_only_output>"
+  ],
+  "input_manifest": {
+    "schema": "pft.cell.matched-robust-rankone176.input-paths.v1",
+    "paths": {
+      "model": "<absolute_pinned_model_path>",
+      "gate_body": "<absolute_pinned_gate_body_path>",
+      "native88_results": "<absolute_pinned_native88_results_path>",
+      "retention64_results": "<absolute_pinned_retention64_results_path>",
+      "retention64_inputs": "<absolute_pinned_retention64_inputs_path>",
+      "teacher_gold": "<absolute_pinned_teacher_gold_path>",
+      "free_gold": "<absolute_pinned_free_gold_path>",
+      "parent_a": "<absolute_pinned_parent_a_path>",
+      "parent_b": "<absolute_pinned_parent_b_path>",
+      "candidate_a": "<absolute_pinned_candidate_a_path>",
+      "candidate_b": "<absolute_pinned_candidate_b_path>",
+      "patch_bundle": "<absolute_pinned_patch_bundle_path>"
+    }
+  },
+  "limits": {
+    "outer_wall_seconds": 550,
+    "child_wall_seconds": 480,
+    "whole_execution_window_seconds": 600,
+    "child_cpu_soft_hard": [
+      450,
+      460
+    ],
+    "parent_cpu_soft_hard": [
+      500,
+      510
+    ],
+    "address_space_bytes": 8589934592,
+    "affinity_cpus": 1,
+    "nice": 15,
+    "owned_output_cap_bytes": 50331648,
+    "artifact_contract_bytes": 67108864
+  },
+  "admission_requirements": [
+    "Root full source and exact construction review",
+    "independent static peer as assigned by Root",
+    "all 12 assets bytes/SHA and exact software/class pins checked before model loading",
+    "new provider/transport reviewed; no original art32 alias",
+    "create-only output and complete raw/negative retention",
+    "no automatic retry; unknown only reconciled at original identity"
+  ],
+  "scientific_executions_so_far": 0
+}

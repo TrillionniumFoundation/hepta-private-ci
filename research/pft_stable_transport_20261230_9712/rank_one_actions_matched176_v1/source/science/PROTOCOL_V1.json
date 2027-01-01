@@ -1,0 +1,440 @@
+{
+  "schema": "pft.cell.matched-robust-rankone176.protocol.v1",
+  "stage_caps": {
+    "kl_teacher": 12,
+    "kl_protect": 32,
+    "kl_new32": 32,
+    "kl_free": 12,
+    "parent_kl_teacher": 12,
+    "parent_kl_protect": 32,
+    "parent_kl_new32": 32,
+    "parent_kl_free": 12
+  },
+  "inputs": {
+    "model": {
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    },
+    "gate_body": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+    },
+    "native88_results": {
+      "bytes": 268425,
+      "sha256": "9668fdf1a07032ece2fe8d4d52d5f1cd00b34eee46ea93cd9a2a059a5a11a0f0"
+    },
+    "retention64_results": {
+      "bytes": 527506,
+      "sha256": "e9ece9e78939b55905f54350ec56ca53e97af23360a8889ff7d4cdce75fe482e"
+    },
+    "retention64_inputs": {
+      "bytes": 30297,
+      "sha256": "2fe85e7a41554886a67d787af269d6551b64bc4f0acf5261a9a39f882784fbe1"
+    },
+    "teacher_gold": {
+      "bytes": 2421386,
+      "sha256": "0be528f1711ed181b666602b31adef0a026df6e69adac1f16e39d9f038fe9224"
+    },
+    "free_gold": {
+      "bytes": 2421386,
+      "sha256": "20343babc42eab1bc04a0509cf0e0b86f0df234fea11f3410267441a90695fe7"
+    },
+    "parent_a": {
+      "bytes": 6456106,
+      "sha256": "8d2b69100fec9af5eebe93c7fe3cc5f99587b0e43b20d92f44814e38676e38a4"
+    },
+    "parent_b": {
+      "bytes": 6456106,
+      "sha256": "95991e48d2750c6771c2e2add7434d273de51a348d198ec103bf7e96438909e9"
+    },
+    "candidate_a": {
+      "bytes": 6456106,
+      "sha256": "59514ef74cd5f0c20fa179235cb2142a1ad50f086f5730f80c1145508f631519"
+    },
+    "candidate_b": {
+      "bytes": 6456106,
+      "sha256": "1a1ecb881b4b7a40b9169e99987a15a07712917a42392d694b737191903c625d"
+    },
+    "patch_bundle": {
+      "bytes": 18432,
+      "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+    }
+  },
+  "policy": {
+    "maximum_forwards": 176,
+    "maximum_positions": 2272,
+    "complete_positions_by_stage": {
+      "parent_kl_teacher": 120,
+      "kl_teacher": 120,
+      "parent_kl_protect": 438,
+      "kl_protect": 438,
+      "parent_kl_new32": 458,
+      "kl_new32": 458,
+      "parent_kl_free": 120,
+      "kl_free": 120
+    },
+    "minimum_completed_forwards_with_early_eos": 160,
+    "new64_role": "same exposed development protection; unchanged 64 original token sequences; not a new held-out test",
+    "maximum_greedy_steps_per_sequence": 3,
+    "eos_id": 0,
+    "edited_row_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "target_margin": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "retention_max_abs_logit_change": {
+      "numerator": 1,
+      "denominator": 5000
+    },
+    "construction_reserve_parameter": {
+      "numerator": 1,
+      "denominator": 64
+    },
+    "reserve_is_not_an_unconditional_native_error_bound": true,
+    "sequence": [
+      "12 parent teacher anchors, complete raw capture and unchanged full state",
+      "one exact target-only construction of twelve absolute patches, complete raw bytes and coefficients frozen",
+      "12 candidate teacher calls paired to first twelve parents",
+      "64 parent-then-candidate pairs on unchanged exposed prefixes",
+      "at most 12 parent-then-candidate recursive actual-argmax pairs"
+    ],
+    "construction_uses_protection_inputs_or_outputs": false,
+    "all_candidates_frozen_before_first_candidate_forward": true,
+    "route_only_from_actual_current_hidden": true,
+    "reference_outputs_not_visible_to_router": true,
+    "explicit_parent_role_selects_W0_without_field_query": true,
+    "full_original_head_shape": [
+      50304,
+      128
+    ],
+    "replace_head_forward": false,
+    "full_head_weight_copy_on_restore": true,
+    "exclusive_serial_model": true,
+    "candidate_weight_construction_calls": 1,
+    "candidate_weight_RNE_calls": 1536,
+    "copied_parent_words": 3072,
+    "source_field_architecture_change": true,
+    "same_single_global_linear_head_claim": false,
+    "new_parent_forward_calls_max": 88,
+    "new_candidate_forward_calls_max": 88,
+    "new_tokenizer_calls": 0,
+    "downloads_in_scientific_driver": 0,
+    "installations": 0,
+    "HIA_execution_required": false,
+    "automatic_retry": false,
+    "early_eos_stops_without_padding": true,
+    "normal_negative_is_complete_execution": true,
+    "historical_and_matched_gates_reported_independently": true,
+    "matched_pass_with_history_failure_status": "completed_matched_pass_historical_drift",
+    "combined_gate_requires_historical_gate": true,
+    "routing_scope": "last-token hidden selects one full head state for this entire model call; assessment is last-token logits",
+    "matched_target_contract": "same raw hidden and all 50303 non-target logits bitwise equal to current parent; actual all-vocabulary margin >= 1",
+    "matched_protection_contract": "all 50304 differences always calculated; current parent raw equality, original 1/5000 and argmax predicates separately retained",
+    "historical_contract": "unchanged historical hidden/50301 unedited-logit identity; historical protection also requires complete parent logits; adverse results are not discarded",
+    "recursive_history_absence": "a diverged actual prefix lacking an old capture is explicitly unavailable and fails the historical gate",
+    "parameter_states": 13,
+    "protection_must_select_parent": true,
+    "teacher_must_select_corresponding_cell": true,
+    "history_assets_not_used_as_current_anchor": true,
+    "fixed_geometry_unchanged": true,
+    "old_patch_bundle_role": "immutable historical identity only; never installed by this experiment"
+  },
+  "gate": {
+    "body_layout": {
+      "asset": "gate_body",
+      "bytes": 6528,
+      "record_count": 12,
+      "record_stride_bytes": 544,
+      "record_fields": [
+        {
+          "name": "prototype_hidden_f32_le",
+          "relative_offset": 0,
+          "bytes": 512,
+          "shape": [
+            128
+          ],
+          "use": "exact-byte teacher-hidden binding, then fixed Q16 center setup"
+        },
+        {
+          "name": "historical_factor_coefficients_f64_le",
+          "relative_offset": 512,
+          "bytes": 24,
+          "shape": [
+            3
+          ],
+          "use": "retained opaque bytes; no coefficient decoding or weight reconstruction"
+        },
+        {
+          "name": "radius_squared_u64_le",
+          "relative_offset": 536,
+          "bytes": 8,
+          "shape": [
+            1
+          ],
+          "use": "load exact published radius"
+        }
+      ],
+      "patch_asset": {
+        "name": "new_same_process_construction",
+        "bytes": 18432,
+        "shape": [
+          12,
+          3,
+          128
+        ],
+        "dtype": "f32_le",
+        "cell_stride_bytes": 1536,
+        "edited_row_ids": [
+          0,
+          2502,
+          4797
+        ],
+        "identity_known_before_first_candidate_forward": true,
+        "historical_asset": "patch_bundle",
+        "historical_asset_not_installed": true
+      }
+    },
+    "scale": 65536,
+    "absolute_domain_bound": 256,
+    "rounding": "exact integer ties-to-even from F32 raw word",
+    "out_of_domain": "parent route",
+    "all_12_distances_for_valid_hidden": true,
+    "frozen_radius_squared": "floor(min(original protected-anchor squared distance, nearest other teacher squared distance)/16); the published 12 constants are loaded unchanged",
+    "radius_source_blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
+    "overlap_policy": "zero hits selects W0; one hit selects indexed newly frozen target-only patch; more than one hit rejects",
+    "route_codes": {
+      "parent": 0,
+      "cell_index_plus_one": [
+        1,
+        12
+      ]
+    },
+    "no_refit_from_new64": true,
+    "no_radius_change_in_this_program": true
+  },
+  "resources": {
+    "execution_provider": "not selected or dispatched by this prepared source",
+    "required_new_artifact_contract_bytes": 67108864,
+    "old_32MiB_profile_reused": false,
+    "total_execution_wall_seconds": 600,
+    "work_file_cap_bytes": 1073741824,
+    "child_cpu_soft_seconds": 450,
+    "child_cpu_hard_seconds": 460,
+    "child_wall_seconds": 480,
+    "parent_cpu_soft_seconds": 500,
+    "parent_cpu_hard_seconds": 510,
+    "parent_alarm_seconds": 550,
+    "cleanup_wall_seconds": 5,
+    "address_space_bytes": 8589934592,
+    "cores": 1,
+    "nice_at_least": 15,
+    "file_kernel_cap_bytes": 33554432,
+    "core_dump_bytes": 0,
+    "open_files": 128,
+    "owned_output_total_cap_bytes": 50331648,
+    "metadata_cap_excluding_stdout_stderr_bytes": 12582912,
+    "main_result_cap_bytes": 2097152,
+    "construction_record_cap_bytes": 4194304,
+    "partial_construction_record_cap_bytes": 4194304,
+    "gate_trace_cap_bytes": 1048576,
+    "route_events_cap_bytes": 1048576,
+    "forward_events_cap_bytes": 1048576,
+    "outer_receipt_cap_bytes": 131072,
+    "native_stdout_cap_bytes": 262144,
+    "native_stderr_cap_bytes": 1048576,
+    "source_file_cap_bytes": 1048576,
+    "future_transport_is_separate_review": true
+  },
+  "provenance": {
+    "original_native_source_tree": "a1d1594c72722d6c814f6f1b5180edac5e391420",
+    "retention64_source_tree": "fdfddffe27e3e3ef5edd2952b34371b7eec95172",
+    "retention64_raw_delivery_tree": "d159d0e1bb15576168e7403c8eb7f6a410fa1c5d",
+    "parent_head": {
+      "bytes": 25755648,
+      "dtype": "float32",
+      "sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "complete_original_model_state_fields": 76,
+    "historical_root_router_blob": "e5c24e968607a4f09aee1502a07f0d1b390c7f57",
+    "historical_root_router_sha256": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c",
+    "historical_shared_candidate_head": {
+      "bytes": 25755648,
+      "dtype": "float32",
+      "sha256": "a657043b49ef2b2b8e0bd0f39c97735c1a073c98f9e660107e4b589cd68921dc",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "original_gate_native_science_zip": {
+      "bytes": 154899,
+      "sha256": "adb5c3c5dfe73cc26f9e91e0d30fc4f7e78299b49b07e9d206011b84b34b2189",
+      "blob": "8489e1f6e22f37da8ae372cb4f1206fa6fba7bff"
+    },
+    "disjoint_rank_one_publication_commit": "82d420463848a317f4f77ad3a47df0bcb603ad75",
+    "disjoint_geometry": {
+      "blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
+      "bytes": 4719,
+      "sha256": "382ab11c0fe20c69d2a196aa0999b68f765dbba9aa4d01f95068e70fb5a8acd3"
+    },
+    "absolute_patch_blob": "0f5beb0a5514831647c3f11f1e641c538374d02c",
+    "factor_payload_blob": "3b4c6e313755c533244d5a57871878f2e600de91",
+    "factor_decoder_prior_actual": {
+      "blob": "66591f6d847e8551d0180b83282a58201d2c73e0",
+      "bytes": 98633,
+      "sha256": "67c29ecb046640df180de6e2408394a184b14a4b2c3205596bfff683520560d1",
+      "reexecuted": false
+    },
+    "historical_gate_body_blob": "d205be4fdcd709cab72575a4d5f5900e5194288a",
+    "disjoint_rank_one_theory": {
+      "blob": "e8913a7971749ded6fc71b31825270236d1434cb",
+      "bytes": 9839,
+      "sha256": "2098b61e2f57024dcc2ed9ba1e925fd83c497ebda43e4ddd4b0720ef89b12b0d"
+    },
+    "factor_input": {
+      "blob": "89205297eee2d2ab104c423dfb5b7df7fbf8a601",
+      "bytes": 11398,
+      "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
+    },
+    "base_shared_gate_composition_theory_blob": "91e3b903661bf14d0839205dddefb1e09f73f491",
+    "base_shared_gate_composition_theory_sha256": "a1cdf54b7407b4a6beaa57da668c0524439ca0e23e09aa49b7ce4804f6f20199",
+    "historical_shared_gate_pre_new64_commit": "6b3a5c9a147a8da05e23883e0dad0291989ae8a4",
+    "new_experiment_reason": "V5 completed all 88 forwards but failed 3 unit margins and historical byte comparisons; unchanged negative remains independent evidence",
+    "v5_saved_result": {
+      "bytes": 474359,
+      "sha256": "1848f9c93a0e04a302d772991750af155ea000dea6ac952dcc92526753284cfa"
+    },
+    "v5_outer_receipt": {
+      "bytes": 27571,
+      "sha256": "c534b9ddf04eae9d5de89a84e4c35524e41e708064e038cfc3f44005f7f1fa7f"
+    },
+    "rne": {
+      "blob": "940bc7f43ee62dfcc7a086901a7418ee19078590",
+      "bytes": 2541,
+      "source_path": "joint_schur_actual_v1/stored_f32_bridge_v1/reference/exact_binary32_rne.py",
+      "unchanged": true,
+      "execution_of_this_new_constructor": false
+    }
+  },
+  "setup_cost_scope": {
+    "input_file_bytes_per_complete_sweep": 59662304,
+    "full_input_sweeps_in_child": 2,
+    "input_files_per_complete_sweep": 12,
+    "prior_npz_files": 6,
+    "prior_npy_arrays": 18,
+    "prior_rows": 152,
+    "reference_logits_elements": 7646208,
+    "reference_hidden_elements": 19456,
+    "expected_full_state_observations": 7,
+    "output_capture_rows_max": 176,
+    "output_raw_payload_bytes_max": 35505536,
+    "output_npz_total_bytes_expected_complete": 35509968,
+    "output_npz_total_conservative_cap_bytes": 35511120,
+    "gate_word_quantizations_max": 11264,
+    "gate_distance_coordinates_max": 135168,
+    "gate_queries_max": 88,
+    "parent_anchor_calls_without_router": 12,
+    "parent_reference_hooks_max": 76,
+    "field_hooks_max": 88,
+    "three_row_copy_calls_max": 164,
+    "logical_patch_bytes_per_copy": 1536,
+    "approximate_full_KL_pairs": 64,
+    "approximate_exp_arguments": 6438912,
+    "metric_full_logit_comparisons_max": 176,
+    "metric_hidden_comparisons_max": 176,
+    "exact_metric_coordinate_difference_cap": 8876032,
+    "constructor_input_words_decoded": 605568,
+    "constructor_explicit_fraction_operations_complete": 17144,
+    "constructor_explicit_fraction_operation_cap": 50000,
+    "constructor_canonical_fraction_bit_cap": 4096,
+    "constructor_RNE_calls": 1536,
+    "RNE_helper_input_bit_cap": 32768,
+    "constructor_parent_words_copied": 3072,
+    "factor_anchor_quantizations": 1536,
+    "factor_prototype_byte_comparisons": 12,
+    "patch_words_finite_checked": 4608,
+    "selected_head_expected_hashes_max": 4,
+    "selected_head_expected_hash_bytes_max": 103022592,
+    "parent_full_head_reference_copy_bytes": 25755648,
+    "parent_raw_for_expected_hash_bytes": 25755648,
+    "all_setup_and_construction_inside_wait4_child": true,
+    "fraction_gcd_and_native_instruction_counts": null,
+    "kernel_hardware_operation_counts": null,
+    "provider_cost": null
+  },
+  "status": "prepared_source_only_not_dispatched",
+  "historical_shared_patch": {
+    "bytes": 1536,
+    "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+  },
+  "patch_bundle": {
+    "bytes": 18432,
+    "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+  },
+  "parent_rows": {
+    "bytes": 1536,
+    "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
+  },
+  "geometry": {
+    "cells": 12,
+    "dimensions": 128,
+    "scale": 65536,
+    "domain_absolute_maximum": 256,
+    "factor_record_bytes": 544,
+    "per_record_hidden_bytes": 512,
+    "per_record_unused_f64_coefficient_bytes": 24,
+    "radius_offset": 536,
+    "radius_bytes": 8,
+    "radii_squared": [
+      "748308861141",
+      "886419935919",
+      "325714761185",
+      "828238748242",
+      "546405637321",
+      "530532589187",
+      "754577015430",
+      "886419935919",
+      "530532589187",
+      "748308861141",
+      "546405637321",
+      "325714761185"
+    ],
+    "route_zero_is_parent": true,
+    "route_one_to_twelve_means_cell_index_plus_one": true,
+    "complete_query_distance_scan": true,
+    "more_than_one_hit_is_error": true,
+    "radii_changed_by_this_program": false,
+    "setup_prototypes_bound_bitwise_to_teacher_hidden": true,
+    "weight_factor_decoder_executed": false
+  },
+  "construction": {
+    "target_only": true,
+    "unit_roundoff": "1/16777216",
+    "storage_absolute_rounding_term": "1/1427247692705959881058285969449495136382746624",
+    "storage_term_definition": "2^-150",
+    "native_absolute_node_term_definition": "2^-126",
+    "maximum_rounding_path_depth": 128,
+    "maximum_error_nodes_per_dot": 255,
+    "closed_form": "d=max(0,(M+1+1/64-a+alpha*A+(1+gamma)*2^-150*H+beta)/(1-alpha)); target w*=P_t+d*h/||h||^2",
+    "gamma": "128*u/(1-128*u)",
+    "alpha": "u+gamma*(1+u)",
+    "beta": "255*2^-126/(1-128*u)",
+    "assembly": "exact Fraction then unchanged scalar RNE reference; pack resulting u32 words without F64 intermediary",
+    "finite_current_anchor_required": true,
+    "anchor_absolute_domain_bound": 256,
+    "nonzero_anchor_required": true,
+    "no_nonzero_subnormal_anchor_or_stored_target_weights": true,
+    "no_first_overflow": "stored_absolute_products + conditional_native_error_bound < 2^127",
+    "native_arithmetic_contract_verified": false,
+    "native_acceptance_is_actual_measured_margin_not_conditional_certificate": true,
+    "all_12_exact_updates_and_1536_RNE_records_retained": true
+  }
+}

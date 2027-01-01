@@ -1,0 +1,175 @@
+--- V5/source/actions_once.py
++++ matched176/source/actions_once.py
+@@ -1,4 +1,4 @@
+-"""One new Actions provider run: exact supply, offline install, unchanged native outer once."""
++"""New matched176 Actions run: unchanged V5 supply; one reviewed matched science outer."""
+ import argparse
+ import hashlib
+ import io
+@@ -21,20 +21,22 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+-NAMESPACE = "pft971240-rankone-actions-native88-v5"
++NAMESPACE = "pft971240-rankone-actions-matched176-v1"
+ LOCK_SHA = "49a7279c9cfd8158008eee9587c2f02f15302126257685ed25cc2e269fb19059"
+ LOCK_BYTES = 69357
+-SCIENCE_FREEZE_SHA = "3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46"
++SCIENCE_FREEZE_SHA = "30ce92db90b202415855f09d7a880a752b9e7ca6cd7af8998cccb986a88a6047"
+ LOG_CAP = 4 << 20
+ LOG_TOTAL = 4 << 20
+-SCIENCE_ARCHIVE_CAP = 26 << 20
+-PUBLIC_TOTAL = 32 << 20
++SCIENCE_ARCHIVE_CAP = 52 << 20
++PUBLIC_TOTAL = 64 << 20
+ RECEIPT_CAP = 512 << 10
+ TASK_DISK_CAP = 4 << 30
+ PIP_BOOT = ("import runpy,sys;w=sys.argv.pop(1);sys.path.insert(0,w);"
+             "runpy.run_module('pip',run_name='__main__')")
+-RESULT = {"schema": "pft.rankone.actions-native88.owner.v5", "completed": False,
+-          "scientific_completed": False, "scientific_gates_passed": False, "errors": [],
++RESULT = {"schema": "pft.rankone.actions-matched176.owner.v1", "completed": False,
++          "scientific_completed": False, "scientific_gates_passed": False,
++          "matched_scientific_gates_passed": False, "historical_gates_passed": False,
++          "combined_gates_passed": False, "errors": [],
+           "phases": [], "io": {}, "automatic_retry": False, "provider": "github_actions",
+           "normal_hepta_compute_request": False, "old_cloud_request_replayed": False,
+           "environment_package_model_imports_by_owner": 0, "source_unchanged": False,
+@@ -399,7 +401,7 @@
+                     st = e.stat(follow_symlinks=False)
+                     need(stat.S_ISREG(st.st_mode) and st.st_size <= 32 << 20, "NATIVE_FILE")
+                     total += st.st_size
+-                    need(total <= (24 << 20) + 131072, "NATIVE_TOTAL")
++                    need(total <= (48 << 20) + 131072, "NATIVE_TOTAL")
+                     items.append(("native/" + name, Path(e.path), st.st_size))
+     return sorted(items)
+ 
+@@ -496,7 +498,7 @@
+     SCIENTIFIC_DEADLINE = end
+     RESULT["scientific_envelope"] = {"wall_cap_seconds": 600, "started_monotonic": begun,
+         "environment_provisioning_included": False, "preparation_cap_seconds": 30,
+-        "original_outer_alarm_seconds": 550, "outer_observation_cap_seconds": 550,
++        "scientific_outer_alarm_seconds": 550, "outer_observation_cap_seconds": 550,
+         "cleanup_cap_seconds": 5, "archive_cap_seconds": 10}
+     native = OUT / "native"
+     science_error = None
+@@ -507,30 +509,36 @@
+         for asset in lock["assets"]:
+             read(ROOT / "assets" / asset["name"], asset["bytes"],
+                  {"bytes": asset["bytes"], "sha256": asset["sha256"]}, False, prep_deadline)
+-        manifest = {"schema": "pft.cell.disjoint-rank-one-native88.input-paths.v1",
++        manifest = {"schema": "pft.cell.matched-robust-rankone176.input-paths.v1",
+                     "paths": {a["name"]: str(ROOT / "assets" / a["name"]) for a in lock["assets"]}}
+         mp = write_new(ART / "INPUT_PATHS.json", encoded(manifest), 65536)
+         RESULT["scientific_input_manifest"] = mp
+         tick(prep_deadline)
+         record = phase("science", [str(venv_python), "-I", "-B",
+-            str(SOURCE / "science/gated_native_outer.py"), "--inputs", str(ART / "INPUT_PATHS.json"),
++            str(SOURCE / "science/matched_native_outer.py"), "--inputs", str(ART / "INPUT_PATHS.json"),
+             "--inputs-sha256", mp["sha256"], "--freeze-sha256", SCIENCE_FREEZE_SHA,
+             "--out", str(native)], base_env, min(time.monotonic() + 550, end - 20),
+             (500, 510), 8 << 30, 32 << 20, 131072, 1048576)
+         raw, pin = read(ART / "logs/science.stdout", 131072, record["stdout"], deadline=end - 10)
+         file_raw, _ = read(native / "OUTER_RECEIPT.json", 131072, pin, deadline=end - 10)
+-        need(raw == file_raw, "ORIGINAL_OUTER_STDOUT_FILE")
++        need(raw == file_raw, "MATCHED_OUTER_STDOUT_FILE")
+         outer = parse(raw)
+         need(outer["completed"] is True and outer["scientific_completed"] is True and
+              outer["status"] == "accepted_scientific_terminal" and
+              outer["complete_child_cost_available"] is True and
+              outer["inventory_complete"] is True and not outer["terminal_unknown"] and
+-             not outer["errors"] and not outer["cleanup_errors"], "ORIGINAL_OUTER_COMPLETION")
+-        RESULT["original_outer_receipt_identity"] = pin
++             not outer["errors"] and not outer["cleanup_errors"], "MATCHED_OUTER_COMPLETION")
++        RESULT["scientific_outer_receipt_identity"] = pin
+         RESULT["scientific_completed"] = True
+-        RESULT["scientific_gates_passed"] = outer["scientific_gates_passed"]
+-        RESULT["scientific_outcome"] = ("completed_passed" if outer["scientific_gates_passed"]
+-                                         else "completed_with_failed_scientific_gates")
++        RESULT["matched_scientific_gates_passed"] = outer["matched_scientific_gates_passed"]
++        RESULT["historical_gates_passed"] = outer["historical_gates_passed"]
++        RESULT["combined_gates_passed"] = outer["combined_gates_passed"]
++        RESULT["scientific_gates_passed"] = outer["combined_gates_passed"]
++        RESULT["scientific_gates_passed_alias_scope"] = "combined matched and preserved historical gates"
++        RESULT["scientific_outcome"] = outer["child_reported"]["status"]
++        need(RESULT["scientific_outcome"] in ("completed_all_gates_passed",
++             "completed_matched_pass_historical_drift", "completed_with_failed_matched_gates"),
++             "MATCHED_OUTCOME_SCHEMA")
+     except BaseException as error:
+         science_error = error
+         failure("scientific_envelope", error)
+@@ -628,20 +636,24 @@
+         ar, ap = read(Path(args.admission), 65536)
+         need(ap["sha256"] == args.admission_sha256, "ADMISSION_PIN")
+         admission = parse(ar)
+-        need(admission["schema"] == "pft.rankone.actions-native88.admission.v5" and
++        need(admission["schema"] == "pft.rankone.actions-matched176.admission.v1" and
+              admission["root_admitted"] is True and admission["namespace"] == NAMESPACE and
+              admission["repository"] == REPOSITORY and admission["ref"] == REF and
+-             admission["source_freeze_sha256"] == args.freeze_sha256, "ROOT_ADMISSION")
++             admission["source_freeze_sha256"] == args.freeze_sha256 and
++             admission["science_source_files"] == 20 and admission["model_forward_cap"] == 176 and
++             admission["positive_positions"] == 2272 and
++             admission["science_freeze_sha256"] == SCIENCE_FREEZE_SHA and
++             admission["artifact_cap_bytes"] == PUBLIC_TOTAL, "ROOT_ADMISSION")
+         event_raw, ep = read(Path(os.environ["GITHUB_EVENT_PATH"]), 1 << 20)
+         event = parse(event_raw)
+         need(event["before"] == admission["expected_before"] and event["after"] == head and
+              event["ref"] == REF and event["deleted"] is False, "FRESH_PUSH_BINDING")
+         RESULT.update(admission_identity=ap, push_event_identity=ep)
+-        fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V5.json", 65536)
++        fr, fp = read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536)
+         need(fp["sha256"] == args.freeze_sha256, "ACTIONS_FREEZE_PIN")
+         freeze = parse(fr)
+-        need(freeze["schema"] == "pft.rankone.actions-native88.source-freeze.v5" and
+-             len(freeze["files"]) == 24, "ACTIONS_FREEZE_SCHEMA")
++        need(freeze["schema"] == "pft.rankone.actions-matched176.source-freeze.v1" and
++             len(freeze["files"]) == 28, "ACTIONS_FREEZE_SCHEMA")
+         source_before = source_check(freeze, time.monotonic() + 30)
+         RESULT["source_before"] = source_before
+         raw, _ = read(SOURCE / "ENVIRONMENT_SUPPLY_LOCK_V1.json", 262144,
+@@ -658,11 +670,11 @@
+             "old_colab_binary_same_claim": False}
+         _, RESULT["base_executable_before"] = read(base, 64 << 20, keep=False)
+         env = environment(base, prefix)
+-        intent = {"schema": "pft.rankone.actions-native88.intent.v1", "provider": "github_actions",
++        intent = {"schema": "pft.rankone.actions-matched176.intent.v1", "provider": "github_actions",
+             "actions_context": RESULT["actions_context"], "admission_identity": ap,
+             "source_freeze": fp, "source_before": source_before, "automatic_retry": False,
+             "supply_count": 52, "supply_bytes": 335617260, "max_direct_processes": 7,
+-            "max_original_scientific_children": 1, "scientific_total_seconds": 600,
++            "max_scientific_children_below_outer": 1, "scientific_total_seconds": 600,
+             "setup_and_provisioning_separate": True, "created_before_first_owned_child": True}
+         RESULT["intent_identity"] = write_new(ART / "INTENT.json", encoded(intent), 65536)
+         argv = [str(base), "-I", "-B", "-S", str(SOURCE / "env_supply_worker.py"),
+@@ -725,7 +737,7 @@
+                     final_deadline = min(time.monotonic() + 30, SCIENTIFIC_DEADLINE - 2) if SCIENTIFIC_DEADLINE else time.monotonic() + 30
+                     RESULT["source_after"] = source_check(freeze, final_deadline)
+                     need(RESULT["source_after"] == source_before, "FINAL_SOURCE_CHANGED")
+-                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V5.json", 65536, fp, False, final_deadline)
++                    read(SOURCE / "SOURCE_FREEZE_ACTIONS_V1.json", 65536, fp, False, final_deadline)
+                     read(Path(args.admission), 65536, ap, False, final_deadline)
+                     read(base, 64 << 20, RESULT["base_executable_before"], False, final_deadline)
+                     RESULT["source_unchanged"] = True
+@@ -748,8 +760,7 @@
+         RESULT["completed"] = (not RESULT["errors"] and RESULT["scientific_completed"] and
+             RESULT["source_unchanged"] and RESULT["inventory_complete"] and not RESULT["terminal_unknown"] and
+             RESULT.get("archive", {}).get("promoted_fsynced") is True)
+-        RESULT["status"] = ("completed_passed" if RESULT["completed"] and RESULT["scientific_gates_passed"]
+-            else "completed_with_failed_scientific_gates" if RESULT["completed"]
++        RESULT["status"] = (RESULT["scientific_outcome"] if RESULT["completed"]
+             else "terminal_unknown" if RESULT["terminal_unknown"] else "failed")
+         usage = resource.getrusage(resource.RUSAGE_SELF)
+         RESULT["owner_cost_before_final_receipt"] = {"wall_seconds": time.monotonic() - START,
+@@ -776,9 +787,9 @@
+                     RESULT["failure_note_persistence_unknown"] = True
+                     raw = encoded(RESULT)
+         need(len(raw) <= RECEIPT_CAP, "FINAL_STDOUT_CAP")
+-        sys.stdout.write("PFT_RANKONE_ACTIONS_RUN_RECEIPT_BEGIN\n")
++        sys.stdout.write("PFT_RANKONE_MATCHED176_ACTIONS_RUN_RECEIPT_BEGIN\n")
+         sys.stdout.write(raw.decode("ascii"))
+-        sys.stdout.write("PFT_RANKONE_ACTIONS_RUN_RECEIPT_END\n")
++        sys.stdout.write("PFT_RANKONE_MATCHED176_ACTIONS_RUN_RECEIPT_END\n")
+         sys.stdout.flush()
+     return 0 if RESULT["completed"] else 1
+ 

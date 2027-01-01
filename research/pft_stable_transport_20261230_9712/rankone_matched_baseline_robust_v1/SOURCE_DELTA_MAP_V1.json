@@ -1,0 +1,89 @@
+{
+  "schema": "pft.cell.matched-robust-rankone176.delta-map.v1",
+  "changes": [
+    {
+      "path": "reuse/config.json",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/data/SOFTWARE_LOCK.json",
+      "scope": "unchanged"
+    },
+    {
+      "path": "wire_process_cleanup_v2.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/science/greedy_io.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/science/greedy_loader_compat.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/science/kl_io.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/science/kl_metrics.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/science/retention64_inputs.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "reuse/science/retention64_metrics.py",
+      "scope": "unchanged"
+    },
+    {
+      "path": "exact_binary32_rne.py",
+      "scope": "unchanged published exact RNE reference; no requalification"
+    },
+    {
+      "path": "matched_native.py",
+      "scope": "explicit kl_native fork: eight stage caps and 176 global calls; full call/capture logic retained"
+    },
+    {
+      "path": "gated_native_inputs.py",
+      "scope": "new schema/176/2272/stage roster; original 12 fixed input lineage retained"
+    },
+    {
+      "path": "frozen_cell_router.py",
+      "scope": "same geometry; dynamic once-frozen new patch identity; explicit parent/candidate arm; 164 total hooks"
+    },
+    {
+      "path": "shared_native_setup.py",
+      "scope": "old driver setup functions extracted unchanged; no model imports or execution at import"
+    },
+    {
+      "path": "robust_rankone.py",
+      "scope": "new exact target-only once construction, conditional bound and complete partial progress"
+    },
+    {
+      "path": "matched_exact_metrics.py",
+      "scope": "new always-full finite F32 integer comparisons and exact KL oscillation bound"
+    },
+    {
+      "path": "matched_native_driver.py",
+      "scope": "new anchor/construction/pairing orchestration; all native counters updated together"
+    },
+    {
+      "path": "matched_native_outer.py",
+      "scope": "old one-child lifecycle/cleanup; new retained metadata checks and output caps"
+    },
+    {
+      "path": "PROTOCOL_V1.json",
+      "scope": "new independent experiment contract; original input pins/geometry/software fixed"
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "scope": "new 19-file SHA roster; old freeze preserved"
+    }
+  ],
+  "old_V5_mutated": false,
+  "nine_V5_files_byte_identical": true,
+  "old_RNE_reference_byte_identical": true,
+  "new_general_runner_or_wrapper_framework": false
+}

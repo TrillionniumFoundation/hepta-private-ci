@@ -1,0 +1,200 @@
+--- V5/source/PROVISION_BINDING_V1.json
++++ matched176/source/PROVISION_BINDING_V1.json
+@@ -1,50 +1,68 @@
+ {
+-  "schema": "pft.rankone.actions-native88.provision-binding.v1",
++  "schema": "pft.rankone.actions-matched176.provision-binding.v1",
+   "status": "SOURCE_ONLY_ROOT_ADMISSION_REQUIRED",
+   "provider": "github_actions",
+   "old_H_requests_restarted": false,
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "branch": "research/pft-joint-transport-20261229-9712",
+   "science": {
+-    "schema": "pft.rankone.exact-software-gate-binding.v1",
++    "schema": "pft.rankone.matched176.exact-software-gate-binding.v1",
+     "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+-    "science_tree": "d5278511c91e0349eec79582ad37341433c20c0d",
++    "science_tree": "19503faf403736809d2a2b9a83fc30f009ea7a73",
+     "files": [
+       {
+         "path": "PROTOCOL_V1.json",
+-        "bytes": 12764,
+-        "sha256": "b5b5970a98f21de1e3b060770e1eab91c385af14ee72291ec7fbda620d0853c1",
+-        "git_blob": "7278114ea782908e7a6dc119c0b42d09fc948aa3"
++        "bytes": 16809,
++        "sha256": "a11d105e7f1efc54c24a6fc90821bbd3df642959e4e27f0f8bbcaf0a4bc8ee4f",
++        "git_blob": "2206e92621543773bf8dc05be021b03644413374"
+       },
+       {
+         "path": "SOURCE_FREEZE_V1.json",
+-        "bytes": 2289,
+-        "sha256": "3c4dbda3640d6d5d56f39fd243a32b5793e6fc197f524feda3df8e09d01aec46",
+-        "git_blob": "c5a5a06f672033b079e231e9b813d166e0d69966"
++        "bytes": 2852,
++        "sha256": "30ce92db90b202415855f09d7a880a752b9e7ca6cd7af8998cccb986a88a6047",
++        "git_blob": "3e0b8ba52c47f0d3b1c6013e0726fe2ef6ee1d0e"
++      },
++      {
++        "path": "exact_binary32_rne.py",
++        "bytes": 2541,
++        "sha256": "59b22bce2744b4e17376f6d386b70095cebb007fe566d32772ce858282b2c456",
++        "git_blob": "940bc7f43ee62dfcc7a086901a7418ee19078590"
+       },
+       {
+         "path": "frozen_cell_router.py",
+-        "bytes": 8822,
+-        "sha256": "064f96bb42698419478051524ca53c70846cc0fc1af164c2942afae852ba08dc",
+-        "git_blob": "7b4b2139595ca1a4906a2f638599667f7a79ea13"
+-      },
+-      {
+-        "path": "gated_native_driver.py",
+-        "bytes": 42427,
+-        "sha256": "8aaa782ce299fee276fe00dcf8d21e6675e67b33ff6cfa23462253d72f500032",
+-        "git_blob": "158c69441f81a33c2ff9f20430a97dc46ce2022e"
++        "bytes": 9564,
++        "sha256": "7094603e1e7f54da095284bcce84e2bc8f2ab077445acc198fc1bdb6162cab7f",
++        "git_blob": "febcdee5e94df627664dc6f04a4690c1b67d2dbc"
+       },
+       {
+         "path": "gated_native_inputs.py",
+-        "bytes": 15645,
+-        "sha256": "e57735dd68144fb7763265df2790485d82b7a6902c11f5d7248a1afd65dbae1d",
+-        "git_blob": "dc78426a5b2b1a69e815f404cef34beb8e683958"
+-      },
+-      {
+-        "path": "gated_native_outer.py",
+-        "bytes": 26205,
+-        "sha256": "897444d090a3e04241a8cf76d4303ce213793edddb738f901511a6e4898c00f9",
+-        "git_blob": "da73a7a59707cb2e63d466107a34679949287145"
++        "bytes": 15784,
++        "sha256": "d2c931410b7fa3eacf42a43ab4f61a64c804c296703749f35aacf78e908027f7",
++        "git_blob": "87d84a89330d8ab334b4d93dd54561c340b295d5"
++      },
++      {
++        "path": "matched_exact_metrics.py",
++        "bytes": 5883,
++        "sha256": "b12286d7ec0d642e4a7152c00a38e9673a3058de334346ebc2f2e8e0093fc29c",
++        "git_blob": "549dcd2ef19713007afbad3a11dcc80955c2d9fa"
++      },
++      {
++        "path": "matched_native.py",
++        "bytes": 9523,
++        "sha256": "e0adcfa6934097796b50410ee1db627786b8a9dd12d2272e8ec62f312b3971ee",
++        "git_blob": "d26e336f5039948548789a04b4cab8f4b7b608ef"
++      },
++      {
++        "path": "matched_native_driver.py",
++        "bytes": 35894,
++        "sha256": "ff8feaa1066ce6f9c93a03a0a69991f68dc0ed4d933bc41ed3dda239236c7500",
++        "git_blob": "2e62f59bc37147abe366f9bb3b1a35acc25355c4"
++      },
++      {
++        "path": "matched_native_outer.py",
++        "bytes": 31580,
++        "sha256": "667e2874ae91df61ffdfd5934f232299b208ba01c7fb2656f17271b80c77029a",
++        "git_blob": "c2ccab2f730f8a1ffd90cbf277f85ea96c934664"
+       },
+       {
+         "path": "reuse/config.json",
+@@ -83,12 +101,6 @@
+         "git_blob": "3b8544b6cc8614960a7fb613164dd4629f6ef46a"
+       },
+       {
+-        "path": "reuse/science/kl_native.py",
+-        "bytes": 9432,
+-        "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86",
+-        "git_blob": "0b1ac3cb49b1fa106e254b599c0d38b514e63e97"
+-      },
+-      {
+         "path": "reuse/science/retention64_inputs.py",
+         "bytes": 8460,
+         "sha256": "9d6e887a9bfa1bf4ed7c5173a0a7bcd0bb929231b1217f80164838c4210a3e51",
+@@ -99,6 +111,18 @@
+         "bytes": 3911,
+         "sha256": "cf0c7be821eb66d1b79cf5a74af2c6dbae81b441b5f65da6c1d157e0f6bbe743",
+         "git_blob": "ed36c5c0c50ac892527d1b2114b4b6e786cd94ff"
++      },
++      {
++        "path": "robust_rankone.py",
++        "bytes": 10328,
++        "sha256": "a77313a1864348e1d56b1445abe0aca3a284fc091d182ca8389871cf8d7a9017",
++        "git_blob": "4f15880449c623910bc3f1f8014de3a0c709e97c"
++      },
++      {
++        "path": "shared_native_setup.py",
++        "bytes": 7390,
++        "sha256": "2d7bd761b124c5a670ee7a2b47afa33525a95561b913ad82a36520d3974fd760",
++        "git_blob": "f3be6946d6cce121a33b88543f48273fff4f7cef"
+       },
+       {
+         "path": "wire_process_cleanup_v2.py",
+@@ -143,14 +167,13 @@
+       "lines": "61-75"
+     },
+     "driver_gate": {
+-      "path": "gated_native_driver.py",
+-      "lines": "217-223",
++      "path": "matched_native_driver.py",
+       "label": "EXACT_OFFICIAL_RUNTIME",
+       "requires_original_old_actual_equal": true,
+       "little_endian": true
+     },
+     "after_gate": {
+-      "path": "gated_native_driver.py",
++      "path": "matched_native_driver.py",
+       "label": "SOFTWARE_AFTER"
+     },
+     "immutable_original_public_inputs": {
+@@ -158,7 +181,11 @@
+       "sha256": "c65b6282af0325342ba994f9e53be3125cdc6237ef99d2a88ce29313968be70f",
+       "git_blob": "a5825888e320100da146377365aee44130c7b70d"
+     },
+-    "actual_model_readiness_proven": false
++    "actual_model_readiness_proven": false,
++    "full_prepared_tree": "a90f33e6469fdc5cfcc447db77ac108a3b6ee15e",
++    "historical_V5_executed_but_scientific_gates_failed": true,
++    "maximum_forwards": 176,
++    "positive_positions": 2272
+   },
+   "actions": {
+     "checkout": "11d5960a326750d5838078e36cf38b85af677262",
+@@ -205,10 +232,11 @@
+     "offline_pip_installs": 1,
+     "venv": "--copies --without-pip",
+     "bootstrap_pip": "The sole pip wheel inside the exact CPython source archive, executed directly with a fixed runpy fragment; not installed into venv.",
+-    "unchanged_worker": {
+-      "blob": "ef39dbfddb5ca10ae5103f025863aa7a0f553fc9",
+-      "bytes": 29123,
+-      "sha256": "822fe0c0f2a45645f5d513b3453d7a2d9c8ddad34d9da06b02a0fb495fc281c2"
++    "reused_successful_V5_worker": {
++      "blob": "e17acd7e5ea967153dce27bb56930400a9efcaf2",
++      "bytes": 41418,
++      "sha256": "12efab04e0538152629d1eb57ac2fb8cb135e7615c3d3854af64c68edb505362",
++      "byte_identical": true
+     }
+   },
+   "strict_gate": {
+@@ -239,9 +267,20 @@
+         "source_sha256": "549558bec945935b4c7e0938d52ad7485eec072c825a65697b5d8c44613a3c52"
+       }
+     },
+-    "all_aliases_resolved_by": "unchanged gated_native_driver.py before model allocation",
++    "all_aliases_resolved_by": "matched_native_driver.py before model allocation; exact original software dictionary retained",
+     "cannot_infer_native_pass_from_metadata": true
+   },
+-  "original_science_bytes_unchanged": true,
+-  "models_or_arrays_executed_during_preparation": 0
++  "original_science_bytes_unchanged": false,
++  "models_or_arrays_executed_during_preparation": 0,
++  "new_science_files_byte_identical_to_reviewed_20_file_freeze": true,
++  "supply_lock_retains_historical_original_science_tree_as_provenance": true,
++  "old_V5_source_and_outputs_unchanged": true,
++  "artifact_contract": {
++    "main_artifacts_bytes": 67108864,
++    "scientific_archive_bytes": 54525952,
++    "owned_science_output_bytes": 50331648,
++    "old_32MiB_profile_reused": false,
++    "verified_assets_and_environment": "original URLs/hashes and setup receipts retained; large supplied input/wheel contents are not duplicated in the new main artifact",
++    "failed_download_prefix": "same separately bounded <=200MiB original V5 always-upload route"
++  }
+ }

@@ -1,3 +1,13 @@
+# 最新状态：Native176 配对构造准入与 Provider 八组实际通过
+
+[Native176 Root 审阅与准入](../rank_one_actions_matched176_v1/ROOT_ADMISSION_REVIEW_V1_ZH.md)已完成。固定同进程十二个父 anchor，一次 exact rank-one 构造与 1,536 次 binary32 RNE，随后配对 teacher、六十四保护输入及四条递归 EOS；上限 176 forward/2,272 位置。原 margin≥1、保护≤1/5000、既定 Q16 Cell 和独立历史身份门保持。八个 matched 门与 historical/combined 分别记录，六十四例属于已曝光开发数据。二十件科学源和六件已成功 V5 供应实现逐字一致；Root 对两份准备树的六十六件原始文件核完整 Git 身份。新 admission 绑定本次 fresh parent，一次 push/run_attempt=1；实际效果待新运行终态，不预写通过。
+
+[Runtime Provider 八组合成接口的实际结果](../runtime_provider_controls_actions_v1_actual/PEER_ACTUAL_REVIEW_V1_ZH.md)已完整收取：run53134825064/job164539214384 成功，八组控制全通过，四次 synthetic body 加一次 InterfaceDouble，真实模型前向为零。独立保存原件审阅 1,023/1,023，通过后未重跑产品；完整原始两 ZIP、admitted 源及报告已入 Library。资格 child CPU 4.310407 秒、wall 4.796032556 秒；六供应阶段 CPU 17.630884 秒，二者合计 21.941291 秒，不重复累加嵌套 owner 计量。该证据关闭有限接口控制，不代替真实 checkpoint、生产 lease 或多运营商模型收益。
+
+私人 NDU 研究结果单独发布到 hepta-papers/journal/jmlr，公开仓库不复制私人输入和原始评估材料。其固定射线候选的实际状态以该私有分支记录为准；下列旧准备状态保留为历史快照。
+
+---
+
 # 最新状态：Native88 V5 负结果、F32 V2 实际通过与 Runtime 接口控制准入
 
 Native88 V5 run53131664879 完成全部88前向/1136输入位置，路由88/88正确、四条递归到EOS；12个teacher仅9个margin≥1，三处不足在teacher/free中重复。7科学门2通过/5失败。历史hidden与未编辑坐标88/88字节不同；64保护argmax保持，但exact max difference全null，因outside身份门先失败，不能写成64数值误差越界。六次76字段状态与最终父恢复通过。Root已从原NPZ独立核88行及24目标margin，共492项保存记录检查；未重跑模型。科学内childCPU12.660027s，已含于Actions science阶段12.841415s；七阶段30.619201s，不重复累计。完整V4/V5原件已保存Library，详见rank_one_actions_native88_v5_actual/ROOT_ACTUAL_V5_ZH.md。下一步同进程父/候选配对与带余量的新构造，原margin1/保护1/5000及历史负结果保留。

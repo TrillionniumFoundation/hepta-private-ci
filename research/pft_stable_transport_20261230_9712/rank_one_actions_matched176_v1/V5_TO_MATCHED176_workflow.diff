@@ -1,0 +1,137 @@
+--- V5/pft-rankone-native88-v5.yml
++++ matched176/pft-rankone-matched176-v1.yml.template
+@@ -1,13 +1,13 @@
+-name: PFT rank-one native88 exact Actions fallback V5
++name: PFT rank-one matched176 exact Actions experiment V1
+ on:
+   push:
+     branches: [research/pft-joint-transport-20261229-9712]
+     paths:
+-      - research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v5/ADMISSION.json
++      - research/pft_stable_transport_20261230_9712/rank_one_actions_matched176_v1/ADMISSION.json
+ permissions:
+   contents: read
+ concurrency:
+-  group: pft971240-rankone-actions-native88-v5
++  group: pft971240-rankone-actions-matched176-v1
+   cancel-in-progress: false
+ jobs:
+   once:
+@@ -15,9 +15,9 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 36
+     env:
+-      PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v5
+-      PFT_ADMISSION_SHA: 590033d5b11e7cfa7454bdfaf34040f9d139856d30a036c1f67990fe5131f71f
+-      PFT_FREEZE_SHA: d894584ff4907667020c2eee372c884fb2c930bd4cdfb7a8a388965326d1f293
++      PACKAGE: research/pft_stable_transport_20261230_9712/rank_one_actions_matched176_v1
++      PFT_ADMISSION_SHA: a9a02df6a84435b78752770496b0e672bb40ccc630a0537e597a63d1507c122c
++      PFT_FREEZE_SHA: 75425d6429d3a03bd944bcfb59df8470b066f838903e50c042fb3e8a54a23f1c
+     steps:
+       - name: Sparse checkout the admitted package
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -26,7 +26,7 @@
+           fetch-depth: 1
+           persist-credentials: false
+           sparse-checkout: |
+-            /research/pft_stable_transport_20261230_9712/rank_one_actions_native88_v5/
++            /research/pft_stable_transport_20261230_9712/rank_one_actions_matched176_v1/
+           sparse-checkout-cone-mode: false
+       - name: Check exact admission before provisioning
+         timeout-minutes: 1
+@@ -42,12 +42,12 @@
+           assert ep.stat().st_size<=1048576
+           e=json.loads(ep.read_bytes())
+           assert a["root_admitted"] is True
+-          assert a["namespace"]=="pft971240-rankone-actions-native88-v5"
++          assert a["namespace"]=="pft971240-rankone-actions-matched176-v1"
+           assert a["repository"]==os.environ["GITHUB_REPOSITORY"]=="TrillionniumFoundation/hepta-private-ci"
+           assert a["ref"]==os.environ["GITHUB_REF"]=="refs/heads/research/pft-joint-transport-20261229-9712"
+           assert os.environ["GITHUB_EVENT_NAME"]=="push" and os.environ["GITHUB_RUN_ATTEMPT"]=="1"
+           assert e["before"]==a["expected_before"] and e["after"]==os.environ["GITHUB_SHA"] and e["deleted"] is False
+-          f=(p/"source/SOURCE_FREEZE_ACTIONS_V5.json").read_bytes()
++          f=(p/"source/SOURCE_FREEZE_ACTIONS_V1.json").read_bytes()
+           assert hashlib.sha256(f).hexdigest()==a["source_freeze_sha256"]==os.environ["PFT_FREEZE_SHA"]
+           print(json.dumps({"admission_verified":True,"models":0,"run_attempt":1},sort_keys=True))
+           PY
+@@ -62,7 +62,7 @@
+           allow-prereleases: false
+           freethreaded: false
+           mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+-      - name: Acquire, verify, install offline, and run original outer once
++      - name: Acquire, verify, install offline, and run matched176 outer once
+         id: once
+         timeout-minutes: 26
+         shell: bash
+@@ -73,7 +73,7 @@
+             --admission "$PACKAGE/ADMISSION.json" \
+             --admission-sha256 "$PFT_ADMISSION_SHA" \
+             --freeze-sha256 "$PFT_FREEZE_SHA" \
+-            --out "$RUNNER_TEMP/pft971240-rankone-actions-native88-v5-$GITHUB_RUN_ID"
++            --out "$RUNNER_TEMP/pft971240-rankone-actions-matched176-v1-$GITHUB_RUN_ID"
+       - name: Seal bounded delivery without running science
+         id: delivery
+         if: always()
+@@ -89,8 +89,8 @@
+           resource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))
+           resource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))
+           resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-          root=pathlib.Path(os.environ["RUNNER_TEMP"])/("pft971240-rankone-actions-native88-v5-"+os.environ["GITHUB_RUN_ID"])
+-          art=root/"artifacts"; seal={"schema":"pft.rankone.actions-delivery.v1","artifact_ready":False,"members":[],"partial_downloads":[],"errors":[],"science_calls":0}
++          root=pathlib.Path(os.environ["RUNNER_TEMP"])/("pft971240-rankone-actions-matched176-v1-"+os.environ["GITHUB_RUN_ID"])
++          art=root/"artifacts"; seal={"schema":"pft.rankone.actions-matched176.delivery.v1","artifact_ready":False,"members":[],"partial_downloads":[],"errors":[],"science_calls":0}
+           try:
+               receipt=art/"RUN_RECEIPT.json"
+               assert receipt.is_file() and not receipt.is_symlink() and receipt.stat().st_size<=524288
+@@ -103,7 +103,7 @@
+                       p=pathlib.Path(folder)/name; a=p.lstat()
+                       assert stat.S_ISREG(a.st_mode) and not p.is_symlink()
+                       total+=a.st_size
+-                      assert total+655360<=33554432 and len(seal["members"])<40
++                      assert total+655360<=67108864 and len(seal["members"])<40
+                       h=hashlib.sha256()
+                       with p.open("rb") as f:
+                           for b in iter(lambda:f.read(65536),b""): h.update(b)
+@@ -146,8 +146,8 @@
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         timeout-minutes: 2
+         with:
+-          name: pft971240-rankone-actions-native88-${{ github.run_id }}
+-          path: ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/artifacts/
++          name: pft971240-rankone-actions-matched176-${{ github.run_id }}
++          path: ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/artifacts/
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
+@@ -156,11 +156,11 @@
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         timeout-minutes: 1
+         with:
+-          name: pft971240-rankone-actions-delivery-${{ github.run_id }}
++          name: pft971240-rankone-actions-matched176-delivery-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/DELIVERY_SEAL.json
+-            ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/artifacts/RUN_RECEIPT.json
+-            ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/artifacts/FINALIZATION_FAILURE.json
++            ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/DELIVERY_SEAL.json
++            ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/artifacts/RUN_RECEIPT.json
++            ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/artifacts/FINALIZATION_FAILURE.json
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: warn
+@@ -169,11 +169,11 @@
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         timeout-minutes: 2
+         with:
+-          name: pft971240-rankone-actions-environment-partial-${{ github.run_id }}
++          name: pft971240-rankone-actions-matched176-environment-partial-${{ github.run_id }}
+           path: |
+-            ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/downloads/*.part
+-            ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/wheelhouse/*.part
+-            ${{ runner.temp }}/pft971240-rankone-actions-native88-v5-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/assets/*.part
++            ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/downloads/*.part
++            ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/wheelhouse/*.part
++            ${{ runner.temp }}/pft971240-rankone-actions-matched176-v1-${{ github.run_id }}/environment/pft971240-rankone-exact-env-v1/assets/*.part
+           retention-days: 30
+           compression-level: 0
+           if-no-files-found: error
