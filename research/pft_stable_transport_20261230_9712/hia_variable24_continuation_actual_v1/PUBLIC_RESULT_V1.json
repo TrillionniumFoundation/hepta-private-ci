@@ -1,0 +1,88 @@
+{
+  "schema": "pft.q16.variable24.reconciled-context-rejection.public.v1",
+  "previous_unknown_preserved": true,
+  "previous_core_registration_resolved_now": true,
+  "first_same_key_reconciliation_rpc_calls": 1,
+  "original_registration_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 1044,
+    "stdout_sha256": "44a8d0344c1e5264c38dc5fb9f8210ba456720d0e536a5050ae5b482eeb370a0",
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "registered_inputs": {
+    "core": {
+      "artifact": {
+        "id": "a-14fbd1ea142044258dc97a9c18868b33",
+        "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+        "uri": "hia://artifacts/d435770e72cc48bc9f97f08556a7e7cf"
+      },
+      "byte_length": "33359",
+      "content_admitted_as_program": false,
+      "execution_authority_granted": false
+    },
+    "workload": {
+      "artifact": {
+        "id": "a-0f1c48af30b74fc5859b0bb8e7bd61a5",
+        "sha256": "003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd",
+        "uri": "hia://artifacts/7a12cc9a3761450995efac67041afe7d"
+      },
+      "byte_length": "55423",
+      "content_admitted_as_program": false,
+      "execution_authority_granted": false
+    },
+    "both_complete_readback_byte_equal": true
+  },
+  "context": {
+    "new_unique_attempts": 1,
+    "issued_context": false,
+    "worker_terminal": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "stdout_bytes": 928,
+      "stdout_sha256": "9a2a60f2647f03c40420bea74c93a4084b8c00f1ac1a25ee56f5120b116a76f1",
+      "stderr_bytes": 0,
+      "output_complete": true,
+      "output_durable": true
+    },
+    "typed_response": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "E_HIA_NAME",
+        "details_artifact": null,
+        "message": "E_HIA_NAME: module: invalid/reserved ASCII identifier",
+        "phase": "core_verification",
+        "retry_action": "correct_input"
+      },
+      "request_id": "r-a422bf7a5f235b5ea3a345e94450cde8168ce16aa53c107ffe3762a16d7d2a9d",
+      "status": "rejected"
+    }
+  },
+  "continuation_client": {
+    "status": "STOPPED_ClientGateRejected",
+    "error": {
+      "name": "ClientGateRejected",
+      "message": "TRANSPORT_ERROR_RETAINED_NO_JSON_PARSE"
+    },
+    "typed_classification": "KNOWN_SERVICE_REJECTION_E_HIA_NAME; client generic guard string is not a transport-unknown conclusion",
+    "tool_calls_attempted": 4,
+    "tool_calls_returned": 4,
+    "client_context_roundtrip_ms": 10018
+  },
+  "scientific_calls": {
+    "candidate_import": 0,
+    "core_verify": 0,
+    "build": 0,
+    "VM": 0,
+    "native": 0,
+    "adopt": 0,
+    "model": 0
+  },
+  "binary_artifacts_created": 0,
+  "server_cpu_seconds": null,
+  "server_peak_rss_bytes": null,
+  "global_ledger_requested": false,
+  "scope": "Only this frozen registration/workload/context attempt. No rejected context reuse, no new-key replay, no qualification pass."
+}

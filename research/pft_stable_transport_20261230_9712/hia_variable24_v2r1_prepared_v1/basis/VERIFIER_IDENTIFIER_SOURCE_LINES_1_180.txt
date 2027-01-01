@@ -1,0 +1,180 @@
+"""Standalone HIA v1-v9: closed, typed SSA blocks with checked resource flow.
+
+The authority is this program's operations, not a source file, producer hash,
+claim, or source-checker receipt.  Blocks are closed: all incoming values are
+explicit block parameters.  The profile has 64-bit usize/isize, byte owners,
+lexical/reborrowed views and finite machine integers. V8 admits explicitly
+parameter-bound returned loans through the return_loans contract; v1-v7 keep
+non-escaping call loans. Versioned bulk-byte operations and v7 recursive
+byte-owner chains follow the shared schema registry. Composite v1/v2/v3/v4
+normalize to their explicitly versioned primitive v6/v7/v8 target before the
+complete resource flow is checked.
+
+This is an executable checker, not a machine-checked soundness/refinement proof.
+In particular explicit/arithmetic traps abort; cleanup is required at ordinary
+returns (including error-as-value returns), not promised after an abort.
+"""
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+import re
+
+from .hia_json_preflight import preflight_hia_json
+from .hia_json_decode import decode_hia_json, decode_internal_canonical
+from .hia_json_canonical_native import selected_canonical_wire
+from .hia_sha256_native import payload_sha256
+from .hia_capability_flow import (Capability as _Capability,
+                                  CapabilityFlowRejected, rename_capabilities)
+from .hia_schema import (
+    COMPOSITE_SCHEMA, COMPOSITE_SCHEMAS, PRIMITIVE_SCHEMAS, PROFILE, PROFILE_V2, PROFILE_V3,
+    PROFILE_V4, PROFILE_V5, PROFILE_V6, PROFILE_V7, PROFILE_V8, PROFILE_V9, SCHEMA, SCHEMA_V2, SCHEMA_V3,
+    SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, profile_for_schema, supports_feature,
+)
+from .hia_opcodes import (
+    BYTE_RESOURCES, EFFECTS, OWNERS, RESOURCES, SCALARS, TRAP_CODES, TYPES, WIDTHS,
+    TERMINATORS, OpcodeRejected, check_instruction, opcode_spec,
+    scalar_value_valid as _catalog_scalar_value_valid,
+)
+WORD_BITS = 64
+_IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]{0,127}\Z")
+_JSON_ESCAPE = re.compile(r'[\x00-\x1f"\\]')
+_RESERVED_FUNCTIONS = frozenset({"abort", "calloc", "malloc", "free", "memcpy", "memmove", "memset"})
+MAX_BYTES = 8 * 1024 * 1024
+MAX_NODES = 262144
+MAX_DEPTH = 64
+MAX_FUNCTIONS = 1024
+MAX_BLOCKS = 4096
+
+
+class HIAProgramRejected(ValueError):
+    """Malformed, unsupported or statically unsafe standalone core."""
+
+    def __init__(self, message, code="E_HIA_PROGRAM", *, location=None, related_values=()):
+        self.code = code
+        self.location = dict(location) if location is not None else None
+        self.related_values = tuple(related_values)
+        super().__init__(f"{code}: {message}")
+
+
+def _reject(message, code="E_HIA_PROGRAM", *, location=None, related_values=()):
+    raise HIAProgramRejected(message, code, location=location, related_values=related_values)
+
+
+def _keys(value, fields, where):
+    if type(value) is not dict or set(value) != set(fields):
+        _reject(f"{where}: expected exactly {', '.join(sorted(fields))}", "E_HIA_FORMAT")
+
+
+def _ident(value, where):
+    if (type(value) is not str or _IDENT.fullmatch(value) is None
+            or value.startswith("__hia_")):
+        _reject(f"{where}: invalid/reserved ASCII identifier", "E_HIA_NAME")
+    return value
+
+
+def _type(value):
+    if type(value) is not str or value not in TYPES:
+        _reject("type is outside the closed primitive profile", "E_HIA_TYPE")
+    return value
+
+
+def integer_range(typ):
+    if typ not in WIDTHS:
+        _reject("expected integer type", "E_HIA_TYPE")
+    width = WIDTHS[typ]
+    signed = typ.startswith("i")
+    return (-(1 << (width - 1)), (1 << (width - 1)) - 1) if signed else (0, (1 << width) - 1)
+
+
+def scalar_value_valid(value, typ):
+    return _catalog_scalar_value_valid(value, typ)
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            _reject("duplicate JSON object field", "E_HIA_FORMAT")
+        result[key] = value
+    return result
+
+
+def _bad_constant(value):
+    _reject("nonfinite JSON value", "E_HIA_FORMAT")
+
+
+def _json_string_bytes(value, remaining):
+    """Exact UTF-8 length of ensure_ascii=False compact JSON string output.
+
+    No escaped/encoded string is materialized during this preflight. In
+    particular a short sequence of control characters may require six
+    serialized bytes for every source character.
+    """
+    if len(value) + 2 > remaining:
+        _reject("program exceeds byte budget before encoding", "E_HIA_LIMIT")
+    # The common identifier/opcode/key case needs no per-code-point Python loop.
+    # The lower-bound budget check above remains first; no encoded copy or
+    # verified-object cache is introduced, and every unsafe/non-ASCII string
+    # still follows the complete original escape/surrogate/UTF-8 accounting.
+    if value.isascii() and _JSON_ESCAPE.search(value) is None:
+        return len(value) + 2
+    size = 2  # opening and closing JSON quotes
+    for char in value:
+        point = ord(char)
+        if point < 32:
+            width = 2 if point in (8, 9, 10, 12, 13) else 6
+        elif point in (34, 92):  # escaped double quote/backslash
+            width = 2
+        elif point < 0x80:
+            width = 1
+        elif 0xD800 <= point <= 0xDFFF:
+            _reject("unpaired Unicode surrogate", "E_HIA_FORMAT")
+        elif point < 0x800:
+            width = 2
+        elif point < 0x10000:
+            width = 3
+        else:
+            width = 4
+        size += width
+        if size > remaining:
+            _reject("program exceeds byte budget before encoding", "E_HIA_LIMIT")
+    return size
+
+
+def _bounded_input_utf8_bytes(text):
+    """Count encoded JSON-input bytes without materializing the entire wire.
+
+    HIA accepts at most MAX_BYTES of UTF-8 input.  Encoding a large caller
+    string just to check its size creates an unbounded pre-admission copy.
+    Exact built-in str values are immutable; count them in bounded chunks.
+    Each encoded temporary is at most 16 KiB (4096 Unicode code points).
+    """
+    if len(text) > MAX_BYTES:
+        _reject("program exceeds byte budget", "E_HIA_LIMIT")
+    if text.isascii():
+        return len(text)
+    total = 0
+    for offset in range(0, len(text), 4096):
+        total += len(text[offset:offset + 4096].encode("utf-8"))
+        if total > MAX_BYTES:
+            _reject("program exceeds byte budget", "E_HIA_LIMIT")
+    return total
+
+
+def _structure(value):
+    """Count exact canonical JSON bytes AND nodes before json.dumps.
+
+    In-process dicts are not byte-bounded by the text preflight. The active
+    identity set also refuses cycles, and queued leaf counts refuse huge
+    container fanout before extending the work stack. This is a size gate,
+    not a replacement for the canonical HIA typed SSA/ownership verifier.
+    """
+    # Repeated immutable keys/strings need the same arithmetic, not a second
+    # character scan. This bounded table belongs to this one full traversal;
+    # every occurrence still consumes its own nodes/bytes. A smaller remaining
+    # budget always goes through the original helper, preserving its exact
+    # lower-bound/escape/surrogate rejection order. No admission is memoized.
+    string_sizes = {}

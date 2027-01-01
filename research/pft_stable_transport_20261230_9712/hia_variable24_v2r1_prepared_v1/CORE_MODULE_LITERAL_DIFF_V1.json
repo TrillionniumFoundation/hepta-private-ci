@@ -1,0 +1,45 @@
+{
+  "schema": "pft.hia.variable24.module-only-fix.v1",
+  "original_core": {
+    "bytes": 33359,
+    "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
+    "canonical_sha256": "a3c8e04cf089c5278dfa853b4efb9dbf2726b2ee63ff2736ad920885972b9936"
+  },
+  "new_core": {
+    "bytes": 33359,
+    "sha256": "b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e",
+    "canonical_sha256": "bcdcca85c3d02a05d55119cbd368f8fa64299eaeda3cf46ef90e2339e2279d39",
+    "blob": "669468ba9e2cd2eca402ada927d3b4dd7bf090b6"
+  },
+  "literal_replacement": {
+    "occurrences": 1,
+    "before": "pft971240.q16.variable_cell_index.v2",
+    "after": "pft971240_q16_variable_cell_index_v2",
+    "replacement_is_same_byte_length": true,
+    "inverse_replacement_equals_original_bytes": true
+  },
+  "unchanged": {
+    "functions": 4,
+    "blocks": 27,
+    "source_ops": 195,
+    "full_workload_sha256": "003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd",
+    "cases": 24,
+    "expected_values": true,
+    "reference_and_native_limits": true,
+    "all_function_and_block_names": true
+  },
+  "verifier_source": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "2c9b23acfc4d25293797acc22221b1cf0e3e443c",
+    "path": "hepta/hia_program.py",
+    "blob": "1b6d74cd96378ee5a5c229cf9aef22a9df2113f8",
+    "read_lines": [
+      1,
+      180
+    ],
+    "rule": "[A-Za-z_][A-Za-z_0-9]{0,127} and not prefix __hia_",
+    "coverage": "Fixed source excerpt plus current actual E_HIA_NAME; not a claim that the whole installed verifier binary was independently hashed."
+  },
+  "prior_result": "KNOWN_CONTEXT_REJECTION_WITH_ZERO_BUILD_VM_NATIVE",
+  "new_execution_count": 0
+}

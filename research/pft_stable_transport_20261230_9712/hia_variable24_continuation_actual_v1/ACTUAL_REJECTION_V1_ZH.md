@@ -1,0 +1,11 @@
+# Variable24 原注册对账及 context 实际拒绝
+
+原首次120082ms MCP超时与SyntaxError记录保持原字节。本次只对原request key发一次注册对账；accepted后按其原job读取终态和完整1044B stdout，取真实worker报告的completed response。Core33359B/85f21fd7…已注册；workload55423B/003585ee…随后完成。两注册原件均由hia_read完整取回，逐字等于冻结输入。
+
+唯一新context正常拒绝E_HIA_NAME，phase=core_verification，字面pft971240.q16.variable_cell_index.v2包含点号。原job exit0只表示worker正常交付928B拒绝报告；不表示context/程序已准入。stderr0，完整EOF/持久终态成立。
+
+新的安全parser在isError时停止并保留完整response，没有重复旧blind JSON.parse。其generic ClientGateRejected字符串为TRANSPORT_ERROR_RETAINED_NO_JSON_PARSE，但实际structuredContent以及原worker报告均明确status=rejected；本报告分类为已知服务拒绝，不写成新UNKNOWN。
+
+本次0candidate、0Core verify、0build、0VM、0native、0adopt、0模型。没有原生二进制需要收取。服务器CPU/RSS没有对应完整成本回执，保留null；client wall不是CPU。未请求global ledger，也未公开无关历史。
+
+接续源码为RUN_CONTINUATION_V1R1.js（28842B，SHA032ee8bf5c5d9326c19290e0e97a823566af31ca51bbb2f14ae7810d551ef470），旧冻结源码和失败文件未修改。PRIVATE完整原始工具调用保存在FULL_CUSTODY.private.json；公共结果只含本次输入身份、实际typed拒绝、终态及计数。

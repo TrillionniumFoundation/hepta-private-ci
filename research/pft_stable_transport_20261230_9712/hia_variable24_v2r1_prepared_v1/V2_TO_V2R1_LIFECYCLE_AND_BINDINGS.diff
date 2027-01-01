@@ -1,0 +1,255 @@
+--- v2/RUN_VARIABLE24_V2.js
++++ v2r1/RUN_VARIABLE24_V2R1.js
+@@ -1,10 +1,10 @@
+ // Source-only variable-roster twenty-four-case coordinator. Defining this function performs no tool call.
+ // Root must verify the immutable source freeze and explicitly invoke it once.
+ // No old V1 context, candidate, mutation key, or UNKNOWN job is resumed.
+-async function runQ16Variable24V2(rt) {
++async function runQ16Variable24V2R1(rt) {
+   "use strict";
+-  const KEY = "q16_variable24_v2_actual_state";
+-  const PINS = {"Q16_CELL_INDEX_BOUNDED_V2.core.json":{"bytes":33359,"sha256":"85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa"},"WORKLOAD_VARIABLE24_V2.json":{"bytes":55423,"sha256":"003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd"},"LITERAL_ORACLE_VARIABLE24_V2.json":{"bytes":21358,"sha256":"2c0a4d2e29a8df90a378a5a8ed668387c8cbe9a60f7575c5aa5457f4262024b1"},"OBJECTIVE_FINITE_OBSERVATION_V1.json":{"bytes":237,"sha256":"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028"},"COST_POLICY_V1.json":{"bytes":226,"sha256":"4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753"},"REQUEST_SEQUENCE_VARIABLE24_V2.json":{"bytes":16196,"sha256":"427a8b13ed804f69877ee23c402b86fd0b883d3bf7d7a5a681e658204d26e4a8"}};
++  const KEY = "q16_variable24_v2r1_actual_state";
++  const PINS = {"Q16_CELL_INDEX_BOUNDED_V2.core.json":{"bytes":33359,"sha256":"b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e"},"WORKLOAD_VARIABLE24_V2.json":{"bytes":55423,"sha256":"003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd"},"LITERAL_ORACLE_VARIABLE24_V2.json":{"bytes":21358,"sha256":"35dfa22da21b36e31b4fc61885925d7f16eb9695190bc61976594f29fff93b20"},"OBJECTIVE_FINITE_OBSERVATION_V1.json":{"bytes":237,"sha256":"31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028"},"COST_POLICY_V1.json":{"bytes":226,"sha256":"4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753"},"REQUEST_SEQUENCE_VARIABLE24_V2R1.json":{"bytes":16850,"sha256":"aad273baa4872eb3ab59ba6daca1d8699570096b7bfa9a475cd6ca1b277ed32c"}};
+   const CONTRACT = "hepta.hia.agent-native.v1";
+   const TOOLS = new Set(["hia_artifact","hia_context","hia_candidate","hia_verify","hia_emit","hia_evaluate","hia_read","process_wait"]);
+   const now = () => Date.now();
+@@ -16,7 +16,7 @@
+   const require = (ok, code) => { if (!ok) { const e = new Error(code); e.name = "ClientGateRejected"; throw e; } };
+   require(rt && rt.tools && typeof rt.load === "function" && typeof rt.store === "function", "RUNTIME_INTERFACE");
+   require(rt.load(KEY) === undefined, "ALREADY_ENTERED_NO_AUTOMATIC_RESTART");
+-  const state = {schema:"pft.q16.variable24.actual.v2",status:"PREFLIGHT",steps:[],calls:[],
++  const state = {schema:"pft.q16.variable24.actual.v2r1",status:"PREFLIGHT",steps:[],calls:[],
+     artifacts:[],checks:[],pending_references:[],first_context_call_ms:null,
+     client_deadline_ms:null,creation_attempted:0,unique_mutation_attempted:0,
+     tool_calls_attempted:0,tool_calls_returned:0,read_pages:0,read_payload_bytes:0,
+@@ -27,10 +27,15 @@
+   const stop = (kind,message) => { const e=new Error(message); e.name=kind; throw e; };
+   const response = raw => {
+     let n = raw && raw.structuredContent;
++    if(raw?.isError===true && !(n && n.contract_version===CONTRACT && n.status==="rejected"))
++      stop("TransportUnknown","Raw transport error retained; no JSON parse and no next operation.");
+     if (!n) {
+       const texts = raw && Array.isArray(raw.content) ? raw.content.filter(x=>x.type==="text") : [];
+       require(texts.length===1 && typeof texts[0].text==="string","TRANSPORT_JSON");
+-      n=JSON.parse(texts[0].text);
++      require(texts[0].text.trimStart().startsWith("{"),"TRANSPORT_NOT_JSON_OBJECT");
++      try { n=JSON.parse(texts[0].text); } catch (_) {
++        stop("TransportJSONRejected","Malformed response retained; no next operation.");
++      }
+     }
+     require(n && typeof n === "object","RESPONSE_OBJECT"); return n;
+   };
+@@ -177,7 +182,7 @@
+       const content=rt.files?.[name];
+       require(typeof content==="string"&&byteLength(content)===pin.bytes&&sha256Utf8(content)===pin.sha256,"PRE_CONTEXT_FILE_"+name);
+     }
+-    plan=JSON.parse(rt.files["REQUEST_SEQUENCE_VARIABLE24_V2.json"]);
++    plan=JSON.parse(rt.files["REQUEST_SEQUENCE_VARIABLE24_V2R1.json"]);
+     workload=JSON.parse(rt.files["WORKLOAD_VARIABLE24_V2.json"]);
+     literal=JSON.parse(rt.files["LITERAL_ORACLE_VARIABLE24_V2.json"]);
+     require(plan.mutation_requests===8&&plan.sequence.length===8&&same(plan.sequence.map(x=>x.step),
+@@ -219,7 +224,7 @@
+         &&o.hand_distance_coordinates===fixtures.distance[i],"LITERAL_EXPECTED_"+i);
+     }
+     for(const ref of Object.values(plan.reused_artifacts))reference(ref);
+-    state.preflight_passed=true;state.plan_sha256=PINS["REQUEST_SEQUENCE_VARIABLE24_V2.json"].sha256;save();
++    state.preflight_passed=true;state.plan_sha256=PINS["REQUEST_SEQUENCE_VARIABLE24_V2R1.json"].sha256;save();
+     for(const item of plan.sequence) {
+       newCallWindow();
+       const args=resolve(item.arguments);
+--- v2/CHECK_RETAINED_VARIABLE24_V2.js
++++ v2r1/CHECK_RETAINED_VARIABLE24_V2R1.js
+@@ -1,6 +1,6 @@
+ // Pure retained-result checker. No tool calls, Core, VM or native execution.
+ // data(label) supplies the complete original UTF-8 artifact, not a summary.
+-function checkQ16Variable24Retained(state, plan, workload, data) {
++function checkQ16Variable24V2R1Retained(state, plan, workload, data) {
+   "use strict";
+   const canonical=v=>v&&typeof v==="object"?(Array.isArray(v)?v.map(canonical):
+     Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])]))):v;
+@@ -12,16 +12,16 @@
+     check(label+":whole_sha",typeof text==="string"&&sha256Utf8(text)===ref.sha256);
+     return JSON.parse(text);
+   };
+-  const result={schema:"pft.q16.variable24.retained-checks.v2",status:"entered",checks,counts,
++  const result={schema:"pft.q16.variable24.retained-checks.v2r1",status:"entered",checks,counts,
+     finite_only:true,valid_counts_tested:[1,2,12],N64_execution:false,allocation_failure_observed:false,
+     generation_observation_scope:"two exact u32 arguments and fixed matching/mismatching header bytes",universal_machine_refinement:false,optimization_speedup_claim:false,
+     server_cpu_seconds:null,server_peak_rss_bytes:null};
+   try {
+     check("chain_terminal",state.status==="CHAIN_COMPLETED_PENDING_RETAINED_RESULTS_AUDIT"
+       &&state.steps.length===8&&state.steps.every(x=>x.validated===true));
+-    check("pinned_request_and_workload",sha256Utf8(JSON.stringify(plan,null,2)+"\n")==="427a8b13ed804f69877ee23c402b86fd0b883d3bf7d7a5a681e658204d26e4a8"
++    check("pinned_request_and_workload",sha256Utf8(JSON.stringify(plan,null,2)+"\n")==="aad273baa4872eb3ab59ba6daca1d8699570096b7bfa9a475cd6ca1b277ed32c"
+       &&sha256Utf8(JSON.stringify(workload)+"\n")==="003585eee1ea904518e0f55e9e598981b0383675793cdf012a41255dd52d4bfd"
+-      &&state.preflight_passed===true&&state.plan_sha256==="427a8b13ed804f69877ee23c402b86fd0b883d3bf7d7a5a681e658204d26e4a8");
++      &&state.preflight_passed===true&&state.plan_sha256==="aad273baa4872eb3ab59ba6daca1d8699570096b7bfa9a475cd6ca1b277ed32c");
+     const r=state.results,ctx=r.context.context,candidate=r.candidate.candidate,emitted=r.emit.native_artifact;
+     check("fixed_workload",workload.cases.length===24&&workload.warmup_iterations===0&&workload.repetitions===1);
+     const core=load("core_verification_receipt",r.verify_core.verification_receipt);
+--- v2/REQUEST_SEQUENCE_VARIABLE24_V2.json
++++ v2r1/REQUEST_SEQUENCE_VARIABLE24_V2R1.json
+@@ -9,8 +9,8 @@
+     "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+     "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+   },
+-  "canonical_sha256": "a3c8e04cf089c5278dfa853b4efb9dbf2726b2ee63ff2736ad920885972b9936",
+-  "raw_core_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
++  "canonical_sha256": "bcdcca85c3d02a05d55119cbd368f8fa64299eaeda3cf46ef90e2339e2279d39",
++  "raw_core_sha256": "b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e",
+   "worker_profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+   "profiles": {
+     "compiler": {
+@@ -76,7 +76,7 @@
+       "tool": "hia_artifact",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-core-artifact",
++        "request_key": "pft971240-q16-variable24-v2r1-core-artifact",
+         "artifact_profile": {
+           "id": "hia-artifact-v1",
+           "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+@@ -86,13 +86,13 @@
+           "text": {
+             "$file_utf8": "Q16_CELL_INDEX_BOUNDED_V2.core.json",
+             "bytes": 33359,
+-            "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa"
++            "sha256": "b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e"
+           }
+         }
+       },
+       "accept": {
+         "status": "completed",
+-        "artifact_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
++        "artifact_sha256": "b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e",
+         "byte_length": "33359"
+       }
+     },
+@@ -101,7 +101,7 @@
+       "tool": "hia_artifact",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-workload-artifact",
++        "request_key": "pft971240-q16-variable24-v2r1-workload-artifact",
+         "artifact_profile": {
+           "id": "hia-artifact-v1",
+           "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+@@ -126,7 +126,7 @@
+       "tool": "hia_context",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-context",
++        "request_key": "pft971240-q16-variable24-v2r1-context",
+         "compiler_profile": {
+           "id": "hia-compiler-v1",
+           "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+@@ -171,7 +171,7 @@
+       "tool": "hia_candidate",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-candidate",
++        "request_key": "pft971240-q16-variable24-v2r1-candidate",
+         "context": {
+           "$completed_result": "context",
+           "field": "context"
+@@ -196,7 +196,7 @@
+       "tool": "hia_verify",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-verify-core",
++        "request_key": "pft971240-q16-variable24-v2r1-verify-core",
+         "context": {
+           "$completed_result": "context",
+           "field": "context"
+@@ -232,7 +232,7 @@
+       "tool": "hia_emit",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-emit",
++        "request_key": "pft971240-q16-variable24-v2r1-emit",
+         "context": {
+           "$completed_result": "context",
+           "field": "context"
+@@ -274,7 +274,7 @@
+       "tool": "hia_verify",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-verify-encoding",
++        "request_key": "pft971240-q16-variable24-v2r1-verify-encoding",
+         "context": {
+           "$completed_result": "context",
+           "field": "context"
+@@ -323,7 +323,7 @@
+       "tool": "hia_evaluate",
+       "arguments": {
+         "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+-        "request_key": "pft971240-q16-variable24-v2-evaluate",
++        "request_key": "pft971240-q16-variable24-v2r1-evaluate",
+         "context": {
+           "$completed_result": "context",
+           "field": "context"
+@@ -457,7 +457,7 @@
+       2147483649,
+       2147483651
+     ],
+-    "core_unchanged_from_prepared_v2": true,
++    "core_unchanged_from_prepared_v2": false,
+     "valid_counts_tested": [
+       1,
+       2,
+@@ -478,20 +478,34 @@
+       "80000001",
+       "80000003"
+     ],
+-    "unobserved_core_error": "80000002"
+-  },
+-  "profile_currentness": "Exact installation/profiles successfully observed by the separate indexed13 actual. New manifest discovery attempt timed out; no replacement assumed. New context/proof/build must match these pins or stop. Captured path remains unavailable; this finite inline workload does not use one.",
++    "unobserved_core_error": "80000002",
++    "core_functions_operations_and_workload_unchanged": true
++  },
++  "profile_currentness": "Current read-only installed manifest e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53 matches all prior installation/profile pins; old first Core artifact registration recovered and new original-v2 context rejected E_HIA_NAME. This v2r1 is unexecuted. New context/proof/build must again match unchanged pins.",
+   "source": {
+-    "tree": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
+-    "path": "hia_variable_roster_gate_v2_prepared_v1/Q16_CELL_INDEX_BOUNDED_V2.core.json",
+-    "blob": "f619eaf7537157478fdc7f97fe95be4dcb4eb3b9",
++    "path": "hia_variable24_v2r1_prepared_v1/Q16_CELL_INDEX_BOUNDED_V2.core.json",
++    "blob": "669468ba9e2cd2eca402ada927d3b4dd7bf090b6",
+     "bytes": 33359,
+-    "sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
++    "sha256": "b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e",
+     "functions": 4,
+     "blocks": 27,
+-    "source_ops": 195
++    "source_ops": 195,
++    "original_tree": "bf7262afb0b003f4ed349ec3377bb8bb923b0e00",
++    "original_blob": "f619eaf7537157478fdc7f97fe95be4dcb4eb3b9",
++    "original_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
++    "module_only_correction": {
++      "before": "pft971240.q16.variable_cell_index.v2",
++      "after": "pft971240_q16_variable_cell_index_v2"
++    }
+   },
+   "lifecycle_basis_actual_tree": "fecf105656ed916f422fa9f8fb5a99c4871de535",
+-  "namespace": "pft971240-q16-variable24-v2",
+-  "state_key": "q16_variable24_v2_actual_state"
++  "namespace": "pft971240-q16-variable24-v2r1",
++  "state_key": "q16_variable24_v2r1_actual_state",
++  "prior_actual_rejection": {
++    "code": "E_HIA_NAME",
++    "phase": "core_verification",
++    "module": "pft971240.q16.variable_cell_index.v2",
++    "new_namespace_required": true,
++    "old_rejected_context_reused": false
++  }
+ }
+--- v2/LITERAL_ORACLE_VARIABLE24_V2.json
++++ v2r1/LITERAL_ORACLE_VARIABLE24_V2.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "pft.q16-variable24.literal-oracle.v1",
+-  "source_core_sha256": "85f21fd7b72cf0617585d5d551ef32c2bf2026b4c56027f8e7b7c84c932785aa",
++  "source_core_sha256": "b992e2dedbe0ecb26f0d8a8360da6a01fb8377d358bb2e494610702a3184524e",
+   "entry": "q16_cell_index_bounded_v2",
+   "dimension": 128,
+   "valid_tested_counts": [
