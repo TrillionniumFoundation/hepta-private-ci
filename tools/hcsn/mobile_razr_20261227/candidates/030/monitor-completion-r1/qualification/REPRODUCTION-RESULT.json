@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.030.complete-source-reproduction-result.v1",
+  "passed": true,
+  "phone_operations": 0,
+  "apk_operations": 0,
+  "production_sources_recompiled": true,
+  "original_history_modified": false,
+  "original_inline_compile_script_available": false,
+  "recorded_compile_argv_replayed": true,
+  "manifest": {
+    "path": "/home/qq/hepta-razr-d1b5e200-monitor030-publication-r1/PUBLICATION-MANIFEST.json",
+    "bytes": 4380,
+    "sha256": "967168f7de84e08ebe4c25c5af1efa998516a4dacc88c4253a7da3967f1f5686"
+  },
+  "external_input_count": 456,
+  "commands": [
+    {
+      "label": "frontend",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-monitor030-publication-r1/reproduction/compile_frontend030.py",
+        "--root",
+        "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1",
+        "--recorded-receipt",
+        "/home/qq/hepta-razr-d1b5e200-monitor030-publication-r1/evidence/compile-r1/RESULT.json",
+        "--expected-class-pins",
+        "/home/qq/hepta-razr-d1b5e200-monitor030-publication-r1/reproduction/COMPILED-CLASS-PINS.json"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/frontend.stdout",
+        "bytes": 228,
+        "sha256": "3166c43525f857f3d8fdd0f7b0fb722488f1cfd9ef24f55ef7827db0eadca6d7"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/frontend.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "historical-overlay",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/source-r3/build_overlay.py"
+      ],
+      "returncode": 1,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/historical-overlay.stdout",
+        "bytes": 933,
+        "sha256": "854672c515fca1a0e6ffbccbf598134a21622eb3cae58198da9fb70e7ac0af55"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/historical-overlay.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "final-r4-regression",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/tests-r4/qualify.py"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/final-r4-regression.stdout",
+        "bytes": 543,
+        "sha256": "2a78724599b9736af15e6a99dc0021527f592c92794cbcd69ec0e156b0c6589c"
+      },
+      "stderr": {
+        "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/final-r4-regression.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "frontend_result": {
+    "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/compile-r1/RESULT.json",
+    "bytes": 16928,
+    "sha256": "d5d91b27775465d16a773d01e6ded6a470e38759e1983f2f6acc8b0d9172f1bf"
+  },
+  "historical_overlay_result": {
+    "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/overlay-r3/RESULT.json",
+    "bytes": 9589,
+    "sha256": "31f36008ae3aec172b10de815485062bfb259b16df5a5f34e2302ceb645d5a88"
+  },
+  "final_regression": {
+    "path": "/home/qq/hepta-razr-d1b5e200-monitor030-reproduction-r1/test-r4/RESULT.json",
+    "bytes": 5672,
+    "sha256": "f573e64ab8e325c172d062f49e6c0c2f016cbbe58f007194a23a4e9673ece966"
+  },
+  "baseline": {
+    "schema": "hepta.030.actual-monitor-host-test.v1",
+    "mode": "baseline",
+    "passed": true,
+    "checks": 4,
+    "expected_refusals": 1,
+    "phone_operations": 0
+  },
+  "fixed": {
+    "schema": "hepta.030.actual-monitor-host-test.v1",
+    "mode": "fixed",
+    "passed": true,
+    "checks": 140,
+    "expected_refusals": 35,
+    "phone_operations": 0
+  },
+  "exact_production_jar_and_donor_reproduced": true,
+  "original_sources_and_toolchain_preserved": true
+}

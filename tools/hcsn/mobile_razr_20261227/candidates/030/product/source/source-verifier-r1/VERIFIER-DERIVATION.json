@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.030.verifier-source-derivation.v1",
+  "parent": {
+    "path": "/tmp/hepta-razr-d1b5e200-work/product029/verify_package029.py",
+    "bytes": 17814,
+    "sha256": "260148e5ef0220ec0f501eba602222258c0d61b2135850b79d7bb3578cb5acb4"
+  },
+  "output": {
+    "path": "/tmp/hepta-razr-d1b5e200-work/product030/verify_package030.py",
+    "bytes": 19709,
+    "sha256": "a59374277777594a145234274c2861deed0b2d4f5f531ab5384143c6cc79987b"
+  },
+  "transformations": [
+    {
+      "before": "Independently read actual029 JAR/APK and inspect exact semantic method delta.",
+      "after": "Independently inspect actual030 against signed029 and the exact tested completion donor.",
+      "matches": 1
+    },
+    {
+      "before": "CONTRACT_SHA='f2f014c96e2abbb71b66fc60c1209601aca1a90a3fa2a11ba58d40b18287f160'",
+      "after": "CONTRACT_SHA='224449f3b8572943a0ed497b1d47243ec74318bdda9d05a8453afa79be3b736e'",
+      "matches": 1
+    },
+    {
+      "before": "PACKAGER_SHA='8d9decd1603953cc325a14ef866e1c3ed0484b6bd5ee77cd0120ebf1b7f00747'",
+      "after": "PACKAGER_SHA='1fe97ad774ef1436d1f1b436e763b50119c6e91559c89721438bf2012bbe1ced'",
+      "matches": 1
+    },
+    {
+      "before": "contract_path=Path(__file__).resolve().with_name('product029_contract.py')",
+      "after": "contract_path=Path('/home/qq/hepta-razr-daf91a-20261231/release022/product030-monitor-completion-r1/source-r1/product030_contract.py')",
+      "matches": 1
+    },
+    {
+      "before": "exact029 contract required",
+      "after": "exact030 contract required",
+      "matches": 1
+    },
+    {
+      "before": "hepta029_independent_inputs",
+      "after": "hepta030_independent_inputs",
+      "matches": 1
+    },
+    {
+      "before": "INSPECTOR=q.FIX/'ScopeBytecodeAudit.java'",
+      "after": "INSPECTOR=q.TASK/'source-verifier-r1/MonitorBytecodeAudit030.java'",
+      "matches": 1
+    },
+    {
+      "before": "INSPECTOR_SHA='ceacf8ebc53effdb159ee8ee6ffbc6c221aef943e685e6f03daaa13be2279479'",
+      "after": "INSPECTOR_SHA='a5a8bb65ab01ec2bcc53f783aeb944bf877f8e6bffd78b42d96b59673b585e9b'\nINSPECTOR_BYTES=2276",
+      "matches": 1
+    },
+    {
+      "before": "q.SIGNED028",
+      "after": "q.SIGNED029",
+      "matches": 3
+    },
+    {
+      "before": "def inspect_methods(p,inputs,run,f,b):\n    inspector={'path':str(INSPECTOR),'bytes':2357,'sha256':INSPECTOR_SHA};inputs.check(inspector)\n    exports=[]\n    for package in ('jdk.internal.org.objectweb.asm','jdk.internal.org.objectweb.asm.tree','jdk.internal.org.objectweb.asm.util'):\n        exports+=['--add-exports','java.base/'+package+'=ALL-UNNAMED']\n    out=run.root/'inspector-classes';out.mkdir()\n    java=f['tools']['java']\n    run.command('compile-semantic-inspector',[java,'-m','jdk.compiler/com.sun.tools.javac.Main',*exports,'-d',out,INSPECTOR])\n    before_raw=run.command('inspect-actual028',[java,*exports,'-cp',out,'ScopeBytecodeAudit',f['parent']['compiled_jar']['path']])\n    after_raw=run.command('inspect-actual029',[java,*exports,'-cp',out,'ScopeBytecodeAudit',b['compiled_jar']['path']])\n    before,after=methods(before_raw),methods(after_raw)\n    delta=[{'class':k[0],'method':k[1],'before':k in before,'after':k in after} for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]\n    expected=f['method_proof']['method_delta']\n    need(delta==expected,'independent actual028 to029 semantic method delta differs')\n    unchanged=sum(k in after and after[k]==v for k,v in before.items())\n    need(unchanged==96 and len(set(after)-set(before))==3 and not set(before)-set(after),'independent method retention differs')\n    report={'schema':'hepta.029.actual-semantic-method-comparison.v1','passed':True,\n        'parent':f['parent']['compiled_jar'],'candidate':b['compiled_jar'],'inspector':inspector,\n        'method_delta':delta,'unchanged_existing_methods':unchanged,'added_methods':3,'removed_methods':0,\n        'preserved_prepared_input_overlay_count':8,\n        'prepared_input_basis':'all non-allowlisted actual methods are bytecode-semantically equal; exact donor delivery identifies eight later route overlays',\n        'donor_delivery':q.ref(p.file_id(q.DELIVERY)),'phone_operations':0}\n    return run.write('METHOD-DELTA.json',p.encoded(report))\n",
+      "after": "def inspect_methods(p,inputs,run,f,b):\n    inspector={'path':str(INSPECTOR),'bytes':INSPECTOR_BYTES,'sha256':INSPECTOR_SHA};inputs.check(inspector)\n    exports=[]\n    for package in ('jdk.internal.org.objectweb.asm','jdk.internal.org.objectweb.asm.tree','jdk.internal.org.objectweb.asm.util'):\n        exports+=['--add-exports','java.base/'+package+'=ALL-UNNAMED']\n    out=run.root/'inspector-classes';out.mkdir();java=f['tools']['java']\n    run.command('compile-semantic-inspector',[java,'-m','jdk.compiler/com.sun.tools.javac.Main',*exports,'-d',out,INSPECTOR])\n    before_raw=run.command('inspect-actual029',[java,*exports,'-cp',out,'MonitorBytecodeAudit030',f['parent']['compiled_jar']['path']])\n    after_raw=run.command('inspect-actual030',[java,*exports,'-cp',out,'MonitorBytecodeAudit030',b['compiled_jar']['path']])\n    before,after_all=methods(before_raw),methods(after_raw)\n    ticket=q.PREFIX+'GeneralMonitorRequestCompletion';new_ticket={k:v for k,v in after_all.items() if k[0]==ticket}\n    after={k:v for k,v in after_all.items() if k[0]!=ticket}\n    need(not any(k[0]==ticket for k in before) and len(new_ticket)==7,'exact new completion class method cohort required')\n    delta=[{'class':k[0],'method':k[1],'before':k in before,'after':k in after} for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]\n    expected=[]\n    for row in f['method_proof']['modified_classes']:\n        expected.extend({'class':row['entry'][:-6],'method':m,'before':True,'after':True} for m in row['modified_existing_methods'])\n    m=q.PREFIX+'ProfileTaskPolicy$MonitorRead';a=q.PREFIX+'BackgroundDisplayBroker$PublicPolicyFailureAudit';t='L'+ticket+';'\n    expected += [\n      {'class':m,'method':'bindRequestCompletion(Ljava/lang/Object;'+t+')V','before':False,'after':True},\n      {'class':m,'method':'discardCompletedRequestDeadline(Ljava/lang/Exception;Ljava/lang/Object;'+t+'JJJZ)Z','before':False,'after':True},\n      {'class':a,'method':'recordCompletedRequestMonitorDiscard(Ljava/util/Map;)V','before':False,'after':True}]\n    expected.sort(key=lambda row:(row['class'],row['method']))\n    need(delta==expected,'independent actual029 ->030 semantic method delta differs')\n    unchanged=sum(k in after and after[k]==v for k,v in before.items())\n    need(unchanged==316 and len(set(after)-set(before))==3 and not set(before)-set(after),'existing method retention differs')\n    report={'schema':'hepta.030.actual-semantic-method-comparison.v1','passed':True,'parent':f['parent']['compiled_jar'],\n        'candidate':b['compiled_jar'],'inspector':inspector,'method_delta':delta,'unchanged_existing_methods':unchanged,\n        'modified_existing_methods':5,'added_methods_in_existing_classes':3,'new_class_method_count':7,'removed_methods':0,\n        'preserved_prepared_input_overlay_count':8,'prepared_input_basis':'all 2825 unrelated classes and all 316 non-allowlisted methods of changed original classes remain equal',\n        'old029_async_scope_preserved':True,'main028_guidance_preserved':True,\n        'donor_delivery':q.ref(b['functional_delivery']),'phone_operations':0}\n    return run.write('METHOD-DELTA.json',p.encoded(report))\n",
+      "matches": 1
+    },
+    {
+      "before": "parent028_proof",
+      "after": "parent029_proof",
+      "matches": 2
+    },
+    {
+      "before": "hepta-029-classes.jar",
+      "after": "hepta-030-classes.jar",
+      "matches": 1
+    },
+    {
+      "before": "need(set(classes)==set(old) and {n for n in old if old[n]!=classes[n]}==q.TARGETS\n         and all(classes[n]==f['donor'][n] for n in q.TARGETS),'actual complete029 JAR not exact028 plus donor')",
+      "after": "need(set(classes)==set(old)|q.ADDED and {n for n in old if old[n]!=classes[n]}==q.TARGETS\n         and all(classes[n]==f['donor'][n] for n in q.TARGETS|q.ADDED),'actual complete030 JAR not exact029 plus four-entry donor')",
+      "matches": 1
+    },
+    {
+      "before": "and delta['added_entries']==delta['removed_entries']==0",
+      "after": "and delta['added_entries']==1 and delta['removed_entries']==0\n         and delta['additions']==[{'name':n,'candidate':p.pin(classes[n])} for n in sorted(q.ADDED)]",
+      "matches": 1
+    },
+    {
+      "before": "q.ref(p.file_id(q.DELIVERY))",
+      "after": "q.ref(p.file_id(BUILD/'FUNCTIONAL-DELIVERY.json'))",
+      "matches": 3
+    },
+    {
+      "before": "source_mode='actual028_exact_three_class_method_overlay'",
+      "after": "source_mode='actual029_exact_completed_rpc_monitor_overlay'",
+      "matches": 1
+    },
+    {
+      "before": "expected_identity['parent028']",
+      "after": "expected_identity['parent029']",
+      "matches": 1
+    },
+    {
+      "before": "q.BUILD028",
+      "after": "q.BUILD029",
+      "matches": 1
+    },
+    {
+      "before": "expected_identity['incremental029']",
+      "after": "expected_identity['incremental030']",
+      "matches": 1
+    },
+    {
+      "before": "f['delivery']['sources'][:7]",
+      "after": "f['delivery']['sources']",
+      "matches": 2
+    },
+    {
+      "before": "'readonly_async_scope_split_from_owner_mutations':True",
+      "after": "'old029_async_scope_preserved':True,'exact_original_request_completion_required':True,\n        'discarded_monitor_is_not_policy_success':True,'original_deadlines_and_watchdogs_preserved':True",
+      "matches": 1
+    },
+    {
+      "before": "'incremental029/method-overlay/'",
+      "after": "'incremental030/method-overlay/'",
+      "matches": 1
+    },
+    {
+      "before": "actual029 build identity source provenance differs",
+      "after": "actual030 build identity source provenance differs",
+      "matches": 1
+    },
+    {
+      "before": "actual029 completion differs",
+      "after": "actual030 completion differs",
+      "matches": 1
+    },
+    {
+      "before": "class ABI plan not bound to actual029",
+      "after": "class ABI plan not bound to actual030",
+      "matches": 1
+    },
+    {
+      "before": "APK HIA plan not bound to actual029",
+      "after": "APK HIA plan not bound to actual030",
+      "matches": 1
+    },
+    {
+      "before": "changed_class_entries=3,modified_existing_methods=7,added_methods=3,unchanged_existing_methods=96,",
+      "after": "changed_class_entries=3,added_class_entries=1,modified_existing_methods=5,added_methods=3,unchanged_existing_methods=316,\n        new_class_method_count=7,old029_async_scope_preserved=True,original_deadlines_and_watchdogs_preserved=True,",
+      "matches": 1
+    },
+    {
+      "before": "parent028_signature_qualification_revalidated",
+      "after": "parent029_signature_qualification_revalidated",
+      "matches": 1
+    },
+    {
+      "before": "fresh independent029 verification directory required",
+      "after": "fresh independent030 verification directory required",
+      "matches": 1
+    },
+    {
+      "before": "qualified functional029 HOST build required",
+      "after": "qualified functional030 HOST build required",
+      "matches": 1
+    },
+    {
+      "before": "source-r1/package029.py",
+      "after": "source-r1/package030.py",
+      "matches": 1
+    },
+    {
+      "before": "        f=q.preflight(p,inputs)\n",
+      "after": "        f=q.preflight(p,inputs)\n        need(inputs.read(b['functional_delivery'])==p.encoded(f['delivery']),'actual030 functional delivery receipt differs')\n",
+      "matches": 1
+    },
+    {
+      "before": "hepta.029.",
+      "after": "hepta.030.",
+      "matches": 6
+    },
+    {
+      "before": "functional-flight-async-build",
+      "after": "functional-monitor-completion-build",
+      "matches": 1
+    },
+    {
+      "before": "flight-async-independent-verification",
+      "after": "monitor-completion-independent-verification",
+      "matches": 1
+    }
+  ]
+}

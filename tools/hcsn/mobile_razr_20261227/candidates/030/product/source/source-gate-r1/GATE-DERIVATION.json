@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.030.gate-source-derivation.v1",
+  "parent": {
+    "path": "/tmp/hepta-razr-d1b5e200-work/product029/controller_factory_functional_gate029.py",
+    "bytes": 18877,
+    "sha256": "74b1a8b350d5f04a9b11290885bdeda7aa6663153198f2da31b64e4a890fce80"
+  },
+  "output": {
+    "path": "/tmp/hepta-razr-d1b5e200-work/product030/controller_factory_functional_gate030.py",
+    "bytes": 21363,
+    "sha256": "0492576b786dcf6cf31ace95b3a0b0fe61a51dc35b1709637ebc45928b8497b8"
+  },
+  "transformations": [
+    {
+      "before": "product030-flight-async-r1",
+      "after": "product030-monitor-completion-r1",
+      "matches": 1
+    },
+    {
+      "before": "FUNCTIONAL_FLIGHT_ASYNC_READ_SCOPE_FIX",
+      "after": "FUNCTIONAL_EXACT_COMPLETED_RPC_MONITOR_DISCARD",
+      "matches": 1
+    },
+    {
+      "before": "EXPECTED={\n 'build_result':(TASK/'build-r1/BUILD-RESULT.json',209616,'d45a5d30a23098a953bf72283194adb160efad191d9c12227e565c576cdf075b'),\n 'sign_result':(RELEASE/'sign-r1/RESULT.json',4157,'9d936c7c117039d8afac5fe1053121e34f0154725de4452aea6b66ad76e0d7f8'),\n 'signing_input':(RELEASE/'SIGNING-INPUT.json',9880,'e72c7d2341dd366b17d9c8ebe5c82ff2eff2bd64d9a7ac56ad73d176c1612d6e'),\n 'signed_apk':(RELEASE/'sign-r1/hepta-local-0.568766030.0-hcsn-local-bg.apk',110207648,'6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4')}\nVERIFICATION={'path':str(TASK/'verify-r1/VERIFICATION.json'),'bytes':219511,'sha256':'4bf02208109129e71e08c37e796830656be3d11eb8ca23a69325f43c4220f48f'}\nSOURCES={\n 'contract':(TASK/'source-r1/product030_contract.py','f2f014c96e2abbb71b66fc60c1209601aca1a90a3fa2a11ba58d40b18287f160'),\n 'packager':(TASK/'source-r1/package030.py','8d9decd1603953cc325a14ef866e1c3ed0484b6bd5ee77cd0120ebf1b7f00747'),\n 'verifier':(TASK/'source-verifier-r1/verify_package030.py','260148e5ef0220ec0f501eba602222258c0d61b2135850b79d7bb3578cb5acb4'),\n 'signer':(TASK/'source-r1/sign_hcsn_candidate030.py','54daef6cc6dd2a7e912b22008f42554e3ece36a6a4e6ab5157e4c3b8dc05756a'),\n 'preparer':(TASK/'source-signing-r1/prepare_signing030.py','11d54af9817bbf972b7e8d7be396f2953b6948cd9c08d458d967de29c8b35cea')}",
+      "after": "EXPECTED={\n 'build_result':(TASK/'build-r1/BUILD-RESULT.json',214360,'89bf7757fd5004321f5de1e4f8054c13325bce2172abea6bd69398f355b2ff8c'),\n 'sign_result':(RELEASE/'sign-r1/RESULT.json',4169,'b66fe9a547fc51b7033285825748aff71a164588ac24363695ac57064421e487'),\n 'signing_input':(RELEASE/'SIGNING-INPUT.json',10045,'fc8015741ec9296d040788e3444e77a0361915693db2e8ecd4e1f8a3540a6df2'),\n 'signed_apk':(RELEASE/'sign-r1/hepta-local-0.568766030.0-hcsn-local-bg.apk',110211744,'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e')}\nVERIFICATION={'path':str(TASK/'verify-r1/VERIFICATION.json'),'bytes':224986,'sha256':'cebf639e35b27247b5b53eb5c16dbd1c3e39cbab7100874de03cfd315ae425e7'}\nSOURCES={\n 'contract':(TASK/'source-r1/product030_contract.py','224449f3b8572943a0ed497b1d47243ec74318bdda9d05a8453afa79be3b736e'),\n 'packager':(TASK/'source-r1/package030.py','1fe97ad774ef1436d1f1b436e763b50119c6e91559c89721438bf2012bbe1ced'),\n 'verifier':(TASK/'source-verifier-r1/verify_package030.py','a59374277777594a145234274c2861deed0b2d4f5f531ab5384143c6cc79987b'),\n 'signer':(TASK/'source-signing-r1/sign_hcsn_candidate030.py','abcbdaca93dc33fff1e86d55869fe201044407e5afc626057473f6647483d8e7'),\n 'preparer':(TASK/'source-signing-r1/prepare_signing030.py','47fa71f1021c02692866e194915c9effad8c47ce971063efae60671d11b2c9bb')}\n",
+      "matches": 1
+    },
+    {
+      "before": "functional-flight-async-build",
+      "after": "functional-monitor-completion-build",
+      "matches": 1
+    },
+    {
+      "before": "flight-async-independent-verification",
+      "after": "monitor-completion-independent-verification",
+      "matches": 1
+    },
+    {
+      "before": "parent028_proof",
+      "after": "parent029_proof",
+      "matches": 1
+    },
+    {
+      "before": "q.SIGNED028",
+      "after": "q.SIGNED029",
+      "matches": 1
+    },
+    {
+      "before": "fingerprint(p.file_id(q.DELIVERY))",
+      "after": "fingerprint(p.file_id(TASK/'build-r1/FUNCTIONAL-DELIVERY.json'))",
+      "matches": 1
+    },
+    {
+      "before": "    f=q.preflight(p,inputs)\n",
+      "after": "    f=q.preflight(p,inputs)\n    need(inputs.read(b['functional_delivery'])==p.encoded(f['delivery']),'actual030 delivery differs')\n",
+      "matches": 1
+    },
+    {
+      "before": "qualification['unchanged_existing_methods']==96 and qualification['modified_existing_methods']==7",
+      "after": "qualification['unchanged_existing_methods']==316 and qualification['modified_existing_methods']==5",
+      "matches": 1
+    },
+    {
+      "before": "and qualification['added_methods']==3 and qualification['unchanged_class_entries']==2825",
+      "after": "and qualification['added_methods']==3 and qualification['unchanged_class_entries']==2825\n         and qualification['added_class_entries']==1 and qualification['new_class_method_count']==7\n         and qualification['old029_async_scope_preserved'] is True and qualification['original_deadlines_and_watchdogs_preserved'] is True",
+      "matches": 1
+    },
+    {
+      "before": "inspect-actual028",
+      "after": "inspect-actual029",
+      "matches": 1
+    },
+    {
+      "before": "'ScopeBytecodeAudit'",
+      "after": "'MonitorBytecodeAudit030'",
+      "matches": 2
+    },
+    {
+      "before": "    before,after=v.methods(cached[labels[1]]),v.methods(cached[labels[2]])\n    changed=[{'class':k[0],'method':k[1],'before':k in before,'after':k in after} for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]\n    need(changed==f['method_proof']['method_delta'] and sum(k in after and after[k]==x for k,x in before.items())==96\n         and len(set(after)-set(before))==3 and not set(before)-set(after),'actual semantic method delta differs')\n    method=p.parse(inputs.read(qualification['method_delta']));actual['method_delta']=fingerprint(qualification['method_delta'])\n    need(method['passed'] is True and method['method_delta']==changed and method['unchanged_existing_methods']==96\n         and method['preserved_prepared_input_overlay_count']==8 and fingerprint(method['candidate'])==fingerprint(b['compiled_jar'])\n         and fingerprint(method['parent'])==fingerprint(f['parent']['compiled_jar']),'actual method delta receipt differs')\n",
+      "after": "    before,after_all=v.methods(cached[labels[1]]),v.methods(cached[labels[2]])\n    ticket=q.PREFIX+'GeneralMonitorRequestCompletion'\n    new_ticket={k:x for k,x in after_all.items() if k[0]==ticket};after={k:x for k,x in after_all.items() if k[0]!=ticket}\n    need(len(new_ticket)==7 and not any(k[0]==ticket for k in before),'new completion class method cohort differs')\n    changed=[{'class':k[0],'method':k[1],'before':k in before,'after':k in after} for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]\n    expected=[]\n    for row in f['method_proof']['modified_classes']:\n        expected.extend({'class':row['entry'][:-6],'method':m,'before':True,'after':True} for m in row['modified_existing_methods'])\n    m=q.PREFIX+'ProfileTaskPolicy$MonitorRead';a=q.PREFIX+'BackgroundDisplayBroker$PublicPolicyFailureAudit';t='L'+ticket+';'\n    expected += [\n      {'class':m,'method':'bindRequestCompletion(Ljava/lang/Object;'+t+')V','before':False,'after':True},\n      {'class':m,'method':'discardCompletedRequestDeadline(Ljava/lang/Exception;Ljava/lang/Object;'+t+'JJJZ)Z','before':False,'after':True},\n      {'class':a,'method':'recordCompletedRequestMonitorDiscard(Ljava/util/Map;)V','before':False,'after':True}]\n    expected.sort(key=lambda row:(row['class'],row['method']))\n    need(changed==expected and sum(k in after and after[k]==x for k,x in before.items())==316\n         and len(set(after)-set(before))==3 and not set(before)-set(after),'actual semantic method delta differs')\n    method=p.parse(inputs.read(qualification['method_delta']));actual['method_delta']=fingerprint(qualification['method_delta'])\n    need(method['passed'] is True and method['method_delta']==changed and method['unchanged_existing_methods']==316\n         and method['modified_existing_methods']==5 and method['added_methods_in_existing_classes']==3 and method['new_class_method_count']==7\n         and method['preserved_prepared_input_overlay_count']==8 and fingerprint(method['candidate'])==fingerprint(b['compiled_jar'])\n         and fingerprint(method['parent'])==fingerprint(f['parent']['compiled_jar']),'actual method delta receipt differs')\n",
+      "matches": 1
+    },
+    {
+      "before": "need(set(classes)==set(old) and {n for n in old if old[n]!=classes[n]}==q.TARGETS\n         and all(classes[n]==f['donor'][n] for n in q.TARGETS) and classes[q.MAIN]==old[q.MAIN],\n         'actual complete030 must equal028 plus exact donor')",
+      "after": "need(set(classes)==set(old)|q.ADDED and {n for n in old if old[n]!=classes[n]}==q.TARGETS\n         and all(classes[n]==f['donor'][n] for n in q.TARGETS|q.ADDED) and classes[q.MAIN]==old[q.MAIN],\n         'actual complete030 must equal029 plus exact four-entry donor')",
+      "matches": 1
+    },
+    {
+      "before": "and delta['added_entries']==delta['removed_entries']==0",
+      "after": "and delta['added_entries']==1 and delta['removed_entries']==0\n         and delta['additions']==[{'name':n,'candidate':p.pin(classes[n])} for n in sorted(q.ADDED)]",
+      "matches": 1
+    },
+    {
+      "before": "    delta=p.parse(inputs.read(b['class_delta']))\n",
+      "after": "    readonly_names=sorted(n for n in old if 'ExplicitReadOnly' in n and n.endswith('.class'))\n    need(readonly_names and all(classes[n]==old[n] for n in readonly_names),'existing ExplicitReadOnly classes differ')\n    readonly_class_pins={n:p.pin(classes[n]) for n in readonly_names}\n    delta=p.parse(inputs.read(b['class_delta']))\n",
+      "matches": 1
+    },
+    {
+      "before": "identity['source_mode']=='actual028_exact_three_class_method_overlay'",
+      "after": "identity['source_mode']=='actual029_exact_completed_rpc_monitor_overlay'",
+      "matches": 1
+    },
+    {
+      "before": "and identity['incremental028']==f['identity']['incremental028'] and identity['incremental030']['scope']==SCOPE",
+      "after": "and identity['incremental028']==f['identity']['incremental028'] and identity['incremental029']==f['identity']['incremental029']\n         and identity['incremental030']['scope']==SCOPE",
+      "matches": 1
+    },
+    {
+      "before": "'functional_scope':{'scope':SCOPE,'changed_classes':sorted(q.TARGETS),'changed_class_entries':3,",
+      "after": "'functional_scope':{'scope':SCOPE,'changed_classes':sorted(q.TARGETS),'changed_class_entries':3,\n            'added_classes':sorted(q.ADDED),'added_class_entries':1,'removed_class_entries':0,'new_class_method_count':7,",
+      "matches": 1
+    },
+    {
+      "before": "'modified_existing_methods':7,'added_methods':3,'unchanged_existing_methods':96,",
+      "after": "'modified_existing_methods':5,'added_methods':3,'unchanged_existing_methods':316,\n            'explicit_read_only_class_pins':readonly_class_pins,'explicit_read_only_classes_preserved':True,",
+      "matches": 1
+    },
+    {
+      "before": "'readonly_async_scope_split_from_owner_mutations':True,'business_phone_qualified':False,",
+      "after": "'old029_async_scope_preserved':True,'original_deadlines_and_watchdogs_preserved':True,\n            'exact_original_request_completion_required':True,'discarded_monitor_is_not_policy_success':True,\n            'business_phone_qualified':False,",
+      "matches": 1
+    }
+  ],
+  "phone_operations": 0
+}

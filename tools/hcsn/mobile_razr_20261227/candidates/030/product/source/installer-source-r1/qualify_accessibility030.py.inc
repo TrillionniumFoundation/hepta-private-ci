@@ -1,0 +1,43 @@
+api=i.module(i.ACCESSIBILITY_MODULE,'actual030_binding_parser_qualification')
+manager=i.pinned(i.ACCESSIBILITY_MANAGER_FIXTURE).decode();service=i.pinned(i.ACCESSIBILITY_SERVICE_FIXTURE).decode()
+settings={'0:enabled_accessibility_services':c['restore']['settings_after'],'0:accessibility_enabled':'1'}
+positive=api.require_connected(manager,service,settings)
+check(positive['passed'] is True and positive['activity_service']['process_id']==30323 and positive['settings_only_evidence_accepted'] is False,'actual root-restored manager + active binder accepted')
+historical=i.require_accessibility_restoration(b)
+check(historical['current_phone_binding_verified'] is False and historical['fresh_preinstall_and_postinstall_binding_required'] is True,'historic a11y evidence is not fresh installation authority')
+def a11y_case(name,m=manager,a=service,v=None):
+ try:api.require_connected(m,a,settings if v is None else v)
+ except RuntimeError as e:
+  check(str(e).startswith('A11Y_'),name);refusals.append({'name':name,'type':type(e).__name__})
+ else:raise AssertionError('expected a11y refusal: '+name)
+def once(text,before,after):
+ check(before in text,'fixture mutation exists: '+before[:50]);return text.replace(before,after,1)
+a11y_case('settings disabled',v={**settings,'0:accessibility_enabled':'0'})
+a11y_case('Hepta absent from enabled settings',v={**settings,'0:enabled_accessibility_services':'com.motorola.actioncore/.screenhelper.TalkBackService'})
+negative_context=i.decode(i.read(ROOT.parent/'installer-inputs-r1/INPUT-CONTEXT.json'))
+a11y_case('actual disconnected manager fixture rejected',m=i.pinned(negative_context['files']['manager_disconnected']).decode())
+a11y_case('manager foreground user changed',m=once(manager,'currentUserId=0','currentUserId=10'))
+a11y_case('manager bound label absent',m=once(manager,'label=Hepta 手机助手,','label=Other service,'))
+comp='{org.trillionnium.hepta.local/org.trillionnium.hepta.local.HeptaAccessibilityService}'
+a11y_case('Hepta pending binding is not connected',m=once(manager,'Binding services:{}','Binding services:{'+comp+'}'))
+a11y_case('Hepta crashed is not connected',m=once(manager,'Crashed services:{}','Crashed services:{'+comp+'}'))
+a11y_case('manager enabled set differs',m=once(manager,', '+comp,''))
+a11y_case('old historical ConnectionRecord list cannot prove active service',a=service[service.index('  Connection bindings to services:'):])
+a11y_case('wrong active user',a=once(service,'  User 0 active services:','  User 10 active services:'))
+a11y_case('wrong component',a=service.replace('.HeptaAccessibilityService','.OtherService'))
+a11y_case('wrong service UID',a=once(service,'/u0a481}','/u0a482}'))
+a11y_case('wrong bind permission',a=once(service,'permission=android.permission.BIND_ACCESSIBILITY_SERVICE','permission=android.permission.INTERNET'))
+a11y_case('wrong caller package',a=once(service,' c:android}',' c:other}'))
+a11y_case('wrong system calling UID',a=once(service,'recentCallingUid=1000','recentCallingUid=10481'))
+a11y_case('requested but no received binder',a=once(service,'received=true','received=false'))
+a11y_case('binder not bound',a=once(service,'hasBound=true','hasBound=false'))
+a11y_case('null binder',a=once(service,'binder=android.os.BinderProxy@c589f78','binder=null'))
+a11y_case('wrong binding client',a=once(service,':system/1000}',':other/1000}'))
+a11y_case('null active process',a=once(service,'app=ProcessRecord{c91d11d 30323:org.trillionnium.hepta.local/u0a481}','app=null'))
+newpid=api.require_connected(manager,service.replace('30323:org.trillionnium.hepta.local/u0a481','30324:org.trillionnium.hepta.local/u0a481'),settings)
+check(newpid['activity_service']['process_id']==30324,'new connected process PID accepted after package update')
+for name,key in [('a11y parser changed','accessibility_binding_gate'),('root restore receipt changed','accessibility_restoration')]:
+ wrong=copy.deepcopy(b);wrong[key]['sha256']='0'*64
+ try:i.require_accessibility_restoration(wrong)
+ except RuntimeError as e:checks.append(name);refusals.append({'name':name,'type':type(e).__name__})
+ else:raise AssertionError('changed restoration source accepted')

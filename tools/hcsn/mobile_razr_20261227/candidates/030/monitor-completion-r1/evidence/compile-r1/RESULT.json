@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.030.monitor-source-compile.v1",
+  "phone_operations": 0,
+  "passed": true,
+  "commands": [
+    {
+      "name": "baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/baseline/org/trillionnium/hepta/background/ProfileTaskPolicy.java"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "candidate",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/candidate-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/candidate/org/trillionnium/hepta/background/ProfileTaskPolicy.java",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/source/org/trillionnium/hepta/background/GeneralMonitorRequestCompletion.java"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-classpath",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/candidate-classes:/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/compile-r1/audit-classes",
+        "/home/qq/hepta-razr-d1b5e200-controller029-r1/flight-monitor-deadline-r1/donor_stub/org/trillionnium/hepta/background/BackgroundDisplayBroker.java"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "javap-ProfileTaskPolicy$MonitorRead$Scope",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+        "-p",
+        "-c",
+        "-s",
+        "org.trillionnium.hepta.background.ProfileTaskPolicy$MonitorRead$Scope"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "javap-BrokerProtocol$Config",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+        "-p",
+        "-c",
+        "-s",
+        "org.trillionnium.hepta.background.BrokerProtocol$Config"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "javap-BrokerProtocol$Request",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+        "-p",
+        "-c",
+        "-s",
+        "org.trillionnium.hepta.background.BrokerProtocol$Request"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "javap-BrokerProtocol$Receipts",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+        "-p",
+        "-c",
+        "-s",
+        "org.trillionnium.hepta.background.BrokerProtocol$Receipts"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "name": "javap-BackgroundDisplayBroker$PublicPolicyFailureAudit",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product029-flight-async-r1/build-r1/hepta-029-classes.jar",
+        "-p",
+        "-c",
+        "-s",
+        "org.trillionnium.hepta.background.BackgroundDisplayBroker$PublicPolicyFailureAudit"
+      ],
+      "returncode": 0,
+      "stderr": ""
+    }
+  ]
+}
