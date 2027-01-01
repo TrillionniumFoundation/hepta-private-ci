@@ -1,0 +1,72 @@
+{
+  "schema": "r386-root-canonical-whole-archive-actual-join-v1",
+  "status": "PASS",
+  "archive": {
+    "bytes": 18088560,
+    "sha256": "742e9463a7dd905f5120bf2627cdad810f862776297cb0bfacec0dfea7117f00"
+  },
+  "tar": {
+    "bytes": 72826880,
+    "sha256": "e8730d0df26100e1c9d9a1dbbddb59cb7cb0841a5e05136acf1df1a87654405c"
+  },
+  "members": 123,
+  "run_members": 122,
+  "run_bytes": 72660277,
+  "original_owner": {
+    "bytes": 353672,
+    "sha256": "e5a7c6501f0649e8bae5aa3d5d2a6f90056dfefd1d387f5e9d27c327e1017a57"
+  },
+  "original_worker": {
+    "bytes": 482701,
+    "sha256": "7a60c950fe1e7d8db3a202f869dfc1c3820154ccca0f0cd51d5873824b4a447f"
+  },
+  "cases": [
+    {
+      "case_id": "T0",
+      "kind": "image",
+      "reads": 25,
+      "valid_length": 784,
+      "output_error": {
+        "denominator_hex": "0x100000000000000000000000000000000",
+        "numerator_hex": "0x2a3041317507439ebe2aea74f"
+      },
+      "output_error_display": "6.139233994932794e-10",
+      "original_coarse_display": "0.9390087115314718",
+      "local_rows": 75
+    },
+    {
+      "case_id": "T1",
+      "kind": "speech",
+      "reads": 128,
+      "valid_length": 4096,
+      "output_error": {
+        "denominator_hex": "0x100000000000000000000000000000000",
+        "numerator_hex": "0x19a14bdfa5983e4a3adaf30da9"
+      },
+      "output_error_display": "5.96746429558168e-09",
+      "original_coarse_display": "1.501487464789786",
+      "local_rows": 384
+    },
+    {
+      "case_id": "T2",
+      "kind": "speech",
+      "reads": 2,
+      "valid_length": 33,
+      "output_error": {
+        "denominator_hex": "0x40000000000000000000000000000000",
+        "numerator_hex": "0x102fcff7bf4b2c6688efcb27"
+      },
+      "output_error_display": "5.888711561500611e-11",
+      "original_coarse_display": "1.242688960865174",
+      "local_rows": 6
+    }
+  ],
+  "new_scientific_calls": 0,
+  "original_Q2_collection_complete": false,
+  "new_LOCAL_outputs_computed": false,
+  "original_actual_scale_observed": false,
+  "new_generator_FP_bridge_proved": false,
+  "peer_review_full_source_read": true,
+  "peer_structural_checks": 996,
+  "scope": "Root independently read every original archive member and joined exact owner/worker identity, reference scale, conditional outcomes and arithmetic display; 996 checks belong to the separate saved-stream verifier, not new science."
+}
