@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.hia.hmm-moment.saved-replay001.root-approval.v1",
+  "reviewed_at_utc": "2027-01-01 06:44:54 UTC",
+  "source_bundle": "3943c75025c22066ea6455afab7ccc6c23837397",
+  "source_bundle_bytes": 1243697,
+  "source_bundle_sha256": "98c8dfba9b9ad01c0f48ed59d510a7a333a60b8476e3db6d8e68ef1cffaf8fe1",
+  "all29entries_verified": true,
+  "binary_verification": "Two NPZ entries are base64 and were verified after decoding. An initial generic UTF8 checker was inapplicable to those two entries; it did not run candidate code.",
+  "plan_sha256": "b1f188bacfa074188dbf00c43766eb50b082882d16c64162d0eb3181f91bf574",
+  "full_new_sources_read": [
+    "replay_saved_moments001.py",
+    "extract_saved_inputs.py",
+    "verify_saved_checkpoint.py"
+  ],
+  "design_and_plan_full_read": true,
+  "existing_support": "Exact existing qualification/build/runtime source pins retain their prior complete review and actual execution scope.",
+  "findings": [
+    "Input extractor uses only original n/su/sv and completion provenance, not expected parameters or hidden labels.",
+    "Both VM/native returns are durably sealed before stored-checkpoint comparator import.",
+    "Comparator binds original RESULT, receipt ledger, seven bounded NPY members, all six arrays, original parent/content identity, and exact twelve tied Q16 blocks.",
+    "No NumPy/actor/fitter imports or new observation generation.",
+    "Original disadvantage and old 585-check scope are preserved; this new post-exposure arithmetic/byte replay has only two cases."
+  ],
+  "authorized": {
+    "source_preparation": "Only the declared independent new source/plan files, exact-byte write/readback and AST preparation; do not modify original sources or outputs.",
+    "execution": "One exact proposed request after successful preparation and input absence checks.",
+    "request": {
+      "host": "x230",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-B",
+        "-S",
+        "/home/qian/work/hepta-hmm-moment-hia-ed6d/saved_replay001/source/replay_saved_moments001.py",
+        "--plan-sha256",
+        "b1f188bacfa074188dbf00c43766eb50b082882d16c64162d0eb3181f91bf574"
+      ],
+      "cwd": "/home/qian/work/hepta-hmm-moment-hia-ed6d/saved_replay001/source",
+      "idempotency_key": "hepta-hmm-hia-saved-replay001-once001-ed6d",
+      "timeout_seconds": 45,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15
+    },
+    "max_dispatches": 1,
+    "max_vm": 2,
+    "max_native": 2,
+    "max_saved_checkpoint_comparisons": 2,
+    "fits": 0,
+    "actor_calls": 0,
+    "observation_generation": 0,
+    "production_adoption": false,
+    "automatic_retry": false
+  },
+  "required_after": [
+    "Authoritative original job status and complete stdout/stderr",
+    "All actual output files including failures/partial prefix",
+    "Source/runtime/compiler before and after",
+    "Original budgets and final counters; no OOM0 claim without memory.events",
+    "No re-dispatch if effect unknown; query the same job/key"
+  ],
+  "conclusion": "APPROVE_EXACT_BOUNDED_POSTEXPOSURE_REPLAY_ONCE"
+}

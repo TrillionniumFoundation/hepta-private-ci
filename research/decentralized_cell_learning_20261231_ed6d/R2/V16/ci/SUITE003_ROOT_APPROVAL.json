@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.ci.offline37.recorder003.root-review.v1",
+  "utc": "2027-01-01 06:26:00 UTC",
+  "review_bundle": "2ac27ba072657a3e5406fa7773d1a65eb6d1c0d5",
+  "source_bundle": "44f43d083cc671865108d34fd8af3919b308ea52",
+  "actual_recorder_control": "40f60128d8def168d19e30ec667e5d7dc975285b",
+  "source_16_and_review_10_and_actual_11_file_hashes_match": true,
+  "full_plan_provider_request_materializer_scanner_delta_design_read": true,
+  "original_runner_reconstructed_exact": {
+    "bytes": 26950,
+    "sha": "0b278c6778def4efee6c6a2eff8d68e7c1663754"
+  },
+  "unchanged_tests": 37,
+  "unchanged_dependencies": 18,
+  "unchanged_production_candidate_files": 5,
+  "decision": "APPROVE_CREATE_ONLY_PREPARATION_THEN_ONE_NEW_REVISION_OFFLINE37_REQUEST_AFTER_ACTUAL_PREPARATION_SUCCESS",
+  "preparation_plan": {
+    "schema": "hepta.event-pair.offline37.prepare-plan.v3",
+    "status": "NOT_DISPATCHED_ROOT_REVIEW_PENDING",
+    "root": "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1",
+    "source_bundle": "44f43d083cc671865108d34fd8af3919b308ea52",
+    "source_pin": {
+      "bytes": 627032,
+      "sha256": "3279350544ac9b22d4fbd6942cd5092def1c92c04f72c23f1376c512d208b65f"
+    },
+    "provider": {
+      "bytes": 3702,
+      "sha256": "fb6333cf7dc49be2637124e7773ad80670f45046ee0fa3ab880a3c764e17401b"
+    },
+    "materializer": {
+      "bytes": 10501,
+      "sha256": "f9daa6946d719d2a1308014da3ea32c7819a88224a86d2cbc6fd47d5d98e4c3b"
+    },
+    "input": {
+      "bytes": 716948,
+      "sha256": "c6f3aa8d075cbb24496118db30ad5065626d5d87ad592abdf66e1a3f3b8ec65b"
+    },
+    "expected_ast": 15,
+    "expected_dependency_files": 18,
+    "expected_package_files": 16,
+    "test_imports": 0,
+    "maximum_suite_entries_during_preparation": 0,
+    "materializer_text_edits": [
+      {
+        "from": "/home/qian/work/hepta-event-pair-offline37-ed6d-v1",
+        "to": "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1",
+        "count": 1
+      },
+      {
+        "from": "hepta.event-pair.offline37.source-bundle.v2",
+        "to": "hepta.event-pair.offline37.source-bundle.v3",
+        "count": 1
+      },
+      {
+        "from": "source-only002",
+        "to": "source-only003",
+        "count": 5
+      }
+    ],
+    "limits": {
+      "cpu": [
+        10,
+        12
+      ],
+      "as": 268435456,
+      "fsize": 2097152,
+      "input": 1048576,
+      "output_total": 8388608,
+      "wall_timer": 20,
+      "h_timeout": 45
+    },
+    "future_suite_request": {
+      "host": "x230",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-B",
+        "-S",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/RUN_OFFLINE37.py",
+        "--plan",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/PLAN.json",
+        "--provider",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/PROVIDER.json",
+        "--dependencies",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/ORIGINAL_DEPENDENCIES.json",
+        "--candidate",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/ORIGINAL_CANDIDATE.json",
+        "--roster",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/TEST_ROSTER.json",
+        "--output",
+        "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/execution001",
+        "--plan-sha256",
+        "b3f848ea7aaa7818f201ad9f37b586878916cbfbdf60becb54e81b3f52aad21c",
+        "--provider-sha256",
+        "fb6333cf7dc49be2637124e7773ad80670f45046ee0fa3ab880a3c764e17401b"
+      ],
+      "cwd": "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1",
+      "idempotency_key": "hepta-event-pair-offline37-recorder003-ed6d-v1",
+      "timeout_seconds": 150,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 5
+    }
+  },
+  "suite_request": {
+    "host": "x230",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-B",
+      "-S",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/RUN_OFFLINE37.py",
+      "--plan",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/PLAN.json",
+      "--provider",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/PROVIDER.json",
+      "--dependencies",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/ORIGINAL_DEPENDENCIES.json",
+      "--candidate",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/ORIGINAL_CANDIDATE.json",
+      "--roster",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/source-only003/TEST_ROSTER.json",
+      "--output",
+      "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1/execution001",
+      "--plan-sha256",
+      "b3f848ea7aaa7818f201ad9f37b586878916cbfbdf60becb54e81b3f52aad21c",
+      "--provider-sha256",
+      "fb6333cf7dc49be2637124e7773ad80670f45046ee0fa3ab880a3c764e17401b"
+    ],
+    "cwd": "/home/qian/work/hepta-event-pair-offline37-recorder003-ed6d-v1",
+    "idempotency_key": "hepta-event-pair-offline37-recorder003-ed6d-v1",
+    "timeout_seconds": 150,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "scope": "Original offline Git fixtures only. Not native/science, real Actions event, current main integration, production activation or whole-repo qualification.",
+  "controls": "13 behavior/18 timing/6 profiles actual success. Fixed static trusted tree measurements do not imply whole-suite speedup or old CPU attribution.",
+  "failure": "Preserve original002 failure and all new outputs. Any unknown inspect original key/job only; no automatic retry or new key.",
+  "integration": "Do not overwrite five files onto new main; original PR8906 helpers/lane/freshness and normal integration remain required."
+}

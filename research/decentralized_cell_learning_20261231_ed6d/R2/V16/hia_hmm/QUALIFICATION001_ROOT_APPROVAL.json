@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.hmm.hia.qualification001.root_review.v1",
+  "utc": "2027-01-01 06:23:46 UTC",
+  "source_blob": "7fa66265182557b26a8166a10390dc9c205fb535",
+  "source_sha256": "5a69dceb1f919d73a9f71fbb7d025c04dc5c9f1e7721928da15b2c7e01d002f2",
+  "all_25_source_hashes_match": true,
+  "actual_build_blob": "6c471462da7568c5968735386d696bd87761cde4",
+  "all_29_build_original_hashes_match": true,
+  "full_driver_patch_native_reference_checks_design_plan_request_read": true,
+  "request": {
+    "schema": "hepta.hia.hmm-moment.qualification001.proposed-request.v1",
+    "state": "FROZEN_NOT_DISPATCHED_AWAITING_ROOT_REVIEW",
+    "source_program_bundle": "b542b5ca4512728b84471d007b21be8fa20dc13b",
+    "actual_build_bundle": "6c471462da7568c5968735386d696bd87761cde4",
+    "plan_sha256": "b7e0c01e29a34706b1b990d2179b508145568e709ed151671bbb6307c706de52",
+    "request": {
+      "host": "x230",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-B",
+        "-S",
+        "/home/qian/work/hepta-hmm-moment-hia-ed6d/qualification001/source/hmm/qualify_native_001.py",
+        "--plan-sha256",
+        "b7e0c01e29a34706b1b990d2179b508145568e709ed151671bbb6307c706de52"
+      ],
+      "cwd": "/home/qian/work/hepta-hmm-moment-hia-ed6d/qualification001/source",
+      "idempotency_key": "hepta-hmm-hia-x230-qualification001-once001-ed6d",
+      "timeout_seconds": 45,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 15
+    },
+    "vm_calls_max": 44,
+    "native_calls_max": 52,
+    "reference_cases_max": 44,
+    "scientific_dispatches_max": 1,
+    "automatic_retry": false
+  },
+  "decision": "APPROVED_SINGLE_FROZEN_44_NUMERIC_8_ABI_2_RELATION_QUALIFICATION_AFTER_EXACT_PREPARATION",
+  "source_preparation_required": "Create-only source materialization with exact bytes/AST and absent output directory, no scientific call before that evidence.",
+  "automatic_retry": false,
+  "scope": "Finite arithmetic/ABI comparison only; no fitter, actor, observation generation, production adoption, general compiler refinement, BP replacement or PoUW.",
+  "cost_scope": "Retain complete process/native/VM/reference and output custody windows. No OOM0 claim: inherited guard does not read memory.events.",
+  "unknown": "Read original key/job only, no substitute key."
+}

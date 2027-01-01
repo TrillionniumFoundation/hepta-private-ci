@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.regime-em.source-protocol.v1",
+  "status": "FROZEN_SOURCE_ONLY",
+  "parent_primary_bundle": "ad22f117306c1a6ef66f491a84ff9f8c91850367",
+  "source_files": {
+    "theory": {
+      "git_blob": "55f9c1547bd797e9b5243a6fdc2b57a292a6bcbc",
+      "bytes": 9180,
+      "sha256": "abc760f02f07349a0bb3eab6cf73f194a1f533d81fac01f47ce85f9d9d15110c"
+    },
+    "primary": {
+      "git_blob": "f1807e4dc48919fe12cf7d4057a8611ef2ec9976",
+      "bytes": 18693,
+      "sha256": "b9f1199a36276f32d50b698aa92dc3fec5e88b1cdc80e1c829d16e1b3834b517"
+    }
+  },
+  "science_permission": "No science execution authorized by this source freeze. Root and independent source review precede a separate bounded execution contract.",
+  "model": {
+    "states": [
+      1,
+      -1
+    ],
+    "initial_sign_marginal": [
+      "1/2",
+      "1/2"
+    ],
+    "transition_axis": "next,previous",
+    "initial": {
+      "h": "6882/65536",
+      "p": "49152/65536"
+    },
+    "box": {
+      "h": [
+        "1/64",
+        "31/64"
+      ],
+      "p": [
+        "33/64",
+        "63/64"
+      ]
+    },
+    "parameters_learned": [
+      "h",
+      "p"
+    ],
+    "fixed": [
+      "initial sign prior",
+      "twelve-block tying",
+      "redraw distribution",
+      "reset",
+      "readout"
+    ],
+    "objective": "Mean observed marginal negative log likelihood of exactly the training observations"
+  },
+  "fit": {
+    "episodes": 64,
+    "episode_length": 64,
+    "observations": 4096,
+    "transitions": 4032,
+    "rounds": 32,
+    "convergence_early_stop": false,
+    "test_selection": false,
+    "latent_label_access": false,
+    "maximum_parameters": 2,
+    "precision": "Python float; scaled forward/backward",
+    "gradient_calls": 0,
+    "backward_inference": true
+  },
+  "numerical_gate": {
+    "posterior_absolute_residual": 1e-10,
+    "auxiliary_gain_per_observation_lower_bound": -1e-12,
+    "nll_increase_per_observation_upper_bound": 1e-12,
+    "em_gap_per_observation_lower_bound": -1e-12,
+    "finite_positive_checks": true,
+    "exact_monotonicity_claim": false,
+    "global_optimality_claim": false,
+    "failure": "Raise EMFitFailure carrying available full round records, last accepted point, error and actual counts; no candidate, no automatic retry"
+  },
+  "quantization": {
+    "denominator": 65536,
+    "when": "Once after fixed final round, both h/p",
+    "rule": "Nearest positive ties upward using exact float.as_integer_ratio",
+    "original_box_checked": true,
+    "encoded_training_nll_recomputed": true,
+    "positive_encoding_degradation_retained": true,
+    "neighbor_search": false
+  },
+  "source_limits": {
+    "maximum_episodes": 64,
+    "maximum_length": 64,
+    "trace_maximum_episodes": 4,
+    "trace_maximum_length": 6,
+    "full_fit_sinks_expected_on_complete": 34,
+    "maximum_failure_sink_attempts": 1,
+    "no_io_except_caller_sink": true,
+    "no_network": true,
+    "no_reference_import": true,
+    "no_data_generator": true,
+    "posterior_memory": "O(total training observations) expectation accumulators plus O(max episode length) messages; fixed finite caps. Not a byte/RSS guarantee."
+  },
+  "static_complete_fit_counts": {
+    "e_step_calls": 32,
+    "nll_calls": 34,
+    "validation_observations": 270336,
+    "forward_observations": 270336,
+    "forward_transitions": 266112,
+    "backward_transitions": 129024,
+    "gamma_rows": 131072,
+    "xi_rows": 129024,
+    "m_step_calls": 32,
+    "auxiliary_calls": 64,
+    "quantization_calls": 2,
+    "sink_calls": 34
+  },
+  "count_definition": "Function-level semantic operations; counts increment at attempt/row start. A failing call may increment before completing. Not FLOP, original-actor or exact request CPU counts.",
+  "evidence_contract": {
+    "sink_required": true,
+    "sink_must_write_durably_or_raise": true,
+    "round_before_acceptance_durable": true,
+    "available_failure_prefix_retained": true,
+    "hard_termination": "Only previously successful sink writes survive; unreturned intermediate E-step messages are not promised.",
+    "final_result_cost": "Function timings end before final sink; whole-process outer must separately measure startup/import/final write/exit and actor costs."
+  },
+  "proposed_new_comparison": {
+    "state": "PLAN_ONLY_SEPARATE_FREEZE_REQUIRED",
+    "seed_base": 20270101090000,
+    "known_old_seed_base": 20270101060000,
+    "families": "Unchanged two hazard families from parent: h=1/8 or 1/4, p=4/5; no data created",
+    "train_episodes_per_family": 64,
+    "test_base_episodes_per_family": 64,
+    "episode_length": 64,
+    "test_mirrors": true,
+    "independent_test_units_per_family": 64,
+    "methods": [
+      "original_rho_1_128",
+      "tied_initial",
+      "direct_moments",
+      "bp_observed_nll",
+      "em_observed_nll"
+    ],
+    "all_families_and_encoded_models_sealed_before_any_test_metrics": true,
+    "bp_same_initial_box_and_observed_nll": true,
+    "original_actor_for_every_model": true,
+    "actual_prior_preflight_required": true,
+    "old_results_unchanged": true,
+    "old_panel_em_if_added": "retrospective only",
+    "no_test_or_seed_tuning": true,
+    "no_unbiased_or_significant_benefit_claim_from_descriptive_panel": true,
+    "execution_resources": "Not yet frozen; no process launch in this candidate."
+  },
+  "actual_state": {
+    "ast_parses": 0,
+    "imports": 0,
+    "data_generations": 0,
+    "e_step_calls": 0,
+    "m_step_calls": 0,
+    "training_fits": 0,
+    "actor_calls": 0,
+    "production_adoptions": 0
+  }
+}

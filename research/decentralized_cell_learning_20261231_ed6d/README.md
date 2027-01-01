@@ -1,9 +1,13 @@
-# Hepta 去中心化轨迹学习与 Cell 电路研究
+# Hepta decentralized trajectory learning — current research
 
-当前报告 V15。最新完整对象清单为 Hepta 66140041、Chain 660e56dd；随后观察到的 Hepta main ae94c0d8 尚未完成同深度清单。请从[完整中文审计](Hepta_Decentralized_Learning_Audit_20261231_ZH.md)与[当前机器状态](R2/CURRENT_STATUS.json)进入。
+Current report: [中文审计 V16](Hepta_Decentralized_Learning_Audit_20261231_ZH.md).
 
-新增实际成果：联合读出单次18组/299检查、47独立拟合/656保存值比较；未知轨迹Confidence005单次23控制与精确概率参考。共同先验、交叉统计、最终量化、未知动作和资源拒绝均保留原件。Walsh一致性、HMM真实checkpoint参数编辑与BP对照已冻结并独审，当前尚无新执行。
+- [Current status](R2/CURRENT_STATUS.json)
+- [V16 exact file manifest](R2/V16/MANIFEST.json)
+- [Functional alignment, Cell growth and proofs](R2/V16/theory/FUNCTIONAL_ALIGNMENT_AND_CELL_GROWTH_ZH.md)
+- [Original HMM result](R2/V16/hmm/STUDY_RESULT.json) and [complete originals](R2/V16/hmm/Hepta_HMM_Checkpoint_Primary001_Originals.zip)
+- [HIA HMM actual qualification](R2/V16/hia_hmm/RESULTS_ZH.md)
+- [Latest complete repository metadata](R2/V16/inventory/LATEST_COMPLETE_RESULT.json)
+- [Prior V15 report](R2/V16/history/V15_REPORT_ZH.md)
 
-工程状态：组合Bazel/CLI成功但新项目测试仍在编译监控阶段失败；C32合法源44/44与boundary242/242通过，metadata原请求UNKNOWN；CI source-head成功、base-merge失败。生产采用、自然任务收益、一般BP替代与foundation目标仍开放。
-
-全部旧失败、并行R3与HIA分支保留。V15原件入口见[发布文件清单](R2/V15/PUBLICATION_MANIFEST.json)。新增Git发布与Library保存分别以实际回执为准。
+Actual advances include Walsh finite growth controls, original-checkpoint Direct/BP comparisons with negative results retained, two HIA kernels, Rust566 and offlineCI37. These have distinct source and execution scopes. EM and saved-tuple replay remain governed by their own current source/actual state. Natural-task gains, production closure and foundation capability are still open. Work continues; no hourly scheduled continuation task has been substituted for active research.

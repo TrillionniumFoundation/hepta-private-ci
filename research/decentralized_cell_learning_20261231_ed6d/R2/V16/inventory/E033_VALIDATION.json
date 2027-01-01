@@ -1,0 +1,378 @@
+{
+  "schema": "hepta.git-tree-inventory.complete-metadata-verification.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "e033eec5cf03dbd1328af8dc872928024f7f46a8",
+  "root_tree": "dcac2fcc658f019b5cd16e8ee85cb9eb1107dd34",
+  "seed_blob": "215cea5ebd63200433c65ef9e4cdfacb3fb271dd",
+  "raw_parts_index_blob": "13ed8a5f312abd6911ba83a2bc91ccb5899454d5",
+  "byte_helper_blob": "6ef0c60868ab106ba0db58f45cc29d84d823a5d3",
+  "verifier_source": "function reconstructAndVerifyInventory() {\n const H=eval(load(\"e033_inventory_byte_helper_raw\"))(), entries=new Map();\n function add(prefix,e) {\n  if(typeof e.path!==\"string\"||!e.path||e.path.startsWith(\"/\")||e.path.includes(\"\\0\")||e.path.split(\"/\").some(x=>!x||x===\".\"||x===\"..\"))throw Error(\"noncanonical Git path\");\n  const path=prefix?prefix+\"/\"+e.path:e.path;\n  if(entries.has(path))throw Error(\"duplicate \"+path);\n  if(!/^[0-9a-f]{40}$/.test(e.sha)||![\"tree\",\"blob\",\"commit\"].includes(e.type))throw Error(\"object metadata\");\n  if((e.type===\"tree\"&&e.mode!==\"040000\")||(e.type===\"commit\"&&e.mode!==\"160000\")||(e.type===\"blob\"&&![\"100644\",\"100755\",\"120000\"].includes(e.mode)))throw Error(\"mode/type\");\n  if(e.type===\"blob\"&&(!Number.isSafeInteger(e.size)||e.size<0))throw Error(\"blob size\");\n  entries.set(path,{path,mode:e.mode,type:e.type,sha:e.sha,...(e.type===\"blob\"?{size:e.size}:{})});\n }\n for(const[prefix,key]of[[\"\",\"root\"],[\"research\",\"research\"],[\"research/ndu_portfolio_continuation_20261229\",\"ndu\"]]){\n  const p=load(\"e033_inventory_seed_\"+key+\"_parsed\");if(p.truncated!==false)throw Error(\"truncated seed\");\n  for(const e of p.tree)add(prefix,e);\n }\n let records=0;\n for(const part of load(\"e033_inventory_parts\"))for(const item of load(\"e033_inventory_part_\"+part.part)){\n  if(item.error)throw Error(\"incomplete request\");const p=JSON.parse(item.content);\n  if(p.sha!==item.request.sha||p.truncated!==false)throw Error(\"response identity\");\n  for(const prefix of item.request.prefixes){if(entries.get(prefix)?.sha!==p.sha)throw Error(\"prefix binding \"+prefix);for(const e of p.tree)add(prefix,e);}records++;\n }\n if(records!==load(\"e033_inventory_queue\").length)throw Error(\"request coverage\");\n const root=\"dcac2fcc658f019b5cd16e8ee85cb9eb1107dd34\", groups=new Map([[\"\",[]]]),trees=[{path:\"\",sha:root}];\n for(const e of entries.values())if(e.type===\"tree\"){groups.set(e.path,[]);trees.push(e);}\n for(const e of entries.values()){const i=e.path.lastIndexOf(\"/\"),parent=i<0?\"\":e.path.slice(0,i),name=e.path.slice(i+1);if(!groups.has(parent))throw Error(\"missing parent \"+e.path);groups.get(parent).push({...e,name});}\n function bytecmp(x,y){for(let i=0;i<Math.min(x.length,y.length);i++)if(x[i]!==y[i])return x[i]-y[i];return x.length-y.length;}\n const checks=[],unique=new Map();\n for(const node of trees){\n  const children=groups.get(node.path).slice().sort((a,b)=>bytecmp(H.utf8(a.name+(a.type===\"tree\"?\"/\":\"\\0\")),H.utf8(b.name+(b.type===\"tree\"?\"/\":\"\\0\")))),chunks=[];\n  for(const c of children)chunks.push(H.utf8(c.mode.replace(/^0+/,\"\")+\" \"+c.name+\"\\0\"),new Uint8Array(c.sha.match(/../g).map(x=>parseInt(x,16))));\n  const body=H.cat(...chunks), computed=H.gitObject(\"tree\",body),bodyHash=H.sha256(body);\n  if(computed!==node.sha)throw Error(\"tree SHA mismatch \"+node.path);\n  if(unique.has(node.sha)&&unique.get(node.sha)!==bodyHash)throw Error(\"same object different bytes\");\n  unique.set(node.sha,bodyHash);checks.push({path:node.path||\".\",expected_sha:node.sha,reconstructed_sha:computed,body_bytes:body.length,entries:children.length,body_sha256:bodyHash});\n }\n const rows=Array.from(entries.values()).sort((a,b)=>bytecmp(H.utf8(a.path),H.utf8(b.path)));checks.sort((a,b)=>bytecmp(H.utf8(a.path),H.utf8(b.path)));\n const counts={entries:rows.length,blobs:rows.filter(e=>e.type===\"blob\").length,tree_paths_excluding_root:rows.filter(e=>e.type===\"tree\").length,gitlinks:rows.filter(e=>e.type===\"commit\").length,blob_bytes_from_api:rows.reduce((s,e)=>s+(e.size||0),0),tree_paths_including_root:trees.length,unique_tree_objects:unique.size,successful_recursive_requests:records,missing_parents:0,duplicate_paths:0,tree_hash_mismatches:0,truncated_responses:0,repository_blob_bodies_downloaded:0};\n const rootCounts={};for(const e of rows){const k=e.path.split(\"/\")[0],a=rootCounts[k]??(rootCounts[k]={entries:0,blobs:0,trees:0,blob_bytes_from_api:0});a.entries++;if(e.type===\"blob\"){a.blobs++;a.blob_bytes_from_api+=e.size;}if(e.type===\"tree\")a.trees++;}\n const inventory=rows.map(x=>JSON.stringify(x)).join(\"\\n\")+\"\\n\",verification=checks.map(x=>JSON.stringify(x)).join(\"\\n\")+\"\\n\";\n store(\"e033_inventory_canonical_rows\",rows);store(\"e033_inventory_canonical_jsonl\",inventory);store(\"e033_inventory_tree_checks\",checks);store(\"e033_inventory_tree_checks_jsonl\",verification);store(\"e033_inventory_final_counts\",counts);store(\"e033_inventory_root_counts\",rootCounts);\n return{counts,prior_root_report_counts_match:counts.entries===52990&&counts.blobs===45335&&counts.tree_paths_excluding_root===7655&&counts.blob_bytes_from_api===1108299413&&counts.unique_tree_objects===6765,inventory:{bytes:H.utf8(inventory).length,sha256:H.sha256(H.utf8(inventory))},tree_checks:{bytes:H.utf8(verification).length,sha256:H.sha256(H.utf8(verification))},bytes_scope:\"Tree reconstruction binds paths/modes/object IDs; blob sizes remain API metadata, not independently read payload sizes.\",root_counts:rootCounts};\n}",
+  "result": {
+    "counts": {
+      "entries": 52990,
+      "blobs": 45335,
+      "tree_paths_excluding_root": 7655,
+      "gitlinks": 0,
+      "blob_bytes_from_api": 1108299413,
+      "tree_paths_including_root": 7656,
+      "unique_tree_objects": 6765,
+      "successful_recursive_requests": 378,
+      "missing_parents": 0,
+      "duplicate_paths": 0,
+      "tree_hash_mismatches": 0,
+      "truncated_responses": 0,
+      "repository_blob_bodies_downloaded": 0
+    },
+    "prior_root_report_counts_match": true,
+    "inventory": {
+      "bytes": 10598727,
+      "sha256": "4274336455d3adce4eda56554ebbcd921e7bc4cd6c7e4cb13bf611dc00dfbccb"
+    },
+    "tree_checks": {
+      "bytes": 2558986,
+      "sha256": "e57c6967f2b854e93cb6f09f0633a4745c8ae6b56d80765c76f0338228a2154c"
+    },
+    "bytes_scope": "Tree reconstruction binds paths/modes/object IDs; blob sizes remain API metadata, not independently read payload sizes.",
+    "root_counts": {
+      ".bazelignore": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 309
+      },
+      ".bazelrc": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 14846
+      },
+      ".bazelversion": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 6
+      },
+      ".cargo": {
+        "entries": 2,
+        "blobs": 1,
+        "trees": 1,
+        "blob_bytes_from_api": 347
+      },
+      ".codespellignore": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 69
+      },
+      ".codespellrc": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 461
+      },
+      ".codex": {
+        "entries": 36,
+        "blobs": 18,
+        "trees": 18,
+        "blob_bytes_from_api": 78970
+      },
+      ".devcontainer": {
+        "entries": 13,
+        "blobs": 11,
+        "trees": 2,
+        "blob_bytes_from_api": 22798
+      },
+      ".g1": {
+        "entries": 9,
+        "blobs": 6,
+        "trees": 3,
+        "blob_bytes_from_api": 43618
+      },
+      ".gitattributes": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 766
+      },
+      ".github": {
+        "entries": 182,
+        "blobs": 160,
+        "trees": 22,
+        "blob_bytes_from_api": 1880392
+      },
+      ".gitignore": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 931
+      },
+      ".markdownlint-cli2.yaml": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 78
+      },
+      ".npmrc": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 104
+      },
+      ".prettierignore": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 192
+      },
+      ".prettierrc.toml": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 170
+      },
+      ".vscode": {
+        "entries": 4,
+        "blobs": 3,
+        "trees": 1,
+        "blob_bytes_from_api": 1900
+      },
+      ".worktreeinclude": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 13
+      },
+      "AGENTS.md": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 22519
+      },
+      "BUILD.bazel": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 3007
+      },
+      "CALLERS.toml": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 29066
+      },
+      "CHANGELOG.md": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 93
+      },
+      "LICENSE": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 10926
+      },
+      "MODULE.bazel": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 25355
+      },
+      "MODULE.bazel.lock": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 1750757
+      },
+      "NOTICE": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 242
+      },
+      "README.md": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 521
+      },
+      "SECURITY.md": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 923
+      },
+      "announcement_tip.toml": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 999
+      },
+      "apps": {
+        "entries": 123,
+        "blobs": 93,
+        "trees": 30,
+        "blob_bytes_from_api": 903451
+      },
+      "bazel": {
+        "entries": 28,
+        "blobs": 18,
+        "trees": 10,
+        "blob_bytes_from_api": 60344
+      },
+      "codex-cli": {
+        "entries": 10,
+        "blobs": 7,
+        "trees": 3,
+        "blob_bytes_from_api": 32070
+      },
+      "codex-rs": {
+        "entries": 11784,
+        "blobs": 10576,
+        "trees": 1208,
+        "blob_bytes_from_api": 111092913
+      },
+      "defs.bzl": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 35262
+      },
+      "docs": {
+        "entries": 310,
+        "blobs": 244,
+        "trees": 66,
+        "blob_bytes_from_api": 4154998
+      },
+      "evidence": {
+        "entries": 25,
+        "blobs": 20,
+        "trees": 5,
+        "blob_bytes_from_api": 119182
+      },
+      "experiments": {
+        "entries": 818,
+        "blobs": 696,
+        "trees": 122,
+        "blob_bytes_from_api": 20360717
+      },
+      "external": {
+        "entries": 4,
+        "blobs": 2,
+        "trees": 2,
+        "blob_bytes_from_api": 3376
+      },
+      "flake.lock": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 1108
+      },
+      "flake.nix": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 2679
+      },
+      "justfile": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 7838
+      },
+      "package.json": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 2282
+      },
+      "patches": {
+        "entries": 29,
+        "blobs": 28,
+        "trees": 1,
+        "blob_bytes_from_api": 96346
+      },
+      "pnpm-lock.yaml": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 183892
+      },
+      "pnpm-workspace.yaml": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 648
+      },
+      "qa": {
+        "entries": 53,
+        "blobs": 31,
+        "trees": 22,
+        "blob_bytes_from_api": 315626
+      },
+      "qualification": {
+        "entries": 804,
+        "blobs": 683,
+        "trees": 121,
+        "blob_bytes_from_api": 40191722
+      },
+      "rbe.bzl": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 1488
+      },
+      "research": {
+        "entries": 33464,
+        "blobs": 28016,
+        "trees": 5448,
+        "blob_bytes_from_api": 637228361
+      },
+      "scratch": {
+        "entries": 2,
+        "blobs": 1,
+        "trees": 1,
+        "blob_bytes_from_api": 350
+      },
+      "scripts": {
+        "entries": 202,
+        "blobs": 194,
+        "trees": 8,
+        "blob_bytes_from_api": 2987661
+      },
+      "sdk": {
+        "entries": 150,
+        "blobs": 118,
+        "trees": 32,
+        "blob_bytes_from_api": 1062782
+      },
+      "third_party": {
+        "entries": 22,
+        "blobs": 15,
+        "trees": 7,
+        "blob_bytes_from_api": 34524
+      },
+      "tools": {
+        "entries": 4883,
+        "blobs": 4361,
+        "trees": 522,
+        "blob_bytes_from_api": 285516489
+      },
+      "workspace_root_test_launcher.bat.tpl": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 7627
+      },
+      "workspace_root_test_launcher.sh.tpl": {
+        "entries": 1,
+        "blobs": 1,
+        "trees": 0,
+        "blob_bytes_from_api": 5299
+      }
+    }
+  },
+  "qualification": "Complete fixed Git-tree metadata enumeration/reconstruction only; not full source-code review, blob payload fetch, build, or moving-main qualification.",
+  "ref_mutations": 0,
+  "science": 0
+}
