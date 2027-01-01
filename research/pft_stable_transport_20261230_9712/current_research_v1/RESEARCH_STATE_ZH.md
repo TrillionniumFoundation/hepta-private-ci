@@ -1,4 +1,12 @@
-# 当前研究状态：有限生成证明、F32全词表接口与可变Cell接线
+# 当前研究状态：共享 key 精确编辑、F32 全词表与可变 Cell 接线
+
+## 共享 key 的最小范数构造已完成一次实际资格
+
+[完整理论与实际结果](../shared_group_reduced_margin_reference_v1/README_ACTUAL_V1_ZH.md)已保存：完整词表约束可精确归并到每个锚点至多 q 条，共同求一份最小范数补丁。32 次固定 API 调用仅执行一次：11 次求解得到8可行/3不可行，11次字面见证验证、10次指定输入拒绝全部符合预期；266项断言通过。Root另从完整保存记录独立核333项，包括16个完整词表比较、KKT和Farkas关系，未导入或重跑求解器。1,985个计数原语、最大40位、完整子进程CPU0.26475秒、RSS14592KiB、fork至回收观察wall1.35505500599902秒；stdout及结果各58554B完整相同，9来源前后不变。
+
+同一量化key、不同hidden可以共享可行补丁；同一hidden上的互斥严格目标由约束本身判为冲突。这项闭合的是固定小规模有理数参考构造及其控制，模型forward/生产router/owner/网络调用均为0，不等于真实F32部署或原始权重反演。来源目录的SOURCE_ONLY是执行前冻结记录，实际状态以上述完整结果及Root复核为准。
+
+[ROG环境供应暂存观察](../rank_one_exact_environment_supply_v1/ab_prepared_v1/ACTUAL_STAGING_STATUS_V1.json)已完整保留：mkdir与首个源文件写入均未知；A/B process_start为0、下载0、安装0、模型0。一次健康诊断也超时，不能解释为认证失败或确定不存在文件，原key不重发。保留原科学门的稀疏GitHub Actions后备准备在继续；Colab提交前拒绝、Kaggle未就绪与12patch native88科学尚未执行仍保持原记录。
 
 ## F32接口与原HIA超时的最新进展
 

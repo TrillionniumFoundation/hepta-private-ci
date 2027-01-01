@@ -1,0 +1,113 @@
+{
+  "schema": "pft.shared-reduced-margin.qualification-protocol.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "purpose": "Finite new rational shared-patch reference and literal witness verification",
+  "public_api_calls": 32,
+  "expected_returns": 22,
+  "expected_rejections": 10,
+  "expected_math_instances": 11,
+  "expected_solve_statuses": {
+    "feasible": 8,
+    "infeasible": 3
+  },
+  "qualifier": "qualify_shared_margin.py",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "qualify_shared_margin.py",
+    "--out",
+    "qualification_v1"
+  ],
+  "working_directory": "the fully materialized frozen directory",
+  "create_only_output": true,
+  "one_process": true,
+  "spawned_children": 0,
+  "root_authorization_required_before_execution": true,
+  "source_guard": {
+    "pin_before_compile": true,
+    "source_after_check": true,
+    "raw_bytes_and_sha256": true,
+    "self_script_recorded_before_after": true,
+    "no_production_constant_monkeypatch": true
+  },
+  "resources": {
+    "cpu_soft_seconds": 15,
+    "cpu_hard_seconds": 20,
+    "address_space_bytes": 268435456,
+    "one_allowed_cpu": true,
+    "wall_alarm_seconds": 30,
+    "external_supervisor_required_for_authoritative_terminal_and_whole_process_cost": true,
+    "external_supervisor_wall_seconds": 35,
+    "external_cleanup_grace_seconds": 5,
+    "external_total_deadline_seconds": 40
+  },
+  "math_caps": {
+    "dimension": 4,
+    "editable_rows": 3,
+    "anchors": 3,
+    "vocabulary": 8,
+    "reduced_constraints": 9,
+    "flattened_dimension": 12,
+    "canonical_input_bits": 128,
+    "canonical_arithmetic_bits": 4096,
+    "primitive_attempt_cap_per_api": 8000000,
+    "active_subsets_including_empty": 512,
+    "farkas_subsets": 511
+  },
+  "qualifier_fixed_work": {
+    "api_cap": 32,
+    "per_call_admission_after_return": 4096,
+    "total_admission_after_return": 65536,
+    "source_derived_upper_bound_for_this_fixture": 55808,
+    "core_live_cap_is_distinct": 8000000,
+    "includes_gcd_or_machine_instructions": false
+  },
+  "io": {
+    "problem_cap": 65536,
+    "certificate_cap": 131072,
+    "core_result_cap": 131072,
+    "report_and_stdout_cap_each": 262144,
+    "own_source_read_cap": 16384,
+    "all_reads_cap_plus_one": true,
+    "returned_bytes_accounted_before_close": true,
+    "output_files": [
+      "QUALIFICATION_RESULT.json"
+    ],
+    "final_report_is_pre_write_io_snapshot": true
+  },
+  "retention": {
+    "full_literal_fixture": true,
+    "complete_each_result_or_expected_exception": true,
+    "partial_trace_on_ordinary_failure": true,
+    "problem_and_certificate_before_after_sha": true,
+    "whole_process_cost_inside_report": null,
+    "preserve_nonzero_terminal_and_partial_outputs": true,
+    "no_automatic_retry": true
+  },
+  "scope": {
+    "synthetic_only": true,
+    "actual_parameters_read": false,
+    "actual_model_calls": 0,
+    "old_suite_calls": 0,
+    "gate_queries": 0,
+    "production_owner_calls": 0,
+    "source_ancestry_proven": false,
+    "stored_f32_or_native_margin_proven": false,
+    "historical_weights_identified": false
+  },
+  "untested_boundaries": [
+    "No stress execution at maximal dimensions or bit sizes",
+    "No process-kill or memory exhaustion fault suite",
+    "No native F32 cast or body/route equivalence",
+    "Not all malformed JSON variants enumerated"
+  ],
+  "execution_status": {
+    "core_imports": 0,
+    "core_compiles": 0,
+    "solver_calls": 0,
+    "verifier_calls": 0,
+    "qualifications": 0,
+    "model_calls": 0
+  }
+}

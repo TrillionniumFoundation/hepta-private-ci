@@ -1,0 +1,77 @@
+{
+  "schema": "pft.rankone.environment-staging-public-status.v1",
+  "status": "STAGING_UNKNOWN_ACQUISITION_NOT_DISPATCHED",
+  "source_prepared_tree": "339fed1e72719260b771dff37f419a09faf73bc7",
+  "source_freeze_sha256": "8ad91b45f0be5ee8804be8ab1bb6f92e9e2be9469bb81fa26b34eb1dd15aebf1",
+  "root_admission_sha256": "1a9745ee698e0f7c0dd4b9c3073b76143e3ddeecae8f313524aca10a0cb8f18c",
+  "source_bytes_locally_matched": 8,
+  "remote_staging": {
+    "directory_create": {
+      "attempts": 1,
+      "operation": "process_start of mkdir",
+      "outcome": "UNKNOWN",
+      "tool_error_code": -32603,
+      "tool_error": "MCP request timed out",
+      "job_handle_received": false
+    },
+    "first_file_write": {
+      "filename": "env_supply_owner.py",
+      "bytes": 18738,
+      "sha256": "ff1405f7366da9274bc7dbd25d40c1ccfb44ef57b872848426f5af086953369c",
+      "create_only": true,
+      "attempts": 1,
+      "outcome": "UNKNOWN",
+      "tool_error_code": -32603,
+      "tool_error": "MCP request timed out",
+      "file_version_received": false
+    },
+    "further_writes": 0,
+    "remote_file_sha_verified": 0
+  },
+  "readonly_observations": [
+    {
+      "operation": "process_list_page",
+      "result": "validation_pending with empty page; not live status"
+    },
+    {
+      "operation": "same pending cursor continuation",
+      "result": "INVALID_ARGUMENT"
+    },
+    {
+      "operation": "exact source directory view",
+      "result": "normal empty text; not mode/SHA/job-terminal proof"
+    },
+    {
+      "operation": "one fixed host_health challenge",
+      "result": "-32603 MCP request timed out",
+      "authenticated": null,
+      "reachable": null,
+      "controller_channel_status": "unknown"
+    }
+  ],
+  "execution_counts": {
+    "acquire_process_start": 0,
+    "verify_process_start": 0,
+    "large_artifact_body_downloads": 0,
+    "compilations": 0,
+    "package_installations": 0,
+    "models": 0,
+    "scientific_calls": 0
+  },
+  "costs": {
+    "remote_CPU_seconds": null,
+    "remote_peak_RSS_bytes": null,
+    "MCP_timeout_is_not_remote_terminal": true
+  },
+  "policy": {
+    "no_mutation_or_health_retries": true,
+    "no_new_key_restarts": true,
+    "original_unknowns_retained": true,
+    "future_recovery_requires_original_object_identity_readback": true
+  },
+  "retention": {
+    "full_raw_requests_and_responses": "private Library material; not embedded in this public projection",
+    "no_account_paths_endpoint_sessions_or_credentials": true
+  },
+  "scope": "Infrastructure staging only. No environment readiness or scientific failure inferred."
+}
