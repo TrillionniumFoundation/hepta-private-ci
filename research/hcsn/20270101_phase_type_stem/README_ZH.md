@@ -10,6 +10,8 @@
 
 - [架构、分裂分化、器官和 RSI 验收设计](ARCHITECTURE_ZH.md)
 - [审计期间新合入的主线研究](MAIN_DELTA_REVIEW_ZH.md)
+- [Colab CPU、冷进程与格式配方实际结果](CLOUD_VALIDATION_ZH.md)
+- [正式 CellKernel 与 typed journal 接入评估](PRODUCTION_INTEGRATION_REVIEW_ZH.md)
 - [实际模型与数学说明](../../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)
 - [模型源码及运行说明](../../../tools/hcsn/phase_type_stem_20270101/README.md)
 - [初始冻结协议](../../../tools/hcsn/phase_type_stem_20270101/BENCHMARK_PROTOCOL.md)
@@ -117,6 +119,8 @@ HIA 源经固定 Hepta 编译器直接发出 x86-64 机器指令，宿主工具�
 3. 归一化先检查有限正质量；无实质 F32 改动的 edit 保持权重身份，不计作学习。
 
 v1 原始记录保留；v2 使用新源码身份。`runtime_id` 只绑定模型源，不覆盖 NumPy、平台和自定义后端；跨环境数值／恢复条件另有记录。
+
+通过 HeptaRuntime 的 Colab CPU 已完成同版本 13 项测试和额外冷进程样例，结果收回且自有资源已释放。该检查不增加独立任务轨迹数，不构成云端 HIA 运行。详细环境及格式配方范围见 [云端结果](CLOUD_VALIDATION_ZH.md)。
 
 ## 5. 距离完整目标仍需完成的工作
 
