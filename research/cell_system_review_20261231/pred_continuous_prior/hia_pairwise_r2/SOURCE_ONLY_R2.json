@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.gaussian.renderer-r2.source-only.v1",
+  "base_commit": "ddf18b23484bf197618cf3c1876fe23469cec716",
+  "original_render_exact_match": true,
+  "allowed_graph_changes": [
+    "program name r1 to r2",
+    "explicit empty-output assignment syntax"
+  ],
+  "void_prefix_changes_by_opcode": {
+    "buffer.store.u64.le": 36,
+    "call": 12,
+    "loan.end": 8,
+    "owner.drop": 4
+  },
+  "void_prefix_changes": 60,
+  "graph_lines": 1340,
+  "source_bytes": 62859,
+  "source_sha256": "a43572787cc9d2d1830befbf4603941106e6ce673c6b0947a40eaa91d711a510",
+  "official_parse_calls": 0,
+  "compiler_emissions": 0,
+  "vm_calls": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "files": [
+    {
+      "name": "ORIGINAL_R50_SCALAR_REFERENCE.hepta",
+      "bytes": 13438,
+      "sha256": "84d11836231c5d07eed4fb1ccd029e48d4c9b8d7981f9503511b8b7626b637ae"
+    },
+    {
+      "name": "generate_reference.py",
+      "bytes": 26581,
+      "sha256": "b481ebf02176b4929c1d2998aa441d92a013018293b61714566405d13f2baa66"
+    },
+    {
+      "name": "hia_binary64_gaussian_pairwise.py",
+      "bytes": 10062,
+      "sha256": "cad9fec2c8dad12fc2380a57a79b5f95585b46fc3ffe54d0444c76f9e79ec428"
+    },
+    {
+      "name": "hia_binary64_gaussian_pairwise_reference.hepta",
+      "bytes": 62859,
+      "sha256": "a43572787cc9d2d1830befbf4603941106e6ce673c6b0947a40eaa91d711a510"
+    },
+    {
+      "name": "hia_binary64_profile_dispatch.py",
+      "bytes": 1839,
+      "sha256": "96b74f9cc472311b3799ee31010ca4432cbe49d1063d7ca024f0bad0bc259149"
+    }
+  ]
+}
