@@ -205,3 +205,8 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 ## 原 owner TerminalRead 的实际限定资格
 
 [TerminalRead 结果](terminal_read_qualification/RESULTS_ZH.md)：原唯一执行 outer0，infer-core 122 PASS、两项同源 Codex capture 集成 2 PASS，7 项新增只读视图用例各运行一次；保留原 core 1 项既有 ignored 历史测量。最终五源与受测字节相同，scoped fix/最终 fmt 无变化。三份主线父文件与冻结候选逐字匹配后纳入实现；资格仍为固定 9e 加阶段组合，干净 Rust workspace 的整合另行验证。该接口提供原终态与 capture 的借用读取，不赋予重派、当前权限或任务收益。
+
+
+## HIA bulk 候选完成实际编译
+
+[三 helper 的 ABI 保持优化](finite_native_bridge/BULK_KERNEL_SOURCE_REVIEW_ZH.md)及完整源码已保留。新 [compile-only 原执行](finite_native_bridge/bulk_compile_only_v1/BUILD_ONLY_RESULT_ZH.md) outer0：Core admission、同安装encoding重发检查通过，ELF150008B/SHA `e3848ba6d5064a141ab3fbdfd90136dddf9dbc464695c168ae8cbf30bd2959f2`；2次发射，CoreVM/native/owner/采用均0。固定H3头的7,540,370步是有前提的静态上界，尚无新参考执行步数。原R2的10M失败保留，下一独立资格继续使用原3case与10M门。

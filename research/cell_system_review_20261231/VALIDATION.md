@@ -506,3 +506,10 @@ fresh R1原 `1a2cefe2a4f-13a23-6238`：fix0，285.561519s；因两处等价poiso
 原 `1a2cf071d70-13a23-6291` 的七阶段均 exit0，权威外层0/1086.018324s，原输出完整且持久，0重试。infer-core 122选中/122 PASS，7新增全部各一次；原显式 ignored 历史测量1保持。两个 Agentd capture integration 2 PASS，使用同源构建 Codex 610724024B/SHA256 `9c5e410103a34dd8a19f2e34bdd8d5cddb2d25596cf4107efe60fe75f5d34537`，集成前后字节相同。没有外部provider或科学任务。
 
 Root从56成员原始ZIP逐55 manifest核SHA、CRC，直接解析两个JUnit（122/2、无选中failure/error/skip、7新名各一），读取原runtime outer0，并比对最终五源。首次fmt只改变两个新文件排版；fix/最终fmt无变化，最终源等于受测输入。原10807库存不变；新三份生产父文件与当前主线逐字相同，两个新文件此前不存在。此为原9e加阶段组合的限定资格，不能写成干净main全仓通过。详见 [原结果](terminal_read_qualification/RESULTS_ZH.md) 和 [机器清单](terminal_read_qualification/TERMINAL_READ_QUALIFICATION_R0.json)。
+
+
+## 54. ABI 保持 bulk 候选的真实 compile-only 资格
+
+新HIA源135837B/SHA `9ab814164f9dd60b3ca60fd955a2dc97bde4657e8e28ec5547118bfac68e9444`只改im_zero/im_copy/im_multiply；25函数中22不变，原ABI不变。独立根读取原源码全量差异；72call sites、166地址上下文的静态前提及固定H3数值幅度证明另在 [源码审查](finite_native_bridge/BULK_KERNEL_SOURCE_REVIEW_ZH.md)。有条件7,540,370步与全位宽201,933,698步分别保留，不能声称所有输入都符合10M。
+
+唯一新compile-only原outer0，core admission与同实现重发encoding均proved，发射2、新ELF150008B/e3848ba…；CoreVM/native/evaluate/adopt/owner均0。原RESULT/CLOSED/无FAILURE/外层0联合成立，service与journal实际关闭。根直接读原98成员ZIP，逐97清单hash及CRC、新ELF头与全SHA、原claims及独立runtime终态均核验。结果写前3.609292705s，provider创建至终态4.215s；这两项不是同一个计时范围。参见 [公开实际结果](finite_native_bridge/bulk_compile_only_v1/PUBLIC_BUILD_ONLY_RESULT.json)。
