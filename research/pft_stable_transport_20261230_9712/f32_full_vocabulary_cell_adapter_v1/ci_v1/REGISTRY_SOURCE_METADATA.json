@@ -1,0 +1,730 @@
+{
+  "schema": "pft.f32.registry-metadata.v1",
+  "source": "official rust-lang/crates.io-index Git blobs; each selected version's checksum matches the frozen production lock",
+  "packages": [
+    {
+      "blob": "9826a40b2b623922d449601bd8683e57dd53ab60",
+      "metadata": {
+        "name": "block-buffer",
+        "vers": "0.10.4",
+        "deps": [
+          {
+            "name": "generic-array",
+            "req": "^0.14",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2023-03-09T02:08:25Z"
+      },
+      "path": "bl/oc/block-buffer"
+    },
+    {
+      "blob": "11bd69363f6e5ef2c2f2150551b872976fefe97c",
+      "metadata": {
+        "name": "cc",
+        "vers": "1.2.55",
+        "deps": [
+          {
+            "name": "find-msvc-tools",
+            "req": "^0.1.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jobserver",
+            "req": "^0.1.30",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.62",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": "cfg(unix)",
+            "kind": "normal"
+          },
+          {
+            "name": "shlex",
+            "req": "^1.3.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tempfile",
+            "req": "^3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "47b26a0954ae34af09b50f0de26458fa95369a0d478d8236d3f93082b219bd29",
+        "features": {
+          "jobserver": []
+        },
+        "features2": {
+          "parallel": [
+            "dep:libc",
+            "dep:jobserver"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.63",
+        "pubtime": "2026-01-30T06:51:44Z",
+        "v": 2
+      },
+      "path": "2/cc"
+    },
+    {
+      "blob": "5cec2d21258b41ca0d156f90997c296d6f00f80c",
+      "metadata": {
+        "name": "cfg-if",
+        "vers": "1.0.4",
+        "deps": [
+          {
+            "name": "core",
+            "req": "^1.0.0",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "rustc-std-workspace-core"
+          }
+        ],
+        "cksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+        "features": {
+          "rustc-dep-of-std": [
+            "core"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.32",
+        "pubtime": "2025-10-15T08:12:46Z"
+      },
+      "path": "cf/g-/cfg-if"
+    },
+    {
+      "blob": "aea2c2f19e4b94af1a49e39daf0186346e83e77d",
+      "metadata": {
+        "name": "cpufeatures",
+        "vers": "0.2.17",
+        "deps": [
+          {
+            "name": "libc",
+            "req": "^0.2.155",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "aarch64-linux-android",
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.155",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(all(target_arch = \"aarch64\", target_os = \"linux\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.155",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(all(target_arch = \"aarch64\", target_vendor = \"apple\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.155",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(all(target_arch = \"loongarch64\", target_os = \"linux\"))",
+            "kind": "normal"
+          }
+        ],
+        "cksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2025-01-25T01:35:46Z"
+      },
+      "path": "cp/uf/cpufeatures"
+    },
+    {
+      "blob": "b0a1c95f1321d8fcf23fe5bc7c505db6e51103cc",
+      "metadata": {
+        "name": "crypto-common",
+        "vers": "0.1.7",
+        "deps": [
+          {
+            "name": "generic-array",
+            "req": "=0.14.7",
+            "features": [
+              "more_lengths"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "rand_core",
+            "req": "^0.6",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "typenum",
+            "req": "^1.14",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+        "features": {
+          "getrandom": [
+            "rand_core/getrandom"
+          ],
+          "std": []
+        },
+        "yanked": false,
+        "pubtime": "2025-11-12T14:20:00Z"
+      },
+      "path": "cr/yp/crypto-common"
+    },
+    {
+      "blob": "167048c82fd58fb811c09b3a5da21c4bc13d8af2",
+      "metadata": {
+        "name": "diff",
+        "vers": "0.1.13",
+        "deps": [
+          {
+            "name": "criterion",
+            "req": "^0.3.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "quickcheck",
+            "req": "^1.0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "speculate",
+            "req": "^0.1.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "cksum": "56254986775e3233ffa9c4d7d3faaf6d36a2c09d30b20687e9f88bc8bafc16c8",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2022-06-29T01:52:10Z"
+      },
+      "path": "di/ff/diff"
+    },
+    {
+      "blob": "8aa991f86c5616d7ae0080055ea7382e8694ffea",
+      "metadata": {
+        "name": "digest",
+        "vers": "0.10.7",
+        "deps": [
+          {
+            "name": "blobby",
+            "req": "^0.3",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "block-buffer",
+            "req": "^0.10",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "const-oid",
+            "req": "^0.9",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "crypto-common",
+            "req": "^0.1.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "subtle",
+            "req": "^2.4",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+        "features": {
+          "alloc": [],
+          "core-api": [
+            "block-buffer"
+          ],
+          "default": [
+            "core-api"
+          ],
+          "dev": [
+            "blobby"
+          ],
+          "mac": [
+            "subtle"
+          ],
+          "oid": [
+            "const-oid"
+          ],
+          "rand_core": [
+            "crypto-common/rand_core"
+          ],
+          "std": [
+            "alloc",
+            "crypto-common/std"
+          ]
+        },
+        "yanked": false,
+        "pubtime": "2023-05-19T17:11:30Z"
+      },
+      "path": "di/ge/digest"
+    },
+    {
+      "blob": "be0734ffd0a23806ae7444b9b06ccc07343e9f24",
+      "metadata": {
+        "name": "find-msvc-tools",
+        "vers": "0.1.9",
+        "deps": [],
+        "cksum": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582",
+        "features": {},
+        "yanked": false,
+        "rust_version": "1.63",
+        "pubtime": "2026-01-30T06:51:20Z"
+      },
+      "path": "fi/nd/find-msvc-tools"
+    },
+    {
+      "blob": "f183f6ca0bd902ad4ed8e61a9db6ed597e04c748",
+      "metadata": {
+        "name": "generic-array",
+        "vers": "0.14.7",
+        "deps": [
+          {
+            "name": "bincode",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde",
+            "req": "^1.0",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "typenum",
+            "req": "^1.12",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "version_check",
+            "req": "^0.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "zeroize",
+            "req": "^1",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+        "features": {
+          "more_lengths": []
+        },
+        "yanked": false,
+        "pubtime": "2023-03-28T00:01:29Z"
+      },
+      "path": "ge/ne/generic-array"
+    },
+    {
+      "blob": "0e3c14f7d3d50578534db29e87cc906f72352a09",
+      "metadata": {
+        "name": "libc",
+        "vers": "0.2.192",
+        "deps": [
+          {
+            "name": "rustc-std-workspace-core",
+            "req": "^1.0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+        "features": {
+          "align": [],
+          "const-extern-fn": [],
+          "default": [
+            "std"
+          ],
+          "extra_traits": [],
+          "rustc-dep-of-std": [
+            "align",
+            "rustc-std-workspace-core"
+          ],
+          "std": [],
+          "use_std": [
+            "std"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.65",
+        "pubtime": "2026-12-20T00:52:09Z"
+      },
+      "path": "li/bc/libc"
+    },
+    {
+      "blob": "80f8f23c46bfc3ea220791887e7dd346a4bb5e89",
+      "metadata": {
+        "name": "pretty_assertions",
+        "vers": "1.4.1",
+        "deps": [
+          {
+            "name": "diff",
+            "req": "^0.1.12",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "yansi",
+            "req": "^1.0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "3ae130e2f271fbc2ac3a40fb1d07180839cdbbe443c7a27e1e3c13c5cac0116d",
+        "features": {
+          "alloc": [],
+          "default": [
+            "std"
+          ],
+          "std": [],
+          "unstable": []
+        },
+        "yanked": false,
+        "pubtime": "2024-09-15T13:11:03Z"
+      },
+      "path": "pr/et/pretty_assertions"
+    },
+    {
+      "blob": "981f0b399ce7d744f5cadbec1d359771552a28bd",
+      "metadata": {
+        "name": "sha2",
+        "vers": "0.10.9",
+        "deps": [
+          {
+            "name": "cfg-if",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "cpufeatures",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\", target_arch = \"x86\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "digest",
+            "req": "^0.10.7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "digest",
+            "req": "^0.10.7",
+            "features": [
+              "dev"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "hex-literal",
+            "req": "^0.2.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "sha2-asm",
+            "req": "^0.6.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\", target_arch = \"x86\"))",
+            "kind": "normal"
+          }
+        ],
+        "cksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+        "features": {
+          "asm": [
+            "sha2-asm"
+          ],
+          "asm-aarch64": [
+            "asm"
+          ],
+          "compress": [],
+          "default": [
+            "std"
+          ],
+          "force-soft": [],
+          "force-soft-compact": [],
+          "loongarch64_asm": [],
+          "oid": [
+            "digest/oid"
+          ],
+          "std": [
+            "digest/std"
+          ]
+        },
+        "yanked": false,
+        "pubtime": "2025-04-30T14:38:09Z"
+      },
+      "path": "sh/a2/sha2"
+    },
+    {
+      "blob": "c42780fe5713eee2c46f7c6c0253c5e197b66410",
+      "metadata": {
+        "name": "sha2-asm",
+        "vers": "0.6.4",
+        "deps": [
+          {
+            "name": "cc",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          }
+        ],
+        "cksum": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2024-05-07T16:24:37Z"
+      },
+      "path": "sh/a2/sha2-asm"
+    },
+    {
+      "blob": "d7cc3b39ea478a190dc59bb33974642ed0465999",
+      "metadata": {
+        "name": "shlex",
+        "vers": "1.3.0",
+        "deps": [],
+        "cksum": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+        "features": {
+          "default": [
+            "std"
+          ],
+          "std": []
+        },
+        "yanked": false,
+        "rust_version": "1.46.0",
+        "pubtime": "2024-01-22T05:15:15Z"
+      },
+      "path": "sh/le/shlex"
+    },
+    {
+      "blob": "2415d6415e7480b24943f40ef92fda2d4081ff2a",
+      "metadata": {
+        "name": "typenum",
+        "vers": "1.20.0",
+        "deps": [
+          {
+            "name": "scale-info",
+            "req": "^1.0",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "40ce102ab67701b8526c123c1bab5cbe42d7040ccfd0f64af1a385808d2f43de",
+        "features": {
+          "const-generics": [],
+          "i128": [],
+          "scale_info": [
+            "scale-info/derive"
+          ],
+          "strict": []
+        },
+        "yanked": false,
+        "rust_version": "1.41.0",
+        "pubtime": "2026-04-19T03:36:11Z"
+      },
+      "path": "ty/pe/typenum"
+    },
+    {
+      "blob": "75abfcbdfa0c7c533737cef21ec3671b6b693f37",
+      "metadata": {
+        "name": "version_check",
+        "vers": "0.9.5",
+        "deps": [],
+        "cksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+        "features": {},
+        "yanked": false,
+        "pubtime": "2024-07-25T23:38:14Z"
+      },
+      "path": "ve/rs/version_check"
+    },
+    {
+      "blob": "a1b6723f053815f0513d8c560dcc0816ad07297e",
+      "metadata": {
+        "name": "yansi",
+        "vers": "1.0.1",
+        "deps": [
+          {
+            "name": "is-terminal",
+            "req": "^0.4.11",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "cksum": "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049",
+        "features": {
+          "_nightly": [],
+          "alloc": [],
+          "default": [
+            "std"
+          ],
+          "detect-env": [
+            "std"
+          ],
+          "detect-tty": [
+            "is-terminal",
+            "std"
+          ],
+          "hyperlink": [
+            "std"
+          ],
+          "std": [
+            "alloc"
+          ]
+        },
+        "yanked": false,
+        "rust_version": "1.63",
+        "pubtime": "2024-03-13T07:48:07Z"
+      },
+      "path": "ya/ns/yansi"
+    }
+  ]
+}

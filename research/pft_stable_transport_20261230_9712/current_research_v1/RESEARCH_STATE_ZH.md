@@ -10,6 +10,8 @@
 
 ## F32接口与原HIA超时的最新进展
 
+[F32真实类型独立CI入口](../f32_full_vocabulary_cell_adapter_v1/ci_v1/ROOT_STATIC_REVIEW_V1_ZH.md)已完成Root全文审阅与269项来源核对，现随本提交准入正常一次工作流。稀疏226文件1206099B、17 registry固定版本/校验和、24原patch与选中闭包交集为空；真实types与原四Rust不改。使用已安装stable记录真实版本，一次locked获取、一次offline编译、原九组test binary一次；尚不能预写编译或测试成功，也不代替正式工作区Bazel/just验证。模型、生产owner、HIA-native feature及CAS不在本次范围。
+
 [独立F32全词表适配器](../f32_full_vocabulary_cell_adapter_v1/README_V1_ZH.md)已形成四个Rust源和九组合成测试，Root完整审阅12文件及22项身份核对见[独立审阅](../f32_full_vocabulary_cell_adapter_v1/ROOT_SOURCE_REVIEW_V1_ZH.md)。构造完整不可变父头与三行绝对替换头；一次持久准入后单次body→布尔gate→完整50304词表head，保留原F32结果与未知失败。它依赖真实codex_hepta_types和测试pretty_assertions，当前尚未编译/执行或接上真实owner/native模型，不改现有Q24接口。固定旧bool12/shared-W1语义，未把indexed/variable-N混入。
 
 [Variable24唯一首请求的实际回执](../hia_variable24_actual_first_timeout_v1/REPORT_V1_ZH.md)返回MCP -32603超时，随后旧解析器产生STOPPED_SyntaxError；工件登记结果UNKNOWN、issued ref缺失。context及其余7mutation均未派发，0 VM/native/build/model；不能称Core拒绝或机器资格失败。Root比对保存的原请求、原33359B Core、freeze和4件manifest均一致，未重发或改变原key。

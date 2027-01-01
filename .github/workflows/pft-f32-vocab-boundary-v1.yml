@@ -1,0 +1,83 @@
+name: PFT F32 vocabulary interface V1
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/candidate/src/cell_f32_vocab.rs
+      - research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/candidate/src/cell_f32_vocab_dispatch.rs
+      - research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/candidate/src/cell_f32_vocab_tests.rs
+      - research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/candidate/tests/f32_vocab_boundary.rs
+      - .github/workflows/pft-f32-vocab-boundary-v1.yml
+permissions:
+  contents: read
+concurrency:
+  group: pft-f32-vocab-v1-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  isolated-types-interface:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Sparse checkout reviewed candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: ${{ github.sha }}
+          path: pft_candidate
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/candidate/
+            /research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/ci_v1/
+            /.github/workflows/pft-f32-vocab-boundary-v1.yml
+      - name: Sparse checkout fixed real types and lock
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          repository: TrillionniumFoundation/hepta-private-ci
+          ref: 92d7285263766dce888f7d18ec46f4e5f1960fa1
+          path: pft_production
+          fetch-depth: 1
+          fetch-tags: false
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /codex-rs/Cargo.toml
+            /codex-rs/Cargo.lock
+            /codex-rs/.cargo/config.toml
+            /codex-rs/rust-toolchain.toml
+            /codex-rs/hepta-types/Cargo.toml
+            /codex-rs/hepta-types/src/
+            /codex-rs/utils/hia-native/Cargo.toml
+            /codex-rs/utils/hia-native/build.rs
+            /codex-rs/utils/hia-native/src/
+      - name: Compile once and run nine original synthetic tests once
+        timeout-minutes: 7
+        shell: bash
+        run: |
+          python3 -I -B \
+            "$GITHUB_WORKSPACE/pft_candidate/research/pft_stable_transport_20261230_9712/f32_full_vocabulary_cell_adapter_v1/ci_v1/run_f32_ci.py" \
+            --event-root "$GITHUB_WORKSPACE/pft_candidate" \
+            --production-root "$GITHUB_WORKSPACE/pft_production" \
+            --work "$RUNNER_TEMP/pft-f32-ci-v1-work" \
+            --output "$RUNNER_TEMP/pft-f32-ci-v1-results"
+      - name: Retain available raw logs and terminal receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft-f32-vocab-ci-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pft-f32-ci-v1-results/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+          overwrite: false
+          include-hidden-files: false
