@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 26,
+  "sequence": 27,
   "created_ms": 1798810276165,
-  "previous_commit": "a36a92cc573ebf24af92ab7e420fed051eb30933",
-  "phase": "FINAL_ZIP_VERSION_VERIFIED",
+  "previous_commit": "0d3c512181185381d9bdf3c7e96b42ae2b5be0e2",
+  "phase": "VOLUME_GIT_BYTES_RETAINED",
   "science": {
     "reserved": true,
     "job": {
@@ -308,7 +308,7 @@
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810538463,
+    "last_clock_ms": 1798810555578,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -318,7 +318,7 @@
     "volumes": [],
     "active": {
       "index": 0,
-      "phase": "READ_BATCH_RESERVED",
+      "phase": "GIT_BYTES_RETAINED",
       "input_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/volume_000/INPUT.json",
       "local_prepare": {
         "authority": {
@@ -628,8 +628,44 @@
           "offset": 1507328,
           "bytes": 65536,
           "sha256": "e6ccbb86ee3f9269fc2f0cd6ea5db34150147d17a84518641c4adad6e9c2da46"
+        },
+        {
+          "offset": 1572864,
+          "bytes": 65536,
+          "sha256": "ee7306ac8bbe045f0525c4ee05b354cd102a3c8404fa54a2fcf39a8f48ff3732"
+        },
+        {
+          "offset": 1638400,
+          "bytes": 65536,
+          "sha256": "23c74c2eb67f5e7be8055c45504d5540ed49f2baafa0978360829df80f0661b5"
+        },
+        {
+          "offset": 1703936,
+          "bytes": 14810,
+          "sha256": "6c39ea838299ca673a71f3dae8ab6a9a815dcb4e90d6e3e8dfa460ac929125fe"
         }
-      ]
+      ],
+      "complete": true,
+      "carrier": {
+        "bytes": 2299215,
+        "sha256": "eb80efe08ac0f818dbd1c23f342abdb43999aac96d15c03139edc15a9090c0ea",
+        "git_blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+        "lines": 207
+      },
+      "raw": {
+        "bytes": 1718746,
+        "sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844"
+      },
+      "private_identity": {
+        "bytes": 2317535,
+        "sha256": "d9ab373fe4c6255c7dafbea49910692c25be4119b02e304f3f04294358f4bbb9",
+        "git_blob": "4bcd7f36e798d1dbbb67a1cb8d4dceba79bbf81e"
+      },
+      "input_identity": {
+        "bytes": 2300228,
+        "sha256": "67870fde1216077e6c93d81dd782a3717ec07d6012656bbad5c7e349d6b36bd0",
+        "git_blob": "8455ace92814329b19cd5c38d368afd0de723cd9"
+      }
     },
     "info": {
       "path": "/home/qian-qi/.local/share/ndu-gamma-history-ordinary-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip",
@@ -727,5 +763,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810538463
+  "updated_ms": 1798810555578
 }
