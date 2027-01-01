@@ -252,7 +252,17 @@ async fn successful_startup_transfers_live_owner_until_shutdown() {
     let weak_store = Arc::downgrade(&host.store);
     let (control_probe, control_dropped) = resource_probe(&host);
     let (app_probe, app_dropped) = resource_probe(&host);
-    host.control_task = Some(pending_control(control_probe));
+    // Model the control server's cooperative cancellation after readiness.
+    let control_cancellation = cancellation.clone();
+    let (control_finished, control_completion) = oneshot::channel();
+    host.control_task = Some(tokio::spawn(async move {
+        let _probe = control_probe;
+        control_cancellation.cancelled().await;
+        control_finished
+            .send(())
+            .expect("control records completed shutdown");
+        Ok(())
+    }));
     host.app_server_task = Some(pending_app_server(app_probe));
 
     host.finish_startup(Ok(()))
@@ -271,6 +281,9 @@ async fn successful_startup_transfers_live_owner_until_shutdown() {
     );
     let accepted = host;
     accepted.shutdown().await;
+    control_completion
+        .await
+        .expect("control returned after shutdown cancellation");
     assert!(cancellation.is_cancelled());
     assert!(observed_drop(control_dropped).await);
     assert!(observed_drop(app_dropped).await);
