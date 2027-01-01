@@ -1,0 +1,31 @@
+{
+  "schema": "pft.indexed12-owner-invocation-template.v1",
+  "status": "NOT_DISPATCHED",
+  "execution_allowed": false,
+  "program": "<ROOT_VERIFIED_CANONICAL_PYTHON_FILE>",
+  "argv": [
+    "-I",
+    "-B",
+    "-c",
+    "import runpy,sys; sys.path.insert(0,sys.argv[1]); sys.argv=[sys.argv[1]+'/owner_once.py',sys.argv[2]]; runpy.run_path(sys.argv[0],run_name='__main__')",
+    "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1/owning",
+    "<ROOT_NEW_AUTHORIZED_ADMISSION_JSON>"
+  ],
+  "one_parent_owner": true,
+  "maximum_owner_Popen_calls": 1,
+  "no_automatic_retry": true,
+  "hosting_outer_budget": {
+    "minimum_allowed_CPU_hard_seconds": 360,
+    "minimum_allowed_AS_hard_bytes": 8589934592,
+    "worker_one_CPU": true,
+    "wall_seconds": 600,
+    "nice_at_least": 15,
+    "must_not_wrap_with_512MiB_cgroup_for_model_mode": true
+  },
+  "notes": [
+    "The owner imports only its admitted local owned_children.py via this trusted bootstrap",
+    "Model152 requires exact3.13.18; interfaces8 uses separately pinned standard Python with no model imports",
+    "Control/model modes are separate Root admissions, not an automatic sequence",
+    "Root chooses fresh execution/collection identity; no existing request is resumed or replayed by this script"
+  ]
+}

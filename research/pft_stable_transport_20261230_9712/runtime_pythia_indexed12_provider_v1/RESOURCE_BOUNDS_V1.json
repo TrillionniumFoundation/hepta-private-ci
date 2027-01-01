@@ -1,0 +1,87 @@
+{
+  "schema": "pft.indexed12-resource-bounds.v1",
+  "status": "PREDECLARED_NOT_MEASURED",
+  "owner": {
+    "one_CPU": true,
+    "nice_at_least": 15,
+    "hard_alarm_seconds": 550,
+    "CPU_soft_seconds": 60,
+    "CPU_hard_model_mode": 360,
+    "CPU_hard_interface_mode": 65,
+    "AS_soft_bytes": 536870912,
+    "AS_hard_model_bytes": 8589934592,
+    "AS_hard_interface_bytes": 536870912,
+    "hard_ceiling_reason": "Inherited ceiling permits one child to set its admitted limits; owner retains default-fatal soft60s SIGXCPU",
+    "FSIZE_bytes": 167772160,
+    "CORE": 0
+  },
+  "model_worker": {
+    "CPU_soft": 350,
+    "CPU_hard": 360,
+    "AS_bytes": 8589934592,
+    "FSIZE_bytes": 16777216,
+    "wall_seconds": 480,
+    "open_timeout_ms": 120000,
+    "probe_close_timeout_ms": 30000
+  },
+  "interface_worker": {
+    "CPU_soft": 10,
+    "CPU_hard": 15,
+    "AS_bytes": 268435456,
+    "FSIZE_bytes": 16777216,
+    "wall_seconds": 20
+  },
+  "native_child": {
+    "count_max": 88,
+    "CPU_hard_each": 1,
+    "AS_bytes": 268435456,
+    "wall_ms_each": 1000,
+    "runner_emergency_communicate_seconds": 5,
+    "included_in_outer_window": true,
+    "original_stdout_stderr": null,
+    "separate_wait4_CPU_RSS": null
+  },
+  "accepted_whole_worker_tree_CPU_seconds": {
+    "model152": 450,
+    "interfaces8": 15
+  },
+  "owning_cleanup_seconds": 5,
+  "files": {
+    "Runtime_per_object": 1048576,
+    "Runtime_total": 134217728,
+    "full_runner_object_JSON_per_call": 4194304,
+    "accepted_native_report_JSON": 262144,
+    "native_pending_done_each": 65536,
+    "worker_stdout": 4194304,
+    "worker_stderr": 4194304,
+    "payload_total": 165675008,
+    "final_manifest": 1048576,
+    "final_receipt": 1048576,
+    "whole_output": 167772160,
+    "count": 8192
+  },
+  "static_work": {
+    "state_bytes": 56270848,
+    "full_state_observations_per_probe": 3,
+    "probe_observations_max": 456,
+    "probe_state_hash_bytes": 25659506688,
+    "probe_restore_bytes": 8553168896,
+    "full_head_identity_hash_bytes": 334823424,
+    "extra_load_backup_observation_close": true,
+    "closure_files": 339,
+    "closure_bytes_per_complete_check_with_manifest": 5318474,
+    "successful_complete_Hepta_checks": 180,
+    "worker_profile_source_asset_checks_additional": true,
+    "raw_logits_hidden_payload_max": 30662656,
+    "raw_plus_Session_safetensors_payload_max_excluding_headers": 61325312
+  },
+  "accounting": {
+    "owner_CPU": "process_time separately, cutoff before final serialization",
+    "whole_worker_tree_CPU": "outer raw wait4 plus separately reaped adopted children only; never add internal wait4 again",
+    "RSS": "maximum observed high-water record, not aggregate sum",
+    "native_report_time": "wall/ctypes observation only; not CPU",
+    "cost_includes": "import/load, original TorchProvider norm/hash, pack,13head hashes,339source checks,all76state finite/hash/clone/restore,152model and88native calls,all parsing/validation/serialization/fsync",
+    "prior_Native176_timing_inherited": false
+  },
+  "caps": "Refusal gates, not assurance a run will fit. Poll detection can observe an overshoot; postterminal admission must still pass. Complete failed prefixes retained when available."
+}

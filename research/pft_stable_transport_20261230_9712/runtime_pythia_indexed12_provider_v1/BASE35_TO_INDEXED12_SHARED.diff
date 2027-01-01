@@ -1,0 +1,26 @@
+--- baseline/workers/weight/weight_runtime/providers.py
++++ prepared/workers/weight/weight_runtime/providers.py
+@@ -330,6 +330,9 @@
+     if name == "mit_qwen_reference":
+         from .qwen import load_qwen
+         return load_qwen(config, policy, store)
++    if name == "pythia14m_indexed12_v1":
++        from .pythia_indexed12_loader import load_pythia_indexed12
++        return load_pythia_indexed12(config, policy, store)
+     if name == "pythia14m_field_bool_v1":
+         from .pythia_field_loader import load_pythia_field
+         return load_pythia_field(config, policy, store)
+--- baseline/workers/weight/weight_runtime/transport.py
++++ prepared/workers/weight/weight_runtime/transport.py
+@@ -129,7 +129,10 @@
+                 setattr(self.session, name, max(getattr(self.session, name), value))
+             retained = counts.get("provider_budget")
+             if retained is not None:
+-                from .pythia_field_contract import merge_retained_budget
++                if type(retained) is dict and retained.get("schema") == "hepta.weight.pythia-indexed12-budget.v1":
++                    from .pythia_indexed12_contract import merge_retained_budget
++                else:
++                    from .pythia_field_contract import merge_retained_budget
+                 self.session.retained_provider_budget = merge_retained_budget(
+                     self.session.retained_provider_budget, retained)
+             response = entry.get("response", {})

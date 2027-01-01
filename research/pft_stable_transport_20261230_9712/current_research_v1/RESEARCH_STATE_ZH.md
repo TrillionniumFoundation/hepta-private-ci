@@ -16,6 +16,12 @@
 
 本次实际runner/Core/VM/ELF/模型调用均为0；运输回执为明确标记的合成控制。child CPU0.115376s，launcher观察的owner及已wait后代CPU0.294802s，后者包含前者。**152 forward的真实HIA索引—Runtime—模型联合验证仍为SOURCE_ONLY**，不能由这里的geometry与合成wire通过推定真实联合已完成。
 
+## 已冻结的 indexed12 Runtime 联合验证源
+
+真实联合验证所需的 381 件源闭包已冻结，连同清单与说明共 388 件文件保全；其中包括固定 Hepta 提交的 339 个 Python 模块、25 个 Runtime 模块和明确的 owner/worker 入口。[源、协议与预算](../runtime_pythia_indexed12_provider_v1/README_V1_ZH.md)。计划为 152 次模型前向、2032 个输入位置及 88 次 HIA native 子调用。全部仍标记 SOURCE_ONLY；接口控制与实际模型验收分别设门，旧布尔路由协议不被静默替换。
+
+本地首次接口资格尝试在进程所有权初始化时因 `/proc/self/task/5/children` 不存在而退出，owner 记录 `start_attempted=false`、`handle_returned=false`、`terminal_unknown=false`；没有启动接口 child、模型或 HIA。完整失败原件已保留，新 Actions 环境准备沿用此前 Native176 成功的真实 Linux runner，并在模型运行前先完成接口资格。本失败说明当前执行环境的进程视图不适配该 owner，不能当作接口或模型算法的负结果，也不通过放松所有权检查回避。
+
 ## 当前问题与证据对应
 
 | 原目标 | 当前可支持结论 | 尚需完成的义务 |
