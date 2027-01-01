@@ -215,11 +215,17 @@ pub type SharedModelsManager = Arc<dyn ModelsManager>;
 /// OpenAI-compatible model manager backed by bundled models, cache, and `/models`.
 #[derive(Debug)]
 pub struct OpenAiModelsManager {
-    remote_models: RwLock<Vec<ModelInfo>>,
-    etag: RwLock<Option<String>>,
+    remote_models: RwLock<RemoteModelsSnapshot>,
     cache: Option<Arc<dyn ModelsCache>>,
     endpoint_client: SharedModelsEndpointClient,
     auth_manager: Option<Arc<AuthManager>>,
+}
+
+#[derive(Debug)]
+struct RemoteModelsSnapshot {
+    models: Vec<ModelInfo>,
+    // Preserve the endpoint payload before the picker catalog is merged with bundled models.
+    cache_entry: Option<ModelsCacheEntry>,
 }
 
 /// Static model manager backed by an authoritative in-process catalog.
@@ -274,8 +280,10 @@ impl OpenAiModelsManager {
     ) -> Self {
         let remote_models = load_remote_models_from_file().unwrap_or_default();
         Self {
-            remote_models: RwLock::new(remote_models),
-            etag: RwLock::new(None),
+            remote_models: RwLock::new(RemoteModelsSnapshot {
+                models: remote_models,
+                cache_entry: None,
+            }),
             cache,
             endpoint_client,
             auth_manager,
@@ -307,11 +315,11 @@ impl ModelsManager for OpenAiModelsManager {
     }
 
     fn get_remote_models(&self) -> ModelsManagerFuture<'_, Vec<ModelInfo>> {
-        Box::pin(async move { self.remote_models.read().await.clone() })
+        Box::pin(async move { self.remote_models.read().await.models.clone() })
     }
 
     fn try_get_remote_models(&self) -> Result<Vec<ModelInfo>, TryLockError> {
-        Ok(self.remote_models.try_read()?.clone())
+        Ok(self.remote_models.try_read()?.models.clone())
     }
 
     fn auth_manager(&self) -> Option<&AuthManager> {
@@ -353,10 +361,12 @@ impl OpenAiModelsManager {
     }
 
     async fn refresh_if_new_etag(&self, etag: String, http_client_factory: HttpClientFactory) {
-        let current_etag = self.get_etag().await;
-        if current_etag.clone().is_some() && current_etag.as_deref() == Some(etag.as_str()) {
+        let expected = self.remote_models.read().await.cache_entry.clone();
+        if let Some(expected) = expected
+            && expected.etag.as_deref() == Some(etag.as_str())
+        {
             if let Some(cache) = self.cache.as_ref()
-                && let Err(err) = cache.refresh_ttl(&crate::client_version_to_whole()).await
+                && let Err(err) = cache.refresh_ttl_if_matches(&expected).await
             {
                 error!("failed to renew cache TTL: {err}");
             }
@@ -417,18 +427,17 @@ impl OpenAiModelsManager {
             .endpoint_client
             .list_models(&client_version, http_client_factory.clone())
             .await?;
-        self.apply_remote_models(models.clone()).await;
-        *self.etag.write().await = etag.clone();
-        if let Some(cache) = self.cache.as_ref() {
-            let entry = ModelsCacheEntry {
-                fetched_at: codex_utils_time::Timestamp::now(),
-                etag,
-                client_version: Some(client_version),
-                models,
-            };
-            if let Err(err) = cache.store(&entry).await {
-                error!("failed to write models cache: {err}");
-            }
+        let entry = ModelsCacheEntry {
+            fetched_at: codex_utils_time::Timestamp::now(),
+            etag,
+            client_version: Some(client_version),
+            models,
+        };
+        self.apply_remote_models(&entry).await;
+        if let Some(cache) = self.cache.as_ref()
+            && let Err(err) = cache.store(&entry).await
+        {
+            error!("failed to write models cache: {err}");
         }
         Ok(())
     }
@@ -437,12 +446,9 @@ impl OpenAiModelsManager {
         self.endpoint_client.uses_codex_backend().await || self.endpoint_client.has_command_auth()
     }
 
-    async fn get_etag(&self) -> Option<String> {
-        self.etag.read().await.clone()
-    }
-
-    /// Replace the cached remote models and rebuild the derived presets list.
-    async fn apply_remote_models(&self, models: Vec<ModelInfo>) {
+    /// Publish the source entry and its derived catalog in one snapshot.
+    async fn apply_remote_models(&self, entry: &ModelsCacheEntry) {
+        let models = entry.models.clone();
         // Use the remote models list as the source of truth if it contains at least one
         // non-hidden model and the user is using ChatGPT auth.
         let should_use_remote_models_only = !models.is_empty()
@@ -454,23 +460,26 @@ impl OpenAiModelsManager {
                     .auth_mode()
                     .is_some_and(AuthMode::has_chatgpt_account)
             });
-        if should_use_remote_models_only {
-            *self.remote_models.write().await = models;
-            return;
-        }
-
-        let mut existing_models = load_remote_models_from_file().unwrap_or_default();
-        for model in models {
-            if let Some(existing_index) = existing_models
-                .iter()
-                .position(|existing| existing.slug == model.slug)
-            {
-                existing_models[existing_index] = model;
-            } else {
-                existing_models.push(model);
+        let models = if should_use_remote_models_only {
+            models
+        } else {
+            let mut existing_models = load_remote_models_from_file().unwrap_or_default();
+            for model in models {
+                if let Some(existing_index) = existing_models
+                    .iter()
+                    .position(|existing| existing.slug == model.slug)
+                {
+                    existing_models[existing_index] = model;
+                } else {
+                    existing_models.push(model);
+                }
             }
-        }
-        *self.remote_models.write().await = existing_models;
+            existing_models
+        };
+        *self.remote_models.write().await = RemoteModelsSnapshot {
+            models,
+            cache_entry: Some(entry.clone()),
+        };
     }
 
     /// Attempt to satisfy the refresh from the cache when it matches the provider and TTL.
@@ -503,11 +512,9 @@ impl OpenAiModelsManager {
             );
             return false;
         }
-        let models = cache_entry.models.clone();
-        *self.etag.write().await = cache_entry.etag.clone();
-        self.apply_remote_models(models.clone()).await;
+        self.apply_remote_models(&cache_entry).await;
         info!(
-            models_count = models.len(),
+            models_count = cache_entry.models.len(),
             etag = ?cache_entry.etag,
             "models cache: cache entry applied"
         );

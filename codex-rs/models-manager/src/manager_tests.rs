@@ -179,6 +179,30 @@ impl ModelsCache for TestModelsCache {
             self.store(&refreshed).await
         })
     }
+
+    fn refresh_ttl_if_matches<'a>(
+        &'a self,
+        expected: &'a ModelsCacheEntry,
+    ) -> ModelsCacheFuture<'a, Result<bool, ModelsCacheError>> {
+        Box::pin(async move {
+            let mut stored = self.entry.lock().expect("cache entry lock");
+            let Some(entry) = stored.as_mut() else {
+                return Ok(false);
+            };
+            if !entry.has_same_catalog(expected) {
+                return Ok(false);
+            }
+            if self.store_error {
+                return Err(ModelsCacheError::new("test store failure"));
+            }
+            entry.fetched_at = codex_utils_time::Timestamp::now();
+            self.stored_entries
+                .lock()
+                .expect("stored entries lock")
+                .push(entry.clone());
+            Ok(true)
+        })
+    }
 }
 
 impl TestModelsEndpoint {
@@ -1502,3 +1526,6 @@ fn bundled_models_json_roundtrips() {
         "bundled models.json should contain at least one model"
     );
 }
+
+#[path = "manager_cache_tests.rs"]
+mod manager_cache_tests;
