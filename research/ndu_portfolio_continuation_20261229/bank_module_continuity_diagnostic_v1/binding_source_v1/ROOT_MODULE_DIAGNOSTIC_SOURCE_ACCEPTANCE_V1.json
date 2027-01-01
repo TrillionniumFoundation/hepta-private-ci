@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.bank-module-continuity-diagnostic.root-review.v1",
+  "status": "ACCEPT_SOURCE_ONLY_BOUNDED_DIAGNOSTIC_PATCH",
+  "reviewer": "ROOT independent source/metadata review; no candidate execution",
+  "packet": {
+    "git_blob": "94b5ed930fad7dc3954b72d2c8680499ddd62e6d",
+    "bytes": 1531221,
+    "sha256": "f718a64e31df58c4a9069d8d1786b34b9c7a62c2fc178baa424e3b12e2bcac7e"
+  },
+  "candidate_sources": [
+    {
+      "path": "real_is_output_bank_optimized_v2/continuity.py",
+      "git_blob": "be4768f2dc9756ccd2805f36777ec71b1788c79d",
+      "bytes": 8500,
+      "lines": 199
+    },
+    {
+      "path": "real_is_output_bank_optimized_v2/sources.py",
+      "git_blob": "be9e3c82db9a0272afe3d1f53c3c626909e18844",
+      "bytes": 6633,
+      "lines": 127
+    }
+  ],
+  "reviewed_scope": [
+    "Complete 326 candidate source lines, original continuity/common implementation, source Work paper, diagnosis contract, Work ledger, generation and actual readback",
+    "All 36 member byte/SHA256/line identities reproduced; all 12 new members fetched directly and equal",
+    "Both exact unified diffs reconstructed; all 16 own members and both canonical generation hashes reproduced"
+  ],
+  "preserved_behavior": [
+    "Original subset and three-name allowlist predicate remains exact",
+    "Original file/module/callable checks remain",
+    "Only middle_sources passes the existing Meter; accepted path has zero diagnostic stages",
+    "Original ValueError recorded before diagnostics and re-raised by its original frame",
+    "Differences use the same frozen name sets, with no second name snapshot",
+    "Diagnostic stat/budget/encoding/retention/final failure is secondary; partial evidence persists",
+    "More than 64 differences is incomplete evidence and never admission"
+  ],
+  "bounds": {
+    "same_work_limit": 100000000,
+    "same_maximum_deadline_span_ns": "300000000000",
+    "maximum_extra_meter_stages": 3,
+    "extra_work_units_upper": 8454144,
+    "maximum_added_original_files": 1,
+    "maximum_encoded_document_bytes": 4194304,
+    "derived_document_upper": 3905536,
+    "name_rows_upper": 64,
+    "name_characters_upper": 512,
+    "path_characters_upper": 4096,
+    "version_fields": 5,
+    "version_integer_bits_upper": 128,
+    "maximum_nofollow_stat_calls": 64,
+    "prior_source_entries_per_lookup_upper": 84,
+    "old_own_source_bytes": 100800,
+    "new_own_source_bytes": 106200,
+    "unchanged_own_source_cap": 131072
+  },
+  "source_generation": {
+    "old": "767d0cd8a8e142b0b2ed513adb32d1bd5415d3905e50ee4fd858df57446a9012",
+    "candidate": "76d127dc566ca982ca7936c50553cedcaf9cd7a9eb043564d5b25ebd282b8cc8",
+    "complete_composition_generation": null
+  },
+  "old_actual": {
+    "review": "03396ddaba92958b3922b461a53c11d1d0e0a526",
+    "scientific_pass": false,
+    "first_error": "UNDECLARED_NEW_OR_REMOVED_MODULE",
+    "model_load_returns": 4,
+    "adapter_forward_attempts": 0,
+    "adapter_forward_returns": 0,
+    "original_work_reserved": 20470936,
+    "initial_snapshot_object_ref": 109,
+    "initial_loaded_names_object_id": 3925,
+    "initial_loaded_names_count": 1196,
+    "original_failure_time_added_names": null,
+    "original_failure_time_removed_names": null
+  },
+  "qualifications": [
+    "Snapshot object 109 and its loaded_names frozenset object 3925 are different nodes of the same initial observation",
+    "Names-complete does not authenticate metadata or assert every path exists",
+    "Metadata follows name comparison and is not an atomic external-writer snapshot",
+    "Removed unpinned modules have explicitly unknown old path/version",
+    "Logical Work and document shape do not guarantee wall time, RSS, or outer collection",
+    "New source length fits the original paper cap but additional actual read charges remain"
+  ],
+  "required_before_new_actual": [
+    "Exact complete wrapper/source generation and task-owned request binding",
+    "One new-generation invocation retaining old failed invocation and expenses",
+    "Finite runtime/deadline/collection/private-original handling under unchanged scientific budgets",
+    "Ordinary failure verification before claiming tested primary/secondary preservation"
+  ],
+  "root_execution_counts": {
+    "AST": 0,
+    "imports": 0,
+    "model": 0,
+    "owner": 0,
+    "provider": 0,
+    "scientific": 0,
+    "Git_ref_writes": 0
+  },
+  "new_execution_authorized": false,
+  "module_failure_cause_closed": false,
+  "must_fix_source_findings": [],
+  "publication_scope": "Source/review only; private diagnostic paths are not public-source evidence"
+}
