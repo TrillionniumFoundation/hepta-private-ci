@@ -31,7 +31,7 @@ REVIEWED_CONFIG_PATH = "scripts/codespell_reviewed/.codespellrc"
 REVIEWED_IGNORE_PATH = "scripts/codespell_reviewed/.codespellignore"
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
-    "005be86619025bcf004f291216070034b74b77f56599b7d4d9e270d1be8d4ea0"
+    "cabaeee8f0a47f866e6f59caf95fa4f45d7927e0b3e40a942a7d29e387c7ab5a"
 )
 SKIP = (
     "./.git,"
