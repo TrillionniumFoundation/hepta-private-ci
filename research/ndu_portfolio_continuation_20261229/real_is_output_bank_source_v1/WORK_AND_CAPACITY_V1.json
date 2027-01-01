@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.real-is-bank.finite-source-ledger.v1",
+  "status": "PAPER_BOUND_NOT_MEASURED",
+  "acquire_logical_work_upper": 93248532,
+  "original_work_hard_limit": 100000000,
+  "original_absolute_horizon_seconds": 300,
+  "internally_constructed_work": 0,
+  "raw_blob_sum_per_owner_observation": 2359296,
+  "source_map_files": 68,
+  "source_map_bytes": 403114,
+  "source_pass_upper": 2530900,
+  "parameter_pass_units": 2894464,
+  "entries": [
+    {
+      "stage": "entry_request_return",
+      "units": 167936
+    },
+    {
+      "stage": "source_three_passes",
+      "units": 7592700
+    },
+    {
+      "stage": "private_reads",
+      "units": 16993832
+    },
+    {
+      "stage": "private_retention",
+      "units": 8495892
+    },
+    {
+      "stage": "private_parse_three",
+      "units": 98304
+    },
+    {
+      "stage": "initial_input_conversion",
+      "units": 65536
+    },
+    {
+      "stage": "four_input_rechecks",
+      "units": 262144
+    },
+    {
+      "stage": "original_types_and_pinned_upstream",
+      "units": 101780
+    },
+    {
+      "stage": "four_model_loads",
+      "units": 8000000
+    },
+    {
+      "stage": "six_parameter_passes",
+      "units": 17366784
+    },
+    {
+      "stage": "edit_and_edit_encoding_retention",
+      "units": 327680
+    },
+    {
+      "stage": "generation_and_bindings",
+      "units": 131072
+    },
+    {
+      "stage": "fresh_run_readonly",
+      "units": 262144
+    },
+    {
+      "stage": "create_register_four_batches",
+      "units": 3735552
+    },
+    {
+      "stage": "eight_real_adapter_calls",
+      "units": 3001344
+    },
+    {
+      "stage": "readout_view_maximum",
+      "units": 12361728
+    },
+    {
+      "stage": "bank_body_encode_retention",
+      "units": 786432
+    },
+    {
+      "stage": "first_four_offline_scores",
+      "units": 10788
+    },
+    {
+      "stage": "closed_view_receipt_maximum",
+      "units": 13486884
+    }
+  ],
+  "maximum_meter_steps": 408,
+  "maximum_original_score_pair_entries": 19528,
+  "maximum_total_work_take_entries": 19936,
+  "public_acquire_bank_calls_per_fresh_actual": 1,
+  "real_adapter_invocations": 8,
+  "models_constructed": 4,
+  "torch_checkpoint_loads": 4,
+  "distinct_parent_files": 2,
+  "bias_edits": 2,
+  "bias_elements": 4880,
+  "score_pair_calls_including_postclose_recheck": 8,
+  "parent_full_model_forwards": 0,
+  "stem_calls": 4,
+  "decoder_calls": 4,
+  "state_registration_calls": 5,
+  "create_run_calls": 1,
+  "admit_batches": 4,
+  "completion_batches": 4,
+  "owner_tickets": 12,
+  "failure_refund": 0,
+  "automatic_reexecution": 0,
+  "readonly_transactions_on_success": 3,
+  "read_sealed_bank_independent_calls_during_acquire": 0,
+  "acquire_uses_internal_closed_view": true,
+  "four_axes_success": [
+    2477056,
+    8,
+    184,
+    39040
+  ],
+  "declared_resource_price_ticks": 278009600,
+  "full_monetary_fee": null,
+  "limits": {
+    "bank": 262144,
+    "edit": 131072,
+    "receipt": 524288,
+    "model_snapshot": 262144,
+    "controller_snapshot": 1048576,
+    "emission": 65536,
+    "private_parent": 4194304,
+    "private_manifest": 32768,
+    "private_configuration": 32768,
+    "trace_original_files": 64,
+    "trace_original_bytes": 16777216,
+    "owner_logical_retention": 67108864
+  },
+  "normal_trace_original_files": 29,
+  "normal_trace_original_bytes_upper": 14131988,
+  "classification": {
+    "units": "declared precharged logical block/byte ledger, not CPU instructions or dense-MAC repricing",
+    "nested_times": "per-operation observations overlap; do not sum as a whole-job physical fee",
+    "peak_rss": "process cumulative Linux KiB, not per-stage allocation or heap quota",
+    "wall_guarantee": false,
+    "completion_on_every_valid_input": false,
+    "caller_prior_work": "subtracted from original limit; no reserve reset or refund",
+    "private_bytes_publication": "DENY; only source and safe identity summaries are candidates for publication"
+  },
+  "author_execution": {
+    "AST": 0,
+    "imports": 0,
+    "models": 0,
+    "checkpoints": 0,
+    "forwards": 0,
+    "tests": 0,
+    "provider": 0,
+    "refs": 0
+  },
+  "ordinary_methods": 6,
+  "ordinary_acquire_calls": 0,
+  "ordinary_read_sealed_calls": 0,
+  "ordinary_models": 0,
+  "normal_meter_step_derivation": {
+    "entry_and_request": 2,
+    "source_passes": 243,
+    "fresh_run": 1,
+    "private_reads_parse_convert_retention": 20,
+    "upstream_read_and_types": 3,
+    "loads": 4,
+    "parameters": 24,
+    "edit_and_retention": 3,
+    "identities": 2,
+    "input_rechecks": 4,
+    "create_register_and_four_batches": 6,
+    "actual_adapter_wrappers": 8,
+    "readout_observation": 36,
+    "bank_build_and_scores": 7,
+    "closed_observation_receipt_and_scores": 44,
+    "final_return": 1
+  }
+}

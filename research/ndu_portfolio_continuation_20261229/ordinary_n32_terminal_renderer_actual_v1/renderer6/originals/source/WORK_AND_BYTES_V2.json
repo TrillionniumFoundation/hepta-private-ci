@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.dyadic-is-renderer.work-and-bytes.v2",
+  "status": "PAPER_ACCOUNT_NOT_AN_ACTUAL_MEASUREMENT",
+  "work_contract": {
+    "class_blob": "fa57917afabf1a8ff86353129f1279dd2fda0268",
+    "common_blob": "d591720eebbaa166c2ea5bb11e40d871ad53ed74",
+    "caller_owned": true,
+    "internal_new_work": 0,
+    "maximum_units": 100000000,
+    "maximum_horizon_seconds": 300,
+    "absolute_deadline_preserved": true
+  },
+  "stages": [
+    {
+      "name": "entry",
+      "reservation": "98304",
+      "scope": "Original finite Work admission, before snapshot and binding"
+    },
+    {
+      "name": "binding",
+      "reservation": "32768+8*n",
+      "scope": "Exact shapes/weight and two input SHA identities"
+    },
+    {
+      "name": "mixture",
+      "reservation": "65536+1024*n",
+      "scope": "Bounded words, exact rounding, prefix and bytes copy"
+    },
+    {
+      "name": "return",
+      "reservation": "98304+4*n",
+      "scope": "Same Work/library counters, capped metadata/SHA, provisional and snapshot"
+    }
+  ],
+  "total_reservation": "294912+1036*n",
+  "image": {
+    "n": 784,
+    "units": 1107136,
+    "stages": 4,
+    "input_bytes_each": 3136,
+    "output_bytes": 3136,
+    "logical_vector_and_metadata_bytes": 20736
+  },
+  "speech": {
+    "n": 4096,
+    "units": 4538368,
+    "stages": 4,
+    "input_bytes_each": 16384,
+    "output_bytes": 16384,
+    "logical_vector_and_metadata_bytes": 73728
+  },
+  "two_calls_same_work": {
+    "units": 5645504,
+    "work_takes": 8
+  },
+  "bank_plus_two_renderers": {
+    "bank_units": 93248532,
+    "units": 98894036,
+    "remaining_units": 1105964,
+    "scope": "Declared logical reservations only; excludes search, new owner lifecycle, storage and delivery; no completion guarantee."
+  },
+  "integer_bounds": {
+    "weight_denominator_power": 127,
+    "word_scale_power": 149,
+    "mixture_denominator_power": 276,
+    "abs_numerator_max": "2^276",
+    "coarse_sum_max": "2^277",
+    "signed_capacity_bits": 320,
+    "round_shift_max": 253,
+    "error_numerator_max": "2^251",
+    "error_value_max": "2^-25"
+  },
+  "author_science": 0,
+  "retained": {
+    "caller_inputs": "Original references even on refusal; invalid caller objects are not copied or serialized.",
+    "stages_max": 4,
+    "vector_payload_formula": "2 inputs + mutable prefix + final immutable raw: at most 16*n logical bytes",
+    "metadata_hard_bytes": 8192,
+    "container": "Immutable bytes only, no owner capability.",
+    "early_failure": "completed_words/valid_bytes/pending_buffer retain completed prefix; output_raw is null until final bytes conversion.",
+    "late_failure": "output_raw/metadata_provisional/provisional retained before final check; returned stays false.",
+    "secondary": "At most one timer cleanup exception per attempted stage; secondary and diagnostic-loss flag are best effort, never replace primary."
+  },
+  "snapshot_phase": {
+    "entry_units_before": "Before entry reservation",
+    "work_before": "Inside entry after reservation",
+    "work_after": "Inside return before final Work.check",
+    "failure": "Read the same live Work as well as saved stage snapshots."
+  },
+  "scope_exclusions": [
+    "Not CPU instructions or physical time pricing",
+    "Not total heap or trace serialization capacity",
+    "Not a filesystem quota",
+    "No source authentication inside RenderedWords",
+    "No bank/model/target identity or actual delivery",
+    "No loss or tick score computed"
+  ],
+  "runtime_transport_required": "Exact interpreter, source/import roots, supervision and complete receipt remain Runtime obligations; no new transport constructed here."
+}
