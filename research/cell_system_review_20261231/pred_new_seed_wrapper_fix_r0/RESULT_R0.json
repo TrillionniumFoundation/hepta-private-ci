@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.new-seed.protocol-copy.regression.r0",
+  "status": "passed",
+  "checks": [
+    "real frozen input passes its exact driver copy",
+    "old raw-equality check fails the expected canonical copy",
+    "four altered copies rejected, including same-object whitespace",
+    "duplicate keys, nonfinite values and invalid UTF8 rejected",
+    "changed original input identity rejected"
+  ],
+  "binding": {
+    "input_sha256": "c09ad228b649ee8c9844457f60ba35287c4c5c554c9952d7d868f26c1789b85a",
+    "input_bytes": 15932,
+    "copy_sha256": "d7fefdf5d71115798276bdc124e2a19a0bf68e59c41e59af184d79500092999d",
+    "copy_bytes": 13206,
+    "copy_matches_exact_frozen_serializer": true,
+    "original_bytes_equal_copy": false
+  },
+  "source_sha256": {
+    "protocol_copy.py": "f2e7bcd2b76db468ecd32812406e202c0fa54ae3da5150b86a95c8c0f36dbc79",
+    "verify_protocol_copy.py": "1f0aaef93f6b2007c3793c5469464e6600f76a97ad596122dccfed4aefdc29be"
+  },
+  "scientific_actor_calls": 0,
+  "random_draws": 0,
+  "original_result_modified": false,
+  "original_outer_failure_preserved": true,
+  "scope": "future validator regression only"
+}

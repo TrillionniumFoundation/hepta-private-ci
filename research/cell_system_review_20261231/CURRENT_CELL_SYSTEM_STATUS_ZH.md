@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-日期按用户时区记为 2026-12-31。既有 Mixed Rust 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；仓库增量已核至 `fa4b030e0c4b46272140bdfe12559604f1ac183c`。后者新增Phase HIA接入的18个活动路径已作源码增量审阅，其新测试未由本审阅重跑。各研究、编译后端和调用结果分别保留自身资格。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
+日期按用户时区记为 2026-12-31。既有 Mixed Rust 回归以 `7362c71c72d5d5168d1c2c0857f9b22adb6098c1` 的明确源码投影为基准；仓库树清单已续核至 `3b7267c608aaf59e5e042518d722d05b912b8384`，保留此前40条研究新增及PR8936合并后的31条净变更；后一组包括Cargo/Bazel锁、若干native adapter和CI。树清单核对不等于对并发改动逐项作语义验证，正在执行的门仍只赋予原冻结源码与锁资格，后续组合须保留并重新核对这些改动。此前`fa4b030e`的Phase HIA接入18个活动路径已作源码增量审阅，其新测试未由本审阅重跑。各研究、编译后端和调用结果分别保留自身资格。原始执行文件中的 UTC 日期、时间、失败和 UNKNOWN 身份保持原样。
 
 ## 1. 对三个核心问题的直接判断
 
@@ -58,9 +58,9 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 
 ### 3.4 真实执行链仍在推进
 
-原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较；该原任务仍在验证，实际测试仍为0。
+原始检索/执行/长期 owner 的 84 文件集合已完成真实格式验证和完整源码保管。第一轮五包 scoped Clippy 因离线缺失锁定的 `bytes v1.12.2` 停止，原失败保留。固定 Cargo.lock 依赖补齐后，下一真实 Darwin 编译运行245.497秒，暴露 `state_cognitive_learning.rs` 的 E0308：旧 helper 需要 `&CognitiveStore`，实际字段是 `&AttachedCognitive`。最小修复借用同一 AttachedCognitive 的 `read_store`，不新建 store。下一次真实编译已消除该错误，但在267.872秒后于lib-test阶段失败：正常库Clippy删除了仅测试使用的completion导出，并出现伴随Historical匹配错误。后继源码保留全部实际auto-fix，给导出加`cfg(test)`并对完整Historical对象作相等比较。R3原执行现已outer0，全部24阶段成功，Clippy约285.98秒、完整outer约312.34秒；143个原件成员保管完整。此阶段测试仍为0。[原结果](native_current84_fix_r3/RESULT_PUBLIC_R3.json)。固定最终84源后的完整五库、三个集成目标及codex/worker实际构建已在独立环境启动；门内将按真实listing核对73个必选lib用例和3个必选集成用例，不能把旧797总数当作新结果。
 
-生产 Gaussian 单入口封装的正式构建已达到 B0/B1/B2/B3 固定点并完成既有190模块，但新模块因 helper 与下一函数间一个空行触发自举 parser 拒绝，原失败保留。Python assembler 的接受不能替代自举后端接受。后续还需处理 owned buffer 产生的 calloc/free 重定位：现有无外部导入的六节 ET_REL 合同不能静默扩大，新 profile 必须明确分配器边界、完整链接与实际调用成本。这些构建进展没有新增 Gaussian 科学调用。
+生产Gaussian单入口已修复原自举parser空行问题，并在正式B0/B1/B2/B3固定点构建完成191模块与2个平台组件。新显式`libc-calloc-free-v1` profile检查七节ET_REL和calloc/free重定位，旧六节合同保持不变。首个真实两包Rust门运行530项、529通过、1失败，nextest另报跳过1项（此观察尚未核定名称）；新65次连续native用例和单独重放用例中的3次调用通过。失败来自拒绝夹具把NaN写在opaque pin的offset96，已改为首个p数值offset160；原失败保存。随后scoped fix改动helper摘要，源绑定正确拒绝旧链接收据，新正式绑定正重建。不能把此前构建或局部通过当成修订后完整资格。[固定旧版helper独立静审](gaussian_owned_allocator_r2/ROOT_STATIC_REVIEW_R0.json)另记：calloc失败会触发进程trap，生产owner故障隔离和本地成本回执仍需处理。[原构建与失败分层记录](gaussian_owned_allocator_r2/PUBLIC_ALLOCATOR_OBSERVATION_R0.json)。
 
 普通启动的selected-ranker组合正在补真实适配：原ranker loader把compat manifest的support_digest当成dataset digest，原artifact owner却将它绑定完整V2 manifest digest。应由同一owner证明rich provenance到payload dataset的对应，并同时核实时withdrawal/current；不能改写旧registry或仅加载一个历史快照来消除此差异。新启动草案尚未作为生产通过项发布。
 
@@ -75,6 +75,12 @@ Mixed发布时冻结源码投影的实际 `hepta-neuron` 验证为 **516 passed�
 [新精确参考](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)已对同一个固定终点隐状态比较提交、弃权、等待与取样，包含获取/等待费用和完整联合belief。真实15项有理检查通过；243个两步策略在32条完整路径上的全部值保留，最优策略为等待后取样、值139/200。三步静态例子的自适应停止保持正确率27/32、期望观察次数19/8、净值637/800，优于总是观察三次的627/800。
 
 独立静审核对递推、路径枚举、次数与有限Gaussian策略价值条件，未发现阻断。它给出了可直接用作后续有界query的oracle；没有生成随机任务、运行Gaussian/HIA内核或取得实际业务收益。查询必须在只读快照上模拟，真实观察与执行继续通过原owner。
+
+### 3.7 完整历史延续的精确参考
+
+[T64→T128参考](pred_horizon_reprojection_r0/THEORY_AND_MIGRATION_ZH.md)从原17,584B实际帧中的64位完整历史重新构造同一连续先验的整数计数多项式，保持cursor=64后继续。一次真实有界参考exit0，13项汇总检查通过，包含255短历史/21,844唯一隐路径、90个积分、252个固定参数比较、127对后继补全。原T64的六矩与精确值最大差约1.02184e-16；四个T66与两个T128状态逐项等于完整历史重放，全部数组保留。T129拒绝且T128不变。
+
+该数学路线已独立静审；时间约36.26秒核心、36.85秒外层。系数槽位O(t²)、总位数O(t³)，不是常数内存无限续用。q65对T128所列积分给出统一充分次数条件，但新规则、F64下溢与HIA迁移尚未资格化。没有清零旧cursor、重复seed或给临时参考分配新generation。
 
 ## 4. 对框架的三项增量重构
 
@@ -145,7 +151,7 @@ HIA 的开发应沿可用原始工具链逐算子、逐状态 codec、逐 owner 
 
 [联合状态推导](PRED_JOINT_STATE_SUFFICIENCY_ZH.md)还构造了两种具有相同全部二元边缘但下一观察概率分别为31/64、33/64的belief。这说明通用Cell不能把六项摘要当作完整内部状态；特定八原子支持在补齐三阶矩后能够闭合，故不能误称该有限例子也需要无限矩。实际21项Fraction检查通过，未新增模型或任务样本。
 
-[新种子协议](pred_new_seed_diagnostic_r1/PROTOCOL_R1.json)已冻结：两个已知失败家族、每族16镜像对，Gaussian/direct/original-reset/original-no-reset同输入比较，另列known-law参考；保存8,320帧和20,775,168个完整F64槽，所有正负分数方向都保留。每族完整trace上界92,452,972B，分别封装后满足单文件128MiB资源边界。root完整读取五份新源码、协议及最终保存件验证器，并逐字核18源/19归档负载；本提交的科学执行数仍为0，冻结材料本身不是结果。
+[新种子协议](pred_new_seed_diagnostic_r1/PROTOCOL_R1.json)已冻结：两个已知失败家族、每族16镜像对，Gaussian/direct/original-reset/original-no-reset同输入比较，另列known-law参考；保存8,320帧和20,775,168个完整F64槽，所有正负分数方向都保留。每族完整trace上界92,452,972B，分别封装后满足单文件128MiB资源边界。root完整读取五份新源码、协议及最终保存件验证器，并逐字核18源/19归档负载；冻结发布时科学执行为0；现唯一原Colab子进程已完整exit0，原outer因canonical协议副本与缩进输入的格式比较而exit1。[实际分层状态](pred_new_seed_wrapper_fix_r0/ORIGINAL_DIAGNOSTIC_STATUS_ZH.md)保留失败：29类计数均达冻结值，high-hazard全时点分类较rho=1/128增加4.296875个百分点，iid下降0.5859375个百分点，描述性配对区间分别为[2.34375,6.640625]与[-3.90625,2.34375]个百分点。全部正负指标保留；大归档的root独立回读仍在进行，业务采用0。未来协议复制validator的5项回归已通过，原实验不重跑、不改写成功。
 
 ## 8. 审计覆盖与交付口径
 

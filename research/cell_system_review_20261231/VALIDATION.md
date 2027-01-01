@@ -907,3 +907,14 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 并行静审未执行程序，核对了完整两份源码和理论。逐路径次数证明还表明：t>=1、被动生成律和同一有限历史策略集合下，若t+H<=2q_p−1且t−1+H<=2q_h−1，精确Gaussian规则保持每个策略的条件价值与有限最大值。F64、改变动力学的动作、无限时域与实际计算费用仍需独立处理。此次随机样本、训练、Gaussian/HIA内核、生产采用均为0。[源与理论](pred_control_reference_r1/THEORY_AND_HIA_PLAN_ZH.md)、[完整结果](pred_control_reference_r1/RESULT_R1.json)、[独立静审](pred_control_reference_r1/INDEPENDENT_REVIEW_R1.json)。
 
 另读取85abeee固定树8份HCSN材料，逐字Git/SHA身份相同；对公开721check/39call结果只做结构核对，不冒充新的高精度复算。其82方法原报告与历史18次训练缺失回执分别保留范围。fa4b030e又新增Phase HIA的18路径；生产adapter和配置/谱系/构建差异已审，新增测试未由本审阅运行。当前Gaussian的6个重叠父文件须三方合并并重新给出组合资格，旧516测试不自动延展到这批活动改动。
+
+
+## 95. 保留原历史的T128参考、新seed原终态与84源修复
+
+固定历史参考唯一实际执行exit0，13项汇总检查通过，原6,512,623B完整结果SHA187dd85c3986b2c2e04406b962a7a11c205dde14dacc308de685be954ba0f1ba不变。255条观察历史中的21,844条唯一隐路径实例、90个正项/有号积分对照、252个固定参数滤波比较、127对后继evidence完备性检查保存。原T64输入及模型、四个T66和两个T128完整系数数组/分数、执行stdout/stderr均进入[完整归档](pred_horizon_reprojection_r0/EXACT_HISTORY_REFERENCE_R1.zip)。独立静审只修t≥1公式域和q65充分条件的量词，不改三源码或原执行，不重跑。所有归档成员CRC、逐字与SHA已核。真实HIA/VM/native/owner迁移均0。
+
+新seed原Colab科学child exit0、原outer/provider exit1分别保留。root读取完整小元数据及失败原因，机械核29类entered/completed等于冻结计数、failed全0；原保存件checker报告8,320帧/20,775,168槽、4,096个精确oracle步、20,480分数行。外层失败只定位为事前canonical输出与缩进输入逐字比较不相等；不由此自动接受科学结果。两个完整族归档仍需独立读回。有限分族指标、逐镜像对差值和负结果均在[小结果审阅](pred_new_seed_wrapper_fix_r0/ORIGINAL_TERMINAL_METADATA_REVIEW_R1.json)，所列bootstrap为描述性。未来validator独立5项格式回归exit0：保留原输入SHA、严格拒绝重复键/非有限值/非UTF8/更改字段/非canonical副本；原outer失败与原输入均不变，科学重跑0。
+
+84源R3 scoped修复原outer0，24阶段完成；Clippy285.984秒、全outer312.339秒。固定最终源码1,258,764B/SHA8e513ae9a49cf2b44da4a4c3fdc19c0d96afe9c7d618dcaab87b557a726f6684。该阶段实际测试0，143原成员保管完整；旧离线依赖、AttachedCognitive和lib-test失败保留。独立完整五库与三集成原门已启动，测试总数及结论等自身终态，不挪用旧资格。
+
+另记录Gaussian owned分配器的固定源码静审和正式191模块构建进展。首个Rust门真实529通过/1失败及随后的helper摘要拒绝均保持失败；本条发布没有重新执行Rust或将后续修订源码标为通过。
