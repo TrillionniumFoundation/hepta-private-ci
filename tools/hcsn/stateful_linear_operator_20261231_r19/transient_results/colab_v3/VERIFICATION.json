@@ -1,0 +1,123 @@
+{
+  "schema": "hcsn.r19.cloud-verification.v1",
+  "status": "passed_fixed_panel",
+  "request_id": "hcsn-f7fe-r19-transient-colab-v3",
+  "environment": {
+    "machine": "x86_64",
+    "mpmath": "1.3.0",
+    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "scipy": "1.16.3",
+    "system": "Linux"
+  },
+  "scientific_wall_seconds": 1.1396427500000073,
+  "scientific_cpu_seconds": 1.138878927,
+  "wrapper_wall_seconds": 2.0710939469999516,
+  "checks": 724,
+  "source_hash_count": 5,
+  "source_hashes_verified_before_and_after": true,
+  "protocol_matches_frozen_local_v3": true,
+  "result_artifact_hashes_verified": true,
+  "groups": {
+    "age_atom": {
+      "checks": 3,
+      "max_error": 0.0
+    },
+    "atom_count": {
+      "checks": 3,
+      "max_error": 0.0
+    },
+    "boundary_flux": {
+      "checks": 9,
+      "max_error": 8.97242502559742e-11
+    },
+    "cdf": {
+      "checks": 36,
+      "max_error": 2.220446049250313e-16
+    },
+    "cdf_extreme": {
+      "checks": 4,
+      "max_error": 2.7755575615628914e-17
+    },
+    "density_high_precision": {
+      "checks": 540,
+      "max_error": 2.1133929138566714e-16
+    },
+    "input_rejection": {
+      "checks": 13,
+      "max_error": 0.0
+    },
+    "integrated_mass": {
+      "checks": 36,
+      "max_error": 3.4416913763379853e-15
+    },
+    "large_distance_mass": {
+      "checks": 1,
+      "max_error": 8.346656699131927e-13
+    },
+    "mass_identity": {
+      "checks": 36,
+      "max_error": 1.1102230246251565e-16
+    },
+    "negative_control_age": {
+      "checks": 1,
+      "max_error": 0.0
+    },
+    "negative_control_clock": {
+      "checks": 1,
+      "max_error": 0.0
+    },
+    "negative_control_mean": {
+      "checks": 1,
+      "max_error": 0.0
+    },
+    "post_age_exit": {
+      "checks": 1,
+      "max_error": 0.0
+    },
+    "renewal_convolution": {
+      "checks": 27,
+      "max_error": 6.875611191503594e-13
+    },
+    "reset_derivative_jump": {
+      "checks": 9,
+      "max_error": 2.8305469386044936e-10
+    },
+    "resolvent": {
+      "checks": 1,
+      "max_error": 6.480371794737039e-13
+    },
+    "semigroup": {
+      "checks": 2,
+      "max_error": 3.3029134982598407e-15
+    }
+  },
+  "local_cloud_max_error_difference": {
+    "age_atom": 0.0,
+    "atom_count": 0.0,
+    "boundary_flux": 0.0,
+    "cdf": 0.0,
+    "cdf_extreme": 0.0,
+    "density_high_precision": 0.0,
+    "input_rejection": 0.0,
+    "integrated_mass": 0.0,
+    "large_distance_mass": 0.0,
+    "mass_identity": 0.0,
+    "negative_control_age": 0.0,
+    "negative_control_clock": 0.0,
+    "negative_control_mean": 0.0,
+    "post_age_exit": 0.0,
+    "renewal_convolution": 0.0,
+    "reset_derivative_jump": 0.0,
+    "resolvent": 0.0,
+    "semigroup": 0.0
+  },
+  "scope": "Fixed constant-clock model; complete terminal densities and atoms, finite event moments. Does not qualify nonconstant theta, controlled switching, grid projections, HIA, learned representation or real application returns.",
+  "uniform_parameter_domain_verified": false,
+  "post_dispatch_review_notes": [
+    "Parent independent review reported near-refractory-exit rounding of age+t to h outside this frozen panel.",
+    "Parent independent review reported multiplication-order underflow in m*d/nu for subnormal diffusion outside this frozen panel.",
+    "No source, protocol or threshold was changed for this v3 cloud execution; later repair qualification must have a separate identity."
+  ]
+}
