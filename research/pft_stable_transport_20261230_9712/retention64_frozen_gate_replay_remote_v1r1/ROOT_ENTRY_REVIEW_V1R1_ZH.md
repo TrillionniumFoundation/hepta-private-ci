@@ -1,0 +1,9 @@
+# Root 远端冻结门控重放 R1 准入审阅
+
+原本地V1尚未派发；本地环境离线。R1使用正常H配置的rog及/usr/bin/python3执行同一已审driver一次。原ZIP26850365B/SHA1c908c6393934978ee0b18d0d3be9ee722f6442444a39f8ca2afed814f1db4c8、原10件源、原body/radii/W1与新64输入均不变。
+
+Root全文审阅12533B remote_once.py和R1协议，解析完整453160B请求，独立核请求SHA19085d976c62001b3473be739ae647e2aa031fccf884e0fc408c0ac9bb86abcb。-c源码与已读blob逐字相同，其SHA14733b9cf4b6716cf28084f3213e8477b8ba6f3ddc5ac0ea7306a4142a83de3f；stdin393882B/SHA3fe66f1471ea753779477a198cbb5a4e6a38e018e6607d28cfeae76c84af0e96；payload九件成员逐SHA与原freeze匹配，driver与原已审29051B源码逐字相同。
+
+外层解释器范围与身份明确记录；source目录create-only，/dev/shm空间至少20MiB；同一PID materialize和执行，CPU15/20s、AS512MiB、单CPU、nice至少15、正常H监督40s不增加。原driver只要求Linux isolated/-B，没有把本地3.12.16硬编码为运行资格。源和解释器前后身份、全部输出、stdout/stderr和H权威终态分别核验；同PID两个计时范围不可相加。
+
+准许按这一完整固定请求单次进入。原key为pft971240-retention64-frozen-gate-byte-replay-remote-v1r1。若返回unknown，只观察其原durable身份，不换key重复执行。成功与否据真实原件报告；不再派发原本地V1。此次至多64新query、4NPZ/12NPY、0模型、0native gated forward、0原76路由重测。该授权针对本轮已审R1，不修改原冻结科学对象或任何服务权限。

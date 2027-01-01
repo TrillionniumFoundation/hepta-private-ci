@@ -1,0 +1,92 @@
+{
+  "schema": "pft.q16.native64.source-freeze.v2",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "files": [
+    {
+      "path": "CHECK_RETAINED_V2.js",
+      "bytes": 10400,
+      "sha256": "654a62c673f100ae94e474608617b8631f9ade2936f33ffc3b8930a27ce6da61"
+    },
+    {
+      "path": "COST_POLICY_V1.json",
+      "bytes": 226,
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753"
+    },
+    {
+      "path": "EXECUTION_PROTOCOL_V2_ZH.md",
+      "bytes": 10964,
+      "sha256": "e10bd6b1f142246b128b3a69ccc7dc2844012d14abb62472f377ada5dbd4411a"
+    },
+    {
+      "path": "F32_Q16_RNE_BITS.core.json",
+      "bytes": 5120,
+      "sha256": "1f16db92b53c6229d996513abd1d06cfb6b71298f4b80f43811114580aac594e"
+    },
+    {
+      "path": "LITERAL_ORACLE_BOUNDARY64_V1.json",
+      "bytes": 5299,
+      "sha256": "7d8a3f6791a1721259a703352eb48778e2dca83391bda80876f1b834d2eca849"
+    },
+    {
+      "path": "OBJECTIVE_FINITE_OBSERVATION_V1.json",
+      "bytes": 237,
+      "sha256": "31de18d82632788475553ea727f286f133269826792dd9be2ddd80faf4639028"
+    },
+    {
+      "path": "README_V2_ZH.md",
+      "bytes": 2237,
+      "sha256": "a7e5ffb3a3c7350d0d4190d507fe966064e6d7443c22df6e9c1cd7ced2d8a903"
+    },
+    {
+      "path": "REQUEST_SEQUENCE_V2.json",
+      "bytes": 11880,
+      "sha256": "80b09d7892ecf62a4d58102adc28deee6ad0462b0d9f0d6ae77e2c55c4ccf3f0"
+    },
+    {
+      "path": "RUN_NATIVE64_V2.js",
+      "bytes": 20399,
+      "sha256": "e2345661c8998e6b5b1a48b9a6eba3e56b99a90ac6cdcc7298cea28483284bf8"
+    },
+    {
+      "path": "SOURCE_BINDINGS_V2.json",
+      "bytes": 6645,
+      "sha256": "08e9258c279a1a628415dc68ee44e3cdce20f0e10821f6fb2daf17e0e89efa6d"
+    },
+    {
+      "path": "SOURCE_STATUS_V2.json",
+      "bytes": 950,
+      "sha256": "e20c5c8e24b765e9585fe7aa900279a3716be3ab19a1c5ce55ce90e6f525b222"
+    },
+    {
+      "path": "SYNTAX_ONLY_V2.json",
+      "bytes": 646,
+      "sha256": "8181b6ae5d47af88a7e9b89952cb9919f48bdd2486099c8468651d15f0634a30"
+    },
+    {
+      "path": "V1_TO_V2_CHANGES_ZH.md",
+      "bytes": 1864,
+      "sha256": "284970d6e816f179969a382d2c4e0950419a4fe15dc50305168e4aed9c8d3fcf"
+    },
+    {
+      "path": "WORKLOAD_BOUNDARY64_V1.json",
+      "bytes": 13164,
+      "sha256": "bb37f7c91eed2e980f903ffe9bc7c385f8a2a0fadb479e47100d62b0063a138d"
+    }
+  ],
+  "execution_entry": "RUN_NATIVE64_V2.js#runQ16Native64V2",
+  "retained_check_entry": "CHECK_RETAINED_V2.js#checkQ16V2Retained",
+  "request_file": "REQUEST_SEQUENCE_V2.json",
+  "budgets": {
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_total_wall_ms": 300000,
+    "max_native_wall_ms": 10000,
+    "max_memory_bytes": "268435456"
+  },
+  "mutation_requests": 6,
+  "artifact_registrations": 0,
+  "planned_reference_top_level_calls": 128,
+  "planned_native_top_level_calls": 128,
+  "independent_from_v1": true,
+  "no_ref_mutation": true
+}

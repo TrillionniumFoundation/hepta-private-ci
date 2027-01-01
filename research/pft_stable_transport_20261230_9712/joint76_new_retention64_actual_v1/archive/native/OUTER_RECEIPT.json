@@ -1,0 +1,716 @@
+{
+  "archive_identity": {
+    "bytes": 26613783,
+    "sha256": "c44b21a9743e2ac881638f1faeeb65dff83197a8002d497ec6819d0be88dc312"
+  },
+  "archive_manifest_identity": {
+    "bytes": 3162,
+    "sha256": "88be3309d93e4fcebfe1503cc4bd167f7f6a2161c475c3c62db9b0905c0bc4b9"
+  },
+  "archive_work": {
+    "attempted": 1,
+    "completed": 1,
+    "input_bytes_returned": 26533836,
+    "members_written": 19,
+    "observed_wall_seconds": 0.3812322670000299,
+    "source_files": 24,
+    "source_payload_bytes": 266848,
+    "status": "completed",
+    "timing_scope": "archive stage, includes source bundle and archive hash; inside outer CPU/wall"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/content/hepta_jobs/f875a1fd-2d8e-45d5-ba85-52dece212b38/work/pft971240_joint76_retention64_v1/source/retention64_driver.py",
+    "--inputs",
+    "/content/hepta_jobs/f875a1fd-2d8e-45d5-ba85-52dece212b38/work/pft971240_joint76_retention64_v1/INPUT_PATHS.json",
+    "--inputs-sha256",
+    "f29a22f9b2f34c42d78071882cf2d2717a128d88e025d9faad1165aeeb57902d",
+    "--freeze-sha256",
+    "8c3bf01919004ae859b3d190ecc7acc236f7d66163768ccd0586fc2e2b19e1fe",
+    "--out",
+    "/content/hepta_jobs/f875a1fd-2d8e-45d5-ba85-52dece212b38/work/pft971240_joint76_retention64_v1/native/science"
+  ],
+  "artifacts": {
+    "INTENT.json": {
+      "bytes": 4562,
+      "sha256": "6c965f6bb7fcebeabdeacbec031d9a33a3ebcdf4edfdeaa63ab41a697fd76fb9"
+    },
+    "retention.stderr": {
+      "bytes": 85,
+      "sha256": "692167e9b1bebf597ed399773bdad7a7b33a1498aaf39f6c6c1c04a1ff05c516"
+    },
+    "retention.stdout": {
+      "bytes": 856,
+      "sha256": "7a52d156c899bb689e79612ff13fc91276ebeff4666444ee617372afcb5fbd21"
+    },
+    "science/LEAKAGE_REPORT.json": {
+      "bytes": 280,
+      "sha256": "8c4722d26bf96e463c90ca50fa395a3e72e40d69a2733d8cdbb3214baebfcac7"
+    },
+    "science/LOAD_SCHEMA.private.json": {
+      "bytes": 44090,
+      "sha256": "f186fffdbfa5167ea90ef934e4a21de301f8a02ddf526db6b4390576ee9d33f1"
+    },
+    "science/PROCESS_LIMITS.json": {
+      "bytes": 324,
+      "sha256": "8460abbeeaf90002b6a02db9095ecb8034c78a3d68aa231f679855b30fae5a16"
+    },
+    "science/RETENTION64_RESULTS.json": {
+      "bytes": 527506,
+      "sha256": "e9ece9e78939b55905f54350ec56ca53e97af23360a8889ff7d4cdce75fe482e"
+    },
+    "science/RETENTION_INPUTS.json": {
+      "bytes": 30297,
+      "sha256": "2fe85e7a41554886a67d787af269d6551b64bc4f0acf5261a9a39f882784fbe1"
+    },
+    "science/captures/candidate_a/FORWARD_EVENTS.jsonl": {
+      "bytes": 25594,
+      "sha256": "460da7ab075c08e9074c7a2576ea9daf27f2b2ae5b700d2248103376dca8ed8b"
+    },
+    "science/captures/candidate_a/KL_NEW32.npz": {
+      "bytes": 6456106,
+      "sha256": "59514ef74cd5f0c20fa179235cb2142a1ad50f086f5730f80c1145508f631519"
+    },
+    "science/captures/candidate_b/FORWARD_EVENTS.jsonl": {
+      "bytes": 25688,
+      "sha256": "e671388634b782814f2fd8eb96bba21530e8da210e9e9c62508b5f28b23678df"
+    },
+    "science/captures/candidate_b/KL_NEW32.npz": {
+      "bytes": 6456106,
+      "sha256": "1a1ecb881b4b7a40b9169e99987a15a07712917a42392d694b737191903c625d"
+    },
+    "science/captures/parent_a/FORWARD_EVENTS.jsonl": {
+      "bytes": 25018,
+      "sha256": "216182d69afc58358d7b9f3408c542d535b6d87ee126231eb0afaa05b1d176e3"
+    },
+    "science/captures/parent_a/PARENT_NEW32.npz": {
+      "bytes": 6456106,
+      "sha256": "8d2b69100fec9af5eebe93c7fe3cc5f99587b0e43b20d92f44814e38676e38a4"
+    },
+    "science/captures/parent_b/FORWARD_EVENTS.jsonl": {
+      "bytes": 25112,
+      "sha256": "aa436e7ef6e2a0b909f99eaf997290cfbe89ed8cfd48c7e435b7d900976ca9ed"
+    },
+    "science/captures/parent_b/PARENT_NEW32.npz": {
+      "bytes": 6456106,
+      "sha256": "95991e48d2750c6771c2e2add7434d273de51a348d198ec103bf7e96438909e9"
+    }
+  },
+  "automatic_retry": false,
+  "budget_scope": {
+    "archive": "ZIP_STORED <=30MiB including all raw outputs and complete source bundle",
+    "external_receipt": "<=262144 bytes, separate from archive; archive+receipt <=32MiB",
+    "kernel_fsize": "32MiB per regular file",
+    "parent_wall": "550s from outer entry, includes source checks, child, owned cleanup and archive",
+    "raw_files": "per-file and aggregate observed every <=50ms; transient excess is retained and rejected",
+    "transport": "separate normal provider prefetch <=30s; no acquisition is performed here"
+  },
+  "child_cost_scope": "wall includes bounded finally cleanup; known owned-child CPU/RSS use wait4; unknown CPU/RSS are null; reaped-child observations remain separate; no science completion inferred",
+  "child_exit_code": 0,
+  "child_handle_available": true,
+  "child_handle_returned": 1,
+  "child_reported": {
+    "aggregate": {
+      "all_argmax_unchanged": false,
+      "all_retention": false,
+      "all_strict_protections": false,
+      "approximate_full_KL": {
+        "is_acceptance_gate": false,
+        "maximum": 1.0175934332295307,
+        "mean": 0.025261490567808347,
+        "median": 0.0009122714953327699,
+        "minimum": 4.878811479327929e-07,
+        "negative_roundoff_values": 0,
+        "rigorous_interval": null
+      },
+      "argmax_unchanged_count": 63,
+      "joint_retention_passes": 0,
+      "prefixes": 64,
+      "strict_1_over_5000_passes": 0
+    },
+    "all_measurements_completed": true,
+    "cleanup_errors": [],
+    "completed": true,
+    "failure": null,
+    "forward_counts": {
+      "attempted": 128,
+      "invoked": 128,
+      "invoked_input_positions": 1792,
+      "native_schema_validated": 128,
+      "reserved_input_positions": 1792,
+      "returned": 128,
+      "returned_input_positions": 1792,
+      "validated_input_positions": 1792
+    },
+    "load_counts": {
+      "config_attempted": 1,
+      "config_completed": 1,
+      "model_init_attempted": 1,
+      "model_init_completed": 1,
+      "model_to_f32_cpu_attempted": 1,
+      "model_to_f32_cpu_completed": 1,
+      "safetensors_load_attempted": 1,
+      "safetensors_load_completed": 1,
+      "strict_state_load_attempted": 1,
+      "strict_state_load_completed": 1
+    },
+    "parent_restored_bitwise": true,
+    "retention_gate_passed": false,
+    "stage": "candidate_b",
+    "status": "completed_negative",
+    "tokenizer_counts": {
+      "decode_attempted": 64,
+      "decode_returned": 64,
+      "decode_validated": 64,
+      "encode_attempted": 64,
+      "encode_returned": 64,
+      "encode_validated": 64,
+      "init_attempted": 1,
+      "init_returned": 1,
+      "init_validated": 1
+    }
+  },
+  "child_result_identity": {
+    "bytes": 527506,
+    "sha256": "e9ece9e78939b55905f54350ec56ca53e97af23360a8889ff7d4cdce75fe482e"
+  },
+  "child_start_attempted": 1,
+  "child_terminal_received": true,
+  "cleanup_attempted": true,
+  "cleanup_completed": true,
+  "cleanup_errors": [],
+  "cleanup_kill_attempted": 0,
+  "cleanup_kill_sent": 0,
+  "cleanup_poll_attempted": 0,
+  "cleanup_poll_cap": 1000,
+  "cleanup_poll_completed": 0,
+  "cleanup_process_group_missing": false,
+  "cleanup_reap_completed": 0,
+  "cleanup_timeout_seconds": 5.0,
+  "cleanup_wait4_attempted": 0,
+  "cleanup_wait4_returned": 0,
+  "complete_child_cost_available": true,
+  "completed": true,
+  "errors": [],
+  "input_paths_after": {
+    "bytes": 539,
+    "sha256": "f29a22f9b2f34c42d78071882cf2d2717a128d88e025d9faad1165aeeb57902d"
+  },
+  "input_paths_identity": {
+    "bytes": 539,
+    "sha256": "f29a22f9b2f34c42d78071882cf2d2717a128d88e025d9faad1165aeeb57902d"
+  },
+  "inventory_complete": true,
+  "io": {
+    "artifact_bytes_returned": 80208961,
+    "artifact_closes_attempted": 34,
+    "artifact_closes_returned": 34,
+    "artifact_hashes_attempted": 34,
+    "artifact_hashes_returned": 34,
+    "artifact_opens_attempted": 34,
+    "artifact_opens_returned": 34,
+    "artifact_reads_attempted": 34,
+    "artifact_reads_returned": 34,
+    "bytes_returned": 812194,
+    "bytes_written_returned": 4562,
+    "closes_attempted": 76,
+    "closes_returned": 76,
+    "hashes_attempted": 76,
+    "hashes_returned": 76,
+    "opens_attempted": 76,
+    "opens_returned": 76,
+    "output_entries_examined": 4269,
+    "output_scans_attempted": 1874,
+    "output_scans_returned": 1874,
+    "reads_attempted": 76,
+    "reads_returned": 76,
+    "reads_validated": 76,
+    "writes_attempted": 1,
+    "writes_completed": 1
+  },
+  "observed_reaped_child_usage": {
+    "cpu_system_seconds": 1.316532,
+    "cpu_user_seconds": 18.542102,
+    "cumulative_reaped_child_peak_rss_kib": 579588
+  },
+  "observed_wait4_usage": {
+    "cpu_system_seconds": 1.316532,
+    "cpu_user_seconds": 18.542102,
+    "peak_rss_kib": 579588
+  },
+  "owned_child_pid": 1654,
+  "owned_output_created": true,
+  "parent_cost_before_receipt": {
+    "cpu_system_seconds": 0.264828,
+    "cpu_user_seconds": 1.29839,
+    "peak_rss_kib": 112688,
+    "scope": "self CPU includes startup, excludes final serialization/output; child wait4 cost separate",
+    "wall_seconds": 25.793539818
+  },
+  "parent_limits": {
+    "AS_is_not_RSS_limit": true,
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "rlimits": {
+      "AS": [
+        8589934592,
+        8589934592
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        500,
+        510
+      ],
+      "FSIZE": [
+        33554432,
+        33554432
+      ],
+      "NOFILE": [
+        128,
+        128
+      ]
+    }
+  },
+  "protocol": {
+    "KL": {
+      "KL_sum_batches": 64,
+      "arithmetic": "F64 stabilized logsumexp; measured not rigorous interval",
+      "direction": "parent||candidate",
+      "exp_arguments": 6438912,
+      "exp_batches": 128,
+      "full_vocabulary": true,
+      "negative_roundoff_clamped": false,
+      "no_KL_acceptance_threshold": true,
+      "normalization_sums": 128,
+      "scalar_logs": 128,
+      "underflow_counts_kept": true
+    },
+    "assets": {
+      "candidate_rows": {
+        "bytes": 1536,
+        "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+      },
+      "model": {
+        "bytes": 28143920,
+        "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+      },
+      "tokenizer": {
+        "bytes": 2114042,
+        "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+      },
+      "tokenizer_config": {
+        "bytes": 4834,
+        "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+      }
+    },
+    "captures": [
+      {
+        "count": 32,
+        "legacy_tag": "parent_new32",
+        "name": "parent_a",
+        "path": "captures/parent_a/PARENT_NEW32.npz",
+        "role": "parent",
+        "start": 0
+      },
+      {
+        "count": 32,
+        "legacy_tag": "parent_new32",
+        "name": "parent_b",
+        "path": "captures/parent_b/PARENT_NEW32.npz",
+        "role": "parent",
+        "start": 32
+      },
+      {
+        "count": 32,
+        "legacy_tag": "kl_new32",
+        "name": "candidate_a",
+        "path": "captures/candidate_a/KL_NEW32.npz",
+        "role": "candidate",
+        "start": 0
+      },
+      {
+        "count": 32,
+        "legacy_tag": "kl_new32",
+        "name": "candidate_b",
+        "path": "captures/candidate_b/KL_NEW32.npz",
+        "role": "candidate",
+        "start": 32
+      }
+    ],
+    "data": {
+      "data/MODEL_CONTEXT_V1.json": {
+        "bytes": 37753,
+        "sha256": "05ab7e6f7d193a83e745583d955a3025263548053a8d7b034009fe78df9891ec"
+      },
+      "data/NEW_RETENTION64_PROMPTS_V1.json": {
+        "bytes": 15339,
+        "sha256": "88d25dcc64f5c14b630909019183a021a46d46b4480c5dd50bb31ea94d72ba6f"
+      },
+      "data/PRIOR_EXPOSURE_V1.json": {
+        "bytes": 61171,
+        "sha256": "129c098669c830719bbe60061d9e350b7b48185c6faf2b318a706c9ea3b901d4"
+      }
+    },
+    "design": {
+      "categories": 8,
+      "new_RNE": false,
+      "new_candidate": false,
+      "new_rho": false,
+      "new_science_dispatches": 0,
+      "new_weight_solver": false,
+      "old_forward_replay": false,
+      "per_category": 8,
+      "prefixes": 64
+    },
+    "gates": {
+      "all128required_for_complete": true,
+      "argmax": "full vocab first maximum unchanged",
+      "hidden": "paired raw bytes equal",
+      "integrity_failure_is_failed": true,
+      "negative_retention_is_completed_measurement": true,
+      "outside": "complete unedited logit raw bytes equal",
+      "retention": "strict_protection AND argmax after hidden/outside integrity",
+      "strict_protection": "exact max abs three-row native difference <= 1/5000"
+    },
+    "lifecycle": {
+      "Popen_attempt_no_handle": "unknown and complete CPU/RSS null",
+      "all_observed_native_outputs_archived": "true only after complete raw inventory with all hashes; partial archive explicitly reports false and reasons",
+      "archive_failure_does_not_change_child_scientific_history": true,
+      "failed_integrity_or_incomplete_forward_round_is_failed": true,
+      "failed_scientific_gate_kept": true,
+      "fixture_scope_text_clarification": "fixture historical check_scope mentions152; actual immutable PRIOR_EXPOSURE has152+88=240 records/76 unique and tokenizer checks all240; fixture text and selection unchanged",
+      "late_exit_after_deadline": "failed",
+      "parent_restore_in_finally": true,
+      "result_io_scope": "snapshot before its own final write/fsync/stdout; complete wait4 cost contains them",
+      "source_and_input_before_after": true,
+      "wait4_whole_child_cost": true
+    },
+    "limits": {
+      "AS": 8589934592,
+      "CORE": 0,
+      "FSIZE": 33554432,
+      "all_profile_static_bound": 31455358,
+      "archive_members": 32,
+      "archive_plus_receipt_static_bound": 30406782,
+      "archive_static_bound": 30144638,
+      "candidate_forwards": 64,
+      "capture_evaluator_instances": 4,
+      "capture_positions_each": 1024,
+      "child_cpu_hard": 460,
+      "child_cpu_soft": 450,
+      "child_wall": 480,
+      "cleanup_wall": 5,
+      "complete_archive": 31457280,
+      "cpus": 1,
+      "event_file_each": 262144,
+      "exact_positions": "2*S",
+      "executable_source": 262144,
+      "external_operator": 262144,
+      "extra_transport_artifacts": 1048576,
+      "final_archive_wall": 10,
+      "forwards": 128,
+      "full_parameter_snapshots": 5,
+      "hidden_dimension": 128,
+      "logit_vocabulary": 50304,
+      "new_npy": 12,
+      "new_npz": 4,
+      "nice_min": 15,
+      "nofile": 128,
+      "npz_total_max": 25825000,
+      "output_file_count_max": 24,
+      "output_scan_entries_max": 48,
+      "paired_positions": 4096,
+      "parent_cpu_hard": 510,
+      "parent_cpu_soft": 500,
+      "parent_forwards": 64,
+      "parent_whole_wall": 550,
+      "prefetch_wall": 30,
+      "profile_all_artifacts": 33554432,
+      "raw_array_bytes": 25822208,
+      "raw_output_files_max_bytes": 29740776,
+      "result_json": 1048576,
+      "source_bundle_wire": 262144,
+      "source_frozen_files_max": 32,
+      "source_payload_in_archive": 524288,
+      "source_roster_entries_max": 96,
+      "stderr": 1048576,
+      "stdout": 65536,
+      "token_prefix_pair_checks_max": 16000,
+      "total_input_asset_bytes": 30264332
+    },
+    "model": {
+      "attention": "eager",
+      "batch": 1,
+      "candidate_installs": 1,
+      "device": "cpu",
+      "dtype": "float32",
+      "full_parent_restore_required": true,
+      "instances": 1,
+      "loads": 1,
+      "processors": false,
+      "sampling": false,
+      "strict_loads": 1,
+      "temperature": 1,
+      "threads": 1,
+      "use_cache": false
+    },
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "schema": "pft.joint76.retention64.protocol.v1",
+    "scope": {
+      "EOS_test": false,
+      "data_blind": false,
+      "free_generation": false,
+      "iid": false,
+      "independent_of_new_outputs": true,
+      "population_generalization": false,
+      "probability_independent": false,
+      "random_sample": false,
+      "semantic_novelty_or_pretraining_leakage_proved": false
+    },
+    "state": "source_only",
+    "tokens": {
+      "before_model_initialization": true,
+      "decodes": 64,
+      "encodes": 64,
+      "exact_text_roundtrip": true,
+      "init": 1,
+      "max_per_prefix": 32,
+      "min_per_prefix": 8,
+      "no_bos_eos_or_special_addition": true,
+      "no_conflict_replacements_or_skips": true,
+      "prior_records": 240,
+      "prior_unique_prefixes": 76,
+      "token_ids_materialized": false
+    },
+    "transport": {
+      "child_offline": true,
+      "no_install_or_auto_retry": true,
+      "no_unconditional_download": true,
+      "old_unknown_jobs_untouched": true,
+      "outer_wall_scope": "550s from outer entry, including archive; prefetch <=30s is separate, combined <=580s before final bounded return within normal600s",
+      "reuse_existing_assets_after_full_hash": true,
+      "same_normal_profile": true,
+      "transport_wrapper_status": "source-only core package; normal transport URL/host/runtime/executable-size binding still required before root dispatch"
+    }
+  },
+  "raw_output_observation": {
+    "bytes": 26533836,
+    "files": 16
+  },
+  "retention_gate_passed": false,
+  "runtime": {
+    "dont_write_bytecode": true,
+    "executable": "/usr/bin/python3",
+    "isolated": 1,
+    "machine": "x86_64",
+    "platform": "linux",
+    "version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+  },
+  "schema": "pft.joint76.retention64.outer.v1",
+  "scientific_completed": true,
+  "scope": "one owned model child; input acquisition outside this source; no retries",
+  "source_after": {
+    "ARTIFACT_BOUND_V1_ZH.md": {
+      "bytes": 5160,
+      "sha256": "91b2eec1e9cb641e665a853d89f23eb2ff8f8eda1c0f7e043da7c950a3af6ebb"
+    },
+    "EXECUTION_PROTOCOL_V1_ZH.md": {
+      "bytes": 11071,
+      "sha256": "c939b4bfc92ae04c8364f9cb7e34f7e4689726eaf2074b85cdcb68600cc69a29"
+    },
+    "PREPARATION_STATUS_V1.json": {
+      "bytes": 952,
+      "sha256": "76c6c7f09ad49b9a5f49f057c47ab80652d3a626e91cd64e1ddfdbc7f8b4d7a9"
+    },
+    "PROTOCOL_V1.json": {
+      "bytes": 7141,
+      "sha256": "53e836242676b63dfbc77260a021327f0d8d6f429c08b5a590234f6a19315de2"
+    },
+    "R1_INVENTORY_AMENDMENT_V1_ZH.md": {
+      "bytes": 2401,
+      "sha256": "0efc2f661ad91aa1d8ce5a0fca7005e9a6a52ca97da3911bb8caa5e926f3b1a0"
+    },
+    "README.md": {
+      "bytes": 2842,
+      "sha256": "5b34e2c54b9134b40b94a85b337134a8691ed0a7dadba27cb5d236c71b031166"
+    },
+    "REUSED_SOURCE_IDENTITIES_V1.json": {
+      "bytes": 2156,
+      "sha256": "6b6b536d0e25a789ff7ae7a625dbc0063cabb6e4493fd4da98b9c2a413518bd2"
+    },
+    "data/MODEL_CONTEXT_V1.json": {
+      "bytes": 37753,
+      "sha256": "05ab7e6f7d193a83e745583d955a3025263548053a8d7b034009fe78df9891ec"
+    },
+    "data/NEW_RETENTION64_PROMPTS_V1.json": {
+      "bytes": 15339,
+      "sha256": "88d25dcc64f5c14b630909019183a021a46d46b4480c5dd50bb31ea94d72ba6f"
+    },
+    "data/PRIOR_EXPOSURE_V1.json": {
+      "bytes": 61171,
+      "sha256": "129c098669c830719bbe60061d9e350b7b48185c6faf2b318a706c9ea3b901d4"
+    },
+    "retention64_driver.py": {
+      "bytes": 28105,
+      "sha256": "d791d29e4c27530992beb4767df38d2ef55a8604925e66c00b342e9df1d711b5"
+    },
+    "retention64_inputs.py": {
+      "bytes": 8460,
+      "sha256": "9d6e887a9bfa1bf4ed7c5173a0a7bcd0bb929231b1217f80164838c4210a3e51"
+    },
+    "retention64_metrics.py": {
+      "bytes": 3911,
+      "sha256": "cf0c7be821eb66d1b79cf5a74af2c6dbae81b441b5f65da6c1d157e0f6bbe743"
+    },
+    "retention64_outer.py": {
+      "bytes": 25571,
+      "sha256": "6fd9d40849a736978393697d9ea91825011630aae5c97e90e53e8930a814d491"
+    },
+    "retention64_tokens.py": {
+      "bytes": 6641,
+      "sha256": "318cbad43a066400a4c8fd768871e67eda270791ef7f29a1baa0bb686b90de7c"
+    },
+    "reuse/config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "reuse/data/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "reuse/science/greedy_io.py": {
+      "bytes": 3909,
+      "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+    },
+    "reuse/science/greedy_loader_compat.py": {
+      "bytes": 9194,
+      "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+    },
+    "reuse/science/kl_io.py": {
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"
+    },
+    "reuse/science/kl_metrics.py": {
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"
+    },
+    "reuse/science/kl_native.py": {
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_before": {
+    "ARTIFACT_BOUND_V1_ZH.md": {
+      "bytes": 5160,
+      "sha256": "91b2eec1e9cb641e665a853d89f23eb2ff8f8eda1c0f7e043da7c950a3af6ebb"
+    },
+    "EXECUTION_PROTOCOL_V1_ZH.md": {
+      "bytes": 11071,
+      "sha256": "c939b4bfc92ae04c8364f9cb7e34f7e4689726eaf2074b85cdcb68600cc69a29"
+    },
+    "PREPARATION_STATUS_V1.json": {
+      "bytes": 952,
+      "sha256": "76c6c7f09ad49b9a5f49f057c47ab80652d3a626e91cd64e1ddfdbc7f8b4d7a9"
+    },
+    "PROTOCOL_V1.json": {
+      "bytes": 7141,
+      "sha256": "53e836242676b63dfbc77260a021327f0d8d6f429c08b5a590234f6a19315de2"
+    },
+    "R1_INVENTORY_AMENDMENT_V1_ZH.md": {
+      "bytes": 2401,
+      "sha256": "0efc2f661ad91aa1d8ce5a0fca7005e9a6a52ca97da3911bb8caa5e926f3b1a0"
+    },
+    "README.md": {
+      "bytes": 2842,
+      "sha256": "5b34e2c54b9134b40b94a85b337134a8691ed0a7dadba27cb5d236c71b031166"
+    },
+    "REUSED_SOURCE_IDENTITIES_V1.json": {
+      "bytes": 2156,
+      "sha256": "6b6b536d0e25a789ff7ae7a625dbc0063cabb6e4493fd4da98b9c2a413518bd2"
+    },
+    "data/MODEL_CONTEXT_V1.json": {
+      "bytes": 37753,
+      "sha256": "05ab7e6f7d193a83e745583d955a3025263548053a8d7b034009fe78df9891ec"
+    },
+    "data/NEW_RETENTION64_PROMPTS_V1.json": {
+      "bytes": 15339,
+      "sha256": "88d25dcc64f5c14b630909019183a021a46d46b4480c5dd50bb31ea94d72ba6f"
+    },
+    "data/PRIOR_EXPOSURE_V1.json": {
+      "bytes": 61171,
+      "sha256": "129c098669c830719bbe60061d9e350b7b48185c6faf2b318a706c9ea3b901d4"
+    },
+    "retention64_driver.py": {
+      "bytes": 28105,
+      "sha256": "d791d29e4c27530992beb4767df38d2ef55a8604925e66c00b342e9df1d711b5"
+    },
+    "retention64_inputs.py": {
+      "bytes": 8460,
+      "sha256": "9d6e887a9bfa1bf4ed7c5173a0a7bcd0bb929231b1217f80164838c4210a3e51"
+    },
+    "retention64_metrics.py": {
+      "bytes": 3911,
+      "sha256": "cf0c7be821eb66d1b79cf5a74af2c6dbae81b441b5f65da6c1d157e0f6bbe743"
+    },
+    "retention64_outer.py": {
+      "bytes": 25571,
+      "sha256": "6fd9d40849a736978393697d9ea91825011630aae5c97e90e53e8930a814d491"
+    },
+    "retention64_tokens.py": {
+      "bytes": 6641,
+      "sha256": "318cbad43a066400a4c8fd768871e67eda270791ef7f29a1baa0bb686b90de7c"
+    },
+    "reuse/config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "reuse/data/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "reuse/science/greedy_io.py": {
+      "bytes": 3909,
+      "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+    },
+    "reuse/science/greedy_loader_compat.py": {
+      "bytes": 9194,
+      "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+    },
+    "reuse/science/kl_io.py": {
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"
+    },
+    "reuse/science/kl_metrics.py": {
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"
+    },
+    "reuse/science/kl_native.py": {
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_freeze_sha256": "8c3bf01919004ae859b3d190ecc7acc236f7d66163768ccd0586fc2e2b19e1fe",
+  "status": "accepted_scientific_terminal",
+  "terminal_observed_stage": "normal_poll",
+  "terminal_unknown": false,
+  "wait4_attempted": 495,
+  "wait4_returned": 495,
+  "waited_process_peak_rss_kib": 579588,
+  "whole_child_tree_cpu_seconds": 19.858634,
+  "whole_child_tree_wall_seconds": 25.21470742400004
+}

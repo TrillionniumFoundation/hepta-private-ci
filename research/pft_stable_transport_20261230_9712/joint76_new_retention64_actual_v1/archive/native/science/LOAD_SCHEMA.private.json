@@ -1,0 +1,1476 @@
+{
+  "actual_output_parameter_alias_count": 1,
+  "actual_output_parameter_key": "lm_head.weight",
+  "checkpoint_inspections_attempted": 76,
+  "checkpoint_inspections_completed": 76,
+  "checkpoint_schema": {
+    "embed_out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "gpt_neox.embed_in.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "gpt_neox.final_layer_norm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.final_layer_norm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.0.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.0.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.0.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.0.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.1.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.1.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.1.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.1.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.2.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.2.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.2.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.2.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.3.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.3.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.3.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.3.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.4.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.4.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.4.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.4.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.5.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.5.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.5.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.5.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float16",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    }
+  },
+  "dtype_copy_semantics": {
+    "embed_out.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.embed_in.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.final_layer_norm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.final_layer_norm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.attention.dense.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.attention.dense.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.attention.query_key_value.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.attention.query_key_value.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.input_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.input_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.post_attention_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.0.post_attention_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.attention.dense.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.attention.dense.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.attention.query_key_value.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.attention.query_key_value.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.input_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.input_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.post_attention_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.1.post_attention_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.attention.dense.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.attention.dense.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.attention.query_key_value.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.attention.query_key_value.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.input_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.input_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.post_attention_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.2.post_attention_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.attention.dense.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.attention.dense.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.attention.query_key_value.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.attention.query_key_value.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.input_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.input_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.post_attention_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.3.post_attention_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.attention.dense.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.attention.dense.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.attention.query_key_value.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.attention.query_key_value.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.input_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.input_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.post_attention_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.4.post_attention_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.attention.dense.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.attention.dense.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.attention.query_key_value.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.attention.query_key_value.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.input_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.input_layernorm.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.post_attention_layernorm.bias": "torch.float16 -> torch.float32",
+    "gpt_neox.layers.5.post_attention_layernorm.weight": "torch.float16 -> torch.float32"
+  },
+  "expected_inspections_attempted": 76,
+  "expected_inspections_completed": 76,
+  "expected_schema": {
+    "gpt_neox.embed_in.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        50304,
+        128
+      ]
+    },
+    "gpt_neox.final_layer_norm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.final_layer_norm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.0.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.0.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.0.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.0.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.0.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.1.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.1.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.1.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.1.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.1.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.2.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.2.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.2.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.2.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.2.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.3.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.3.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.3.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.3.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.3.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.4.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.4.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.4.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.4.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.4.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.attention.dense.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.attention.dense.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        128
+      ]
+    },
+    "gpt_neox.layers.5.attention.query_key_value.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384
+      ]
+    },
+    "gpt_neox.layers.5.attention.query_key_value.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        384,
+        128
+      ]
+    },
+    "gpt_neox.layers.5.input_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.input_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128,
+        512
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512
+      ]
+    },
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        512,
+        128
+      ]
+    },
+    "gpt_neox.layers.5.post_attention_layernorm.bias": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "gpt_neox.layers.5.post_attention_layernorm.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        128
+      ]
+    },
+    "lm_head.weight": {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "layout": "torch.strided",
+      "shape": [
+        50304,
+        128
+      ]
+    }
+  },
+  "key_mapping": {
+    "embed_out.weight": "lm_head.weight",
+    "gpt_neox.embed_in.weight": "gpt_neox.embed_in.weight",
+    "gpt_neox.final_layer_norm.bias": "gpt_neox.final_layer_norm.bias",
+    "gpt_neox.final_layer_norm.weight": "gpt_neox.final_layer_norm.weight",
+    "gpt_neox.layers.0.attention.dense.bias": "gpt_neox.layers.0.attention.dense.bias",
+    "gpt_neox.layers.0.attention.dense.weight": "gpt_neox.layers.0.attention.dense.weight",
+    "gpt_neox.layers.0.attention.query_key_value.bias": "gpt_neox.layers.0.attention.query_key_value.bias",
+    "gpt_neox.layers.0.attention.query_key_value.weight": "gpt_neox.layers.0.attention.query_key_value.weight",
+    "gpt_neox.layers.0.input_layernorm.bias": "gpt_neox.layers.0.input_layernorm.bias",
+    "gpt_neox.layers.0.input_layernorm.weight": "gpt_neox.layers.0.input_layernorm.weight",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.bias": "gpt_neox.layers.0.mlp.dense_4h_to_h.bias",
+    "gpt_neox.layers.0.mlp.dense_4h_to_h.weight": "gpt_neox.layers.0.mlp.dense_4h_to_h.weight",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.bias": "gpt_neox.layers.0.mlp.dense_h_to_4h.bias",
+    "gpt_neox.layers.0.mlp.dense_h_to_4h.weight": "gpt_neox.layers.0.mlp.dense_h_to_4h.weight",
+    "gpt_neox.layers.0.post_attention_layernorm.bias": "gpt_neox.layers.0.post_attention_layernorm.bias",
+    "gpt_neox.layers.0.post_attention_layernorm.weight": "gpt_neox.layers.0.post_attention_layernorm.weight",
+    "gpt_neox.layers.1.attention.dense.bias": "gpt_neox.layers.1.attention.dense.bias",
+    "gpt_neox.layers.1.attention.dense.weight": "gpt_neox.layers.1.attention.dense.weight",
+    "gpt_neox.layers.1.attention.query_key_value.bias": "gpt_neox.layers.1.attention.query_key_value.bias",
+    "gpt_neox.layers.1.attention.query_key_value.weight": "gpt_neox.layers.1.attention.query_key_value.weight",
+    "gpt_neox.layers.1.input_layernorm.bias": "gpt_neox.layers.1.input_layernorm.bias",
+    "gpt_neox.layers.1.input_layernorm.weight": "gpt_neox.layers.1.input_layernorm.weight",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.bias": "gpt_neox.layers.1.mlp.dense_4h_to_h.bias",
+    "gpt_neox.layers.1.mlp.dense_4h_to_h.weight": "gpt_neox.layers.1.mlp.dense_4h_to_h.weight",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.bias": "gpt_neox.layers.1.mlp.dense_h_to_4h.bias",
+    "gpt_neox.layers.1.mlp.dense_h_to_4h.weight": "gpt_neox.layers.1.mlp.dense_h_to_4h.weight",
+    "gpt_neox.layers.1.post_attention_layernorm.bias": "gpt_neox.layers.1.post_attention_layernorm.bias",
+    "gpt_neox.layers.1.post_attention_layernorm.weight": "gpt_neox.layers.1.post_attention_layernorm.weight",
+    "gpt_neox.layers.2.attention.dense.bias": "gpt_neox.layers.2.attention.dense.bias",
+    "gpt_neox.layers.2.attention.dense.weight": "gpt_neox.layers.2.attention.dense.weight",
+    "gpt_neox.layers.2.attention.query_key_value.bias": "gpt_neox.layers.2.attention.query_key_value.bias",
+    "gpt_neox.layers.2.attention.query_key_value.weight": "gpt_neox.layers.2.attention.query_key_value.weight",
+    "gpt_neox.layers.2.input_layernorm.bias": "gpt_neox.layers.2.input_layernorm.bias",
+    "gpt_neox.layers.2.input_layernorm.weight": "gpt_neox.layers.2.input_layernorm.weight",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.bias": "gpt_neox.layers.2.mlp.dense_4h_to_h.bias",
+    "gpt_neox.layers.2.mlp.dense_4h_to_h.weight": "gpt_neox.layers.2.mlp.dense_4h_to_h.weight",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.bias": "gpt_neox.layers.2.mlp.dense_h_to_4h.bias",
+    "gpt_neox.layers.2.mlp.dense_h_to_4h.weight": "gpt_neox.layers.2.mlp.dense_h_to_4h.weight",
+    "gpt_neox.layers.2.post_attention_layernorm.bias": "gpt_neox.layers.2.post_attention_layernorm.bias",
+    "gpt_neox.layers.2.post_attention_layernorm.weight": "gpt_neox.layers.2.post_attention_layernorm.weight",
+    "gpt_neox.layers.3.attention.dense.bias": "gpt_neox.layers.3.attention.dense.bias",
+    "gpt_neox.layers.3.attention.dense.weight": "gpt_neox.layers.3.attention.dense.weight",
+    "gpt_neox.layers.3.attention.query_key_value.bias": "gpt_neox.layers.3.attention.query_key_value.bias",
+    "gpt_neox.layers.3.attention.query_key_value.weight": "gpt_neox.layers.3.attention.query_key_value.weight",
+    "gpt_neox.layers.3.input_layernorm.bias": "gpt_neox.layers.3.input_layernorm.bias",
+    "gpt_neox.layers.3.input_layernorm.weight": "gpt_neox.layers.3.input_layernorm.weight",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.bias": "gpt_neox.layers.3.mlp.dense_4h_to_h.bias",
+    "gpt_neox.layers.3.mlp.dense_4h_to_h.weight": "gpt_neox.layers.3.mlp.dense_4h_to_h.weight",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.bias": "gpt_neox.layers.3.mlp.dense_h_to_4h.bias",
+    "gpt_neox.layers.3.mlp.dense_h_to_4h.weight": "gpt_neox.layers.3.mlp.dense_h_to_4h.weight",
+    "gpt_neox.layers.3.post_attention_layernorm.bias": "gpt_neox.layers.3.post_attention_layernorm.bias",
+    "gpt_neox.layers.3.post_attention_layernorm.weight": "gpt_neox.layers.3.post_attention_layernorm.weight",
+    "gpt_neox.layers.4.attention.dense.bias": "gpt_neox.layers.4.attention.dense.bias",
+    "gpt_neox.layers.4.attention.dense.weight": "gpt_neox.layers.4.attention.dense.weight",
+    "gpt_neox.layers.4.attention.query_key_value.bias": "gpt_neox.layers.4.attention.query_key_value.bias",
+    "gpt_neox.layers.4.attention.query_key_value.weight": "gpt_neox.layers.4.attention.query_key_value.weight",
+    "gpt_neox.layers.4.input_layernorm.bias": "gpt_neox.layers.4.input_layernorm.bias",
+    "gpt_neox.layers.4.input_layernorm.weight": "gpt_neox.layers.4.input_layernorm.weight",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.bias": "gpt_neox.layers.4.mlp.dense_4h_to_h.bias",
+    "gpt_neox.layers.4.mlp.dense_4h_to_h.weight": "gpt_neox.layers.4.mlp.dense_4h_to_h.weight",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.bias": "gpt_neox.layers.4.mlp.dense_h_to_4h.bias",
+    "gpt_neox.layers.4.mlp.dense_h_to_4h.weight": "gpt_neox.layers.4.mlp.dense_h_to_4h.weight",
+    "gpt_neox.layers.4.post_attention_layernorm.bias": "gpt_neox.layers.4.post_attention_layernorm.bias",
+    "gpt_neox.layers.4.post_attention_layernorm.weight": "gpt_neox.layers.4.post_attention_layernorm.weight",
+    "gpt_neox.layers.5.attention.dense.bias": "gpt_neox.layers.5.attention.dense.bias",
+    "gpt_neox.layers.5.attention.dense.weight": "gpt_neox.layers.5.attention.dense.weight",
+    "gpt_neox.layers.5.attention.query_key_value.bias": "gpt_neox.layers.5.attention.query_key_value.bias",
+    "gpt_neox.layers.5.attention.query_key_value.weight": "gpt_neox.layers.5.attention.query_key_value.weight",
+    "gpt_neox.layers.5.input_layernorm.bias": "gpt_neox.layers.5.input_layernorm.bias",
+    "gpt_neox.layers.5.input_layernorm.weight": "gpt_neox.layers.5.input_layernorm.weight",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.bias": "gpt_neox.layers.5.mlp.dense_4h_to_h.bias",
+    "gpt_neox.layers.5.mlp.dense_4h_to_h.weight": "gpt_neox.layers.5.mlp.dense_4h_to_h.weight",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.bias": "gpt_neox.layers.5.mlp.dense_h_to_4h.bias",
+    "gpt_neox.layers.5.mlp.dense_h_to_4h.weight": "gpt_neox.layers.5.mlp.dense_h_to_4h.weight",
+    "gpt_neox.layers.5.post_attention_layernorm.bias": "gpt_neox.layers.5.post_attention_layernorm.bias",
+    "gpt_neox.layers.5.post_attention_layernorm.weight": "gpt_neox.layers.5.post_attention_layernorm.weight"
+  },
+  "mapping_attempted": 1,
+  "mapping_completed": 1,
+  "mapping_object_checks": 76,
+  "mode": "unique_legacy_head_rename",
+  "policy": {
+    "accepted_modes": [
+      "identity",
+      "unique_legacy_head_rename"
+    ],
+    "all_tensor_finiteness_checked_by_this_helper": false,
+    "allowed_legacy_head_key": "embed_out.weight",
+    "checkpoint_dtypes": [
+      "torch.float16",
+      "torch.float32"
+    ],
+    "expected_head_key": "lm_head.weight",
+    "expected_state_dtype": "torch.float32",
+    "key_character_cap": 256,
+    "official_conversion_mapping_sha256": "6e4085f1c941c55b4d12cdddcbb6134a683fe3639af853988bcb1c026ac2d88c",
+    "official_model_source_sha256": "9368cb5bdcbc5703193a1e7c5ac0aa22ea6d167878ad8e09c31f185e668fe6ae",
+    "only_key_renaming": true,
+    "raw_header_duplicate_keys_checked_by_this_helper": false,
+    "raw_header_parser": "fixed safetensors.load_file, not reimplemented",
+    "schema": "hepta.pythia14m.strict-head-schema-policy.v2",
+    "strict_state_load": true,
+    "tensor_count_cap": 256,
+    "tensor_objects_preserved": true
+  },
+  "registered_head_module": "lm_head",
+  "schema": "hepta.pythia14m.strict-load-schema-record.v2",
+  "shape_mismatches": [],
+  "status": "admitted_before_strict_copy",
+  "tensor_hash_operations": 0,
+  "tensor_value_operations": 0,
+  "unmapped_missing_keys": [
+    "lm_head.weight"
+  ],
+  "unmapped_unexpected_keys": [
+    "embed_out.weight"
+  ]
+}
