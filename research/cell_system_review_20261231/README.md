@@ -281,3 +281,10 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 随后独立只读收集器核对68,431项条件，把24个原nonce、完整request/result、原已释放lease及72个issued artifact连接到关闭的原SQLite与完整字节。没有用期望帧重建实际输出，没有重新执行之前的数值请求。T64输入来自固定参考面板，本门仍不是一条串行64步native轨迹。
 
 这一项闭合代码槽、实际缓冲和原lease生命周期。PRED/Agentd业务owner、可见观察、连续先验后验、真实消费、版本采用与任务收益继续各自推进。完整原私包5,849,342B已由原收集器验证；Library保管另记真实上传回执。详见[交付索引](pred_count_kernel/COUNT_FRAME_DELIVERY_R0.json)与[验证第75节](VALIDATION.md)。
+
+
+## 当前增量：确定求和界与已有 HIA 浮点实现
+
+[Gaussian 数值合同](pred_continuous_prior/gaussian_node_r0/NUMERICAL_PROFILE_PROGRESS_R0_ZH.md)已补共同归一化推导、固定二叉归约证明和两次各自冻结的精确算术原结果。原 fsum 条件检查2453项；新 γ12 检查2459项，均覆盖65个时域。新检查约1.004秒，候选导入/滤波/HIA/native/owner均0。64步下一观察概率的条件相对界小于7.42e-14，累计evidence小于4.55e-14。
+
+[现有 F64 路径审查](pred_continuous_prior/gaussian_node_r0/HIA_F64_EXISTING_PROFILE_REVIEW_R0_ZH.md)修正过宽判断：固定Hepta安装和当前读取主线均已有显式scalar与GEMM binary64研究profile，通用Core仍为整数。新Gaussian仍需除法、固定树、完整帧及原服务/业务owner接线；可复用现有实现，无需先推倒通用框架。实际滤波原任务的终态另行记录，数值推导不替代该实验。[验证第76节](VALIDATION.md)。
