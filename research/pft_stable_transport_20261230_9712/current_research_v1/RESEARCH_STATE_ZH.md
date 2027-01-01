@@ -37,6 +37,12 @@ PARENT_NEW32.npz已按原字节恢复并推送a732f142957284c691ca03f1a6ee24aef2
 
 一般有限文本输入/输出仍不能唯一恢复任意历史全权重。已闭合的是明确条件下的最小编辑及受限两参数反演。原阈值、失败和不同证据层均保留；未创建小时续研任务，没有证明全部blocker闭合或持续运行满二十小时。
 
+## Margin reserve 的新符号构造
+
+[完整证明](../teacher_margin_reserve_v1/TEACHER_MARGIN_RESERVE_WITH_STORAGE_AND_DOT_ERROR_V1_ZH.md)及[Root独立审阅](../teacher_margin_reserve_v1/ROOT_INDEPENDENT_THEORY_REVIEW_V1_ZH.md)已完成。Reserve必须逐前缀只抬高目标行，方向同时满足Delta1 K=0、Delta1 H=T。证明给出range充要条件、最小范数方向、RNE及两侧dot的a+b rho包围、原margin≥1的逐竞争者充分式。保护误差另给rho上界，须与teacher下界共同满足；理想保护为零不代表舍入误差为零。
+
+没有从当前数据选择最优rho或执行新候选。下一份实现预先指定rho=1/512作为设计候选，保持原margin≥1和保护1/5000；该值尚无数值可行或native通过结论。旧native88源不修改。能量交叉项可能为负，空的充分区间也不证明整个权重空间无解。
+
 ## 前一发布的研究记录（历史快照）
 
 以下全文保留76ce7380发布时的状态。“当前”、环境故障和待执行措辞均指该历史时点，以本文上方新增状态为准。既有数学和原始结果继续有效；新结果不覆盖旧失败。

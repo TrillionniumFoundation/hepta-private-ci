@@ -1,0 +1,30 @@
+{
+  "schema": "pft.teacher-margin-reserve.source-manifest.v1",
+  "files": [
+    {
+      "path": "TEACHER_MARGIN_RESERVE_WITH_STORAGE_AND_DOT_ERROR_V1_ZH.md",
+      "bytes": 15481,
+      "sha256": "004c50ca07ffe16fabcd7a37fb7f1ed24c0fee1bc400bb02b9119a313a5c1e50"
+    },
+    {
+      "path": "SOURCE_STATUS_V1.json",
+      "bytes": 1384,
+      "sha256": "6108e3bdbc9a1a76ad4f73346cafc9c40988caeb4125d5be3dd6f716444dd21d"
+    }
+  ],
+  "dependencies": [
+    {
+      "tree": "e021588464251f709ecc317f355f6e5aac762e8c",
+      "role": "conditional FP32 dot error contract; no reexecution"
+    },
+    {
+      "tree": "cf9c7521d46a8efbc4e70d631f926ee41228304f",
+      "role": "fixed depth-eight error specialization; no data reread"
+    },
+    {
+      "tree": "60f9bdca2b96f14e9c00ee76bf5b8ad8e361e0c2",
+      "role": "old teacher margin/parent anchor interface; no checker invocation"
+    }
+  ],
+  "storage": "unreferenced tree for existing Git project; Library externally-synced-project exception"
+}
