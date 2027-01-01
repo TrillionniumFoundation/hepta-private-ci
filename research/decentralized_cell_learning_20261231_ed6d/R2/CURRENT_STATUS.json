@@ -1,6 +1,6 @@
 {
-  "schema": "hepta.decentral-learning.current-status.v5",
-  "report_state": "V10 plus actual internal-rank-one execution increment; additional candidate reviews remain in progress",
+  "schema": "hepta.decentralized-learning.current-status.v11",
+  "report_state": "active research; consolidated audit; finite experiments complete; native candidates under review",
   "source_inventory_hepta": "325d08350a779e25d7b0089fd6dd7ace603ce958",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
   "published": {
@@ -115,9 +115,9 @@
   "all_blockers_closed": false,
   "twenty_hours_claimed_complete": false,
   "timed_automations_created": 0,
-  "latest_complete_hepta_inventory": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
-  "latest_complete_hepta_blob_files": 41932,
-  "ci_latest_published_head": "62cbdff79c51f5aecba8b5dc0ff5bdc813d1797b",
+  "latest_complete_hepta_inventory": "a9685740129f2033fb1d9d8764977e6da1605fc0",
+  "latest_complete_hepta_blob_files": 42428,
+  "ci_latest_published_head": "2641e0f05f1202d6a29df533df0787bc0e4fcc21",
   "additional_completed": {
     "sequential_usefulness_exact_groups": 6,
     "circuit_growth_exact_groups": 8,
@@ -125,8 +125,8 @@
     "new_model_training_in_these_controls": 0,
     "ci_final_local_controls": 83
   },
-  "latest_complete_hepta_blob_bytes": null,
-  "status_observation_cutoff_utc": "2026-12-31T23:37:00Z",
+  "latest_complete_hepta_blob_bytes": 1034038060,
+  "status_observation_cutoff_utc": "2027-01-01 00:15:21 UTC",
   "operator_profile_comparison": {
     "paired_rows": 5249,
     "model_forwards": 10498,
@@ -248,14 +248,15 @@
     "blob_files": 40807,
     "declared_blob_bytes": 981639138
   },
-  "latest_complete_hepta_subtrees_excluding_root": 6767,
+  "latest_complete_hepta_subtrees_excluding_root": 6852,
   "latest_complete_hepta_inventory_raw": {
-    "bytes": 7248437,
-    "sha256": "3d1de44f580fcb19bd602291beddcaae686cdae9922d651dc3d88d4a4d477c37",
-    "local_path": "/workspace/scratch/ed6d7ac40131/continuation_r2/main7600_inventory/TREE_7600.csv",
-    "publication": "Local original written and read before executor outage; this full CSV has not been uploaded."
+    "bytes": 9706896,
+    "sha256": "2c1e096b388a15bd95a94111bba4329b358f5b0335189b580c4fd919588e6a90",
+    "git_path": "R2/latest_a968",
+    "library_file_id": "libfile_fde3_f-ba98018f67b48191be839afd3557ac0d_8da960a3c0b48191a74898256d846263",
+    "library_version": 0
   },
-  "latest_main_observed_but_not_complete_inventory": "18c4d411533fcf830e0476c0336cd1433847732a",
+  "latest_main_observed_but_not_complete_inventory": null,
   "new_fast_codec": {
     "source_manifest_sha256": "c44f13ca31aab939f75c03473e76d555df7e8aa4dc77ef80d05026b49dcefd57",
     "result_git_blob": "271ce933fcf2b4047da5a8355e43c75d1bb7fc19",
@@ -490,13 +491,51 @@
       "compile_executions": 0,
       "recovered_archive_sha256": "f63f82d286faf99ea507aed73ad585215544910a62296abba96ebd685d0832dd",
       "library_file_id": "libfile_fde3_f-7d1e0a142ee08191bb8df4911d876b01_8da960a3c0b48191a74898256d846263"
+    },
+    "memory_q12_profile001": {
+      "full_payload_git_blob": "10095f9373579e4d5af438c15dd2835ee8c301c2",
+      "root_review": "74dc07808be56f21bce060983e6b13f0c7d95ac7",
+      "peer_review": "3ea72a59b6bd45c7d5a94676d0e3809e0d1c9b7b",
+      "new_methods": 4,
+      "inherited_methods": 5,
+      "native": 0,
+      "adoption": 0
+    },
+    "memory_next_run003": {
+      "full_payload_git_blob": "53b3c730c6b2770ec00bca68dd74a810193504a9",
+      "source_paths": 15,
+      "new_methods": 6,
+      "native": 0,
+      "adoption": 0,
+      "default_enabled": false,
+      "static_blockers": [
+        "synthetic HMCELL3 slot/logit assertion mismatch",
+        "port re-entry after take can reach remaining Sparse branch",
+        "canonical legal candidate_set_digest absent from support/frontier and invocation/collect validation"
+      ],
+      "original_preserved": true,
+      "revision_underway": true,
+      "actual_visible_mcp_input_bound": false,
+      "intuition_score_dependency_established": false,
+      "recover_mode_test_coverage": false,
+      "legal_candidate_identity_binding_complete": false
+    },
+    "chain_c32": {
+      "baseline": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+      "full_payload_git_blob": "0b274a2e941d3c2f1ca906e8fb6a104f2318f64c",
+      "paths": 6,
+      "methods_declared": 18,
+      "native": 0,
+      "pressure_runs": 0,
+      "exact_request_cpu": null,
+      "qualification": false
     }
   },
   "publication_context": {
-    "preserved_parallel_r3_head": "43f4bba44f42defd5fcec24f25d7596fa23a2ab1",
-    "ordinary_r3_adapter_upstream_passed": 64,
-    "root_reran_r3": false,
-    "main_merged": false
+    "preserve_parallel_R3": true,
+    "force": false,
+    "expected_parent": "91af880cfe880292e73ef0c508ea3019c29456b7",
+    "historical_status_fields_preserved": true
   },
   "environment": {
     "local_executor": "offline or exec-server502",
@@ -523,5 +562,99 @@
     "owner_mutations": 0,
     "production_adoption": false,
     "readout": "R2/operator_rank_one_edit/ACTUAL_READOUT_ZH.md"
+  },
+  "timezone": "America/New_York",
+  "latest_inventory_diff": {
+    "from": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
+    "to": "a9685740129f2033fb1d9d8764977e6da1605fc0",
+    "from_blob_files": 41932,
+    "to_blob_files": 42428,
+    "from_subtrees_excluding_root": 6767,
+    "to_subtrees_excluding_root": 6852,
+    "old_tree_objects_recomputed": 6768,
+    "old_tree_identity_mismatches": 0,
+    "changed_entries": 601,
+    "changed_blob_paths": 502,
+    "added_blobs": 496,
+    "removed_blobs": 0,
+    "modified_blobs": 6,
+    "product_codex_rs_tree_unchanged": true,
+    "top_level_changes": [
+      "research",
+      "tools"
+    ],
+    "tree_diff_api_calls": 13,
+    "semantic_line_review_claim": false
+  },
+  "ci_lane_concurrency": {
+    "branch": "fix/hepta-ci-artifact-scope-20261231-ed6d",
+    "pr": 8906,
+    "head": "2641e0f05f1202d6a29df533df0787bc0e4fcc21",
+    "required_body_byte_identical": true,
+    "root_yaml_structure_check_passed": true,
+    "native_builds": 0,
+    "run": 53056637561,
+    "observed": "queued",
+    "qualification_jobs": [
+      164291407448,
+      164291407799
+    ],
+    "remote_pass_observed": false,
+    "old_candidate001_never_published": true
+  },
+  "markov_rank_one_actual": {
+    "execution": "markov_rank_one_candidate001/functions_v8_001",
+    "attempts": 1,
+    "retries": 0,
+    "groups": 7,
+    "passed": 7,
+    "assertions": 2109,
+    "semantic_steps": 39201,
+    "source_git_blob": "38cc200c3cf8f06931d7c714a323bad965070b4d",
+    "protocol_git_blob": "4fb9049dbe04389e199d0fd4d834be93aef68070",
+    "result_git_blob": "fb42a0245f0850f5d9a166a9a499dd37d89ac4bc",
+    "result_bytes": 32409,
+    "result_sha256": "b3bdaf4972e6fa6353c16323e60313cfc884e07869c0ada79c3c559e0d19d688",
+    "scientific_wall_ms": 13,
+    "factory_and_run_wall_ms": 15,
+    "cpu": null,
+    "rss": null,
+    "models": 0,
+    "training": 0,
+    "native": 0,
+    "owner_writes": 0,
+    "rerun_allowed": false,
+    "library_file_id": "libfile_fde3_f-6ec988c5d5d88191b786588e5a1c657d_8da960a3c0b48191a74898256d846263"
+  },
+  "physical_reset_bridge": {
+    "theory": "29e4794efe45c4107e3f7e1716758242b8642fbd",
+    "ctmc": "0f5d4ec1d04d55699885ac1eb165ec27af65f9af",
+    "scope_correction": "1a05b263284e3d8fc780130c028d2e83b1fe11ce",
+    "root_full_static_review": true,
+    "new_controls_executed": 0,
+    "native": 0,
+    "actual_parameter_adoption": false
+  },
+  "upstream_a968_readonly": {
+    "hcsn_audit_bundle": "69658377913c5c4dc890be13c4c523e9698aa709",
+    "hcsn_files_read_by_subreviewer": 29,
+    "ndu_cell_files_read_by_root": 16,
+    "existing_finite_budget_checks": 6328,
+    "existing_finite_budget_heads": 53,
+    "existing_finite_budget_rows": 536,
+    "existing_finite_budget_H": [
+      0,
+      1,
+      3,
+      6
+    ],
+    "existing_finite_utility_heads": 15,
+    "existing_tv24_candidate_calls": 24,
+    "existing_tv24_reference_calls": 10,
+    "existing_ordinary_test_groups": [
+      8,
+      8
+    ],
+    "scientific_reruns": 0
   }
 }

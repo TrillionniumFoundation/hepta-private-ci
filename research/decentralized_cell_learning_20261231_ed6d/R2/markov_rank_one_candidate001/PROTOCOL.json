@@ -1,0 +1,258 @@
+{
+  "schema": "hepta.markov-rank-one.fraction-v8-protocol.v1",
+  "state": "source_frozen_pending_root_full_review_and_separate_execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": {
+    "filename": "fraction_controls_v8.js",
+    "git_blob": "38cc200c3cf8f06931d7c714a323bad965070b4d",
+    "utf8_bytes": 43382,
+    "format": "self-contained JavaScript expression returning a frozen object with one run method"
+  },
+  "mathematical_inputs": {
+    "markov_theory_blob": "3a405a0d0e36473b5f000f53a00842f1af9b1195",
+    "original_six_group_source_plan_blob": "050416108174a97f8d24a1381c1b1dbff41f0e9a",
+    "root_fixed_holding_time_theory_blob": "de2f444af5e3b7baeb1407a61fb9c90e53a8c4b7",
+    "r18_r19_source_ref": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
+    "change_from_original_plan": "A distinct seventh fixed-holding-time group was added before the first source freeze at root's explicit instruction. No prior theory or six-group plan bytes were changed."
+  },
+  "execution_state": {
+    "factory_evaluations": 0,
+    "scientific_run_calls": 0,
+    "scientific_processes_started": 0,
+    "syntax_parser_executions": 0,
+    "linux_processes_started": 0,
+    "native_compilations": 0,
+    "branch_refs_updated": 0,
+    "automatic_retries": 0
+  },
+  "environment": {
+    "intended_runtime": "functions JavaScript V8 isolate",
+    "required_builtins": [
+      "BigInt",
+      "Date.now",
+      "JSON",
+      "Object",
+      "Array",
+      "Number",
+      "String",
+      "Error"
+    ],
+    "arithmetic": "normalized exact BigInt rational pairs",
+    "external_dependencies": [],
+    "scientific_function_tools_access": false,
+    "scientific_function_network_access": false,
+    "scientific_function_file_access": false,
+    "new_neural_or_external_model_calls": false
+  },
+  "method_separation": {
+    "candidate": "Frozen baseline Q, pi, Z, u, v. Verify both MZ=I and ZM=I, then evaluate the rank-one stationary update.",
+    "reference": "For each admitted edited matrix, form a fresh transposed stationary linear system with normalization and solve by Gauss-Jordan elimination. The oracle does not receive Z, u, v, t, or candidate pi.",
+    "shared_primitives": "Exact normalized rational arithmetic and small matrix/vector arithmetic are shared; baseline hand-derived constants, explicit expected fractions and residual identities provide additional controls. This is algorithmic cross-checking, not independent compiler or hardware verification.",
+    "rewards": "Fixed state rewards. Group 7 separately uses fixed per-visit rewards and deterministic positive holding times.",
+    "quadratic_scope": "Nonnegative diagonal task weights. General PSD weights are proved in the theory but are not claimed as a new exercised case.",
+    "phase_scope": "Pure fixed matrices of dimension at most 3; no actual R19 physical-kernel execution, no owner or model adoption."
+  },
+  "fixed_groups": [
+    {
+      "name": "baseline_rank_one_and_quadratic",
+      "dimension": 2,
+      "points_t": [
+        "-1/8",
+        "0",
+        "3/14",
+        "1/4",
+        "1/2"
+      ],
+      "checks": [
+        "exact nonnegative interval [-1/4,3/4]",
+        "safe z interval [-3/20,3/10]",
+        "denominator margin 5/6",
+        "candidate versus independent stationary row",
+        "two-state closed-form cross-check",
+        "target 1/2 at t=1/4",
+        "lambda_z=8/81 gives z=1/6,t=3/14,eta=13/27",
+        "target 3/4 clips to safe t=1/2,eta=3/5"
+      ],
+      "optimizer_comparison": "Each final optimum also uses the independent stationary oracle and direct fixed-reward objective."
+    },
+    {
+      "name": "same_chain_multitask_reachability",
+      "dimension": 2,
+      "positive_rewards": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "positive_target": [
+        "1/2",
+        "2"
+      ],
+      "negative_rewards": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "negative_target": [
+        "3/4",
+        "1/2"
+      ],
+      "checks": [
+        "same scalar z for compatible targets",
+        "zero-loss two-task quadratic at t=1/4",
+        "inconsistent scalar targets rejected"
+      ]
+    },
+    {
+      "name": "zero_response_singular_boundary_penalties",
+      "dimension": 2,
+      "u": [
+        "1",
+        "-2"
+      ],
+      "v": [
+        "-1",
+        "1"
+      ],
+      "points_t": [
+        "-1/8",
+        "0",
+        "1/8"
+      ],
+      "checks": [
+        "a0=0,alpha=-4",
+        "stationary row unchanged despite changed one-step probability",
+        "t=-1/4 produces identity, reducibility and zero denominator",
+        "candidate contract and independent oracle reject for their respective reasons",
+        "at t=-1/8 physical t penalty has z curvature -1/16 for lambda=1",
+        "t and z penalties are 1/128 and 1/32",
+        "constant unregularized objective keeps no update"
+      ]
+    },
+    {
+      "name": "different_context_denominators",
+      "dimension": 2,
+      "t": "1/4",
+      "checks": [
+        "both edited chains independently solved",
+        "alpha_A=-4/3,alpha_B=-1",
+        "B true reward 3/5 versus erroneous shared-z value 19/32",
+        "exact difference 1/160",
+        "proper fractional correction restores 3/5",
+        "common linear z not admitted"
+      ]
+    },
+    {
+      "name": "three_state_multitask_reachability",
+      "dimension": 3,
+      "t": "1/5",
+      "checks": [
+        "uniform baseline and rank-one edit",
+        "pi=(5/18,7/18,1/3)",
+        "compatible rewards reach 7/18 and 19/18",
+        "normalized target distribution (1/5,2/5,2/5) is outside the chosen direction",
+        "both nonnegative endpoints remain irreducible and are independently solved"
+      ]
+    },
+    {
+      "name": "periodic_and_reducible_endpoints",
+      "dimension": 2,
+      "checks": [
+        "irreducible periodic swap endpoint has denominator 2 and valid stationary row",
+        "odd/even distributions differ while the two-step Cesaro average is stationary",
+        "reducible A endpoint has nonzero denominator 2/3 and a unique stationary row but is excluded by the declared candidate contract",
+        "full irreducible upper reward is 2/3",
+        "negative transition rejected",
+        "nonzero-sum v rejected"
+      ]
+    },
+    {
+      "name": "fixed_holding_time_rate_and_error_bound",
+      "dimension": 2,
+      "reward": [
+        "0",
+        "1"
+      ],
+      "holding_times": [
+        "1",
+        "2"
+      ],
+      "points_t": [
+        "-1/8",
+        "1/4",
+        "1/2"
+      ],
+      "pi_hat": [
+        "2/3",
+        "1/3"
+      ],
+      "checks": [
+        "eta0=1/4,beta=2/3,effective_alpha=-2,k=1/2",
+        "composed z-to-w and direct t-to-w agree",
+        "at t=1/4 per-step reward is 1/2 and per-unit-time rate is 1/3",
+        "safe w interval [-1/6,1/4]",
+        "target rate 1/3 is attained and 1/2 lies outside the safe domain",
+        "uniform epsilon=1/8 yields exact bound 2/3 on actual error 1/12",
+        "point epsilon=1/2 exercises n*epsilon=1 and gives bound 1/6",
+        "centered intermediate bound is exactly tight at 1/12",
+        "proportional reward (2,4) yields zero response, M=0 and zero error bound",
+        "nonpositive holding time and non-normalized probability estimate rejected"
+      ]
+    }
+  ],
+  "software_limits": {
+    "matrix_dimension_max": 3,
+    "protocol_groups": 7,
+    "semantic_steps_max": 200000,
+    "normalized_rational_bits_max": 512,
+    "intermediate_bigint_bits_max": 1024,
+    "gcd_iterations_per_normalization_max": 2048,
+    "observed_Date_now_wall_limit_ms": 5000,
+    "clock_guard_frequency": "Every 64 instrumented semantic steps, at group boundaries and final checkpoints.",
+    "observation_count_per_group_max": 16,
+    "observation_bytes_each_max": 2048,
+    "observation_bytes_total_per_group_max": 4096,
+    "group_record_bytes_max": 8192,
+    "total_output_bytes_max": 65536,
+    "admission_note": "No Linux CPU, RLIMIT_AS, cgroup, process timeout, peak RSS or guaranteed memory bound is claimed. Guards are cooperative software checks; they cannot preempt a stalled host operation or GC.",
+    "fixed_loops": "Seven fixed groups; matrix loops n<=3; augmented Gauss-Jordan width n+1<=4; GCD has a fixed 2048-iteration cap; all case arrays are source literals. Output-size walks act on this bounded reporting structure."
+  },
+  "one_run_rule": {
+    "module": "The closure flag is consumed before the first clock read or scientific operation. A second call to the same factory returns rejected_reuse without starting groups.",
+    "orchestration_required": "Root must record the source/protocol identity and a started marker before evaluating the factory for the authorized run. Re-evaluating the expression creates another closure, so the source alone does not enforce cross-isolate exactly-once execution.",
+    "failure": "First unexpected group or software-guard failure ends the run. No automatic retries, seed changes, parameter tuning or budget expansion. Preserve the original failed receipt before any separately reviewed correction."
+  },
+  "output_contract": {
+    "schema": "hepta.markov-rank-one.fraction-v8-results.v1",
+    "required_pass_conditions": [
+      "passed===true",
+      "status==='passed'",
+      "groups_planned===7",
+      "groups_started===7",
+      "groups_passed===7",
+      "first_unexpected_failure===null",
+      "every record passed===true",
+      "automatic_retries===0",
+      "all external/neural/production model, user, training, native, network and file counters zero"
+    ],
+    "counters": "Instrumented function-call and exact-control counters, not CPU instructions or floating-point operation counts. Attempted candidates, admitted candidates, candidate failures, oracle attempts, oracle successes and singular rejections are separate. Groups are not added to their overlapping candidate/oracle/assertion counts as independent tasks.",
+    "failures": "Retain completed group records and accepted candidate/oracle observations; retain the first unexpected error, its active context and per-group counters. Output-limit failures are explicit failures. If an error payload or receipt exceeds its declared bound, omission/truncation is explicitly flagged, never treated as a pass.",
+    "timing": "Date.now wall milliseconds only, including zero due to clock resolution. Interval starts at run entry and ends at the final report checkpoint; source parsing and external rendering are excluded. No CPU or peak-memory estimate is fabricated.",
+    "model_counter_definition": "model_runs refers to external, neural or production model invocations. Nonzero finite-matrix candidate and oracle operations are disclosed by their own semantic counters."
+  },
+  "static_source_review": {
+    "scientific_source_evaluated": false,
+    "syntax_or_AST_execution": false,
+    "completed": "Manual source construction and read-only text checks. All incremented counter names have declarations. No tools, fetch, import, require, eval, process or console call appears in the scientific source.",
+    "qualification": "This is not syntax, scientific, native or production qualification. Root full source review is required before the single scientific execution."
+  }
+}

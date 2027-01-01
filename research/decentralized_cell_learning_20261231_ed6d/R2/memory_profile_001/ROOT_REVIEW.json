@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.memory-q12-profile.root-static-review.v1",
+  "candidate": "001",
+  "full_bundle_blob": "10095f9373579e4d5af438c15dd2835ee8c301c2",
+  "baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+  "review_scope": "Full new preflight, four new methods, theory/design, original FixedQ32, original V3 generation/header/canonicalization/trust-region blocks; original materializer body and five tests checked unchanged after removing only module registration.",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "eb42953b3cc3d6910e3825fac72398423bd1f597",
+      "bytes": 17596,
+      "sha256": "ffcbddbdc0aaa44ef5f9d8d47cb93e1f1c5bf32ec92399cd475231ab65c48069"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_materialization.rs",
+      "git_blob": "0d128fcd9f88632a24c49a7f994065adca05599d",
+      "bytes": 12455,
+      "sha256": "e09e8e5be2d0c19970528b79f61a1ea88fac9c8b628b7777e50f4be58e2fe21f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_materialization_tests.rs",
+      "git_blob": "dbf629611dadc459c7134497aee4f16fb31643c4",
+      "bytes": 12910,
+      "sha256": "27e6cf47d34a5402fb4946f650dfb8906f7b67bf00f0e17c4080dbfedddfd31f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_profile.rs",
+      "git_blob": "a980f3dd8c8af2d87e8a2d7424a3768c4f485c92",
+      "bytes": 7125,
+      "sha256": "cb7df8b8e487f04de30fe9cd85cde7b1420b1cbd37e2c760ed18807242b3dde7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_memory_profile_tests.rs",
+      "git_blob": "0f667aaaf7bf2a575d7c8dbecb103d4eb9756a56",
+      "bytes": 13277,
+      "sha256": "50d31ecc7a3e7d4fa633e12fa086feb5c3e638ce54cf55fe81412b78c16580c0"
+    }
+  ],
+  "checked": [
+    "Original checked toward-zero order and intermediate overflow.",
+    "Sufficient divisibility 32/64/116; clamp closure and i64 ranges.",
+    "Full-layer Q12 norms and original 40000/160000 trust inequalities.",
+    "Unscaled original u128 arithmetic range.",
+    "Whole-scale exact representability, range, nonempty updates and rejection semantics.",
+    "Original V3/V2 verification, actual decoder and exact inverse; synthetic labels do not imply owner signatures."
+  ],
+  "new_methods_planned": 4,
+  "inherited_unexecuted_methods": 5,
+  "native_executions": 0,
+  "scientific_executions": 0,
+  "model_adoptions": 0,
+  "production_default_path_changed": false,
+  "execution_gate": "Separate complete default Agentd qualification after independent source review and access recovery. Preserve positive002 and original UNKNOWN jobs."
+}

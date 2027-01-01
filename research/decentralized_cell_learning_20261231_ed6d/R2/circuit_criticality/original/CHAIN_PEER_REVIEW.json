@@ -1,0 +1,29 @@
+{
+  "review_type": "read_only_math_review",
+  "source_path": "/workspace/scratch/ed6d7ac40131/criticality_switching/CIRCUIT_MEMORY_COMMUNICATION_ZH.md",
+  "source_sha256": "d86e60043a61a3c04bccbb44935acf045ec0ec2ee115d965f88ab2e18dd94e78",
+  "tests_run": 0,
+  "native_runs": 0,
+  "model_runs": 0,
+  "source_modified": false,
+  "main_algebra": "Equations (1)-(7), log2(H) scaling, nilpotent switching counterexample and L=8 sufficient dwell threshold are correct under the intended positive-envelope assumptions.",
+  "required_clarifications": [
+    {
+      "scope": "common norm",
+      "condition": "A_t is a componentwise nonnegative absolute-difference/Lipschitz envelope valid on a controlled invariant domain for all admitted versions.",
+      "counterexample_without_condition": "Signed scalar A=-2 satisfies A*u <= q*u for any positive u and q in [0,1), but its dynamics diverges."
+    },
+    {
+      "scope": "output communication amplification",
+      "condition": "c and P are nonnegative majorants for absolute output differences and perturbation injection; signed physical maps need justified absolute-value bounds or an explicit impulse-response argument."
+    },
+    {
+      "scope": "dwell switching",
+      "condition": "The bounded E_t claim is in the changing norm. A bound in fixed physical coordinates additionally needs sup_t max_i(u_t)_i < infinity (or a stated uniform norm equivalence). State dimension/coordinate transports must be common or explicitly included in the transition bound."
+    },
+    {
+      "scope": "precision formula",
+      "condition": "State epsilon>0, K>0, nonnegative integer b and positive integer H. If K=0, handle zero implementation error separately."
+    }
+  ]
+}

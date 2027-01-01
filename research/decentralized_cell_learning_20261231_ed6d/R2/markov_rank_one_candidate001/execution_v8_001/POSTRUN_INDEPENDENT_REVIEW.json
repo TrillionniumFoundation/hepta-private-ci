@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.markov-v8-original-result-readback-review.v1",
+  "reviewer": "chain_audit",
+  "result_blob": "fb42a0245f0850f5d9a166a9a499dd37d89ac4bc",
+  "outer_blob": "996d8a45e1361f31e1e85a182817ade73fc78ef5",
+  "start_blob": "08938f3297801f1c2fba29066b7b3fdfcd196434",
+  "result_identity_recomputed": {
+    "sha256": "b3bdaf4972e6fa6353c16323e60313cfc884e07869c0ada79c3c559e0d19d688",
+    "bytes": 32409
+  },
+  "checks": {
+    "result_identity_bytes": true,
+    "result_identity_sha256": true,
+    "result_identity_git_reference": true,
+    "source_identity": true,
+    "protocol_identity": true,
+    "peer_review_pin": true,
+    "source_execution_one": true,
+    "all_groups": true,
+    "ordered_group_names": true,
+    "counts_match_static_prediction": true,
+    "paired_observations": true,
+    "rejection_observations": true,
+    "group_counter_sums": true,
+    "preflight_counter_difference": true,
+    "observed_wall": true,
+    "science_inside_outer": true,
+    "no_extra_qualification": true,
+    "zero_external_controls": true
+  },
+  "all_readback_checks_match": true,
+  "reviewed_math_key_values": {
+    "exact_target": {
+      "status": "quadratic_optimum",
+      "z": "3/16",
+      "t": "1/4",
+      "pi": [
+        "1/2",
+        "1/2"
+      ],
+      "curvature": "64/81",
+      "linear": "4/27",
+      "kkt_gradient": "0",
+      "objective": "0",
+      "no_update_objective": "1/72"
+    },
+    "regularized": {
+      "status": "quadratic_optimum",
+      "z": "1/6",
+      "t": "3/14",
+      "pi": [
+        "14/27",
+        "13/27"
+      ],
+      "curvature": "8/9",
+      "linear": "4/27",
+      "kkt_gradient": "0",
+      "objective": "1/648",
+      "no_update_objective": "1/72"
+    },
+    "context_difference": "1/160",
+    "three_state_pi": [
+      "5/18",
+      "7/18",
+      "1/3"
+    ],
+    "holding": {
+      "actual_error": "1/12",
+      "uniform": "2/3",
+      "point": "1/6",
+      "tight": "1/12",
+      "proportional": "0"
+    }
+  },
+  "semantic_counters": {
+    "semantic_steps": 39201,
+    "clock_reads": 630,
+    "rational_constructions": 4156,
+    "rational_add_calls": 1468,
+    "rational_subtract_calls": 443,
+    "rational_multiply_calls": 1624,
+    "rational_divide_calls": 278,
+    "rational_comparisons": 1315,
+    "gcd_iterations": 10263,
+    "bigint_bound_checks": 15970,
+    "vector_dots": 106,
+    "matrix_products": 18,
+    "row_matrix_products": 109,
+    "baseline_preparations": 10,
+    "inverse_identity_checks": 18,
+    "interval_derivations": 3,
+    "irreducibility_checks": 27,
+    "candidate_calls": 26,
+    "candidate_admissions": 23,
+    "candidate_failures": 3,
+    "stationary_oracle_calls": 25,
+    "stationary_oracle_successes": 24,
+    "stationary_oracle_singular_rejections": 1,
+    "gauss_jordan_pivots": 52,
+    "gauss_jordan_eliminations": 58,
+    "reward_evaluations": 68,
+    "quadratic_optimizations": 5,
+    "holding_rate_evaluations": 14,
+    "holding_residual_bound_checks": 3,
+    "reachability_queries": 4,
+    "assertions": 2109,
+    "expected_rejections": 7,
+    "groups_started": 7,
+    "groups_passed": 7
+  },
+  "prior_static_review_identity": {
+    "sha256": "5200d0705e466ce8d313a7ac61ce42a95ef4d2042d0d0a5351b1517a97a42bb9",
+    "bytes": 10030
+  },
+  "readback_only": {
+    "new_candidate_source_evaluations": 0,
+    "new_factory_calls": 0,
+    "new_scientific_runs": 0,
+    "new_matrix_solves": 0,
+    "new_training": 0,
+    "native_compilations": 0,
+    "source_or_result_modifications": 0
+  },
+  "observations": "23 completed exact candidate/oracle agreements and 7 expected rejection observations; shared arithmetic independence limits remain as in the source review.",
+  "timing_scope": "13ms scientific Date.now checkpoint; 15ms outer factory+run, excludes persistence. No CPU or peak RSS measurement; no general speedup.",
+  "blocking_findings": []
+}
