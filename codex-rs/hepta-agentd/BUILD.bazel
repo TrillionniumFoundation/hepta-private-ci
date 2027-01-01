@@ -28,6 +28,18 @@ _HCSN_MODEL_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
+# The crate macro filters this list while loading. Keep the platform choice
+# in a native rule so tests receive the worker's files and runfiles after analysis.
+filegroup(
+    name = "infer-worker-test-data",
+    testonly = True,
+    srcs = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["//codex-rs/hepta-infer-worker-host:hepta-infer-worker"],
+    }),
+    visibility = ["//visibility:private"],
+)
+
 codex_rust_crate(
     name = "hepta-agentd",
     compile_data = _HCSN_MODEL_FIXTURES + [
@@ -48,10 +60,7 @@ codex_rust_crate(
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
-    test_data_extra = select({
-        "@platforms//os:windows": [],
-        "//conditions:default": ["//codex-rs/hepta-infer-worker-host:hepta-infer-worker"],
-    }),
+    test_data_extra = [":infer-worker-test-data"],
     unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
