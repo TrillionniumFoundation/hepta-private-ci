@@ -1,0 +1,223 @@
+{
+  "schema": "a053.retrieval-shared-root-source-review.v1",
+  "source_ref": "0e2f721417fa36c4d312da55ccd79fbf43cc45a3",
+  "latest_checked_ref": "8c4c8d6e303f4719ed45c0d0488b3c36fdcac799",
+  "latest_codex_rs_tree": "443a429225a61ac637260b16b45f29b375b0b4b4",
+  "base_core_identical_to_latest": true,
+  "source_page": "page_0dc05b3b44bc81919ae1affcba58d654",
+  "candidate_page": "page_3a38c9f37ef48191b346a32a1ef591a4",
+  "envelopes_checked": {
+    "originals": 39,
+    "original_bytes": 653187,
+    "candidate_package": 17,
+    "candidate_package_bytes": 198301,
+    "all_recomputed_bytes_hashes_equal": true
+  },
+  "patch_application": {
+    "method": "Pure source-string unified hunk application against exact stored originals; no compiler/import/runtime invocation",
+    "files": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+        "added": 22,
+        "deleted": 18,
+        "hunks": 3,
+        "before_bytes": 4004,
+        "after_bytes": 4306,
+        "sha256": "034924420575cfee44b1bfa9947154915d2dd47b2516a7a4776a8be703e162d3"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+        "added": 15,
+        "deleted": 0,
+        "hunks": 2,
+        "before_bytes": 6790,
+        "after_bytes": 7380,
+        "sha256": "29a01c860ea612416cbfd12fe97e664f881e00c2bab1f1e22dae471447937d29"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/config.rs",
+        "added": 27,
+        "deleted": 0,
+        "hunks": 1,
+        "before_bytes": 27317,
+        "after_bytes": 28501,
+        "sha256": "392e7b378064bd43d25ab503315c2bc66f816403d8da66213a24e5f1ceb4cd06"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "added": 83,
+        "deleted": 21,
+        "hunks": 7,
+        "before_bytes": 10534,
+        "after_bytes": 14196,
+        "sha256": "5d4279dd58283da100510709b367662e44b1fac6ddf945b6ce6d4d2ef098586a"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+        "added": 9,
+        "deleted": 2,
+        "hunks": 6,
+        "before_bytes": 8591,
+        "after_bytes": 8822,
+        "sha256": "c64fdd6e20c6c49f84ec61b198a7b94cc60e4c0f65c5f829e063e77db67464c6"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs",
+        "added": 350,
+        "deleted": 0,
+        "hunks": 1,
+        "before_bytes": 0,
+        "after_bytes": 18328,
+        "sha256": "1e3f2fd89797c8b660b99fb1119a2836333ef7257f0e16628a7f73562a594f5f"
+      }
+    ],
+    "added": 506,
+    "deleted": 41,
+    "all_full_candidate_texts_exact": true
+  },
+  "old_named_functions_retained": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "id",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "digest",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "trusted",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "activated_trust",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "open_directory_for_sync",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "same_rpc_and_observation_replays_idempotently",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "same_rpc_with_different_assignment_is_identity_conflict",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "different_rpc_ids_create_distinct_assignment_records",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "historical_assignment_retry_keeps_original_predecessor_after_later_appends",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "name": "indexed_historical_identity_does_not_accept_changed_assignment",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+      "name": "activated_handle_uses_the_real_local_owner_and_retains_readiness_gate",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+      "name": "wrong_memory_owner_and_changed_generation_cannot_activate",
+      "retained": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+      "name": "descriptor_bounds_and_existing_learning_composition_fail_closed",
+      "retained": true
+    }
+  ],
+  "root_semantic_scope": [
+    "complete unified diff, all production changes and six added test bodies",
+    "full candidate bootstrap",
+    "original with_writer/require_learning_sink and selected core/wrapper/production/cold-recovery interfaces",
+    "complete author review and independent reviewer scope",
+    "not all 39 original bodies independently re-read in this increment"
+  ],
+  "conclusion": "Source candidate may proceed to the unchanged engineering gates once an available bounded environment is verified; no new deterministic blocker found in reviewed changes. No production acceptance or test pass is inferred.",
+  "retained_conditions": [
+    "One shared Arc and synchronous writer guard; no second owner.",
+    "Original standalone entry and old mutually exclusive configuration paths retained.",
+    "No change to event identity, original LedgerWriter, witness or signature bytes.",
+    "Cold fixture test is same-process writer release/reopen using observed ACK floor, not OS crash or ordinary CLI recovery.",
+    "String conversion and dropped core receipt remain; typed ACK/history recovery is a separate unfinished slice.",
+    "Current provider is explicit fixture for tests; production CLI query/current provider, causal lineage and utility producer remain open.",
+    "Shared mutex queueing, latency and throughput unmeasured."
+  ],
+  "actual_execution": {
+    "formatter": 0,
+    "compiler": 0,
+    "tests": 0,
+    "owner": 0,
+    "provider": 0,
+    "scientific": 0,
+    "git_source_publication": 0
+  },
+  "required_original_gates": [
+    "just fmt",
+    "just test -p codex-hepta-agentd"
+  ],
+  "unknown_jobs_not_replayed": true,
+  "original_named_test_functions": {
+    "count": 8,
+    "all_retained": true,
+    "items": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "name": "same_rpc_and_observation_replays_idempotently",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "name": "same_rpc_with_different_assignment_is_identity_conflict",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "name": "different_rpc_ids_create_distinct_assignment_records",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "name": "historical_assignment_retry_keeps_original_predecessor_after_later_appends",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+        "name": "indexed_historical_identity_does_not_accept_changed_assignment",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+        "name": "activated_handle_uses_the_real_local_owner_and_retains_readiness_gate",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+        "name": "wrong_memory_owner_and_changed_generation_cannot_activate",
+        "retained": true
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+        "name": "descriptor_bounds_and_existing_learning_composition_fail_closed",
+        "retained": true
+      }
+    ],
+    "method": "Source attribute/function spelling inventory, not Rust AST or execution"
+  }
+}

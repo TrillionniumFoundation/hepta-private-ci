@@ -1,0 +1,140 @@
+{
+  "schema": "a053.historical-retrieval.root-source-review.v1",
+  "status": "SOURCE_ONLY",
+  "source_ref": "0e2f721417fa36c4d312da55ccd79fbf43cc45a3",
+  "latest_core_checked_ref": "8c4c8d6e303f4719ed45c0d0488b3c36fdcac799",
+  "core_tree_same": true,
+  "candidate_page": "page_09b613d0c8808191b09d0be99140b618",
+  "original_page": "page_082d4707d7948191b1ee5932fae3a4fa",
+  "peer_page": "page_6eaf06fc278c8191a1e0f2ed41205196",
+  "envelopes": {
+    "candidate_count": 12,
+    "candidate_bytes": 165586,
+    "original_count": 15,
+    "original_bytes": 301710,
+    "peer_files": 5,
+    "peer_bytes": 22197,
+    "peer_envelope": {
+      "bytes": 24272,
+      "sha256": "f9b6f2d94e32c09a30c9abeba32999f939a985c17f7cae2d6ab60d5fe22b2d5b"
+    },
+    "all_recomputed_bytes_and_sha_equal": true
+  },
+  "patch": {
+    "pin": {
+      "bytes": 16578,
+      "sha256": "13fb7f46078e09775efa9efd88c80ba64f76d15a97a2c2a5415bb53d35b5ec35"
+    },
+    "files": [
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+        "added": 58,
+        "deleted": 0,
+        "hunks": 2,
+        "before": {
+          "bytes": 13097,
+          "sha256": "c3d3645582cda8007f1b8e53885f495db56e1161d6e060809a75ec90a5a15fc2"
+        },
+        "after": {
+          "bytes": 15849,
+          "sha256": "b16570a3242c01eb4fd4bff860e9c73f2a3b14edf366c8d030df04d1209080e5"
+        }
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+        "added": 1,
+        "deleted": 0,
+        "hunks": 1,
+        "before": {
+          "bytes": 48424,
+          "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6"
+        },
+        "after": {
+          "bytes": 48484,
+          "sha256": "e7600805774cb92e1f43caeeada8e3bc33f1e5e5d2932ee15da49eef04f5ed86"
+        }
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+        "added": 1,
+        "deleted": 0,
+        "hunks": 1,
+        "before": {
+          "bytes": 8366,
+          "sha256": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3"
+        },
+        "after": {
+          "bytes": 8419,
+          "sha256": "0f015b527506952bd999ad1f875f12636fb2a382e3262b3812b6181c45fa39bb"
+        }
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "added": 3,
+        "deleted": 0,
+        "hunks": 1,
+        "before": {
+          "bytes": 18588,
+          "sha256": "540a9bd4b1dccd8909ce4cfb3d963002680f370924ca72dd480c13a13c92fc3a"
+        },
+        "after": {
+          "bytes": 18685,
+          "sha256": "f8ae3104d82cddf01c79fa346a101d49e0c0193b5aa4461b2bedc983f3d97ba8"
+        }
+      },
+      {
+        "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_assignment_tests.rs",
+        "added": 307,
+        "deleted": 0,
+        "hunks": 1,
+        "before": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "after": {
+          "bytes": 10875,
+          "sha256": "03d13650c81f7828442ead4553bcd308f3021a581ad238c9e087e45cf3a1884f"
+        }
+      }
+    ],
+    "added": 370,
+    "deleted": 0,
+    "all_five_rebuilt_texts_equal": true,
+    "method": "Pure source-string unified hunk application; not Rust AST, import, compilation or test"
+  },
+  "root_semantic_scope": [
+    "Complete production diff (60 added lines), all four test bodies, complete author report and independent peer report",
+    "Original historical_record/historical_receipt, persistent_state/reopen/expected_history, retrieval limits and validator, and production append interfaces",
+    "Original 15 source envelopes fully identity checked; not every original body re-read semantically in this increment"
+  ],
+  "functional_conditions": [
+    "Expected binding is retained from original trusted composition; exact comparison is not an independently proved physical-file identity",
+    "Existing backend/witness readability and consistency run before missing-key return",
+    "Historical assignment, episode, original predecessor and receipt remain distinct from current lease/use authority",
+    "Readable lag-one remains LedgerCommittedUnacknowledged; no witness write or recovery in the new method",
+    "None is not-observed at this view; does not prove prior operation cancellation or authorize replay",
+    "Canonical prepare/replay and owned clone retain costs; no zero-cost or throughput conclusion",
+    "Real-file tests are source-only; same-process shutdown/reopen is not OS crash recovery",
+    "512 candidates/512 legal/16 selected-delivered is an in-memory fact boundary; not external frame qualification"
+  ],
+  "unchanged_old_files_rebuilt": true,
+  "conclusion": "No new deterministic blocker found in the declared source changes. Retain unchanged engineering gates; no production acceptance inferred.",
+  "required_gates": [
+    "just fmt",
+    "just test -p codex-hepta-learning-ledger"
+  ],
+  "actual_execution": {
+    "formatter": 0,
+    "compiler": 0,
+    "test_functions_run": 0,
+    "owner": 0,
+    "provider": 0,
+    "git_source_publication": 0
+  },
+  "next_open": [
+    "Shared owner query plumbing",
+    "Typed receipt preservation and late-completion knowledge",
+    "External query method/version/frame budget",
+    "Original request intent binding, current permission and independent utility"
+  ]
+}

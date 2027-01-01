@@ -1,0 +1,18 @@
+{
+  "schema": "a053.shared-writer-root-review-correction.v1",
+  "supersedes_claim": "Earlier V1 source review found no deterministic blocker",
+  "defect": "Two new Agentd tests imported pretty_assertions without a direct or dev dependency",
+  "fix": "Only two imports changed to std::assert_eq; existing production files and Cargo unchanged",
+  "fixed_full_patch": {
+    "bytes": 33646,
+    "sha256": "0ca26eee55c56319c4db8ad2cfc6d96328a5e4a6fa72daea7f0ca97019a4b610"
+  },
+  "actual_source_application": true,
+  "required_rust_tests_executed": 0,
+  "old_originals_retained": true,
+  "old_review_page_correction": {
+    "sequence": 1,
+    "preserved_blocks": 45,
+    "added_blocks": 1
+  }
+}

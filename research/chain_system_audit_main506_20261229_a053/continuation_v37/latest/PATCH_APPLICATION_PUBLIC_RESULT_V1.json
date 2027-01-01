@@ -1,0 +1,153 @@
+{
+  "schema": "a053.source-application.public-projection.v1",
+  "original_result": {
+    "bytes": 6104,
+    "sha256": "3f4a7d39b7d7b5b0d7a5696c1850ef48cd745411d22f1369e67778590d8f8b62"
+  },
+  "git": {
+    "path": "/usr/local/bin/git",
+    "bytes": 21104352,
+    "sha256": "97544cf49c1d8cd7e4963e396bea2b7a54c408992c7afbea6ecee013fe51a755"
+  },
+  "packages": [
+    {
+      "name": "shared_writer_v1r1",
+      "patch_pin": {
+        "bytes": 33646,
+        "sha256": "0ca26eee55c56319c4db8ad2cfc6d96328a5e4a6fa72daea7f0ca97019a4b610"
+      },
+      "commands": [
+        {
+          "operation": "git init in isolated directory",
+          "exit_code": 0,
+          "elapsed_seconds": 0.01438986399989517,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "operation": "git apply --check --whitespace=error-all",
+          "exit_code": 0,
+          "elapsed_seconds": 0.007914505000371719,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "operation": "git apply --whitespace=error-all",
+          "exit_code": 0,
+          "elapsed_seconds": 0.010119390999534517,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "after": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+          "bytes": 4306,
+          "sha256": "034924420575cfee44b1bfa9947154915d2dd47b2516a7a4776a8be703e162d3",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+          "bytes": 7380,
+          "sha256": "29a01c860ea612416cbfd12fe97e664f881e00c2bab1f1e22dae471447937d29",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "bytes": 28501,
+          "sha256": "392e7b378064bd43d25ab503315c2bc66f816403d8da66213a24e5f1ceb4cd06",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+          "bytes": 14182,
+          "sha256": "7619df1b27dc230503a5559216ba9ce8ea0c92121391c3955580a0507f93f5c9",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap_tests.rs",
+          "bytes": 8822,
+          "sha256": "c64fdd6e20c6c49f84ec61b198a7b94cc60e4c0f65c5f829e063e77db67464c6",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_learning_tests.rs",
+          "bytes": 18314,
+          "sha256": "6429fa35208b249d336d2ce3d3d400e9623a8691c27d759da138d02e3646430d",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "name": "historical_retrieval_v1r1",
+      "patch_pin": {
+        "bytes": 16578,
+        "sha256": "13fb7f46078e09775efa9efd88c80ba64f76d15a97a2c2a5415bb53d35b5ec35"
+      },
+      "commands": [
+        {
+          "operation": "git init in isolated directory",
+          "exit_code": 0,
+          "elapsed_seconds": 0.010886820000450825,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "operation": "git apply --check --whitespace=error-all",
+          "exit_code": 0,
+          "elapsed_seconds": 0.00765004700042482,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "operation": "git apply --whitespace=error-all",
+          "exit_code": 0,
+          "elapsed_seconds": 0.006768781000573654,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "after": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+          "bytes": 15849,
+          "sha256": "b16570a3242c01eb4fd4bff860e9c73f2a3b14edf366c8d030df04d1209080e5",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "bytes": 48484,
+          "sha256": "e7600805774cb92e1f43caeeada8e3bc33f1e5e5d2932ee15da49eef04f5ed86",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+          "bytes": 8419,
+          "sha256": "0f015b527506952bd999ad1f875f12636fb2a382e3262b3812b6181c45fa39bb",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+          "bytes": 18685,
+          "sha256": "f8ae3104d82cddf01c79fa346a101d49e0c0193b5aa4461b2bedc983f3d97ba8",
+          "exact": true
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/historical_retrieval_assignment_tests.rs",
+          "bytes": 10875,
+          "sha256": "03d13650c81f7828442ead4553bcd308f3021a581ad238c9e087e45cf3a1884f",
+          "exact": true
+        }
+      ]
+    }
+  ],
+  "rust_compile": 0,
+  "rust_tests": 0,
+  "rustfmt": 0,
+  "owner": 0,
+  "provider": 0,
+  "git_remote_writes": 0,
+  "source_publication": 0,
+  "success": true,
+  "projection": "Tool original and full arguments retained in private Library source archive; no execution qualification transfer to other candidates"
+}
