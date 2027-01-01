@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.wsp.scorer3.fresh-watch-root-terminal-summary.v1",
+  "recorded_at_utc": "2027-01-01 07:16:47 UTC",
+  "capture_dispatch": {
+    "job_id": "1a2d00da6d1-17916-7b3",
+    "state": "failed",
+    "exit_code": 2,
+    "complete": true,
+    "durable": true,
+    "timed_out": false,
+    "automatic_retry": false,
+    "dispatch_count_in_this_namespace": 1,
+    "dispatcher": "root",
+    "reviewer_dispatches": 0,
+    "request_digest_independently_refetched": true,
+    "source_identity_independently_confirmed_in_start_and_final_stdout": true,
+    "request_digest": "48f28429eba43e6ed36a0d440bfe47843910dc95e7e14856a6a6fe027ba666fb",
+    "launch_request_matches_archived_request": true,
+    "launcher_requires_exact_review_and_runner_hashes": true,
+    "host": "pocket4",
+    "executable": "/usr/bin/python3",
+    "timeout_seconds": 1440,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 10
+  },
+  "independent_review": {
+    "path": "failed_capture/ACTUAL_FAILURE_INDEPENDENT_REVIEW.json",
+    "bytes": 8601,
+    "sha256": "483d5eebd158c8eceee022513c28fe3ab6f34224d89a624fec1341f6f23067ca"
+  },
+  "terminal_state": "CLOSED_FAILED",
+  "quality_cohort_available": false,
+  "actual_fresh_counts": {
+    "quotes": 0,
+    "labels": 0,
+    "model_evaluations": 0,
+    "training_steps": 0,
+    "orders": 0,
+    "production_adoptions": 0
+  },
+  "owned_cleanup": {
+    "execution_child_exit": 6,
+    "gateway_child_exit": 0,
+    "forced_kill": false,
+    "owned_children_reaped": true,
+    "own_active_sockets_after_stop": 0
+  },
+  "private_archive": {
+    "path": "/home/alex/HeptaRuntimeTasks/wsp-watch-failed-evidence-bd719729-20270101-v1/WATCH_FAILED_COMPLETE.private.zip",
+    "bytes": 67415,
+    "sha256": "70a8c57f8edd2ae86b1f2d8f552d625c13bce70f5bd050cc308f46fad9d12c0b",
+    "members": 23
+  },
+  "post_failure_snapshot": {
+    "review": "post_failure_service/POST_FAILURE_LISTENER_SERVICE_INDEPENDENT_REVIEW.json",
+    "tcp_listen_4002": false,
+    "ibgateway_user_state": {
+      "observation_complete": true,
+      "exit_code": 0,
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "MainPID": 0,
+      "UnitFileState": "static",
+      "Description": "Interactive Brokers Gateway PAPER (manual only)"
+    },
+    "temporal_scope": "Later returned snapshot; neither a full-capture trace nor a cause-of-stop determination."
+  },
+  "old85_reused_as_fresh": false,
+  "post_capture_checkpoint_hash_performed": false,
+  "next_evaluation_requires": "A new successful native WATCH quote collector, frozen source/input custody and eligible evaluation rows under the original frozen sampling/label rules."
+}

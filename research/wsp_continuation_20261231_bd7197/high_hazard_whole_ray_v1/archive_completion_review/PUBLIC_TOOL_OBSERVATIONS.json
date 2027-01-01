@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.whole-ray.archive-audit-public-tool-observation.v1",
+  "representation": "PUBLIC_PROJECTION_NOT_RAW_TOOL_BYTES",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-archive-bd719729-20261231-v2",
+    "idempotency_key": "bd7197-whole-ray-archive-integrity-audit-v1-once",
+    "timeout_seconds": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "SOURCE_IN_AUDIT_SOURCE.py"
+    ],
+    "source_sha256": "679aa5fd4c0d63282d2f412c4ab2dcf32b46e5dad1a22a4c95520e82c4fb5bea"
+  },
+  "launch": {
+    "job_id": "1a2d00e96ab-17916-7c7",
+    "request_digest": "760d5b8fa84cdbde87c4fee1f2843a642d4af083fd8734f4d9e3ded89b578176",
+    "launch_state": "launched",
+    "backend": "systemd",
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798786948106,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2d00e96ab-17916-7c7",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 227,
+        "stored": 227
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout_text": "{\"status\": \"PASS\", \"result\": {\"path\": \"RESULT.json\", \"bytes\": 21896, \"sha256\": \"2d4ad66cbd39a050ebc89a77e6fcb73684a8aec04cb2900aad4d2740cdc4ac8d\"}, \"elapsed_including_fsync_seconds\": 0.08684658900165232, \"scientific_calls\": 0}\n",
+  "stderr_text": ""
+}

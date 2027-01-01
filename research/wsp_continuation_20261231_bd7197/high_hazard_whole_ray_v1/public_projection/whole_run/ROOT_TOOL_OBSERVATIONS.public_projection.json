@@ -1,0 +1,67 @@
+{
+  "_public_projection": {
+    "not_original_bytes": true,
+    "omissions": [
+      "capability credential values where present",
+      "unreviewed retrievable Git object locators in JSON provenance where present"
+    ],
+    "original_bytes": 5639,
+    "original_sha256": "033490166d5a4c0078d323400ef8b15fd949ec984313b3116d2df2eb1642c6c1",
+    "scientific_source_or_row_reexecution": false
+  },
+  "dispatch": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/certify_whole_interval_once.py\",\n      \"--freeze\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/SOURCE_FREEZE.json\",\n      \"--freeze-sha256\",\n      \"25e019da2e78c4bdc94c974b81429cefd3cc381f145224bbaf4d79e9d2e2a73d\",\n      \"--admission\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/ROOT_ADMISSION.json\",\n      \"--admission-sha256\",\n      \"bd9a8114ff56faf5a16797b30e66b1d4f407fc87f63da444b944c901652732c2\"\n    ],\n    \"created_unix_ms\": 1798785760572,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2cffc7d3c-17916-683\",\n    \"idempotency_key\": \"wsp-bd719729-ray-whole-interval-saved-analysis-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cffc7d3c-17916-683\",\n    \"request_digest\": \"2296ec3a0f208b572a6cf247372467d8e227f27025707b911cb34e3a6521b95f\",\n    \"request_fingerprint\": 2492439177902197591,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2cffc7d3c-17916-683\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2cffc7d3c-17916-683\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "read": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2cffc7d3c-17916-683\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22657865637574696f6e5f6964223a202262643731393732392d7261792d77686f6c652d696e74657276616c2d73617665642d63657274696669636174652d76312d6f6e6365222c2022657869745f636f6465223a20302c2022656c61707365645f696e636c7564696e675f66696e616c5f6673796e635f7365636f6e6473223a20302e33313332363537373039393735333139342c2022726573756c74223a207b2270617468223a2022524553554c542e6a736f6e222c20226279746573223a20343536362c2022736861323536223a202264663864333435643966353937636630313731353437333037613236356466393834363635623134376336386131396664376532333566303162626162336136227d2c2022736369656e74696669635f686561645f6f725f6d6f64656c5f63616c6c73223a20302c202270726f64756374696f6e5f61646f7074696f6e73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 344,\n    \"offset\": 0,\n    \"size\": 344,\n    \"text\": \"{\\\"execution_id\\\": \\\"bd719729-ray-whole-interval-saved-certificate-v1-once\\\", \\\"exit_code\\\": 0, \\\"elapsed_including_final_fsync_seconds\\\": 0.31326577099753194, \\\"result\\\": {\\\"path\\\": \\\"RESULT.json\\\", \\\"bytes\\\": 4566, \\\"sha256\\\": \\\"df8d345d9f597cf0171547307a265df984665b147c68a19fd7e235f01bbab3a6\\\"}, \\\"scientific_head_or_model_calls\\\": 0, \\\"production_adoptions\\\": 0}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "request": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/certify_whole_interval_once.py",
+      "--freeze",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/SOURCE_FREEZE.json",
+      "--freeze-sha256",
+      "25e019da2e78c4bdc94c974b81429cefd3cc381f145224bbaf4d79e9d2e2a73d",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/ROOT_ADMISSION.json",
+      "--admission-sha256",
+      "bd9a8114ff56faf5a16797b30e66b1d4f407fc87f63da444b944c901652732c2"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1",
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "wsp-bd719729-ray-whole-interval-saved-analysis-v1",
+    "memory_max_bytes": 402653184,
+    "nice": 10,
+    "timeout_seconds": 25
+  },
+  "schema": "hepta.root-original-tool-objects.v1",
+  "semantics": "JSON serialization of original returned tool objects, not raw network bytes",
+  "status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1798785762047,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2cffc7d3c-17916-683\",\n  \"launch_nonce\": \"REDACTED_CAPABILITY_VALUE\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 344,\n      \"stored\": 344\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

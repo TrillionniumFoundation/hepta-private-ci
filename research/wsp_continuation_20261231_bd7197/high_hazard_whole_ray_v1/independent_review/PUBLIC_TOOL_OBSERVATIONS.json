@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.whole-ray.actual-independent-observations.public.v1",
+  "record_kind": "EXPLICIT_PUBLIC_PROJECTION_NOT_WIRE_BYTES",
+  "original_root_capture": {
+    "bytes": 5639,
+    "sha256": "033490166d5a4c0078d323400ef8b15fd949ec984313b3116d2df2eb1642c6c1",
+    "private_original_retained": true
+  },
+  "original_execution": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/certify_whole_interval_once.py",
+        "--freeze",
+        "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/SOURCE_FREEZE.json",
+        "--freeze-sha256",
+        "25e019da2e78c4bdc94c974b81429cefd3cc381f145224bbaf4d79e9d2e2a73d",
+        "--admission",
+        "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1/ROOT_ADMISSION.json",
+        "--admission-sha256",
+        "bd9a8114ff56faf5a16797b30e66b1d4f407fc87f63da444b944c901652732c2"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1",
+      "idempotency_key": "wsp-bd719729-ray-whole-interval-saved-analysis-v1",
+      "timeout_seconds": 25,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 402653184,
+      "nice": 10
+    },
+    "launch": {
+      "job_id": "1a2cffc7d3c-17916-683",
+      "request_digest": "2296ec3a0f208b572a6cf247372467d8e227f27025707b911cb34e3a6521b95f",
+      "reused": false,
+      "launch_state": "launched"
+    },
+    "status": {
+      "at_unix_ms": 1798785762047,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2cffc7d3c-17916-683",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 344,
+          "stored": 344
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"execution_id\": \"bd719729-ray-whole-interval-saved-certificate-v1-once\", \"exit_code\": 0, \"elapsed_including_final_fsync_seconds\": 0.31326577099753194, \"result\": {\"path\": \"RESULT.json\", \"bytes\": 4566, \"sha256\": \"df8d345d9f597cf0171547307a265df984665b147c68a19fd7e235f01bbab3a6\"}, \"scientific_head_or_model_calls\": 0, \"production_adoptions\": 0}\n",
+    "stderr": ""
+  },
+  "independent_result_observation": {
+    "status": {
+      "at_unix_ms": 1798785762047,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2cffc7d3c-17916-683",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 344,
+          "stored": 344
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"execution_id\": \"bd719729-ray-whole-interval-saved-certificate-v1-once\", \"exit_code\": 0, \"elapsed_including_final_fsync_seconds\": 0.31326577099753194, \"result\": {\"path\": \"RESULT.json\", \"bytes\": 4566, \"sha256\": \"df8d345d9f597cf0171547307a265df984665b147c68a19fd7e235f01bbab3a6\"}, \"scientific_head_or_model_calls\": 0, \"production_adoptions\": 0}\n",
+    "stderr": ""
+  },
+  "saved_certificate_audit": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "import time\nstarted=time.monotonic()\nimport os,signal,resource\nos.umask(0o077)\nsignal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.setitimer(signal.ITIMER_REAL,10)\nresource.setrlimit(resource.RLIMIT_CPU,(5,6));resource.setrlimit(resource.RLIMIT_AS,(134217728,134217728));resource.setrlimit(resource.RLIMIT_CORE,(0,0))\nimport hashlib,json,sys\nfrom pathlib import Path\nfrom fractions import Fraction as F\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1\")\nout=Path(\"/home/qian-qi/HeptaRuntimeTasks/wsp-whole-ray-saved-certificate-audit-bd7197-v1\")\nout.mkdir(mode=0o700,exist_ok=False)\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef write(n,b):\n with (out/n).open(\"xb\") as f:f.write(b);f.flush();os.fsync(f.fileno())\n return {\"path\":n,\"bytes\":len(b),\"sha256\":sha(b)}\nsource=write(\"AUDIT_SOURCE.py\",sys.orig_argv[-1].encode())\ndef read(n,size,digest):\n p=root/n;a=p.stat();b=p.read_bytes();z=p.stat()\n assert (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns)\n assert len(b)==size and sha(b)==digest\n return b\nresult_raw=read(\"actual_once/RESULT.json\",4566,\"df8d345d9f597cf0171547307a265df984665b147c68a19fd7e235f01bbab3a6\")\ncert=read(\"actual_once/ROW_CERTIFICATES.jsonl\",6035327,\"c0db3a0d44c53486816a385469a715e498e8784628ae427273a96beb31cff02a\")\nmanifest_raw=read(\"actual_once/ARTIFACT_MANIFEST.json\",392,\"0d7829b253d11c7cfe83d6365147eb7893c90b9532d8c4d550c2f31794a94910\")\nresult=json.loads(result_raw);manifest=json.loads(manifest_raw)\nassert result[\"certificate_all_rows_pass\"] is True and result[\"status\"]==\"completed_saved_only_analysis\"\nassert manifest[\"files\"]==[{\"bytes\":len(result_raw),\"path\":\"RESULT.json\",\"sha256\":sha(result_raw)},{\"bytes\":len(cert),\"path\":\"ROW_CERTIFICATES.jsonl\",\"sha256\":sha(cert)}]\nreps=(\"hcsn\",\"ewma\");families=(\"static_iid\",\"markov_iid\",\"forced_iid\",\"static_long_shift\",\"markov_high_hazard\",\"double_switch\")\nparams={\"hcsn\":(\"16629555/1073741824\",\"8599727/536870912\",358781),\"ewma\":(\"11354317/536870912\",\"5706309/268435456\",58302)}\nseen=set();minimum={r:None for r in reps};location={};parsed=0;margins=0\nfor line in cert.splitlines():\n assert len(line)<16384\n r=json.loads(line);rep=r[\"representation\"];i=r[\"index\"]\n assert rep in reps and type(i) is int and 0<=i<1536 and (rep,i) not in seen\n seen.add((rep,i));g=i//256;pair=(i%256)//2;rid=2*(2026123100+100000*g+pair)+i%2\n assert r[\"row_id\"]==rid and r[\"scenario\"]==families[g]\n assert (r[\"a0_exact\"],r[\"amax_exact\"])==params[rep][:2]\n c=[]\n for name in (\"combined_margin_a0_exact\",\"combined_margin_amax_exact\"):\n  s=r[name];assert isinstance(s,str) and len(s)<=4096\n  q=F(s);assert str(q)==s and q>0;c.append(q);margins+=1\n assert r[\"saved_max_strict_sign\"] in (-1,1) and r[\"all_canonical_halfwords_proved\"] is True\n assert r[\"unproved_means_counterexample\"] is False and r[\"score_value_constancy_claimed\"] is False\n assert r[\"minimum_over_entire_interval_endpoint\"]==(\"a0\" if c[0]<=c[1] else \"amax\")\n for ep,v in zip((\"a0\",\"amax\"),c):\n  if minimum[rep] is None or v<minimum[rep]:minimum[rep]=v;location[rep]=(rid,ep)\n parsed+=1\nassert seen=={(r,i) for r in reps for i in range(1536)} and parsed==3072 and margins==6144\nsummary={}\nfor rep in reps:\n s=result[\"summaries\"][rep]\n assert s[\"minimum_combined_margin_exact\"]==str(minimum[rep])\n assert (s[\"minimum_combined_margin_row\"],s[\"minimum_combined_margin_endpoint\"])==location[rep]\n assert s[\"rows\"]==s[\"proved_rows\"]==1536 and s[\"unproved_rows\"]==0 and s[\"unproved_row_ids\"]==[]\n assert s[\"all_1536_binary_decisions_invariant\"] and s[\"admissible_canonical_halfwords\"]==params[rep][2]\n summary[rep]={\"proved_rows\":1536,\"minimum_exact\":str(minimum[rep]),\"minimum_row\":location[rep][0],\"minimum_endpoint\":location[rep][1],\"canonical_halfwords\":params[rep][2]}\nreport={\"schema\":\"hepta.whole-ray.saved-certificate-audit.v1\",\"review_pass\":True,\"original_result_sha256\":sha(result_raw),\"row_certificates_sha256\":sha(cert),\"rows_validated\":parsed,\"positive_exact_margins_validated\":margins,\"summaries\":summary,\"source\":source,\"scope\":\"Read and check completed certificate identities, positive rational margins and saved aggregate minima. Does not regenerate S/B/T or margins from EPS or HEAD.\",\"new_q_or_affine_margins_computed\":0,\"score_native_model_reference_calls\":0,\"elapsed_before_fsync\":time.monotonic()-started}\nidentity=write(\"RESULT.json\",(json.dumps(report,sort_keys=True,indent=2)+\"\\n\").encode())\nassert time.monotonic()-started<10\nsignal.setitimer(signal.ITIMER_REAL,0)\nprint(json.dumps({\"status\":\"PASS\",\"result\":identity,\"elapsed_including_fsync\":time.monotonic()-started,\"producer_calls\":0}),flush=True)\n"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-ray-whole-interval-bd719729-20261231-v1",
+      "idempotency_key": "bd7197-whole-ray-saved-certificate-audit-v1-once",
+      "timeout_seconds": 15,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 268435456,
+      "nice": 15
+    },
+    "launch": {
+      "job_id": "1a2cfff3b28-17916-6a4",
+      "request_digest": "0a6200311ad88fe437f94c1d47dc787998c5f5217db4c8d1114f374ae7560ce2",
+      "reused": false
+    },
+    "status": {
+      "at_unix_ms": 1798785945751,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2cfff3b28-17916-6a4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 216,
+          "stored": 216
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"status\": \"PASS\", \"result\": {\"path\": \"RESULT.json\", \"bytes\": 2525, \"sha256\": \"0ff23c63bcf026c681193c88ef69ffc8efff60ef0658172cef7b9154477c801d\"}, \"elapsed_including_fsync\": 0.09556433000034303, \"producer_calls\": 0}\n",
+    "stderr": ""
+  },
+  "capability_values_removed": true
+}

@@ -1,9 +1,51 @@
 # Hepta Weight-Space Programming：实际权重、实验与原生实现进展
 
-日期：2026-12-31；时区 America/New_York。本文给出当前接受状态。原始失败、成功观察、原文件可用性和新执行资格分别记账。**生产采用为0，全部blocker尚未闭合。**
+创建：2026-12-31；更新：2027-01-01；时区 America/New_York。本文给出当前接受状态。原始失败、成功观察、原文件可用性和新执行资格分别记账。**生产采用为0，全部blocker尚未闭合。**
 
 
-## 最新实际增量：scorer3 对照与最大合法端点
+## 2027-01-01 增量：整条权重方向、连续 Belief 与真实新采集
+
+### 整条合法权重方向已经证明无法改变既有分类
+
+[整条区间证明及实际原件](high_hazard_whole_ray_v1/README_ZH.md)已完成。ROG唯一job `1a2cffc7d3c-17916-683` exit0、complete/durable、无超时，含最终fsync为0.313266秒。它只读冻结的保存分数、误差包络与后验尾项，用精确有理数推导；新增模型、head、点积、参考后验、原guard、HIA、优化器、标签与随机样本调用均为0。
+
+原1,536条历史由两个表示共享，形成3,072项逐行证明，不能算作3,072条独立数据。全部6,144个端点余量严格为正，两字段各1,536行均通过。HCSN合法F32 halfword数量为 **358,781**，EWMA为 **58,302**；这是两个独立字段区间，不能合成同一坐标上的417,083点网格。
+
+在原固定特征、四字方向及原IEEE条件下，精确读出S(a)、舍入上界B(a)、后验误差包络T(a)均随系数a仿射变化。原符号sigma的余量C(a)=sigma*S(a)-B(a)-T(a)在两端均正，故整个闭区间均正。最小余量约为HCSN **0.0001575335935682125**、EWMA **0.0005368926009555826**。这也仅覆盖原12假设后验的声明包络，不等于真实过程Bayes保证。
+
+因此继续沿这条方向枚举合法F32值，不会改变该已暴露面板的二元决策。原质量仍 **10/12**，high-hazard两字段180/256，parent分别186/188，last为202。可以结束这条方向的同一分类目标搜索。分数幅度、Brier、校准、其他权重方向、状态表示、新历史及真实NDU仍须分别研究。
+
+[实际独审](high_hazard_whole_ray_v1/independent_review/ACTUAL_INDEPENDENT_REVIEW.json)核对逐行身份、唯一行号、正有理余量和汇总，没有重算原S/B/T。6,035,327 B逐行记录、源、原输入和执行观察已进入公开投影ZIP：3,479,455 B，SHA256 `78818b9c7539085996ebb4b19a993c86b29dcd8786ed2c65f21d4f6796d97154`。28份原件不变、6份运行文档明确投影；35成员私有原包保持原字。[完整归档独审](high_hazard_whole_ray_v1/archive_completion_review/ARCHIVE_COMPLETION_INDEPENDENT_REVIEW.json)核对成员、CRC与完整输入；它没有把固定解释器身份称作整个OS镜像。[两个最大端点的实际独审](high_hazard_endpoints_v1/independent_actual_review/README_ZH.md)也已补齐。
+
+### 连续 Belief 复用与六组预先固定的消融
+
+[主干b187复用审查](continuous_belief_reuse_v1/CONTINUOUS_PRIOR_REUSE_AUDIT_ZH.md)绑定18份原源。仓内已有当前符号/翻转数/匹配数的截断Beta推断，涵盖形状1..8；[uniform稿](continuous_belief_reuse_v1/source/UNIFORM_PRIOR_COUNT_DERIVATION_ZH.md)是其特例。原稿末尾建议小T验证属于写成时的状态；后来查明765短流资格已完成，本轮不重复执行。
+
+原资格为765案例、73,686比较、196,602精确隐路径，最大误差2.983724378680108e-16，仅覆盖前缀0..7、future oracle至8。HIA count源的parse/VM/native/owner资格仍为0。T64单count可用u64，总count需要65位，Beta加权质量需要更宽整数。
+
+[TV/NDU范围审查](continuous_belief_reuse_v1/UNIFORM_PRIOR_TV_NDU_SCOPE_REVIEW_ZH.md)要求量化先验为pushforward；实际先验不同还须计入其TV。rho重抽参数不属于同一固定参数混合律。收益迁移要求同一历史策略与参数无关的共同收益/成本核；相同权重经不同Belief encoder通常已是不同历史策略。
+
+六组源码正在冻结：continuous uniform、原rho0、原rho1/128、prior-only rho0、last observation、特权known-law oracle。主要比较仍是逐家族全程latent NLL的continuous减rho1/128。新prior-only组在数据前固定，将uniform先验按原实际格的最近邻分区推送到12假设，每格正负符号各半；只改原NPZ的正F32 `prior(12,2)`，原p/h、transition/emission/readout/regime_prior均保留。这是合成研究NPZ，不是Pocket适配器。
+
+原草案两家族×16独立镜像对×2流×64步保持；独立单位为32对。保留观察前forecast、观察后latent概率与hard-last错误的正无穷NLL，不截断为人为有限分数。完整joint为93,717,504 B。正常云路线先查：PUBLIC_ML工件上限32MiB，PRIVATE_CPU600文件上限4MiB，128MiB RESEARCH合同虽存在但当前正常router未提供该选项。没有修改资源合同或拆包绕限；正在准备完整ROG回退。本提交仍不将源码准备记作新质量结果。
+
+### Pocket对照已独审，真正的新采集失败并保留原件
+
+[Trader固定提交d43d214](https://github.com/TrillionniumFoundation/heptatrader/tree/d43d21403bd2c3bf8b459a73725c801fa1380ba6/docs/research/wsp_checkpoint_20261231_bd719)含349文件，补齐r5执行源/冻结清单/实际独审。原32训练、40保护上的Brier微小增益与9/32命中不变。1098报价/54失败的历史WATCH已经确认就是既有85行，[来源对账](pocket4/WATCH_85_LINEAGE_RECONCILIATION.json)保留其已暴露身份。
+
+新周期在数据前固定IDENTITY_CHILD、DIRECT、BP和evaluation-only用途，独审后唯一派发 `1a2d00da6d1-17916-7b3`。实际 **exit2 / CLOSED_FAILED**、complete/durable、无timeout；execution子进程exit6，原生API记录16次内部连接失败和一次502。WATCH未获准，common collector未启动；16次内部连接属于同一原始进程。
+
+新报价/标签/模型/训练/采用/下单均为0。本任务全部子进程已回收、无强制kill，收尾活动socket为0。22原件+清单形成23成员私有ZIP，67,415 B，SHA256 `70a8c57f8edd2ae86b1f2d8f552d625c13bce70f5bd050cc308f46fad9d12c0b`。[实际失败独审](pocket4/scorer3_fresh_watch_v1/failed_capture/ACTUAL_FAILURE_INDEPENDENT_REVIEW.json)完整保留失败。采集后没有重新哈希checkpoint，不声称新增原字核验。
+
+[后置服务/监听审查](pocket4/scorer3_fresh_watch_v1/post_failure_service/POST_FAILURE_LISTENER_SERVICE_INDEPENDENT_REVIEW.json)显示本机返回表没有TCP LISTEN4002；用户ibgateway loaded/inactive/dead、MainPID0、static，描述PAPER/manual only。该后置快照与API不可用一致，不证明全采集时段或停服原因。没有启动服务、改账户会话或用空日志生成评价集，新holdout仍被数据入口阻塞。
+
+### 原生接线
+
+既有v9页核容纳1,024个F32字，足够768字A；C=1的8字限制不是Runtime总能力。factor owner正在绑定原页核、SQLite/CAS/逆向，分别保留原parent有效权重预算、固定B/base和当前child A的回滚快照。当前child不能替代parent预算锚，否则连续小编辑可以累计越界。
+
+实现与审查仍在进行；首个实际单位将对两份已保存候选做stage/budget/native reverse，不重训、不取holdout、不采用生产。预算仍调用原PyTorch有效权重/范数函数，不将其称为HIA原生预算数学。并发/崩溃恢复、真实consumer、新样本收益及金融Call/Put/Continuation Q/NDU语义继续分别推进。
+
+## 此前实际增量：scorer3 对照与最大合法端点
 
 scorer3 的 Python 3.12 求和兼容修复已经实际合成验证并通过最终源审。ROG 唯一模型作业 `1a2cfe5c021-17916-583` 已成功退出，完整 durable 输出与进程清理均确认。它保留原 759 份输入、原父权重范数锚、固定 B 和另外五组 factor，只比较同一 768 维 A（形状 1×768），使用 32 条原训练行及 40 条 ACT 保护行。原内建 PRICE apply 与镜像在 2,376 行上逐位一致；旧 r4 因求和语义不符被阻断，未科学执行。
 
@@ -17,7 +59,7 @@ scorer3 的 Python 3.12 求和兼容修复已经实际合成验证并通过最�
 
 两臂各评价 4 个非 identity 候选；DIRECT 4 次解析 ridge/1 次SVD/0次backward，BP 64 次step/backward。共享设置 0.116101 秒，含导入的 worker 4.115065 秒，owner 含最终fsync 5.269589 秒。共同选择查询上限不等于相同总计算量；时间为单次 CPU 实验，不是通用加速比。六组参数逐字恢复、BP优化器恢复为空初态、866项绑定执行前后全相同。训练Brier有微小改善，离散命中和ACT成本都未改善；fresh holdout 为0，生产采用为0。[完整聚合、原结果SHA与逐项计数](pocket4/scorer3_actual_r5/ROOT_ACTUAL_SUMMARY.json)。
 
-HIA 最大合法权重端点作业 `1a2cfd89831-17916-4ec` 也已实际exit0，含最终fsync 0.599118秒。两组原保护检查708行、4次原生字段调用、3072次候选head及4次restore probe均完成；保存对照的3072逐行决策均不变，非仅12个汇总净变化为0。质量仍10/12，高hazard两组180/256；原parent为186/188，末次观察为202。该结果关闭“把同一方向推到最大预算即可修好”的端点猜测；整段可行区间结论仍需保存分数与误差界的单独证明。
+HIA 最大合法权重端点作业 `1a2cfd89831-17916-4ec` 也已实际exit0，含最终fsync 0.599118秒。两组原保护检查708行、4次原生字段调用、3072次候选head及4次restore probe均完成；保存对照的3072逐行决策均不变，非仅12个汇总净变化为0。质量仍10/12，高hazard两组180/256；原parent为186/188，末次观察为202。该结果关闭“把同一方向推到最大预算即可修好”的端点猜测；当时尚缺整段证明；本报告顶部的后续保存分数/误差界分析现已完成。
 
 Trader六文件CI修复已推 `b4ab76b9be85b879dee79ea042c1e5ad0bd81fec`，12项原选中回归测试全部通过；不冒称完整GitHub workflow绿色。行情链当前只读诊断为socket连接失败→execution catchup无效→gateway事件就绪超时，尚未更改服务或订单账本。下一步聚焦状态/Belief支持与消费者可表达性，而非继续无区分重训。
 
@@ -215,7 +257,7 @@ g_i=s_i(q_plus−q_minus)−Γ(q_plus+q_minus)，Γ=99/(2^53−99)；常数项�
 
 新Fraction参考helper已通过独立源审，并实际完成唯一一次34个合成边界用例（IEEE解码、次正规/极值、向内端点及实数非空但F32空集），外部exit0；保存输出独审通过，未重跑。原七份训练输入已从Library v8既有完整包核SHA找回。[参考、原件与独审](high_hazard_ray_interval_v1/reference_and_unit_v1/DELIVERY_MANIFEST.json)、[余量等价证明](high_hazard_ray_interval_v1/START_SLACK_EQUIVALENCE_ZH.md)。
 
-真实两组354条原约束的唯一分析现已完成：ROG原job 1a2cfada3ab-17916-365 exit0，含终态fsync为0.340385秒，子进程已回收。两个既有a0均通过；最大合法F32有效系数为HCSN 0.016018239781260、EWMA 0.021257657557725，分别可比原值增加3.4270%与0.51347%。上限由原保护行14和行1决定，而非总预算4。实际读取384训练行、构造708有理约束；新候选、模型/head、1536面板及native调用仍为0。下一步各取一个已固定端点，实际检查原guard、全部12质量门和逐字恢复。该区间不等于high-hazard质量通过，已暴露面板仍不能充当新终验。独立保存结果审查已通过61成员、708行方程与末端/紧邻F32边界核对；该审查没有重跑原特征乘积或模型。[完整实际分析与61成员原包](high_hazard_ray_rog_v2/ACTUAL_ANALYSIS_ZH.md)
+真实两组354条原约束的唯一分析现已完成：ROG原job 1a2cfada3ab-17916-365 exit0，含终态fsync为0.340385秒，子进程已回收。两个既有a0均通过；最大合法F32有效系数为HCSN 0.016018239781260、EWMA 0.021257657557725，分别可比原值增加3.4270%与0.51347%。上限由原保护行14和行1决定，而非总预算4。实际读取384训练行、构造708有理约束；新候选、模型/head、1536面板及native调用仍为0。该阶段之后已各取一个固定端点完成原guard、全部12质量门和逐字恢复，见顶部实际结果。该区间不等于high-hazard质量通过，已暴露面板仍不能充当新终验。独立保存结果审查已通过61成员、708行方程与末端/紧邻F32边界核对；该审查没有重跑原特征乘积或模型。[完整实际分析与61成员原包](high_hazard_ray_rog_v2/ACTUAL_ANALYSIS_ZH.md)
 
 ### 强基线与状态消融
 
