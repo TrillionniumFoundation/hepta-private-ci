@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.full-coordinate-grid.native-run-freeze.v1",
+  "status": "SOURCE_ONLY_TEMPLATE_NOT_ADMITTED",
+  "operation_key": "ndu-full54-grid32-282018-r399-ai395-v1",
+  "execution_root": "/tmp/ndu-full54-grid32-282018-r399-ai395-v1",
+  "interpreter": {
+    "path": null,
+    "pin": null
+  },
+  "files": {
+    "source/joint_moment_state.py": {
+      "bytes": 11423,
+      "sha256": "1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db"
+    },
+    "source/grid_confidence.py": {
+      "bytes": 8172,
+      "sha256": "a15c11a67fe77fbb640611f625fe6c1ca72f04ccb7b62319abdaedda1a93c411"
+    },
+    "source/full_grid_confidence.py": {
+      "bytes": 11852,
+      "sha256": "3569f95b10741c5c3d1c46beca31c39102aeffec55a6a6a0fb810224905271e5"
+    },
+    "source/full_grid_reference.py": {
+      "bytes": 12080,
+      "sha256": "3a48cfbf24ea526ff079a6b0e934e45bcc4f5003bddcc65e37dd9236e361a922"
+    },
+    "source/qualify_full_grid.py": {
+      "bytes": 21810,
+      "sha256": "1508e3570b25ea2e2aa1edaf62e0105a02ca1c1850daf016298c7c723fe00617"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 14425,
+      "sha256": "88d93730e55ba455eaf601b54bcecd69d0435888b2aa4cf7b58735ffa972d859"
+    },
+    "RUN_ONCE.py": {
+      "bytes": 9148,
+      "sha256": "2ac12c51f5945517c0d90d2caee56679738daf588392df8e6362b22a4c123777"
+    },
+    "FIXED32_SPEC.md": {
+      "bytes": 13082,
+      "sha256": "412c429b734255f5ccaf360e430f8f6a9f2a91b25a5d402387819372eed686c2"
+    },
+    "WORK_AND_OUTPUT_BUDGET.md": {
+      "bytes": 6846,
+      "sha256": "314d2ebf74f036d64118588fe74f13c5436da7834dfab18153ec89d3ff01d5ef"
+    },
+    "EXECUTION_CONTRACT_SOURCE_ONLY.md": {
+      "bytes": 4912,
+      "sha256": "15932c27f6c59c7a4628b1a28b9814b75710880e11a3468159d4468c4bd462aa"
+    }
+  },
+  "required_before_execution": [
+    "Root acceptance of complete fixed32 source and owner delta",
+    "Explicit materialization into a fresh exclusive execution_root",
+    "Fresh exact native interpreter path and whole bytes/SHA; do not infer from the original133 source receipt",
+    "Complete source/interpreter/environment and normal execution contract admission",
+    "At least268435456 available bytes at the selected execution root",
+    "A separately sealed complete RUN_FREEZE.json and its argv SHA"
+  ]
+}
