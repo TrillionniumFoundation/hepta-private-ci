@@ -1,0 +1,331 @@
+{
+  "schema": "a053.master-v36.separate-actual-evidence.v1",
+  "npz_tcm": {
+    "all_source_bytes_unchanged": true,
+    "async_atomic_return_qualified": false,
+    "blob_references_verified": 261,
+    "bridge_admit_attempts": 21,
+    "bridge_admit_rejections": 1,
+    "bridge_admit_returns": 20,
+    "bridge_read_attempts": 86,
+    "bridge_read_rejections": 2,
+    "bridge_read_returns": 84,
+    "calls_roster_exact": true,
+    "child_elapsed_s": 3.305460097,
+    "child_exit": 0,
+    "child_maxrss_kib": 22180,
+    "collection_imported_candidate": false,
+    "collection_reexecuted_candidate": false,
+    "collector_revision": "V2 preserves nested original calls; V1 read-only adjacency failure retained",
+    "cpu_affinity": [
+      0
+    ],
+    "direct_reaped": true,
+    "explicit_attempts": 116,
+    "explicit_rejections": 45,
+    "explicit_returns": 71,
+    "fixture_records": 25,
+    "native_bridge_qualified": false,
+    "network_qualified": false,
+    "old_qualification_replays": 0,
+    "ordinary_owner_qualified": false,
+    "outer_elapsed_after_final_write_s": 4.210436641,
+    "outer_exit": 0,
+    "owned_group_absent": true,
+    "parent_maxrss_kib": 12032,
+    "per_case": [
+      {
+        "bridge_admit": 0,
+        "bridge_read": 0,
+        "explicit_calls": 6,
+        "fixtures": 3,
+        "rejections": 5,
+        "returns": 1,
+        "test": "test_01_identity"
+      },
+      {
+        "bridge_admit": 0,
+        "bridge_read": 0,
+        "explicit_calls": 6,
+        "fixtures": 7,
+        "rejections": 6,
+        "returns": 0,
+        "test": "test_02_tcm_wire"
+      },
+      {
+        "bridge_admit": 1,
+        "bridge_read": 1,
+        "explicit_calls": 6,
+        "fixtures": 1,
+        "rejections": 0,
+        "returns": 6,
+        "test": "test_03_one_block"
+      },
+      {
+        "bridge_admit": 1,
+        "bridge_read": 2,
+        "explicit_calls": 5,
+        "fixtures": 1,
+        "rejections": 0,
+        "returns": 5,
+        "test": "test_04_crossing_short_tail"
+      },
+      {
+        "bridge_admit": 1,
+        "bridge_read": 65,
+        "explicit_calls": 5,
+        "fixtures": 1,
+        "rejections": 0,
+        "returns": 5,
+        "test": "test_05_many_blocks"
+      },
+      {
+        "bridge_admit": 0,
+        "bridge_read": 0,
+        "explicit_calls": 6,
+        "fixtures": 1,
+        "rejections": 4,
+        "returns": 2,
+        "test": "test_06_envelope_holes"
+      },
+      {
+        "bridge_admit": 0,
+        "bridge_read": 0,
+        "explicit_calls": 12,
+        "fixtures": 1,
+        "rejections": 11,
+        "returns": 1,
+        "test": "test_07_ranges"
+      },
+      {
+        "bridge_admit": 0,
+        "bridge_read": 0,
+        "explicit_calls": 4,
+        "fixtures": 2,
+        "rejections": 1,
+        "returns": 3,
+        "test": "test_08_duplicate_identity"
+      },
+      {
+        "bridge_admit": 7,
+        "bridge_read": 7,
+        "explicit_calls": 29,
+        "fixtures": 2,
+        "rejections": 12,
+        "returns": 17,
+        "test": "test_09_body_failures"
+      },
+      {
+        "bridge_admit": 4,
+        "bridge_read": 4,
+        "explicit_calls": 12,
+        "fixtures": 2,
+        "rejections": 4,
+        "returns": 8,
+        "test": "test_10_original_budget"
+      },
+      {
+        "bridge_admit": 1,
+        "bridge_read": 1,
+        "explicit_calls": 6,
+        "fixtures": 1,
+        "rejections": 2,
+        "returns": 4,
+        "test": "test_11_reentry_and_close"
+      },
+      {
+        "bridge_admit": 2,
+        "bridge_read": 2,
+        "explicit_calls": 7,
+        "fixtures": 1,
+        "rejections": 0,
+        "returns": 7,
+        "test": "test_12_reader_slice"
+      },
+      {
+        "bridge_admit": 3,
+        "bridge_read": 3,
+        "explicit_calls": 6,
+        "fixtures": 1,
+        "rejections": 0,
+        "returns": 6,
+        "test": "test_13_full_materialize"
+      },
+      {
+        "bridge_admit": 1,
+        "bridge_read": 1,
+        "explicit_calls": 6,
+        "fixtures": 1,
+        "rejections": 0,
+        "returns": 6,
+        "test": "test_14_cross_dtype_occurrence"
+      }
+    ],
+    "plan_sha256": "1c9dca6c3303446c8c6659814f983766e66cea062dbe7935e14938a93960d411",
+    "post_inventory_pins": 53,
+    "raw_blobs": 42,
+    "raw_bytes": 2562709,
+    "raw_files": 54,
+    "repeat_runs": 0,
+    "runtime": {
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "free_bytes": 284049408,
+      "output_exists": false,
+      "parent_instructions": {},
+      "preparation_exists": false,
+      "runtime_bytes": 13363368,
+      "runtime_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+      "schema": "a053.npz-tcm.fresh-prelaunch-runtime.v1",
+      "sys_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "version_info": [
+        3,
+        12,
+        16,
+        "final",
+        0
+      ]
+    },
+    "schema": "a053.npz-tcm.root-actual-readback.v1",
+    "scientific_runs": 1,
+    "signals_sent": [],
+    "source_bytes": 240899,
+    "source_files": 23,
+    "source_pins_exact": true,
+    "status": "MECHANICAL_PROFILE_PASSED",
+    "test_events": 42,
+    "tests": 14,
+    "throughput_gain_claimed": false
+  },
+  "npz_archive": {
+    "archive": {
+      "bytes": 164828,
+      "path": "/workspace/scratch/a05362eb1284/Hepta_NPZ_TCM_14_Mechanical_Actual_V58_20261229.private.zip",
+      "sha256": "14010dab83cbf65337b6e73e6812d3c60062d45fe1011f70d09b5ceb5e916b88"
+    },
+    "full_member_readback_exact": true,
+    "members": 86,
+    "report": {
+      "bytes": 4665,
+      "path": "/workspace/scratch/a05362eb1284/Hepta_NPZ_TCM_14_Mechanical_Actual_V58_20261229_ZH.md",
+      "sha256": "9ba7e99334d9555f2abb85a87df7e02e57fd40080921bedc47112435e7a343bc"
+    },
+    "schema": "a053.npz-tcm.archive-receipt.v1",
+    "uncompressed_bytes": 2877076
+  },
+  "npz_library": [
+    {
+      "file_name": "Hepta_NPZ_TCM_14_Mechanical_Actual_V58_20261229.private.zip",
+      "library_file_id": "libfile_fde3_f-265332b3d9dc81918dce584ccdec8432_8da960a3c0b48191a74898256d846263",
+      "version": 0,
+      "bytes": 164828
+    },
+    {
+      "file_name": "Hepta_NPZ_TCM_14_Mechanical_Actual_V58_20261229_ZH.md",
+      "library_file_id": "libfile_fde3_f-dcc427f84ef0819195fcc89681d4a03f_8da960a3c0b48191a74898256d846263",
+      "version": 0,
+      "bytes": 4665
+    }
+  ],
+  "ingest_failed": {
+    "schema": "a053.clock-window.failed-original-readonly-collection.v1",
+    "scientific_status": "FAILED_INCOMPLETE_ALARM_NO_RETRY",
+    "new_scientific_dispatches": 1,
+    "collection_scientific_dispatches": 0,
+    "candidate_imports_during_collection": 0,
+    "parent_exit": 1,
+    "child_exit": -14,
+    "child_reaped": true,
+    "owned_process_group_absent": true,
+    "terminal_summary": {
+      "child_exit": -14,
+      "elapsed_after_final_write_s": 16.237236492,
+      "output_bytes": 14067105,
+      "passed": false
+    },
+    "planned_explicit_api_calls": 380,
+    "saved_completed_api_records": 210,
+    "exact_total_attempts": null,
+    "attempt_count_limit": "Records are written after invocation; interruption can occur after an unrecorded invocation. The saved prefix is not proof of exact total attempts.",
+    "recorded_operations": {
+      "Gene.dumps": 34,
+      "Memory.dumps": 84,
+      "Memory.ingest": 18,
+      "Memory.resize": 16,
+      "Memory.read": 32,
+      "restore": 16,
+      "Memory.interpolate": 10
+    },
+    "recorded_phases": {
+      "functional": 202,
+      "negative": 8
+    },
+    "recorded_variants": {
+      "baseline": 105,
+      "candidate": 105
+    },
+    "recorded_returns": 202,
+    "recorded_expected_rejections": 8,
+    "observations": 18,
+    "saved_check_groups": 17,
+    "saved_checks": 270,
+    "saved_checks_passed": 270,
+    "saved_functional_pairs": 8,
+    "saved_functional_pairs_equal": 8,
+    "planned_timing_pairs": 9,
+    "saved_timed_api_records": 0,
+    "timing_qualification": false,
+    "speedup_claim": null,
+    "original_files": 65,
+    "original_bytes": 14067105,
+    "source_files_rechecked": 27,
+    "source_bytes": 237715,
+    "source_identity_all_exact": true,
+    "post_final_prior_pins_rechecked": 64,
+    "referenced_blob_records_rechecked": 284,
+    "native_calls": 0,
+    "owner_calls": 0,
+    "provider_calls": 0,
+    "network_or_remote_allocations": 0,
+    "training_runs": 0,
+    "original_roots_modified_by_collection": false
+  },
+  "ingest_archive": {
+    "archive": "/workspace/scratch/a05362eb1284/Hepta_Clock_Window_Ingest_Failed_Actual_V58_20261229.private.zip",
+    "bytes": 2921016,
+    "sha256": "ee723e83b5293955663edab4828ce67ee790d101600c578d4812e8afa8bc6395",
+    "members": 99,
+    "uncompressed_bytes": 14439048,
+    "all_members_readback_exact": true,
+    "report": {
+      "path": "/workspace/scratch/a05362eb1284/Hepta_Clock_Window_Ingest_Failed_Actual_V58_20261229_ZH.md",
+      "bytes": 3472,
+      "sha256": "29d07480d3b599a0a5b2f3f32e3b8f436404a44d82133db71a770f14b3ccc614"
+    }
+  },
+  "ingest_library": [
+    {
+      "file_name": "Hepta_Clock_Window_Ingest_Failed_Actual_V58_20261229.private.zip",
+      "library_file_id": "libfile_fde3_f-df13c238d22c8191b6f7660d38808550_8da960a3c0b48191a74898256d846263",
+      "version": 0,
+      "bytes": 2921016
+    },
+    {
+      "file_name": "Hepta_Clock_Window_Ingest_Failed_Actual_V58_20261229_ZH.md",
+      "library_file_id": "libfile_fde3_f-5190a6faaac4819188e7a7c1a1f056b2_8da960a3c0b48191a74898256d846263",
+      "version": 0,
+      "bytes": 3472
+    }
+  ],
+  "scope": "Existing raw-cap11, model506-five, typed R0/R1, ingest failed and NPZ14 remain separate identities. No new ordinaryOwner/native/network qualification. A completed read-only collector is not another scientific execution."
+}
