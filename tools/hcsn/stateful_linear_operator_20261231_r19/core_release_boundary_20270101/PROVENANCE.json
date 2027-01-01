@@ -1,0 +1,53 @@
+{
+  "schema": "r19-shared-core-release-publication-v1",
+  "audit_pin": "7026d578211b64b042a3f3f02b930129f1b0693f",
+  "source_pin": "568c2bc90ec6acc2283d3c89fbeff34e8fc19c8f",
+  "archive": {
+    "file": "r19_core_release_audit_fix_v1.tar.gz",
+    "bytes": 457225,
+    "members": 68,
+    "sha256": "123910b55eccf350d39f7f00382408c598c8511de813fb65c2c6e55a21aef004",
+    "all_member_hashes_reopened_verified": true
+  },
+  "source_targets": [
+    {
+      "path": "tools/hcsn/stateful_linear_operator_20261231_r19/transient_reference.py",
+      "archived_candidate": "core_fix/candidate/transient_reference.py",
+      "expected_original_git_blob": "00a64525108bf9f6b4a7ec1769ecc40a1cb1b150",
+      "expected_original_sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+      "candidate_sha256": "4bdadaf7d96d28bd394470d679a4b672bd54994e881fd859e913ae1baa0513d8"
+    },
+    {
+      "path": "tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_REFERENCE_ZH.md",
+      "archived_candidate": "core_fix/candidate/TRANSIENT_REFERENCE_ZH.md",
+      "expected_original_git_blob": "6d96c6ebe3ac0708fe1d1e0fd4bd9834db697000",
+      "expected_original_sha256": "467ebec4af66521f5db59d8ad2e28fc0942e0673ffac3e7d85683a7018e09f94",
+      "candidate_sha256": "8e83d71f17ac7f1a4043f45606940a99a50dadf14467b7cafba9883abefc4a98"
+    },
+    {
+      "path": "tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/NUMERICAL_CONTRACT_ZH.md",
+      "archived_candidate": "core_fix/candidate/entropy_NUMERICAL_CONTRACT_ZH.md",
+      "expected_original_git_blob": "72c35cbe34f0b303ce5e9c273146a14f5163f7de",
+      "expected_original_sha256": "93267ffe68bb1d835d72443c60b108edc8952ed057b18802caffb6f1d8b7a8c2",
+      "candidate_sha256": "0aa800c07e213d1e806f722ee44b0854a200a9203f5c4cc8d1d940d216eb36bd"
+    }
+  ],
+  "candidate_freeze_sha256": "54bf3eb808a729b6af73e016cd588c68e491e1dcc5a0df17ec83748f2b51b9b5",
+  "protocol_sha256": "18698574eef6c407b29a588c2fdd4e43bbadf8ab731b51951eb04e87902434d3",
+  "result_sha256": "42690fb60a2950569f01cffaba4e7a200dacdb7def7b9e94c1dd2e31c6722a5d",
+  "original_reproduction_sha256": "98a6efdd7f23eca3fd3d2fe9cfe605f635d759ade64a70c809a4d77fd3c861b3",
+  "qualification": {
+    "candidate_processes": 1,
+    "new_cases": 21,
+    "constructor_compatibility": 34,
+    "entered": 99,
+    "returned": 85,
+    "expected_refusals": 14,
+    "checks": 341,
+    "passed": 341
+  },
+  "scientific_executions_during_packaging": 0,
+  "historical_fixed_quadrature_modified": false,
+  "maximum_scaled_error": 1.7205950639764095e-15,
+  "scope": "Exact initial phase classification, rejection of erased positive windows, and finite local qualification; existing positive-window time approximations retained"
+}
