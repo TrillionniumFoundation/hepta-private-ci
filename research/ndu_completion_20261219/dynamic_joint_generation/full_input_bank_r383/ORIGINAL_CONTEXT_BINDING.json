@@ -1,0 +1,437 @@
+{
+  "schema": "hepta.composite.context-current-binding.v1",
+  "source_arm_blob": "e065d83c1da596d19039ad7a2529898fa6ee0db3",
+  "source_arm_sha256": "68e5be40393cab2305154943f4fe50d9acd4a98092bca8ca31a6afb5de9245a4",
+  "archive": {
+    "bytes": 58112108,
+    "sha256": "3ef5fdfa8daeb0a7501d31e1e87f10572415abfde093120e019bffd5d89b6ca0",
+    "member": "results/private/CURRENT.context_ndu.pt"
+  },
+  "checkpoint": {
+    "bytes": 3597523,
+    "sha256": "3666b2c57055a86299e3e81bcf945e1f458b2f5588e81109cde4af8176851494"
+  },
+  "arm": "context_ndu",
+  "architecture": "context",
+  "accepted_steps": 6,
+  "generation": "e0cc4d085fb9c9cac5e376422a2b7d6514255addc8a5860f040997262e8c9b27",
+  "input_manifest": {
+    "bytes": 90792,
+    "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+  },
+  "tensor_identities": {
+    "image.context_head.linear.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "2c4f3e85a4212acbdb771b0524a125cf74d74d9c7ed58f387467f94c32acc4c4",
+      "shape": [
+        32
+      ]
+    },
+    "image.context_head.linear.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b911bc0cd43d1eed13a2923642e1f5737923af569806ffb4a371324b73b53e42",
+      "shape": [
+        32,
+        896
+      ]
+    },
+    "image.decoder.0.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "3eb27dfc00980a911e1adb01b8d4190180cfbb89d43d095c0362f02e2926000a",
+      "shape": [
+        64
+      ]
+    },
+    "image.decoder.0.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b2d682ad113072229bc761afcf04c93b1dd63fad937e1993b030993dbed6d128",
+      "shape": [
+        64,
+        128
+      ]
+    },
+    "image.decoder.2.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "f5db77f3de76a24120e9420f17097bb37640e9bcb295866d9f53c636c0ee0581",
+      "shape": [
+        784
+      ]
+    },
+    "image.decoder.2.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "1efc67e89aa83ac19f404e1d5a406fbf9b72ada819536153bb47be2cdb46e610",
+      "shape": [
+        784,
+        64
+      ]
+    },
+    "image.stem.blocks.0.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "e55cb53b9b7415b14a3bc1a30ac49f8e84f70ca130b7113a5fb54132eaa57bab",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "fc2e2165ac1bd417bced7896bfeb8fb58e66659c89573f8a0271f495e86a4431",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.0.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "a7b4268a419a0a0986cede48da22881c32c5626bb20d59d79b983f14b83d5d30",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "8c6b94bc879ff211962824d4945ee2d94129dca8681ad7f461ec04bbfebfe3fe",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.0.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "68347dcd874665347f69f2fdb32080556f1dad720f86e16cb609c512271d756a",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "f5d327e75b1abe2e76aab1a61f2184eca39f5f69f15c9baaefb0790ddf8f9bdc",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.0.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "8018458fd1f4a9222590a3e92f26643af73b9d470ca145b056209351e070cbbf",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "ab4a5d3da6f57bca2a52e19afd3a1d1035745fee9d4b64d0e45cd764944ab532",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "39670fec5226c4e09d492901a623fd395788bf475c408a91e51189e7c566da62",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "6d7024d5658bfb5fd9792f902e37016cd6ef017c044b00289c6ab7d6d2e210cc",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "4fcfc6cefd0a9d1e4f3c7f981e61c8a8eba1446f7babf957a71f79bf61bc5eca",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "4d12d60d95564b98ac4d5b0529f9425b7ae90815db652b1a3ae4c2a2da5301ed",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "efdafdf070d54114798119ddfb1d2e174fad058de89eab595c8a0b71869c21b7",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "9b1f5fa1490afce5988953c237ae0dc146de8551852f8c057ada9f86fbecd4cc",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "fd9e40d1ab417e9d420153c307546fea850d7ae30ecda8274d9e5d3ba88d8ca5",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b2c983348dc90c928a6d60a30b640ce51efbddb7e7b1d7d6b131aae0c7cb8de9",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.input_projection.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "60b4eb131e8f8bc15a16819be29b5e701dd043bf8b3360be9d732f63c603ece2",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.input_projection.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "0c32a5867fe50eee4a7f29e813ebf9385a210f53fdaa3633d701094515c4663a",
+      "shape": [
+        32,
+        28
+      ]
+    },
+    "speech.context_head.linear.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "3634bbf79a64d59c925a3ce9b53d3a6cb46c4cf9f24b08b6efa8ff18fb86cdc6",
+      "shape": [
+        32
+      ]
+    },
+    "speech.context_head.linear.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "2fa96112d02a3f50d82b225e9bcf6c242e69dace6fa00903750fb42e1345558d",
+      "shape": [
+        32,
+        2048
+      ]
+    },
+    "speech.decoder.0.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "2df32d41c504536f3d3c098e1133ad5e602883f0b960ed20c8377e6fb6487830",
+      "shape": [
+        64
+      ]
+    },
+    "speech.decoder.0.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "fd67202246db0faa859ed08ff496bd1db0b8eb6e4e96b4f802f10183aa89ccb6",
+      "shape": [
+        64,
+        128
+      ]
+    },
+    "speech.decoder.2.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "7e7e8f4a3b8d8c917db85f91cac1eb720147cacf6f49000dad021b2ccc1052d3",
+      "shape": [
+        4096
+      ]
+    },
+    "speech.decoder.2.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "e96292e674b63e3cda8f9420497ca72696907a67dd0056ef66203e9ecb32901d",
+      "shape": [
+        4096,
+        64
+      ]
+    },
+    "speech.stem.blocks.0.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "c68d201fe4390cbf6bac4a85981d9a1ec2b51111a39743821ff34886f9b0a54f",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "0a0a068d00337e9c50487df01aa3b41ea3893b45701cb5573e4088b154839123",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.0.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "63fe8b0b726c97ba9c69e6d3122db56f06a803b00d34f982c8cadbf3482ee874",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "c06cf9ad4a327d5940dc68794d8a22d89e873a1bf1eae18bfb6846b4f8ca447f",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.0.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "30b0c3797cffbd7d1de8ae316c3f66b0b690857324c1835eeb16c28ff2109116",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "1cbd1c1993108c4e59f5c9e2838499e41f00e199f213151d2d7352706966499a",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.0.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "ed99c8971a70bb85c6194d4e6588e013be50177d2382bc4422b07e74035ed686",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.0.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "601713697885cf3fa72ff505dd528c7f67d5d86df328cb25be5e199b297e9fba",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "e4545df830dab7f4af818bd9195b8070e62449859eeb85393a89869053f40a70",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "e2b2fd7b1685cc2ec14b4365b43a8e0e57ebaa468d56efe7ee44fcbe4ce8c984",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "c9def36d2cd7585ea18d13a3861ce871d3e5e708fbd3d0ecea43acfe0eda488f",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "d57f7a601cfb85440a8a71e764a35873b72c8fa2b1c7966d2de394cfebc740af",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "ba04479d7ced2bd2cd3b74dd74384921d7c50012061c6ddb41aa3c481698b100",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "a3860287ff7c8ddaf31552945a0c650e3b12189e9e074b37198a2f07efbbd216",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.blocks.1.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "102b8d7a79cdc68774e73a05558481f7fa0b64055e35f24821de463fa7a04b4b",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.blocks.1.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "4c258faa92e481560241abcabb70595877b393c66fc69e3960ae6591406f8c7c",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "speech.stem.input_projection.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "2111ef9a6377a80c7ff9d728b7374679df14d06033468daa03958cffee5f4f73",
+      "shape": [
+        32
+      ]
+    },
+    "speech.stem.input_projection.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "1f16ba3fd14cc21884943ebb6abc19a8577342bb080c293f0e1f492384724ca7",
+      "shape": [
+        32,
+        64
+      ]
+    }
+  },
+  "head_origin": "complete_context_checkpoint",
+  "implicit_head_initialization": false,
+  "pairing_stage": "NEW_constructed_ordinal_context_not_original_joint_data",
+  "live_private_presence_observed_this_stage": false,
+  "private_deserialization_this_stage": false
+}
