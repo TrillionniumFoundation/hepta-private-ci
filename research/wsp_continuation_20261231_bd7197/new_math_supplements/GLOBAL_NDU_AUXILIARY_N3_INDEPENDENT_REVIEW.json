@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.global-ndu-auxiliary-n3-independent-review.bd7197.v1",
+  "reviewer": "shadow_resume",
+  "status": "PASS_FOR_EXACT_CORRECTED_V2_SOURCES",
+  "sources_original": {
+    "auxiliary": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "unmounted_tree": "ff5ff13d4611e931194ab1d2868de53e9d9b4038",
+      "git_blob_sha1": "88b706a44906ba7f82f91e3d75586fffe45a9df0",
+      "bytes": 7327,
+      "sha256": "84585022629085bf3aae65efdb04ca7c041352fba825ff2419bb8f3071e1041c"
+    },
+    "n3": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "unmounted_tree": "ff5ff13d4611e931194ab1d2868de53e9d9b4038",
+      "git_blob_sha1": "25e8b52982908224825c07294c987b2697944f16",
+      "bytes": 3575,
+      "sha256": "d4ba1946a9d82eb0b6d45c0d91fa98e7b39ac3b705a740c458f64d84d9a44eec"
+    }
+  },
+  "auxiliary_checks": [
+    {
+      "name": "Exact two-scalar representation",
+      "pass": true,
+      "proof": "E(Y-b)^2=v+(m-b)^2. For C=1+[v+(m-b)^2]/Delta, a+C/a>=2sqrt(C). Beta>0 gives unique b=m and a=sqrt(1+v/Delta); beta=0 is flat. Hence max_theta Psi(pi;theta)=F(pi)."
+    },
+    {
+      "name": "Uniform compact rectangle",
+      "pass": true,
+      "proof": "Y in [-M,0] gives v<=(-m)(m+M)<=M^2/4. All policy maximizers lie in K=[1,sqrt(1+M^2/(4Delta))]x[-M,0]. This is an all-policy true return bound."
+    },
+    {
+      "name": "Supremum interchange",
+      "pass": true,
+      "proof": "Both suprema range over the same product Pi x K. No sup/inf interchange or convex minimax assumption is used. Pi must not vary with theta; theta stays fixed during each policy."
+    },
+    {
+      "name": "Inner planning semantics",
+      "pass": true,
+      "proof": "Fixed theta gives expected terminal psi_theta, with c_theta subtracted once. DP must use a sufficient state and the same admissible policy family; hidden-information access or relaxed constraints changes the problem."
+    },
+    {
+      "name": "Uniform Lipschitz constants",
+      "pass": true,
+      "proof": "E(Y-b)^2 is in [0,M^2] and Delta(a^2-1) in [0,M^2/4]. Thus |partial_a Psi|<=beta M^2/2 and |partial_b Psi|<=beta M. A supremum over the same Pi inherits these bounds without requiring H to be differentiable."
+    },
+    {
+      "name": "Grid and actual selection",
+      "pass": true,
+      "proof": "H is finite and continuous on compact K, so its maximum exists even if the policy supremum is unattained. Coordinate covering error is La delta_a+Lb delta_b; feasible inner suboptimality adds epsilon_DP; selecting actual candidate values with simultaneous absolute error adds 2epsilon_eval."
+    },
+    {
+      "name": "Model/state and compilation errors",
+      "pass": true,
+      "proof": "Uniform true/model Psi discrepancy eta_state contributes twice, for the oracle and returned policy. One-sided true Psi loss of the actual compiled feasible policy adds epsilon_compile once when evaluation/selection use that compiled policy. Total is La delta_a+Lb delta_b+epsilon_DP+2eta_state+epsilon_compile+2epsilon_eval."
+    },
+    {
+      "name": "Fixed-law U conversion",
+      "pass": true,
+      "proof": "A shared increasing h with h'>=m_h preserves fixed-law policy ordering and bounds U regret by F regret/m_h. It does not preserve cross-law minimax regret relative to distinct oracle baselines."
+    }
+  ],
+  "n3_checks": [
+    {
+      "name": "Oracle accuracies",
+      "pass": true,
+      "proof": "Static three-observation majority has accuracy 3p^2-2p^3=112/125. At hazard 1/4 and p=4/5, the predictive probability before the final observation lies in [1/4,3/4], so the last observation is uniquely MAP; its accuracy is 4/5."
+    },
+    {
+      "name": "Conflict coefficients independently derived",
+      "pass": true,
+      "proof": "Static excess risk on (++-) is (1/2)p(1-p)(2p-1)=6/125. In the flipping law, unnormalized hidden-state masses after ++ are (13/50,7/200), before the last emission (163/800,73/800), and after (++-) (163/4000,292/4000). Their difference is 129/4000; the mirror gives the same coefficient. These are symbolic calculations, not enumerated experimental histories."
+    },
+    {
+      "name": "Reduction to total mixture",
+      "pass": true,
+      "proof": "On six shared-action histories, the common Bayes action weakly improves both laws. Independent randomization at the two conflicts gives t=t1+t2 in [0,2], aS=112/125-(6/125)t and aH=4/5-(129/4000)(2-t). Any t is feasible by t1=t2=t/2. Balancing accuracy regret gives t01=86/107 and r01=516/13375."
+    },
+    {
+      "name": "F and conditional U curvature",
+      "pass": true,
+      "proof": "F'=1+(2a-1)/(20sqrt(s)); F''=1/(10sqrt(s))+(2a-1)^2/(40s^(3/2))>=1/(5sqrt(5))>4/45. For h'=1.02+.005tanh and h''=.005sech^2, U'' numerator F''h'^2-h''F'^2 is greater than 4/45-(1/200)(21/20)^2>0. Both accuracy functions are smooth, strictly increasing and strictly convex."
+    },
+    {
+      "name": "Three crossing order",
+      "pass": true,
+      "proof": "At t01 the two accuracy losses are equal, but strict convexity gives larger transformed regret at the higher S oracle, hence tF,tU<t01. At tF the F losses are equal. Strict concavity of h^-1 makes the U decrement smaller from the higher F(S-oracle) baseline; thus LS_U(tF)<LH_U(tF), giving tU>tF. Therefore 0<tF<tU<86/107<2."
+    },
+    {
+      "name": "Regret bounds and objective distinction",
+      "pass": true,
+      "proof": "Both reduced accuracies exceed 1/2, so each F regret is between its accuracy regret and 21/20 times it. Minimax F regret lies in [r01,(21/20)r01]; U lies in [(40/41)r01,(210/203)r01]. These are not exact F/U values, and the result concerns minimax regret, not maximin absolute utility."
+    }
+  ],
+  "findings": [
+    {
+      "id": "N3-G-CONTINUITY",
+      "severity": "minor mathematical quantifier gap",
+      "original_status": "requires qualification",
+      "statement": "Strictly increasing G alone does not guarantee a balancing intersection; continuity is required for the intermediate-value step.",
+      "counterexample": "Set G(x)=x+(1/10)1{x>=109/125}. Then LS-LH=(A+B)t-2B for t<=1/2 and gains 1/10 for t>1/2. At t=1/2 it is -39/1600; its right limit is 121/1600. No zero exists. Identity/F/U in the actual theorem are smooth, so the claimed three-way order remains correct.",
+      "repair": "Replace the general premise by continuous and strictly increasing G, explicitly noting identity/F/U satisfy it.",
+      "resolution": "The v2 N3 source adds exactly '连续且' to the general G premise; all other bytes are unchanged. Corrected source passes."
+    },
+    {
+      "id": "AUX-SUFFICIENT-STATISTIC",
+      "severity": "wording qualification",
+      "original_status": "clarification recommended",
+      "statement": "A full joint hidden-state/accumulated-reward belief is a general sufficient representation, not necessarily a necessary minimal state.",
+      "repair": "Permit a proved closed sufficient statistic of that joint belief. Do not replace it with marginal means without such a proof.",
+      "resolution": "The v2 auxiliary source explicitly calls the full joint belief a general sufficient construction and permits a proved closed smaller statistic. Only this wording changed; corrected source passes."
+    }
+  ],
+  "execution": {
+    "model_calls": 0,
+    "cached_head_calls": 0,
+    "native_calls": 0,
+    "reference_history_enumerations": 0,
+    "panel_rows_read": 0,
+    "new_samples": 0,
+    "random_draws": 0,
+    "training_steps": 0,
+    "production_adoptions": 0,
+    "source_files_read": 4
+  },
+  "hidden_payoff_counterexamples": [
+    {
+      "type": "Conditional-mean substitution",
+      "construction": "Y is equally likely -1 or 0, b=-1/2 and a=1. psi(EY)=-1/2, while E psi(Y)=-1/2-beta/8.",
+      "implication": "Using psi(E[Y|belief]) drops conditional variance and optimistically changes the terminal objective. Compute the conditional expectation of psi, or certified sufficient joint moments."
+    },
+    {
+      "type": "Lost joint dependence",
+      "construction": "X is uniform +/-1. In A, R=-1{X=+1}; in B, R=-1{X=-1}; terminal increment g(X)=-1{X=+1}. Both X and R marginals are identical. A gives terminal Y in {-2,0} equally, while B gives constant -1.",
+      "implication": "Same marginal belief and marginal reward mean, even same reward marginal law, do not determine F. Correlation with hidden state matters. A sufficient joint statistic may replace a full joint distribution only with a closure proof."
+    }
+  ],
+  "utc": "2026-12-31 23:26:30 UTC",
+  "review_pass": true,
+  "sources_reviewed": {
+    "auxiliary": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "unmounted_tree": "dc16be8506dd18bc30dae92aa89ff5ae4c55c303",
+      "git_blob_sha1": "0236044d8727afc5999691815ced0814afdbf67c",
+      "bytes": 7486,
+      "sha256": "f75ae2257f1bf7161627b5a35fc169c537ddca8eb9b0237a144972064bbea997"
+    },
+    "n3": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "unmounted_tree": "dc16be8506dd18bc30dae92aa89ff5ae4c55c303",
+      "git_blob_sha1": "e875c7422d19f346f6100e5c22bfc4140590eff1",
+      "bytes": 3584,
+      "sha256": "7b9b51d8459f668fcdab2d3ccef0956e69a0159da170dad170622a7c89dee4da"
+    }
+  },
+  "required_conditions": [
+    "All policy comparisons use the same initial law, permitted information, transition/reward semantics and nonempty feasible policy class.",
+    "Auxiliary parameters are fixed over the full planning trajectory; feasibility is not silently changed by the auxiliary choice.",
+    "Bounded terminal returns and the same compact K apply uniformly to all feasible actual policies.",
+    "Any state approximation compares identically interpreted executable policies on the true and model laws.",
+    "Compilation returns feasible actual policies; their true terminal values are what evaluation and selection certify.",
+    "Statistical bounds, if used, must hold simultaneously for all selected candidates; no confidence guarantee was established in this review.",
+    "N3 results are restricted to the stated two laws and binary unpaired terminal reward; the conditional U transform is the stated common h.",
+    "F/U curvature here is curvature in Bernoulli accuracy, not a general convexity theorem for network weights or arbitrary policy parameters."
+  ],
+  "not_established": [
+    "No actual checkpoint defect, model improvement, source execution, parameter compilation or new native qualification was demonstrated.",
+    "No missing historical experiment output was reconstructed by this proof review.",
+    "No full-state DP was certified as equivalent to the current F32/L1-constrained head family.",
+    "No old quality gate, original failure or production boundary is changed."
+  ],
+  "recommendation": "Accept corrected v2 mathematical results under the stated conditions. Preserve the recorded v1 qualification findings and do not infer actual model or native adoption."
+}

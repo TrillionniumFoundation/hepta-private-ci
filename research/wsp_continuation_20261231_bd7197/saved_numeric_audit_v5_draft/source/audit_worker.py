@@ -1,4 +1,9 @@
 """Full independent v5 audit of 1,536 saved rows; no inherited numeric certificates."""
+import sys
+sys.dont_write_bytecode=True
+from pathlib import Path
+if next(Path(__file__).resolve().parent.rglob('*.pyc'),None) is not None:
+    raise RuntimeError('Unbound task bytecode caches are prohibited')
 import argparse
 import importlib
 import json
@@ -36,10 +41,14 @@ def run(freeze_path,freeze_sha,output_path):
     sys.addaudithook(refuse_process_and_network)
     f=check_freeze(freeze_path,freeze_sha)
     output=Path(output_path);panel=Path(f['panel_root'])
+    read_guard=install_task_input_guard(f,output,metadata_paths=(freeze_path,))
     result=read_json(panel/'RESULTS.json')
     if result['record_kind']!='LOGICAL_UNIQUE_PANEL_PROJECTION_NOT_PHYSICAL_EXECUTION_RECEIPT':
         raise ValueError('Typed logical panel required')
     V=importlib.import_module(MODULE+'.verify')
+    original_here=Path(f['original_source_root'])/'tools/hcsn/posterior_nonnegative_validation_20261231_bd7197'
+    for module,name in ((V,'verify.py'),(V.A,'admission.py'),(V.C,'contract.py')):
+        if Path(module.__file__).resolve()!=original_here/name:raise ValueError('Actual imported source parent changed')
     namespace=dict(vars(V))
     calls={'readout_attempts':0,'readout_completed':0,'pair_checkpoints':0,'family_checkpoints':0}
     state={'pair_start':None,'last_certificate':None,'bound_fields':None}
@@ -129,11 +138,14 @@ def run(freeze_path,freeze_sha,output_path):
         assert set(state['bound_fields'])==set(V.A.ARRAYS)
         for field in state['bound_fields'].values():assert not field.flags.writeable
         check_freeze(freeze_path,freeze_sha)
+        if read_guard['unbound_task_file_read_attempts'] or read_guard['immutable_task_file_write_attempts']:
+            raise ValueError('Task input guard recorded a refused I/O attempt')
         numeric=bool(original['q_reference_tolerance_pass'] and
             all(v==0 for v in original['ideal_q_decision_ambiguous'].values()))
         typed.update(status='completed',counts_finalized=True,mechanical_checks_pass=True,
             original_rules_new_execution_report_sha256=digest(legacy_file),
             original_rules_execution_id=original['execution_id'],reference_counters=c,
+            explicit_rng_activity=full_panel_explicit_rng_activity(),
             actual_readout_attempts=calls['readout_attempts'],actual_readout_enclosures_completed=calls['readout_completed'],
             deterministic_bootstrap_replays=6,completed_pair_checkpoints=768,completed_family_checkpoints=6,
             saved_synthetic_rows_checked=1536,full_panel_numeric_qualification_pass=numeric,
@@ -153,7 +165,8 @@ def run(freeze_path,freeze_sha,output_path):
         typed.update(status='failed',error=type(error).__name__+': '+str(error))
         raise
     finally:
-        typed.update(elapsed_since_leaf_entry_seconds=time.monotonic()-entered,
+        typed.update(runtime_task_input_read_guard=dict(read_guard),
+            elapsed_since_leaf_entry_seconds=time.monotonic()-entered,
             maximum_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
             progress_counters=dict(calls),last_durable_pair=(state['last_certificate']['pair_index'] if state['last_certificate'] else None))
         if legacy_file.exists():

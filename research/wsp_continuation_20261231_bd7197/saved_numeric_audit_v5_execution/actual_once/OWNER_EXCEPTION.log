@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/audit_owner.py", line 78, in execute
+    stage.run_stage('numeric',[str(Path(f['adapter_root'])/'audit_worker.py'),'--freeze',str(freeze),
+  File "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/stage_owner.py", line 93, in run_stage
+    raise RuntimeError(name+' failed or exceeded its original absolute budget')
+RuntimeError: numeric failed or exceeded its original absolute budget

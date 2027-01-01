@@ -1,0 +1,920 @@
+{
+  "schema": "hepta.saved-data-audit-freeze.bd7197.v5",
+  "execution_id": "bd719729-saved-numeric-audit-v5-LOCAL-once",
+  "utc": "2026-12-31T23:34:04.516386+00:00",
+  "provider": "LOCAL",
+  "resource_preference": "HeptaRuntime Colab/Kaggle first; observed connector unavailable",
+  "original_source_root": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source",
+  "panel_root": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel",
+  "v2_root": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2",
+  "adapter_root": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source",
+  "output_root": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/actual_once",
+  "artifact_path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/SAVED_NUMERIC_AUDIT_V5_EVIDENCE.zip",
+  "environment": {
+    "python": "3.12.16",
+    "python_full": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "numpy": "2.3.5",
+    "scipy_metadata_only": "1.17.0",
+    "machine": "x86_64",
+    "byteorder": "little",
+    "assertions_enabled": true
+  },
+  "resource_admission": {
+    "observed_utc": "2026-12-31T23:34:04.306518+00:00",
+    "mem_available_bytes": 7072665600,
+    "minimum_available_bytes": 536870912,
+    "selected_cpu": 0,
+    "one_cpu_affinity_required": true,
+    "timeout_helper_as_limit": 67108864,
+    "owner_as_limit": 67108864,
+    "leaf_as_limit": 402653184,
+    "three_process_address_space_upper_sum": 536870912,
+    "enforced_by": "Inherited RLIMIT_AS soft bound: helper64+owner64+leaf384 MiB; no leaf subprocesses"
+  },
+  "budget": {
+    "new_science_seconds": 120.0,
+    "leaf_absolute_deadline_seconds": 117.0,
+    "cleanup_reserve_seconds": 3.0,
+    "outer_success_seconds": 180.0,
+    "failed_outer_kill_grace_seconds": 2.0,
+    "cpu_soft_seconds": 110,
+    "cpu_hard_seconds": 115,
+    "single_cpu": true,
+    "aggregate_address_space_upper_bytes": 536870912,
+    "timeout_helper_address_space_bytes": 67108864,
+    "owner_address_space_bytes": 67108864,
+    "leaf_address_space_bytes": 402653184,
+    "leaf_subprocesses_forbidden": true
+  },
+  "expected_new_actual": {
+    "reference_histories": 1536,
+    "reference_events": 122880,
+    "reference_hypothesis_updates": 1474560,
+    "deterministic_generator_replays": 1536,
+    "deterministic_bootstrap_replays": 6,
+    "readout_enclosures": 24576,
+    "durable_pairs": 768,
+    "durable_families": 6,
+    "core_calls": 0,
+    "model_forwards": 0,
+    "cold_replays": 0,
+    "new_samples": 0,
+    "explicit_rng_activity": {
+      "count_scope": "Explicit successful verifier API calls and returned values; excludes library initialization and OS entropy",
+      "generator_constructor_calls": 1542,
+      "pcg64_constructor_calls": 1542,
+      "method_calls": {
+        "random": 3072,
+        "uniform": 1536,
+        "integers": 6
+      },
+      "total_method_calls": 4614,
+      "reconstructed_floating_values": 4055040,
+      "bootstrap_integer_values": 1536000,
+      "original_report_metadata_uuid4_calls": 1,
+      "raw_bit_generator_word_draws": null,
+      "raw_bit_generator_word_draws_status": "NOT_INSTRUMENTED",
+      "rng_calls_zero_claimed": false
+    }
+  },
+  "unique_panel": {
+    "rows": 1536,
+    "compressed_sha256": "0066ad620e94aff521319cbc0094d19edf20bb35522255b1c88ff3ee4fb7dd44",
+    "raw_sha256": "2aa75fc5305f33a7f99ddfa67d92d0ee107488ac8df5a46ee9b5955e1b5fc55f",
+    "original_prefix_rows": 1472,
+    "original_prefix_sha256": "a8295272853f7eb65e5e97c36f4485f9e4d6a09279ccd8c0321a2da7bcbc2cfd"
+  },
+  "original_360_second_contract_status": "CLOSED_FAILED",
+  "inherited_numeric_certificates": 0,
+  "prior_v4_inner_numeric_evidence_not_reconstructed": true,
+  "bound_files": [
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/fresh_validation_failed_execution/FRESH_POSITIVE_VALIDATION_V1.zip",
+      "bytes": 1574159,
+      "sha256": "1e0289ae3fcc37076d7d4f05619d53d0809fc1af777e9279f7aada00f9b806ba",
+      "roles": [
+        "original_failed_archive"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/clock_organ_20261230/model.py",
+      "bytes": 12441,
+      "sha256": "8b1412f6ad9de1c63eaf61ded07ab0e4e0d06fbb045865c326e036b47e9d49f6",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/__init__.py",
+      "bytes": 67,
+      "sha256": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/program.py",
+      "bytes": 11578,
+      "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/source_profiles.py",
+      "bytes": 4831,
+      "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/upstream/__init__.py",
+      "bytes": 68,
+      "sha256": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "bytes": 13012,
+      "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/evidence_cell_20261230/model.py",
+      "bytes": 3556,
+      "sha256": "4304283fe9676da23cd362b2ba62e96672cb505b95c3a696665a03f55b4e61d7",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/evidence_cell_20261230/results/evidence_fast.npz",
+      "bytes": 6838,
+      "sha256": "2a6eb28a552bd271ba29e3ef900fb633ddc42a9fa2ccd104740c776025f66187",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/evidence_cell_20261230/results/evidence_slow.npz",
+      "bytes": 6900,
+      "sha256": "7ddbc98a68bbb62259c8e8c4e1810e382b0ef2b9505729e82855ed96b580d316",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/foundation_20261227/artifacts.py",
+      "bytes": 18253,
+      "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/leased_stem_20261230/affine_step.hepta",
+      "bytes": 14721,
+      "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/leased_stem_20261230/hia_kernel.py",
+      "bytes": 8916,
+      "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/leased_stem_20261230/model.py",
+      "bytes": 15362,
+      "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/PREDECLARED_PROTOCOL_ZH.md",
+      "bytes": 15759,
+      "sha256": "dd3cef65b4ae16aeb397dc4babc3ef97ba9abe2bf5bfb3ad0523dde2b9b63886",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/PROTOCOL_ZH.md",
+      "bytes": 9782,
+      "sha256": "f7441e8631c5f774ec13dd8219af0ff285c639c3fb600b1a3ee187c8d6eacaa4",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/SEED_SCHEDULE.json",
+      "bytes": 19466,
+      "sha256": "228c383db28d178223d1a4ade90ca451c2d6715599134f6b855212e7de88ffd9",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/SOURCE_FREEZE.json",
+      "bytes": 7439,
+      "sha256": "e96353ebd4d1bfd0827a2dd044996b892b168192393637ba0f8b74d5b9d4491a",
+      "roles": [
+        "original_source_freeze"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/SOURCE_MANIFEST.json",
+      "bytes": 8654,
+      "sha256": "1c33f8d39bb749309a5d3fdae656e7dc84fd1648a9e08066031f54dcb32df1c7",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/__init__.py",
+      "bytes": 79,
+      "sha256": "b99bf30818589e042fd7ddea6a40bd2289860840afdbf89590fa2d99b6a6ffaa",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/admission.py",
+      "bytes": 10881,
+      "sha256": "8cd4dc223fdc80552e4a317d4eeddec5577a19210ed5d5a1393453ce1b3cb419",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/contract.py",
+      "bytes": 9909,
+      "sha256": "351152703c89f5717cb44c02b0c3e3331918baae0fca2132a016319d9042bbe0",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/execute.py",
+      "bytes": 11691,
+      "sha256": "392f949a98a67ef42580c2dd394224d29b094d587747b2abfd504bd03fce00f3",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/run.py",
+      "bytes": 15373,
+      "sha256": "9684a0794e3482d7ead9637f2b6f77234baac00e8e35e0c4ce35d657f1d4fd7d",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/verify.py",
+      "bytes": 18562,
+      "sha256": "78318298de8ba51b706ff36e775aeb1afea5341b33a514be11796f6e4d38c33a",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/task_edit_20261230_r2/SOURCE_DEPENDENCIES.json",
+      "bytes": 4224,
+      "sha256": "b99df5453051634133fcd92f3e0810b7efdf8630814d56edee4580bfc49e892b",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/task_edit_20261230_r2/model.py",
+      "bytes": 8823,
+      "sha256": "5271d78e737546038f73feb27693d1cd2df09102d45fa79e86ee27894ab2a599",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/task_edit_20261230_r2/tasks.py",
+      "bytes": 5156,
+      "sha256": "6cd2d355c6d5da21ca315413d9822a61ca8506686eb26dca902d3a18a2f51db4",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/theta_memory_20261229/memory.py",
+      "bytes": 13747,
+      "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/parameter_field/mergeable_readout.py",
+      "bytes": 8210,
+      "sha256": "f5c411891252fefcfd92bcfc1de9ace67123e0fb2e8ce8ad68ade0730091c7d9",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/parameter_field/summary_transport.py",
+      "bytes": 9148,
+      "sha256": "6af2dbf452d6e2f81ec947b970160b3207368404532717830608d75ac30e18cf",
+      "roles": [
+        "original_frozen_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/CONTINUATION_FREEZE.json",
+      "bytes": 15194,
+      "sha256": "f10b772a21fa3dcabae41c7d4d2192d2896565bb9d5ad8f2caa9d80d6906f40d",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/EXTERNAL_DISPATCH_OBSERVATION.json",
+      "bytes": 431,
+      "sha256": "ef1d9f1839b92dbbcb0fe051abcce357438bc62dd7744f8660a67f56524f3317",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/EXTERNAL_TERMINAL_OBSERVATION.json",
+      "bytes": 1020,
+      "sha256": "b10ca37d53a3c963b909e7d0b69743a594d37bb052e495c7c1beecfc32f4ca70",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/INDEPENDENT_SOURCE_REVIEW.json",
+      "bytes": 5830,
+      "sha256": "4c719babda7e588373db3b637f651b641b2cb198fafaf2fead93c930091b5dcd",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/README_ZH.md",
+      "bytes": 1230,
+      "sha256": "8dfabf9e9dee4214848cda2fe2af3fa7e28228041f5eff4e6336669a1fd0d06b",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/ACTUAL_EXECUTION.json",
+      "bytes": 7346,
+      "sha256": "0fc3dd4023b9b0519c4d1cd1e3fcd243aeaa28cb953f41dbd043b8809ce00434",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/ARTIFACT_MANIFEST.json",
+      "bytes": 5360,
+      "sha256": "6f060b06519a317485cdb93ab527d77f1999b7c7b218218cd6336987b18fbf5a",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/CHECKER_INTENT.json",
+      "bytes": 593,
+      "sha256": "c7e79dedab455ee52fd21ed868fce715f0a3bb22033a01a602a6b6f50ed4569a",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/CHECKER_STAGE_RESULT.json",
+      "bytes": 1039,
+      "sha256": "3fae19428c290c2368381687b33a4ddc6b1ee8f5c5a98e3807a9a22d355768b9",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/COLD_INTENT.json",
+      "bytes": 830,
+      "sha256": "5df33ff6c15dc50c463a93a7cfcef90a476b76a356216d1522621abc3e16d7a1",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/COLD_STAGE_RESULT.json",
+      "bytes": 1211,
+      "sha256": "5773a1ec9bae5f31c1f14caacc8874b98c5c506257cb8b367c1da85a83d9c031",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/INDEPENDENT_CHECK.json",
+      "bytes": 4445,
+      "sha256": "0effc9da5d810e23facad90e8d1f02e9b27a30acd55b52eae69186c921401c10",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/MAIN_ACTUAL.json",
+      "bytes": 10306,
+      "sha256": "c8080b41ad730407ee2e2623d666bec03d3ccd043505fb78d138e5a208f1e487",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/MAIN_INTENT.json",
+      "bytes": 646,
+      "sha256": "79108b256619d029140dbaa4567f52cf28ba52abb3688b93ad8231f180ce29ce",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/MAIN_STAGE_RESULT.json",
+      "bytes": 1025,
+      "sha256": "977847e967168ff206d6bd4cc37c77d7c38f699786ae94be3761d50fbc2c9a9c",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/OUTER_INTENT.json",
+      "bytes": 1279,
+      "sha256": "57707d864119a5e01d4b6e14e25219e512229a89e3aa6df5457da3277210d1f2",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/OWNER_EXCEPTION.log",
+      "bytes": 963,
+      "sha256": "a29cbb8cf2d3260d671aa506309304109004a53de77e033ad9f29bc11b5bdeec",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/OWNER_TERMINAL.json",
+      "bytes": 593,
+      "sha256": "619c6c68371aab13b24751ac2a4efee5c69fcc5525a7a1eb49612016ea3d8a35",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/RUN_INTENT.json",
+      "bytes": 3099,
+      "sha256": "a191c1324185f5be3d5df3d7c0ba5d89c6602e8833adcc3452b3f8994288c0d8",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/actual/SUFFIX_EVENTS.jsonl",
+      "bytes": 12568,
+      "sha256": "48c27485aef76299da8a2ece4ff28fe1ab64bfefe310371afed134fe60c6d1f3",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/FULL_PANEL_COMPACT_REVIEW.csv",
+      "bytes": 10690,
+      "sha256": "8045258872563747139ee771577330a9c40a11d2ccc45bf8cf3867cfffc71153",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/FULL_PANEL_COMPACT_REVIEW.json",
+      "bytes": 14763,
+      "sha256": "27965c5c006ea086121eb2a2e9c261265f56a30c908438b7c2fc1769027b00a9",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/FULL_PANEL_COMPACT_REVIEW_ZH.md",
+      "bytes": 4848,
+      "sha256": "4b289cf02b07a04b88530b0d1e1e1a5070d6c87bee72a2025bd1ef6ea8b3a57b",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/FULL_PANEL_SAVED_SCORE_REVIEW.json",
+      "bytes": 813505,
+      "sha256": "d71074b66cd5076937dfcf32889861573c6bbaab3c3b5f877a2bb5ab9bf295fe",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/RESTORATION_INDEPENDENT_REVIEW.json",
+      "bytes": 10101,
+      "sha256": "0f410829f6216a3e5d381f3058494aa53bd406acea54cf0df92a43677cd045d0",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/V2_ACTUAL_FAILURE_INDEPENDENT_REVIEW.json",
+      "bytes": 7088,
+      "sha256": "c9035b652a7b0466568176ab858d81ddd77bf0f26cf5a07e9c7f5b30537d3987",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/independent_review/review_saved_scores.py",
+      "bytes": 8443,
+      "sha256": "840541c506172e2d9f54518d5718b18c8f436fa62bd0fe575ddad4e6c67b0a16",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/source/PROTOCOL_ZH.md",
+      "bytes": 4197,
+      "sha256": "7940707935f57513f1a209cbdd8ba3873f9d52aa6b0e0bd074091cc07b3a83a3",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/source/common.py",
+      "bytes": 2828,
+      "sha256": "e7ba5722e1d1f2f41991abbb229a44dca6817bb55865567322126ad7ccf6cfa4",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/source/continuation.py",
+      "bytes": 11658,
+      "sha256": "256a43fd662d7643f71b4c98e46d80193aecaa3c9a7bdd324384a9ab55fe174b",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/source/launcher.py",
+      "bytes": 2157,
+      "sha256": "173cd64b9451d4d674bb73a95708ddebb12de4853a8dc0fc0716910f8ba43205",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/source/owner.py",
+      "bytes": 16520,
+      "sha256": "dbc05c7289dcd01bdfac06cf312c117b0fc3da84cb7e2fc972eb04d4960ff1bb",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/source/prepare.py",
+      "bytes": 5135,
+      "sha256": "212a9c659110c3f68d7451cc955f808b47ab3e7b0cff825ac45bea8e56838fd5",
+      "roles": [
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/COLD_EXPECTED.json",
+      "bytes": 2758,
+      "sha256": "77b88f9cd52db7f1ddd96312d2ea85adf5aff605a18c6d5f0429a91b1f2e0450",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/COLD_INPUTS.npy",
+      "bytes": 16512,
+      "sha256": "f50648b28b260245044d800835bf8a5d75d3feb4d137328b9c4bb31d07061d08",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/COLD_RESULT.json",
+      "bytes": 10982,
+      "sha256": "2b1eff35434865b6c16a26617bcf28dc2a50c53f468c4e925b2f056f98d55a51",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/EPISODES.jsonl.gz",
+      "bytes": 1366475,
+      "sha256": "0066ad620e94aff521319cbc0094d19edf20bb35522255b1c88ff3ee4fb7dd44",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/RESULTS.json",
+      "bytes": 634836,
+      "sha256": "85124da93e9c8bfd39df765a8d5e6a2bc37c8f5afc273e5a060f5aa38b576b70",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/SOURCE_FREEZE.json",
+      "bytes": 7439,
+      "sha256": "e96353ebd4d1bfd0827a2dd044996b892b168192393637ba0f8b74d5b9d4491a",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/ADMISSION.json",
+      "bytes": 3359,
+      "sha256": "6d4206f747ea2537ce7978923bb42d2023605ebab42e12935866fa5b497b3425",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/evidence/EWMA_QUALIFICATION.json",
+      "bytes": 4945,
+      "sha256": "ef997fcdeaf0c88562ef22b57c72023291049b0438084cf184eb3341c9cd95e6",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/evidence/HCSN_QUALIFICATION.json",
+      "bytes": 4855,
+      "sha256": "1dffabd57ef13895019ec3f790645689165c9f943f471781757e81cc1f2eec8e",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/evidence/INDEPENDENT_RECOVERY_REVIEW.json",
+      "bytes": 6596,
+      "sha256": "b69151163ae7531edb8fdf2f74efb8fb3dc9b0afad01fe81a290b4e54aa2d504",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/fields/EWMA_FIELDS.npz",
+      "bytes": 1314,
+      "sha256": "22be685859e7083ba52e1b1249a5eb13367a005aeeef067a2d070cab119d9261",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/fields/HCSN_FIELDS.npz",
+      "bytes": 1314,
+      "sha256": "2a688d9d69d057ec253fb463a53f78b13e4acbc901ac25621c754c309b2797ee",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/fields/POSTERIOR_FIELDS.npz",
+      "bytes": 2606,
+      "sha256": "b8b2231e129099fe51d1b8320aa10b37bef7b3b32fd7faf8a6a9b8973c9c5ade",
+      "roles": [
+        "explicit_actual_panel_consumer",
+        "restored_v2_physical_or_panel_evidence"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/PRIOR_OBSERVATIONS.json",
+      "bytes": 2457,
+      "sha256": "81faea317ed0bbf4b8c267daa4835d02804543bc60c8f6b03b0be7d555ad76c8",
+      "roles": [
+        "historical_observation_index"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/RESOURCE_DISCOVERY.public.json",
+      "bytes": 817,
+      "sha256": "e92c021aebbe4b0d653c9333884788c8c0b1be0865285c2f894004efc9bdbe85",
+      "roles": [
+        "preferred_cloud_discovery"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/DYADIC_PROVENANCE.json",
+      "bytes": 2619,
+      "sha256": "ebcf111d59ff9e80c2b3ed871b91470cfac55abff5e25a094145da20ed7eb932",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/PROTOCOL_ZH.md",
+      "bytes": 10795,
+      "sha256": "6acfba5b8cc7a303206b8559ffa245b4d32d7cfdb968b85b004e6fc8112c1c79",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/RULE_DERIVATION.json",
+      "bytes": 681,
+      "sha256": "32639d7ea13807f6e15583a9c4d55e8a8a46846760ef9980486b4d142adf38e3",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/STAGE_PRIMITIVE_DERIVATION.json",
+      "bytes": 523,
+      "sha256": "94cb908ac6064a43a4dfdcb940aed49e50fd8978340ee2a75906792a7cbef63e",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/audit_owner.py",
+      "bytes": 11307,
+      "sha256": "7b85d84b37dbceb9447d6704b3f9d61b3fc3aad0131eb840532d190dc7abff41",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/audit_worker.py",
+      "bytes": 12026,
+      "sha256": "ff383e0fd7ee4b66eef76f39aa311dc372f04818342e50b7b69fa402019c594d",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/dyadic_readout.py",
+      "bytes": 4011,
+      "sha256": "a1bbb53311da250d1554293d4d3f6fea7bba21460a0d0923441551b994559720",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/extract_rules5.py",
+      "bytes": 3268,
+      "sha256": "dc820e1193077c106f4c039b865e9760b07994072c89a2b77396b672e538de50",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/original_verify_rules.py",
+      "bytes": 14918,
+      "sha256": "9d72986a577f80b4e2d23ccc0b0be5e488a6823483631a7142f89d23cfe26586",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/prepare5.py",
+      "bytes": 10455,
+      "sha256": "f625886f3898606e5340e1463d60e6bbad670e17b2e7ff6bcd7a7620f539e217",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/shared5.py",
+      "bytes": 10236,
+      "sha256": "16270618b177161c4ada48fd0ee733d07fcb435b94421d7a4dead4cc7ed9c4af",
+      "roles": [
+        "new_v5_source"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/stage_owner.py",
+      "bytes": 4255,
+      "sha256": "2a531a585225eb227b2446bd914b7cd805e26187961c3a0e2cb4581bf8e7b5f7",
+      "roles": [
+        "new_v5_source"
+      ]
+    }
+  ],
+  "required_consumer_paths": [
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/clock_organ_20261230/model.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/__init__.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/program.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/source_profiles.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/upstream/__init__.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/upstream/config.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/direct_stem_20261227/upstream/model.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/evidence_cell_20261230/model.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/evidence_cell_20261230/results/evidence_fast.npz",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/evidence_cell_20261230/results/evidence_slow.npz",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/foundation_20261227/artifacts.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/leased_stem_20261230/affine_step.hepta",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/leased_stem_20261230/hia_kernel.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/leased_stem_20261230/model.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/PREDECLARED_PROTOCOL_ZH.md",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/PROTOCOL_ZH.md",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/SEED_SCHEDULE.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/SOURCE_FREEZE.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/SOURCE_MANIFEST.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/__init__.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/admission.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/contract.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/execute.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/run.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/posterior_nonnegative_validation_20261231_bd7197/verify.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/task_edit_20261230_r2/SOURCE_DEPENDENCIES.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/task_edit_20261230_r2/model.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/task_edit_20261230_r2/tasks.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/hcsn/theta_memory_20261229/memory.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/parameter_field/mergeable_readout.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source/tools/parameter_field/summary_transport.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/COLD_EXPECTED.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/COLD_INPUTS.npy",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/COLD_RESULT.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/EPISODES.jsonl.gz",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/RESULTS.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/SOURCE_FREEZE.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/ADMISSION.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/evidence/EWMA_QUALIFICATION.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/evidence/HCSN_QUALIFICATION.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/evidence/INDEPENDENT_RECOVERY_REVIEW.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/fields/EWMA_FIELDS.npz",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/fields/HCSN_FIELDS.npz",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel/inputs/fields/POSTERIOR_FIELDS.npz",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/PRIOR_OBSERVATIONS.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/RESOURCE_DISCOVERY.public.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/DYADIC_PROVENANCE.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/PROTOCOL_ZH.md",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/RULE_DERIVATION.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/STAGE_PRIMITIVE_DERIVATION.json",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/audit_owner.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/audit_worker.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/dyadic_readout.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/extract_rules5.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/original_verify_rules.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/prepare5.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/shared5.py",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5/source/stage_owner.py"
+  ],
+  "task_read_roots": [
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/fresh_validation_failed_execution",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_original_source",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2",
+    "/workspace/scratch/bd719729a748/recovery_2243/evidence_v2/repositories/hepta-private-ci/fresh_validation_resume_v2/unique_panel",
+    "/workspace/scratch/bd719729a748/recovery_2243/saved_numeric_audit_v5"
+  ],
+  "input_binding_policy": "Explicit actual consumers plus restored lineage; canonical paths deduplicated with merged roles",
+  "preparation": {
+    "model_imports": 0,
+    "model_forwards": 0,
+    "reference_calls": 0,
+    "numpy_imports": 0,
+    "generator_replays": 0,
+    "bootstrap_replays": 0,
+    "observations_generated": 0
+  },
+  "source_frozen_before_first_v5_scientific_dispatch": true
+}

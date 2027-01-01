@@ -32,6 +32,10 @@ RESULTS 保留 `LOGICAL_UNIQUE_PANEL_PROJECTION_NOT_PHYSICAL_EXECUTION_RECEIPT` 
 
 原 source freeze 声明的 30 个源对象及 freeze 本身、六个角色的 F32 字段、admission 和原 qualification、六个场景、固定种子顺序与 12 道收益门全部绑定。准备阶段仅做文件、JSON/ZIP、固定身份和源码 AST 检查，不导入 NumPy 或模型，不调用数值参考。
 
+实际消费路径不依赖 panel 是否位于 v2_root 内。准备阶段逐项加入实际 panel 的 13 个文件：RESULTS、EPISODES、SOURCE_FREEZE、COLD_INPUTS/EXPECTED/RESULT、ADMISSION、3 个 NPZ 中的 6 个角色字段及 3 份 qualification。原 30 源、原 freeze、存在时实际 Python 包父初始化文件、全部 adapter 源与两个根索引也显式加入；按 resolved path 去重并合并角色，路径别名的 byte/SHA 必须一致。最终 freeze 保存 required_consumer_paths，执行入口每次核验其均被绑定；实际 V/A/C 的 __file__ 必须指向固定父源。
+
+为避免实际读取未绑定的 .pyc，prepare/owner/worker 在任何任务 helper import 前禁写 bytecode 并拒绝已有任务缓存；父源缓存也在准入和执行入口拒绝。这不删除缓存或改动原文件。owner 与 leaf 安装针对 frozen task roots 的 Python open-event 检查：未绑定的任务输入读取、对已绑定源或输入的写入都会拒绝并计数。仅允许新输出、独立 hash 参数校验的 freeze/review 元数据，以及目录 fsync；路径判断同时考虑原路径与 resolved path。它不是全系统 syscall 追踪，不把解释器/库/OS 文件、已继承整数 fd 或 native 内部 I/O 冒称全部观测。原 V/C/A 项目文件读取入口已逐源核对，均落在显式绑定集合；报告分别保存拒绝计数和已绑定 open 次数。
+
 ## 3. 保留全部原科学规则
 
 `extract_rules5.py` 从原 verify 函数生成独立副本。只插入四种钩子：字段绑定、每对开始、每行完成、每家族完成。删除这些独立表达式后，完整函数 AST 必须与原函数精确相等，涵盖所有输入前提、六家族循环、最终断言、异常处理和 finally。派生规则与 AST 证明在执行前写入并冻结。
@@ -57,6 +61,8 @@ RESULTS 保留 `LOGICAL_UNIQUE_PANEL_PROJECTION_NOT_PHYSICAL_EXECUTION_RECEIPT` 
 | 新独立种子、新科学样本、模型/Core/cold/训练/LP/拟合 | 0 |
 
 本次没有镜像参考省略：两条历史均运行原 exact_joint。所谓新样本为 0，不表示 RNG 构造或确定性重放为 0。校验器读取已有合成标签与原数据，真实业务标签访问为 0。
+
+成功全量运行的显式 RNG API 分账可从原控制流精确推出：1,536 次历史重构各调用两次 random 和一次 uniform，共 4,608 次方法调用，返回 33 × 122,880 = 4,055,040 个浮点随机值。六次 bootstrap integers 返回 6 × 2,000 × 128 = 1,536,000 个整数值。显式 Generator 与 PCG64 构造各 1,542 次，三种方法合计 4,614 次；原报告另调用一次 uuid4 生成元数据身份。底层 raw PCG64 word 消耗、库初始化与 OS 熵请求未插桩，记为未知，不能写 0。这些是已完成原控制流的 API/返回值计数，不冒充底层 bit-generator trace。失败时只用已保存 pair/family 进度给已知下界和未结算范围，不套用成功全量计数。
 
 q 阈值仍为原 binary64 1e-12 的精确分数。观测到的全局 q 最大误差和实际遍历得到的最大 readout 包络单独保存；后者不是重新宣称存在旧 v4 的全局 observed max，也不是旧前缀的保守上界。
 

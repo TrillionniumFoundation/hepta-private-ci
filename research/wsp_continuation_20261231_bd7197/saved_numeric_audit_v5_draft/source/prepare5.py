@@ -1,4 +1,9 @@
 """Metadata-only input admission, AST equivalence checks and v5 source freeze."""
+import sys
+sys.dont_write_bytecode=True
+from pathlib import Path
+if next(Path(__file__).resolve().parent.rglob('*.pyc'),None) is not None:
+    raise RuntimeError('Unbound task bytecode caches are prohibited')
 import argparse
 import ast
 import gzip
@@ -36,6 +41,7 @@ def prepare(original_source_root,panel_root,v2_root,failed_zip):
     freeze_path=ROOT/'AUDIT_FREEZE.json'
     if output.exists() or artifact.exists() or freeze_path.exists():raise FileExistsError('V5 preparation identity already reserved')
     original_here=original_source_root/'tools/hcsn/posterior_nonnegative_validation_20261231_bd7197'
+    if next(original_source_root.rglob('*.pyc'),None) is not None:raise ValueError('Unbound original-source bytecode cache')
     assert digest(original_here/'SOURCE_FREEZE.json')==ORIGINAL_FREEZE
     original_freeze=read_json(original_here/'SOURCE_FREEZE.json')
     assert len(original_freeze['source_sha256'])==30
@@ -87,18 +93,38 @@ def prepare(original_source_root,panel_root,v2_root,failed_zip):
     resources=resource_admission()
     env=environment()
     assert env['numpy']=='2.3.5' and env['byteorder']=='little' and env['machine'] in ('x86_64','AMD64') and env['assertions_enabled']
-    bindings=[]
+    by_resolved_path={}
+    def add_binding(path,role):
+        item=descriptor(path)
+        key=item['path']
+        previous=by_resolved_path.get(key)
+        if previous is None:
+            item['roles']=[role];by_resolved_path[key]=item
+        else:
+            if (previous['bytes'],previous['sha256'])!=(item['bytes'],item['sha256']):
+                raise ValueError('Alias changed during metadata admission: '+key)
+            previous['roles']=sorted(set(previous['roles'])|{role})
     for relative in sorted(original_freeze['source_sha256']):
-        bindings.append(descriptor(original_source_root/relative,'original_frozen_source'))
-    bindings.append(descriptor(original_here/'SOURCE_FREEZE.json','original_source_freeze'))
-    for p in sorted(v2_root.rglob('*')):
-        if p.is_file():bindings.append(descriptor(p,'restored_v2_physical_or_panel_evidence'))
-    bindings.append(descriptor(failed_zip,'original_failed_archive'))
-    for p in sorted(SOURCE.iterdir()):
-        if p.is_file():bindings.append(descriptor(p,'new_v5_source'))
-    bindings.append(descriptor(ROOT/'PRIOR_OBSERVATIONS.json','historical_observation_index'))
-    bindings.append(descriptor(ROOT/'RESOURCE_DISCOVERY.public.json','preferred_cloud_discovery'))
-    assert len({x['path'] for x in bindings})==len(bindings)
+        add_binding(original_source_root/relative,'original_frozen_source')
+    add_binding(original_here/'SOURCE_FREEZE.json','original_source_freeze')
+    for relative in ('tools/__init__.py','tools/hcsn/__init__.py'):
+        q=original_source_root/relative
+        if q.exists():add_binding(q,'actual_original_package_parent')
+    for q in sorted(v2_root.rglob('*')):
+        if q.is_symlink():raise ValueError('Symlink in restored v2 evidence: '+str(q))
+        if q.is_file():add_binding(q,'restored_v2_physical_or_panel_evidence')
+    for relative in PANEL_CONSUMED_FILES:
+        add_binding(panel_root/relative,'explicit_actual_panel_consumer')
+    add_binding(failed_zip,'original_failed_archive')
+    for q in sorted(SOURCE.iterdir()):
+        if q.is_symlink():raise ValueError('Symlink in v5 source')
+        if q.is_file():add_binding(q,'new_v5_source')
+    add_binding(ROOT/'PRIOR_OBSERVATIONS.json','historical_observation_index')
+    add_binding(ROOT/'RESOURCE_DISCOVERY.public.json','preferred_cloud_discovery')
+    bindings=[by_resolved_path[key] for key in sorted(by_resolved_path)]
+    required=consumer_paths(original_source_root,panel_root,SOURCE)
+    if set(required)-set(by_resolved_path):raise ValueError('Unbound actual consumer before freeze')
+    read_roots=sorted({str(q.resolve()) for q in (ROOT,original_source_root,panel_root,v2_root,failed_zip.parent)})
     value=dict(schema='hepta.saved-data-audit-freeze.bd7197.v5',execution_id=EXECUTION_ID,
         utc=utc(),provider='LOCAL',resource_preference='HeptaRuntime Colab/Kaggle first; observed connector unavailable',
         original_source_root=str(original_source_root),panel_root=str(panel_root),v2_root=str(v2_root),
@@ -111,14 +137,18 @@ def prepare(original_source_root,panel_root,v2_root,failed_zip):
             leaf_address_space_bytes=402653184,leaf_subprocesses_forbidden=True),
         expected_new_actual=dict(reference_histories=1536,reference_events=122880,reference_hypothesis_updates=1474560,
             deterministic_generator_replays=1536,deterministic_bootstrap_replays=6,readout_enclosures=24576,
-            durable_pairs=768,durable_families=6,core_calls=0,model_forwards=0,cold_replays=0,new_samples=0),
+            durable_pairs=768,durable_families=6,core_calls=0,model_forwards=0,cold_replays=0,new_samples=0,
+            explicit_rng_activity=full_panel_explicit_rng_activity()),
         unique_panel=dict(rows=1536,compressed_sha256=PANEL_SHA,raw_sha256=RAW_PANEL_SHA,
             original_prefix_rows=1472,original_prefix_sha256=PREFIX_SHA),
         original_360_second_contract_status='CLOSED_FAILED',inherited_numeric_certificates=0,
         prior_v4_inner_numeric_evidence_not_reconstructed=True,bound_files=bindings,
+        required_consumer_paths=required,task_read_roots=read_roots,
+        input_binding_policy='Explicit actual consumers plus restored lineage; canonical paths deduplicated with merged roles',
         preparation=dict(model_imports=0,model_forwards=0,reference_calls=0,numpy_imports=0,
             generator_replays=0,bootstrap_replays=0,observations_generated=0),
         source_frozen_before_first_v5_scientific_dispatch=True)
+    require_bound_consumer_paths(value)
     durable_json(freeze_path,value,exclusive=True)
     print(json.dumps(dict(status='FROZEN_NOT_EXECUTED',freeze_path=str(freeze_path),freeze_sha256=digest(freeze_path),
         bound_file_count=len(bindings),scientific_dispatches=0)),flush=True)

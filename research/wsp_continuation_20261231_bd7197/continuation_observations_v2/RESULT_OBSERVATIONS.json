@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.wsp.offline-observation-projection.v1",
+  "created_at_utc": "2026-12-31T22:39:31Z",
+  "provenance": "New projection from completed executions and recorded reviews before local environment disconnection; not byte-recreation of unavailable original artifacts.",
+  "production_adoptions": 0,
+  "fresh_panel": {
+    "rows": 1536,
+    "independent_mirror_pairs": 768,
+    "methods": 27,
+    "families": 6,
+    "quality_gates_passed": 10,
+    "quality_gates_total": 12,
+    "quality_failure_families": [
+      "high_hazard:hcsn",
+      "high_hazard:ewma"
+    ],
+    "numeric_qualification": {
+      "status": "completed by independent saved-data v4 audit",
+      "q_infinity_outward_bound": 2.286035893523952e-15,
+      "ideal_q_decision_ambiguities": 0,
+      "global_conservative_readout_bound": 2.1655847927797853e-12,
+      "readout_scope_note": "Do not interpret q bound as the readout bound; lost old maximum was not recreated.",
+      "v4_new_science_seconds": 11.51506379500006,
+      "all_four_science_seconds": 369.0337439959951,
+      "old_360_second_plan": "CLOSED_FAILED",
+      "v4_new_budget_seconds": 120
+    }
+  },
+  "fresh_panel_counts": {
+    "unique_core_calls": 252034,
+    "cumulative_core_calls": [
+      252230,
+      252426
+    ],
+    "cumulative_integer_reference_histories": [
+      2176,
+      2688
+    ],
+    "cumulative_events": [
+      172032,
+      212992
+    ],
+    "cumulative_hypotheses": [
+      2064384,
+      2555904
+    ],
+    "cumulative_generator_replays": [
+      1536,
+      2048
+    ],
+    "cumulative_readout_enclosures": [
+      24576,
+      32768
+    ],
+    "cumulative_checker_bootstraps": [
+      6,
+      8
+    ],
+    "v4_new_core_calls": 0,
+    "v4_new_model_calls": 0,
+    "v4_new_reference_histories": 384,
+    "v4_new_reference_events": 32768,
+    "v4_new_hypotheses": 393216,
+    "v4_new_readout_enclosures": 4096
+  },
+  "high_hazard_control": {
+    "type": "post-hoc diagnostic on exposed panel",
+    "field_bytes": 384,
+    "nonzero_F32": 4,
+    "changed_F32_words_per_parent": 6,
+    "host_full_field_stage_attempts": 2,
+    "host_full_field_restore_attempts": 2,
+    "head_calls_started": 3076,
+    "head_calls_returned": 3076,
+    "row_dot_equivalents": 6152,
+    "new_core_calls": 0,
+    "new_full_model_forwards": 0,
+    "new_fit": 0,
+    "new_gradient": 0,
+    "new_native_calls": 0,
+    "elapsed_seconds": 2.052223216999664,
+    "cpu_seconds": 1.9587697410000002,
+    "peak_rss_bytes": 62779392,
+    "all_control_actions_equal_last": true,
+    "all_exact_cached_signed_margins_positive": true,
+    "original_L1_354_guard_qualified": false,
+    "quality_gates_passed": 4,
+    "quality_gates_total": 12,
+    "adopted": false,
+    "original_candidates_unchanged": true,
+    "restoration_hcsn": true,
+    "restoration_ewma": true,
+    "crash_safe": false
+  },
+  "family_counts": [
+    {
+      "family": "static",
+      "n": 256,
+      "H_parent": 200,
+      "H_joint": 236,
+      "E_parent": 200,
+      "E_joint": 236,
+      "analytic_control": 154
+    },
+    {
+      "family": "markov",
+      "n": 256,
+      "H_parent": 216,
+      "H_joint": 220,
+      "E_parent": 216,
+      "E_joint": 220,
+      "analytic_control": 212
+    },
+    {
+      "family": "forced",
+      "n": 256,
+      "H_parent": 244,
+      "H_joint": 242,
+      "E_parent": 244,
+      "E_joint": 244,
+      "analytic_control": 208
+    },
+    {
+      "family": "longstatic",
+      "n": 256,
+      "H_parent": 184,
+      "H_joint": 230,
+      "E_parent": 184,
+      "E_joint": 232,
+      "analytic_control": 160
+    },
+    {
+      "family": "highhazard",
+      "n": 256,
+      "H_parent": 186,
+      "H_joint": 180,
+      "E_parent": 188,
+      "E_joint": 180,
+      "analytic_control": 202
+    },
+    {
+      "family": "double",
+      "n": 256,
+      "H_parent": 246,
+      "H_joint": 250,
+      "E_parent": 246,
+      "E_joint": 252,
+      "analytic_control": 212
+    }
+  ],
+  "looped_wsp": {
+    "official_commit": "4e76d9b763dd5f177dfe7c282c0543f34f2a0861",
+    "task": "16 preselected solvable 5x5 mazes of shortest distance 4; not full Maze-Hard",
+    "forwards_started": 49,
+    "forwards_returned": 49,
+    "full_2n_success": 16,
+    "one_loop_success": 0,
+    "zero_path_output_column_success": 0,
+    "edited_F64_values": 1,
+    "restored_output_logits_and_resident_bytes": true,
+    "gradient": 0,
+    "fitting": 0,
+    "RNG": 0,
+    "elapsed_seconds": 0.5557650490000015
+  },
+  "unknown_regime_N3": {
+    "p": "4/5",
+    "laws": {
+      "S": "h=0",
+      "H": "h=1/4"
+    },
+    "risk_star_S": "13/125",
+    "risk_star_H": "1/5",
+    "randomized_minimax_regret": "516/13375",
+    "deterministic_minimax_regret": "6/125",
+    "probability_terms": 128,
+    "deterministic_policies": 256,
+    "policy_risk_evaluations": 514,
+    "neural_forwards": 0,
+    "RNG": 0,
+    "sampled_histories": 0
+  },
+  "native_shadow_v2": {
+    "source_sealed": false,
+    "metadata_session": 57228,
+    "metadata_terminal": "UNKNOWN after disconnection",
+    "head_calls": 0,
+    "native_calls": 0,
+    "production_writes": 0
+  },
+  "storage": {
+    "library_increment_upload": "failed before upload due exec-server 502",
+    "full_v4_archive": "temporarily unreadable on offline execution host",
+    "original_reviews": "previously completed; exact bytes temporarily unreadable",
+    "recovery_sources": "Runtime commit aeaebfec32d2ba5e9d1d4b4208bf51974e5684e0",
+    "local_environment": "reconnected; original /tmp research directory absent on restored environment",
+    "v5": "planned independent requalification from exact saved 1536 rows; no execution yet"
+  }
+}

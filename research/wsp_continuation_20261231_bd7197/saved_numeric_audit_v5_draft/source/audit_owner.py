@@ -1,4 +1,9 @@
 """One new bounded physical audit; historical executions and outputs stay immutable."""
+import sys
+sys.dont_write_bytecode=True
+from pathlib import Path
+if next(Path(__file__).resolve().parent.rglob('*.pyc'),None) is not None:
+    raise RuntimeError('Unbound task bytecode caches are prohibited')
 import argparse
 import math
 import os
@@ -13,6 +18,7 @@ import stage_owner as stage
 from shared5 import *
 
 def launch(freeze,freeze_sha,review,review_sha):
+    os.umask(0o077)
     start=time.monotonic();deadline=start+OUTER_SECONDS
     f=check_freeze(freeze,freeze_sha);check_review(review,review_sha,freeze_sha)
     output=Path(f['output_root']);artifact=Path(f['artifact_path'])
@@ -45,6 +51,7 @@ def execute(freeze,freeze_sha,review,review_sha):
     f=check_freeze(freeze,freeze_sha);check_review(review,review_sha,freeze_sha)
     output=Path(f['output_root']);artifact=Path(f['artifact_path'])
     outer=float(os.environ['SAVED_AUDIT_V5_OUTER_DEADLINE'])
+    read_guard=install_task_input_guard(f,output,metadata_paths=(freeze,review),artifact_path=artifact)
     intent=read_json(output/'OUTER_INTENT.json')
     if (intent['execution_id'],intent['freeze_sha256'],intent['review_sha256'])!=(EXECUTION_ID,freeze_sha,review_sha):
         raise ValueError('Outer identity changed')
@@ -83,10 +90,13 @@ def execute(freeze,freeze_sha,review,review_sha):
             c['deterministic_generator_replays'],n['actual_readout_enclosures_completed'],
             n['completed_pair_checkpoints'],n['completed_family_checkpoints'])!=(1536,122880,1474560,1536,24576,768,6):
             raise ValueError('Exact new-operation accounting mismatch')
+        if n['explicit_rng_activity']!=full_panel_explicit_rng_activity():
+            raise ValueError('Explicit saved-seed RNG activity accounting mismatch')
         counts=dict(schema='hepta.saved-audit-current-accounting.v5',execution_id=EXECUTION_ID,
             actual_new=dict(integer_reference_histories=1536,integer_reference_events=122880,
                 integer_reference_hypothesis_updates=1474560,deterministic_generator_replays=1536,
                 deterministic_bootstrap_replays=6,stored_readout_enclosures=24576,
+                explicit_rng_activity=n['explicit_rng_activity'],
                 core_calls=0,model_forwards=0,cold_replays=0,new_independent_seeds=0,new_sample_generation=0),
             logical_unique_panel=dict(rows=1536,core_calls=252034),
             logical_panel_counts_are_not_actual_new_or_actual_cumulative_counts=True,
@@ -96,6 +106,9 @@ def execute(freeze,freeze_sha,review,review_sha):
             new_scientific_seconds_including_spawn_import_and_reap=elapsed)
         durable_json(output/'CURRENT_ACCOUNTING.json',counts,exclusive=True)
         check_freeze(freeze,freeze_sha)
+        check_review(review,review_sha,freeze_sha)
+        if read_guard['unbound_task_file_read_attempts'] or read_guard['immutable_task_file_write_attempts']:
+            raise ValueError('Owner task input guard recorded a refused I/O attempt')
         receipt.update(status='numerical_phase_completed_pending_outer_terminal',counts_finalized=True,
             numeric_result_sha256=digest(output/'NUMERIC_COMPLETION.json'),
             current_accounting_sha256=digest(output/'CURRENT_ACCOUNTING.json'),
@@ -110,6 +123,7 @@ def execute(freeze,freeze_sha,review,review_sha):
         stage.STOP_REQUESTED=False
         signal.setitimer(signal.ITIMER_REAL,max(.001,outer-time.monotonic()))
         receipt['owner_seconds_to_receipt']=time.monotonic()-entered
+        receipt['runtime_task_input_read_guard']=dict(read_guard)
         receipt['maximum_owner_rss_bytes']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
         receipt['maximum_leaf_rss_bytes']=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss*1024
         durable_json(output/'ACTUAL_EXECUTION.json',receipt)
