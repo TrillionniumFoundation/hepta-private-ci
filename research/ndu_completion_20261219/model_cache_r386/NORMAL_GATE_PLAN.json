@@ -1,0 +1,100 @@
+{
+  "schema": "R386_MODELS_CACHE_NORMAL_GATE_PLAN_V1",
+  "status": "UNRUN_SOURCE_ONLY",
+  "base_commit": "7db5844140eb7433add4b0f50677f6d1f0b4d8a8",
+  "lock_blob": "a85fff734f48c1661b2ebb6c98e167c55f8756ac",
+  "lock": {
+    "bytes": 419881,
+    "sha256": "70491b899f28f76e53dc901c1263e1a028d5e2decebae9268ce5ff0650d67a23"
+  },
+  "toolchain": "1.96.0",
+  "stages": [
+    {
+      "order": 1,
+      "patch": "01_CACHE_TRANSACTION.patch",
+      "changed_lines": 319
+    },
+    {
+      "order": 2,
+      "patch": "02_MANAGER_SNAPSHOT.patch",
+      "changed_lines": 222,
+      "requires_stage": 1
+    }
+  ],
+  "commands": [
+    {
+      "phase": "test",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-models-manager"
+      ],
+      "required": true
+    },
+    {
+      "phase": "optional_real_consumer_test",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-core"
+      ],
+      "required": false,
+      "before": "fix",
+      "scope": "Full unchanged consumer crate, including injected_models_cache; no test-name filter."
+    },
+    {
+      "phase": "fix",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-models-manager"
+      ],
+      "required": true,
+      "requires_all_selected_tests_pass": true
+    },
+    {
+      "phase": "fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "required": true,
+      "tests_after": false
+    }
+  ],
+  "cwd": "<independent exact checkout>/codex-rs",
+  "runner": {
+    "justfile_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "nextest_runner_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+    "profile": "local",
+    "retries": 1,
+    "slow_timeout": {
+      "period": "30s",
+      "terminate_after": 2
+    },
+    "no_fail_fast": true
+  },
+  "guards": [
+    "3 existing source paths exact before; 2 new paths absent",
+    "Full fixed source/dependency/compile-data closure; no dependency, lock, feature, sandbox, threshold or runner edits",
+    "Capture full terminal/stdout/stderr and exact before/after sources",
+    "Stop dependent sequence on failure; no same-key replay; no tests after fix/fmt",
+    "Actual owner/resources and launch identity require Root's separate normal qualification"
+  ],
+  "execution": {
+    "rust_compile": 0,
+    "rust_test": 0,
+    "rust_fix": 0,
+    "rust_fmt": 0,
+    "H": 0,
+    "provider": 0,
+    "model": 0,
+    "ordinary_ref_write": 0
+  }
+}

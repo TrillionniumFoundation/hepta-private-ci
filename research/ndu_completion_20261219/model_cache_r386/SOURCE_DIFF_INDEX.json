@@ -1,0 +1,89 @@
+{
+  "status": "SOURCE_ASSEMBLY_ONLY",
+  "rust_compile": false,
+  "rust_tests": false,
+  "groups": [
+    {
+      "patch": "01_CACHE_TRANSACTION.patch",
+      "additions": 295,
+      "deletions": 24,
+      "changed_lines": 319,
+      "bytes": 15722,
+      "sha256": "603ca8b2762ba07fe734ab49a3cbb4391416012d470f7b77e568b33807a940b7",
+      "files": [
+        {
+          "path": "codex-rs/models-manager/src/cache.rs",
+          "before_absent": false,
+          "before": {
+            "bytes": 8440,
+            "sha256": "3ab76cc985da36c18cf16e298cb1632dcbb2b364ef31cd1b80ef10fbd5348c2c",
+            "git_blob": "470a9b5b75a4fef3a7a5683b9e089f1b5e4d8ed0"
+          },
+          "after": {
+            "bytes": 12158,
+            "sha256": "a2c24377245626914e3bf6f26972aa6121840a5fc2360316465104bb43ae2037",
+            "git_blob": "0ea704b2a78a26c941e917ba19d6d5727da3a7fe"
+          }
+        },
+        {
+          "path": "codex-rs/models-manager/src/cache_tests.rs",
+          "before_absent": true,
+          "before": null,
+          "after": {
+            "bytes": 6721,
+            "sha256": "1545e1a03fafe63c7339ce1d14c41839175ac426d1712de5fe36b00ff9ea4ad6",
+            "git_blob": "0ec2c10c68e832c4f5005fbf115ca734edbb182b"
+          }
+        }
+      ]
+    },
+    {
+      "patch": "02_MANAGER_SNAPSHOT.patch",
+      "additions": 174,
+      "deletions": 48,
+      "changed_lines": 222,
+      "bytes": 11783,
+      "sha256": "e6251c5d6c74b8fb0b14ace16ca0eebd84134ec3c62a1dfbb1e0e4c66e9f663d",
+      "files": [
+        {
+          "path": "codex-rs/models-manager/src/manager.rs",
+          "before_absent": false,
+          "before": {
+            "bytes": 23988,
+            "sha256": "2817cb8402e12fc757106857ba6bf0cfdb1ea4b3d91fdf6c56f12c78cd9c48e9",
+            "git_blob": "642641eb8eddab36dacc209d96f21d2dc416d741"
+          },
+          "after": {
+            "bytes": 24162,
+            "sha256": "825e3beaf37bc39f30006e6e1a76e7c49b1a964cc14dd9fc4a7971d439576062",
+            "git_blob": "8479faf32311387cbe8b19690731f407fb015944"
+          }
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager_tests.rs",
+          "before_absent": false,
+          "before": {
+            "bytes": 49781,
+            "sha256": "05713e18068ec138faad0c86bf0e3157978e4023c8123cc4db8995186bf486f5",
+            "git_blob": "6b4568acd78ae8bd9bec63f56d1230a754ccac7b"
+          },
+          "after": {
+            "bytes": 50674,
+            "sha256": "c684cb8a2fa0098f7f481d77bb37823424b7d507f571a79f97262caefb0a7bd7",
+            "git_blob": "eb188431910c9e4debf6ca442638bd643235378c"
+          }
+        },
+        {
+          "path": "codex-rs/models-manager/src/manager_cache_tests.rs",
+          "before_absent": true,
+          "before": null,
+          "after": {
+            "bytes": 3711,
+            "sha256": "ce85d18528f6b525e731821be26dae51be077944d4b999b1491df97d40fa6fed",
+            "git_blob": "e08dd8a811bf21046e062b578c09c15b70a1c63a"
+          }
+        }
+      ]
+    }
+  ]
+}
