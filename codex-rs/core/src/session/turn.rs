@@ -3104,6 +3104,12 @@ async fn try_run_sampling_request(
                 token_usage,
                 end_turn,
             } => {
+                // This terminal event passed the existing output-admission gate.
+                // Charge before any cancellable flush/event/state/contributor wait.
+                // The first Completed exits this attempt, so later duplicates cannot charge.
+                let budget_result = token_usage
+                    .as_ref()
+                    .map_or(Ok(()), |usage| sess.record_rollout_budget_usage(usage));
                 sess.services
                     .analytics_events_client
                     .track_code_mode_tool_call(
@@ -3130,7 +3136,11 @@ async fn try_run_sampling_request(
                 )
                 .await;
                 let budget_result = sess
-                    .record_token_usage_info(&turn_context, token_usage.as_ref())
+                    .record_token_usage_info_after_budget(
+                        &turn_context,
+                        token_usage.as_ref(),
+                        budget_result,
+                    )
                     .await;
                 should_emit_token_count = true;
                 should_emit_turn_diff = true;
@@ -3352,3 +3362,7 @@ pub(crate) fn get_last_assistant_message_from_turn<'a>(
 #[cfg(test)]
 #[path = "turn_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "completed_usage_tests.rs"]
+mod completed_usage_tests;

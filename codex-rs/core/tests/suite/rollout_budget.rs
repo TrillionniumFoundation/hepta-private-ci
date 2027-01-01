@@ -516,3 +516,64 @@ async fn restates_the_current_remainder_after_rollback() -> Result<()> {
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[test_case(false, 70 ; "first_valid_completion_only")]
+#[test_case(true, 100 ; "invalid_completion_does_not_charge_a_later_duplicate")]
+async fn terminal_completion_accounts_only_the_first_admitted_usage(
+    invalid_first_usage: bool,
+    expected_remaining: i64,
+) -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    let server = start_mock_server().await;
+    let mut first_completed = ev_completed_with_tokens("terminal-usage", /*total_tokens*/ 30);
+    if invalid_first_usage {
+        first_completed["response"]["usage"]["codex_rollout_budget_units"] = json!(-1);
+    }
+    let responses = mount_sse_sequence(
+        &server,
+        vec![
+            sse(vec![
+                ev_response_created("terminal-usage"),
+                first_completed,
+                ev_completed_with_tokens("terminal-usage", /*total_tokens*/ 70),
+            ]),
+            sse(vec![
+                ev_response_created("after-terminal"),
+                ev_completed("after-terminal"),
+            ]),
+        ],
+    )
+    .await;
+    let test = test_codex()
+        .with_config(|config| config.rollout_budget = Some(rollout_budget()))
+        .build(&server)
+        .await?;
+    test.submit_text("complete the first request").await?;
+    let mut errors = 0;
+    while let EventMsg::Error(error) = wait_for_event(&test.codex, |event| {
+        matches!(event, EventMsg::Error(_) | EventMsg::TurnComplete(_))
+    })
+    .await
+    {
+        assert!(invalid_first_usage, "valid terminal usage must not fail");
+        assert_eq!(
+            error.message,
+            "Fatal error: response.completed usage.codex_rollout_budget_units must be finite and non-negative"
+        );
+        assert_eq!(error.codex_error_info, Some(CodexErrorInfo::Other));
+        errors += 1;
+    }
+    assert_eq!(errors, usize::from(invalid_first_usage));
+    assert_eq!(responses.requests().len(), 1, "terminal usage must not retry");
+
+    test.submit_text("report the remaining budget").await?;
+    wait_for_event(&test.codex, |event| matches!(event, EventMsg::TurnComplete(_))).await;
+    let requests = responses.requests();
+    assert_eq!(requests.len(), 2);
+    assert_eq!(
+        rollout_budget_texts(&requests[1]).last(),
+        Some(&rollout_budget_message(expected_remaining)),
+    );
+    Ok(())
+}

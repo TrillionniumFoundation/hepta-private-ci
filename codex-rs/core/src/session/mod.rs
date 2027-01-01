@@ -234,6 +234,7 @@ pub(crate) mod step_context;
 mod thread_settings;
 pub(crate) mod time_reminder;
 mod token_budget;
+mod token_usage;
 pub(crate) mod turn;
 pub(crate) mod turn_context;
 mod turn_input;
@@ -5083,42 +5084,6 @@ impl Session {
             .await;
         self.send_token_count_event(turn_context).await;
         result
-    }
-
-    pub(crate) async fn record_token_usage_info(
-        &self,
-        turn_context: &TurnContext,
-        token_usage: Option<&TokenUsage>,
-    ) -> CodexResult<()> {
-        if let Some(token_usage) = token_usage {
-            let token_info = {
-                let mut state = self.state.lock().await;
-                state
-                    .update_token_info_from_usage(token_usage, turn_context.model_context_window());
-                if matches!(
-                    turn_context.config.model_auto_compact_token_limit_scope,
-                    AutoCompactTokenLimitScope::BodyAfterPrefix
-                ) {
-                    state.ensure_auto_compact_window_server_prefill_from_usage(token_usage);
-                }
-                state.token_info()
-            };
-            let budget_result = self.record_rollout_budget_usage(token_usage);
-            if let Some(token_info) = token_info.as_ref() {
-                for contributor in self.services.extensions.token_usage_contributors() {
-                    contributor
-                        .on_token_usage(
-                            &self.services.session_extension_data,
-                            &self.services.thread_extension_data,
-                            turn_context.extension_data.as_ref(),
-                            token_info,
-                        )
-                        .await;
-                }
-            }
-            budget_result?;
-        }
-        Ok(())
     }
 
     pub(crate) async fn recompute_token_usage(&self, turn_context: &TurnContext) {
