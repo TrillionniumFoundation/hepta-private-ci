@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-zip-carrier-review",
+  "review_date": "2027-01-01",
+  "review_timezone": "America/New_York",
+  "source_commit": "2ec80ac8117bfb0ab64f0999305fb304ae85b30c",
+  "scanner_version": "2.4.3",
+  "prior_fixed_source_capsule_sha256": "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02",
+  "review_method": "Original hosted job 164728787150 contains exactly 43 additional current-scan occurrences and no missing prior findings. Each occurrence was located in a data_base64 field of one of the two unchanged carriers. Strict chunk decoding verifies byte lengths, contiguous offsets, version identity where recorded, and chunk and archive SHA256. This review covers lexical context and byte identity, not the scientific validity or execution of archived work. Prior sealed reviews, historical findings, scanner configuration, ignore files and payloads retain their original bytes.",
+  "configuration": {
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac"
+  },
+  "entries": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/gamma_history_control_v1/actual_rog_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "5ace62332bf500aa07ee540f26d28f96c70f5cee",
+      "review_basis": "encoded source payload",
+      "review_note": "All 33 occurrences are inside data_base64 values. Strict Base64 decoding verifies 27 contiguous chunks and every recorded chunk length and SHA256. The assembled ZIP has 1718746 bytes, SHA256 4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844, and 131 directory members. No archive member was extracted or executed. The carrier and scanner configuration remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 29,
+          "diagnostic_sha256": "161a9ceecf833636ebc554a74ebfb3d0cf9db92677e36fdd491808bee83ed7ad",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "0e76cf62883b9692fbdc107124e05720d880b717aed48ec051dff0efbbc3b3cc",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "4a7a500854887c4473ad3a67d33910ec5cfa0a8d7bdcf2e04407d6eee21effcf",
+          "count": 1
+        },
+        {
+          "line": 36,
+          "diagnostic_sha256": "e24c6599de9f3341e073a19c3d9bece6a56e285cbfce6d9ebfe328d9e0303ea7",
+          "count": 1
+        },
+        {
+          "line": 50,
+          "diagnostic_sha256": "877d00aa36d5a3c9a54025341cb0f420ff7e03e217f2c1acc67653b35deea968",
+          "count": 1
+        },
+        {
+          "line": 64,
+          "diagnostic_sha256": "a9c66806b45b85bc7881d79d810e44b2ecf0badcd2a5fbee15405fb6b390e2b4",
+          "count": 1
+        },
+        {
+          "line": 64,
+          "diagnostic_sha256": "bc1a2e3a4a7ea6258c5bad9550fe7349cda6e2ac14f04aedb9284fcc2105f2bc",
+          "count": 1
+        },
+        {
+          "line": 71,
+          "diagnostic_sha256": "1136fdee98a565ef83fb25af2379038000e89099007eabcea37c534aa7817237",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "4d174e47ba51ca3eebc67f4c1f445ce066d607b4cfeb17abd6819adc410203cb",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 78,
+          "diagnostic_sha256": "d13b602f26c2172e174da0ac842bd5c972f3e8e4e70a9c0d5c3dc2b6df4be18d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "570ad7c411bee44ab13fe06b5a68de9ab3915d9a452ceb3a91cbe334e7135e3d",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "613cdc1e561dea08791850894845e03d708e3f9b309bd233579edf0eccfe4b22",
+          "count": 1
+        },
+        {
+          "line": 85,
+          "diagnostic_sha256": "daaca6894569a03e3f8d1a91d37b2bf80644225ddb3b5c6bacf05c2e1b8d6851",
+          "count": 1
+        },
+        {
+          "line": 92,
+          "diagnostic_sha256": "2c81bdf07150d1f365de96db061a542b6c7b6aebc3580b1c46b480133e284a43",
+          "count": 1
+        },
+        {
+          "line": 99,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 106,
+          "diagnostic_sha256": "fa288876268b34ef2993d063a5c5311a43db4f5a1704752a814b7dea90a49f3f",
+          "count": 1
+        },
+        {
+          "line": 113,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 2
+        },
+        {
+          "line": 113,
+          "diagnostic_sha256": "564eaf3890d466e5a6119292178272408ac9c6449a4b2d00a09374545fe896f8",
+          "count": 1
+        },
+        {
+          "line": 120,
+          "diagnostic_sha256": "43e3d0b4d0f7b3a87f2614a42c70d1df8143c87469c78d1db258aa3e6f963199",
+          "count": 1
+        },
+        {
+          "line": 120,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 127,
+          "diagnostic_sha256": "8f42715c689d7a7281f8a7a6fe182f3eb92db31aceb74440074ed7210580acaa",
+          "count": 1
+        },
+        {
+          "line": 127,
+          "diagnostic_sha256": "b2f4aac7c52cf4704c68d4155259464c3349e3a22aac0195de897d60d4a6419b",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "0153ce12a0f498aaa50d6350451365d60b48142c10f49be6af40562d262d0955",
+          "count": 1
+        },
+        {
+          "line": 134,
+          "diagnostic_sha256": "527f28268b4700e38154f139d0f7aac3e57a9cf119c091cceee1f1599b360df7",
+          "count": 1
+        },
+        {
+          "line": 148,
+          "diagnostic_sha256": "a5d4fbe912c8466f01044be5977a7f1ad7d948b06bd47a7f15bd81ea3d6fdae5",
+          "count": 1
+        },
+        {
+          "line": 148,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 155,
+          "diagnostic_sha256": "dafce97d8c91410e49c71f6112d51008304d6ae6dbaf593eae5c2c90e71b785d",
+          "count": 1
+        },
+        {
+          "line": 169,
+          "diagnostic_sha256": "0ed9735367adfd12181295970e022d458c1d1c313489c47d712dae549bd5ad98",
+          "count": 1
+        },
+        {
+          "line": 169,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        },
+        {
+          "line": 190,
+          "diagnostic_sha256": "7d7e8f17f0dddac287ff8257cb34027462995f864093f4f73bda9938c449186b",
+          "count": 1
+        },
+        {
+          "line": 197,
+          "diagnostic_sha256": "17e91a47a8df6bd313be889c8cc5a1610366667b32b521029940ad902494c3a2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/hia_owner_window_python23_actual_v1/ZIP_BYTE_CARRIER_V1.json",
+      "blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1",
+      "review_basis": "encoded source payload",
+      "review_note": "All 10 occurrences are inside data_base64 values. Strict Base64 decoding verifies 13 contiguous chunks and every recorded chunk length and SHA256. The assembled ZIP has 829520 bytes, SHA256 7779eb2105ba35c66c6f5d0a12a6c8ae665d62424df8702c35cbd170194cb580, and 111 directory members. No archive member was extracted or executed. The carrier and scanner configuration remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 17,
+          "diagnostic_sha256": "9a3ab632494814f541ba1c99cc67aa2001b02423f30d3cd6272a8fc9006b2ffb",
+          "count": 1
+        },
+        {
+          "line": 17,
+          "diagnostic_sha256": "e84aaffb0dc7dffd26d5f743440890020d349590836a70df27934e0b20dd4687",
+          "count": 1
+        },
+        {
+          "line": 23,
+          "diagnostic_sha256": "44d154aefc800d57324bd4e715cf3b9dc0c4487fd7bc7b7a8580c894255b44d9",
+          "count": 1
+        },
+        {
+          "line": 23,
+          "diagnostic_sha256": "acf0f864b92496975875596c243ee689f437f2484a2f0955db6c740a5cdcd442",
+          "count": 1
+        },
+        {
+          "line": 29,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "2d4ec9af34fff435991e469086dbc2cbd796512b812a0898b57ce74b8138d325",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "5f42951550dea518753bb8d1a5cdca8acf860501fbc0d0d70ff93b21087c2aa9",
+          "count": 1
+        },
+        {
+          "line": 41,
+          "diagnostic_sha256": "bc18fbe4155ea0d03f7c6177e8124ddf6a664e4ecbdda78d437d3e6883b199a4",
+          "count": 1
+        },
+        {
+          "line": 53,
+          "diagnostic_sha256": "a7f7c87f4160ccf3845e22de9e0eba95ff96381d66b56f5e149350198f5c703e",
+          "count": 1
+        },
+        {
+          "line": 59,
+          "diagnostic_sha256": "8db92b45d19ddb8825ac25e320f3e2a45b90c8bb0268d3319506ea1fbdcf7ba5",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "existing_encoding_warnings": []
+}

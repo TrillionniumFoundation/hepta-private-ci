@@ -118,6 +118,11 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
+CURRENT_ZIP_CARRIER_PATH = "scripts/codespell_zip_carrier_review.json"
+CURRENT_ZIP_CARRIER_DIGEST = (
+    "b9cda82b0ecf08415f30d36cbeffc416d59299349b36c977268fd73c706c2416"
+)
+CURRENT_ZIP_CARRIER_COMMIT = "2ec80ac8117bfb0ab64f0999305fb304ae85b30c"
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -599,6 +604,31 @@ def load_source_capsule_review(data, expected_digest):
     )
 
 
+def load_zip_carrier_review(data, expected_digest):
+    """Bind two reviewed ZIP carriers without changing any prior scan scope."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("ZIP carrier review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != CURRENT_ZIP_CARRIER_COMMIT
+        or review.get("prior_fixed_source_capsule_sha256")
+        != CURRENT_SOURCE_CAPSULE_DIGEST
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("ZIP carrier source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-zip-carrier-review",
+        (2, 43, 0),
+        {"encoded source payload"},
+    )
+
+
 def combine_main_sync_review(current, main_review):
     """Count an identically bound shared source once; reject other overlap."""
     current_files, current_expected, current_warnings = current
@@ -828,6 +858,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
         )
+        zip_carrier_path = root / CURRENT_ZIP_CARRIER_PATH
+        zip_carrier = load_zip_carrier_review(
+            zip_carrier_path.read_bytes(), CURRENT_ZIP_CARRIER_DIGEST
+        )
+        zip_carrier_blob = actual_blob(root, CURRENT_ZIP_CARRIER_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), zip_carrier
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -915,6 +953,8 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, CURRENT_ZIP_CARRIER_PATH) != zip_carrier_blob:
+            raise ValueError("ZIP carrier review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -931,6 +971,9 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_zip_carrier_review(
+            zip_carrier_path.read_bytes(), CURRENT_ZIP_CARRIER_DIGEST
+        )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -945,6 +988,8 @@ def main():
             "review of 22 diagnostics and no encoding warnings, plus the separate main continuation review of 120 diagnostics and no encoding warnings. The 3 identical "
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
+            "and no encoding warnings. "
+            "The separate ZIP carrier review adds exactly 43 diagnostics "
             "and no encoding warnings. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
