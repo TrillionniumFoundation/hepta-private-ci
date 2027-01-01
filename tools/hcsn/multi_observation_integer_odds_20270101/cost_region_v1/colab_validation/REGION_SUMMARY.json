@@ -1,0 +1,348 @@
+{
+  "current_costs": [
+    "2/25",
+    "7/50"
+  ],
+  "endpoint_forward_rows": {
+    "first_lower.forward": 9,
+    "first_upper.forward": 9,
+    "second_lower.forward": 9,
+    "second_upper.forward": 9
+  },
+  "envelope_only_negative": {
+    "details": {
+      "bellman:-1:0": "3969/6844",
+      "bellman:-1:1": "547/6844",
+      "bellman:-1:2": "0",
+      "bellman:-1:3": "1/1160",
+      "bellman:-2:0": "4/5",
+      "bellman:-2:1": "0",
+      "bellman:-2:2": "719/68440",
+      "bellman:-2:3": "1/25",
+      "bellman:0:0": "18/59",
+      "bellman:0:1": "18/59",
+      "bellman:0:2": "33/3422",
+      "bellman:0:3": "0",
+      "bellman:1:0": "547/6844",
+      "bellman:1:1": "3969/6844",
+      "bellman:1:2": "0",
+      "bellman:1:3": "1/1160",
+      "bellman:2:0": "0",
+      "bellman:2:1": "4/5",
+      "bellman:2:2": "719/68440",
+      "bellman:2:3": "1/25",
+      "envelope:0": "-1/812",
+      "envelope:1": "489/8260",
+      "positive_cost:0": "1/29",
+      "positive_cost:1": "28/295"
+    },
+    "name": "envelope_needed_beyond_internal_bellman",
+    "passed": true
+  },
+  "envelope_threshold": "1/28",
+  "expected_refusals": [
+    {
+      "details": {
+        "message": "whole-interior Bellman optimality",
+        "type": "ValueError"
+      },
+      "name": "below_first:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "whole-interior Bellman optimality",
+        "type": "ValueError"
+      },
+      "name": "above_first:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "whole-interior Bellman optimality",
+        "type": "ValueError"
+      },
+      "name": "below_second:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "whole-interior Bellman optimality",
+        "type": "ValueError"
+      },
+      "name": "above_second:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "new envelope exceeds cached interior",
+        "type": "ValueError"
+      },
+      "name": "envelope_only_rejection:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "nonempty cached interior required",
+        "type": "ValueError"
+      },
+      "name": "empty_source:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "fixed source utilities required",
+        "type": "ValueError"
+      },
+      "name": "changed_utility:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "channel",
+        "type": "ValueError"
+      },
+      "name": "invalid_channel:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "fixed-other-cost keys",
+        "type": "ValueError"
+      },
+      "name": "extra_fixed_key:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "positive fixed costs",
+        "type": "ValueError"
+      },
+      "name": "nonpositive_fixed:expected_refusal",
+      "passed": true
+    },
+    {
+      "details": {
+        "message": "arithmetic budget",
+        "type": "ValueError"
+      },
+      "name": "arithmetic_budget:expected_refusal",
+      "passed": true
+    }
+  ],
+  "exterior_points": [
+    {
+      "advantage": "1/28",
+      "belief": "1/28",
+      "index": -3
+    },
+    {
+      "advantage": "1/28",
+      "belief": "27/28",
+      "index": 3
+    }
+  ],
+  "halfspace_count": 24,
+  "halfspace_kinds": {
+    "bellman": 20,
+    "envelope": 2,
+    "positive_cost": 2
+  },
+  "head_id": "d011510a50992e82c01555bb29203b512afc589eb632d7dd33e4bf2c9689b0f5",
+  "heavy_counter_totals": {
+    "cache_generations": 0,
+    "linear_solves": 0,
+    "policy_evaluations": 0
+  },
+  "manual_outside_binding_checks": [
+    {
+      "details": "-3/2000",
+      "name": "below_first:manual_binding_value",
+      "passed": true
+    },
+    {
+      "details": "-1/12000",
+      "name": "above_first:manual_binding_value",
+      "passed": true
+    },
+    {
+      "details": "-23/16000",
+      "name": "below_second:manual_binding_value",
+      "passed": true
+    },
+    {
+      "details": "-1/800",
+      "name": "above_second:manual_binding_value",
+      "passed": true
+    }
+  ],
+  "request_id": "hcsn-f7fe-cost-region-colab-v1",
+  "schema": "hepta.cost-region.cloud-regional-summary.v1",
+  "scope": "fixed utilities and law; full cached-interior Bellman plus envelope inclusion",
+  "sections": {
+    "closed_singleton": {
+      "section": {
+        "always_tight": [
+          "bellman:-2:1",
+          "bellman:-1:2",
+          "bellman:0:3",
+          "bellman:1:2",
+          "bellman:2:0"
+        ],
+        "binding_lower": [
+          "bellman:0:2"
+        ],
+        "binding_upper": [
+          "bellman:-1:1",
+          "bellman:1:0"
+        ],
+        "channel": 0,
+        "empty": false,
+        "fixed_other_costs": {
+          "1": "12/55"
+        },
+        "infeasible_fixed_constraints": [],
+        "lower": "3/44",
+        "lower_closed": true,
+        "upper": "3/44",
+        "upper_closed": true
+      },
+      "sha256": "02e98060a8aaaee6a2545fffdbf18133031796b0d7b7735bdc60831db6b644af"
+    },
+    "crossed_bounds_empty": {
+      "section": {
+        "always_tight": [
+          "bellman:-2:1",
+          "bellman:-1:2",
+          "bellman:0:3",
+          "bellman:1:2",
+          "bellman:2:0"
+        ],
+        "binding_lower": [
+          "bellman:0:2"
+        ],
+        "binding_upper": [
+          "bellman:-1:1",
+          "bellman:1:0"
+        ],
+        "channel": 0,
+        "empty": true,
+        "fixed_other_costs": {
+          "1": "1/4"
+        },
+        "infeasible_fixed_constraints": [],
+        "lower": "5/64",
+        "lower_closed": true,
+        "upper": "9/160",
+        "upper_closed": true
+      },
+      "sha256": "94c8e53192922ed935f449aa8cd69a24f8d0105e5caae5d720dcbacca06f6ac3"
+    },
+    "empty": {
+      "section": {
+        "always_tight": [
+          "bellman:-2:1",
+          "bellman:-1:2",
+          "bellman:0:3",
+          "bellman:1:2",
+          "bellman:2:0"
+        ],
+        "binding_lower": [
+          "envelope:0"
+        ],
+        "binding_upper": [
+          "bellman:-1:3",
+          "bellman:1:3"
+        ],
+        "channel": 0,
+        "empty": true,
+        "fixed_other_costs": {
+          "1": "1/100"
+        },
+        "infeasible_fixed_constraints": [
+          "bellman:-2:3",
+          "bellman:2:3",
+          "envelope:1"
+        ],
+        "lower": "1/28",
+        "lower_closed": true,
+        "upper": "-43/800",
+        "upper_closed": true
+      },
+      "sha256": "c35520ea31ffed662b96e2cec1f8c5206969f049a5933a9399965acad80faafa"
+    },
+    "first_cost_section": {
+      "section": {
+        "always_tight": [
+          "bellman:-2:1",
+          "bellman:-1:2",
+          "bellman:0:3",
+          "bellman:1:2",
+          "bellman:2:0"
+        ],
+        "binding_lower": [
+          "bellman:0:2"
+        ],
+        "binding_upper": [
+          "bellman:-1:3",
+          "bellman:1:3"
+        ],
+        "channel": 0,
+        "empty": false,
+        "fixed_other_costs": {
+          "1": "7/50"
+        },
+        "infeasible_fixed_constraints": [],
+        "lower": "7/160",
+        "lower_closed": true,
+        "upper": "233/2800",
+        "upper_closed": true
+      },
+      "sha256": "0583c59f9b773680fd7f38f88891555d36fafa7fe29e0bc0f0704e5123939dde"
+    },
+    "second_cost_section": {
+      "section": {
+        "always_tight": [
+          "bellman:-2:1",
+          "bellman:-1:2",
+          "bellman:0:3",
+          "bellman:1:2",
+          "bellman:2:0"
+        ],
+        "binding_lower": [
+          "bellman:-1:3",
+          "bellman:1:3"
+        ],
+        "binding_upper": [
+          "bellman:-1:1",
+          "bellman:1:0"
+        ],
+        "channel": 1,
+        "empty": false,
+        "fixed_other_costs": {
+          "0": "2/25"
+        },
+        "infeasible_fixed_constraints": [],
+        "lower": "202/1475",
+        "lower_closed": true,
+        "upper": "14/75",
+        "upper_closed": true
+      },
+      "sha256": "0b667c58e0f860f9b447e5f3d2190675f1a9ed407fe390174a30595c32ddb150"
+    }
+  },
+  "source_I": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "witness_policy": [
+    -1,
+    0,
+    1,
+    0,
+    -1
+  ]
+}
