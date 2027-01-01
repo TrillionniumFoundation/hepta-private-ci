@@ -1,0 +1,34 @@
+{
+  "schema": "ndu.root.private-input-and-scan-v4-admission.v1",
+  "status": "PASS",
+  "actual_packet_git_blob": "cb7d542b44620b6a90c7e5db9d2bc6acf867893f",
+  "source_packet_git_blob": "9c96492d221f756716c243808730320f36023c83",
+  "actual_members_verified": 18,
+  "source_members_verified": 14,
+  "actual_terminal_and_streams_joined": true,
+  "private_snapshot_sha256": "5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04",
+  "private_snapshot_identity": [
+    66306,
+    43284488,
+    33216,
+    1000,
+    1000,
+    1,
+    6215008,
+    1798808067678475369,
+    1798808067687475322
+  ],
+  "independent_file_info_version": "66306:43284488:6215008:1798808067678475369:1798808067687475322",
+  "source_changes_only": [
+    "OUT",
+    "JUST"
+  ],
+  "generic_guards_unchanged": true,
+  "resource_limits_unchanged": true,
+  "source_only_at_admission": true,
+  "idempotency_key": "ndu-r386-ai395-migration-source-scan-282018-v3",
+  "H_calls": 0,
+  "model_calls": 0,
+  "Rust_tests": 0,
+  "limitation": "The completed copy and independent read are not atomic exclusion of future writers. The scanner must recheck its pinned input; migration and Rust validation remain unexecuted."
+}

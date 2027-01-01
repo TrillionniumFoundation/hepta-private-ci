@@ -1,0 +1,11 @@
+# Actual private just snapshot V2
+
+One authorized original H job ran once and succeeded: `1a2d150dd14-5600-a84`, key `ndu-r386-just-private-snapshot-282018-v2`. Its original request/start/terminal and complete 827-byte stdout plus empty stderr are included, with dual EOF, durable output and confirmed terminal publication. No prior request was replayed. V1 remains unexecuted.
+
+The four complete remote metadata files are present both inside their original MCP receipt and as independently hash-checked extracted bytes. They bind the admitted owner/config, exact result and metadata index. A separate native file_info observed the private 6,215,008-byte input with full SHA256 `5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04`, mode 0700, one link, and exact version `66306:43284488:6215008:1798808067678475369:1798808067687475322`. All nanosecond and fingerprint values were decoded using Python integers, never round-tripped through JavaScript numbers.
+
+The binary input itself is retained at `rog:/home/qian-qi/ndu-r386-just-private-input-282018-v2/just`. It is explicitly not embedded in this metadata packet or downloaded locally. The audited remote owner read every original byte, wrote the new copy, fsynced it and read every copied byte back. The additional native file_info independently hashed the complete new file. This packet preserves all original receipts supporting those observations; it does not pretend to contain the binary payload.
+
+`VERIFY_ACTUAL.py` performed only local bounded receipt/hash/identity joins and passed 507 checks. The complete result is `verified_v1/VERIFICATION.json`. The original source packet is embedded unmodified; its SOURCE_ONLY label describes its historical pre-dispatch status and is not an actual-result label. No owner or model was imported or rerun by the verifier.
+
+Five source-ancestor descriptor/path samples matched across this copy interval, and the original leaf retained its exact full nine-field identity. These are sampled checks and do not exclude external concurrent writers. No old source or configuration was changed. No just command, Rust gate, AI395 transfer, source scanner, HIA or model run is asserted by this snapshot success. A separately reviewed scanner binding is still required.
