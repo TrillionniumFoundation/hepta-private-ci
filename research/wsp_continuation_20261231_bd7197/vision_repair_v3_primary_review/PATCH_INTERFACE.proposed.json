@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.vision-repair.patch-interface-proposal.v1",
+  "status": "DESIGN_ONLY_NOT_AUTHOR_CODE",
+  "scientific_execution_admitted": false,
+  "author_builder_identity": null,
+  "proposed_required_bindings": [
+    "parent_container_bytes_sha256",
+    "decoded_tensor_schema_sha256",
+    "model_graph_and_connections_sha256",
+    "builder_source_sha256",
+    "operation_schema_sha256",
+    "dtype_layout_endianness_rounding_profile_sha256",
+    "program_bytes_sha256",
+    "exact_write_set",
+    "candidate_word_bytes_sha256",
+    "target_consumer_source_sha256",
+    "protected_inputs_identity",
+    "reference_task_semantics"
+  ],
+  "qualifications": {
+    "declarative_program_valid": false,
+    "actual_builder_deterministic": false,
+    "candidate_in_author_language": null,
+    "actual_target_words_match": false,
+    "parent_norm_and_layer_caps_pass": false,
+    "rank_and_fixed_factor_reachability_pass": false,
+    "protected_behavior_pass": false,
+    "task_quality_pass": false,
+    "production_adoption_admitted": false
+  },
+  "required_program_semantics": {
+    "operation_list": "Explicit whitelist; do not infer implementation from a paper table.",
+    "tensor_identifier": "Immutable schema entry, not a runtime name heuristic.",
+    "graph_pair": "Explicit verified edge with separate graph identity; storage adjacency alone is not accepted as graph proof.",
+    "sequence": "Specify whether each operation reads the previous result or original snapshot.",
+    "aliasing": "Reject or make simultaneous source snapshot semantics explicit.",
+    "installation": "Direct target words or additive delta must be distinguished and tested.",
+    "arithmetic": "Declare actual dtype, rounding, overflow/subnormal/nonfinite behavior and arithmetic backend.",
+    "rejection": "No writes before complete validation, or proven rollback of the entire write set.",
+    "parent": "Before and after hashes and restore probes are independent evidence.",
+    "limits": "Operation, index, changed-word, memory, CPU, wall and call limits are separately bound."
+  },
+  "pocket_additional_contract": {
+    "native_factor_budget_is_not_effective_norm_budget": true,
+    "fixed_non_A_factors_including_B_must_match": true,
+    "original_nested_forward_semantics_required": true,
+    "multi_constraint_parent_budget_intersection_required": true,
+    "posterior_model_or_image_statistics_do_not_imply_financial_value_semantics": true
+  },
+  "proposed_execution_order": [
+    "validate_source_and_inputs",
+    "build_isolated_candidate",
+    "check_actual_write_set_and_bits",
+    "check_original_constraints",
+    "consume_frozen_quality_protocol",
+    "restore_and_verify",
+    "separately_decide_adoption"
+  ],
+  "missing_information_is_not_a_pass": true
+}

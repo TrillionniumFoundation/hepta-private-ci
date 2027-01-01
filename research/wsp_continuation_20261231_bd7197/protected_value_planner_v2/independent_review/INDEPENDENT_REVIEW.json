@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.protected-value-planner.independent-review.v2",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "mathematical_review_pass": true,
+  "source_semantics_review_pass": true,
+  "scope": "PURE_STATIC_MATHEMATICAL_AND_SOURCE_EVIDENCE_REVIEW_NO_EXECUTION_ADMISSION",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "dd0ac0248bea21bad66be3da3e3682e592a754d5",
+  "proof_blob": "71d598bb1b2e931c144e77012ff9665ebffee335",
+  "proof_bytes": 15599,
+  "proof_sha256": "990b5340d092f7b3a3e98bc42a53e822f9c86462e615bf0484db07cc26834c55",
+  "source_freeze_sha256": "25a39fcf637b1dcc14a801e0efdcfef8c58cd8faa844bc9511a0634c188177ea",
+  "source_member_count": 8,
+  "freeze_bound_members": 7,
+  "all_source_bindings_verified": true,
+  "old_document": {
+    "tree": "8ee24ba557898d0db9d008234a9c93f890e86172",
+    "proof_blob": "cfa740382f42f52796afbce1c9887549f79bc589",
+    "review_tree": "99edd2737d3c5258c51f99601a195060d157c380",
+    "review_blob": "048860a7c308039247691f6e6a2200be78add05c",
+    "mathematical_review_pass": true,
+    "review_pass": false,
+    "preserved_unchanged": true
+  },
+  "theorems": [
+    {
+      "id": 1,
+      "pass": true,
+      "conditions": [
+        "frozen real features",
+        "linear editable matrix domain",
+        "exact logit protection",
+        "rank statement concerns the effective increment"
+      ],
+      "checks": [
+        "consistency iff D=DE+E",
+        "complete projector solution",
+        "unique minimum Frobenius matrix",
+        "rank(A*)=rank(D)",
+        "fixed-B input/output consistency",
+        "zero/rank-deficient cases"
+      ]
+    },
+    {
+      "id": 2,
+      "pass": true,
+      "conditions": [
+        "M symmetric positive definite",
+        "one stated ellipsoid",
+        "linear equalities",
+        "original parent center"
+      ],
+      "checks": [
+        "range(CM^-1C^T)",
+        "minimum point and q*",
+        "affine-image residual",
+        "fixed other-layer spending",
+        "PSD/null-space exclusions",
+        "multiple budgets retained as intersection"
+      ]
+    },
+    {
+      "id": 3,
+      "pass": true,
+      "conditions": [
+        "same initial external state and common noise",
+        "same transition/reward/terminal kernels",
+        "same complete causal controls including all relevant costs"
+      ],
+      "checks": [
+        "pathwise induction",
+        "well-defined common return functional",
+        "cached class identity insufficient",
+        "extra parameter or compute penalties excluded unless included"
+      ]
+    },
+    {
+      "id": 4,
+      "pass": true,
+      "conditions": [
+        "fixed scenario probabilities",
+        "complete returns affine in declared decision coordinates",
+        "beta>=0 and delta>0",
+        "compact convex attainment or explicit unconstrained case",
+        "SOC-representable constraints for SOCP claim"
+      ],
+      "checks": [
+        "variance norm",
+        "concavity",
+        "epigraph beta=0 and zero cost coefficients",
+        "strictly increasing inverse with valid domain",
+        "three unconstrained SPD threshold cases",
+        "prior result reused, not newly discovered"
+      ]
+    }
+  ],
+  "delta_findings": [
+    {
+      "id": "ACT_COUNT_NOT_CLASS",
+      "status": "FIXED",
+      "count_field": "ACT40_ACT_count",
+      "count": 0,
+      "rows": 40,
+      "source_class_map": {
+        "ACT": 0,
+        "ESCALATE": 1
+      },
+      "interpretation": "All ESCALATE under saved binary-output validity; no new row recomputation."
+    },
+    {
+      "id": "AFFINE_PARENT_RESIDUAL",
+      "status": "PASS",
+      "identity": "||w0+Jx-wp||^2=(x-c)^T J^T J(x-c)+||e||^2",
+      "c": "-J+ (w0-wp)",
+      "e": "(I-JJ+)(w0-wp)",
+      "fixed_layer_cost_must_be_subtracted": true
+    },
+    {
+      "id": "PROXY_MARGIN_DIRECTION",
+      "status": "FIXED",
+      "true_lower": "proxy_margin - epsilon",
+      "proxy_required": "required_true_margin + epsilon",
+      "uniform_domain_error_required_for_domain_certificate": true
+    },
+    {
+      "id": "MONOTONE_INVERSE_DOMAIN",
+      "status": "FIXED",
+      "argmax_only": true,
+      "concavity_after_transform_not_claimed": true
+    },
+    {
+      "id": "PRIOR_NDU_ATTRIBUTION",
+      "status": "FIXED",
+      "prior_blob": "5c56ff0d44ab815847860721968fe8840d3f9f2c",
+      "theorem_not_counted_as_new_discovery": true
+    }
+  ],
+  "nonblocking_integration_limits": [
+    "Separate ellipsoid feasibility is not joint feasibility; retain every original per-layer/global constraint.",
+    "Rank(D)<=r plus a linear ellipsoid minimum cannot independently certify rank-and-budget intersection.",
+    "An arbitrary rank constraint or two-factor trainable LoRA is not automatically convex or SOC-representable.",
+    "LoRA product rank and relative-product increment rank differ; fixed-B scope must be established.",
+    "Null-space quotient requires all retained constraints to be invariant, or explicit treatment of null-space variables.",
+    "F32/error/causal-state semantics remain distinct from real linear algebra."
+  ],
+  "public_saved_evidence": {
+    "result_blob": "0bdca87c2ccf9f325b32955b9ab4583ffea2bfe4",
+    "result_sha256": "c8f30b968e2dd04f31f1f9349f8da9856f2230d1302148eead3dec66687752c2",
+    "reported_ACT_counts": [
+      0,
+      0,
+      0
+    ],
+    "reported_PRICE_hits": [
+      9,
+      9,
+      9
+    ],
+    "reported_ACT_costs": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "fields_read_not_metrics_recomputed": true,
+    "private_row_arrays_decoded": false
+  },
+  "review_operations": {
+    "scientific_numeric_execution": 0,
+    "model_import": 0,
+    "source_compile": 0,
+    "SVD_inverse_solver": 0,
+    "private_array_decode": 0,
+    "forward": 0,
+    "training": 0,
+    "RNG": 0,
+    "H": 0,
+    "native": 0,
+    "refs_modified": 0
+  },
+  "scientific_execution_admitted": false,
+  "actual_parameter_feasibility_qualified": false,
+  "live_control_equivalence_qualified": false,
+  "financial_NDU_gain_qualified": false,
+  "production_adoption_admitted": false,
+  "conclusion": "PASS for v2 conditional mathematical planner and corrected saved-result semantics. No execution, actual-domain, or production admission."
+}

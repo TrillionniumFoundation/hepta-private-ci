@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.protected-value-planner.source-binding.v1",
+  "source_repository": "TrillionniumFoundation/hepta-runtime",
+  "source_commit": "a8b6aaf329637ecc91f47f9dc501d1eaa9b4f93a",
+  "source_directory": "experiments/weight/pocket_scorer3_factor_owner_v2/source",
+  "files": [
+    {
+      "path": "source_reference/model.py",
+      "bytes": 11087,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+      "git_blob_sha1": "a4a594f87f530191cb11487a26885a8178fc8845"
+    },
+    {
+      "path": "source_reference/resident_model.py",
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+      "git_blob_sha1": "44d2bc3f597d44162b933adf212d2b0f705e0545"
+    },
+    {
+      "path": "source_reference/act_contract.py",
+      "bytes": 14738,
+      "sha256": "c0c274e9552edfb15e48c8c25bbd7d92529c2b8bf8ad896a0db73842d73fad1a",
+      "git_blob_sha1": "753a5121d320bed9597e03e85903f237071c4604"
+    }
+  ],
+  "source_derived_semantics": {
+    "ACT_ESCALATE": "FROZEN_PARENT_ANSWER_CORRECTNESS_ACT_VS_ESCALATE",
+    "trade_permission": false,
+    "Call_Put_equivalence_claimed": false,
+    "per_layer_relative_limit": 0.005,
+    "global_relative_limit": 0.0025,
+    "budget_basis": "EFFECTIVE_PRETRAINED_WEIGHT_NOT_LORA_FACTOR_NORM"
+  },
+  "prior_actual_r5": {
+    "repository": "TrillionniumFoundation/heptatrader",
+    "commit": "154404aa025255ba16276ed7473d0579adcf4a3b",
+    "path": "docs/research/wsp_checkpoint_20261231_bd719/scorer3_cached_compare_r5/actual/ACTUAL_COMPARISON_ZH.md",
+    "train_rows": 32,
+    "ACT_protect_rows": 40,
+    "Brier": {
+      "identity": 0.7949825836913207,
+      "direct": 0.7949743680855335,
+      "BP64": 0.7949813768438904
+    },
+    "hits_all": 9,
+    "ACT_mean_original_proxy_cost_all": 0.5,
+    "fresh_holdout": false,
+    "live_control_trace_recorded": false,
+    "ACT40_ACT_count_all": 0,
+    "ACT40_ESCALATE_count_all": 40,
+    "choice_count_is_not_class_index": true
+  },
+  "new_source_status": "ORIGINAL_THEOREMS_PASS_CORRECTED_SEMANTICS_AND_AFFINE_ANCHOR_SUPPLEMENT_PENDING_DELTA_REVIEW",
+  "new_models": 0,
+  "new_training_steps": 0,
+  "new_forward_calls": 0,
+  "new_native_calls": 0,
+  "production_adoptions": 0,
+  "orders": 0,
+  "source_research_reuse": {
+    "portfolio": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "674c31fe574561dd0492aca1eee649e3147b0e3b",
+      "path": "research/wsp_continuation_20261231_bd7197/new_math_supplements/global_ndu_portfolio_v1/GLOBAL_NDU_FIXED_LAW_PORTFOLIO_ZH.md",
+      "bytes": 4603,
+      "sha256": "7c05eed7403c0effd0c5a765273ac0351bd84426dcd4ea0c68711d1d31c5588e",
+      "git_blob_sha1": "5c56ff0d44ab815847860721968fe8840d3f9f2c"
+    },
+    "semantic_control_rule": {
+      "repository": "TrillionniumFoundation/heptatrader",
+      "commit": "154404aa025255ba16276ed7473d0579adcf4a3b",
+      "path": "docs/research/wsp_checkpoint_20261231_bd719/semantic_six_map_v2/SEMANTIC_CONNECTIONS_ZH.md",
+      "blob": "a0d3275da9f01edfab9faea59993c86ed85fc0c3"
+    }
+  }
+}

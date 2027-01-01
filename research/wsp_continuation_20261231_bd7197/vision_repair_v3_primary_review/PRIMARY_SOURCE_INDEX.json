@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.vision-repair-v3.primary-source-index.v1",
+  "paper": {
+    "id": "arXiv:2611.28781v3",
+    "title": "Where Does Weight-Space Programming Help in Repairing Vision Models?",
+    "abstract_url": "https://arxiv.org/abs/2611.28781",
+    "revision_url": "https://arxiv.org/html/2611.28781v3",
+    "revision_submitted_utc": "2026-12-24T10:31:21Z",
+    "observation_kind": "Official arXiv rendered HTML and version metadata",
+    "rendered_html_raw_file_custody": false,
+    "raw_source_archive_obtained": false,
+    "implementation_repository_verified": null,
+    "source_refs": [
+      "turn584750916view0",
+      "turn582692185view0",
+      "turn330465932view0",
+      "turn293637432view0",
+      "turn596082737view0",
+      "turn132388483view3"
+    ],
+    "selected_sections": [
+      "2",
+      "5",
+      "C",
+      "D.3",
+      "G.5",
+      "G.9",
+      "H.1",
+      "H.2",
+      "H.3",
+      "H.4",
+      "H.5",
+      "H.7",
+      "H.9",
+      "K",
+      "M",
+      "O"
+    ]
+  },
+  "official_background": [
+    {
+      "id": "P2",
+      "title": "PyTorch 2.1 BatchNorm2d",
+      "url": "https://docs.pytorch.org/docs/2.1/generated/torch.nn.BatchNorm2d.html",
+      "source_ref": "turn874849459view0",
+      "scope": "General normalization semantics; not a claim that this exact version was used for every author experiment"
+    },
+    {
+      "id": "P3",
+      "title": "PyTorch 2.1 LayerNorm",
+      "url": "https://docs.pytorch.org/docs/2.1/generated/torch.nn.LayerNorm.html",
+      "source_ref": "turn874849459view1",
+      "scope": "General input-dependent normalization semantics"
+    },
+    {
+      "id": "P4",
+      "title": "A Systematic Study into Weight-Space Programming",
+      "url": "https://arxiv.org/abs/2612.48142",
+      "author_project_url": "https://jiawen-dai.github.io/Systematic-Study-WSP-Page/",
+      "source_refs": [
+        "turn274549673view0",
+        "turn758444972view2",
+        "turn874849459view2"
+      ],
+      "scope": "Availability only; no numerical replication claim"
+    }
+  ],
+  "byte_verified_small_sources": [
+    {
+      "kind": "internal_source",
+      "id": "I1",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "71d598bb1b2e931c144e77012ff9665ebffee335",
+      "bytes": 15599,
+      "sha256": "990b5340d092f7b3a3e98bc42a53e822f9c86462e615bf0484db07cc26834c55"
+    },
+    {
+      "kind": "internal_source",
+      "id": "I2",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "blob": "a4a594f87f530191cb11487a26885a8178fc8845",
+      "bytes": 11087,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+    },
+    {
+      "kind": "internal_source",
+      "id": "I3",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "blob": "44d2bc3f597d44162b933adf212d2b0f705e0545",
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    {
+      "kind": "author_repository_readme",
+      "id": "P5",
+      "repository": "Jiawen-Dai/Systematic-Study-WSP",
+      "commit": "5a2a19d80aecc463f5112f717e83f273e5e1f972",
+      "tree": "2ee125c7a954a4e1ef2fcf38229107fa867277bb",
+      "blob": "8e2b94de15f925d39769354f8a1b2cc5e0f6696e",
+      "bytes": 74,
+      "sha256": "db7e88fbb7e36c727c96c6c1fbf803988efd5be92ca06f2ccde9ff380176a951"
+    }
+  ],
+  "sibling_repository_observation": {
+    "repository": "Jiawen-Dai/Systematic-Study-WSP",
+    "commit": "5a2a19d80aecc463f5112f717e83f273e5e1f972",
+    "tree": "2ee125c7a954a4e1ef2fcf38229107fa867277bb",
+    "recursive_tree_truncated": false,
+    "file_count": 1,
+    "paths": [
+      "README.md"
+    ],
+    "code_release_state_at_observed_commit": "COMING_SOON",
+    "experiment_reproduced": false
+  },
+  "bounded_availability_search": {
+    "primary_places_consulted": [
+      "Official arXiv abstract/version page",
+      "Official v3 HTML links and references",
+      "Author-linked project/GitHub for arXiv 2612.48142",
+      "GitHub code and repository searches for the main identifier and title"
+    ],
+    "result": "No author implementation or case-level data/run package for 2611.28781v3 was located and byte-verified in these consulted sources.",
+    "limitations": [
+      "Search non-detection does not prove global nonexistence.",
+      "Failed source/PDF retrieval is not evidence that an artifact does not exist.",
+      "Reading-list and third-party summaries were not used to support scientific claims."
+    ],
+    "no_indirect_blog_results_used_as_evidence": true
+  },
+  "project_comparison_scope": {
+    "Dec9": "Previously reviewed current-source experiment from FabSchmeiss/FromDiagnosisToRepair@76a4b00513e4d1abb55794efd6617ce3dbd22168; no new actual-result claim here.",
+    "SCAN": "Previously reviewed WeightCode source and frozen direct-edit / teacher-Adam experiments; this package makes no new score computation or fair-superiority claim.",
+    "HIA": "Previously reviewed transaction and source contracts; successful component execution is separate from task quality. No new SDK/native qualification.",
+    "Pocket": "I2 and I3 actual source semantics re-read and hashed for this review.",
+    "Protected planner": "I1 v2 proof re-read and hashed; its results remain conditional on its stated law, representation and budget assumptions."
+  }
+}

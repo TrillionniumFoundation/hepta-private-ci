@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.scan-exposure-order.owner-terminal.v1",
+  "status": "completed",
+  "execution_id": "wsp-bd719729-scan-exposure-order-factorial-once-v1",
+  "science_key": "wsp-bd719729-scan-exposure-order-factorial-once-v1",
+  "worker_spawn_attempts": 1,
+  "popen_returned": true,
+  "worker_first_observed_returncode": 0,
+  "cleanup": {
+    "term_attempted": false,
+    "final_group_kill_attempted": true,
+    "worker_reaped": true,
+    "adopted_children": [],
+    "all_direct_children_reaped": true,
+    "worker_waitid_code": 0,
+    "worker_returncode": 0
+  },
+  "failure": null,
+  "artifact_manifest": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-scan-exposure-order-factorial-bd719729-v1/execution_once/ARTIFACT_MANIFEST.json",
+    "bytes": 22219,
+    "sha256": "bb3a98785488a293e4ef5e3482420c812d570def2a44ca8cf3064cd554737a2f"
+  },
+  "logs": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-scan-exposure-order-factorial-bd719729-v1/execution_once/worker.stdout",
+      "bytes": 0
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-scan-exposure-order-factorial-bd719729-v1/execution_once/worker.stderr",
+      "bytes": 0
+    }
+  ],
+  "actual_cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2d17b4910-5600-d74.service",
+    "cpu_max": "400000 100000",
+    "memory_max": 2147483648
+  },
+  "cgroup_cpu_before_terminal_fsync_usec": 544242362,
+  "cgroup_cpu_may_include_other_members_and_is_conservative": true,
+  "elapsed_before_terminal_fsync_s": 166.56981489699683,
+  "requires_external_exit0_after_fsync": true,
+  "subprocess_cpu_limits_are_not_an_aggregate_cpu_claim": true
+}

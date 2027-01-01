@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.vision-repair-component.external-tool-observation.v1",
+  "kind": "Serialization of original tool return object; not network wire bytes",
+  "execution_id": "vision-repair-component-bd719729-v2",
+  "source_freeze_sha256": "4ba5f25796243cdcfc2c3e2538cd75c405d6e34f761fa8043a323013bb4f9229",
+  "exact_command": "set -o noclobber\nexport OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1\nTIMEFORMAT='WSP_COMPONENT_BASH_TIME real=%R user=%U sys=%S'\ntime '/usr/bin/timeout' '--signal=KILL' '10s' '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '-I' '-B' '/dev/shm/bd719729_wsp/vision_repair_component_v2/source/run_once.py' '--freeze-sha256' '4ba5f25796243cdcfc2c3e2538cd75c405d6e34f761fa8043a323013bb4f9229' > '/dev/shm/bd719729_wsp/vision_repair_component_v2/EXTERNAL_STDOUT.txt' 2> '/dev/shm/bd719729_wsp/vision_repair_component_v2/EXTERNAL_STDERR.txt'",
+  "exact_workdir": "/dev/shm/bd719729_wsp/vision_repair_component_v2",
+  "actual_tool_result": {
+    "chunk_id": "45e174",
+    "wall_time_seconds": 0.392192539,
+    "exit_code": 0,
+    "original_token_count": 14,
+    "output": "WSP_COMPONENT_BASH_TIME real=0.416 user=0.319 sys=0.148\n"
+  },
+  "scientific_dispatch_count": 1,
+  "result_sha256": "2944e78f2df5a5623bf993f6ff52ee6e1615c7d842548877cd4b4f449c4875cf",
+  "unknown_or_failed_scientific_dispatches": 0,
+  "retries": 0
+}

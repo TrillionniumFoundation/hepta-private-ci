@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.diagnosis-repair.colab-current-source-review.v1",
+  "execution_id": "wsp-bd719729-dec9-current-source-colab-once-v1",
+  "review_pass": true,
+  "scientific_execution_admitted": true,
+  "approval_scope": "SOURCE_APPROVAL_FOR_ONE_FIXED_ROOT_AUTHORIZED_FUTURE_COLAB_EXECUTION; not an actual numerical result",
+  "root_separate_admission_required": true,
+  "source_freeze_sha256": "d87f5b6ad55a816c118870348705d372ae35156e674c664ac383c212c67371b6",
+  "fixed_inputs_sha256": "7c2294c6c9081257f1e12719a7e0e99812dec25a6f8a17bcf455da27cac067c3",
+  "cloud_metadata_sha256": "6cdabee6282e3f96eae5f573032fcd38ce4ac8dd400ff3919fee7bbe9187a332",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "9b15fbcbd1f85c98ed8cee988b257c4f0f310430",
+  "source_tree_original_files": 27,
+  "source_tree_original_bytes": 574716,
+  "source_bound_files": 13,
+  "source_bound_bytes": 164680,
+  "reviewer": "/root/hia_resume",
+  "author_is_not_reviewer": true,
+  "readback": {
+    "all27_original_blobs": true,
+    "all13_freeze_members_exact": true,
+    "stage_request_stdin_exact_JSON_payload": true,
+    "source_package16_files_match_raw": true,
+    "official_original_computation_sources": 5,
+    "official_commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+    "official_repository": "FabSchmeiss/FromDiagnosisToRepair",
+    "original_sources_identity": "Five numerical source originals independently fetched from their fixed Git commit and SHA/length matched; no function or model was executed."
+  },
+  "crosscheck": {
+    "path": "SOURCE_CROSSCHECK.json",
+    "bytes": 10061,
+    "sha256": "712aa8cd48454d8ada375f4156faa8d607a855cba8b9bed6be46664255251429"
+  },
+  "source_files": [
+    {
+      "path": "source/original_nodes.py",
+      "bytes": 6323,
+      "sha256": "1688a6540cf68e116e48b0cf41eb5f8f62c35ddc6dfde0d4e50486dfd9978349"
+    },
+    {
+      "path": "source/idx_adapter.py",
+      "bytes": 10905,
+      "sha256": "d78deeaf734e9260114d09d2d77106d782632ba495f253a71ab885ddaf71887e"
+    },
+    {
+      "path": "source/panel_core.py",
+      "bytes": 10506,
+      "sha256": "895669dbb47642bf19bcde6f5c2939a483a274645d07996fa47fe443a55b74d8"
+    },
+    {
+      "path": "source/once_common.py",
+      "bytes": 9123,
+      "sha256": "48116fd29f72c71ac501ad4f58245967a0eda45d56bf03849cdbd27d93f75b34"
+    },
+    {
+      "path": "source/prepare_once.py",
+      "bytes": 7666,
+      "sha256": "993c628fa003c9d6232d7d704ab3858442e6bdb9298465c2a9473afefb0305bc"
+    },
+    {
+      "path": "source/run_worker.py",
+      "bytes": 15097,
+      "sha256": "e1a7634e8107e1366c0d00df1d7e86e18513528cba1cc1434682fa96bcac2af9"
+    },
+    {
+      "path": "source/run_supervisor.py",
+      "bytes": 12260,
+      "sha256": "544b7cab4937fc2b46271c14b70c9eb6fc3577ec14b0055f38bc11d82edb7d3f"
+    },
+    {
+      "path": "source/cloud_entry.py",
+      "bytes": 17872,
+      "sha256": "c565cb7369e82f212bb92157668edb897a59cfeade99581bc45e6e2f242c02c9"
+    },
+    {
+      "path": "source/render_submission.py",
+      "bytes": 3725,
+      "sha256": "a9a5576bcf68e0a38b4e727bf036771492b4a472a5c1a32df9e2705882032915"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 6039,
+      "sha256": "027d49036d2e617249b5aa48052ed5d6b68023accfd0f747d2934891865388c8"
+    },
+    {
+      "path": "FIXED_INPUTS.json",
+      "bytes": 22388,
+      "sha256": "7c2294c6c9081257f1e12719a7e0e99812dec25a6f8a17bcf455da27cac067c3"
+    },
+    {
+      "path": "CLOUD_METADATA.json",
+      "bytes": 34803,
+      "sha256": "6cdabee6282e3f96eae5f573032fcd38ce4ac8dd400ff3919fee7bbe9187a332"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 7973,
+      "sha256": "45ef23811bc96b5dbdce82538c10619bca197288c60c7e298ab2817b5fb7eb4e"
+    }
+  ],
+  "checks": [
+    {
+      "id": "original_numeric_nodes",
+      "pass": true,
+      "evidence": [
+        "source/original_nodes.py",
+        "original train_small_models.py, confirmatory/baselines.py, review_followup/methods.py, harness.py, confirmatory/prepare.py"
+      ],
+      "finding": "AST assembly selects fixed original top-level computations and the original Evaluator.metrics method, including decorators, without rewriting their bodies. Module dependency namespaces are explicit. Source-file hashes and selected AST/source-segment digests are checked and recorded at execution. Full original modules, unavailable historical panel/config/selfcheck, QP and external model agents are not imported or reconstructed. New choices/scheduling are explicitly new adapter semantics."
+    },
+    {
+      "id": "fixed_state_and_proposals",
+      "pass": true,
+      "finding": "Three seeds times BASE/BIAS/US1 give nine fixed checkpoints. Each MLP32 has exactly four F32 tensors and25450 parameters. Each case has source1+bias1+all/localized analytical2*8+all/localized Adam2*9=36 persisted logical slots, total324. All candidate states preserve original hidden tensors. Non-bias heads retain all original biases; localized heads preserve every other row byte-for-byte. Source state canonical identities are checked before/after generation, validation and test."
+    },
+    {
+      "id": "direct_math_and_strong_comparator",
+      "pass": true,
+      "finding": "Original directions executes ridge and pinv plus original-baseline parity solve/pinv, hence18 completed solves and18 pinvs across9 successful calls. Margin3/ridge_factor1/pinv_rtol1e-5, strengths.25/.5/.75/1 and diagnosed repair-recall row are fixed. Full-strength candidate byte parity is a hard gate. Bias-outlier uses the original median/MAD semantics. Adam is a fixed1000-epoch, four-batch trajectory in each of18 scopes, uses original private Generator seed20261118 and no validation/test feedback, with nine predeclared snapshots. This is a substantive fixed comparison, not a claim that the methods have equal compute or identical search budgets."
+    },
+    {
+      "id": "training_and_rng_accounting",
+      "pass": true,
+      "finding": "18000 returned epoch yields imply72000 original F.linear/loss backward/optimizer steps and18000 randperm calls by the inspected original generator. These are explicitly source-inferred completed counts, not independently instrumented internal calls. Nine case torch.manual_seed42 calls and18 private seeded generators occur. The972 metric factories plus27 generation factories are source-accounted; initialization random draw counts remain unknown. Failure retains incomplete/unreturned work as UNKNOWN rather than inferring zero."
+    },
+    {
+      "id": "data_and_test_seal",
+      "pass": true,
+      "finding": "Fixed ordered manifest partitions all60000 training indices into unused53821, repair200 and validation5979, with disjointness, exact index hashes and repair20/class. Original data_for maps raw uint8 to float()/255 without augmentation. All324 heads, all validation results and all9 choices are create-only/fsynced in GLOBAL_SELECTION_SEAL before load_test_once decodes the test IDX or labels. The test loader revalidates seal/head identities. Raw test bytes may be downloaded/decompressed/hashed earlier, explicitly distinguished from semantic test decode. No test-selected winner or test-based adaptation is present."
+    },
+    {
+      "id": "metrics_capture_and_counts",
+      "pass": true,
+      "finding": "Original metrics body is retained. One observational hook captures finite output argmax without returning a replacement or adding a forward. For each fixed slot there are one repair batch, six validation batches and ten test batches. Thus972 metric calls,5508 extra hook argmax/finite checks and972 persisted uint8 vectors with5241996 bytes. The original integer confusion matrix must match the hook predictions and labels. Additional feature/baseline/direction computations are separate;5508 is not asserted to be the count of every model operation in the whole run. Independent saved-data validation remains future work."
+    },
+    {
+      "id": "selection_semantics",
+      "pass": true,
+      "finding": "Only validation metrics enter the new selector. Each family uses strict positive balanced-accuracy gain and per-class recall loss<=.02, with fixed F64 update-norm/menu tie breaking; source is always an eligible fallback. The baseline source/ridge/pinv reuses existing metric results and original strict-improvement ordering. Bias-outlier raw result is separately reported. Source checkpoint training already selected an epoch on the same validation set; no new holdout claim is made. Within-seed variants are paired; there are only three source seeds."
+    },
+    {
+      "id": "public_input_transport",
+      "pass": true,
+      "finding": "All33 descriptor outputs match11 official files,9 checkpoints,9 training metadata and4 raw MNIST IDX files. Official Git paths are fixed to one commit; S3 gzip URLs are fixed. HTTPS uses default TLS verification, no redirect handler, no retry, and one request/intent per object. Per-object extents and total completed compressed transport<=20000000 are checked; raw decompressed bytes/SHA are precommitted. Gzip transport hashes are observed rather than invented historical identities. No Pocket tensors/labels/private credentials enter this workload."
+    },
+    {
+      "id": "new_environment_qualification",
+      "pass": true,
+      "finding": "The old metadata records Python3.13.18, Torch2.14.1+cpu, NumPy2.4.6, SciPy1.16.3 and Torchvision0.29.1+cpu on two visible CPUs. Its allocation is not reused. The new task must recheck exact interpreter ELF, all12 frozen distribution metadata files and fixed versions/affinity. Torch/NumPy .py and shared-library entries are selected from the exact anchored RECORDs and individually hashed; loaded stdlib is an observed subset. This is not an assertion of complete runtime-image or all transitive-library equivalence. Any mismatch rejects before numerical work."
+    },
+    {
+      "id": "parent_child_process_boundary",
+      "pass": true,
+      "finding": "The cloud parent never imports numerical packages; fixed audit allows exactly one scientific subprocess argv. Parent uses the same process for bootstrap and supervisor. Child is isolated Python -I -B, denies further process/network work, and installs signal handlers before unblocking inherited ALRM/XCPU. Popen and leader registration are signal-masked; WNOWAIT holds the owned leader until final PGID KILL and direct wait. Only this owned group is cleaned. Error/unknown scopes are preserved and never automatically retried."
+    },
+    {
+      "id": "absolute_resource_composition",
+      "pass": true,
+      "finding": "Bootstrap including source/download/runtime verification must complete before task-start+90s. Supervisor entry remains within that gate and has480s success/484s hard absolute interval. The full cloud task has590s success/594s hard cleanup within the normal600s provider contract. Parent CPU20/21s and512MiB AS apply to its cumulative process lifetime; hard limits are temporarily high enough before fork for the child's960/961s CPU and8GiB AS, then lowered after spawn. Child inherits only two bound CPUs; original4 numerical threads are explicit oversubscription.2GiB worker RSS is a success gate, not a claimed physical cgroup limit. Log/output/artifact caps are checked after termination as well as during work."
+    },
+    {
+      "id": "durability_and_failure_publication",
+      "pass": true,
+      "finding": "Success requires all fixed numerical counts, input identity postcheck, completed child return, output bounds, full archive readback and final fsync deadlines. Inner scientific archive includes raw public inputs and source; outer ZIP is<=31MiB with1MiB reserved for summary and total32MiB artifact profile. Failure preserves durable prefixes or the available inner archive, with incomplete-input/full-completion flags kept false. A terminal JSON written before final fsync/deadline is never sufficient: external exit status and later checks can still be failure. Python startup/allocation/collect/release costs remain separately observed, not added to overlapping prefixes."
+    },
+    {
+      "id": "renderer_and_route",
+      "pass": true,
+      "finding": "Actual independent review and separate Root admission are required, with exact source/input/environment identities and fixed resource object. The renderer embeds raw frozen source plus one invocation trailer, verifies identities, compile-checks syntax only and enforces262144 UTF8 bytes. The reviewed stage request contains the exact create-only materializer and16-file payload; no scientific import occurs there. Plan explicitly selects normal qiqian Colab CPU/public-ml-600s-work1g-art32m-v1,600s, and exactly the two outputs. Root retains plan/execute/collect and owned-runtime release responsibility."
+    }
+  ],
+  "fixed_completed_counts": {
+    "cases": 9,
+    "slots_per_case": 36,
+    "slots": 324,
+    "adam_trajectories": 18,
+    "adam_epoch_yields": 18000,
+    "optimizer_steps_source_derived": 72000,
+    "metric_calls": 972,
+    "metric_batches": 5508,
+    "prediction_bytes": 5241996,
+    "generation_model_constructors_source_derived": 27,
+    "metric_model_constructors": 972,
+    "raw_bytes": 54950048
+  },
+  "execution_prerequisites": [
+    "Root separately creates true ROOT_ADMISSION.json binding this exact review SHA and frozen RESOURCE; templates are not authorization.",
+    "Stage/render must complete once with original files preserved; actual normal plan must bind exact final_submission.py and official public resource profile.",
+    "New cloud runtime must satisfy every same-run metadata and byte identity gate; the prior allocation is not a substitute.",
+    "Only Root dispatches the single scientific task. Failure/UNKNOWN must not trigger automatic replay or reduced menus.",
+    "Observed actual result, external terminal, complete archive and an independent saved-data review are required before reporting numerical completion or comparative quality.",
+    "Final collection and release of only the owned allocated runtime must be checked from normal router receipts; the request filename alone is not a release receipt."
+  ],
+  "nonblocking_limits": [
+    "Cannot promise all324 slots will fit480s before execution; bounded failure is preferable to silently truncating the menu.",
+    "Source review is not formal verification of PyTorch kernels or the whole interpreter.",
+    "No numerical execution, array read, checkpoint decode, RNG draw, scientific process, H request, model forward, training, or output reconstruction was performed by this reviewer.",
+    "No historical missing-panel replication, Hepta checkpoint repair, NDU/global-optimality or financial-gain claim follows from this package.",
+    "Parent construction/RSS and exact bound-file hashes still must be observed in the fresh cloud execution; source inspection alone does not establish them."
+  ],
+  "blockers": [],
+  "reviewer_execution_counts": {
+    "H_requests": 0,
+    "cloud_allocations": 0,
+    "target_function_executions": 0,
+    "Python_compile_by_reviewer": 0,
+    "numerical_imports": 0,
+    "checkpoint_decodes": 0,
+    "IDX_decodes": 0,
+    "model_forwards": 0,
+    "training_steps": 0
+  },
+  "production_adoption_admitted": false,
+  "no_branch_refs_updated": true
+}

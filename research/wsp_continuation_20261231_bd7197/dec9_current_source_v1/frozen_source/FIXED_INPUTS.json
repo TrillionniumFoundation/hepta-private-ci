@@ -1,0 +1,571 @@
+{
+  "schema": "hepta.diagnosis-repair.colab-fixed-public-inputs.v1",
+  "official_repository": "FabSchmeiss/FromDiagnosisToRepair",
+  "official_commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+  "official_source_root": "official",
+  "raw_root": "raw",
+  "official_files": [
+    {
+      "path": "official/review_followup/methods.py",
+      "bytes": 7732,
+      "sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2"
+    },
+    {
+      "path": "official/review_followup/manifest.json",
+      "bytes": 8062,
+      "sha256": "9f6851419b5f1c27a8d1dce061a9872090734766f74decef108b574adcf21739"
+    },
+    {
+      "path": "official/confirmatory/baselines.py",
+      "bytes": 5055,
+      "sha256": "62863d8e9f52fc617e459703175465504fd69b119bff2da5a622b5dad0da7866"
+    },
+    {
+      "path": "official/confirmatory/baseline_config.json",
+      "bytes": 1162,
+      "sha256": "e6c9bb6e203d784bded0944332a0baf2294d67e91c699578b13451536c66e4d7"
+    },
+    {
+      "path": "official/confirmatory/config.json",
+      "bytes": 317,
+      "sha256": "b21f8684ab242477f32f5355ff32147081ae3ba1a992164450877beab3c8f7b5"
+    },
+    {
+      "path": "official/confirmatory/prepare.py",
+      "bytes": 6646,
+      "sha256": "ff241d7109c732cb07fac024987b81c0cf180846c89b7891496d38f444b34caf"
+    },
+    {
+      "path": "official/confirmatory/split_hashes.json",
+      "bytes": 570,
+      "sha256": "f6fe2cd5840a001fe0d4f27d17458aa29797748ee7881133530b6f881c5b15a4"
+    },
+    {
+      "path": "official/harness.py",
+      "bytes": 14388,
+      "sha256": "52b3a3c18cc5c4ea980a0dbde81acd4315d569f620a424efd290b8a4ea063dba"
+    },
+    {
+      "path": "official/train_small_models.py",
+      "bytes": 13207,
+      "sha256": "2d8c4e54fe67e77002cf320ede173a50178c9cfdd609b2cdd40b2801bfc500bb"
+    },
+    {
+      "path": "official/harness_private/manifest.json",
+      "bytes": 650098,
+      "sha256": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd"
+    },
+    {
+      "path": "official/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ],
+  "raw_files": [
+    {
+      "path": "raw/train-images-idx3-ubyte",
+      "bytes": 47040016,
+      "sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db"
+    },
+    {
+      "path": "raw/train-labels-idx1-ubyte",
+      "bytes": 60008,
+      "sha256": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5"
+    },
+    {
+      "path": "raw/t10k-images-idx3-ubyte",
+      "bytes": 7840016,
+      "sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7"
+    },
+    {
+      "path": "raw/t10k-labels-idx1-ubyte",
+      "bytes": 10008,
+      "sha256": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+    }
+  ],
+  "cases": [
+    {
+      "seed": 1001,
+      "variant": "BASE",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/1001/BASE/model.pt",
+        "bytes": 103945,
+        "sha256": "30d00e9865c3e0a0618986cc1ff3ad6ea54eafe61f08b48e5c34dd54926cdb6b"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/1001/BASE/training.json",
+        "bytes": 977,
+        "sha256": "9285f5917978f8aa87ea64f418d53f7ec206db1f6ec2c4a7be4b795431d50529"
+      }
+    },
+    {
+      "seed": 1001,
+      "variant": "BIAS",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/1001/BIAS/model.pt",
+        "bytes": 103945,
+        "sha256": "77d3c7edc20147b0417b8a8e2d30b75594c2d23a62938ddc9ed0461a882eda46"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/1001/BIAS/training.json",
+        "bytes": 258,
+        "sha256": "55731bbd8199b67371754a8aa4907cc2f22646714c46685fc82260d6653ff790"
+      }
+    },
+    {
+      "seed": 1001,
+      "variant": "US1",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/1001/US1/model.pt",
+        "bytes": 103945,
+        "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/1001/US1/training.json",
+        "bytes": 974,
+        "sha256": "e08d551e81243d16c2c7edaa3759ac5dd3e9ebf9b83622082364362d31dd78a5"
+      }
+    },
+    {
+      "seed": 2002,
+      "variant": "BASE",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/2002/BASE/model.pt",
+        "bytes": 103945,
+        "sha256": "96cb15502e34eb3b278dd785fa5e9c5ba5d61aa294f3c68fbd0f058014ded9ff"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/2002/BASE/training.json",
+        "bytes": 977,
+        "sha256": "b31cbc66ec7c3689da47796e1efd0cee5215c7360ea882eeafc2b1546966c264"
+      }
+    },
+    {
+      "seed": 2002,
+      "variant": "BIAS",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/2002/BIAS/model.pt",
+        "bytes": 103945,
+        "sha256": "54ea1a7411e6db9c3ce8c2b97851e47bdda8519fef632cb32ccb52975daf59f2"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/2002/BIAS/training.json",
+        "bytes": 258,
+        "sha256": "7eb5126ba43a064127d150f33859c5030892c7ecf09d2e111ec67547fdf0c240"
+      }
+    },
+    {
+      "seed": 2002,
+      "variant": "US1",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/2002/US1/model.pt",
+        "bytes": 103945,
+        "sha256": "f28ef14fd9193f98105d89094109806552e795005837672c96272db40044883d"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/2002/US1/training.json",
+        "bytes": 975,
+        "sha256": "dd0a1586f8efd0fffd2b5e4fe1c1e27de9bb4cab68ce137a4bfb5444d5933d59"
+      }
+    },
+    {
+      "seed": 3003,
+      "variant": "BASE",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/3003/BASE/model.pt",
+        "bytes": 103945,
+        "sha256": "a628d29f8fd0b6d73442deadf610d26d1b40487d88295304c715aa61d0dc4ea1"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/3003/BASE/training.json",
+        "bytes": 977,
+        "sha256": "3a8a05a3d3526c426f2b809c07b145d314b2da4951fc8a2a98a4fa95ed83c6a6"
+      }
+    },
+    {
+      "seed": 3003,
+      "variant": "BIAS",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/3003/BIAS/model.pt",
+        "bytes": 103945,
+        "sha256": "a25b21a695bfa2e2bc327721fb316ddf59d5b80710e7e241217db69536f68b59"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/3003/BIAS/training.json",
+        "bytes": 258,
+        "sha256": "3ca74078301c527e5053f52755e395956383b14fbc280bd0d9f30cb1effa24ef"
+      }
+    },
+    {
+      "seed": 3003,
+      "variant": "US1",
+      "checkpoint": {
+        "path": "official/confirmatory/checkpoints/3003/US1/model.pt",
+        "bytes": 103945,
+        "sha256": "d830c70de37c5ba3bbe5e23e5fbf23b9f032b5ae70963ed23de2e5cf50ca1098"
+      },
+      "training_metadata": {
+        "path": "official/confirmatory/checkpoints/3003/US1/training.json",
+        "bytes": 975,
+        "sha256": "1820781d56abea8478c390accd1790327962048288d5301df96d49fcb7bb297f"
+      }
+    }
+  ],
+  "split_manifest": {
+    "path": "official/harness_private/manifest.json",
+    "bytes": 650098,
+    "sha256": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd"
+  },
+  "data_scope": "Public official MNIST, original authors' nine published checkpoints, ordered published split manifest. No Pocket tensor or business-data input.",
+  "source_runtime_and_historical_runtime_identical": false,
+  "scientific_execution_admitted": false,
+  "cloud_metadata": {
+    "path": "CLOUD_METADATA.json",
+    "bytes": 34803,
+    "sha256": "6cdabee6282e3f96eae5f573032fcd38ce4ac8dd400ff3919fee7bbe9187a332"
+  },
+  "runtime_scope": "New Colab interpreter and 12 exact distribution metadata files; deterministic torch/numpy RECORD-derived code/shared-library closure is read back before and after the run. Not the old 92-file ROG runtime.",
+  "transport": [
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/review_followup/methods.py",
+      "output": {
+        "path": "official/review_followup/methods.py",
+        "bytes": 7732,
+        "sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2"
+      },
+      "max_transport_bytes": 7732
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/review_followup/manifest.json",
+      "output": {
+        "path": "official/review_followup/manifest.json",
+        "bytes": 8062,
+        "sha256": "9f6851419b5f1c27a8d1dce061a9872090734766f74decef108b574adcf21739"
+      },
+      "max_transport_bytes": 8062
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/baselines.py",
+      "output": {
+        "path": "official/confirmatory/baselines.py",
+        "bytes": 5055,
+        "sha256": "62863d8e9f52fc617e459703175465504fd69b119bff2da5a622b5dad0da7866"
+      },
+      "max_transport_bytes": 5055
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/baseline_config.json",
+      "output": {
+        "path": "official/confirmatory/baseline_config.json",
+        "bytes": 1162,
+        "sha256": "e6c9bb6e203d784bded0944332a0baf2294d67e91c699578b13451536c66e4d7"
+      },
+      "max_transport_bytes": 1162
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/config.json",
+      "output": {
+        "path": "official/confirmatory/config.json",
+        "bytes": 317,
+        "sha256": "b21f8684ab242477f32f5355ff32147081ae3ba1a992164450877beab3c8f7b5"
+      },
+      "max_transport_bytes": 317
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/prepare.py",
+      "output": {
+        "path": "official/confirmatory/prepare.py",
+        "bytes": 6646,
+        "sha256": "ff241d7109c732cb07fac024987b81c0cf180846c89b7891496d38f444b34caf"
+      },
+      "max_transport_bytes": 6646
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/split_hashes.json",
+      "output": {
+        "path": "official/confirmatory/split_hashes.json",
+        "bytes": 570,
+        "sha256": "f6fe2cd5840a001fe0d4f27d17458aa29797748ee7881133530b6f881c5b15a4"
+      },
+      "max_transport_bytes": 570
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/harness.py",
+      "output": {
+        "path": "official/harness.py",
+        "bytes": 14388,
+        "sha256": "52b3a3c18cc5c4ea980a0dbde81acd4315d569f620a424efd290b8a4ea063dba"
+      },
+      "max_transport_bytes": 14388
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/train_small_models.py",
+      "output": {
+        "path": "official/train_small_models.py",
+        "bytes": 13207,
+        "sha256": "2d8c4e54fe67e77002cf320ede173a50178c9cfdd609b2cdd40b2801bfc500bb"
+      },
+      "max_transport_bytes": 13207
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/harness_private/manifest.json",
+      "output": {
+        "path": "official/harness_private/manifest.json",
+        "bytes": 650098,
+        "sha256": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd"
+      },
+      "max_transport_bytes": 650098
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/LICENSE",
+      "output": {
+        "path": "official/LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "max_transport_bytes": 11357
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/1001/BASE/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/1001/BASE/model.pt",
+        "bytes": 103945,
+        "sha256": "30d00e9865c3e0a0618986cc1ff3ad6ea54eafe61f08b48e5c34dd54926cdb6b"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/1001/BASE/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/1001/BASE/training.json",
+        "bytes": 977,
+        "sha256": "9285f5917978f8aa87ea64f418d53f7ec206db1f6ec2c4a7be4b795431d50529"
+      },
+      "max_transport_bytes": 977
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/1001/BIAS/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/1001/BIAS/model.pt",
+        "bytes": 103945,
+        "sha256": "77d3c7edc20147b0417b8a8e2d30b75594c2d23a62938ddc9ed0461a882eda46"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/1001/BIAS/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/1001/BIAS/training.json",
+        "bytes": 258,
+        "sha256": "55731bbd8199b67371754a8aa4907cc2f22646714c46685fc82260d6653ff790"
+      },
+      "max_transport_bytes": 258
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/1001/US1/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/1001/US1/model.pt",
+        "bytes": 103945,
+        "sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/1001/US1/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/1001/US1/training.json",
+        "bytes": 974,
+        "sha256": "e08d551e81243d16c2c7edaa3759ac5dd3e9ebf9b83622082364362d31dd78a5"
+      },
+      "max_transport_bytes": 974
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/2002/BASE/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/2002/BASE/model.pt",
+        "bytes": 103945,
+        "sha256": "96cb15502e34eb3b278dd785fa5e9c5ba5d61aa294f3c68fbd0f058014ded9ff"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/2002/BASE/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/2002/BASE/training.json",
+        "bytes": 977,
+        "sha256": "b31cbc66ec7c3689da47796e1efd0cee5215c7360ea882eeafc2b1546966c264"
+      },
+      "max_transport_bytes": 977
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/2002/BIAS/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/2002/BIAS/model.pt",
+        "bytes": 103945,
+        "sha256": "54ea1a7411e6db9c3ce8c2b97851e47bdda8519fef632cb32ccb52975daf59f2"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/2002/BIAS/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/2002/BIAS/training.json",
+        "bytes": 258,
+        "sha256": "7eb5126ba43a064127d150f33859c5030892c7ecf09d2e111ec67547fdf0c240"
+      },
+      "max_transport_bytes": 258
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/2002/US1/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/2002/US1/model.pt",
+        "bytes": 103945,
+        "sha256": "f28ef14fd9193f98105d89094109806552e795005837672c96272db40044883d"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/2002/US1/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/2002/US1/training.json",
+        "bytes": 975,
+        "sha256": "dd0a1586f8efd0fffd2b5e4fe1c1e27de9bb4cab68ce137a4bfb5444d5933d59"
+      },
+      "max_transport_bytes": 975
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/3003/BASE/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/3003/BASE/model.pt",
+        "bytes": 103945,
+        "sha256": "a628d29f8fd0b6d73442deadf610d26d1b40487d88295304c715aa61d0dc4ea1"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/3003/BASE/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/3003/BASE/training.json",
+        "bytes": 977,
+        "sha256": "3a8a05a3d3526c426f2b809c07b145d314b2da4951fc8a2a98a4fa95ed83c6a6"
+      },
+      "max_transport_bytes": 977
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/3003/BIAS/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/3003/BIAS/model.pt",
+        "bytes": 103945,
+        "sha256": "a25b21a695bfa2e2bc327721fb316ddf59d5b80710e7e241217db69536f68b59"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/3003/BIAS/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/3003/BIAS/training.json",
+        "bytes": 258,
+        "sha256": "3ca74078301c527e5053f52755e395956383b14fbc280bd0d9f30cb1effa24ef"
+      },
+      "max_transport_bytes": 258
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/3003/US1/model.pt",
+      "output": {
+        "path": "official/confirmatory/checkpoints/3003/US1/model.pt",
+        "bytes": 103945,
+        "sha256": "d830c70de37c5ba3bbe5e23e5fbf23b9f032b5ae70963ed23de2e5cf50ca1098"
+      },
+      "max_transport_bytes": 103945
+    },
+    {
+      "kind": "raw",
+      "url": "https://raw.githubusercontent.com/FabSchmeiss/FromDiagnosisToRepair/76a4b00513e4d1abb55794efd6617ce3dbd22168/confirmatory/checkpoints/3003/US1/training.json",
+      "output": {
+        "path": "official/confirmatory/checkpoints/3003/US1/training.json",
+        "bytes": 975,
+        "sha256": "1820781d56abea8478c390accd1790327962048288d5301df96d49fcb7bb297f"
+      },
+      "max_transport_bytes": 975
+    },
+    {
+      "kind": "gzip",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz",
+      "output": {
+        "path": "raw/train-images-idx3-ubyte",
+        "bytes": 47040016,
+        "sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db"
+      },
+      "max_transport_bytes": 16000000
+    },
+    {
+      "kind": "gzip",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz",
+      "output": {
+        "path": "raw/train-labels-idx1-ubyte",
+        "bytes": 60008,
+        "sha256": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5"
+      },
+      "max_transport_bytes": 16000000
+    },
+    {
+      "kind": "gzip",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-images-idx3-ubyte.gz",
+      "output": {
+        "path": "raw/t10k-images-idx3-ubyte",
+        "bytes": 7840016,
+        "sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7"
+      },
+      "max_transport_bytes": 16000000
+    },
+    {
+      "kind": "gzip",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/t10k-labels-idx1-ubyte.gz",
+      "output": {
+        "path": "raw/t10k-labels-idx1-ubyte",
+        "bytes": 10008,
+        "sha256": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2"
+      },
+      "max_transport_bytes": 16000000
+    }
+  ],
+  "transport_policy": {
+    "objects": 33,
+    "maximum_HTTP_requests": 33,
+    "per_object_attempts": 1,
+    "automatic_retry": false,
+    "redirects": false,
+    "tls_verification": true,
+    "max_total_compressed_transport_bytes": 20000000,
+    "raw_MNIST_sha256_is_precommitted": true,
+    "compressed_MNIST_identity_observed_at_run_not_preclaimed": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.weightcode.scan.preparation-costs.v2",
+  "coverage": "reported_measurements_only",
+  "cost_ledger_closed": false,
+  "end_to_end_total": null,
+  "entries": [
+    {
+      "phase": "shared_original_official_download",
+      "elapsed_s": 70.48471554400021,
+      "elapsed_kind": "prefix",
+      "measurement_start": "producer_timer_start",
+      "measurement_end": "before_final_fsync",
+      "source_bytes": 647,
+      "source_sha256": "5d41f2d7fe89a60035e366e812b827a41f011a48c4d7bea10060855d5a39d5e7",
+      "source_elapsed_field": "elapsed_seconds_before_final_fsync",
+      "basis": "producer_reported_measurement"
+    },
+    {
+      "phase": "shared_completed_exposure_worker",
+      "elapsed_s": 113.32711681100045,
+      "elapsed_kind": "prefix",
+      "measurement_start": "producer_timer_start",
+      "measurement_end": "before_final_fsync",
+      "source_bytes": 71033,
+      "source_sha256": "f02843eeb3125de5fff67050f03f889e7012a0c28af4fe659c70fa3dd05257ac",
+      "source_elapsed_field": "elapsed_before_result_fsync_s",
+      "basis": "producer_reported_measurement"
+    },
+    {
+      "phase": "shared_completed_exposure_owner",
+      "elapsed_s": 114.64244548800343,
+      "elapsed_kind": "prefix",
+      "measurement_start": "producer_timer_start",
+      "measurement_end": "before_final_fsync",
+      "source_bytes": 1686,
+      "source_sha256": "462abb95048070ee1eabca2f308cfe04aac78fe40efa2b1fd34af3f3354a1806",
+      "source_elapsed_field": "elapsed_before_terminal_fsync_s",
+      "basis": "producer_reported_measurement"
+    }
+  ],
+  "unmeasured": [
+    {
+      "phase": "shared_original_official_download",
+      "interval": "after_reported_prefix_to_phase_end",
+      "reason": "partial_timer_excludes_tail"
+    },
+    {
+      "phase": "all_preparation",
+      "interval": "complete_preparation_workflow",
+      "reason": "overlap_or_gaps_not_resolved"
+    },
+    {
+      "phase": "other_preparation",
+      "interval": "outside_reported_intervals",
+      "reason": "not_measured"
+    },
+    {
+      "phase": "exposure_adapter_source_and_review",
+      "interval": "outside_reported_intervals",
+      "reason": "not_measured"
+    },
+    {
+      "phase": "shared_completed_exposure_worker",
+      "interval": "after_reported_prefix_to_phase_end",
+      "reason": "partial_timer_excludes_tail"
+    },
+    {
+      "phase": "shared_completed_exposure_owner",
+      "interval": "after_reported_prefix_to_phase_end",
+      "reason": "partial_timer_excludes_tail"
+    },
+    {
+      "phase": "new_factorial_preparation",
+      "interval": "outside_reported_intervals",
+      "reason": "not_measured"
+    },
+    {
+      "phase": "shared_saved_gold_audit_cost",
+      "interval": "outside_reported_intervals",
+      "reason": "not_reported"
+    }
+  ]
+}

@@ -1,0 +1,1424 @@
+{
+  "schema": "hepta.vision-repair-component.fixed-fixtures.v1",
+  "role": "Independent component mechanism validation, not author benchmark",
+  "fixture_selection": "All cases and expected outcomes frozen before the unique run. No RNG.",
+  "expected_counts": {
+    "semantic_cases": 22,
+    "builder_attempts": 21,
+    "builder_returns": 7,
+    "expected_builder_rejections": 14,
+    "transactions": 7,
+    "injected_failures": 1,
+    "restorations": 7,
+    "delta_counterexamples": 1,
+    "diagnostic_cases": 9,
+    "analytic_channel_hypotheses": 18,
+    "channel_reversal_recovered": 3,
+    "spatial_negative_controls_unidentified": 3,
+    "nonlinear_moment_laws": 3,
+    "total_case_records": 34,
+    "semantic_groups_declared": 8
+  },
+  "semantic_cases": [
+    {
+      "id": "G1_identity",
+      "group": "G1_IDENTITY",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            2
+          ],
+          "words": [
+            "00000000",
+            "80000000",
+            "3f800000",
+            "bf800000"
+          ]
+        }
+      },
+      "program": [],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_output": {
+        "T": {
+          "shape": [
+            2,
+            2
+          ],
+          "words": [
+            "00000000",
+            "80000000",
+            "3f800000",
+            "bf800000"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G2_reverse",
+      "group": "G2_REVERSAL",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_output": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "40000000",
+            "80000000",
+            "3f800000",
+            "40800000",
+            "00000000",
+            "c0000000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G2_inverse_chain",
+      "group": "G2_REVERSAL",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "permute_axis",
+          "tensor": "T",
+          "axis": 1,
+          "indices": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_output": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G3_equal_shape_swap",
+      "group": "G3_SWAP",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "swap",
+          "left": "T",
+          "right": "U"
+        }
+      ],
+      "allowed_write_set": [
+        "T",
+        "U"
+      ],
+      "expected_output": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G4_shape_after_valid_first_op",
+      "group": "G4_INVALID_INDEX_SHAPE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000",
+            "40400000",
+            "40800000"
+          ]
+        },
+        "U": {
+          "shape": [
+            1,
+            4
+          ],
+          "words": [
+            "40a00000",
+            "40c00000",
+            "3f800000",
+            "40000000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 0
+        },
+        {
+          "op": "swap",
+          "left": "T",
+          "right": "U"
+        }
+      ],
+      "allowed_write_set": [
+        "T",
+        "U"
+      ],
+      "expected_rejection": "SHAPE_MISMATCH"
+    },
+    {
+      "id": "G4_axis_out_of_range",
+      "group": "G4_INVALID_INDEX_SHAPE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 2
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "INVALID_AXIS"
+    },
+    {
+      "id": "G4_duplicate_indices",
+      "group": "G4_INVALID_INDEX_SHAPE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "permute_axis",
+          "tensor": "T",
+          "axis": 1,
+          "indices": [
+            0,
+            0,
+            2
+          ]
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "INVALID_PERMUTATION"
+    },
+    {
+      "id": "G4_missing_index",
+      "group": "G4_INVALID_INDEX_SHAPE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "permute_axis",
+          "tensor": "T",
+          "axis": 1,
+          "indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "INVALID_PERMUTATION"
+    },
+    {
+      "id": "G4_boolean_axis",
+      "group": "G4_INVALID_INDEX_SHAPE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": true
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "INVALID_AXIS"
+    },
+    {
+      "id": "G5_unknown_operation",
+      "group": "G5_GRAMMAR_BUDGET",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "fit",
+          "tensor": "T"
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "UNSUPPORTED_OPERATION"
+    },
+    {
+      "id": "G5_unknown_field",
+      "group": "G5_GRAMMAR_BUDGET",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1,
+          "coefficient": 1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "UNKNOWN_FIELDS"
+    },
+    {
+      "id": "G5_operation_budget",
+      "group": "G5_GRAMMAR_BUDGET",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2,
+            3
+          ],
+          "words": [
+            "3f800000",
+            "80000000",
+            "40000000",
+            "c0000000",
+            "00000000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "bf800000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        },
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        },
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        },
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        },
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "OP_BUDGET"
+    },
+    {
+      "id": "G6_allowed_write_roundtrip",
+      "group": "G6_WRITESET_ROLLBACK",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "T",
+          "axis": 0
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_output": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40000000",
+            "3f800000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G6_injected_midwrite_failure",
+      "group": "G6_WRITESET_ROLLBACK",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "swap",
+          "left": "T",
+          "right": "U"
+        }
+      ],
+      "allowed_write_set": [
+        "T",
+        "U"
+      ],
+      "inject_after_first_write": true,
+      "expected_output": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      },
+      "expected_applied": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      }
+    },
+    {
+      "id": "G6_outside_write_set",
+      "group": "G6_WRITESET_ROLLBACK",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3f800000",
+            "40000000"
+          ]
+        },
+        "U": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "40800000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "80000000"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "reverse_axis",
+          "tensor": "U",
+          "axis": 0
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "OUTSIDE_WRITE_SET"
+    },
+    {
+      "id": "G7_additive_delta_counterexample",
+      "group": "G7_TARGET_VS_DELTA",
+      "kind": "delta_counterexample",
+      "old_word": "4c000000",
+      "target_word": "3f800000",
+      "expected_delta_word": "cc000000",
+      "expected_additive_result_word": "00000000",
+      "expected_direct_result_word": "3f800000",
+      "expected_additive_target_equal": false
+    },
+    {
+      "id": "G8_safe_exact_scale",
+      "group": "G8_ARITHMETIC_NONFINITE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "3fc00000",
+            "80000000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "00000001"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "scale_pow2_exact",
+          "tensor": "T",
+          "exponent": 1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_output": {
+        "T": {
+          "shape": [
+            2
+          ],
+          "words": [
+            "40400000",
+            "80000000"
+          ]
+        },
+        "OTHER": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "00000001"
+          ]
+        }
+      },
+      "independent_struct_reference": true
+    },
+    {
+      "id": "G8_scale_overflow",
+      "group": "G8_ARITHMETIC_NONFINITE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "7f7fffff"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "scale_pow2_exact",
+          "tensor": "T",
+          "exponent": 1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "OVERFLOW"
+    },
+    {
+      "id": "G8_scale_underflow_not_exact",
+      "group": "G8_ARITHMETIC_NONFINITE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "00000001"
+          ]
+        }
+      },
+      "program": [
+        {
+          "op": "scale_pow2_exact",
+          "tensor": "T",
+          "exponent": -1
+        }
+      ],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "ARITHMETIC_NOT_EXACT"
+    },
+    {
+      "id": "G8_quiet_nan",
+      "group": "G8_ARITHMETIC_NONFINITE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "7fc00001"
+          ]
+        }
+      },
+      "program": [],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "NONFINITE_INPUT"
+    },
+    {
+      "id": "G8_signalling_nan",
+      "group": "G8_ARITHMETIC_NONFINITE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "7f800001"
+          ]
+        }
+      },
+      "program": [],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "NONFINITE_INPUT"
+    },
+    {
+      "id": "G8_infinity",
+      "group": "G8_ARITHMETIC_NONFINITE",
+      "kind": "word_program",
+      "input": {
+        "T": {
+          "shape": [
+            1
+          ],
+          "words": [
+            "7f800000"
+          ]
+        }
+      },
+      "program": [],
+      "allowed_write_set": [
+        "T"
+      ],
+      "expected_rejection": "NONFINITE_INPUT"
+    }
+  ],
+  "diagnostic_contract": {
+    "inputs_seen_by_diagnoser": [
+      "means",
+      "bias",
+      "stored_next_means",
+      "delivered"
+    ],
+    "not_seen_by_diagnoser": [
+      "pristine",
+      "planted variant kind"
+    ],
+    "scope": "Exact rational linear expectation identity before nonlinearities; stored means are declared true moments in this synthetic fixture, not claims about arbitrary BN running averages.",
+    "output_rule": "Unique reverse hypothesis at zero residual proposes a channel-order candidate. Identity at zero residual is only statistics-compatible and never certifies absence of another fault.",
+    "no_model_forward": true,
+    "normalization_map": "A fixed injective eval affine normalization y -> y - stored_next_mean (gamma=1, denominator=1, beta=0). No normalized input is evaluated; coefficient inequality proves function inequality.",
+    "running_variance_claim": "No claim that arbitrary real BN running estimates are exact population moments."
+  },
+  "diagnostic_instances": [
+    {
+      "id": "I1",
+      "means": [
+        "1",
+        "3"
+      ],
+      "bias": [
+        "0",
+        "1"
+      ],
+      "stored_next_means": [
+        "7",
+        "1"
+      ],
+      "pristine": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "variants": [
+        {
+          "kind": "none",
+          "delivered": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                -1,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "channel_reversal",
+          "delivered": [
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                -1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "spatial_reversal",
+          "delivered": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "means": [
+        "2",
+        "-1"
+      ],
+      "bias": [
+        "1",
+        "-1"
+      ],
+      "stored_next_means": [
+        "0",
+        "-7"
+      ],
+      "pristine": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "variants": [
+        {
+          "kind": "none",
+          "delivered": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                -2
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "channel_reversal",
+          "delivered": [
+            [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                1,
+                -2
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "spatial_reversal",
+          "delivered": [
+            [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              [
+                -2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "means": [
+        "-2",
+        "5"
+      ],
+      "bias": [
+        "2",
+        "0"
+      ],
+      "stored_next_means": [
+        "-14",
+        "16"
+      ],
+      "pristine": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            -2,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "variants": [
+        {
+          "kind": "none",
+          "delivered": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                -2,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "channel_reversal",
+          "delivered": [
+            [
+              [
+                -2,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          ]
+        },
+        {
+          "kind": "spatial_reversal",
+          "delivered": [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                -2
+              ]
+            ],
+            [
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "nonlinear_moment_laws": [
+    {
+      "id": "R1",
+      "support": [
+        "1",
+        "-1"
+      ],
+      "probabilities": [
+        "1/2",
+        "1/2"
+      ],
+      "expected_mean": "0",
+      "expected_second_moment": "1",
+      "expected_relu_mean": "1/2"
+    },
+    {
+      "id": "R2",
+      "support": [
+        "2",
+        "-1/2"
+      ],
+      "probabilities": [
+        "1/5",
+        "4/5"
+      ],
+      "expected_mean": "0",
+      "expected_second_moment": "1",
+      "expected_relu_mean": "2/5"
+    },
+    {
+      "id": "R3",
+      "support": [
+        "3",
+        "-1/3"
+      ],
+      "probabilities": [
+        "1/10",
+        "9/10"
+      ],
+      "expected_mean": "0",
+      "expected_second_moment": "1",
+      "expected_relu_mean": "3/10"
+    }
+  ]
+}

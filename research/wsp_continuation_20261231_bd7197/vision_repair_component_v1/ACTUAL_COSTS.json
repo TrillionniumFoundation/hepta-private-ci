@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.vision-repair-component.actual-costs.v1",
+  "coverage": "reported_measurements_only",
+  "end_to_end_total_seconds": null,
+  "scientific_dispatches": 1,
+  "component_processes": 1,
+  "retries": 0,
+  "hard_limits": {
+    "scientific_cpu_seconds": 5,
+    "scientific_address_space_bytes": 268435456,
+    "outer_timeout_wall_seconds": 10,
+    "inner_alarm_seconds": 8,
+    "affinity": [
+      0
+    ]
+  },
+  "observations": {
+    "external_bash_time": {
+      "real_seconds_rounded": 0.416,
+      "user_seconds_rounded": 0.319,
+      "system_seconds_rounded": 0.148,
+      "reported_user_plus_system_seconds_rounded": 0.467,
+      "scope": "Bash command timing, including timeout and scientific process; original text in external observation"
+    },
+    "execution_tool_wall_seconds": 0.392192539,
+    "scientific_process": {
+      "wall_seconds_from_START_through_terminal_directory_fsync": 0.229949607,
+      "cpu_seconds_from_process_start_through_terminal_directory_fsync": 0.305421,
+      "peak_RSS_bytes": 26611712,
+      "scope": "Wall excludes interpreter startup before START; CPU is process rusage including startup. These scopes differ."
+    },
+    "source_metadata_v1": {
+      "tool_wall_seconds": 0.674663364,
+      "recorded_prefix_seconds": 0.16946393800026271,
+      "scientific_runs": 0
+    },
+    "source_metadata_v2": {
+      "tool_wall_seconds": 0.266033093,
+      "recorded_prefix_seconds": 0.1455276100023184,
+      "scientific_runs": 0
+    },
+    "saved_artifact_readback": {
+      "tool_wall_seconds": 0.047940519,
+      "component_executions": 0
+    }
+  },
+  "unmeasured": [
+    "Human/agent source drafting time",
+    "Total Git/network/packaging elapsed time",
+    "Complete stdlib arithmetic operation count",
+    "Complete end-to-end project elapsed time"
+  ],
+  "no_addition_of_overlapping_wall_intervals": true,
+  "original_process_limits_not_relaxed": true
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.scan-exposure-order.bound-inputs.v1",
+  "complete_saved_input_plan": true,
+  "original_input_count": 355,
+  "original_input_freeze_sha256": "045daf1f47dc4de3463d6eaefe137ce3651b74c1fa436db814f7a4804737582f",
+  "files": [
+    {
+      "role": "prior_result",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/RESULT.json",
+      "bytes": 71033,
+      "sha256": "f02843eeb3125de5fff67050f03f889e7012a0c28af4fe659c70fa3dd05257ac"
+    },
+    {
+      "role": "teacher_dataset",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/teacher_dataset.npz",
+      "bytes": 15582849,
+      "sha256": "3fbfdb449bd4c42bf306cf1fd33e32931d0ce2b63e572663fca44dc8d419265d"
+    },
+    {
+      "role": "batch_schedule",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/batch_schedule.npz",
+      "bytes": 384516,
+      "sha256": "79c8afca5c19ef47334a5e4038c640ccb0a1ab8cdbd55627919e7fae1e43f9db"
+    },
+    {
+      "role": "prior_predictions",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/predictions.npz",
+      "bytes": 2110626,
+      "sha256": "3b84f23fe8588367987d651dfe231665bafc4741f60e2f7d6c6a0b70232c98cf"
+    },
+    {
+      "role": "teacher_summary",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/TEACHER_DATASET.json",
+      "bytes": 3827,
+      "sha256": "1940598e43528b0b6b9b1e656c91188d9ba8b366dcbc2d2c6fe8c95d8a2c34d5"
+    },
+    {
+      "role": "teacher_row_map",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/TEACHER_ROW_MAP.json",
+      "bytes": 3515304,
+      "sha256": "6ce071c05f950ce69c5e51d03791e80312b77ad7958accb23b281d24e0e0cab7"
+    },
+    {
+      "role": "prior_primary_coordinates",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/adam_lr0.001_step300.coordinates.npz",
+      "bytes": 1806,
+      "sha256": "37c32eac50d132bb9194f1fdfa449970d1a2970f0300bad27d0259d55e4b848d"
+    },
+    {
+      "role": "prior_primary_fit",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/adam_lr0.001_step300.fit.json",
+      "bytes": 1369,
+      "sha256": "b67aa51db634f7f9347b34173a1b715b1726300625345410eb6815d4044411c1"
+    },
+    {
+      "role": "prior_primary_readout",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/adam_lr0.001_step300.json",
+      "bytes": 3938,
+      "sha256": "41fdb8d31bbd6c671c011c0ab9b378c8157c06f202e4de094a1d96667731f592"
+    },
+    {
+      "role": "prior_worker_terminal",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/outputs/WORKER_TERMINAL.json",
+      "bytes": 3253,
+      "sha256": "08b82fd79fb51144731a4da4151b4cb8682e60b6fdc18c7524301bf15765d6b5"
+    },
+    {
+      "role": "prior_owner_terminal",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/execution_once/OWNER_TERMINAL.json",
+      "bytes": 1686,
+      "sha256": "462abb95048070ee1eabca2f308cfe04aac78fe40efa2b1fd34af3f3354a1806"
+    },
+    {
+      "role": "prior_config",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-exposure-adam-bd719729-v1/RUN_CONFIG.json",
+      "bytes": 2759,
+      "sha256": "b71e58650a38ae143fa71ce3dc31262a88120cb73858b3caf2e90c5b7c74892f"
+    },
+    {
+      "role": "gold_mask_order",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-gold-audit-bd719729-v2/actual_once/GOLD_MASK_ORDER.npz",
+      "bytes": 3694594,
+      "sha256": "e939a139f5cb173264145febad80096b72cee25c51d01a155f8127054bf5d59e"
+    }
+  ],
+  "known_origin": {
+    "original_exposure_zip": {
+      "bytes": 954165,
+      "sha256": "b571b1b9a1ab3e4fa6827790f6bf4901e1fe65e37567c4c6cc9799989e3d6b6a"
+    },
+    "gold_descriptor_source": "Root provided the original successful independent gold-audit artifact identity; metadata checks bytes only; worker checks original TEST_SHA without rebuilding",
+    "gold_semantic_decode_before_training_seal": false
+  },
+  "forbidden": {
+    "new_teacher_forward": true,
+    "new_test_builder": true,
+    "new_schedule_rng": true,
+    "old_primary_model_reexecution": true,
+    "automatic_fallback_or_retry": true
+  }
+}

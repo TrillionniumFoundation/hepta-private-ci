@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.dec9.saved-failure.source-diagnosis.v1",
+  "status": "preliminary_pending_inner_saved_archive",
+  "archive_sha256": "a554fcdd591bf27be0f884bca8f303e4731056f48a8a983197b6b1acc29b7a28",
+  "outer_archive_crc_members_verified": 26,
+  "source_modules_exact_original": 9,
+  "observed_owner": {
+    "status": "completed",
+    "exit_code": 0,
+    "child_reaped": true,
+    "child_returncode": 0,
+    "process_cpu_prefix_s": 17.98799579,
+    "wall_through_terminal_fsync_s": 127.61162506300002
+  },
+  "observed_provider_stdout_final": {
+    "status": "failed_finalization",
+    "error": "Colab complete-task wall/CPU deadline"
+  },
+  "source_fact_lines": {
+    "cloud_stop": [
+      {
+        "line": 16,
+        "text": "def stop(signum,frame):raise TimeoutError(\"Colab complete-task wall/CPU deadline\")"
+      },
+      {
+        "line": 228,
+        "text": " rc=owner.main([\"--config\",cfg_d[\"path\"],\"--config-sha\",cfg_d[\"sha256\"],"
+      },
+      {
+        "line": 240,
+        "text": " signal.signal(signal.SIGALRM,stop);signal.signal(signal.SIGXCPU,stop);timeout_until(BOOTSTRAP_DEADLINE)"
+      },
+      {
+        "line": 241,
+        "text": " resource.setrlimit(resource.RLIMIT_CPU,(20,961));resource.setrlimit(resource.RLIMIT_AS,(536870912,8589934592))"
+      },
+      {
+        "line": 255,
+        "text": "  signal.signal(signal.SIGALRM,stop);signal.signal(signal.SIGXCPU,stop)"
+      },
+      {
+        "line": 261,
+        "text": "   if TASK is not None and TASK.is_dir():archive=export_artifact(code,error,details)"
+      },
+      {
+        "line": 282,
+        "text": "   work_bytes=sum(x[\"bytes\"] for x in all_task_files()) if TASK is not None and TASK.is_dir() else 0"
+      }
+    ],
+    "owner_cpu": [
+      {
+        "line": 9,
+        "text": "resource.setrlimit(resource.RLIMIT_CPU,(20,961))"
+      },
+      {
+        "line": 18,
+        "text": " resource.setrlimit(resource.RLIMIT_CPU,(960,961))"
+      },
+      {
+        "line": 127,
+        "text": "  resource.setrlimit(resource.RLIMIT_CPU,(20,21))"
+      },
+      {
+        "line": 180,
+        "text": "def main(argv=None):"
+      },
+      {
+        "line": 215,
+        "text": " return code"
+      }
+    ]
+  },
+  "confirmed_design_gap": "The owner is imported and called in the same outer process; it lowers that process RLIMIT_CPU to (20,21). The outer finalizer does not restore or establish a separately reviewed remaining CPU budget before complete-task export/readback, task hashing and summary. These operations therefore share the parent lifetime budget already near20s. The hard limit was lowered to21, so a later ordinary increase cannot be assumed permissible.",
+  "signal_attribution": "The shared handler discards signum and the final failure stdout has no monotonic/process-CPU observation. Current saved outer evidence alone cannot discriminate SIGALRM from SIGXCPU. The near20s process usage and inherited20/21 path support CPU exhaustion as the leading source-consistent explanation, not a newly observed signal.",
+  "prohibited_inference": "Do not treat provider failed as zero or incomplete model work; do not retry science. Inner scientific archive and counts still require independent saved-only verification.",
+  "audit_counts": {
+    "array_decodes": 0,
+    "model_calls": 0,
+    "fit_calls": 0,
+    "reference": 0,
+    "RNG": 0,
+    "new_science_dispatch": 0,
+    "H_observer_dispatch": 1
+  }
+}

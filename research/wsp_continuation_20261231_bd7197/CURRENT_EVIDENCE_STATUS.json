@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.wsp.current-evidence-status.v6",
+  "schema": "hepta.wsp.current-evidence-status.v7",
   "created_at_utc": "2026-12-31T23:23:37Z",
   "timezone_for_user": "America/New_York",
   "production_adoptions": 0,
@@ -36,7 +36,28 @@
     ],
     "new_guard_colab_readiness_history": [
       "qiqian not ready: existing runtime requires explicit binding; all-provider task terminal UNKNOWN"
-    ]
+    ],
+    "latest_normal_provider_observation": {
+      "colab": {
+        "observed_at_utc": "2027-01-01T14:41:00.143645Z",
+        "authenticated": true,
+        "ready": true,
+        "active_runtime_count": 0,
+        "allocation_guarantee": false
+      },
+      "kaggle": {
+        "observed_at_utc": "2027-01-01T14:40:29.890604Z",
+        "authenticated": false,
+        "ready": false,
+        "error": "401 UNAUTHENTICATED",
+        "remote_effect_unknown": true
+      },
+      "requested_research_3600s_128m_profile_present_in_normal_cli": false,
+      "normal_colab_public_profile": "public-ml-600s-work1g-art32m-v1",
+      "automatic_account_rotation": false,
+      "profile_or_credential_changes": 0,
+      "next_PRED_full_trace_artifacts_require_original_bound_ROG_fallback_unless_normal_resource_matches": true
+    }
   },
   "preserved_science": {
     "decoder_arms": 10,
@@ -198,47 +219,176 @@
   },
   "distinction": "Old successful terminal observations remain historical evidence; unavailable original proof bytes are not recreated from hashes. New draft code, new proofs, and new execution counts are distinct.",
   "counters_for_this_status_and_report_write": {
-    "model_calls": 0,
-    "cached_head_calls": 0,
-    "native_calls": 0,
-    "reference_histories": 0,
-    "rng_calls": 0,
-    "training_steps": 0
+    "new_scientific_dispatches": 0,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "new_optimizer_steps": 0
   },
-  "updated_at_utc": "2027-01-01T12:37:27Z",
+  "updated_at_utc": "2027-01-01T14:55:03Z",
   "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57",
   "upstream_latest_observed_main": "b63d56340a6d74e00c911b47ea61b2954d67c285",
   "upstream_latest_deep_reviewed_main": "b63d56340a6d74e00c911b47ea61b2954d67c285",
   "upstream_latest_deep_review_scope": "Fixed phase stem README and HIA owner adapter review at b63d563; Trader PFT boundary audit at a871130; Runtime 9af046 main metadata. Earlier PFT/FBSDE/L2 fixed-source reviews remain separately pinned. Not a claim of full repository or all private array audit.",
   "pocket_current_metadata": {
-    "observation_utc": "2027-01-01T12:06:20.834736+00:00",
-    "training_running": 0,
-    "completed": 114,
-    "failed": 2,
-    "admitted": 0,
-    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
-    "blockers": [
-      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
-    ],
+    "path": "read_only_chain_v8/README_ZH.md",
+    "source_tree": "25d5f2df71b579eb59b618ea0c551f438e345de9",
+    "schema": "hepta.pocket-endpoint-chain.public.v8",
+    "observed_endpoints_utc": "2027-01-01T12:59:40.228702+00:00",
+    "observed_input_identity_utc": "2027-01-01T13:02:26.203293+00:00",
+    "read_only": true,
+    "market_rpc": 0,
+    "ledger_records_decoded": 0,
+    "model_training_calls": 0,
+    "service_config_changes": 0,
+    "endpoint": {
+      "transport": "AF_UNIX/SOCK_STREAM",
+      "role": "global native tool gateway",
+      "path": "/run/user/1000/heptatrader/tools.sock",
+      "path_exists": false,
+      "errno": 2,
+      "listen_rows": 0,
+      "route_bound_by": [
+        "observed feed XDG_RUNTIME_DIR",
+        "actual operator launcher source",
+        "actual operator helper and manifest"
+      ],
+      "reason_source": "UnixToolClient::Call returns SOCKET_CONNECT_FAILED on ConnectUnixSocket failure before WriteFrame"
+    },
+    "managed_chain": {
+      "execution": {
+        "state": "activating",
+        "substate": "auto-restart",
+        "MainPID": 0,
+        "ExecMainStatus": 6,
+        "reason_hits_in_bounded_window": {
+          "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID": 15
+        }
+      },
+      "gateway": {
+        "state": "active",
+        "readiness_ready_proven": false,
+        "reason_hits_in_bounded_window": {
+          "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT": 5
+        }
+      },
+      "journal_window": "each unit last20minutes final120 messages; not full-history counts",
+      "socket_activation": {
+        "execution_listeners": 1,
+        "events_listeners": 1,
+        "execution_other_rows_state02_inode0": 4097,
+        "queue_rows_are_not_orders": true,
+        "exact_fd_holder_proven": false
+      },
+      "initial_wrong_alias": {
+        "queried_unit": "heptatrader-execution-events.socket",
+        "status": "not-found",
+        "correct_unit_subsequently_verified": "heptatrader-events.socket",
+        "correct_state": "active/listening"
+      }
+    },
+    "source_identity": {
+      "effective_execution_sha256": "b18eb6e57e421803442927c0f81312d13bf5c13423f50dfd3b38c753e29b3370",
+      "effective_execution_bytes": 5832328,
+      "effective_execution_source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+      "effective_gateway_sha256": "e17a4d871b512becaa50d0d67988e234835d3b50d5d88fbf0afd22e317d22c2a",
+      "unused_default_current_execution_sha256": "a7f08557daff9e07eac0b3c8cad2644bdf5710c274fbfae97f4900e28d7d5172",
+      "default_current_is_not_effective_service_ExecStart": true
+    },
+    "configured_input_equivalence": {
+      "historical_full_projection_blob": "ac79db13b1c3ab4bfa2cca60cb9349020a795a42",
+      "historical_observed_utc": "2026-12-26T02:38:17.283822+00:00",
+      "historical_first_outcome": "E5",
+      "current_matches": {
+        "baseline": true,
+        "checkpoint": true,
+        "environment": true,
+        "journal": true
+      },
+      "inputs": {
+        "baseline": {
+          "bytes": 119,
+          "sha256": "ab063e6158c1a81f6399aa0ad39c6b0e6dda2e2e39e40966a30b5699936603d1",
+          "stable_fd_and_named": true
+        },
+        "checkpoint": {
+          "bytes": 192,
+          "sha256": "d8cd76d6474bd318bbc30b7be80399fbb017f58cd8ec755bb9f942b17e57b447",
+          "stable_fd_and_named": true
+        },
+        "environment": {
+          "bytes": 1162,
+          "sha256": "75380e4d6fc9496b5b8300e96f7f09d50e2baebce03739ec5232151d9db88e5a",
+          "stable_fd_and_named": true
+        },
+        "journal": {
+          "bytes": 53092563,
+          "sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+          "stable_fd_and_named": true
+        }
+      },
+      "interpretation": "The same four configured file byte inputs retain the saved read-only E5 projection. No new native Replay/Init or account/order decoding; no binding to the full environment of a particular daemon invocation.",
+      "new_claim_broker_order_unfilled_cancelled_or_still_open": false
+    },
+    "independent_watch_prerequisite": {
+      "local_port": 4002,
+      "matching_tcp4_rows": 0,
+      "matching_tcp6_rows": 0,
+      "listen_rows": 0,
+      "scope": "current observer network namespace, local kernel tables only",
+      "authenticated_broker_session_proven": false,
+      "listener_missing_is_distinct_from_production_E5": true,
+      "independent_capture_ready": false,
+      "no_service_start_authorized": true
+    },
+    "real_observation_cost": {
+      "endpoint": {
+        "hash_only_bytes": 0,
+        "hash_only_files": 0,
+        "journal_messages_inspected": 145,
+        "proc_reads": 9,
+        "readonly_subprocess_reaped": 3,
+        "readonly_subprocess_started": 3,
+        "regular_bytes": 21172,
+        "regular_reads": 7
+      },
+      "identity": {
+        "hash_only_bytes": 66755114,
+        "hash_only_files": 6,
+        "journal_messages_inspected": 0,
+        "proc_reads": 2,
+        "readonly_subprocess_reaped": 1,
+        "readonly_subprocess_started": 1,
+        "regular_bytes": 4385,
+        "regular_reads": 18
+      },
+      "endpoint_wall_prefix_seconds": 0.1131897730010678,
+      "identity_wall_prefix_seconds": 0.07440028400014853,
+      "H_jobs": 3,
+      "third_job_kind": "readlink only",
+      "H_readonly_subprocess_children": 4,
+      "hash_only_bytes_include_extra_unused_default_binary": true,
+      "no_claim_wall_includes_dispatch_or_transfer": true
+    },
+    "no_new_label_or_quote_values_read": true,
+    "calendar_replay_v7_unchanged": true,
+    "old85_role_unchanged": "EXPOSED_EVALUATION_HISTORY",
+    "quality_or_production_admission": false,
+    "private_archive": {
+      "file_name": "POCKET_CHAIN_v8_20270101.private.zip",
+      "bytes": 56760,
+      "sha256": "0750d16b9274f403600cad156a68e0745a2c75020757e05bdd3c7f0887722696",
+      "members": 26,
+      "library_file_id": "libfile_fde3_f-4a5b61b7c3648191b4c4ac3fcd68c1f2_8da960a3c0b48191a74898256d846263"
+    },
+    "repository": "TrillionniumFoundation/heptatrader",
+    "commit": "d2525f9fe2e1af5cd7cf9c911505f37afbde11b0",
+    "completed_from_v7": 114,
+    "failed_from_v7": 2,
+    "running_from_v7": 0,
+    "admitted_from_v7": 0,
+    "maturity_evaluated": false,
     "mature_rows": null,
-    "new_mature_rows": null,
-    "maturity_census_performed": false,
-    "new_checkpoint_found": false,
-    "small_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
-    "four_saved_checkpoint_identities_match": true,
-    "base_read_bytes": 0,
-    "new_forwards": 0,
-    "canonical_owner_connected": false,
-    "source_quote_utc": "2026-11-04T04:59:12.990000+00:00",
-    "source_reasons": [
-      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
-      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
-      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
-    ],
-    "source_repository": "TrillionniumFoundation/heptatrader",
-    "public_summary_blob": "2b9c5a651e44a0b5d055eeb51758ed1eac636a00",
-    "public_report_blob": "7b8582a547338b082a7371a6f56cce06bee13451",
-    "private_custody_sha256": "6f11cba48160d2f290610dd4a684fe0ee433f8890a6e17a4d081c58283fa6462"
+    "new_mature_rows": null
   },
   "math_extension": {
     "f32_projection_review": "PASS_WITH_DECLARED_DOMAIN",
@@ -1438,46 +1588,185 @@
       "adapter_identity_bytes_hashed": 19560,
       "new_forwards": 0,
       "source": "pocket4/current_metadata_v4/REPORT_ZH.md"
+    },
+    {
+      "observation_utc": "2027-01-01T12:06:20.834736+00:00",
+      "training_running": 0,
+      "completed": 114,
+      "failed": 2,
+      "admitted": 0,
+      "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+      "blockers": [
+        "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+      ],
+      "mature_rows": null,
+      "new_mature_rows": null,
+      "maturity_census_performed": false,
+      "new_checkpoint_found": false,
+      "small_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "four_saved_checkpoint_identities_match": true,
+      "base_read_bytes": 0,
+      "new_forwards": 0,
+      "canonical_owner_connected": false,
+      "source_quote_utc": "2026-11-04T04:59:12.990000+00:00",
+      "source_reasons": [
+        "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+        "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+        "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+      ],
+      "source_repository": "TrillionniumFoundation/heptatrader",
+      "public_summary_blob": "2b9c5a651e44a0b5d055eeb51758ed1eac636a00",
+      "public_report_blob": "7b8582a547338b082a7371a6f56cce06bee13451",
+      "private_custody_sha256": "6f11cba48160d2f290610dd4a684fe0ee433f8890a6e17a4d081c58283fa6462"
     }
   ],
   "native_norm90_progress": {
-    "revision": 3,
-    "whole_qualification_passed": false,
-    "job_id": "1a2d1236ce3-5600-80c",
-    "exit_code": 1,
-    "source_freeze_sha256": "7cf73cc8d8d87f19222a272024931cbdfb908605576168c0296acbc718d33856",
-    "page_VM_completed": 66,
-    "page_native_completed": 66,
-    "compiles_completed": 2,
-    "page_lease_acquired": 1,
-    "page_lease_released": 1,
-    "failed_stage": "merge workload artifact text admission",
-    "error_code": "E_HIA_SCHEMA",
-    "error_message": "arguments.source.text: string length is outside limits",
-    "new_model_calls": 0,
-    "new_production_adoptions": 0,
-    "old_r2_failure_preserved": true,
-    "r3_independent_saved_review": {
-      "tree": "e15e25497f86e0d36b76a2d6e2a57d8cae547d87",
-      "review_sha256": "ea97a2fd2b703ad2112dbf110b27013d7195b6162f51b7b8bb19e27cf7875150",
-      "full_qualification_pass": false,
-      "confirmed_page_VM_cases": 66,
-      "confirmed_page_native_entries": 66,
-      "compile_entries": 2,
-      "active_leases_in_retained_SQL": 0,
-      "all15_SQL_responses_match_original_journal": true,
-      "all132_page_saved_observations_match_fixed_oracles": true,
-      "original_unknown_outer_field_preserved": true
+    "schema": "hepta.norm90.actual-publication.v1",
+    "status": "FIXED_90_KERNEL_QUALIFICATION_COMPLETE_INDEPENDENT_REVIEW_PASS",
+    "source_freeze_sha256": "e257e416c455da60f43fce9bd83ddd8862c766e53a6ad81df0ab9fbab916b82e",
+    "root_dispatch_phases": [
+      {
+        "name": "metadata",
+        "provider": {
+          "job_id": "1a2d147fc7b-5600-9ef",
+          "state": "succeeded",
+          "exit_code": 0,
+          "output_complete": true,
+          "output_durable": true,
+          "terminal_publication_confirmed": true,
+          "timed_out": false,
+          "cancelled": false,
+          "at_unix_ms": 1798807489653
+        }
+      },
+      {
+        "name": "qualification_first_rejected",
+        "provider": {
+          "job_id": "1a2d14b9114-5600-a31",
+          "state": "failed",
+          "exit_code": 1,
+          "output_complete": true,
+          "output_durable": true,
+          "terminal_publication_confirmed": true,
+          "timed_out": false,
+          "cancelled": false,
+          "at_unix_ms": 1798807720717
+        }
+      },
+      {
+        "name": "qualification_second_complete",
+        "provider": {
+          "job_id": "1a2d1511a16-5600-a89",
+          "state": "succeeded",
+          "exit_code": 0,
+          "output_complete": true,
+          "output_durable": true,
+          "terminal_publication_confirmed": true,
+          "timed_out": false,
+          "cancelled": false,
+          "at_unix_ms": 1798808107074
+        }
+      }
+    ],
+    "result": {
+      "bytes": 78089,
+      "member": "qualification/phase/RESULT.private.json",
+      "sha256": "58ca087c04128db7d7e98c3376f0f45a6e92ddd77bde8f987f4c2489e931ce37"
     },
-    "r4_source_review": {
-      "status": "SOURCE_REVIEW_PASS_NOT_ACTUAL_METADATA_OR_QUALIFICATION",
-      "source_tree": "f638de8bd19a1d25d9c99464b41e7c1619c2f483",
-      "review_tree": "e985574cea065037e6bc1f8756fe5c3a752f2798",
-      "source_freeze_sha256": "e257e416c455da60f43fce9bd83ddd8862c766e53a6ad81df0ab9fbab916b82e",
-      "actual_execution_started": false,
-      "transport": "original SDK path artifact with identical canonical workload bytes",
-      "metadata_will_capture_two_artifacts_with_private_SQL_UUID_effects": true
-    }
+    "actual_review": {
+      "bytes": 50235,
+      "sha256": "076d520882a438b1670326023410cb42a8ac71d32896a77ddb84d6bc92e7dd2f"
+    },
+    "physical_counts": {
+      "VM_batch_returns": 4,
+      "VM_cases": 180,
+      "active_leases": 0,
+      "compile_returns": 4,
+      "distinct_fixed_cases": 90,
+      "journal_rows": 114,
+      "native_batch_returns": 4,
+      "native_entries": 180,
+      "qualification_acquires": 2,
+      "qualification_constructor": 1,
+      "qualification_path_captures": 2,
+      "qualification_releases": 2,
+      "saved_observations_compared": 360,
+      "tool_calls": 40,
+      "unreturned_recorded_tool_calls": 0
+    },
+    "oracle_coverage": {
+      "discard_only_no_numeric_output_oracle": 8,
+      "full_integer_outputs": 63,
+      "full_or_unchanged_output_hash_matches": 328,
+      "oracles_regenerated": false,
+      "same_program_VM_native_agreement_not_independent_oracle": true,
+      "status_input_discard_only_observations": 32,
+      "unchanged_sentinel_plus_discard": 19
+    },
+    "earlier_preflight_failure": {
+      "exit_code": 1,
+      "job_id": "1a2d14b9114-5600-a31",
+      "new_attempt_metadata_execution_admitted": true,
+      "original_failed_scope_replayed_or_retired": false,
+      "original_null_fields_unchanged": true,
+      "original_outer_all_target_children_known_terminal": null,
+      "original_outer_result": null,
+      "phase_directory_absent_in_complete_custody": true,
+      "reason": "NEW_ROOT_SCOPE_ONLY",
+      "source_unchanged": true,
+      "state": "failed",
+      "target_count_basis": "frozen Boundary rejection before SDK construction/phase; no fabricated missing counters",
+      "wrong_metadata_execution_admitted": false
+    },
+    "source_input_unchanged": true,
+    "cumulative_r3_r4_target_counts": {
+      "compile_returns": 6,
+      "VM_cases": 246,
+      "native_entries": 246,
+      "lease_acquisitions": 3,
+      "lease_releases": 3,
+      "scope": "norm90 r3 and r4 target qualification only"
+    },
+    "scope": {
+      "Pocket_forward_or_norm_executed": false,
+      "complete_original_parent_image_custody_qualified": false,
+      "full_image582_executed": false,
+      "model_quality_or_NDU_or_profit_claimed": false,
+      "production_adoption_count": 0,
+      "universal_native_refinement_proved": false
+    },
+    "whole_A_actual_float_domain_qualified": false,
+    "same_image_582_executed": false,
+    "original_SDK_v3_unknown_history_unchanged": true,
+    "archive_bindings": [
+      {
+        "revision": "r2",
+        "bytes": 850180,
+        "sha256": "78c541dcc5dce5efba05eb98309044c6bbfde6db06b6f84a3a5dd5938fbab648",
+        "members": 169,
+        "library_file_id": "libfile_fde3_f-e41e113f11c08191b1d81623072e86b2_8da960a3c0b48191a74898256d846263"
+      },
+      {
+        "revision": "r3",
+        "bytes": 1038852,
+        "sha256": "ea4340c221d8c476f38bb3031c62f6229e5501e7ed4618185bcd8cc6229f3277",
+        "members": 207,
+        "library_file_id": "libfile_fde3_f-931ae565d68c819193b9c95711cbc0b3_8da960a3c0b48191a74898256d846263"
+      },
+      {
+        "revision": "r4",
+        "all_member_hashes_and_CRC_verified": true,
+        "bytes": 1410817,
+        "members": 269,
+        "non_atomic_independent_file_snapshot": true,
+        "original_bytes": 9044207,
+        "original_files": 266,
+        "private_not_for_public_Git": true,
+        "sha256": "31ad41c08a99361c47e48eed62dc96e58214a4691b1e1d29c7cf8c6e8f584408",
+        "library_file_id": "libfile_fde3_f-d4ba908d36c08191803f9367a0c547a4_8da960a3c0b48191a74898256d846263"
+      }
+    ],
+    "publication_interpretation": "r4 actual fixed-kernel qualification complete; earlier r2/r3/preflight failures preserved. Full-image execution is separately reported below."
   },
   "scan_saved_gold_audit": {
     "latest_revision": 2,
@@ -1675,5 +1964,401 @@
     "metadata_sha256": "6cdabee6282e3f96eae5f573032fcd38ce4ac8dd400ff3919fee7bbe9187a332",
     "archive_library_file_id": "libfile_fde3_f-40bc5f39669c8191ac2c03e6426e79dc_8da960a3c0b48191a74898256d846263",
     "numerical_Dec9_reproduction_completed": false
-  }
+  },
+  "latest_publication_scope": "Root publication of completed SCAN factorial and Dec9 saved review, protected-value proof, exact full-image norm582 actual, v3 semantic component, and current source/resource corrections. No scientific execution in this publication.",
+  "pocket_current_metadata_v7": {
+    "path": "read_only_chain_v7/README_ZH.md",
+    "source_tree": "847993b0d21e01e59d8017e373094c07f539b3d0",
+    "observed_utc": "2027-01-01T12:42:08Z",
+    "job_id": "1a2d145963d-5600-9bd",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "completed": 114,
+    "failed": 2,
+    "running": 0,
+    "admitted": 0,
+    "mature_rows": null,
+    "new_mature_rows": null,
+    "feed_segment_socket_failures": 309,
+    "feed_segment_quotes": 0,
+    "calendar_metadata_cases": 4,
+    "calendar_metadata_cases_pass": 4,
+    "training_window_length_ms": 36365000,
+    "Friday_latest_training_start_New_York": "06:40:54.999",
+    "new_model_calls": 0,
+    "new_market_RPC": 0,
+    "production_adoptions": 0,
+    "orders": 0,
+    "private_archive": {
+      "file_name": "POCKET_CHAIN_v7_20270101.private.zip",
+      "bytes": 263211,
+      "sha256": "9e1aa0caf4566998fe37dfa6994681e1d09c8393452e82cf6d50e35dedac0bb5",
+      "members": 49,
+      "library_file_id": "libfile_fde3_f-2345cb7e930081919978226f9f794498_8da960a3c0b48191a74898256d846263"
+    }
+  },
+  "ACT40_count_semantics": {
+    "correct": "ACT selection count = 0; all 40 rows select ESCALATE",
+    "class_map": {
+      "ACT": 0,
+      "ESCALATE": 1
+    },
+    "original_r5_metrics_unchanged": true,
+    "new_forward": 0,
+    "new_training": 0,
+    "trader_correction_commit": "d2525f9fe2e1af5cd7cf9c911505f37afbde11b0"
+  },
+  "native_norm90_history": [
+    {
+      "revision": 3,
+      "whole_qualification_passed": false,
+      "job_id": "1a2d1236ce3-5600-80c",
+      "exit_code": 1,
+      "source_freeze_sha256": "7cf73cc8d8d87f19222a272024931cbdfb908605576168c0296acbc718d33856",
+      "page_VM_completed": 66,
+      "page_native_completed": 66,
+      "compiles_completed": 2,
+      "page_lease_acquired": 1,
+      "page_lease_released": 1,
+      "failed_stage": "merge workload artifact text admission",
+      "error_code": "E_HIA_SCHEMA",
+      "error_message": "arguments.source.text: string length is outside limits",
+      "new_model_calls": 0,
+      "new_production_adoptions": 0,
+      "old_r2_failure_preserved": true,
+      "r3_independent_saved_review": {
+        "tree": "e15e25497f86e0d36b76a2d6e2a57d8cae547d87",
+        "review_sha256": "ea97a2fd2b703ad2112dbf110b27013d7195b6162f51b7b8bb19e27cf7875150",
+        "full_qualification_pass": false,
+        "confirmed_page_VM_cases": 66,
+        "confirmed_page_native_entries": 66,
+        "compile_entries": 2,
+        "active_leases_in_retained_SQL": 0,
+        "all15_SQL_responses_match_original_journal": true,
+        "all132_page_saved_observations_match_fixed_oracles": true,
+        "original_unknown_outer_field_preserved": true
+      },
+      "r4_source_review": {
+        "status": "SOURCE_REVIEW_PASS_NOT_ACTUAL_METADATA_OR_QUALIFICATION",
+        "source_tree": "f638de8bd19a1d25d9c99464b41e7c1619c2f483",
+        "review_tree": "e985574cea065037e6bc1f8756fe5c3a752f2798",
+        "source_freeze_sha256": "e257e416c455da60f43fce9bd83ddd8862c766e53a6ad81df0ab9fbab916b82e",
+        "actual_execution_started": false,
+        "transport": "original SDK path artifact with identical canonical workload bytes",
+        "metadata_will_capture_two_artifacts_with_private_SQL_UUID_effects": true
+      }
+    }
+  ],
+  "full_image_exact_norm582_v1": {
+    "status": "ACTUAL_COMPLETE_INDEPENDENT_SAVED_REVIEW_REPORTED_PASS_ROOT_PACKAGE_READBACK_PENDING",
+    "source_tree": "c4810ab508f753aeb4cdc86e91beb4e8096b18cd",
+    "source_review_tree": "153864f39f8c27398e2f28ea7c5d14df1ac8d559",
+    "source_freeze_sha256": "7bc0a745724b7ba64d5d0eeb4950e556eb66c0ba34d02181fb909dc8cf9b3c90",
+    "source_review_sha256": "404a5cd440539a682d570b856094301883e8b25ba6883715ed2ae07b68854a21",
+    "metadata_job": "1a2d1986abb-5600-ee0",
+    "actual_job": "1a2d19ca982-5600-f1b",
+    "provider": {
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true
+    },
+    "result": {
+      "bytes": 50170,
+      "sha256": "7800927c6e20769e772046070e5a8efb0e0a5002af0c349708d25d5b9fa7bb81"
+    },
+    "actual_route_counts": {
+      "compile_entries": 0,
+      "complete_word_pairs": 591104,
+      "effective_F32_image_files": 6,
+      "formal_image_path_captures": 6,
+      "merge_reference_calls": 4,
+      "native_calls_reported": 582,
+      "native_full_success_cases": 582,
+      "native_runner_entries": 582,
+      "native_runner_terminal_returns": 582,
+      "original_norm_calls": 1,
+      "page_reference_calls": 578,
+      "reference_runner_entries": 0,
+      "sdk_acquire_attempts": 2,
+      "sdk_acquire_completed": 2,
+      "sdk_release_attempts": 2,
+      "sdk_release_completed": 2,
+      "service_constructor_attempts": 1,
+      "service_constructor_completed": 1
+    },
+    "complete_pairs": 591104,
+    "all_582_complete_outputs_equal_independent_reference": true,
+    "old_CPU_gate_pass": true,
+    "exact_additional_gate_pass": true,
+    "conjoined_gate_pass": true,
+    "original_parent_anchor": true,
+    "all_original_state_restored_before_native": true,
+    "all_new_leases_released": true,
+    "new_training_steps": 0,
+    "new_model_forwards": 0,
+    "new_model_or_layer_constructors": 0,
+    "new_compiles": 0,
+    "new_VM_cases": 0,
+    "owner_wall_prefix_seconds": 113.351788161,
+    "worker_wall_prefix_seconds": 112.886585063,
+    "these_intervals_overlap": true,
+    "independent_saved_audit": {
+      "job": "1a2d1ba2fbe-5600-107f",
+      "reported_state": "succeeded",
+      "reported_exit_code": 0,
+      "review_bytes": 8097,
+      "review_sha256": "670de16be08cab9e8660dc637e6e06e0975c8cd9a94b0f840ed6c6f1789d9650",
+      "journal_rows": 2352,
+      "private_archive_bytes": 12272985,
+      "private_archive_sha256": "89a9eb994fd7aa22bd8586b6f5cc50217fa34310385a4efca4f7cced1e51cd98",
+      "archive_custody_in_progress": true
+    },
+    "whole_A_actual_float_domain_qualified": false,
+    "nested_forward_equivalence_proved": false,
+    "model_quality_or_NDU_or_profit_claim": false,
+    "production_adoptions": 0
+  },
+  "scan_exposure_order_v1": {
+    "status": "ACTUAL_COMPLETE_INDEPENDENT_SAVED_REVIEW_PASS",
+    "path": "scan_exposure_order_v1",
+    "source_tree": "080afd39fa82f579a687a4e8e6b47258d59c04da",
+    "independent_review_tree": "35b4303d5232636c8dd2afa3e2cde01008a2c3a6",
+    "actual_job": "1a2d17b4910-5600-d74",
+    "state": "succeeded",
+    "exit_code": 0,
+    "result_sha256": "9187cc13bf4dafb238df199c19c7e7ebab9c400067453c1acd048f7c1ccc79ef",
+    "fixed_step": 300,
+    "new_rows": 2568,
+    "gold_original": 0,
+    "gold_reversed": 0,
+    "teacher_original_saved": 2317,
+    "teacher_reversed_new": 2359,
+    "direct_saved": 2563,
+    "old_correct_all_four_arms": 996,
+    "old_rows": 1000,
+    "new_training_trajectories": 3,
+    "new_training_forwards": 900,
+    "new_backwards": 900,
+    "new_optimizer_steps": 900,
+    "all_new_Adam_heads_change_257_words": true,
+    "order_contrast_rows": 42,
+    "order_contrast_exact": "7/428",
+    "order_contrast_percentage_points": 1.6355140186915889,
+    "exposure_factor_changes": [
+      "support",
+      "label provenance",
+      "weighting"
+    ],
+    "within_factor_step300_example_multiset_equal": true,
+    "early_prefix_multisets_differ": true,
+    "prospective_unseen_test": false,
+    "information_matched_direct_vs_Adam": false,
+    "compute_matched": false,
+    "Hepta_NDU_gain": false,
+    "independent_review": {
+      "sha256": "69e537c2c7ae282f41562eb1fe34b8b0e30c2d5fc70b4f599560861bd5b4c69a",
+      "integer_groups": 30,
+      "label_rows": 53520,
+      "positions": 2568960,
+      "snapshots": 13,
+      "training_events": 2701,
+      "original_inputs": 355,
+      "original_input_bytes": 532712258
+    },
+    "archive": {
+      "bytes": 5025089,
+      "sha256": "4d4571df56659f9fb89882823617d4110398410739a031e710a2979626a79846",
+      "library_file_id": "libfile_fde3_f-8fadecabc9e481918394a8955decafa1_8da960a3c0b48191a74898256d846263"
+    }
+  },
+  "dec9_current_source_v1": {
+    "status": "NUMERICAL_SAVED_RESULT_INDEPENDENT_REVIEW_PASS_PROVIDER_FINALIZATION_FAILED",
+    "path": "dec9_current_source_v1",
+    "source_tree": "9b15fbcbd1f85c98ed8cee988b257c4f0f310430",
+    "independent_review_tree": "e82bcbcbbfb5444161e74a6d1841b6c02f6b567f",
+    "provider": "normal HeptaRuntime Colab",
+    "account": "qiqian",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "execute_controller_job": "1a2d16d3436-5600-c7f",
+    "collect_controller_job": "1a2d1776c73-5600-d3a",
+    "controller_exit_codes": [
+      0,
+      0
+    ],
+    "remote_provider_state": "FAILED",
+    "collect_state": "COLLECTED",
+    "owned_runtime_released": true,
+    "active_leases": 0,
+    "scientific_worker_exit_code": 0,
+    "owner_function_returned_zero_in_same_outer_process": true,
+    "independent_owner_process_exit_claimed": false,
+    "failure": "Outer finalization failed after complete saved numerical evidence. Both alarm signals share the same handler; actual signal not distinguished.",
+    "no_scientific_retry": true,
+    "source_cases": 9,
+    "independent_training_seeds": 3,
+    "variants": [
+      "BASE",
+      "BIAS",
+      "US1"
+    ],
+    "candidates": 324,
+    "validation_selections": 54,
+    "head_arrays": 648,
+    "F32_head_words": 106920,
+    "prediction_vectors": 972,
+    "label_comparisons": 5241996,
+    "all_54_selection_seals_before_test_label_decoding": true,
+    "fixed_method_test_correct_out_of_30000": {
+      "BASE": {
+        "source": 28412,
+        "analytic_all": 28430,
+        "analytic_row": 28409,
+        "Adam_all": 28422,
+        "Adam_row": 28415,
+        "bias_rule": 28412
+      },
+      "BIAS": {
+        "source": 28006,
+        "analytic_all": 28134,
+        "analytic_row": 28205,
+        "Adam_all": 28174,
+        "Adam_row": 28384,
+        "bias_rule": 28422
+      },
+      "US1": {
+        "source": 26208,
+        "analytic_all": 27447,
+        "analytic_row": 27527,
+        "Adam_all": 26614,
+        "Adam_row": 27765,
+        "bias_rule": 26208
+      }
+    },
+    "repetitions_use_same_10000_test_examples": true,
+    "all_negative_seed_cases_preserved": true,
+    "equal_compute_claim": false,
+    "exact_author_REA_session_reproduction": false,
+    "new_GPT_agent_session": false,
+    "independent_review_sha256": "363c8bb9e51c00d00482e7b6af026c5827d056a72ea58864665055d9ff97d565",
+    "complete_archive": {
+      "bytes": 17147815,
+      "sha256": "a554fcdd591bf27be0f884bca8f303e4731056f48a8a983197b6b1acc29b7a28",
+      "library_file_id": "libfile_fde3_f-62da80770d388191aae105b889b80223_8da960a3c0b48191a74898256d846263"
+    },
+    "independent_review_archive": {
+      "bytes": 187900,
+      "sha256": "f2ba7c88a364fc1a5c5a6fc6f9e3a880b762d8d682523c1dd1fea7b12df98b51",
+      "library_file_id": "libfile_fde3_f-475cdc2024708191b08613c90b43587d_8da960a3c0b48191a74898256d846263"
+    },
+    "full_cloud_lifecycle_qualified": false,
+    "HIA_or_Pocket_profit_claim": false,
+    "production_adoptions": 0
+  },
+  "protected_value_planner_v2": {
+    "status": "SOURCE_THEOREM_AND_INDEPENDENT_REVIEW_PASS",
+    "path": "protected_value_planner_v2",
+    "source_tree": "dd0ac0248bea21bad66be3da3e3682e592a754d5",
+    "review_tree": "dfa92073022ee04a6b4d0c8fda95e30302fbe6eb",
+    "claims": [
+      "Protected-subspace linear edit feasibility and minimum Frobenius norm",
+      "Fixed-B range and protected residual conditions",
+      "Parent-anchored ellipsoid affine feasibility",
+      "Fixed-law affine-payoff NDU concave SOCP",
+      "Causal complete-control equality implies pathwise-return equality"
+    ],
+    "not_claimed": [
+      "Arbitrary moving-state NDU global optimum",
+      "Nonconvex joint A/B global optimum",
+      "Actual Pocket end-to-end benefit"
+    ],
+    "historical_ACT40_caption_correction_preserved": true
+  },
+  "vision_repair_v3": {
+    "official_version": "2611.28781v3",
+    "revised_utc_date": "2026-12-24",
+    "path": "vision_repair_v3_primary_review",
+    "primary_review_tree": "28f4fc4b2d038cc0adb0797c1b3090facef9a917",
+    "author_final_builder_accepted_programs": 159,
+    "author_programs": 160,
+    "author_rewrites": 9,
+    "author_original_runs_using_earlier_DSL": 45,
+    "exact_author_code_reproduction": false
+  },
+  "vision_repair_component_v1": {
+    "status": "ONE_FINITE_COMPONENT_EXECUTION_COMPLETED_AUTHOR_CUSTODY_REVIEW_ONLY",
+    "path": "vision_repair_component_v1",
+    "tree": "191974f1e438bb48835c5b6aa2a6bedde72b5e0d",
+    "fixed_records": 34,
+    "builder_attempts": 21,
+    "builder_returns": 7,
+    "expected_rejections": 14,
+    "byte_restorations": 7,
+    "predeclared_midwrite_failure": 1,
+    "spatial_negative_controls_unidentified": 3,
+    "new_model_forwards": 0,
+    "new_HIA_native": 0,
+    "independent_peer_review": false,
+    "author_benchmark_reproduction": false,
+    "archive": {
+      "bytes": 80515,
+      "sha256": "492bb7fd17a1d690904140486a37e0a209fe1fa08aac39fcd95985908a8ddfd8",
+      "library_file_id": "libfile_fde3_f-ca3fc2eaa538819190203208b0ad2cac_8da960a3c0b48191a74898256d846263"
+    }
+  },
+  "next_predictive_joint_protocol": {
+    "status": "NEW_SEED_CONTRACT_REVIEW_IN_PROGRESS_NO_SCIENCE_DISPATCH",
+    "upstream_pin": "5965ebe7f99e8214a2352b40e2cf7920cd7c9d06",
+    "prior_protocol_32_seeds_already_executed": true,
+    "prior_protocol_is_not_fresh": true,
+    "old_seed_bases": [
+      202701010900000,
+      202701010910000
+    ],
+    "proposed_disjoint_seed_bases": [
+      202701030900000,
+      202701030910000
+    ],
+    "proposed_seed_count": 32,
+    "mirror_trajectories": 64,
+    "methods": 5,
+    "full_trace_retained": true,
+    "resource_limits_not_relaxed": true
+  },
+  "remaining_blockers_current": [
+    {
+      "id": "VALUE_SEMANTICS",
+      "status": "OPEN",
+      "detail": "Actual ACT/ESCALATE heads and fused analytic features are not separate financial Call/Put continuation values. Need actual causal value/action integration with NDU endpoint."
+    },
+    {
+      "id": "FRESH_POCKET_DATA",
+      "status": "OPEN",
+      "detail": "Read-only v8 gateway absent, execution auto-restart, historical quote and missing independent broker listener. No current fresh cohort qualified; maturity unknown."
+    },
+    {
+      "id": "F32_FORWARD_DOMAIN",
+      "status": "OPEN",
+      "detail": "582 same-image norm entries passed. Universal nested-F32 forward / ABI / rounding domain and whole-A actual exclusion remain unqualified."
+    },
+    {
+      "id": "PROSPECTIVE_JOINT_STATE",
+      "status": "IN_PROGRESS",
+      "detail": "Original claimed fresh 32-seed protocol overlaps saved actual prior cohort; disjoint new contract/source review in progress."
+    },
+    {
+      "id": "COLAB_FINALIZATION",
+      "status": "IN_PROGRESS",
+      "detail": "Complete Dec9 saved science passed; original outer finalization failed. Frozen packing-only fix under original cumulative budget in progress."
+    },
+    {
+      "id": "AUTHOR_REA_REPRODUCTION",
+      "status": "PARTIAL",
+      "detail": "Current-source mechanism reproductions and finite structural components completed. Exact author's full GPT sessions/hidden checkpoints/builder benchmarks not recovered."
+    }
+  ]
 }

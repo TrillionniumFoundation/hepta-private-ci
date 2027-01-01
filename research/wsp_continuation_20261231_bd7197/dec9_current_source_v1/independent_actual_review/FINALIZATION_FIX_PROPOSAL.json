@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.dec9.finalization-fix-proposal.v1",
+  "status": "source_contract_proposal_not_executed",
+  "old_execution_unchanged": true,
+  "source_freeze_sha256": "d87f5b6ad55a816c118870348705d372ae35156e674c664ac383c212c67371b6",
+  "immediate_action": "Independently audit existing complete scientific evidence. Do not rerun numerical work to repair the outer packaging failure.",
+  "observations": {
+    "owner_exit_code": 0,
+    "owner_cpu_prefix_s": 17.98799579,
+    "owner_wall_through_terminal_fsync_s": 127.61162506300002,
+    "outer_stdout_final": "failed_finalization: Colab complete-task wall/CPU deadline",
+    "exact_signal_recorded": false
+  },
+  "confirmed_design_gap": "The outer entry and imported supervisor are the same parent process. The supervisor lowers that process lifetime CPU limit to20/21 seconds after spawning its one scientific child. Outer finalization then continues under those unchanged limits. No separate finalization CPU reservation is checked before scientific work.",
+  "signal_scope": "CPU exhaustion is the leading source-consistent explanation. The handler discards signum; no saved final process CPU/monotonic point exists. Do not relabel this inference as an observed SIGXCPU or assert the wall deadline was definitely not reached.",
+  "future_changes": [
+    {
+      "component": "parent lifecycle CPU",
+      "change": "Freeze one approved whole-parent lifecycle CPU budget covering bootstrap, supervision, artifact export, readback and final summary. Check remaining CPU reservation before science. An in-process supervisor must not lower the parent's hard limit below that frozen whole-task budget.",
+      "constraint": "A revised budget is a new reviewed contract within normal provider limits; not an in-place limit change, retry of the failed namespace, or provider/profile bypass."
+    },
+    {
+      "component": "signal/phase evidence",
+      "change": "Preserve signum/name, current phase, monotonic time, process CPU and current RLIMIT_CPU when the exception is constructed. Record first failure separately from later finalization failure.",
+      "constraint": "The diagnostic must not suppress a signal, extend a deadline or claim a receipt was durable before its write/close finished."
+    },
+    {
+      "component": "artifact duplication",
+      "change": "Consider publishing the already verified scientific ZIP and a bounded terminal/custody summary directly. This can remove a redundant outer nesting and repeated whole-task hashing while retaining exact source/input/authorization/owner bindings.",
+      "constraint": "Only if the normal provider artifact contract supports those exact filenames and combined bytes. Preserve the complete declared evidence; do not silently omit failure prefixes or substitute descriptor-only evidence."
+    },
+    {
+      "component": "stage status",
+      "change": "Expose scientific_worker_status, scientific_owner_status, artifact_export_status and whole_provider_status as separate fields. A later byte-only audit or packaging job can qualify saved evidence without changing the original provider failed state.",
+      "constraint": "No numerical replay is required or authorized by packaging failure."
+    }
+  ],
+  "required_before_future_dispatch": [
+    "Independent review of amended budget composition and output contract.",
+    "Bounded stdlib synthetic finalization fixture only, with no original inputs/models, if Root authorizes it.",
+    "A distinct Root-issued namespace/config and actual normal provider admission; old success/failed records unchanged."
+  ],
+  "scope_counts": {
+    "source_proposal_only": true,
+    "new_model_calls": 0,
+    "new_training": 0,
+    "new_arrays": 0,
+    "H_calls": 0,
+    "provider_changes": 0,
+    "refs": 0
+  }
+}

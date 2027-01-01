@@ -1,0 +1,11 @@
+# Dec9 新 Colab 数值任务：待独审与 Root 唯一派发
+
+SOURCE_FREEZE.json SHA256 d87f5b6ad55a816c118870348705d372ae35156e674c664ac383c212c67371b6；13个绑定输入共164680B，9个Python模块只做本地compile-only。代码/数据下载/模型/训练的远端调用全部为0。
+
+该包必须使用显式 PUBLIC_ML 正常合同。已有环境-only真实Colab原件保存在CLOUD_METADATA.json；它的allocation已释放。本包不复用旧900秒ROG预算，不把旧92键或缺失历史panel说成已复现。
+
+执行顺序：Root先审源码，生成真实FINAL_EXECUTION_REVIEW.json和ROOT_ADMISSION.json；requests/STAGE.json只create-only物化原源码和false模板。随后另create-only保存两份真实许可；requests/RENDER_AFTER_REVIEW.json生成最终单脚本并compile-only；必须读回renderer SHA和最终源码后再按requests/PLAN_AFTER_RENDER.json经正常router冻结，再唯一EXECUTE_ROOT_ONLY，最后COLLECT_THEN_OWNED_RELEASE。所有五个request现在只是原字计划，没有被派发。
+
+13个源绑定已包含renderer。host/MATERIALIZE_SOURCE.py及请求封装属于运输层，不是模型算法；STAGE_PAYLOAD保存14个源包原件加两份false模板。最终科学脚本最多一个科学child，Root是真正科学owner。
+
+原网页/论文方法与本实现范围见PROTOCOL_ZH.md。公开MNIST gzip实际transport SHA运行时记录，接受依据是预注册raw IDX SHA。原共享业务/私有checkpoint没有纳入PUBLIC_ML脚本。

@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.wsp-method-cost-ledger-proposal.v1",
+  "status": "DESIGN_ONLY_NO_RUN",
+  "measurement_coverage": "NONE_FOR_NEW_EXPERIMENT",
+  "end_to_end_total_seconds": null,
+  "stages": [
+    "download_and_materialize",
+    "source_preparation",
+    "diagnostic_authoring",
+    "diagnosis",
+    "candidate_build",
+    "constraint_check",
+    "task_evaluation",
+    "artifact_fsync_and_archive",
+    "cleanup"
+  ],
+  "per_stage_fields": [
+    "start_boundary",
+    "end_boundary",
+    "elapsed_kind_full_or_prefix",
+    "wall_seconds",
+    "process_cpu_seconds",
+    "aggregate_cgroup_cpu_seconds",
+    "peak_rss_bytes",
+    "provider_hard_limits",
+    "actual_exit",
+    "artifact_manifest"
+  ],
+  "count_fields": {
+    "tensor_read_bytes": {
+      "attempted": null,
+      "completed": null
+    },
+    "builder_calls": {
+      "attempted": null,
+      "completed": null,
+      "rejected": null
+    },
+    "forward_tool_calls": {
+      "attempted": null,
+      "returned": null
+    },
+    "actual_network_forward_calls": {
+      "attempted": null,
+      "returned": null,
+      "rows": null
+    },
+    "partial_layer_contractions": {
+      "calls": null,
+      "rows": null,
+      "scope": null
+    },
+    "reference_forwards": {
+      "calls": null,
+      "rows": null
+    },
+    "metric_only_computations": {
+      "calls": null,
+      "rows": null
+    },
+    "assignment_solver": {
+      "calls": null,
+      "dimensions": null,
+      "iterations": null
+    },
+    "gradient_computations": {
+      "attempted": null,
+      "returned": null
+    },
+    "optimizer_updates": {
+      "attempted": null,
+      "returned": null
+    },
+    "native_calls": {
+      "attempted": null,
+      "returned": null
+    },
+    "llm": {
+      "provider": null,
+      "model_snapshot": null,
+      "requests": null,
+      "input_tokens_total": null,
+      "input_tokens_cached": null,
+      "input_tokens_uncached": null,
+      "output_tokens": null,
+      "reasoning_usage_if_reported": null,
+      "retries": null,
+      "price_source_and_date": null,
+      "measured_cost": null
+    }
+  },
+  "semantics": [
+    "No inference that a zero forward-tool budget means zero image-dependent tensor computation.",
+    "Cached input tokens are part of total input tokens, not an extra quantity to add.",
+    "Authoring and per-case deployment costs are separate and both visible.",
+    "Shared machine wall time is an observation, not exclusive hardware consumption.",
+    "Nested owner/worker elapsed intervals are not added.",
+    "Unknown counters remain null; completed work is not inferred from a planned budget.",
+    "External real exit, durable manifest and cleanup are independent completion conditions.",
+    "No new measurements were performed to create this schema."
+  ]
+}

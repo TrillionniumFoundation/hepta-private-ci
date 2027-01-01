@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.scan-exposure-order.public-tool-observation-projection.v1",
+  "projection_not_original": true,
+  "original_private_trail": {
+    "path": "/dev/shm/bd719729_wsp/scan_exposure_order_saved_audit_v1/SCAN_EXPOSURE_ORDER_SAVED_AUDIT_TOOL_TRAIL_20261231_bd7197.private.json",
+    "bytes": 65141,
+    "sha256": "4539a88e14446354fdf7dbdcc1ff4f677333366ac9acaaa0a9b9c6a563e980b6"
+  },
+  "original_network_bytes_claimed": false,
+  "scientific_status": {
+    "job_id": "1a2d17b4910-5600-d74",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1798811014505
+  },
+  "audit_start": {
+    "host": "rog",
+    "job_id": "1a2d1900d8e-5600-e93",
+    "idempotency_key": "wsp-bd719729-scan-order-saved-only-audit-v1",
+    "request_digest": "fcd27b372697a6c7cd90addf16a785cd240cd439a7a15ea582513fcf253b3219",
+    "reused": false
+  },
+  "audit_status": {
+    "job_id": "1a2d1900d8e-5600-e93",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "automatic_retry": false,
+    "at_unix_ms": 1798812210562
+  },
+  "audit_stdout": {
+    "audit_pass": true,
+    "elapsed_through_file_fsync_s": 1.6103662309978972,
+    "private_archive": {
+      "bytes": 5025089,
+      "members": 110,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-scan-exposure-order-factorial-bd719729-v1.saved-audit-v1/SCAN_EXPOSURE_ORDER_COMPLETE_EVIDENCE.private.zip",
+      "sha256": "4d4571df56659f9fb89882823617d4110398410739a031e710a2979626a79846"
+    },
+    "terminal": {
+      "bytes": 1787,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-scan-exposure-order-factorial-bd719729-v1.saved-audit-v1/AUDIT_TERMINAL.json",
+      "sha256": "60305bcfcc8c423f1a8755178f6128ddb9c16294cfa12f72c369539e68785ad9"
+    }
+  },
+  "limits": {
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "CPU_rlimit_soft_s": 50,
+    "CPU_rlimit_hard_s": 51,
+    "audit_success_deadline_s": 55,
+    "source_materialization_prefix_max_s": 3
+  },
+  "removed": [
+    "runtime launch_nonce values",
+    "capability values if any",
+    "request stdin containing private original tool return",
+    "raw start/launch objects"
+  ],
+  "remaining_paths_are_metadata_not_capabilities": true
+}

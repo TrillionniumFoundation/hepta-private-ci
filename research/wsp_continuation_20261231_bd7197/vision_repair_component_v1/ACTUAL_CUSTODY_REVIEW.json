@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.vision-repair-component.saved-artifact-custody-review.v1",
+  "review_kind": "Same-author post-run custody/consistency check, not an independent peer review and not a second component execution.",
+  "review_pass": true,
+  "source_tree": "6db6976a021cb29af3625b21169dc5a24e16f4dd",
+  "previous_unexecuted_source_tree": "34bced0acc99c1921eae415368c319bd35bdc7b8",
+  "source_freeze_sha256": "4ba5f25796243cdcfc2c3e2538cd75c405d6e34f761fa8043a323013bb4f9229",
+  "actual_result": {
+    "path": "run_once/RESULT.json",
+    "bytes": 20104,
+    "sha256": "2944e78f2df5a5623bf993f6ff52ee6e1615c7d842548877cd4b4f449c4875cf"
+  },
+  "external_exit_code": 0,
+  "external_tool_chunk": "45e174",
+  "checks": {
+    "saved_jsonl_records_equal_result_cases": true,
+    "record_count": 34,
+    "frozen_expected_counts_equal_actual_counts": true,
+    "all_34_case_assertions_pass": true,
+    "all_14_expected_rejection_records_preserved": true,
+    "predeclared_midwrite_failure_record_preserved": true,
+    "all_7_roundtrip_parent_bytes_restored": true,
+    "all_3_spatial_negative_controls_retained_as_unidentified": true,
+    "manifest_member_bytes_and_SHA_verified": true,
+    "empty_stderr_preserved": true,
+    "declared_source_after_checks_passed": true,
+    "declared_runtime_key_after_checks_passed": true,
+    "guard_denials": 0
+  },
+  "counterexample_outcomes": {
+    "additive_delta_fixture": "Actual struct RN32 installation yields +0, direct target remains 1; fixed expected mismatch confirmed.",
+    "spatial_reversal": "All three cases preserve kernel sums/moment residual while coefficient maps differ; no fault-free certificate issued.",
+    "relu_moments": "Three frozen two-point rational laws retain mean 0 and second moment 1; saved ReLU means are 1/2, 2/5 and 3/10."
+  },
+  "scope": {
+    "author_benchmark_reproduction": false,
+    "real_model_repair_qualification": false,
+    "task_generalization_qualification": false,
+    "production_adoption": false,
+    "new_component_executions_in_review": 0,
+    "no_H_SDK_or_retained_store_access": true
+  },
+  "limitations": [
+    "Finite fixed fixtures, not universal builder correctness.",
+    "Isolated Python dictionary/immutable-byte target, not a live model or HIA transaction.",
+    "Diagnostic information separation is by pure function interface, not an adversarial sandbox.",
+    "Runtime key files are an observed stdlib/binary profile, not complete OS/ABI closure.",
+    "Individual operation costs inside Fraction are not instrumented.",
+    "Actual source worker performed runtime before/after checks; a later metadata-only packaging verification records a separate current readback."
+  ]
+}
