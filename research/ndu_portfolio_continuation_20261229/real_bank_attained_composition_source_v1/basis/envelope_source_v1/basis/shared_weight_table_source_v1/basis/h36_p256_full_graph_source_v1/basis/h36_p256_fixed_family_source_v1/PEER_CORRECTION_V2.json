@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.h36-is-p256-capacity-peer-correction.v2",
+  "finding": {
+    "reviewer": "general_ndu_solver",
+    "original_packet": "7686fdf2c3e5b47635771558c0608e506341f467",
+    "original_contract": "f0b3cf3f08ce2d76d31693b40af013cf66dcb3be",
+    "text": "V1 incorrectly said both Work snapshots have a standalone65536 check. Only entry work_before is encoded with that cap; finish checks the complete evidence against524288."
+  },
+  "resolution": "Documentation-only correction: state the exact acceptance gates and derive work_after<81920 from entry<=65536 and the fixed10 by_kind/7 library key changes. Preserve the old version and all production/test bytes.",
+  "code_generation_unchanged": "dbcb42e46f6e1e75eec89462f569a5c889fa6190f5245c8ba259849ebb179567",
+  "derived": {
+    "delta_bytes_max": 2664,
+    "work_after_bytes_max": 68200,
+    "chosen_safe_bound": 81920,
+    "evidence_header_allowance": 4096,
+    "whole_evidence_cap": 524288
+  },
+  "actual_execution": {
+    "ast": 0,
+    "imports": 0,
+    "candidate": 0,
+    "reference": 0,
+    "ordinary": 0,
+    "provider": 0,
+    "git_ref_writes": 0
+  },
+  "active_contract": "5616cc1bbd948a80562cbee0495951c3df464aff",
+  "active_capacity": "68ea2024176d91882e6b17d63fc320a798e7a04f"
+}
