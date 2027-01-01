@@ -8,7 +8,7 @@
 
 本文件把核心对象和下一步验收条件写清，避免将某个有限模型的数学最优性扩展成对所有数据、模型和训练过程的结论。
 
-本次 V7 继承已经独立核对的 b661906f242dd0f88483f1b4da2d0c66c08b370f、18a7c41fbc8c458d65207d6d99a5349baed80a10 与 3eeafcb465e8e46e24d949a645af99b2cc440c47，补入 Leaf9/Q32、DAG8/TV104-DAG10、Family6、Gap22 的真实执行，以及矩形稳健下界与同点权重 gap 的源码接线。205项发布树另获 ROOT 接受005007a5291279beff77ebf84c55133a0dc48239；后续实际原件的保存与发布身份在各自记录中单独列出。结构清单仍固定在 6c0a7d80dd9dc7eb2bf63dc2f84fc27ba5525168：40,835 个文件、36,024 个不同 blob。这个计数描述该快照的全路径覆盖；本文源码语义审阅的范围是逐项列出的模型、控制器、数值核和数学稿，仍不等于每个仓库文件都已逐行语义审计。
+本次 V8 继承V7记录的有限实际运行及其原件，并补入完整P*同点重估、真实图像/声音内容终值和最新leased Stem/ClockOrgan接口的源码独审。已有实际原件分别发布于dd6f5aa5b0e713782b1e035d385cf5bcc5f2167a等固定提交；本次I/S与HCSN增量已推至8c4c8d6e303f4719ed45c0d0488b3c36fdcac799，完整P*来源与独审另行固定。新增9/11/12/8四套普通测试和新实际生成路线均未执行，不与历史通过结果混记。结构清单仍固定在 6c0a7d80dd9dc7eb2bf63dc2f84fc27ba5525168：40,835 个文件、36,024 个不同 blob。这个计数描述该快照的全路径覆盖；本文源码语义审阅的范围是逐项列出的模型、控制器、数值核和数学稿，仍不等于每个仓库文件都已逐行语义审计。
 
 ## 1. 初始编码与可控状态
 
@@ -229,7 +229,22 @@ L(w)\le R(w)=\inf_{P\in\mathcal P}J_P(w)
 
 同点桥接 rectangular_tv_gap_v1 已实现并经 ROOT 全文审阅：75件包b95d2f81462e8456fc06c06e884959423fac3833，接受8cd61694a52d6f3e591e295074f18fb7aae440e3。58份继承源逐字相同；16条Gap父路径多出的运输前缀由显式勘误576cb74c141316de2bfdb93f96abb956d4908075记录，冻结源未改。新3份生产文件241行先调用一次原bound，再调用一次原GapWork/compute_gap，精确传递L、完整P0的U0与有号梯度，保留U0−L。P256整数端点转Fraction后满足原512bit输入门，M=9。所有调用共享原外层预算和绝对期限，Gap先预留128逻辑单位，其局部5秒帽只收紧期限；每次成功额外逻辑量640+7K+16|I|≤732，以1024保守预留。
 
-桥接仅排除恒为零的未付费坐标，保留已付费零权重及原费用；epsilon>0只覆盖明确截断的face。单个paid坐标或退化epsilon域仍保留内部模型误差。原11项组合测试已固定，计划3返回、8预设拒绝；实际仍为0。Gap末检查、外层atomic末检查及组合末检查各有完整临时结果保留路径，局部Gap成功不等于整条组合成功。对控制策略再取max通常破坏该权重子问题的凹性，因此此差距不升级为全动态策略或全部神经参数的全局最优性。进一步收紧内部误差必须把选出的全部极端行组成一个完整可行模型，重新求其同点value和gradient；新上界不能拼接旧梯度。
+桥接仅排除恒为零的未付费坐标，保留已付费零权重及原费用；epsilon>0只覆盖明确截断的face。单个paid坐标或退化epsilon域仍保留内部模型误差。原11项组合测试已固定，计划3返回、8预设拒绝；实际仍为0。Gap末检查、外层atomic末检查及组合末检查各有完整临时结果保留路径，局部Gap成功不等于整条组合成功。对控制策略再取max通常破坏该权重子问题的凹性，因此此差距不升级为全动态策略或全部神经参数的全局最优性。完整选行重估现已形成独立实现，见下节；它将全部极端行组成一个可行模型，并重新求其同点value和gradient，保持完整配对。
+
+### 完整最坏行模型重估与内部误差
+
+新增 rectangular_tv_p0_refinement_v1 复用原75件组合入口，收集本次下界计算保存的全部极端行，构造完整可行 P*，再调用原完整求值器重算同一点的值和全部有号梯度。原 P0 与新 P* 两组结果均保留，原费用、paid face、参数与有序零质量轴保持。内部误差最小与总 gap 最小分别选索引；它们可以落在不同模型上，不能把新值拼接到旧梯度。
+
+完整94件源码包为 ecbd5b3151a34c374cdd38ce893bcb6fad8e880b，ROOT接受 b4e4dc85f2267522272860f7168e725a277eb00d，独审52478fa27dd46b4874c72fc7bcdc841b865df4a1。新生产312行、原8项普通测试185行；全部原75件逐字继承。新8项的计划为3返回、5预设失败，目前实际调用仍为0。
+
+已有选行误差推论 eea441a86f03e2f5c1233da395645000f6849a62 与独审f605c9365b83dbbb93cb076142f35419626a37d4 给出：令每个叶或逆算的有效区间宽为 δ，\(C=(1+\rho-\lambda)^{-1}\)，则
+\[
+D_{\rm leaf}=\delta_{\rm leaf},\qquad
+D_v=\delta_v+C\max_{u\in{\rm child}(v)}D_u.
+\]
+在同一完整矩形集合与闭盒条件下，\(0\le J_v^{P^*}-L_v\le D_v\)，且 \(U^*-L_{\rm root}\le D_{\rm root}+\operatorname{width}(I^*)\)。新实现保留推论需要的全部下界区间，尚未数值执行D递推。固定P256没有因此变成任意精度求解器；新U*也未被证明总小于旧U0。
+
+所有阶段共用原Work和绝对期限，保留新求值、局部Gap及外层末检查的失败前缀。本版保留三遍逆算与原200000预留；最大形状的保守工作量上界156118384超过100000000硬帽，允许合法输入预算中止。进一步减少重复计算须使用独立版本和完整收费推导，不能在此冻结版中直接减半记账。
 
 ## 6. 训练与推理的实现顺序
 
@@ -303,6 +318,16 @@ P256→Q32 转换器也已完成源码独审，完整包 b217cac0325e767e37a04d0
 
 下一步的具体接入输入是：同一真实条件状态的配对 report/标签 producer、每个合法首步的完整续行估值、完整费用与保存布局，以及新版本 controller 的历史审计。现有旧 H36 ACTION 区间评价其原最优续行，不能直接重标为新目标固定策略的 P256 区间；已进入 TAIL 后的当前剩余时长值也需按真正游标处理。
 
+### 已实现的图像与声音内容终值
+
+h36_is_quality_replay_v1 已将原完成度终值扩展到真实输出内容：图像用784个F32像素的精确MSE，声音用有效PCM前缀的精确MSE除以4。仍使用原0.6/0.3/0.4/0.5四权重和cleanup项；未完成模态保留完整缺失损失。两项加权内容损失先相加，再作一次整数向上取整。在原 \(S=10^{10}\) 计价尺度上，\(G-1/S<G_S\le G\)。
+
+完整58件源码包2f9a954ecb37c6bac21afc99cc363a38ae0ac35a、ROOT接受12b5d714496edf486785d8b7aa0247605654b45c及数学独审6d5bd8505fbb1ee0922f2044166a58eacba2b01c已固定。8个新模块1014行、12项普通测试185行；38件原生产依赖和旧H36结果保持。对相同完整模型及完全相同的费用，终值扰动不被原备份放大；已有效的量化策略gap另加2/S可转到连续终值。该界不覆盖改变的setup work、未计价host成本或原planner的数值误差。
+
+新capture从原JointOwner读取已提交、未确认的I/S输出以及原真实输入；新adapter仍调用原模型，并在complete_batch之前逐字核对实际输出。输出不符或取消沿原费用预扣和fail_batch路径处理，不能返回旧输出代替新生成。五成员恢复、完整状态绑定和原图动作/费用结构继续复用。
+
+当前用途明确为离线回放监督。历史normal的图像slot04与声音slot02已从原controller/owner记录互相核对，但当前outbox是否仍保留尚未建立；不能自动重跑补造历史原件。新12项普通测试、capture、native、模型和训练实际调用均为0。该目标增加了内容质量，并未把四个独立请求变成共享语义样本，也未完成P256完整固定续行producer或在线净收益记账。
+
 ## 6.2 HCSN 同名支路的具体目标与状态
 
 固定快照的 tools/hcsn/foundation_20261227/model.py（9d322a0bc27388fe8adb9066a7665277905bdbb1）实现 StructuredStem，输入为 signal、target、uncertainty、budget 四维数值坐标，七类参数场输出十四个通道；它不进行自然语言 tokenization。program.py（e7edc920da5abf70c2334e33e4b13a0c3551e510）将解析规则展开到不同密度的格点，明确声明语义知识不随格点规模增加，通用语言/视觉/音频能力尚未建立。0.1B、0.5B、1B 标签因此不能直接作为开放模型能力证据。
@@ -310,6 +335,16 @@ P256→Q32 转换器也已完成源码独审，完整包 b217cac0325e767e37a04d0
 其 hcsn_adapter.py（122ac77a0a66aa5a1f8846166b8e11b1110d8518）使用三状态 x/v/b 的 moving implicit Euler，Risk 场包含 reset/refractory 修正，但相位状态没有 hard-reset 事件。它与其他 HCSN 的双状态 held-drive 构件、精确整数 belief 支路分别绑定状态与运行时，不能只凭 HCSN 名称混用 checkpoint、梯度或成本资格。
 
 现有 ndu_alpha 编译器执行有限期望终值效用的 alpha-vector 回拉。对于一般非退化递归 NDU，风险项或非线性 h 的逆会破坏有限 max-affine 精确表示；独立数学反例和费用缩放映射已在 60ec77512a26d0b7085789ac89341cd1661f088e、独审 51133b093f113c81afcbcb5e6b600a3368c4db89 中给出。可以复用精确 belief、预算和实际内核接口，再接对应非线性求值器；旧有限 alpha 原生资格不会自动成为一般 NDU 资格。
+
+### 最新 leased Stem 与 ClockOrgan 的接线增量
+
+上述旧StructuredStem快照并不代表目前全部HCSN能力。固定1ca1fefeb8d2adc5b60568a5f84cd629e53ae446的leased_stem_20261230/model.py已有两层宽64、32维数值输入和28维读出；参数为37380个F32及30个F64，动态连续状态为128个boundary、128个ready和60个theta memory，另含core_id、cursor、physical_time、receipt及receipt_cursor。当前回执坐标仍是已识别的显式输入，尚不是自然模态语义encoder。
+
+完整接口说明3fb7cb02d6ff4db11046f34dffaff7007d6f062f与独审342c71dd10d4a353f72b409e84fcdaa6cb5803c6已核清两种时钟：内部time头决定renewal的dt，elapsed只控制theta衰减和声明的physical_time。theta驱动取本次新末层boundary的前4通道，向15个mode广播。step(elapsed=0)仍推进core/cursor和执行读出，不能用来表示零资源WAIT。
+
+读出编辑现对实存F32的有限性、目标/保护残差和更新范数复核。同一runtime内按实际F32字节重算身份；原样替换可保持同一model ID。源码runtime变化、core/encoder变化与仅readout变化须分别处理，旧校准结果和pending预测不能无条件迁移。
+
+ClockOrgan已有持久状态、锁定forecast、observe消费及幂等重取；README所载116次Stem.step来自两个各520 F32的cell，不能计成上述37380参数基座的116次运行。HIA在该链路承担binary64仿射状态核，exp、投影、读出、事实规则和事务仍有主机实现；它与P256 NDU区间核不是同一数值合同。新增说明未运行模型，也未把最新Stem替换进原I/S58执行器。
 
 ## 7. HIA 的具体位置
 
@@ -331,7 +366,7 @@ TV104 适配器的完整19件包为 9bbef8220f4fce4b9c58b8311cffe672d8aef03d，R
 
 自然输入 Natural46 将检验冻结 HCSN 特征加受限读出编辑，保留原始文本、原 checkpoint、固定训练/验证/测试章节和简单 bigram 基线。它不是全模态训练或全局 NDU 联合训练。当前真实科学调用仍为0。Tomas 的原 PLAN 因 ACCOUNT_OR_REQUEST_BUSY 未执行；随后 Sunfo 的正式 EXECUTE/COLLECT 终态为 COLAB_RUNTIME_NOT_TASK_OWNED，两种 submit 次数均为0。正常接口必须当次取得本请求新建的 runtime 才能绑定和上传；既有 assignment 不能改标签接管。诊断原文 0329786178c6389f51005ded8e68b81412c7e2e8 已保留。旧 ROG 路由的否定授权保持原样，新 ROG 只读 readiness 又遇 MCP 超时，未取得权威 job ID；其 UNKNOWN 不重放。现继续按原科学源和全路由最多一次约束准备有确切环境身份的回退路径。
 
-本地环境经历离线后恢复。新增 Leaf9、Q32 ordinary10、DAG8、TV104-DAG10、Family6 原套件均已各运行一次并通过；完整 ZIP、原始日志及具体 RUN 均已保存到 Git 和 Library。ROOT 分别核对了68、89、48份完整归档成员文本和3份实际接受。DAG8/TV104-DAG10/Family6 的 Library ZIP 身份与本地扩展属性已实际核回；早先 Leaf9/Q32 保存后的扩展属性操作遇断线而状态未知，原 Git/Library 字节已持久，旧本地路径后来消失，未重跑科学或重发未知操作。Natural46 仍未导入或执行，最近一次本地依赖观察中 Torch 缺失。上述实际运行均已终结并保存；本增量最终审阅时客户端环境又报告offline，当前没有在途科学。新的9/11套件必须在恢复后重新核对环境、文件身份和容量，不能沿用离线前的准入结果。
+本地环境经历离线后恢复。新增 Leaf9、Q32 ordinary10、DAG8、TV104-DAG10、Family6 原套件均已各运行一次并通过；完整 ZIP、原始日志及具体 RUN 均已保存到 Git 和 Library。ROOT 分别核对了68、89、48份完整归档成员文本和3份实际接受。DAG8/TV104-DAG10/Family6 的 Library ZIP 身份与本地扩展属性已实际核回；早先 Leaf9/Q32 保存后的扩展属性操作遇断线而状态未知，原 Git/Library 字节已持久，旧本地路径后来消失，未重跑科学或重发未知操作。Natural46 仍未导入或执行，最近一次本地依赖观察中 Torch 缺失。上述实际运行均已终结并保存；本增量最终审阅时客户端环境又报告offline，当前没有在途科学。新的矩形下界9项、组合gap11项、I/S质量12项和完整P*重估8项必须在恢复后重新核对环境、文件身份和容量，不能沿用离线前的准入结果。
 
 未闭合的关键链条仍是：自然概率与配对联合数据的有效性、真实质量和费用标定、同一 NDU 目标的实际控制连接、控制作用下的模型更新、以及全模态 HCSN/decoder 的质量与资源优势。当前已有的部件分别落在“数学成立”“源码独审”“普通测试通过”“有限实际运行”“自然任务收益”这些层次；只在对应层次闭合，不用文件数、门检查数或参数规模合成完成百分比。
 
@@ -363,6 +398,6 @@ Duffie and Epstein (1992), *Stochastic Differential Utility*, Econometrica 60(2)
 
 Chen et al. (2018), *Neural Ordinary Differential Equations*, NeurIPS；正式会议版本：https://proceedings.neurips.cc/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html 。连续动力学参数化不自动消除梯度训练问题。
 
-项目依据位于 `research/ndu_portfolio_continuation_20261229` 及对应 `experiments/multimodal_output_portfolio` 子目录。主仓审计固定快照为 `489409ae14c07c2c8cded4b9ecb9719625cb45ad`；模型源码固定为 `1466940fc26191200410096cf40a2a9f9c02e963`。本增量的主线接口另固定为 6c0a7d80dd9dc7eb2bf63dc2f84fc27ba5525168；它没有把旧全仓清单重新标为最新全量逐行审阅。执行状态以每轮冻结源、实际回执与 Git 发布记录为准。
+项目依据位于 `research/ndu_portfolio_continuation_20261229` 及对应 `experiments/multimodal_output_portfolio` 子目录。主仓审计固定快照为 `489409ae14c07c2c8cded4b9ecb9719625cb45ad`；模型源码固定为 `1466940fc26191200410096cf40a2a9f9c02e963`。本增量的主线接口另固定为 6c0a7d80dd9dc7eb2bf63dc2f84fc27ba5525168；本次接口增量另固定leased Stem的1ca1fef及8baf4a9d源码快照。它没有把旧全仓清单重新标为最新全量逐行审阅。执行状态以每轮冻结源、实际回执与 Git 发布记录为准。
 
 新增评分的经典依据：Gneiting and Raftery (2007), *Strictly Proper Scoring Rules, Prediction, and Estimation*, JASA 102(477), 359–378，DOI https://doi.org/10.1198/016214506000001437 。新联合 Gram、风险适当性反例和实现范围由上列项目数学稿及独审分别给出。
