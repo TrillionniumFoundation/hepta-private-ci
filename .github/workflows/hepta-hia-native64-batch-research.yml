@@ -26,20 +26,20 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - name: Checkout research protocol
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: research
           persist-credentials: false
           sparse-checkout: qualification/hia-native64-batch-20261130
       - name: Checkout exact original Rust subject
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 3d33174a7d2d50c80b666f86000c10c3aec736f3
           path: subject
           persist-credentials: false
       - name: Checkout exact previously qualified Rust caller
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 115d42f85b4a8f9d5ad4312446ebf2c6fe18e2dd
           path: reference

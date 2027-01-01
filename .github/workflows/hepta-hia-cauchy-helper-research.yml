@@ -32,14 +32,14 @@ jobs:
         shell: bash
     steps:
       - name: Checkout exact research source
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 6
           path: research
           persist-credentials: false
       - name: Checkout exact original Rust workspace
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: af4784cdbdc057e9664c48dc3033f961f758d154
           path: subject
