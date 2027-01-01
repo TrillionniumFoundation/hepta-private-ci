@@ -1,0 +1,48 @@
+--- a/codex-rs/utils/hia-native/build.rs
++++ b/codex-rs/utils/hia-native/build.rs
+@@ -8,14 +8,24 @@
+     include!("../../../hia/cargo_owned_build.rs");
+ }
+ 
+-fn main() {
++fn main() -> Result<(), Box<dyn std::error::Error>> {
+     if std::env::var_os("CARGO_FEATURE_NEURON_PHASE_BELIEF").is_some() {
+         link_native("neuron_phase_belief");
+         // link_native has admitted and captured these exact archive bytes.
+         let out =
+-            std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
+-        let archive = std::fs::read(out.join("libcodex_hia_neuron_phase_belief.a"))
+-            .expect("read admitted Phase archive from Cargo output directory");
++            std::path::PathBuf::from(std::env::var_os("OUT_DIR").ok_or_else(|| {
++                std::io::Error::other("Cargo output directory OUT_DIR is not set")
++            })?);
++        let archive_path = out.join("libcodex_hia_neuron_phase_belief.a");
++        let archive = std::fs::read(&archive_path).map_err(|error| {
++            std::io::Error::new(
++                error.kind(),
++                format!(
++                    "read admitted Phase archive {}: {error}",
++                    archive_path.display()
++                ),
++            )
++        })?;
+         println!(
+             "cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}",
+             hia_sha256(&archive)
+@@ -453,4 +463,5 @@
+     if std::env::var_os("CARGO_FEATURE_MEMORY_PROJECTION_DIGEST").is_some() {
+         link_native("memory_projection_digest");
+     }
++    Ok(())
+ }
+--- a/codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs
++++ b/codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs
+@@ -112,6 +112,8 @@
+         word(&self.bytes, 80)
+     }
+ 
++    /// Latest observation conditional normalizer, or 1 for the seed.
++    /// This is not cumulative history evidence; retain its cumulative product separately.
+     pub fn evidence_bits(&self) -> u64 {
+         word(&self.bytes, 128)
+     }

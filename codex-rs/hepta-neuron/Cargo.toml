@@ -14,6 +14,11 @@ doctest = false
 default = []
 # Local qualification only; ordinary product dispatch uses inference.control.
 memory-cell-qualification = []
+# Separate local full-state profile; never enabled by ordinary model dispatch.
+gaussian-pairwise-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/gaussian-pairwise-frame",
+]
 hia-native = [
     "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",

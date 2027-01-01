@@ -3,6 +3,11 @@ include!("../../../hia/cargo_fd_build.rs");
 include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
+#[cfg(feature = "gaussian-pairwise-frame")]
+mod gaussian_owned {
+    include!("../../../hia/cargo_owned_build.rs");
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     if std::env::var_os("CARGO_FEATURE_NEURON_PHASE_BELIEF").is_some() {
         link_native("neuron_phase_belief");
@@ -26,6 +31,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             hia_sha256(&archive)
         );
     }
+    #[cfg(feature = "gaussian-pairwise-frame")]
+    gaussian_owned::link_owned_native("gaussian_pairwise_frame");
     if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {
         link_native("native_turn_capture_state");
     }

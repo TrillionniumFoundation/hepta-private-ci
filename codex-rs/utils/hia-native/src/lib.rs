@@ -176,6 +176,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-multimodal-affine",
     feature = "binary64-affine",
     feature = "neuron-phase-belief",
+    feature = "gaussian-pairwise-frame",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "supervisor-lifecycle",
@@ -537,6 +538,10 @@ pub use neuron_phase_belief::neuron_phase_belief;
 mod binary64_affine;
 #[cfg(feature = "binary64-affine")]
 pub use binary64_affine::binary64_affine;
+#[cfg(feature = "gaussian-pairwise-frame")]
+mod gaussian_pairwise_frame;
+#[cfg(feature = "gaussian-pairwise-frame")]
+pub use gaussian_pairwise_frame::gaussian_pairwise_frame;
 
 #[cfg(feature = "inference-admission")]
 mod inference_admission;
@@ -951,3 +956,12 @@ mod memory_projection_canonicalize;
 pub use memory_projection_canonicalize::MemoryProjectionCanonicalizeAbiError;
 #[cfg(feature = "memory-projection-canonicalize")]
 pub use memory_projection_canonicalize::memory_projection_canonicalize;
+
+#[cfg(all(
+    test,
+    feature = "gaussian-pairwise-frame",
+    target_os = "linux",
+    target_arch = "x86_64"
+))]
+#[path = "owned_allocator_object_tests.rs"]
+mod owned_allocator_object_tests;

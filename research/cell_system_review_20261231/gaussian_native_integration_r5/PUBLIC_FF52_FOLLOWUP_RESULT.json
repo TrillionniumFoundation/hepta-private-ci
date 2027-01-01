@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.gaussian-ff52.followup.public.r0",
+  "scope": "upstream Phase build-error propagation plus Gaussian evidence getter documentation; four existing affected cases",
+  "base_commit": "ff52f085d221f648186fbedeae70999da33e1626",
+  "previous_full_suite_base_commit": "ead9ea966825e44946bd02c4a7321471037c35fd",
+  "previous_full_suite": {
+    "executed": 604,
+    "passed": 604,
+    "ignored": 1,
+    "not_repeated": true
+  },
+  "new_source_delta": {
+    "code_files": 1,
+    "documentation_only_files": 1,
+    "exact_upstream_build_blob": "34186bf142895befd193cfd8a8a7751b19f4ffce",
+    "merged_build_sha256": "8238f3b6f76e8d98ddc07461b2ab0c1c0902b1e27d79111c205417fd018059cd",
+    "retains_gaussian_owned_link": true,
+    "new_hia_source_changes": 0
+  },
+  "outer_exit": 0,
+  "command_exit": 0,
+  "executed": 4,
+  "passed": 4,
+  "failed": 0,
+  "junit_skipped": 0,
+  "nextest_total_unselected_or_ignored": 601,
+  "nextest_summary_lines": [
+    "     Summary [   0.033s] 4 tests run: 4 passed, 601 skipped"
+  ],
+  "cases": [
+    {
+      "classname": "codex-hepta-neuron",
+      "error": 0,
+      "failure": 0,
+      "name": "gaussian_pairwise_native::tests::linked_native_replay_is_a_new_local_call_with_separate_cost",
+      "seconds": "0.006",
+      "skipped": 0
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "error": 0,
+      "failure": 0,
+      "name": "phase_belief_cell::native::tests::phase_native_179_compares_existing_rust_numerics_and_independent_oracle",
+      "seconds": "0.014",
+      "skipped": 0
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "error": 0,
+      "failure": 0,
+      "name": "phase_belief_cell::native::tests::phase_native_backend_identity_and_integer_clock_are_explicit",
+      "seconds": "0.003",
+      "skipped": 0
+    },
+    {
+      "classname": "codex-hepta-neuron",
+      "error": 0,
+      "failure": 0,
+      "name": "phase_belief_cell::native::tests::phase_native_decoder_rejects_failed_or_malformed_results_without_fallback",
+      "seconds": "0.002",
+      "skipped": 0
+    }
+  ],
+  "gaussian_native_calls": {
+    "successful_returns": 3,
+    "deterministic_replays": 1,
+    "successful_return_wall_nanoseconds": 3109875,
+    "cost_scope": "only recorded Gaussian successful calls; excludes Phase calls, build, process and custody costs"
+  },
+  "time": {
+    "test_command_seconds": 32.85519221899813,
+    "nextest_reported_seconds": 0.033,
+    "envelope_until_result_seconds": 38.84789270500187,
+    "fmt_seconds": 1.4043341120013793,
+    "fmt_check_seconds": 0.2001530189991172
+  },
+  "formal_hia": {
+    "new_compilations": 0,
+    "source_bound_report_sha256": "1828d3eeadd5b4a938d5c7e127c7a7f021523924b1b9116c9dd44f538d7f410c",
+    "before_after_exact_artifacts": 383
+  },
+  "source": {
+    "files": 24,
+    "unchanged_from_604": 22,
+    "full_capsule_bytes": 457477,
+    "full_capsule_sha256": "fb12bda4c876b8dbef4b4e85256b3e78f5c7428292506d464b489a6b8e8b2404",
+    "old_604_source_preserved": true
+  },
+  "evidence": {
+    "raw_archive_bytes": 317350,
+    "raw_archive_sha256": "462dfb480c85c08f1b66e062788dceca45ad4d004aa884bd3794283fc1e5fd1a",
+    "members": 23,
+    "payloads": 22,
+    "all_payload_sha256_and_crc_checked": true
+  },
+  "limits": {
+    "retries": 0,
+    "build_jobs": 2,
+    "test_threads": 1,
+    "locked_offline": true
+  },
+  "not_qualified": [
+    "business-owner adoption",
+    "out-of-memory or SIGILL recovery",
+    "full 604-case suite on ff52 follow-up",
+    "later changed sources or locks"
+  ]
+}

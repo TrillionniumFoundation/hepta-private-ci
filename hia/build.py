@@ -23,6 +23,7 @@ import native_elf_shared_backend as shared_backend
 import native_source_layout_backend as layout_backend
 import native_link_receipt_backend as receipt_backend
 import native_fd_link_receipt_backend as fd_receipt_backend
+import owned_allocator_backend as owned_backend
 
 
 ROOT = Path(__file__).resolve().parent
@@ -310,8 +311,17 @@ def main():
             parser.error(str(error))
     try:
         memory_profiles = admitted_memory_profiles(lock, seed_only=args.seed_only)
+        owned_profile = owned_backend.admitted_profile(lock, seed_only=args.seed_only)
     except ValueError as error:
         parser.error(str(error))
+    if owned_profile and any((args.native_source_producer, args.native_archive,
+                              args.native_elf_naming, args.native_elf_shared,
+                              args.native_source_layout, args.native_link_receipt,
+                              args.native_fd_link_receipt)):
+        parser.error("the allocator profile v1 requires native-selfhost and explicit GNU postprocessing")
+    owned_inputs = ({ROOT / name: (ROOT / name).read_bytes()
+                     for name in ("owned_allocator_backend.py", "cargo_owned_build.rs", "cargo_owned_object.rs")}
+                    if owned_profile else {})
     driver_path = Path(__file__)
     driver_bytes = driver_path.read_bytes()
     helper_path = ROOT / "cargo_build.rs"
@@ -359,6 +369,7 @@ def main():
     from hepta.hia_program_native import build_program_machine
     from tools.qualify_hia_selfhost import build_seed, compile_stage, inspect_selfhost_object, invoke
     from hepta.object_symbols import inspect_object_symbols
+    from tools.qualify_hia_selfhost_owned_elf import inspect_owned_object
 
     record = {
         "schema": (shared_backend.SCHEMA if args.native_elf_shared else
@@ -388,6 +399,11 @@ def main():
         "bootstrap_generations": [], "modules": {},
         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
     }
+    if owned_profile:
+        record.update(gaussian_pairwise_allocator_profile=owned_profile,
+                      owned_build_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "owned_allocator_backend.py"]).hexdigest(),
+                      owned_cargo_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "cargo_owned_build.rs"]).hexdigest(),
+                      owned_object_helper_sha256=hashlib.sha256(owned_inputs[ROOT / "cargo_owned_object.rs"]).hexdigest())
     record["platform_components"] = {}
     record.update({key: hashlib.sha256(platform_inputs[ROOT / name]).hexdigest()
                    for key, name in fd_build.record_inputs(lock).items() if ROOT / name in platform_inputs})
@@ -417,6 +433,7 @@ def main():
                 raise RuntimeError("native compiler differs from the locked bootstrap SHA256")
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
+        source_inputs.update(owned_inputs)
         source_inputs[receipt_helper_path] = receipt_helper_bytes
         source_inputs[fd_receipt_helper_path] = fd_receipt_helper_bytes
         source_inputs[producer_helper_path] = producer_helper_bytes
@@ -530,6 +547,7 @@ def main():
             source_inputs[source_path] = source
             checked = assemble_program(source)
             profile = entry_profile(lock, name, checked.as_dict())
+            owned = owned_profile and name == owned_backend.MODULE
             library = output / f"{name}.so"
             row = {"source_sha256": hashlib.sha256(source).hexdigest(), "core_sha256": checked.sha256,
                    "entry_profile": profile}
@@ -550,12 +568,20 @@ def main():
                 obj, receipt = component_compile(output, name, compiler, object_source,
                                              output_extension=".o")
                 row["compilation"] = receipt
-                row["object_inventory"] = (inspect_scalar_object(obj.read_bytes())
-                                           if profile == "u64-pair-to-u64-v1"
-                                           else inspect_selfhost_object(obj.read_bytes()))
+                if owned:
+                    row["object_inventory"] = inspect_owned_object(obj.read_bytes())
+                    row["allocator_profile"] = owned_profile
+                    row["allocation_domain"] = {"maximum_live_payload_bytes": 62984,
+                        "maximum_seed_allocations": 3, "maximum_step_allocations": 4,
+                        "scope": "source bound; allocator bookkeeping and call time measured separately"}
+                else:
+                    row["object_inventory"] = (inspect_scalar_object(obj.read_bytes())
+                                               if profile == "u64-pair-to-u64-v1"
+                                               else inspect_selfhost_object(obj.read_bytes()))
                 if shared_engine is None:
                     command = ["ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z", "noexecstack",
-                               "-z", "relro", "-z", "now", "--build-id=none", "--hash-style=gnu", str(obj), "-o", str(library)]
+                               "-z", "relro", "-z", "now", "--build-id=none", "--hash-style=gnu",
+                               str(obj), *(["-lc"] if owned else []), "-o", str(library)]
                     subprocess.run(command, check=True, capture_output=True, timeout=60)
                     row["link_command"] = command
                     row["linker_role"] = "links HIA-emitted object; no C/Rust code generation"
@@ -580,11 +606,15 @@ def main():
                         name, named_obj, obj, public_symbol, profile)
                 original_bytes, named_bytes = obj.read_bytes(), named_obj.read_bytes()
                 symbols = inspect_object_symbols(named_bytes, "ELF64", 62)
-                if symbols != {"defined": frozenset({public_symbol}), "undefined": frozenset()}:
+                if symbols != {"defined": frozenset({public_symbol}),
+                               "undefined": frozenset({"calloc", "free"}) if owned else frozenset()}:
                     raise ValueError("namespaced object has unexpected exports or imports")
                 original_text, named_text = text_section(original_bytes), text_section(named_bytes)
                 if original_text != named_text:
                     raise ValueError("ELF symbol renaming changed HIA machine code")
+                if owned:
+                    row["named_owned_inventory"] = owned_backend.inspect_named_object(named_bytes, public_symbol)
+                    owned_backend.require_same_relocations(row["object_inventory"], row["named_owned_inventory"])
                 if profile == "u64-pair-to-u64-v1":
                     if struct.unpack_from("<H", named_bytes, 60)[0] != 6:
                         raise ValueError("scalar ELF normalization must retain six sections")
@@ -613,7 +643,7 @@ def main():
                         "ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z",
                         "noexecstack", "-z", "relro", "-z", "now", "--build-id=none", "--hash-style=gnu",
                         *(["--undefined=" + public_symbol, str(archive)] if archive_engine is not None else [str(named_obj)]),
-                        "-o", str(named_library),
+                        *(["-lc"] if owned else []), "-o", str(named_library),
                     ]
                     subprocess.run(named_link_command, check=True, capture_output=True, timeout=60)
                 else:
@@ -627,7 +657,7 @@ def main():
                     "archive_member": "hia.o", "archive_bytes": len(archive_bytes),
                     "archive_sha256": hashlib.sha256(archive_bytes).hexdigest(),
                     "text_sha256": hashlib.sha256(named_text).hexdigest(),
-                    "defined_symbols": sorted(symbols["defined"]), "undefined_symbols": [],
+                    "defined_symbols": sorted(symbols["defined"]), "undefined_symbols": sorted(symbols["undefined"]),
                     "object_sha256": digest(named_obj),
                     "library_sha256": digest(named_library),
                     "naming_backend": record["object_naming"],
@@ -684,7 +714,10 @@ def main():
         report_hash = digest(report)
         try:
             for name, row in record["modules"].items():
-                write_link_receipt(output, name, row, record, report_hash, emitter=receipt_engine)
+                if row.get("allocator_profile"):
+                    owned_backend.write_receipt(output, name, row, record, report_hash, LINK_FIELDS)
+                else:
+                    write_link_receipt(output, name, row, record, report_hash, emitter=receipt_engine)
             fd_build.write_receipt(output, record, report_hash, emitter=fd_receipt_engine)
             if fd_receipt_engine is not None:
                 fd_receipt_engine.finish(lock.get("platform_components", []), report_hash)
