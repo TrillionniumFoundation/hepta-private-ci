@@ -114,7 +114,7 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
         forecast_target(child("now", 2, NOW, d("clock-epoch"), p.digest())),
         forecast_target(child("delayed", 2, DELAYED, d("clock-epoch"), p.digest())),
     ];
-    let parent_bytes = retained(&parent_files);
+    let parent_bytes = retained_owner(&mut parent);
     assert!(matches!(
         parent.prepare_phase_clone_genesis(
             &source.scope,
@@ -134,7 +134,7 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
     ));
     let identity = genesis.identity();
     assert_eq!(checked(parent.snapshot(&source.scope)), parent_snapshot);
-    assert_eq!(retained(&parent_files), parent_bytes);
+    assert_eq!(retained_owner(&mut parent), parent_bytes);
     let mut owner = checked(Journal::open_with_phase_forecast_genesis(
         child_files.file(JOURNAL),
         child_files.witness(),
@@ -256,7 +256,7 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
         assert!((signal.activation_q24[0] - q24).abs() <= 1);
         assert_eq!(signal.activation_q24[0] + signal.activation_q24[1], Q);
     }
-    let retained_children = retained(&child_files);
+    let retained_children = retained_owner(&mut owner);
     drop(owner);
     commit(
         &mut parent,
@@ -266,7 +266,7 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
         request("parent-after-genesis", START + 1_000_000, [1, 1]),
     );
     let advanced_parent = checked(parent.snapshot(&source.scope));
-    let advanced_bytes = retained(&parent_files);
+    let advanced_bytes = retained_owner(&mut parent);
     assert!(matches!(
         parent.prepare_phase_forecast_genesis(
             &source.scope,
@@ -278,8 +278,8 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
         Err(CellExecutionError::CommitConflict)
     ));
     assert_eq!(checked(parent.snapshot(&source.scope)), advanced_parent);
-    assert_eq!(retained(&parent_files), advanced_bytes);
-    let owner = checked(Journal::reopen_with_phase_forecast_genesis(
+    assert_eq!(retained_owner(&mut parent), advanced_bytes);
+    let mut owner = checked(Journal::reopen_with_phase_forecast_genesis(
         child_files.file(JOURNAL),
         child_files.witness(),
         source,
@@ -295,7 +295,7 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
             .collect::<Vec<_>>(),
         saved
     );
-    assert_eq!(retained(&child_files), retained_children);
+    assert_eq!(retained_owner(&mut owner), retained_children);
     let calls = (encoder.0.get(), transport.calls);
     for ((target, input), original) in targets.iter().zip(requests).zip([near, far]) {
         let replay = checked(enter_cell_step(
@@ -318,7 +318,7 @@ fn phase_forecast_differentiates_targets_and_recovers_exact_state() {
             .collect::<Vec<_>>(),
         saved
     );
-    assert_eq!(retained(&child_files), retained_children);
+    assert_eq!(retained_owner(&mut owner), retained_children);
 }
 
 #[test]
@@ -431,7 +431,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
         )),
     ];
     let before = checked(parent.snapshot(&source.scope));
-    let files = retained(&parent_files);
+    let files = retained_owner(&mut parent);
     let mut rate: serde_json::Value = checked(serde_json::from_slice(DELAYED));
     rate["rate_bits"] = serde_json::json!(2.5_f32.to_bits());
     let rate = checked(serde_json::to_vec(&rate));
@@ -481,7 +481,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
             Err(CellExecutionError::IncompatibleBundle)
         ));
         assert_eq!(checked(parent.snapshot(&source.scope)), before);
-        assert_eq!(retained(&parent_files), files);
+        assert_eq!(retained_owner(&mut parent), files);
     }
     assert!(
         parent
@@ -495,7 +495,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
             .is_err()
     );
     assert_eq!(checked(parent.snapshot(&source.scope)), before);
-    assert_eq!(retained(&parent_files), files);
+    assert_eq!(retained_owner(&mut parent), files);
     let genesis = checked(parent.prepare_phase_forecast_genesis(
         &source.scope,
         &origin.operation_id,
@@ -504,7 +504,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
         targets.clone(),
     ));
     let identity = genesis.identity();
-    let owner = checked(Journal::open_with_phase_forecast_genesis(
+    let mut owner = checked(Journal::open_with_phase_forecast_genesis(
         child_files.file(JOURNAL),
         child_files.witness(),
         genesis,
@@ -514,7 +514,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
         .iter()
         .map(|t| checked(owner.snapshot(&t.scope)))
         .collect::<Vec<_>>();
-    let bytes = retained(&child_files);
+    let bytes = retained_owner(&mut owner);
     drop(owner);
     let mut wrong_horizon = targets.clone();
     wrong_horizon[1] = forecast_target(child(
@@ -541,7 +541,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
         );
         assert_eq!(retained(&child_files), bytes);
     }
-    let owner = checked(Journal::reopen_with_phase_forecast_genesis(
+    let mut owner = checked(Journal::reopen_with_phase_forecast_genesis(
         child_files.file(JOURNAL),
         child_files.witness(),
         source,
@@ -556,7 +556,7 @@ fn phase_forecast_rejects_mismatches_without_mutating_history() {
             .collect::<Vec<_>>(),
         saved
     );
-    assert_eq!(retained(&child_files), bytes);
+    assert_eq!(retained_owner(&mut owner), bytes);
 }
 
 #[test]
@@ -576,7 +576,7 @@ fn phase_forecast_rechecks_absolute_horizon_before_creating_children() {
         request("near-u64-end", time, [2, 2]),
     );
     let before = checked(parent.snapshot(&source.scope));
-    let bytes = retained(&files);
+    let bytes = retained_owner(&mut parent);
     let targets = vec![
         forecast_target(child(
             "now",
@@ -604,5 +604,5 @@ fn phase_forecast_rechecks_absolute_horizon_before_creating_children() {
         Err(CellExecutionError::StateTransitionRejected)
     ));
     assert_eq!(checked(parent.snapshot(&source.scope)), before);
-    assert_eq!(retained(&files), bytes);
+    assert_eq!(retained_owner(&mut parent), bytes);
 }
