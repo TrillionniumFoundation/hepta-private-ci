@@ -1,0 +1,246 @@
+name: Temporary Rust integration lock reconciliation
+
+# Remove this workflow before the integration branch is merged into main.
+on:
+  push:
+    branches:
+      - work/rust-integration-982c47e4
+    paths:
+      - .github/workflows/rust-integration-locks.yml
+      - codex-rs/**
+      - MODULE.bazel*
+      - .bazelversion
+      - .bazelrc
+      - justfile
+      - patches/**
+      - bazel/**
+      - "*.bzl"
+      - hia/toolchain.json
+      - .github/actions/setup-bazel-ci/**
+      - .github/actions/setup-ci/**
+      - .github/scripts/run_bazel_with_buildbuddy.py
+      - .github/scripts/hepta_ci_dependencies.py
+      - scripts/check-module-bazel-lock.sh
+      - scripts/just-shell.py
+      - scripts/hepta_workspace.py
+      - tools/argument-comment-lint/Cargo.toml
+      - tools/argument-comment-lint/Cargo.lock
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-integration-locks-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  locks:
+    name: Generate and validate the integration lockfiles
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.ref == 'refs/heads/work/rust-integration-982c47e4'
+    runs-on: ubuntu-24.04
+    # Match the existing Linux Bazel cold-job ceiling. No test deadline changes.
+    timeout-minutes: 180
+    env:
+      EVIDENCE_DIR: ${{ runner.temp }}/rust-integration-locks
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - name: Checkout the exact pushed commit without persisted credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Record the input commit and initial disk state
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' > "$EVIDENCE_DIR/source.txt"
+          git status --porcelain=v1 > "$EVIDENCE_DIR/status-before.txt"
+          test ! -s "$EVIDENCE_DIR/status-before.txt"
+          df -Pk "$GITHUB_WORKSPACE" "$RUNNER_TEMP" > "$EVIDENCE_DIR/disk-before.txt"
+
+      - name: Set up the existing Bazel and just toolchain
+        uses: ./.github/actions/setup-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+
+      - name: Set up the repository Rust version
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          toolchain: "1.96.0"
+
+      # Only downloaded source objects are cached; no executables or target tree.
+      - name: Restore downloaded Cargo sources
+        id: cargo_cache
+        continue-on-error: true
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+          key: rust-integration-cargo-src-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('codex-rs/Cargo.lock', 'codex-rs/rust-toolchain.toml', 'codex-rs/Cargo.toml', 'codex-rs/**/Cargo.toml') }}
+          restore-keys: |
+            rust-integration-cargo-src-${{ runner.os }}-${{ runner.arch }}-
+
+      # Plain `just bazel-lock-update` follows .bazelrc's repository_cache path.
+      # Do not assume the wrapper-only BAZEL_REPOSITORY_CACHE env var configures it.
+      - name: Restore downloaded Bazel sources
+        id: bazel_cache
+        continue-on-error: true
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/bazel-repo-cache/
+          key: rust-integration-bazel-src-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', 'MODULE.bazel', 'MODULE.bazel.lock', 'codex-rs/Cargo.lock', 'codex-rs/Cargo.toml', 'codex-rs/**/Cargo.toml', 'tools/argument-comment-lint/Cargo.lock', 'tools/argument-comment-lint/Cargo.toml', 'patches/**') }}
+          restore-keys: |
+            rust-integration-bazel-src-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Resolve Cargo, refresh Bazel and validate both locks
+        id: reconcile
+        # Leave room for failure evidence before the job's 180-minute ceiling.
+        timeout-minutes: 150
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          run_logged() {
+            local label="$1"
+            shift
+            printf '%q ' "$@" > "$EVIDENCE_DIR/$label.command.txt"
+            printf '\n' >> "$EVIDENCE_DIR/$label.command.txt"
+            set +e
+            "$@" 2>&1 | tee "$EVIDENCE_DIR/$label.log"
+            local statuses=("${PIPESTATUS[@]}")
+            set -e
+            printf '%s\n' "${statuses[0]}" > "$EVIDENCE_DIR/$label.exit.txt"
+            printf '%s\n' "${statuses[1]}" > "$EVIDENCE_DIR/$label.tee-exit.txt"
+            if (( statuses[0] != 0 )); then
+              return "${statuses[0]}"
+            fi
+            return "${statuses[1]}"
+          }
+
+          run_logged versions bash -euo pipefail -c \
+            'rustc --version --verbose; cargo --version; just --version; bazel --version'
+          run_logged workspace-manifests python3 scripts/hepta_workspace.py
+
+          # This is the repository's existing reconciliation approach: resolve
+          # from the current Cargo.lock instead of discarding all existing pins.
+          run_logged cargo-resolve bash -euo pipefail -c \
+            'cargo metadata --manifest-path codex-rs/Cargo.toml --format-version 1 > "$EVIDENCE_DIR/cargo-metadata.json"'
+          run_logged bazel-lock-update just bazel-lock-update
+
+          sha256sum codex-rs/Cargo.lock MODULE.bazel.lock > "$EVIDENCE_DIR/resolved-locks.sha256"
+          run_logged cargo-locked bash -euo pipefail -c \
+            'cargo metadata --locked --manifest-path codex-rs/Cargo.toml --format-version 1 > "$EVIDENCE_DIR/cargo-metadata-locked.json"'
+          run_logged bazel-locked just bazel-lock-check
+          run_logged stable-locks sha256sum --check "$EVIDENCE_DIR/resolved-locks.sha256"
+
+          # A resolver must not silently rewrite manifests, source or policy.
+          python3 - <<'PY'
+          import subprocess
+          allowed = {b"codex-rs/Cargo.lock", b"MODULE.bazel.lock"}
+          changed = set(filter(None, subprocess.check_output(
+              ["git", "diff", "--name-only", "-z", "HEAD"]
+          ).split(b"\0")))
+          untracked = set(filter(None, subprocess.check_output(
+              ["git", "ls-files", "--others", "--exclude-standard", "-z"]
+          ).split(b"\0")))
+          unexpected = (changed - allowed) | untracked
+          if unexpected:
+              raise SystemExit("Unexpected generated paths: " + repr(sorted(unexpected)))
+          PY
+          printf 'validated\n' > "$EVIDENCE_DIR/LOCKS_VALIDATED"
+
+      - name: Capture observed locks, patch, provenance and exit status
+        if: always()
+        shell: bash
+        env:
+          RECONCILE_OUTCOME: ${{ steps.reconcile.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          out = Path(os.environ["EVIDENCE_DIR"])
+          lock_root = out / "lockfiles"
+          hashes = {}
+          for relative in ("codex-rs/Cargo.lock", "MODULE.bazel.lock"):
+              source = Path(relative)
+              if source.is_file():
+                  target = lock_root / relative
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(source, target)
+                  hashes[relative] = hashlib.sha256(target.read_bytes()).hexdigest()
+          lock_root.mkdir(parents=True, exist_ok=True)
+          (lock_root / "SHA256SUMS").write_text(
+              "".join(f"{digest}  {name}\n" for name, digest in sorted(hashes.items()))
+          )
+          result = subprocess.run(
+              ["git", "rev-parse", "HEAD", "HEAD^{tree}"],
+              text=True, capture_output=True,
+          )
+          actual = result.stdout.splitlines() if result.returncode == 0 else []
+          report = {
+              "schema": "hepta.rust-integration-locks.v1",
+              "event_sha": os.environ["GITHUB_SHA"],
+              "actual_commit": actual[0] if len(actual) == 2 else None,
+              "actual_tree": actual[1] if len(actual) == 2 else None,
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "reconcile_outcome": os.environ["RECONCILE_OUTCOME"],
+              "locks_validated": (
+                  os.environ["RECONCILE_OUTCOME"] == "success"
+                  and (out / "LOCKS_VALIDATED").is_file()
+                  and len(hashes) == 2
+                  and len(actual) == 2
+                  and actual[0] == os.environ["GITHUB_SHA"]
+              ),
+              "lock_sha256": hashes,
+          }
+          (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          with (out / "locks.patch").open("wb") as stream:
+              subprocess.run(
+                  ["git", "diff", "--binary", "HEAD", "--", "codex-rs/Cargo.lock", "MODULE.bazel.lock"],
+                  stdout=stream, stderr=subprocess.STDOUT,
+              )
+          with (out / "status-after.txt").open("wb") as stream:
+              subprocess.run(["git", "status", "--short"], stdout=stream, stderr=subprocess.STDOUT)
+          PY
+          df -Pk "$GITHUB_WORKSPACE" "$RUNNER_TEMP" > "$EVIDENCE_DIR/disk-after.txt"
+
+      - name: Upload lockfiles and command evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: rust-integration-locks-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rust-integration-locks/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain Cargo downloads for another attempt
+        if: always() && !cancelled() && steps.reconcile.outcome == 'success' && steps.cargo_cache.outputs.cache-hit != 'true' && steps.cargo_cache.outputs.cache-primary-key != ''
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+          key: ${{ steps.cargo_cache.outputs.cache-primary-key }}
+
+      - name: Retain Bazel downloads for another attempt
+        if: always() && !cancelled() && steps.reconcile.outcome == 'success' && steps.bazel_cache.outputs.cache-hit != 'true' && steps.bazel_cache.outputs.cache-primary-key != ''
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/bazel-repo-cache/
+          key: ${{ steps.bazel_cache.outputs.cache-primary-key }}
