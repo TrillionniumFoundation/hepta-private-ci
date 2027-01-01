@@ -9,6 +9,7 @@
 ## 入口
 
 - [架构、分裂分化、器官和 RSI 验收设计](ARCHITECTURE_ZH.md)
+- [审计期间新合入的主线研究](MAIN_DELTA_REVIEW_ZH.md)
 - [实际模型与数学说明](../../../tools/hcsn/phase_type_stem_20270101/THEORY_ZH.md)
 - [模型源码及运行说明](../../../tools/hcsn/phase_type_stem_20270101/README.md)
 - [初始冻结协议](../../../tools/hcsn/phase_type_stem_20270101/BENCHMARK_PROTOCOL.md)
@@ -130,6 +131,15 @@ v1 原始记录保留；v2 使用新源码身份。`runtime_id` 只绑定模型�
 | 自主权重编辑 RSI | 本轮由外部助手编写候选 | 本地提议、独立未来评价、真实采用、下一任务冷消费与多轮净收益 |
 
 详细依赖、分裂分化和 G1–G9 门槛见 [架构文档](ARCHITECTURE_ZH.md)。
+
+## 6. 审计期间主线新增成果
+
+增量审阅固定到 `f260bb7b`，读取 18 份关键原文件，覆盖 12 个提交相对基准的相关变化；被审成果来自并行工作线，本轮没有重跑或认领这些实验。
+R19 已有常数时钟完整瞬态参考；H/M 固定多通道 profile 已实际执行；连续先验 T64 结构流已有云端数值结果。
+Core v9 计数核目前完成构建，原生数值执行计数仍为零。另一个绑定 57 个路径的 Rust 集成候选 R1 有 18 项库测试失败，其生产门仍开放；这不是本轮对当前 main 运行全仓 CI 的结果。
+
+这些进展要求保留确定不应期的真实年龄，并允许固定先验族内的完整参数后验推断。它们丰富了可用算子，没有关闭通用模态语义或部署系统自主改进的能力缺口。
+具体结果、失败与固定来源见 [MAIN_DELTA_REVIEW_ZH.md](MAIN_DELTA_REVIEW_ZH.md)。
 
 [S1]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn/README_ZH.md
 [S2]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/cell_system_review_20261231/CELL_RUNTIME_AUDIT.md
