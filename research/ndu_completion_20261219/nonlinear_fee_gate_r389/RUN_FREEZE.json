@@ -1,0 +1,102 @@
+{
+  "actual_execution_performed": false,
+  "argv_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "complete_RESULT_cap_bytes": 2097152,
+  "dispatch_authority": "ROOT_ONLY_AFTER_FULL_SOURCE_REVIEW",
+  "entry": "qualify_saved_fee_gate8.run_saved_fixed8(raw, accepted_join, contract, report)",
+  "entry_calls_allowed": 1,
+  "execution_root": "/workspace/scratch/282018167c22/r388_saved_fee_gate8_execution_v1",
+  "expected_counts": {
+    "H_risk_isqrt_model_provider_native": 0,
+    "entered": 8,
+    "explicit_pack": 8,
+    "false": 4,
+    "old_qualification_calls": 0,
+    "record_pack": 8,
+    "returned": 8,
+    "total_pack": 24,
+    "true": 4,
+    "workload_pack": 8
+  },
+  "files": {
+    "OUTPUT_BUDGET.md": {
+      "bytes": 5737,
+      "sha256": "cb5e52f5e0cb7cf7f6e7c397a6bb7a2d9a85c250bd00c9da46ead24ddae89e39"
+    },
+    "QUALIFICATION_CONTRACT.json": {
+      "bytes": 3302,
+      "sha256": "794ddcf4f160be9846c3f998043417d9e888b7caab10128427c2c87619976d5a"
+    },
+    "RUN_ONCE.py": {
+      "bytes": 8815,
+      "sha256": "a478c74fae715e3fe5353cc1c1c789592e3338a7465576e3df0d26a441169631"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 12327,
+      "sha256": "7021df3232b3c2a971f3d0150ba4ce63496466a868aac21e5c268beb538020b0"
+    },
+    "source/exact_fee_gate_adapter.py": {
+      "bytes": 6424,
+      "sha256": "e033241923c6765871e2de0559d03ff26c7a7e121061e713114d91016eb53c15"
+    },
+    "source/nonlinear_fee_gate.py": {
+      "bytes": 18325,
+      "sha256": "07cedf0195f2f98b1e014db83a9b918095fdf51005776ccb26fe5e5c4845d761"
+    },
+    "source/nonlinear_fee_gate_saved.py": {
+      "bytes": 5877,
+      "sha256": "908e5f902a2ce6ce034faa09a6a24be95e0745fc507a2f8f020de89df246b491"
+    },
+    "source/qualify_saved_fee_gate8.py": {
+      "bytes": 6375,
+      "sha256": "4655225f401d255ead74fed2126de46a646a074a629f9eb9de496f81492a7ac2"
+    }
+  },
+  "input_read_cap_bytes": 2097152,
+  "inputs": {
+    "inputs/NONLINEAR_RESULT.original.json": {
+      "bytes": 1621089,
+      "sha256": "b50aa6efc1f0414f56e39394ee74c761aa1b10d1c0f1337d96fb2dc7a3cbdbd2"
+    },
+    "inputs/ROOT_SAVED_JOIN.original.json": {
+      "bytes": 12967,
+      "sha256": "17e0b9308fa6df3b4d51e2db758592001793f6e42c246a108cffc1cb81921ec3"
+    },
+    "inputs/SAVED_FIXED8_INPUT.json": {
+      "bytes": 12320,
+      "sha256": "7870ca5a696f1a59dbf31a59d4d7c5bac61c574ec69a9552c3d8ee6615454137"
+    }
+  },
+  "interpreter": {
+    "expected_version": "3.12.16",
+    "fresh_whole_file_admission_required": true,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "limits": {
+    "AS": 536870912,
+    "CORE": 0,
+    "CPU_hard": 150,
+    "CPU_soft": 120,
+    "FSIZE": 67108864,
+    "NOFILE": 64,
+    "alarm": 180,
+    "cleanup_wait": 5,
+    "free_disk_floor": 268435456,
+    "nice_minimum": 15,
+    "one_eligible_CPU": true,
+    "parent_wait": 195
+  },
+  "operation_key": "ndu-nonlinear-fee-gate-saved8-282018-r388-v1",
+  "original_actual_input_is_not_new_actual": true,
+  "schema": "hepta.nonlinear-fee-gate.saved8.run-freeze.v1",
+  "source_modules": 4,
+  "status": "SOURCE_ONLY_NOT_DISPATCHED"
+}

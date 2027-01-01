@@ -1,0 +1,65 @@
+{
+  "argv": [
+    "-I",
+    "-S",
+    "-B",
+    "/workspace/scratch/282018167c22/r388_saved_fee_gate8_execution_v1/RUN_ONCE.py",
+    "f7ae918df547418ba3ae90d55deed3e7d1640f791dc3728fbdc019b9b83cd847"
+  ],
+  "cwd": "/workspace/scratch/282018167c22/r388_saved_fee_gate8_execution_v1",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "execution_root": "/workspace/scratch/282018167c22/r388_saved_fee_gate8_execution_v1",
+  "freeze": {
+    "bytes": 3237,
+    "sha256": "f7ae918df547418ba3ae90d55deed3e7d1640f791dc3728fbdc019b9b83cd847"
+  },
+  "fresh_outer_directory": "/workspace/scratch/282018167c22/r388_saved_fee_gate8_execution_v1_external",
+  "materialization": {
+    "create_only_root_and_external": true,
+    "directories": [
+      "source",
+      "inputs"
+    ],
+    "directory_mode": "0700",
+    "file_and_parent_fsync": true,
+    "file_mode": "0600",
+    "files": [
+      "source/exact_fee_gate_adapter.py",
+      "source/nonlinear_fee_gate.py",
+      "source/nonlinear_fee_gate_saved.py",
+      "source/qualify_saved_fee_gate8.py",
+      "RUN_OWNER.py",
+      "RUN_ONCE.py",
+      "QUALIFICATION_CONTRACT.json",
+      "OUTPUT_BUDGET.md",
+      "inputs/NONLINEAR_RESULT.original.json",
+      "inputs/ROOT_SAVED_JOIN.original.json",
+      "inputs/SAVED_FIXED8_INPUT.json",
+      "RUN_FREEZE.json"
+    ],
+    "source_transformations_allowed": false,
+    "whole_pin_before_launch": true
+  },
+  "no_replay": "Retain failed or unknown attempts without same-identity replay.",
+  "operation_key": "ndu-nonlinear-fee-gate-saved8-282018-r388-v1",
+  "outer_capture": {
+    "create_only": true,
+    "each_maximum_retained_bytes": 2097152,
+    "is_OS_rlimit": false,
+    "stderr": "LAUNCHER.stderr.original",
+    "stdout": "LAUNCHER.stdout.original",
+    "truncate_is_not_complete": true
+  },
+  "resource_precondition": "At least 256 MiB free before transport creation; ceilings are not completion guarantees.",
+  "result_paths": [
+    "actual_v1/START.json",
+    "actual_v1/RESULT.json",
+    "transport_v1/REQUEST.json",
+    "transport_v1/STDOUT.original",
+    "transport_v1/STDERR.original",
+    "transport_v1/RESULT.json"
+  ],
+  "schema": "hepta.nonlinear-fee-gate.saved8.local-request.v1",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED",
+  "wait_and_capture": "Capture original launcher streams and terminal status; launcher captures its one child streams. Refuse previous run directories."
+}
