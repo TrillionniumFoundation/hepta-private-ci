@@ -126,7 +126,21 @@ class Generator:
         p = f.block("scan", fields + [("i", "usize")])
         both = self.a.both(f, self.cmp(f, "lt", p["i"], p["left_len"]),
                            self.cmp(f, "lt", p["i"], p["right_len"]))
-        f.branch(both, "byte", list(p.values()), "length", [p["left_len"], p["right_len"]])
+        f.branch(both, "width", list(p.values()), "length", [p["left_len"], p["right_len"]])
+        p = f.block("width", fields + [("i", "usize")])
+        wide = self.a.both(
+            f,
+            self.cmp(f, "ge", self.a.sub(f, p["left_len"], p["i"]), self.c(f, 8)),
+            self.cmp(f, "ge", self.a.sub(f, p["right_len"], p["i"]), self.c(f, 8)),
+        )
+        f.branch(wide, "word", list(p.values()), "byte", list(p.values()))
+        p = f.block("word", fields + [("i", "usize")])
+        left = self.load(f, p["bytes"], self.add(f, p["left"], p["i"]), endian="be")
+        right = self.load(f, p["bytes"], self.add(f, p["right"], p["i"]), endian="be")
+        result = self.scalar_cmp(f, left, right)
+        f.branch(self.eq(f, result, 0), "word_next", list(p.values()), "done", [result])
+        p = f.block("word_next", fields + [("i", "usize")])
+        f.jump("scan", [p[name] for name, _ in fields] + [self.plus(f, p["i"], 8)])
         p = f.block("byte", fields + [("i", "usize")])
         left = f.op("u8", "buffer.load", [p["bytes"], self.add(f, p["left"], p["i"])])
         right = f.op("u8", "buffer.load", [p["bytes"], self.add(f, p["right"], p["i"])])

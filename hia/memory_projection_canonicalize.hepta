@@ -1360,37 +1360,65 @@ block scan(v6:readbuf,v7:usize,v8:usize,v9:usize,v10:usize,v11:usize)
   v12:bool = compare.lt(v11,v8)
   v13:bool = compare.lt(v11,v10)
   v14:bool = bool.and(v12,v13)
-  branch v14 byte(v6,v7,v8,v9,v10,v11) length(v8,v10)
-block byte(v15:readbuf,v16:usize,v17:usize,v18:usize,v19:usize,v20:usize)
-  v21:usize = int.add.checked(v16,v20)
-  v22:u8 = buffer.load(v15,v21)
-  v23:usize = int.add.checked(v18,v20)
-  v24:u8 = buffer.load(v15,v23)
-  v25:bool = compare.lt(v22,v24)
-  v26:u64 = const() {"value":1}
-  v27:bool = compare.gt(v22,v24)
-  v28:u64 = const() {"value":2}
-  v29:u64 = const() {"value":0}
-  v30:u64 = select(v27,v28,v29)
-  v31:u64 = select(v25,v26,v30)
-  v32:u64 = const() {"value":0}
-  v33:bool = compare.eq(v31,v32)
-  branch v33 next(v15,v16,v17,v18,v19,v20) done(v31)
-block next(v34:readbuf,v35:usize,v36:usize,v37:usize,v38:usize,v39:usize)
-  v40:usize = const() {"value":1}
-  v41:usize = int.add.checked(v39,v40)
-  jump scan(v34,v35,v36,v37,v38,v41)
-block length(v42:usize,v43:usize)
-  v44:bool = compare.lt(v42,v43)
-  v45:u64 = const() {"value":1}
-  v46:bool = compare.gt(v42,v43)
-  v47:u64 = const() {"value":2}
-  v48:u64 = const() {"value":0}
-  v49:u64 = select(v46,v47,v48)
-  v50:u64 = select(v44,v45,v49)
-  jump done(v50)
-block done(v51:u64)
-  ret(v51)
+  branch v14 width(v6,v7,v8,v9,v10,v11) length(v8,v10)
+block width(v15:readbuf,v16:usize,v17:usize,v18:usize,v19:usize,v20:usize)
+  v21:usize = int.sub.checked(v17,v20)
+  v22:usize = const() {"value":8}
+  v23:bool = compare.ge(v21,v22)
+  v24:usize = int.sub.checked(v19,v20)
+  v25:usize = const() {"value":8}
+  v26:bool = compare.ge(v24,v25)
+  v27:bool = bool.and(v23,v26)
+  branch v27 word(v15,v16,v17,v18,v19,v20) byte(v15,v16,v17,v18,v19,v20)
+block word(v28:readbuf,v29:usize,v30:usize,v31:usize,v32:usize,v33:usize)
+  v34:usize = int.add.checked(v29,v33)
+  v35:u64 = buffer.load.u64.be(v28,v34)
+  v36:usize = int.add.checked(v31,v33)
+  v37:u64 = buffer.load.u64.be(v28,v36)
+  v38:bool = compare.lt(v35,v37)
+  v39:u64 = const() {"value":1}
+  v40:bool = compare.gt(v35,v37)
+  v41:u64 = const() {"value":2}
+  v42:u64 = const() {"value":0}
+  v43:u64 = select(v40,v41,v42)
+  v44:u64 = select(v38,v39,v43)
+  v45:u64 = const() {"value":0}
+  v46:bool = compare.eq(v44,v45)
+  branch v46 word_next(v28,v29,v30,v31,v32,v33) done(v44)
+block word_next(v47:readbuf,v48:usize,v49:usize,v50:usize,v51:usize,v52:usize)
+  v53:usize = const() {"value":8}
+  v54:usize = int.add.checked(v52,v53)
+  jump scan(v47,v48,v49,v50,v51,v54)
+block byte(v55:readbuf,v56:usize,v57:usize,v58:usize,v59:usize,v60:usize)
+  v61:usize = int.add.checked(v56,v60)
+  v62:u8 = buffer.load(v55,v61)
+  v63:usize = int.add.checked(v58,v60)
+  v64:u8 = buffer.load(v55,v63)
+  v65:bool = compare.lt(v62,v64)
+  v66:u64 = const() {"value":1}
+  v67:bool = compare.gt(v62,v64)
+  v68:u64 = const() {"value":2}
+  v69:u64 = const() {"value":0}
+  v70:u64 = select(v67,v68,v69)
+  v71:u64 = select(v65,v66,v70)
+  v72:u64 = const() {"value":0}
+  v73:bool = compare.eq(v71,v72)
+  branch v73 next(v55,v56,v57,v58,v59,v60) done(v71)
+block next(v74:readbuf,v75:usize,v76:usize,v77:usize,v78:usize,v79:usize)
+  v80:usize = const() {"value":1}
+  v81:usize = int.add.checked(v79,v80)
+  jump scan(v74,v75,v76,v77,v78,v81)
+block length(v82:usize,v83:usize)
+  v84:bool = compare.lt(v82,v83)
+  v85:u64 = const() {"value":1}
+  v86:bool = compare.gt(v82,v83)
+  v87:u64 = const() {"value":2}
+  v88:u64 = const() {"value":0}
+  v89:u64 = select(v86,v87,v88)
+  v90:u64 = select(v84,v85,v89)
+  jump done(v90)
+block done(v91:u64)
+  ret(v91)
 end
 fn compare_work_bytes(v0:mutbuf,v1:usize,v2:usize,v3:usize,v4:usize) -> (u64) effects(read,trap) entry(entry)
 block entry(v0:mutbuf,v1:usize,v2:usize,v3:usize,v4:usize)
@@ -1400,37 +1428,65 @@ block scan(v6:mutbuf,v7:usize,v8:usize,v9:usize,v10:usize,v11:usize)
   v12:bool = compare.lt(v11,v8)
   v13:bool = compare.lt(v11,v10)
   v14:bool = bool.and(v12,v13)
-  branch v14 byte(v6,v7,v8,v9,v10,v11) length(v8,v10)
-block byte(v15:mutbuf,v16:usize,v17:usize,v18:usize,v19:usize,v20:usize)
-  v21:usize = int.add.checked(v16,v20)
-  v22:u8 = buffer.load(v15,v21)
-  v23:usize = int.add.checked(v18,v20)
-  v24:u8 = buffer.load(v15,v23)
-  v25:bool = compare.lt(v22,v24)
-  v26:u64 = const() {"value":1}
-  v27:bool = compare.gt(v22,v24)
-  v28:u64 = const() {"value":2}
-  v29:u64 = const() {"value":0}
-  v30:u64 = select(v27,v28,v29)
-  v31:u64 = select(v25,v26,v30)
-  v32:u64 = const() {"value":0}
-  v33:bool = compare.eq(v31,v32)
-  branch v33 next(v15,v16,v17,v18,v19,v20) done(v31)
-block next(v34:mutbuf,v35:usize,v36:usize,v37:usize,v38:usize,v39:usize)
-  v40:usize = const() {"value":1}
-  v41:usize = int.add.checked(v39,v40)
-  jump scan(v34,v35,v36,v37,v38,v41)
-block length(v42:usize,v43:usize)
-  v44:bool = compare.lt(v42,v43)
-  v45:u64 = const() {"value":1}
-  v46:bool = compare.gt(v42,v43)
-  v47:u64 = const() {"value":2}
-  v48:u64 = const() {"value":0}
-  v49:u64 = select(v46,v47,v48)
-  v50:u64 = select(v44,v45,v49)
-  jump done(v50)
-block done(v51:u64)
-  ret(v51)
+  branch v14 width(v6,v7,v8,v9,v10,v11) length(v8,v10)
+block width(v15:mutbuf,v16:usize,v17:usize,v18:usize,v19:usize,v20:usize)
+  v21:usize = int.sub.checked(v17,v20)
+  v22:usize = const() {"value":8}
+  v23:bool = compare.ge(v21,v22)
+  v24:usize = int.sub.checked(v19,v20)
+  v25:usize = const() {"value":8}
+  v26:bool = compare.ge(v24,v25)
+  v27:bool = bool.and(v23,v26)
+  branch v27 word(v15,v16,v17,v18,v19,v20) byte(v15,v16,v17,v18,v19,v20)
+block word(v28:mutbuf,v29:usize,v30:usize,v31:usize,v32:usize,v33:usize)
+  v34:usize = int.add.checked(v29,v33)
+  v35:u64 = buffer.load.u64.be(v28,v34)
+  v36:usize = int.add.checked(v31,v33)
+  v37:u64 = buffer.load.u64.be(v28,v36)
+  v38:bool = compare.lt(v35,v37)
+  v39:u64 = const() {"value":1}
+  v40:bool = compare.gt(v35,v37)
+  v41:u64 = const() {"value":2}
+  v42:u64 = const() {"value":0}
+  v43:u64 = select(v40,v41,v42)
+  v44:u64 = select(v38,v39,v43)
+  v45:u64 = const() {"value":0}
+  v46:bool = compare.eq(v44,v45)
+  branch v46 word_next(v28,v29,v30,v31,v32,v33) done(v44)
+block word_next(v47:mutbuf,v48:usize,v49:usize,v50:usize,v51:usize,v52:usize)
+  v53:usize = const() {"value":8}
+  v54:usize = int.add.checked(v52,v53)
+  jump scan(v47,v48,v49,v50,v51,v54)
+block byte(v55:mutbuf,v56:usize,v57:usize,v58:usize,v59:usize,v60:usize)
+  v61:usize = int.add.checked(v56,v60)
+  v62:u8 = buffer.load(v55,v61)
+  v63:usize = int.add.checked(v58,v60)
+  v64:u8 = buffer.load(v55,v63)
+  v65:bool = compare.lt(v62,v64)
+  v66:u64 = const() {"value":1}
+  v67:bool = compare.gt(v62,v64)
+  v68:u64 = const() {"value":2}
+  v69:u64 = const() {"value":0}
+  v70:u64 = select(v67,v68,v69)
+  v71:u64 = select(v65,v66,v70)
+  v72:u64 = const() {"value":0}
+  v73:bool = compare.eq(v71,v72)
+  branch v73 next(v55,v56,v57,v58,v59,v60) done(v71)
+block next(v74:mutbuf,v75:usize,v76:usize,v77:usize,v78:usize,v79:usize)
+  v80:usize = const() {"value":1}
+  v81:usize = int.add.checked(v79,v80)
+  jump scan(v74,v75,v76,v77,v78,v81)
+block length(v82:usize,v83:usize)
+  v84:bool = compare.lt(v82,v83)
+  v85:u64 = const() {"value":1}
+  v86:bool = compare.gt(v82,v83)
+  v87:u64 = const() {"value":2}
+  v88:u64 = const() {"value":0}
+  v89:u64 = select(v86,v87,v88)
+  v90:u64 = select(v84,v85,v89)
+  jump done(v90)
+block done(v91:u64)
+  ret(v91)
 end
 fn stable_code(v0:readbuf,v1:usize,v2:usize) -> (u64) effects(read,trap) entry(entry)
 block entry(v0:readbuf,v1:usize,v2:usize)
