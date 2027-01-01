@@ -23,7 +23,6 @@ use codex_rollout::RolloutLine;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
-use super::migration_journal_path;
 use super::super::LocalThreadStore;
 use super::super::RolloutMigrationFailureReason;
 use super::super::RolloutMigrationMode;
@@ -31,6 +30,7 @@ use super::super::RolloutMigrationOptions;
 use super::super::RolloutMigrationStatus;
 use super::super::migration_error;
 use super::super::thread_history;
+use super::migration_journal_path;
 use crate::ThreadStoreResult;
 use crate::local::test_support::test_config;
 
@@ -68,7 +68,9 @@ pub(super) fn before_parent_sync(path: &Path) -> ThreadStoreResult<()> {
         state.journal_present_at_sync.push(journal_present);
         if state.failures_left > 0 {
             state.failures_left -= 1;
-            return Err(migration_error("injected rollout parent directory sync failure"));
+            return Err(migration_error(
+                "injected rollout parent directory sync failure",
+            ));
         }
     }
     Ok(())
@@ -166,7 +168,10 @@ async fn assert_recovery_parent_sync(remove_projection: bool, compressed: bool) 
     assert_eq!(first.outcomes.len(), 1);
     assert_eq!(
         (first.outcomes[0].status, first.outcomes[0].failure_reason),
-        (RolloutMigrationStatus::Failed, Some(RolloutMigrationFailureReason::RolloutPublishFailed))
+        (
+            RolloutMigrationStatus::Failed,
+            Some(RolloutMigrationFailureReason::RolloutPublishFailed)
+        )
     );
     assert!(journal.exists());
     assert_eq!(
@@ -207,7 +212,10 @@ async fn assert_recovery_parent_sync(remove_projection: bool, compressed: bool) 
     assert!(journal.exists());
     assert_eq!(fs::read(&path).expect("read retained rollout"), published);
     assert_eq!(
-        state.lock().expect("read failed sync observations").journal_present_at_sync,
+        state
+            .lock()
+            .expect("read failed sync observations")
+            .journal_present_at_sync,
         vec![true, true]
     );
 

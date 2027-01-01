@@ -28,7 +28,11 @@ async fn snapshot_upsert_keeps_explicitly_cleared_paginated_git_fields() {
             .expect("new rows retain their supplied Git fields");
         let mut stale = runtime.get_thread(id).await.unwrap().unwrap();
         assert_eq!(
-            (stale.git_sha.as_deref(), stale.git_branch.as_deref(), stale.git_origin_url.as_deref()),
+            (
+                stale.git_sha.as_deref(),
+                stale.git_branch.as_deref(),
+                stale.git_origin_url.as_deref()
+            ),
             (Some("old-sha"), Some("old-branch"), Some("old-origin"))
         );
         stale.history_mode = stale_mode;
@@ -102,7 +106,11 @@ async fn snapshot_upsert_preserves_a_partial_git_clear_and_newer_value() {
     let actual = runtime.get_thread(id).await.unwrap().unwrap();
     assert_eq!(
         (actual.git_sha, actual.git_branch, actual.git_origin_url),
-        (None, Some("new-branch".to_string()), Some("old-origin".to_string()))
+        (
+            None,
+            Some("new-branch".to_string()),
+            Some("old-origin".to_string())
+        )
     );
     runtime.close().await;
     let _ = tokio::fs::remove_dir_all(home).await;
@@ -156,7 +164,11 @@ async fn legacy_promotion_and_literal_upserts_keep_their_fill_missing_contract()
     let literal = runtime.get_thread(id).await.unwrap().unwrap();
     assert_eq!(
         (literal.git_sha, literal.git_branch, literal.git_origin_url),
-        (incoming.git_sha, incoming.git_branch, incoming.git_origin_url)
+        (
+            incoming.git_sha,
+            incoming.git_branch,
+            incoming.git_origin_url
+        )
     );
     runtime.close().await;
     let _ = tokio::fs::remove_dir_all(home).await;

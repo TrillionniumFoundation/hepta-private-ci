@@ -1087,7 +1087,8 @@ ON CONFLICT(id) DO UPDATE SET
             )
             .await
         } else {
-            self.upsert_thread_preserving_paginated_git_info(&metadata).await
+            self.upsert_thread_preserving_paginated_git_info(&metadata)
+                .await
         };
         upsert_result?;
         if let Some(memory_mode) = extract_memory_mode(items)
@@ -1121,7 +1122,8 @@ ON CONFLICT(id) DO UPDATE SET
                 metadata.id
             );
         }
-        self.upsert_thread_preserving_paginated_git_info(&metadata).await
+        self.upsert_thread_preserving_paginated_git_info(&metadata)
+            .await
     }
 
     /// Mark a thread as unarchived using the underlying database.
@@ -1144,7 +1146,8 @@ ON CONFLICT(id) DO UPDATE SET
                 metadata.id
             );
         }
-        self.upsert_thread_preserving_paginated_git_info(&metadata).await
+        self.upsert_thread_preserving_paginated_git_info(&metadata)
+            .await
     }
 
     /// Delete a thread and all associated state by id.
