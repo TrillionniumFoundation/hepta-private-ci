@@ -193,9 +193,13 @@ CURRENT_INPUTS = [
   "hia/consumer_manifest.py",
   "hia/control_candidate_digest.hepta",
   "hia/joint_module_roles.json",
+  "hia/memory_projection_canonicalize.hepta",
   "hia/memory_projection_digest.hepta",
+  "hia/memory_projection_digest_composition.json",
+  "hia/memory_projection_digest_composition.py",
   "hia/tests/memory_projection_digest_raw.py",
   "hia/tests/test_memory_projection_digest_abi.py",
+  "hia/tests/test_memory_projection_digest_composition.py",
   "hia/tests/test_memory_projection_digest_source.py",
   "hia/tests/test_network_host_abi.py",
   "hia/toolchain.json",
@@ -248,6 +252,10 @@ class SourceAdmission(unittest.TestCase):
             assert type(row) is dict and set(row) == {"path", "bytes", "sha256", "git_blob"}
             assert type(row["bytes"]) is int and row["bytes"] >= 0
             exact(row, (ROOT / row["path"]).read_bytes())
+        cls.composition = module_at(
+            "memory_projection_digest_composition",
+            ROOT / "hia/memory_projection_digest_composition.py",
+        ).Composition(ROOT)
         cls.author = module_at("memory_projection_digest_author", ROOT / "hia/author_memory_projection_digest.py")
         cls.raw = module_at("memory_projection_digest_corpus", HERE / "memory_projection_digest_raw.py")
 
@@ -270,6 +278,7 @@ class SourceAdmission(unittest.TestCase):
         self.assertEqual(before, ORIGINAL_REGISTRATION_IDENTITIES)
         lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
         roles = json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())
+        lock, roles, _ = self.composition.project_registrations(lock, roles)
         self.assertEqual(len(lock["modules"]), 189)
         self.assertEqual(len(set(lock["modules"])), 189)
         self.assertEqual(lock["modules"].pop(), MODULE)
@@ -295,14 +304,19 @@ class SourceAdmission(unittest.TestCase):
         self.assertEqual({row["path"] for row in rows}, set(ORIGINAL_INVERSE_IDENTITIES))
         for row in rows:
             self.assertEqual(row["original_identity"], ORIGINAL_INVERSE_IDENTITIES[row["path"]])
-            content = (ROOT / row["path"]).read_text(encoding="utf-8")
+            content = self.composition.project_production(
+                row["path"], (ROOT / row["path"]).read_bytes()
+            ).decode("utf-8")
             for operation in row["operations"]:
                 self.assertEqual(type(operation["occurrences"]), int)
                 self.assertEqual(operation["occurrences"], 1)
                 self.assertEqual(content.count(operation["current_text"]), 1, row["path"])
                 content = content.replace(operation["current_text"], operation["original_text"], 1)
             exact(row["original_identity"], content.encode())
-        current = (ROOT / "codex-rs/hepta-memory/src/cognitive_kg_store.rs").read_text()
+        current_path = "codex-rs/hepta-memory/src/cognitive_kg_store.rs"
+        current = self.composition.project_production(
+            current_path, (ROOT / current_path).read_bytes()
+        ).decode("utf-8")
         self.assertEqual(current.count('#[cfg(any(not(feature = "hia-native"), test))]'), 6)
         self.assertEqual(current.count("crate::memory_projection_digest::input_heads_digest("), 1)
         self.assertEqual(current.count("crate::memory_projection_digest::output_digest("), 1)

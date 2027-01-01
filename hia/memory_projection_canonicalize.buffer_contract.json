@@ -1,0 +1,618 @@
+{
+  "schema": "codex.hia.memory-projection-canonicalize.buffer-contract.v1",
+  "module": "memory_projection_canonicalize",
+  "source_base": "d5c767efe11f76e024f3e34d2f54ee8a1cb03a00",
+  "status": "New independently authored component; source/assembler/finite VM evidence is separate. Native, Rust, complete-consumer and performance qualification pending.",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "memory_profile": "memory-projection-canonicalize-owned-slice-extents-v1",
+  "generic_borrowed_buffer_capacity": 1048576,
+  "source_header_bytes": 64,
+  "output_bytes": 64,
+  "workspace_base_bytes": 640,
+  "workspace_bytes_per_occurrence": 184,
+  "maximum_source_bytes": 2305843009213689856,
+  "artificial_occurrence_limit": null,
+  "original_sql_population_bounds": {
+    "nodes": 10000,
+    "edges": 50000
+  },
+  "source_bytes": 280530,
+  "source_sha256": "d9ffd93ce2ef81a24b3151dd48d3635aa7ea2f34301d0ef654703e8a11a06f1a",
+  "source_git_blob": "470be5a467b120af1cf2b0fb5803c9333f84a472",
+  "source_header_u64_le": [
+    "version=1",
+    "node count",
+    "edge count",
+    "node table=64",
+    "edge table=64+144*N",
+    "payload start=edge table+160*E",
+    "complete source extent",
+    "reserved=0"
+  ],
+  "node_record_bytes": 144,
+  "edge_record_bytes": 160,
+  "node_text_fields": [
+    "node_id",
+    "canonical_entity_id",
+    "entity_type",
+    "label",
+    "memory_id",
+    "source_id"
+  ],
+  "edge_text_fields": [
+    "edge_id",
+    "canonical_relation_id",
+    "from_node_id",
+    "to_node_id",
+    "relation",
+    "memory_id",
+    "source_id"
+  ],
+  "numeric_fields": [
+    "valid_from signed i64 raw bits",
+    "valid_to tag 0/1",
+    "valid_to signed i64 raw bits or zero for None",
+    "memory_revision signed i64 raw bits",
+    "source_revision signed i64 raw bits",
+    "reserved zero"
+  ],
+  "text_encoding": "Every descriptor points to the next complete UTF-8 field in one contiguous payload. No gaps, aliases, trailing bytes, field prefixes, truncated strings or count-derived graph cap. Rust str/String guarantees UTF-8 for this private typed ABI; this is not an arbitrary-byte JSON parser.",
+  "workspace_layout": [
+    "0..608: unchanged retained SHA state and scratch",
+    "608: successful unique node count; 616: successful unique edge count or semantic error index; 624: semantic detail; 632: reserved scratch",
+    "640..640+160*T: full 160-byte derived record for every original node then edge",
+    "first T u64 array: full canonical-node permutation followed by complete edge permutation",
+    "second T u64 array: stable merge-sort scratch",
+    "third T u64 array: first N entries are full occurrence-ID permutation; remaining scratch is not authority"
+  ],
+  "node_derived_record": [
+    "original index",
+    "first canonical representative original index",
+    "canonical group index",
+    "reserved zero",
+    "32-byte node kind digest",
+    "32-byte payload digest",
+    "32-byte source fact digest",
+    "32-byte validity digest"
+  ],
+  "edge_derived_record": [
+    "original index",
+    "source original node index (last same occurrence wins)",
+    "target original node index (last same occurrence wins)",
+    "canonical edge group index",
+    "32-byte relation kind digest",
+    "32-byte source fact digest",
+    "32-byte validity digest",
+    "32-byte complete support validity-set digest"
+  ],
+  "reply_u64_le": [
+    "version=1",
+    "semantic status",
+    "first error input index or zero",
+    "semantic detail or zero",
+    "node count",
+    "edge count",
+    "unique node count on success else zero",
+    "unique edge count on success else zero"
+  ],
+  "return_codes": {
+    "admitted": 64,
+    "invalid_frame": 4294967295,
+    "short_buffer": 4294967294
+  },
+  "rejection_order": "Complete framing is validated before output/workspace capacity. ABI invalid/short return without mutable writes. Semantic validation preserves original input order and may use private workspace; only complete success admits materialization. No partially constructed generation is published.",
+  "semantic_statuses": {
+    "1": "canonical ID",
+    "2": "node occurrence ID",
+    "3": "node negative memory revision",
+    "4": "node zero memory revision",
+    "5": "canonical node kind or label conflict",
+    "6": "missing edge source occurrence",
+    "7": "missing edge target occurrence",
+    "8": "edge ID",
+    "9": "edge negative memory revision",
+    "10": "edge zero memory revision",
+    "255": "internal boundary rejection"
+  },
+  "semantic_details": {
+    "identifier": "empty=1, over128=2, NUL=3, invalid grammar=4",
+    "conflict": "kind=1, label=2"
+  },
+  "preserved_semantics": [
+    "snapshot parse precedes all adapter work",
+    "node canonical ID then occurrence last-write then node support then canonical kind/label conflict",
+    "all node construction precedes any edge",
+    "edge from then to then relation then edge support",
+    "complete duplicate supports retained",
+    "canonical node ID order and original support insertion order",
+    "canonical edge identity order and full stable derived support order",
+    "full signed source_revision, no new positivity check",
+    "None validity hash maps to i64::MIN but Option ordering preserves None/Some distinction",
+    "generation identity and complete original KG validation remain after construction",
+    "three production callers, SQL bounds, transaction, source identity, predecessor and publish sequencing unchanged"
+  ],
+  "canonical_hash_framing": "All seven original domain strings and every original full field are framed with BE64 byte lengths. Signed i64 uses full BE64 two-complement bits. Original Digest32 bytes and text prefixes are retained. SHA helper bodies are reused whole.",
+  "rust_admission": "Complete header/extents, all three meaningful bijections, all indices, last-occurrence endpoint mapping, group/order/type/label/record coherence are checked before materializing any returned object. ABI/native errors return NativeBoundary, never a successful Rust fallback.",
+  "reference": "The complete original canonical_generation_from_projection body remains default and cfg(test); native whole-Result differential and the unchanged original 17-case consumer compare are required. Component oracle is independent Python hashlib and complete byte/order comparison.",
+  "original_reference_function_sha256": "1074852e9eb1ec78cc7ed8283e370c2cacb8d565d971646c0cc20366f8e3ea99",
+  "raw_abi_scope": {
+    "symbols": [
+      "f0",
+      "codex_hia_memory_projection_canonicalize"
+    ],
+    "per_symbol_timeout_seconds": 60,
+    "case_groups": {
+      "small_semantic": 37,
+      "every_field": 21,
+      "orderings": 36,
+      "signed_options": 40,
+      "complete_extents": 4,
+      "concurrent": 32,
+      "frame_rejections": 79,
+      "row_rejections": 47,
+      "capacity_rejections": 69,
+      "rejection_order": 2
+    },
+    "original_rust_executed": false
+  },
+  "retained_consumers": {
+    "original_full_packages": [
+      "just test -p codex-hepta-memory -p codex-hepta-kg",
+      "just test -p codex-hepta-memory -p codex-hepta-kg --features hia-native"
+    ],
+    "original_17_case_test": "cognitive_framed_digest_memo_tests::canonical_objects_and_first_errors_match_frozen_original_after_warm_inputs_change",
+    "original_seven_qualification_policy": "Keep all original parent workloads, 60/600-second deadlines and actual configured retry policy. A component pass transfers no end-to-end performance qualification."
+  },
+  "productionImplementation": false,
+  "whole_owner_migrated": false,
+  "whole_owner_qualified": false,
+  "whole_product_qualified": false,
+  "historical_qualification_transferred": false,
+  "execution": {
+    "native_calls": 0,
+    "rust_tests": 0
+  },
+  "frozen_originals": [
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_framed_digest_memo_tests.rs",
+      "bytes": 14819,
+      "sha256": "65f67b0916b7b46bc87e8481480802d6459715b4ffb6cc14ef3b8841ede0cbe4",
+      "git_blob": "3f1658c8e9f2de62c33da6d499a2ace6f296b3d1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_calculation_reference.rs",
+      "bytes": 9903,
+      "sha256": "11410bbf3b0795eaef1b9db85a15806b3e2ac739f2c270cf17e931a9e4968d49",
+      "git_blob": "e048c4e4584d634cc21779388907fd068d578648"
+    }
+  ],
+  "qualification_inputs": [
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 10655,
+      "sha256": "74de4be3fc73f97ff774b1087fa64569e689e2784cd5e66e47b504752eafdb8c",
+      "git_blob": "475488627a84f6dba72a209f93c0ea125774a224"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 426802,
+      "sha256": "5cb52263d6218626bdc3f8bf55e8a3f91ca1159097e991853c0862c3840c6d80",
+      "git_blob": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 24979,
+      "sha256": "2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6",
+      "git_blob": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/receipt.rs",
+      "bytes": 4973,
+      "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb",
+      "git_blob": "bc8bb81d4e29d54877fb406899aa9269a924c444"
+    },
+    {
+      "path": "codex-rs/hepta-kg/src/generation.rs",
+      "bytes": 45980,
+      "sha256": "93bace908c354404e50b1b9bf74fb40d9f17efa7cfbbec7cfda43949f85ee1bd",
+      "git_blob": "a9f6cb135d82551f9bd6dee05a820faafc042f54"
+    },
+    {
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "bytes": 965,
+      "sha256": "a64d91f9d0e09e60bd924e685986607231c84c98df0d5623c5d5e9bf7ba2fbe6",
+      "git_blob": "c0aac1d0da511e08b52e96e5d2198d16c5ba8e6a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2977,
+      "sha256": "1e1963c1ab78ab05d204bcd51aa035ba2a3d9e60af8bf51c4ed2d9e17da715d1",
+      "git_blob": "691c152893fdeb35473530d854eb97358d284ef3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_framed_digest_memo_tests.rs",
+      "bytes": 14819,
+      "sha256": "65f67b0916b7b46bc87e8481480802d6459715b4ffb6cc14ef3b8841ede0cbe4",
+      "git_blob": "3f1658c8e9f2de62c33da6d499a2ace6f296b3d1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs",
+      "bytes": 21192,
+      "sha256": "abfb970c3931af5c7de8219762425fb2fe94d1c9455806976191c5044b390716",
+      "git_blob": "44ef4b5f7357123fa6a3f4e2c12025508aab01a1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_calculation_reference.rs",
+      "bytes": 9903,
+      "sha256": "11410bbf3b0795eaef1b9db85a15806b3e2ac739f2c270cf17e931a9e4968d49",
+      "git_blob": "e048c4e4584d634cc21779388907fd068d578648"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_canonical_memo.rs",
+      "bytes": 5733,
+      "sha256": "2f694de340f28d438fe71d27990f11b49674b2794b6335c9f009cf55d24dd78b",
+      "git_blob": "a19f3304df1100706c9796c2d9b482095aac5925"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_canonical_memo_tests.rs",
+      "bytes": 12994,
+      "sha256": "82be9e2e4dbdb64e5dcf1989ddd59053ee25aca32a0f2bdcc8dac7ee8930b4eb",
+      "git_blob": "2dd204f4457910b2636ff15ea3b149ca1e59ba20"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_canonical_native.rs",
+      "bytes": 12013,
+      "sha256": "64eeee355bc3fa7032334eed4441e6fb778d09734b5d1bc6c042c8ab09fc0cd5",
+      "git_blob": "461deadb9df7650fb2119cf7b76c29ddd0bfddea"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_canonical_native_decode.rs",
+      "bytes": 11810,
+      "sha256": "c9aa967d05b01f60e2497150a7fd7eb28ba731436bc730c7a4c7f924730096c3",
+      "git_blob": "31dafb74074baaf9a793830dc38fe254f165c6e8"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_canonical_native_encode.rs",
+      "bytes": 5963,
+      "sha256": "4da591fcd660ddd6a3c7075cf39558970456831481cf5180ed7ff2fe148b7c17",
+      "git_blob": "03c0a0f746914106a7d7d33ca561a7794c4b74ce"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_canonical_native_tests.rs",
+      "bytes": 11926,
+      "sha256": "f494bd703c98cb4d4223a832dd2bc2a1e56d108a338ee940d6996d0d3aa2e693",
+      "git_blob": "c4f1ee4515e2fb51a37b3d0c38420d346936e092"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+      "bytes": 9992,
+      "sha256": "a1b1b0dd64ac6472f2e8504d921c73c16724e456388d94ebbb722e9b6a56105f",
+      "git_blob": "6c25e1a74eb7e83751b2019ee1a04bf389f9a9b6"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_oracle_tests.rs",
+      "bytes": 20842,
+      "sha256": "2b68fb785bc1278f173e913898ad9b5c3e161caa370a0f81db009a4e502d64ce",
+      "git_blob": "2298a8a467918d0f484618a803019e38ed6ae358"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
+      "bytes": 55407,
+      "sha256": "10d92bc90aa176e9909c62240ff4c59650d65ad4cb1ac407f26206c80c122061",
+      "git_blob": "ab2726f03ca69f1c2c96bc6b9c00137f7270ee6b"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_kg_store_tests.rs",
+      "bytes": 5576,
+      "sha256": "63bf89ec0d13eadf4f380182eadc6ea8b86336a2127b03c2fe331a88bf39b328",
+      "git_blob": "4a322d333003a44930c275f908dfc8bf6900c9c6"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs",
+      "bytes": 24231,
+      "sha256": "07ee84661d2d00019a1da776ed24913c19b70d875c8f89fa211ccbfee9657c03",
+      "git_blob": "b0a0c3b6c9b73512624f877cb7d842dcb05e18fa"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "bytes": 75619,
+      "sha256": "d62ee68954d80f85af5cecc0d23a81a2b19ceaa64994fae461f561bf647aa26b",
+      "git_blob": "40e466013e31552f78ea2becea5df814d9656075"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "bytes": 44078,
+      "sha256": "0ea9edce63c4073cb370353cf19afc64f3a192b7baf46173f80f6a4b6bae5e21",
+      "git_blob": "5b6993b778883d1bc2f5e3e7bfcaa6e4c26360e3"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/framing.rs",
+      "bytes": 1280,
+      "sha256": "95af3ea198d77dfd1012d43d65159ccfedd1d4c668aec738772c4044c3d14483",
+      "git_blob": "cab115c3246c0dfc2f0f262e0cf536c38b0f9878"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "bytes": 26412,
+      "sha256": "00b3ee79bbc96c76c19fb0e7f127cfa4ae48a3bdec353c63b5be4276d39a5bb4",
+      "git_blob": "1cde060e74b6b61e580fdf7af28ccfa9bcbc31c7"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_compact_executor_tests.rs",
+      "bytes": 90072,
+      "sha256": "06c68d472e875063cc89fccb25004f5d71a2bad9df9fd62966d508584f0ce8be",
+      "git_blob": "ca204c87736108aa0b83847a187023cf7aa0d4a0"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/memory_projection_digest.rs",
+      "bytes": 1121,
+      "sha256": "fccfe436eadb435f8c71b522fc1b17bc5890e697899f480fc1c630f8b900af9f",
+      "git_blob": "c79df4a2b45d10a90133e6859d7639167e6d7b7c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/memory_projection_digest_native.rs",
+      "bytes": 14859,
+      "sha256": "229cbe09dd97893ba9b5c518eb8b6a72615b1e958dfc4c070b79d543051cd7f2",
+      "git_blob": "dacf7a643465074a22813ff170ee6029bb13b60c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/memory_projection_digest_native_tests.rs",
+      "bytes": 14888,
+      "sha256": "640b581137ae66c566b341a25cdb564ae8fb78697508c38e81484c7a1048d821",
+      "git_blob": "ad0c92b5291f7446e44476318090791efe530ea4"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 14230,
+      "sha256": "54ff6e702ba06745586ca54b04cf7464e03e6b1b3fe59335daae8d00f9b9a559",
+      "git_blob": "1062733e9bcc294f6c04b8224eb604168ea729af"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/BUILD.bazel",
+      "bytes": 561,
+      "sha256": "7fe8e3e9357b1f1fd9d2dbc4ff2fb2e69fcabb80a39517543e6c945d4a7a3c1c",
+      "git_blob": "827fabeabe124d8feb32c812e6091ba15ce3492f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 5998,
+      "sha256": "753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b",
+      "git_blob": "47c060069e84c3c47f72829d6eadfc417765225f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 18626,
+      "sha256": "a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255",
+      "git_blob": "813abacfa7f2db0768c719338a6faf78fc86ea12"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 32259,
+      "sha256": "c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5",
+      "git_blob": "34ae71c422d749107ebdbd465f19b2461e61911f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_projection_canonicalize.rs",
+      "bytes": 2848,
+      "sha256": "101029ffa20caa5aa47d4503f123cd282540d725837605e2bf1196b4439786e1",
+      "git_blob": "882cd8afa9f53b2ba36349196bf30afa3d3d8f57"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_projection_digest.rs",
+      "bytes": 624,
+      "sha256": "344e259c15e0f5592184ed7cb5a80171fdf896b58d42a0d6940fb58f6836f6b0",
+      "git_blob": "0fc5512b14f5b50020681753d8707e771a9a3a41"
+    },
+    {
+      "path": "hia/author_memory_projection_canonicalize.py",
+      "bytes": 51728,
+      "sha256": "2c5055e500912a2bd94526b65ccbfc973ae09153b3cb4b5e944b1b90947842bb",
+      "git_blob": "847fdd56d890cee8d3f23a220704716bbb98e3d9"
+    },
+    {
+      "path": "hia/author_memory_projection_digest.py",
+      "bytes": 29627,
+      "sha256": "a924f25004d2cbbc3267d6abc8a837db2fc99d4aa63feb3bf69684e9010b1a28",
+      "git_blob": "64e32af73f60b34ca78e8ad139851f943abd6bb6"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 44993,
+      "sha256": "0e98dceacb4202534bd09946b4740b7382fada2d2ca8901d6b41daf9aceca55b",
+      "git_blob": "6085e6bad0beb600782d81b2a443fca8ac3a6765"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18654,
+      "sha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b",
+      "git_blob": "3dd73ee702936c4ef8802aaf782bfd034b20940a"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 12708,
+      "sha256": "eea04aefa9c4fef21e2617fd5e810c3caec8e0d9989b1821491cc96162898b45",
+      "git_blob": "db4ac91bcc8713740564cf47432277c709468448"
+    },
+    {
+      "path": "hia/control_candidate_digest.hepta",
+      "bytes": 213943,
+      "sha256": "d754b276c6a541c67c9c65122093ad869d9e3aea85f1c0c0ae05b79711b7983b",
+      "git_blob": "693d6b714aaf79dc486f0b3b03e641d68030f408"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 312025,
+      "sha256": "acebd4801f95ad2716befefc84348a18d365472a56608c5e2062601517f7f110",
+      "git_blob": "13e72d98136d294c928e92b86f2d6054bb4b612c"
+    },
+    {
+      "path": "hia/memory_projection_canonical_memo.py",
+      "bytes": 28402,
+      "sha256": "83dfcab9e45918ef507466bde7575dfed758366eac6e55598cc94cf242a81891",
+      "git_blob": "8751fcc01f26c3adc5c8999cf6bdf954938de46d"
+    },
+    {
+      "path": "hia/memory_projection_canonicalize.hepta",
+      "bytes": 280530,
+      "sha256": "d9ffd93ce2ef81a24b3151dd48d3635aa7ea2f34301d0ef654703e8a11a06f1a",
+      "git_blob": "470be5a467b120af1cf2b0fb5803c9333f84a472"
+    },
+    {
+      "path": "hia/memory_projection_canonicalize_reference.py",
+      "bytes": 11857,
+      "sha256": "6bd0bc0e72dabc319c77c6cd0c6a3764f8c833c3a249b1805316e11614fcfa0c",
+      "git_blob": "68ac09d490a70755684576e7a088e4d505374965"
+    },
+    {
+      "path": "hia/memory_projection_digest.hepta",
+      "bytes": 196737,
+      "sha256": "00628e131e2880186db698e36517cfa409e266975e4a581bc5327f28112ac09f",
+      "git_blob": "ce7312c228014f85db142fcd2d0a511f97779de1"
+    },
+    {
+      "path": "hia/tests/memory_projection_canonical_memo_raw.py",
+      "bytes": 14076,
+      "sha256": "47526b0368cb4c8d9698de73da6824bdfc7e74e550bb66821c9baa9794a337df",
+      "git_blob": "691596df8a6afeb069e62e47e88417eee433bca9"
+    },
+    {
+      "path": "hia/tests/memory_projection_canonicalize_raw.py",
+      "bytes": 13442,
+      "sha256": "ae2b0e04e769f66d031588f70d81085d6a227d83381f4c0289eff8e31cf376ec",
+      "git_blob": "4d6da1ee171a540c0c2d1af9f146fd24c1cbc04c"
+    },
+    {
+      "path": "hia/tests/memory_projection_digest_raw.py",
+      "bytes": 24355,
+      "sha256": "ddcdc7dfe034f20d505d57884679b9468a6046e201090e47903e9d3329d564ab",
+      "git_blob": "d3f4c60d9539e12e056c8df86e5675ba04983774"
+    },
+    {
+      "path": "hia/tests/test_memory_projection_canonicalize_abi.py",
+      "bytes": 20937,
+      "sha256": "00b22626c48e57c9cfceb5a0fc9143d382b02142ab27faebfe98780b4698bc58",
+      "git_blob": "0e75da20bc554c37edc2fc180fb9268fe0f4f743"
+    },
+    {
+      "path": "hia/tests/test_memory_projection_canonicalize_source.py",
+      "bytes": 8053,
+      "sha256": "6e6b38cba8ee39940d09d211f62360841cfa46d67b2717cea1e360421ca14636",
+      "git_blob": "1576bec1113c1463ae7b21326a83a28f3ba18e68"
+    },
+    {
+      "path": "hia/tests/test_memory_projection_digest_abi.py",
+      "bytes": 14171,
+      "sha256": "053cff2b5357a7551cda7f41b862bc0b396649b76648c36d6b27a11d37058a4b",
+      "git_blob": "faa3e703a97dce408ba93ce16cfb8fa7741e0ba6"
+    },
+    {
+      "path": "hia/tests/test_memory_projection_digest_source.py",
+      "bytes": 17641,
+      "sha256": "9f159c071fe6b90ebca173bc6abbffc55b9766d4a8ba1202575021f177db22a4",
+      "git_blob": "6e6b2d834e028d36e78f7456a0b91537f5d27920"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30729,
+      "sha256": "f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c",
+      "git_blob": "1baddaa0e6927fc039720c4bd2ee5c5af5f15060"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 6404,
+      "sha256": "84fc6b0d2d7c3f32dff3db4903b60872a3b42e3f6dbdd2425df6d103a6654386",
+      "git_blob": "46759fd3f470f06481b57e24470af3b866ab7f44"
+    },
+    {
+      "path": "justfile",
+      "bytes": 8121,
+      "sha256": "8f0566b32f7c54bbc1bc6ce9ed777da277e33d9031ae6a5f4ef2f35db99162ed",
+      "git_blob": "619dd8663edee70e2511edbaddcee80ebd811145"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "bytes": 15229,
+      "sha256": "5efad4a09c28a097698fc30bf53cb798e47ac3a7fa2739b265602536dfc804aa",
+      "git_blob": "d6c66d5de62b45279bd88ba1f58b4fcdf6e7ef9d"
+    },
+    {
+      "path": "tools/refresh_hia_union_current_bindings_v2.py",
+      "bytes": 15751,
+      "sha256": "cd9fd7a23ba28520508961374e064f05159a5560ac497fa704a1ef34343b0f07",
+      "git_blob": "3d2e0a1b424d69d8c8e7dece55229d96d95877ee"
+    }
+  ],
+  "private_memo": {
+    "schema": "codex.hia.canonical-memo.private-state.v1",
+    "authority": "Only HIA-created state held by the private Rust allocation and mutex carrier; not admission of externally claimed digest state",
+    "graph_magic_ascii": "HKGCAC01",
+    "control_magic_ascii": "HKGMAN01",
+    "state_magic_ascii": "HKGMEM01",
+    "complete_key": "Original domain and every original part, each preceded by its complete u64 big-endian byte length",
+    "maximum_key_bytes": 16384,
+    "maximum_entries": 131072,
+    "maximum_retained_key_and_inline_bytes": 50331648,
+    "inline_entry_bytes": 56,
+    "maximum_graph_workspace_prefix": 16777216,
+    "maximum_reserved_workspace_bytes": 74989696,
+    "bucket_index": "Word-wise rotate/XOR followed by two multiply/xorshift mixing rounds; only an index, every hit compares the entire framed key",
+    "hash_algorithm": "Unchanged original nine HIA SHA-256 stream helpers",
+    "oversized_key": "Flush the complete collected prefix to the original HIA stream, then hash every remaining byte",
+    "full_cache": "Compute the complete original HIA digest; do not evict entries",
+    "oversized_graph": "Use the complete original stateless HIA entry; no occurrence or source limit is added",
+    "contention_and_poison": "Use the complete original stateless HIA entry without waiting",
+    "native_error": "Return NativeBoundary; never substitute successful Rust or stateless computation after an ABI failure",
+    "lifecycle": {
+      "initialize": 1,
+      "destroy": 2,
+      "inspect": 3,
+      "active_reinitialize": "reject",
+      "destroyed_reuse": "reject",
+      "destroy_scope": "complete private state and context pointer"
+    },
+    "state_layout": {
+      "header_bytes": 128,
+      "scratch_key_bytes": 16384,
+      "bucket_count": 65536,
+      "bucket_bytes": 8,
+      "descriptor_bytes": 56,
+      "data_accounting": "sum of all full retained key lengths plus 56 bytes for each retained entry"
+    },
+    "raw_abi_scope": {
+      "symbols": [
+        "f0",
+        "codex_hia_memory_projection_canonicalize"
+      ],
+      "per_symbol_timeout_seconds": 60,
+      "child_cpu_seconds": 55,
+      "case_groups": {
+        "original_cold": 138,
+        "original_warm": 138,
+        "bounded_graph": 24,
+        "key_extent_graph": 10,
+        "concurrent_graph": 32,
+        "initialize": 7,
+        "destroy": 7,
+        "destroy_twice_rejection": 7,
+        "header_rejection": 12,
+        "active_initialize_rejection": 1,
+        "unknown_action_rejection": 1
+      }
+    },
+    "rust_new_test_methods": 8,
+    "performance_qualified": false,
+    "historical_qualification_transferred": false
+  }
+}

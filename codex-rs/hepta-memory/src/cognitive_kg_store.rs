@@ -12,18 +12,24 @@ use std::thread;
 use std::time::Duration;
 
 use codex_hepta_contracts::Sha256Digest;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_kg::KnowledgeEdgeIdentityV2;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_kg::KnowledgeEdgeV2;
 use codex_hepta_kg::KnowledgeGenerationV2;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_kg::KnowledgeNodeV2;
 use codex_hepta_kg::KnowledgeProjectionInputV2;
 use codex_hepta_kg::KnowledgeRelationKindV2;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_kg::KnowledgeSupportV2;
 use codex_hepta_kg::build_complete_generation;
 use codex_hepta_kg::publish_generation;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_types::ProbabilityQ32;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 #[cfg(any(not(feature = "hia-native"), test))]
@@ -135,7 +141,50 @@ pub(crate) struct ProjectionEdge {
 
 const KG_GRAPH_PROFILE_V2: &[u8] = b"hepta:cognitive:kg-sqlite-adapter:v1";
 
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_kg_canonical_native.rs"]
+mod canonical_native;
+
+#[cfg(not(feature = "hia-native"))]
+pub(crate) use canonical_generation_from_projection_reference as canonical_generation_from_projection;
+
+#[cfg(feature = "hia-native")]
 pub(crate) fn canonical_generation_from_projection(
+    generation: u64,
+    source_snapshot_sha256: &Sha256Digest,
+    generation_vector_digest: Digest32,
+    nodes: &[ProjectionNode],
+    edges: &[ProjectionEdge],
+) -> Result<KnowledgeGenerationV2, CognitiveStoreError> {
+    let source_snapshot_digest = digest32_from_sha256(source_snapshot_sha256)?;
+    let graph_profile_digest = Digest32::of_bytes(KG_GRAPH_PROFILE_V2);
+
+    let (canonical_nodes, canonical_edges) = canonical_native::construct(nodes, edges)?;
+
+    let generation = Generation::new(generation).map_err(|error| {
+        CognitiveStoreError::Corrupt(format!("invalid KG generation identity: {error}"))
+    })?;
+    build_complete_generation(
+        generation,
+        KnowledgeProjectionInputV2 {
+            source_snapshot_digest,
+            generation_vector_digest,
+            graph_profile_digest,
+            complete_source_cut: true,
+            nodes: canonical_nodes,
+            edges: canonical_edges,
+        },
+    )
+    .map_err(|error| {
+        CognitiveStoreError::from_knowledge_generation(
+            error,
+            "canonical hepta-kg V2 generation rejected SQLite projection",
+        )
+    })
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+pub(crate) fn canonical_generation_from_projection_reference(
     generation: u64,
     source_snapshot_sha256: &Sha256Digest,
     generation_vector_digest: Digest32,
@@ -559,6 +608,7 @@ pub(crate) async fn load_compact_edge_support_index_tx(
     Ok(Some(index))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn node_support(node: &ProjectionNode) -> Result<KnowledgeSupportV2, CognitiveStoreError> {
     Ok(KnowledgeSupportV2 {
         source_id: stable_id(&node.node_id, "KG node occurrence id")?,
@@ -583,6 +633,7 @@ fn node_support(node: &ProjectionNode) -> Result<KnowledgeSupportV2, CognitiveSt
     })
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn edge_support(edge: &ProjectionEdge) -> Result<KnowledgeSupportV2, CognitiveStoreError> {
     Ok(KnowledgeSupportV2 {
         source_id: stable_id(&edge.edge_id, "KG edge occurrence id")?,
@@ -607,6 +658,7 @@ fn edge_support(edge: &ProjectionEdge) -> Result<KnowledgeSupportV2, CognitiveSt
     })
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validity_digest(valid_from: i64, valid_to: Option<i64>) -> Digest32 {
     framed_digest32(
         b"hepta:cognitive:kg-validity:v1",
@@ -617,6 +669,7 @@ fn validity_digest(valid_from: i64, valid_to: Option<i64>) -> Digest32 {
     )
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn revision_from_i64(value: i64, label: &str) -> Result<Revision, CognitiveStoreError> {
     let value = u64::try_from(value)
         .map_err(|_| CognitiveStoreError::Corrupt(format!("{label} is negative")))?;
