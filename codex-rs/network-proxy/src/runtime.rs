@@ -1,3 +1,7 @@
+#[cfg(test)]
+#[path = "runtime_config_commit_tests.rs"]
+mod config_commit_tests;
+
 use crate::config::NetworkDomainPermission;
 use crate::config::NetworkMode;
 use crate::config::NetworkProxyConfig;
@@ -244,6 +248,8 @@ pub struct NetworkProxyState {
     execution_id: Option<Arc<str>>,
     #[cfg(test)]
     dns_lookup_for_test: Option<DnsLookupForTest>,
+    #[cfg(test)]
+    config_commit_gate: Arc<Mutex<Option<config_commit_tests::CommitGate>>>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -281,6 +287,8 @@ impl Clone for NetworkProxyState {
             execution_id: self.execution_id.clone(),
             #[cfg(test)]
             dns_lookup_for_test: self.dns_lookup_for_test,
+            #[cfg(test)]
+            config_commit_gate: Arc::clone(&self.config_commit_gate),
         }
     }
 }
@@ -368,6 +376,8 @@ impl NetworkProxyState {
             execution_id: None,
             #[cfg(test)]
             dns_lookup_for_test: None,
+            #[cfg(test)]
+            config_commit_gate: Arc::new(Mutex::new(None)),
         }
     }
 
@@ -505,9 +515,12 @@ impl NetworkProxyState {
                 // Policy changes are operationally sensitive; logging diffs makes changes traceable
                 // without needing to dump full config blobs (which can include unrelated settings).
                 log_policy_changes(&previous_cfg, &new_state.config);
+                #[cfg(test)]
+                config_commit_tests::pause_before_commit(self).await;
                 {
                     let mut guard = self.state.write().await;
                     new_state.blocked = guard.blocked.clone();
+                    new_state.blocked_total = guard.blocked_total;
                     *guard = new_state;
                 }
                 let source = self.reloader.source_label();
@@ -818,14 +831,9 @@ impl NetworkProxyState {
 
         loop {
             self.reload_if_needed().await?;
-            let (previous_cfg, constraints, blocked, blocked_total) = {
+            let (previous_cfg, constraints) = {
                 let guard = self.state.read().await;
-                (
-                    guard.config.clone(),
-                    guard.constraints.clone(),
-                    guard.blocked.clone(),
-                    guard.blocked_total,
-                )
+                (guard.config.clone(), guard.constraints.clone())
             };
 
             let mut candidate = previous_cfg.clone();
@@ -853,9 +861,8 @@ impl NetworkProxyState {
 
             let mut new_state = build_config_state(candidate.clone(), constraints.clone())
                 .with_context(|| format!("failed to compile updated network {list_name}"))?;
-            new_state.blocked = blocked;
-            new_state.blocked_total = blocked_total;
-
+            #[cfg(test)]
+            config_commit_tests::pause_before_commit(self).await;
             let mut guard = self.state.write().await;
             if guard.constraints != constraints || guard.config != previous_cfg {
                 drop(guard);
@@ -863,6 +870,9 @@ impl NetworkProxyState {
             }
 
             log_policy_changes(&guard.config, &candidate);
+            // Blocked-request telemetry can change independently of policy compilation.
+            new_state.blocked = guard.blocked.clone();
+            new_state.blocked_total = guard.blocked_total;
             *guard = new_state;
             info!("updated network {list_name} with {normalized_host}");
             return Ok(());
@@ -874,19 +884,17 @@ impl NetworkProxyState {
             None => Ok(()),
             Some(mut new_state) => {
                 self.credential_broker.configure(&new_state.config);
-                let (previous_cfg, blocked, blocked_total) = {
+                let previous_cfg = {
                     let guard = self.state.read().await;
-                    (
-                        guard.config.clone(),
-                        guard.blocked.clone(),
-                        guard.blocked_total,
-                    )
+                    guard.config.clone()
                 };
                 log_policy_changes(&previous_cfg, &new_state.config);
-                new_state.blocked = blocked;
-                new_state.blocked_total = blocked_total;
+                #[cfg(test)]
+                config_commit_tests::pause_before_commit(self).await;
                 {
                     let mut guard = self.state.write().await;
+                    new_state.blocked = guard.blocked.clone();
+                    new_state.blocked_total = guard.blocked_total;
                     *guard = new_state;
                 }
                 let source = self.reloader.source_label();
