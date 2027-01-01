@@ -1,0 +1,128 @@
+{
+  "schema": "pft.cell-factor-codec.independent-static-peer.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "visibility": "public",
+  "tree": "af217557bc5dbb08b017231655d55381eb42d7bf",
+  "files": [
+    {
+      "name": "source",
+      "blob": "c3ed65affd69343dc072467fdaba7e56367c3df9",
+      "coverage": "full",
+      "bytes": 4307,
+      "sha256": "65a4bb97a5520cde6385dfdd83fc4ce8d48dbdf625f59bd596232126efa3b644"
+    },
+    {
+      "name": "final_theory",
+      "blob": "71a3bd032c7abdea34a2455c73add089ae7835fb",
+      "coverage": "full",
+      "bytes": 4289,
+      "sha256": "1e7069c3abdc4746a8204883fb045d4f10e06fe57407d929b2748cef79df8dae"
+    },
+    {
+      "name": "theory",
+      "blob": "884387a12fb45fcf988d406dd93d2c0cad3e109b",
+      "coverage": "historical raw identity; final augmented theory reviewed",
+      "bytes": 3442,
+      "sha256": "98007ed8b7fdc0c66eac7f51718f48685e6fd5fffc0451273bb2a23bf75b73dd"
+    },
+    {
+      "name": "protocol",
+      "blob": "7e5ae4bbb7ce5ae2fc7bc80b69fb6a50b4dd152a",
+      "coverage": "full",
+      "bytes": 1808,
+      "sha256": "5c9eaeb418876d090aa2f9c39c1f639f9fbb3ab078e242a14a6c072a55309009"
+    },
+    {
+      "name": "input",
+      "blob": "89205297eee2d2ab104c423dfb5b7df7fbf8a601",
+      "coverage": "identity and JSON metadata; base64 strings not decoded",
+      "bytes": 11398,
+      "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
+    },
+    {
+      "name": "actual_raw",
+      "blob": "66591f6d847e8551d0180b83282a58201d2c73e0",
+      "coverage": "full byte hash; JSON work/postcheck metadata only",
+      "bytes": 98633,
+      "sha256": "67c29ecb046640df180de6e2408394a184b14a4b2c3205596bfff683520560d1"
+    },
+    {
+      "name": "actual_report",
+      "blob": "c1acb93eb85a21b3ff13555eecd131050bad91e3",
+      "coverage": "full",
+      "bytes": 2196,
+      "sha256": "7e9f9027d748d9d777d8a0c3133689887a7710d44d52f7f48e4023bed74906ca"
+    }
+  ],
+  "input_metadata": {
+    "schema": "pft.disjoint-cell-factor-payload.input.v1",
+    "payload_base64": {
+      "type": "opaque_string_not_decoded",
+      "characters": 8704
+    },
+    "payload_identity": {
+      "bytes": 6528,
+      "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+    },
+    "parent_rows_base64": {
+      "type": "opaque_string_not_decoded",
+      "characters": 2048
+    },
+    "parent_rows_identity": {
+      "bytes": 1536,
+      "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
+    },
+    "source_original_affine_blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+    "parent_checkpoint_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "parent_full_head_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6"
+  },
+  "observed_existing_result": {
+    "schema": "pft.disjoint-cell-factor-payload.decode.v1",
+    "status": "completed",
+    "work": {
+      "u32_reads": 1920,
+      "u64_reads": 48,
+      "f32_decodes": 1920,
+      "f64_decodes": 36,
+      "norm_squares": 1536,
+      "norm_additions": 1536,
+      "coordinate_multiplications": 9216,
+      "coordinate_additions": 4608,
+      "coordinate_fixed_shifts": 4608,
+      "center_quantizations": 1536,
+      "candidate_rne": 4608,
+      "nearest_even_divisions": 6144,
+      "gcd_calls": 0,
+      "maximum_integer_bits_at_explicit_checks": 1365,
+      "model_calls": 0,
+      "gate_queries": 0
+    },
+    "postcheck": {
+      "candidate_words_equal": 4608,
+      "center_coordinates_equal": 1536,
+      "radii_equal": 12,
+      "decoded_bytes": 18432,
+      "decoded_sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d",
+      "candidate_sha_matches": true,
+      "all_passed": true,
+      "scope": "Separate comparison with previously frozen complete artifacts; old constructors, model and query functions not reexecuted."
+    },
+    "execution_observation": {
+      "entry_invocations": 1,
+      "date_now_elapsed_milliseconds": 85,
+      "monotonic_clock": false,
+      "cpu": null,
+      "peak_rss": null,
+      "engine_version": null,
+      "scope": "source function parse, input JSON/base64 parse and new exact decoder; postcheck, SHA and output serialization excluded"
+    }
+  },
+  "new_execution": {
+    "decoder": 0,
+    "RNE": 0,
+    "queries": 0,
+    "models": 0,
+    "qualifications": 0,
+    "ref_writes": 0
+  }
+}

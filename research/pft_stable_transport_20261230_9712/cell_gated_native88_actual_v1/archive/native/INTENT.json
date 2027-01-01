@@ -1,0 +1,123 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/content/hepta_jobs/253bb3f7-4285-4e21-989e-ce025327b6da/work/pft971240_cell_gated_native88_v1/source/gated_native_driver.py",
+    "--inputs",
+    "/content/hepta_jobs/253bb3f7-4285-4e21-989e-ce025327b6da/work/pft971240_cell_gated_native88_v1/INPUT_PATHS.json",
+    "--inputs-sha256",
+    "bd0b559e60f7cfebd6c79c128366b7febfc5f2c4d877be0f82fbd1808773b856",
+    "--freeze-sha256",
+    "8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0",
+    "--out",
+    "/content/hepta_jobs/253bb3f7-4285-4e21-989e-ce025327b6da/work/pft971240_cell_gated_native88_v1/native/science"
+  ],
+  "automatic_retry": false,
+  "created_before_child_start": true,
+  "input_manifest": {
+    "bytes": 1580,
+    "sha256": "bd0b559e60f7cfebd6c79c128366b7febfc5f2c4d877be0f82fbd1808773b856"
+  },
+  "max_forward_calls": 88,
+  "max_reserved_positions": 1136,
+  "resource_limits": {
+    "address_space_bytes": 8589934592,
+    "child_cpu_hard_seconds": 460,
+    "child_cpu_soft_seconds": 450,
+    "child_wall_seconds": 480,
+    "cleanup_wall_seconds": 5,
+    "core_dump_bytes": 0,
+    "cores": 1,
+    "file_kernel_cap_bytes": 33554432,
+    "gate_trace_cap_bytes": 524288,
+    "main_result_cap_bytes": 1048576,
+    "metadata_cap_excluding_stdout_stderr_bytes": 1572864,
+    "native_stderr_cap_bytes": 1048576,
+    "native_stdout_cap_bytes": 262144,
+    "nice_at_least": 15,
+    "normal_artifact_cap_bytes": 33554432,
+    "normal_profile": "public-ml-600s-work1g-art32m-v1",
+    "normal_total_wall_seconds": 600,
+    "normal_work_file_cap_bytes": 1073741824,
+    "open_files": 128,
+    "outer_receipt_cap_bytes": 131072,
+    "parent_alarm_seconds": 550,
+    "parent_cpu_hard_seconds": 510,
+    "parent_cpu_soft_seconds": 500,
+    "route_events_cap_bytes": 524288,
+    "science_output_total_cap_bytes": 25165824,
+    "source_cap_applies_to_future_normal_transport_entry": true,
+    "source_cap_bytes": 262144
+  },
+  "schema": "pft.cell.gated-native88.intent.v1",
+  "source_before": {
+    "PROTOCOL_V1.json": {
+      "bytes": 7516,
+      "sha256": "61359cf328e179bebc65406d1501c8b61d17805b6422a2ea8164f9beeab50d50"
+    },
+    "frozen_cell_router.py": {
+      "bytes": 6919,
+      "sha256": "b804c05f80f9e545ccf0e889cdf42f1219fa48cb0529993c66f0a2b0bf900d5c"
+    },
+    "gated_native_driver.py": {
+      "bytes": 38925,
+      "sha256": "b3089026813513e67c5408942a1b36082a42279408b86f246b7ae283825db8bb"
+    },
+    "gated_native_inputs.py": {
+      "bytes": 15329,
+      "sha256": "02725c0da706ef05f8411ae35d2dfd1552a14fb2a416ea04aaa1fe2368e0ddc0"
+    },
+    "gated_native_outer.py": {
+      "bytes": 24774,
+      "sha256": "0edd6a6ae1dbef9aa05f3a2e00adbcc9bee2582fe8b5d14eb5e45b6338ce820e"
+    },
+    "reuse/config.json": {
+      "bytes": 698,
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+    },
+    "reuse/data/SOFTWARE_LOCK.json": {
+      "bytes": 1399,
+      "sha256": "834f679c544e2917d9ead0e729446678a81ede6f3f351493e9b9ceab35ef8836"
+    },
+    "reuse/science/greedy_io.py": {
+      "bytes": 3909,
+      "sha256": "4ff8ea05f59a7e08cea6f30ee0717671acc144513d900afbe2cddddd605eed2e"
+    },
+    "reuse/science/greedy_loader_compat.py": {
+      "bytes": 9194,
+      "sha256": "0dbf91e380cfb0aa36fb8f657c302d8ff4da6b956b50503c54e924c4a4ef374b"
+    },
+    "reuse/science/kl_io.py": {
+      "bytes": 6976,
+      "sha256": "9ae8514dd2ccdbc0a9995d9bab302b7a26267689b66df9d0ace1c73955818db2"
+    },
+    "reuse/science/kl_metrics.py": {
+      "bytes": 7843,
+      "sha256": "8c0042d649f7b30ac35aa09ece2ff56f2738f268b0a89a4d717e3ed5b10de7c3"
+    },
+    "reuse/science/kl_native.py": {
+      "bytes": 9432,
+      "sha256": "0383478906db08ab9ad05c249c8a4cd08397880cf9b28b7d575d132466b1da86"
+    },
+    "reuse/science/retention64_inputs.py": {
+      "bytes": 8460,
+      "sha256": "9d6e887a9bfa1bf4ed7c5173a0a7bcd0bb929231b1217f80164838c4210a3e51"
+    },
+    "reuse/science/retention64_metrics.py": {
+      "bytes": 3911,
+      "sha256": "cf0c7be821eb66d1b79cf5a74af2c6dbae81b441b5f65da6c1d157e0f6bbe743"
+    },
+    "wire_process_cleanup_v2.py": {
+      "bytes": 5292,
+      "sha256": "68fb08f90bb11ba305aaaa8fdbe5a97405c7e351a927f03cb706cb5b55dcf8c2"
+    }
+  },
+  "source_freeze_sha256": "8a882a9b4baff37e3113fa51af0ffa3db61a90a9116c6f54df73fcebaa01d6a0",
+  "stage_caps": {
+    "kl_free": 12,
+    "kl_new32": 32,
+    "kl_protect": 32,
+    "kl_teacher": 12
+  }
+}

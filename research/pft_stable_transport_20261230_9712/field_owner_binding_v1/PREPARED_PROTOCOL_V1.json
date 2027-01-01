@@ -1,0 +1,105 @@
+{
+  "schema": "pft.research-field-owner-prepared-protocol.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_AND_INDEPENDENT_REVIEW",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "99041e08440d9952b81fee198cb62eea6642189c",
+  "code": "field_owner_schema.py",
+  "APIs": [
+    "validate_bundle(raw)",
+    "validate_inference(bundle_raw,plan_raw,clock)",
+    "validate_transition(current_raw,next_raw,plan_raw,clock,retained_raw=None)"
+  ],
+  "bounds": {
+    "per_raw_bytes": 65536,
+    "max_documents": 4,
+    "total_raw_bytes": 262144,
+    "max_nodes_per_document": 4096,
+    "max_depth": 16,
+    "max_container_entries": 64,
+    "max_string": 512,
+    "max_key": 96,
+    "uint_bits": 64,
+    "max_SHA_calls": 14
+  },
+  "execution": {
+    "Python_imports": 0,
+    "AST": 0,
+    "qualification": 0,
+    "models": 0,
+    "gate_queries": 0,
+    "production_owner": 0,
+    "refs": 0
+  },
+  "review_focus": [
+    "Q24 and F32 interfaces stay distinct",
+    "whole tuple/generation and separate declared authorities",
+    "own hash domains do not impersonate production codecs",
+    "same pending/request/lease/snapshot recovery only",
+    "unknown cost stays null",
+    "fresh generation/revision/epoch CAS without pending",
+    "retained payload rollback preserves history",
+    "existing Outcome subject/run/episode/Decision binding without invented values",
+    "all accepted plans still unauthorized"
+  ],
+  "future_boundary_plan_not_executed": [
+    [
+      "numeric_contract",
+      "Q24/16-action or bool-as-one",
+      "F32_VOCAB_CONTRACT"
+    ],
+    [
+      "JSON",
+      "duplicate/float/nonfinite/byte/depth/node limit",
+      "SchemaError"
+    ],
+    [
+      "generation",
+      "request or lease generation drift",
+      "binding rejection"
+    ],
+    [
+      "duplicate_dispatch",
+      "pending or observed request",
+      "reject"
+    ],
+    [
+      "expired_readback",
+      "same original pending, null unavailable receipt",
+      "may_redispatch=false; expired=true"
+    ],
+    [
+      "unknown_cost",
+      "unknown claims complete or missing fields",
+      "COMPLETE_COST"
+    ],
+    [
+      "CAS",
+      "stale revision/epoch or pending",
+      "reject, no writes"
+    ],
+    [
+      "rollback",
+      "old generation reused or payload changed",
+      "reject"
+    ],
+    [
+      "Outcome",
+      "wrong ledger/subject/run/authority",
+      "reject"
+    ],
+    [
+      "synthetic_consistent",
+      "explicit TEST_ONLY refs only",
+      "structural=true; authority/adoption=false"
+    ]
+  ],
+  "no_control_execution_authorized": true,
+  "missing_before_actual_adoption": [
+    "owner registration/live Circuit lease",
+    "F32 vocabulary model port/type",
+    "payload and production-codec authentication",
+    "durable intent/journal/witness and FinalUse",
+    "real Outcome/Decision ledger binding",
+    "independent source review and separately admitted boundary checks"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "pft.disjoint-cell-factor-payload.protocol.v1",
+  "status": "frozen_before_one_decoder_execution",
+  "source": {
+    "bytes": 4307,
+    "sha256": "65a4bb97a5520cde6385dfdd83fc4ce8d48dbdf625f59bd596232126efa3b644"
+  },
+  "input": {
+    "bytes": 11398,
+    "sha256": "111cb64df028daebe66f806dd6ada6d8663d065dbbc216c14fee77aa716427d8"
+  },
+  "payload": {
+    "bytes": 6528,
+    "sha256": "031175e7f2cb9608df42d478b2ae83315d795667e815989b42f0f9117be0f48d"
+  },
+  "parent_rows": {
+    "bytes": 1536,
+    "sha256": "c0fcabdea987c63fa53b1dff8e15dce557ce64e607e2990ab5b46c26324f30ab"
+  },
+  "expected_output": {
+    "bytes": 18432,
+    "sha256": "65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d"
+  },
+  "expected_centers_reference_blob": "130b7bb0252788d8b2144e48081bcb5d709c9345",
+  "expected_geometry_blob": "a86d079947a7844c18e1fb1ced86327fe814aa5a",
+  "expected_caps": {
+    "cells": 12,
+    "features": 128,
+    "rows": 3,
+    "f32_constructed": 4608,
+    "center_quantizations": 1536,
+    "explicit_integer_check_bit_cap": 8192,
+    "json_output_cap_bytes": 1048576
+  },
+  "checks": [
+    "4608 words equal previous complete candidate after construction",
+    "1536 centers equal previous independent Q16 words",
+    "12 radii equal separate frozen new geometry",
+    "full candidate bytes SHA equal"
+  ],
+  "scope": {
+    "native_model_calls": 0,
+    "gate_queries": 0,
+    "gcd": 0,
+    "new_targets_or_radii_selected": 0,
+    "current_original_native88_changed": false
+  },
+  "runtime": "functions.exec V8; exact BigInt ratios, no Fraction reduction",
+  "timing": "Date.now coarse source/data parse+decode only; identity, postcheck and final publication outside; CPU/RSS/version unavailable",
+  "failure": "retain original source/input and partial work; no automatic retry"
+}

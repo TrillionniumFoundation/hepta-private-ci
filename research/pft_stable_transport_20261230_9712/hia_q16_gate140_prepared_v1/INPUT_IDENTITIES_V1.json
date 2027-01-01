@@ -1,0 +1,118 @@
+{
+  "schema": "pft.q16-gate140.source-input-identities.v1",
+  "sources": [
+    {
+      "name": "AFFINE_INPUT_V1.json",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "2452d4ad33131196a4ec07ad93d9fdbd38faf1fa",
+      "bytes": 86463,
+      "sha256": "1493473a19acb2b07bc610bb47decb32737fb02f413c2a5584f98530bdcda316",
+      "acquisition": "original Git UTF-8 content, full SHA validated; only byte/metadata fields used"
+    },
+    {
+      "name": "GATE_REPLAY_CAPSULE_V1.json",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "a571abe45308ed17dd06a33169cdb503e34b6a3b",
+      "bytes": 197278,
+      "sha256": "ef04ccb5591c9b0f78fcb48127303a2dca0f210b251604b0bd643fac3a66c6cd",
+      "acquisition": "original Git UTF-8 content, full SHA validated; only byte/metadata fields used"
+    },
+    {
+      "name": "RULES_V1.json",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "de063625ffbbbb69d279c3b7f3ae7a1298d9a0cf",
+      "bytes": 2391,
+      "sha256": "4d408add4bf6764dd6daeea5272c6fe1ca68f3900f3ee6f39b815ea152acad01",
+      "acquisition": "original Git UTF-8 content, full SHA validated; only byte/metadata fields used"
+    },
+    {
+      "name": "ACTUAL_CONSTRUCTION_V1.json",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "21ba031d1c3d727847030f8e0f27c9709b2bc5b3",
+      "bytes": 94744,
+      "sha256": "e0fc386041e637dd8dd4b6f6ec034a8e4a6d4ff0297873141713150c226273f6",
+      "acquisition": "original Git UTF-8 content, full SHA validated; only byte/metadata fields used"
+    },
+    {
+      "name": "EARLY_EXIT140_INPUT.json",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "bb2d7aaa2c2672d534e9af85113fcc10148cd4c9",
+      "bytes": 437129,
+      "sha256": "a86783e2d2107255f064f655742cdceb8f666301cb058343a837cc72ef1f6896",
+      "acquisition": "original Git UTF-8 content, full SHA validated; only byte/metadata fields used"
+    },
+    {
+      "name": "CELL_FIELD_BODY_V1.bin",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "555dc279f7c0d20cae61f289b4c4a67a00626b02",
+      "path": "research/pft_stable_transport_20261230_9712/cell_gated_parameter_field_v1/actual_v1/CELL_FIELD_BODY_V1.bin",
+      "git_blob": "d205be4fdcd709cab72575a4d5f5900e5194288a",
+      "bytes": 7776,
+      "sha256": "61ae99a3bbdfcab023833442ab3c9e2effd0cde38b4841c145db41a2661b8744",
+      "acquisition": "original commit/path base64; full decoded byte SHA validated before preparation"
+    }
+  ],
+  "old_capsule": {
+    "bytes": 42008,
+    "sha256": "77123e39b9c719feade371e0182c0c6e18ced7ede7f1312236c71673b7aeb8d8",
+    "segments": [
+      {
+        "name": "teacher_hidden",
+        "offset": 0,
+        "bytes": 6144,
+        "shape": [
+          12,
+          128
+        ]
+      },
+      {
+        "name": "protect_hidden",
+        "offset": 6144,
+        "bytes": 16384,
+        "shape": [
+          32,
+          128
+        ]
+      },
+      {
+        "name": "parent_new32_hidden",
+        "offset": 25624,
+        "bytes": 16384,
+        "shape": [
+          32,
+          128
+        ]
+      }
+    ]
+  },
+  "new64_hidden": {
+    "bytes": 32768,
+    "sha256": "989b2ad15f71bb45c96cbba3733e0495936811d71e84fffbbb18b794da0d7596",
+    "shape": [
+      64,
+      128
+    ]
+  },
+  "body_original_layout": {
+    "center_i32_le": {
+      "offset": 0,
+      "bytes": 6144
+    },
+    "radii_u64_le": {
+      "offset": 6144,
+      "bytes": 96
+    },
+    "candidate_rows_f32_le": {
+      "offset": 6240,
+      "bytes": 1536,
+      "sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7"
+    }
+  },
+  "no_reexecution": [
+    "Q16 quantization",
+    "distance/route",
+    "radius fit",
+    "model",
+    "NPZ"
+  ]
+}

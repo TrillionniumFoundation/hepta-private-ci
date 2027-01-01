@@ -1,6 +1,8 @@
-# 当前研究状态：固定Cell门控新64离线通过；真实前向接线推进
+# 当前研究状态：固定Cell门控真实88前向通过；局部场与精确编码推进
 
 ## 最新结论
+
+[原冻结Cell门控的真实完整模型实验](../cell_gated_native88_actual_v1/ACTUAL_RESULTS_V1_ZH.md)已完成并正常COLLECTED/释放资源：88/88前向、1136输入位置，六科学门全部通过，12目标单位margin、64完整父词表逐位保持、4条真实递归EOS及76字段父恢复。Root已存记录193项核查通过；原ZIP在ROG完整收取，Git全字节分块搬运仍单列推进。新12-Cell闭式候选和6528B精确因子编码也已完成构造，尚需其自己的native验证。
 
 原冻结的HeptaRuntime Colab新64实验已完整完成并正常COLLECTED、释放资源。128/128真实前向、1792个输入位置全部验证，完整父参数恢复；科学终态completed_negative：严格三行分数保护0/64，argmax保持63/64，共同门0/64。原候选、文本、阈值及源码未变。每样本最大三行变化约0.632至10.996，明显超过1/5000。
 
@@ -34,7 +36,7 @@ Physical4是本地单科学进程四坐标块，不是四运营商。四reply共
 
 [新路由邻域推导](../retention64_gate_route_neighborhood_v1/THEORY_V1_ZH.md)从原存距离得min(d−R)=1307181211270、min(floor√d−ceil√R)=252382，故每个新64 hidden周围半径252369/65536的闭球内保持父路由。Root精确计算和独立符号审阅分开留存；该结论不延伸为语义距离或总体保证。
 
-离线字节选择现已闭合。真实模型hook接线正在准备唯一正常Colab实验：12个teacher、64个新保持点与4条最多3步递归生成，最多88次前向、1136输入位置。每次在本次主体hidden上先选权重，再运行原完整输出层；不把离线保存的logits当模型执行。
+离线字节选择之后，真实模型hook的唯一正常Colab实验现已完成：12个teacher、64个已暴露保持点与4条真实3步递归，88次前向/1136输入位置。每次使用当次主体hidden选择冻结权重，再执行原完整输出层，全部科学门通过，原参数完整恢复。真实运行原件见上述新实际结果链接。
 
 ## FBSDE反演的理论结论
 
@@ -65,14 +67,14 @@ V2客户端链158.036秒；六mutation可归属服务wall合6.228345942秒，其
 
 ## 一次前向与组合条件
 
-[执行与组合推导](../cell_execution_composition_v1/THEORY_V1_ZH.md)补齐同一主体hidden、冻结选路、完整head机器图和计算期间稳定权重四项条件；支持外逐点与路径保持、完整softmax的局部KL上界、不同补丁球的整数不相交判据、原子发布与读者版本寿命均逐项给出。真实接线源码是一次主体前向的独占CPU head pre-hook，仍待正常原生实验核验；离线选择不充当native调用。
+[执行与组合推导](../cell_execution_composition_v1/THEORY_V1_ZH.md)补齐同一主体hidden、冻结选路、完整head机器图和计算期间稳定权重四项条件；支持外逐点与路径保持、完整softmax的局部KL上界、不同补丁球的整数不相交判据、原子发布与读者版本寿命均逐项给出。真实接线源码采用同一次主体前向的独占CPU head pre-hook；其原冻结共享W1版本已完成真实88前向验证。新12patch版本、生产并发和owner采纳仍需独立接线。
 
 ## 剩余系统工作
 
 | 目标 | 现有证据 | 具体剩余项 |
 | --- | --- | --- |
 | 固定全局候选满足旧编辑与保护 | native88真实通过；新64严格门失败 | 保留失败，检验冻结Cell规则与真实集成 |
-| Cell选择 | 生产与独立构造、旧76路由、新64完整输出离线选择均通过 | 真实head前门控、目标持续触发与原父恢复 |
+| Cell选择 | 原共享W1真实88前向六门通过；76字段恢复 | 新12patch的独立native、生产owner和并发版本接线 |
 | 去中心化数值合并 | 四块完整精确合并与消息字节已测 | 多主机运营、压缩/共同上下文成本、版本一致性与原子提交 |
 | 活跃模型闭环 | inactive存储、来源版本和有界读取接口 | 独立Outcome、owner接纳、完整切换、下次正常消费、失败回滚 |
 | HIA运行 | V1预算拒绝保留；V2的128VM/128native、677冻结检查及143 Root核查通过 | 全输入独立checker、完整gate动态输入接口及机器执行 |
@@ -93,11 +95,11 @@ main推进到99041e08440d9952b81fee198cb62eea6642189c。Root全文复核cell_hea
 
 所有新源码、推导、正负结果、失败提取与独立复核按实际证据分批推Git。没有定时续研任务，没有用挂起长实验替代研究，也没有宣称系统全部blocker或连续二十小时已完成。
 
-## 最新推进：真实门控实验的运输 R1 已准入
+## 运输 R1 准入历史记录（实际已完成，见最新结果）
 
 真实 gated-native88 科学源码16件保持冻结。独立审查在派发前发现运输V1的base85字符串被JavaScript replacement元序列破坏；原225154B错误入口和原无效同builder比较完整保留，从未执行。[修复R1](../cell_gated_native88_prepared_v1/transport_v1r1/TRANSPORT_PROTOCOL_V1R1_ZH.md)入口221170B、SHA642433d7d48be5e528770c66ac2bf8b47b9339c1ac0e329daec9db3e15239cdf，独立替回模板、base85解码、16件源SHA/CRC全部通过。Root42项检查及[独立peer](../cell_gated_native88_transport_peer_v1r1/STATIC_TRANSPORT_PEER_V1R1_ZH.md)均无剩余必修。
 
-Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先create-only源暂存并核完整身份，再普通plan/execute，明确终态后collect全部原件。provider/profile仍为Colab CPU600秒、32MiB产物，预算不扩张。此处是实际请求准入记录，尚无本轮模型通过结论；transport/setup、science wait4、原始输出收取都按实测记录。CLI源码已独立确认execute和collect不带--json；collect的32MiB和controller900秒为本轮明确参数，不冒称恢复出的旧命令。
+Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先create-only源暂存并核完整身份，再普通plan/execute，明确终态后collect全部原件。provider/profile仍为Colab CPU600秒、32MiB产物，预算不扩张。此段保留准入时快照；后续实际88前向通过见本文件最新结果；transport/setup、science wait4、原始输出收取都按实测记录。CLI源码已独立确认execute和collect不带--json；collect的32MiB和controller900秒为本轮明确参数，不冒称恢复出的旧命令。
 
 [早停独立符号审阅](../cell_gate_early_exit_static_peer_v1/STATIC_EARLY_EXIT_PEER_V1_ZH.md)已通过，0重跑140query。新的HIA完整12×128动态buffer门正在准备；旧V2 Q16 helper实际结果与原native88 full-scan源码保持不变。
 
@@ -105,6 +107,18 @@ Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先cre
 
 [新理论](../disjoint_local_rank_one_v1/THEORY_V1_ZH.md)给出互不相交量化支持、每Cell最小范数闭式解、直接和最优性、确定性边界控制解，以及只给target token时的一维凸投影。全部结论明确父模型、特征和支持等附加条件，未把它们解释为一般FBSDE历史全参数可辨识。
 
-[唯一实际构造](../disjoint_local_rank_one_v1/ACTUAL_RESULTS_V1_ZH.md)已完成12个rank-one编辑：36/36精确终端等式、12/12能量恒等式、4608/4608独立F32中点检查、11/11固定边界控制通过。18432B候选SHA65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d；完整有理参数和F32原词已留存，最大storage-only终端残差约2.1645e-7。202130次高层运算/比较/化简与4372875次gcd除余、最大904bit均记录；425ms仅Date.now粗观察，CPU/RSS未知。
+[唯一实际构造](../disjoint_local_rank_one_v1/ACTUAL_RESULTS_V1_ZH.md)已完成12个rank-one编辑：36/36精确终端等式、12/12能量恒等式、4608/4608独立F32中点检查、11/11固定边界控制通过。18432B候选SHA65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d；完整有理参数和F32原词已留存，最大storage-only终端残差约2.1645e-7。202130次高层运算/比较/化简与4372875次gcd除余、显式检查点最大904bit均记录；425ms仅Date.now粗观察，CPU/RSS未知。
 
-新支持由保存距离计算，66对球不交且包含于原支持；没有重新模型前向或门query。全部12补丁连同中心/半径基础字段需24672B，原7776B共享场保持原样。实际机器margin/递归、typed field owner和物理多运营商执行仍待独立验证；已请求独立定理/源码审阅，未提前写成通过。
+新支持由保存距离计算，66对球不交且包含于原支持；没有重新模型前向或门query。全部12补丁连同中心/半径基础字段需24672B，原7776B共享场保持原样。实际机器margin/递归、typed field owner和物理多运营商执行仍待独立验证；独立定理/源码审阅已通过；T>0、路径L²和bound()检查点口径已补正，原source/input/actual JSON不改。
+
+## 精确因子编码：同一新12补丁的传输压缩
+
+[编码理论与实际](../disjoint_cell_factor_codec_v1/ACTUAL_RESULTS_V1_ZH.md)已完成：6528B payload精确恢复18432B候选，4608词、1536中心、12半径全等；0gcd、0模型或门query。相同12补丁显式基础体24672B减少18144B约73.54%，依赖公共父三行/完整checkpoint和代码已共享。缓存展开量不因此减少。85ms为Date.now单次粗观察，不以425ms/85ms报告速度倍数。
+
+[独立codec审阅](../disjoint_cell_factor_codec_static_peer_v1/STATIC_CODEC_PEER_V1_ZH.md)核准共同尺度925/776、overflow次序与所有BigInt临时位长≤2256的解析界；1365只是显式检查点实测，8192是该检查点门。原rank-one独立审阅也完整保存，新12patch必须携带cell索引，不能使用原sharedW1的布尔hit任意选patch。
+
+## HIA完整门与typed owner的真实准备状态
+
+[140条真实raw-F32准备](../hia_q16_gate140_prepared_v1/README_ZH.md)完成：原71680B query、216项已存SHA绑定、12384B biased-u64门体，3.67MB workload全文Git回读。未运行140门、VM或native；当前artifact profile仅给出一个允许capture根的摘要而不提供路径，host/path保持null，未猜路径或改配置。另准备合法inline边界资格以验证完整Core机器执行，不能将其称140原数据验证。
+
+[Typed-owner研究接口](../field_owner_binding_v1/DESIGN_AND_INTERFACE_MAP_V1_ZH.md)已形成纯stdlib源码，绑定完整field generation/lease/原pending/发布CAS/Outcome引用，并明确当前生产Q24最多16动作与研究F32/50304词表的类型差异。该包尚未import/执行或生产采纳；结构检查通过也不生成authority/durability/native/adoption事实。真实owner记录缺口保留为null。

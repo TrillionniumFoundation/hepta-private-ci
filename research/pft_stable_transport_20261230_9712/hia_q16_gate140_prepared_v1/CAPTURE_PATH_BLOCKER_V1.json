@@ -1,0 +1,39 @@
+{
+  "schema": "pft.q16-gate140.capture-path-precondition.v1",
+  "status": "EXACT_PERMITTED_PATH_NOT_OBSERVED",
+  "inline_max_characters": 65536,
+  "workload_bytes": 3666920,
+  "path_max_bytes": 8388608,
+  "artifact_profile": {
+    "id": "hia-artifact-v1",
+    "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+  },
+  "roots_count": 1,
+  "roots_digest": "a070fca02db275ed770a95fe2a9d86da89a5d0b0a77d0dd562c7bdedbbcf092e",
+  "normal_read": {
+    "tool": "hia_read",
+    "host": "x230",
+    "job_id": "1a2cfb5ef0b-17916-3c7",
+    "request_sha256": "70f71d339f2b501729b465ae6589e3c48d0a05e43b95d98e0d2bd6017bc81e19",
+    "terminal": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 1306,
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "prior_v1_artifact_registrations": "all four were inline utf8; V2 reused those artifacts; no source.path receipt exists in those chains",
+  "normal_effective_config": "tool contract explicitly omits private paths, so not called expecting it to disclose a path",
+  "known_available_staging": "h_binary_upload chunk/commit with stable upload_id, exact total size/SHA, expected_version=absent; 14 chunks at 262144 bytes + one commit after an authoritative permitted path is supplied",
+  "unresolved_fields": [
+    "exact permitted capture root/task destination absolute path"
+  ],
+  "not_done": [
+    "root path guessing",
+    "profile/permission changes",
+    "upload/staging",
+    "hia_artifact registration",
+    "new context/build/VM/native"
+  ],
+  "allowed_resolution": "Root supplies a legitimately observed current capture path, or inspects authorized normal configuration/resource without credentials. Freeze the exact destination before staging and context creation."
+}

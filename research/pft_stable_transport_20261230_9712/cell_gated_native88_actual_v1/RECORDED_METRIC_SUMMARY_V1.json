@@ -1,0 +1,167 @@
+{
+  "schema": "pft.cell-gated-native88.recorded-metric-summary.v1",
+  "source_of_values": "Original GATED_NATIVE_RESULTS.json, OUTER_RECEIPT.json and OPERATOR_RESULT.json; metadata parsing only, no new numerical validation/model execution",
+  "scientific_result_identity": {
+    "name": "native/science/GATED_NATIVE_RESULTS.json",
+    "bytes": 470892,
+    "sha256": "8ecbb740be14b8638400955b603a62ae9235e31588cc5eedc203371a51856fa7",
+    "crc32": 2631606179,
+    "local_header": 276890,
+    "payload": 276960
+  },
+  "status": "completed_passed",
+  "completed": true,
+  "scientific_gates_passed": true,
+  "scientific_gates": {
+    "actual_hidden_and_selected_full_logits_bitwise": true,
+    "exposed64_full_vocab_parent_bitwise": true,
+    "exposed64_retention_threshold_and_argmax": true,
+    "four_recursive_sequences_including_eos_and_margin": true,
+    "teacher12_margin_at_least_one": true,
+    "teacher12_select_frozen_candidate": true
+  },
+  "forward_counts": {
+    "attempted": 88,
+    "invoked": 88,
+    "invoked_input_positions": 1136,
+    "native_schema_validated": 88,
+    "reserved_input_positions": 1136,
+    "returned": 88,
+    "returned_input_positions": 1136,
+    "scope": "submitted lengths, not hardware operation or layer counters",
+    "validated_input_positions": 1136
+  },
+  "input_role": {
+    "fixed_complete_positions": {
+      "kl_free": 120,
+      "kl_new32": 458,
+      "kl_protect": 438,
+      "kl_teacher": 120
+    },
+    "free": "four actual argmax chains, cap three each",
+    "fresh_holdout": false,
+    "protection": "64 already exposed development prefixes, unchanged tokens",
+    "teacher": "12 fixed target prefixes"
+  },
+  "aggregate": {
+    "all_argmax_unchanged": true,
+    "all_retention": true,
+    "all_strict_protections": true,
+    "approximate_full_KL": {
+      "is_acceptance_gate": false,
+      "maximum": 0,
+      "mean": 0,
+      "median": 0,
+      "minimum": 0,
+      "negative_roundoff_values": 0,
+      "rigorous_interval": null
+    },
+    "argmax_unchanged_count": 64,
+    "joint_retention_passes": 64,
+    "prefixes": 64,
+    "strict_1_over_5000_passes": 64
+  },
+  "gate_work": {
+    "candidate_routes": 24,
+    "complete_distances": 1056,
+    "distance_coordinates": 135168,
+    "domain_word_inspections": 11264,
+    "exact_integer_quantizations_returned": 11264,
+    "hook_attempts": 88,
+    "hook_returns": 88,
+    "invalid_domain_parent_routes": 0,
+    "logical_copy_bytes_returned": 135168,
+    "native_memory_traffic_measurement": false,
+    "parent_routes": 64,
+    "queries_attempted": 88,
+    "queries_returned": 88,
+    "row_copy_attempts": 88,
+    "row_copy_returns": 88
+  },
+  "load_counts": {
+    "config_attempted": 1,
+    "config_completed": 1,
+    "model_init_attempted": 1,
+    "model_init_completed": 1,
+    "model_to_f32_cpu_attempted": 1,
+    "model_to_f32_cpu_completed": 1,
+    "safetensors_load_attempted": 1,
+    "safetensors_load_completed": 1,
+    "strict_state_load_attempted": 1,
+    "strict_state_load_completed": 1
+  },
+  "setup_counts": {
+    "prior_npz_arrays_attempted": 18,
+    "prior_npz_arrays_returned": 18,
+    "prior_npz_arrays_validated": 18,
+    "prior_npz_decodes_completed": 6,
+    "prior_npz_layouts_attempted": 6,
+    "prior_npz_layouts_validated": 6,
+    "prior_npz_opens_attempted": 6,
+    "prior_npz_opens_returned": 6,
+    "prior_npz_values_finite_checked": 7665816,
+    "prior_rows_validated": 152
+  },
+  "native_graph_contract": {
+    "cache_disabled": true,
+    "capture_is_readonly": true,
+    "exclusive_serial_model_owner": true,
+    "hardware_kernel_graph_introspection": false,
+    "head_forward_class": "torch.nn.Linear",
+    "head_forward_replaced": false,
+    "head_shape": [
+      50304,
+      128
+    ],
+    "official_model_calls_only": true,
+    "one_full_body_invocation_per_evaluator_call": true,
+    "route_uses_only_current_hidden_and_frozen_body": true,
+    "row_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "separate_three_row_matmul": false
+  },
+  "parent_restored_bitwise": true,
+  "parent_parameter_field_count": 76,
+  "restored_parameter_field_count": 76,
+  "parent_and_restored_metadata_equal": true,
+  "source_before_after_equal": true,
+  "input_before_after_equal": true,
+  "module_before_after_equal": true,
+  "root_module_before_after_equal": true,
+  "cleanup_errors": [],
+  "whole_child_observed_wait4": {
+    "cpu_system_seconds": 1.181098,
+    "cpu_user_seconds": 17.470603,
+    "peak_rss_kib": 616256
+  },
+  "whole_child_cpu_seconds": 18.651701,
+  "whole_child_wall_seconds": 22.405236392999996,
+  "outer_parent_cost_before_receipt": {
+    "cpu_system_seconds": 0.211423,
+    "cpu_user_seconds": 1.059184,
+    "peak_rss_kib": 116148,
+    "scope": "parent wall starts at main; self CPU includes startup; excludes final serialization/output",
+    "wall_seconds": 22.552591817999996
+  },
+  "transport_self_cost_before_receipt": {
+    "cpu_system_seconds": 0.242282,
+    "cpu_user_seconds": 1.260981,
+    "peak_rss_kib": 116148,
+    "scope": "self through packing; child/final receipt/provider excluded",
+    "wall_seconds": 28.275332094999953
+  },
+  "cost_scope": "wait4 child CPU is whole reaped science-child usage. Outer parent costs overlap transport self costs and are not added together. Monetary/provider service cost is unknown. Full original records preserve finer accounting cutoffs.",
+  "native_stderr": {
+    "bytes": 85,
+    "sha256": "692167e9b1bebf597ed399773bdad7a7b33a1498aaf39f6c6c1c04a1ff05c516",
+    "summary": "Transformers cache-argument deprecation warning; original full stderr retained."
+  },
+  "limitations": [
+    "64 protection prefixes are already exposed development data, not a fresh holdout.",
+    "No claim of global knowledge retention, HIA native qualification, or hardware-kernel graph introspection.",
+    "No new model, array computation, solver, quantization, or rerun was performed during this retention."
+  ]
+}

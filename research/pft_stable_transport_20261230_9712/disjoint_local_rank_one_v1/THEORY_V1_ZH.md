@@ -68,7 +68,7 @@
 
 ## 5. 边界最优控制
 
-令编辑时间s∈[0,T]，dU_s/ds=V_s，U_0=0，终端U_T h=δ，最小化(1/2)∫||V_s||²ds。固定终点时Cauchy–Schwarz给能量≥||U_T||²/(2T)，等号恰为常控制V_s=U_T/T。结合命题2：
+令T>0，编辑路径U绝对连续、V∈L²([0,T])，在s∈[0,T]上dU_s/ds=V_s，U_0=0，终端U_T h=δ，最小化(1/2)∫||V_s||²ds。固定终点时Cauchy–Schwarz给能量≥||U_T||²/(2T)，等号恰为常控制V_s=U_T/T。结合命题2：
 
 \[
  U_s=\frac{s}{T}\frac{\delta h^\top}{\|h\|^2},\quad
