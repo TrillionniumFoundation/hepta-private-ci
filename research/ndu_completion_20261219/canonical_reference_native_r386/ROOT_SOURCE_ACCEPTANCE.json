@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.root-canonical-fixed-source-acceptance.v1",
+  "status": "SOURCE_REVIEWED_NATIVE_UNRUN",
+  "package": {
+    "computed_blob": "528e5185b79348d48b8f7af3d96c6a3c314bc099",
+    "bytes": 3750939,
+    "sha256": "ec02d517f1327a1e0717e5d8f923fc52ff4f55391a8a750449d586c3db8d6ce2",
+    "members": 54
+  },
+  "source_freeze_members_checked": 53,
+  "runtime_members_checked": 18,
+  "runtime_bytes": 1129152,
+  "mathematical_modules_unchanged": 3,
+  "run_freeze": {
+    "bytes": 70657,
+    "sha256": "fdc2da24113ecbc25d3f887ac653b9130016e96c99efb622e6623a192aadd49f"
+  },
+  "request_key": "ndu-canonical-reference-282018-native-v1-once",
+  "request_dispatched": false,
+  "staged_to_native_host": false,
+  "review": "Original thirteen runtime sources reviewed, selector repair patch and full regression source/results reviewed, all new whole-member and request/freeze joins checked.",
+  "selector_regression": {
+    "status": "PASS_ALL_6_CASES",
+    "result": {
+      "bytes": 52092,
+      "sha256": "93d62f8c36c1391b00fd68458a0e0acce8420840bd08189a9c905f3dcf4d39b6"
+    },
+    "failed_v1_fixture_preserved": true,
+    "science_or_model_run": false
+  },
+  "synthetic_prefix_storage": {
+    "archive": "CANONICAL_SELECTOR_SYNTHETIC_PREFIXES.tar.gz",
+    "bytes": 2206025,
+    "sha256": "359b745164a6d1fe98989356255cd514af72864e4c238225939343183ae9fabc",
+    "library_file_id": "libfile_fde3_f-ec4e76edd58c8191b1ea71a354745313_8da960a3c0b48191a74898256d846263",
+    "download_readback_equal": true,
+    "generated_duplicate_prefix_files_removed_after_seal": 10,
+    "source_results_and_original_package_unchanged": true
+  },
+  "future_actual_requirements": [
+    "Create-only stage with every whole-file readback; preserve reserved run-root ownership.",
+    "Use exact reviewed request once through normal HeptaRuntime; reconcile its identity if result is unknown.",
+    "Preserve exit/resource receipts, complete stdout/stderr, all declared stream inputs/results and any failure prefixes."
+  ],
+  "remaining": "Native canonical computation and its physical resource/stream receipts have not run. Source acceptance is not actual reference admission or a model-quality result."
+}
