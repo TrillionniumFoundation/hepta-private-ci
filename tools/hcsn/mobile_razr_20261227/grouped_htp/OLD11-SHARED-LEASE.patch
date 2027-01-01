@@ -1,0 +1,38 @@
+--- a/native/htpa_backend_qnn.c
++++ b/native/htpa_backend_qnn.c
+@@ -1,6 +1,7 @@
+ /* Actual QNN 2.37 backend. This unit has no HOST compute implementation. */
+ #define _GNU_SOURCE
+ #include "htpa_backend.h"
++#include "htp_process_lease.h"
+ #include "htpa_scope.h"
+ #include "probe_runtime.h"
+ #include "lsq_qnn_bank.h"
+@@ -19,23 +20,13 @@
+  char binding[65];
+  int opened, attempted, lease_held, cleanup_known;
+ };
+-/* ADSP_LIBRARY_PATH is process-wide. A failed cleanup retains this lease. */
+-static pthread_mutex_t environment_lock = PTHREAD_MUTEX_INITIALIZER;
+-static HtpaBackend *environment_owner;
++/* One process lease is shared by old11 and grouped6 in the combined artifact. */
+ static int take_environment(HtpaBackend *b) {
+- int ok;
+- pthread_mutex_lock(&environment_lock);
+- ok = environment_owner == NULL;
+- if (ok) { environment_owner = b; b->lease_held = 1; }
+- pthread_mutex_unlock(&environment_lock);
+- return ok;
++ int ok=htp_process_lease_take(b);if(ok)b->lease_held=1;return ok;
+ }
+ static int release_environment(HtpaBackend *b) {
+- pthread_mutex_lock(&environment_lock);
+- int ok = !b->lease_held || environment_owner == b;
+- if (ok && b->lease_held) { environment_owner = NULL; b->lease_held = 0; }
+- pthread_mutex_unlock(&environment_lock);
+- return ok;
++ if(!b->lease_held)return 1;
++ int ok=htp_process_lease_release(b);if(ok)b->lease_held=0;return ok;
+ }
+ static int end_result(HtpaBackend *b, HtpaBackendResult *r, int rc, const char *stage) {
+  r->code = rc;
