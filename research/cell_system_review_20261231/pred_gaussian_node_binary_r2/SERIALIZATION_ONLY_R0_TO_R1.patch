@@ -1,0 +1,238 @@
+--- original/qualify_gaussian_nodes.py
++++ binary_r1/qualify_gaussian_nodes_binary_r1.py
+@@ -5,7 +5,6 @@
+ """
+ import argparse
+ from fractions import Fraction
+-import gzip
+ import hashlib
+ import importlib.util
+ import json
+@@ -19,7 +18,7 @@
+ import traceback
+ import zipfile
+ 
+-SCHEMA = "hepta.gaussian-node-filter.fixed-panel-qualification.r0"
++SCHEMA = "hepta.gaussian-node-filter.fixed-panel-binary-trace-qualification.r1"
+ HORIZON = 64
+ SHAPES = ((1, 1, 1, 1), (2, 1, 1, 3), (2, 2, 2, 2))
+ PATTERNS = (("constant", 0), ("constant", 1),
+@@ -31,7 +30,8 @@
+ ABS_TOLERANCE = Fraction(2, 10**12)
+ EVIDENCE_REL_TOLERANCE = Fraction(2, 10**11)
+ RAW_TRACE_LIMIT = 128 * 1024**2
+-COMPRESSED_TRACE_LIMIT = 26 * 1024**2
++BINARY_TRACE_LIMIT = 26 * 1024**2
++STATIC_BINARY_BOUND = 25496920
+ SIDECAR_LIMIT = 4 * 1024**2
+ ARCHIVE_LIMIT = 30 * 1024**2
+ WALL_TRIGGER_SECONDS = 240
+@@ -39,6 +39,8 @@
+ CPU_HARD_SECONDS = 190
+ ADDRESS_SPACE_BYTES = 1024**3
+ INPUTS = {
++    "trace_binary_codec.py": (8462, "8f58101ec2a0c3fc6bc1a4e46865e95207805d073b8a7e1107d3ee62d21ae783"),
++    "trace_json_bridge.py": (5175, "61656f16a7d59af3922170474b3461598ca88b53228eba28e71f40e141a37639"),
+     "gaussian_node_filter.py": (8586, "ee08c2a7604660a0cb55d7a1e54ef82661ecb57fc611ca877fd41670384adc94"),
+     "direct_complement_count.py": (8536, "64945fb20917eb5d0002d26be492daa289032bd854ee0621c93f17d1f2434d99"),
+     "REFERENCE_WITH_NEXT_R0.json": (58786, "9d68781969a58884231144b39c67c9086c728283ba02c16c0a8c4c89e0366e3e"),
+@@ -93,7 +95,7 @@
+     def write(self, data):
+         self.guard()
+         if self.file.tell() + len(data) > self.limit:
+-            raise BudgetExceeded("compressed artifact byte limit")
++            raise BudgetExceeded("artifact byte limit")
+         return self.file.write(data)
+ 
+     def tell(self):
+@@ -125,6 +127,8 @@
+         self.owned_output = False
+         self.trace = None
+         self.trace_file = None
++        self.codec = None
++        self.trace_bridge = None
+         self.raw_trace_bytes = 0
+         self.raw_trace_digest = hashlib.sha256()
+         self.sidecar_bytes = 0
+@@ -141,6 +145,7 @@
+         self.completed_forecasts = 0
+         self.completed_constructors = 0
+         self.module_imports = 0
++        self.codec_imports = 0
+         self.rejection_attempts = 0
+         self.input_bytes = {}
+ 
+@@ -186,13 +191,16 @@
+             rows.append({"path": name, "bytes": size, "sha256": expected})
+         return rows
+ 
+-    def import_module(self, name, path):
++    def import_module(self, name, path, *, algorithm=True):
+         require(name not in sys.modules, "qualification module name already in use")
+         spec = importlib.util.spec_from_file_location(name, path)
+         require(spec is not None and spec.loader is not None, "source loader missing")
+         module = importlib.util.module_from_spec(spec)
+         sys.modules[name] = module
+-        self.module_imports += 1
++        if algorithm:
++            self.module_imports += 1
++        else:
++            self.codec_imports += 1
+         spec.loader.exec_module(module)
+         return module
+ 
+@@ -212,7 +220,7 @@
+             data = encoded(wire)
+             require(len(data) <= 2048 + 26 * len(masses), "static state-record byte bound")
+             require(self.raw_trace_bytes + len(data) <= RAW_TRACE_LIMIT, "raw state trace cap")
+-            self.trace.write(data)
++            self.trace.append(self.trace_bridge.frame_from_original_json(data, self.state_records))
+             self.raw_trace_digest.update(data)
+             self.raw_trace_bytes += len(data)
+             self.state_records += 1
+@@ -447,37 +455,45 @@
+ 
+     def close_trace(self):
+         if self.trace is not None:
+-            self.trace.close()
++            self.trace.finish()
+             self.trace = None
+         if self.trace_file is not None:
+             self.trace_file.close()
+             self.trace_file = None
+         self.guard()
+-        path = self.output / "STATES.jsonl.gz"
++        path = self.output / "STATES.f64b"
++        require(path.stat().st_size <= BINARY_TRACE_LIMIT, "saved binary trace cap")
++        stored = path.read_bytes()
+         total = 0
+         digest = hashlib.sha256()
+-        with gzip.open(path, "rb") as stream:
+-            while True:
+-                self.guard()
+-                block = stream.read(1024**2)
+-                if not block:
+-                    break
+-                total += len(block)
+-                require(total <= RAW_TRACE_LIMIT, "saved trace decompression cap")
+-                digest.update(block)
++        records = 0
++        slots = {"gaussian": 0, "direct_complement": 0}
++        for ordinal, frame in enumerate(self.codec.iter_trace(stored)):
++            self.guard()
++            original_json = self.trace_bridge.original_json_from_frame(frame, ordinal)
++            total += len(original_json)
++            require(total <= RAW_TRACE_LIMIT, "reconstructed original JSON trace cap")
++            digest.update(original_json)
++            records += 1
++            algorithm = "direct_complement" if frame.sparse else "gaussian"
++            slots[algorithm] += len(frame.words)
+         require(total == self.raw_trace_bytes
+                 and digest.hexdigest() == self.raw_trace_digest.hexdigest(),
+                 "complete saved trace differs from serialized original states")
+-        stored = path.read_bytes()
+-        require(len(stored) <= COMPRESSED_TRACE_LIMIT, "saved compressed trace cap")
++        require(records == self.state_records == 1560 and slots == self.state_slots,
++                "complete binary frame and original slot totals")
++        require(len(stored) <= STATIC_BINARY_BOUND < BINARY_TRACE_LIMIT,
++                "proved fixed-panel binary bound")
+         return {"path": path.name, "bytes": len(stored), "sha256": digest_bytes(stored),
+-                "uncompressed_bytes": total, "uncompressed_sha256": digest.hexdigest(),
+-                "complete_gzip_crc_and_original_stream_readback": True,
++                "reconstructed_jsonl_bytes": total, "reconstructed_jsonl_sha256": digest.hexdigest(),
++                "complete_binary_footer_and_original_stream_readback": True,
++                "all_original_value_bits_preserved": True,
++                "static_binary_bound_bytes": STATIC_BINARY_BOUND,
+                 "state_records": self.state_records, "slots_by_algorithm": self.state_slots}
+ 
+     def make_archive(self):
+         self.guard()
+-        names = ("RUN_INTENT.json", "SOURCE_GUARDS.json", "STATES.jsonl.gz",
++        names = ("RUN_INTENT.json", "SOURCE_GUARDS.json", "STATES.f64b",
+                  "COMPARISONS.json", "REJECTIONS.json", "RUN_SUMMARY.json", "NUMERICAL_RESULT.json")
+         members = []
+         for name in names:
+@@ -487,15 +503,14 @@
+         self.save("ARCHIVE_MANIFEST.json", {"schema": SCHEMA + ".archive-members",
+                                            "members": members, "includes_manifest_itself": False})
+         all_names = names + ("ARCHIVE_MANIFEST.json",)
+-        destination = self.output / "GAUSSIAN_NODE_QUALIFICATION_R0.zip"
++        destination = self.output / "GAUSSIAN_NODE_BINARY_QUALIFICATION_R1.zip"
+         capped = CappedFile(destination, ARCHIVE_LIMIT, self.guard)
+         try:
+-            with zipfile.ZipFile(capped, "w", compression=zipfile.ZIP_DEFLATED,
+-                                 compresslevel=6, allowZip64=False) as archive:
++            with zipfile.ZipFile(capped, "w", compression=zipfile.ZIP_STORED,
++                                 allowZip64=False) as archive:
+                 for name in all_names:
+                     self.guard()
+-                    kind = zipfile.ZIP_STORED if name.endswith(".gz") else zipfile.ZIP_DEFLATED
+-                    archive.write(self.output / name, name, compress_type=kind)
++                    archive.write(self.output / name, name, compress_type=zipfile.ZIP_STORED)
+         finally:
+             capped.close()
+         with zipfile.ZipFile(destination, "r") as archive:
+@@ -514,6 +529,7 @@
+ 
+     def counters(self):
+         return {"module_import_attempts": self.module_imports,
++                "codec_import_attempts": self.codec_imports,
+                 "completed_model_constructors": self.completed_constructors,
+                 "forward_attempts": self.timings["forward"]["calls"],
+                 "completed_steps": dict(self.completed_steps),
+@@ -551,10 +567,12 @@
+                   "state_trace": {"records": 1560, "slots": 3895344,
+                                   "static_jsonl_byte_upper_bound": 104473824,
+                                   "raw_limit_bytes": RAW_TRACE_LIMIT,
+-                                  "gzip_limit_bytes": COMPRESSED_TRACE_LIMIT,
++                                  "binary_limit_bytes": BINARY_TRACE_LIMIT,
++                                  "static_binary_upper_bound_bytes": STATIC_BINARY_BOUND,
+                                   "sidecar_limit_bytes": SIDECAR_LIMIT,
+                                   "zip_limit_bytes": ARCHIVE_LIMIT,
+-                                  "compression_fit_guaranteed": False},
++                                  "trace_fit_independent_of_compression": True,
++                                  "full_jsonl_reconstruction_digest_required": True},
+                   "budget": {"wall_trigger_seconds": WALL_TRIGGER_SECONDS,
+                              "required_external_wall_seconds": 300,
+                              "cpu_soft_seconds": CPU_SOFT_SECONDS,
+@@ -571,12 +589,13 @@
+             os.close(directory_fd)
+         self.guard()
+         sys.dont_write_bytecode = True
++        self.codec = self.import_module("trace_binary_codec", self.source / "trace_binary_codec.py", algorithm=False)
++        self.trace_bridge = self.import_module("trace_json_bridge", self.source / "trace_json_bridge.py", algorithm=False)
+         gaussian = self.import_module("_hepta_gaussian_qualification_r0", self.source / "gaussian_node_filter.py")
+         direct = self.import_module("_hepta_direct_complement_qualification_r0", self.source / "direct_complement_count.py")
+         models = self.create_models(gaussian, direct)
+-        self.trace_file = CappedFile(self.output / "STATES.jsonl.gz", COMPRESSED_TRACE_LIMIT, self.guard)
+-        self.trace = gzip.GzipFile(filename="", mode="wb", fileobj=self.trace_file,
+-                                   compresslevel=6, mtime=0)
++        self.trace_file = CappedFile(self.output / "STATES.f64b", BINARY_TRACE_LIMIT, self.guard)
++        self.trace = self.codec.TraceWriter(self.trace_file, 1560, 3895344)
+         flow_index = 0
+         for shapes in SHAPES:
+             for pattern, first in PATTERNS:
+@@ -594,6 +613,7 @@
+         self.save("REJECTIONS.json", {"schema": SCHEMA + ".rejections", "rows": self.rejections})
+         counts = self.counters()
+         shape_accept = (counts["module_import_attempts"] == 2
++                        and counts["codec_import_attempts"] == 2
+                         and counts["completed_model_constructors"] == 6
+                         and counts["forward_attempts"] == 1536
+                         and counts["completed_steps"] == {"gaussian": 768, "direct_complement": 768}
+@@ -650,12 +670,9 @@
+     # becomes a new numerical attempt, even if a partial RESULT already exists.
+     signal.setitimer(signal.ITIMER_REAL, 0)
+     cleanup = []
+-    if qualification.trace is not None:
+-        try:
+-            qualification.trace.close()
+-        except BaseException as close_error:
+-            cleanup.append({"resource": "gzip", "error": repr(close_error)})
+-        qualification.trace = None
++    # Do not manufacture a complete footer for a partial numerical trace.
++    # The raw file is flushed below; the partial original bytes remain evidence.
++    qualification.trace = None
+     if qualification.trace_file is not None:
+         try:
+             qualification.trace_file.close()
