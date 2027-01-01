@@ -3,7 +3,7 @@
   "registry_label": "20270101",
   "timezone": "America/New_York",
   "repository": "TrillionniumFoundation/hepta-private-ci",
-  "as_of_read_main_commit": "be4e55244189ad61004c010cc60d7fe63cc23c9e",
+  "as_of_read_main_commit": "db5f1a0f0d2b0462c34d5a46f19e829225ad7bf6",
   "purpose": "Scoped research navigation; not runtime dispatcher or all-proofs audit.",
   "snapshot": {
     "baseline": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
@@ -82,13 +82,22 @@
       "source_bytes": 60914,
       "non_default_branches_refreshed": false,
       "scope_manifest": "cross_repo_public_snapshot_20270101/SCOPE_MANIFEST.json"
+    },
+    "later_control_and_consolidation_update": {
+      "hub_read_base_commit": "db5f1a0f0d2b0462c34d5a46f19e829225ad7bf6",
+      "subsequent_phase_integration_commit": "657532bed37b250f98bbd5a3a8b1cad4a7d8534b",
+      "scope": "Listed exact publication/readback receipts and fixed numerical panels; no claim of all-branch semantic completion.",
+      "private_repository_details_included": false
     }
   },
   "method_decision": {
     "full_hcsn_fbsde_replacement_supported": false,
     "chosen_scope": "Preserve first passage, reset, deterministic age, full distribution and physical cost; apply solvable control/FBSDE only within a specified observation/action/objective contract.",
     "all_readout_finite_phase_equivalence": "ruled_out by explicit counterexamples",
-    "review": "../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md"
+    "review": "../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md",
+    "matched_count_control": "Known independent passive first-passage/reset/age dynamics, finite count potential and a common matched quadratic control cost admit a Gibbs-tilted optimal weak law and a coupled FBSDE; this is a specified model family.",
+    "parameter_identifiability": "Endpoint laws and finitely many observation times need not identify the complete parameter field; integrated nondegenerate FBSDE counterexample retains its assumptions.",
+    "evaluation": "Compare the same objective, information, state and physical costs; an equivalent representation preserves an already attained optimum."
   },
   "closed_work_packages": [
     {
@@ -506,6 +515,200 @@
           "review_level": "Full original result and saved-head/readback verification"
         }
       ]
+    },
+    {
+      "id": "B1.cost_region_v1",
+      "status": "qualified_fixed_scope",
+      "title": "多通道费用区域与编辑准入",
+      "published_commit": "a8db55c09783f7028ea1022b7faa6a4a316b2131",
+      "actual": {
+        "checks_passed": 127,
+        "entered_calls": 64,
+        "returned_calls": 53,
+        "expected_refusals": 11,
+        "provider": "Colab CPU",
+        "original_owned_resource_release": "confirmed/released",
+        "full_remote_file_readbacks": 37,
+        "result_sha256": "e3775b59fe3b6cc17cc41c3081c12c536592ee5c980acfb4ef7cac7a866b55fb"
+      },
+      "closed_scope": "固定策略/包络内的精确费用多面体、边界与并列选择；复用原保存头。",
+      "not_closed": [
+        "全部费用域重新优化",
+        "真实观察与owner接入"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/RUN_ZH.md",
+          "read_commit": "a8db55c09783f7028ea1022b7faa6a4a316b2131",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
+    },
+    {
+      "id": "B2.scheduled_clock_v1",
+      "status": "qualified_fixed_scope",
+      "title": "预定时钟下的计数传播",
+      "published_commit": "0faf5f2713a1fa845a246a5730f6d2c406752b36",
+      "actual": {
+        "cases": 25,
+        "checks_passed": 3300,
+        "entered_calls": 78,
+        "provider": "Colab CPU",
+        "scientific_wall_seconds": 13.996783705,
+        "reference_convergence_max_scaled_error": 1.880051139530214e-08,
+        "reference_convergence_gate": 2e-08,
+        "original_owned_resource_release": "confirmed/released",
+        "full_remote_file_readbacks": 48,
+        "result_sha256": "73d4310720663f58ae5513ee29c1a602304dc79c06daa82fa3e2e421622b9962"
+      },
+      "closed_scope": "预定分段时钟、已有年龄及有限计数；原收敛误差接近门限的结果保持。",
+      "not_closed": [
+        "反馈依赖的随机时钟",
+        "一般全域误差",
+        "真实owner"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/RUN_ZH.md",
+          "read_commit": "0faf5f2713a1fa845a246a5730f6d2c406752b36",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL.single_cell_v2",
+      "status": "qualified_fixed_scope",
+      "title": "匹配能量费用的单细胞解析控制",
+      "published_commit": "7026d578211b64b042a3f3f02b930129f1b0693f",
+      "actual": {
+        "cases": 34,
+        "checks_passed": 3265,
+        "entered_calls": 92,
+        "provider": "local_workspace_cpu",
+        "scientific_wall_seconds": 2.41999304,
+        "full_remote_file_readbacks": 65,
+        "result_sha256": "a7ad7df3315e31a71c7086fcb75ed43a6489665277df5e5fb8cd231758d9b8c4"
+      },
+      "closed_scope": "固定已知物理、共同温度下的有限计数价值、反馈与PDE；稀有存活和微小费用面板。",
+      "not_closed": [
+        "未知物理辨识",
+        "一般控制代价",
+        "原生与真实任务采用"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/RUN_ZH.md",
+          "read_commit": "7026d578211b64b042a3f3f02b930129f1b0693f",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL.rate_edit_v2",
+      "status": "qualified_fixed_scope",
+      "title": "解析发放率参数编辑",
+      "published_commit": "ad6709069f49fa595185b709fab9ce0657420c85",
+      "actual": {
+        "edit_proposals": 13,
+        "sensitivity_cases": 8,
+        "checks_passed": 753,
+        "entered_calls": 67,
+        "expected_refusals": 12,
+        "provider": "local_workspace_cpu",
+        "candidate_target_max_absolute_error": 4.551914400963142e-15,
+        "full_remote_file_readbacks": 61,
+        "owner_parameter_write": false,
+        "public_reproduction_metadata_was_executed": false,
+        "result_sha256": "5e6ebfac9e782356a1d22b668e4d3915d337ea5ea695ec1ae52e356b915f6c30"
+      },
+      "closed_scope": "单事件内点目标的闭式费用编辑、实际浮点参数再求值与灵敏度；原私有输入身份与公开再现元数据分开。",
+      "not_closed": [
+        "完整模型owner写回",
+        "多节点同时匹配",
+        "真实任务收益"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/rate_edit_20270101/RUN_ZH.md",
+          "read_commit": "ad6709069f49fa595185b709fab9ce0657420c85",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
+    },
+    {
+      "id": "THEORY.nondegenerate_fbsde_identifiability",
+      "status": "reviewed_model_counterexample",
+      "title": "非退化耦合FBSDE参数辨识反例",
+      "published_commit": "759ceeb6eccbc48d07fcca843f4df304f6e1cd0c",
+      "actual": {
+        "full_remote_file_readbacks": 4,
+        "new_scientific_invocations": 0
+      },
+      "closed_scope": "显式非退化解、唯一性、有限时点仍可不辨识完整参数函数；保留独立审阅。",
+      "not_closed": [
+        "未知模型可辨识条件",
+        "历史参数唯一恢复"
+      ],
+      "evidence": [
+        {
+          "path": "research/pft_stable_transport_20261230_9712/nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md",
+          "read_commit": "759ceeb6eccbc48d07fcca843f4df304f6e1cd0c",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
+    },
+    {
+      "id": "EVENT.exact_algebra_integration",
+      "status": "integrated_historical_evidence",
+      "title": "单事件精确saltation与伴随原件整合",
+      "published_commit": "d819a93d43ceed96de73b08413eae18aab9de723",
+      "actual": {
+        "full_remote_file_readbacks": 21,
+        "historical_checks_passed": 174,
+        "historical_groups": 18,
+        "new_scientific_invocations": 0
+      },
+      "closed_scope": "给定有理事件jet的saltation、参数和运行费用梯度；历史18组原始执行保留。",
+      "not_closed": [
+        "随机首达路径逐样本梯度",
+        "事件定位器",
+        "owner采用"
+      ],
+      "evidence": [
+        {
+          "path": "research/pft_stable_transport_20261230_9712/hcsn_single_event_v1/INTEGRATION_REVIEW_20270101_ZH.md",
+          "read_commit": "d819a93d43ceed96de73b08413eae18aab9de723",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
+    },
+    {
+      "id": "EVENT.phase_bridge_integration",
+      "status": "integrated_historical_evidence",
+      "title": "确定性Phase4事件桥接原件整合",
+      "published_commit": "657532bed37b250f98bbd5a3a8b1cad4a7d8534b",
+      "actual": {
+        "full_remote_file_readbacks": 28,
+        "historical_trajectories": 7,
+        "historical_integrations": 16,
+        "historical_exact_api_calls": 5,
+        "historical_flow_attempts_returned_validated": 3384,
+        "historical_forward_adjoint_max_error": 8.193445921733655e-13,
+        "new_scientific_invocations": 0
+      },
+      "closed_scope": "确定性单次横截事件、时间与运行费用项、三方向预定差分及原环境闭包。",
+      "not_closed": [
+        "Brownian路径事件梯度",
+        "任意事件序列",
+        "原生owner"
+      ],
+      "evidence": [
+        {
+          "path": "research/pft_stable_transport_20261230_9712/hcsn_phase_event_bridge_v1/INTEGRATION_REVIEW_20270101_ZH.md",
+          "read_commit": "657532bed37b250f98bbd5a3a8b1cad4a7d8534b",
+          "review_level": "Original source/theory and complete publication byte/hash readback; historical and new execution identities retained separately"
+        }
+      ]
     }
   ],
   "blockers": [
@@ -515,10 +718,11 @@
       "priority": 1,
       "area": "multi_observation",
       "current_gap": "有界整数赔率家族的自动策略/H/M及固定面板已通过；任意观测律、动态状态、真实owner和任务收益仍待接入",
-      "next_concrete_action_and_exit": "复用已核验头完成费用区域资格；在固定真实观察/费用/截止合同下接原owner，再做同任务强基线和保持验收。",
+      "next_concrete_action_and_exit": "在固定真实观察/费用/截止合同下接原owner，再做同任务强基线和保持验收；费用区域资格已完成，不重复旧面板。",
       "closed_subscopes": [
         "B1.fixed_profile",
-        "B1.generic_integer_odds_v1"
+        "B1.generic_integer_odds_v1",
+        "B1.cost_region_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md",
@@ -527,20 +731,22 @@
         "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md"
       },
       "do_not_duplicate_or_inherit": "单通道finite-utility、N+1求值界和三对角求解不能直接继承",
-      "implementation_progress": "One actual Colab run passed 750 checks, 18 cases and three cold processes; exact cost-region qualification is separately frozen and pending collection."
+      "implementation_progress": "750-check construction and 127-check cost-region qualifications both collected and published; original owned Colab resources released."
     },
     {
       "id": "B2",
       "status": "open_beyond_fixed_reference",
       "priority": 1,
       "area": "full_state_distribution",
-      "current_gap": "常时钟全状态与phase弱误差已具备；严格误差、非恒定时钟、受控组合仍有缺口",
-      "next_concrete_action_and_exit": "对一般测度/投影/特殊函数建立误差账本；切换保留已有年龄及真实退出约定；独立核半群/边界。",
+      "current_gap": "常时钟、预定分段时钟、phase弱界和匹配代价单细胞控制已有独立成果；反馈时钟、一般全域误差及受控全状态数值组合仍开放",
+      "next_concrete_action_and_exit": "在固定绝对终点与完整历史/年龄下验证受控核质量、边界和组合；一般测度/投影/切换另外建立严格误差账本。",
       "closed_subscopes": [
         "B2.constant_clock_v4",
         "B2.phase_weak_theorem",
         "CLOUD.r19_v3",
-        "CLOUD.r19_v4"
+        "CLOUD.r19_v4",
+        "B2.scheduled_clock_v1",
+        "CONTROL.single_cell_v2"
       ],
       "historical_snapshot_entry": {
         "path": "tools/hcsn/stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md",
@@ -662,7 +868,8 @@
       "next_concrete_action_and_exit": "保留每个profile原wire与来源；继续核实际外部观察、物理费用及owner恢复，不重复已完成冷加载面板。",
       "closed_subscopes": [
         "ARBITRARY_PRIOR.replay",
-        "B1.generic_integer_odds_v1"
+        "B1.generic_integer_odds_v1",
+        "B1.cost_region_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md",
@@ -764,7 +971,8 @@
   ],
   "historical_unknowns_preserved": [
     "old arbitrary-prior v3 cloud effect/execution/release",
-    "old PRED512 original terminal/artifacts"
+    "old PRED512 original terminal/artifacts",
+    "Entropy cloud preflight recovery timed out; original plan/execute/science remain zero and automatic resume stays paused. Local control results do not close that cloud state."
   ],
   "all_project_blockers_closed": false,
   "all_proofs_semantically_audited": false,

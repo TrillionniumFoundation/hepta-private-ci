@@ -1,0 +1,9 @@
+{
+  "schema": "hepta.gaussian-pairwise.compile-protocol-wording-clarification.r1",
+  "frozen_protocol_git_blob": "822945fc4682a8090e64e0ed9d848026407bab8c",
+  "frozen_runner_git_blob": "766b87098ff99d1bcad1b480a0acbb56ef1aa674",
+  "unchanged_request_manifest_and_source": true,
+  "clarification": "The source, tool and dependency after-guards run after compilation and before archiving. The tree rechecked after ZIP construction is the closed compiler runtime output tree, not a second scan of the compiler source. Result claims must say compilation-before/after source guards, plus full archive/runtime member custody; they must not claim another post-archive compiler-source scan.",
+  "official_compile_vm_native": 0,
+  "static_review_git_blob": "a031e2b866f329db38b91e651133895e1df31aed"
+}

@@ -5,6 +5,7 @@ The finite sum is exact in real arithmetic; floating error is not uniformly
 bounded over all parameters. No time stepping or phase replacement.
 """
 from dataclasses import dataclass
+from fractions import Fraction
 import math
 import sys
 from scipy.special import erfcx, ndtr
@@ -128,13 +129,18 @@ class TransientLaw:
                 raise ValueError("age must be in [0,h)")
             remaining = model.refractory-coordinate
             self.x,self.time = model.reset,max(0.0,time-remaining)
-            if time < remaining:
+            # Classify the exact stored inputs before using rounded elapsed time.
+            physical_elapsed = (Fraction.from_float(time) -
+                (Fraction.from_float(model.refractory)-Fraction.from_float(coordinate)))
+            if physical_elapsed < 0:
                 new_age = coordinate+time
                 if new_age >= model.refractory:
                     raise ArithmeticError("remaining refractory age is not representable")
                 self.atoms = [{"kind":"refractory","coordinate":new_age,"mass":1.0}]
-            elif time == remaining:
+            elif physical_elapsed == 0:
                 self.atoms = [{"kind":"active","coordinate":model.reset,"mass":1.0}]
+            elif self.time <= 0:
+                raise ArithmeticError("positive active duration after refractory exit is not representable")
         else:
             raise ValueError("state_kind must be active or refractory")
         ratio = self.time/model.refractory

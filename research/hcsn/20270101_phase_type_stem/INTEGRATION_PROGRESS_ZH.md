@@ -111,7 +111,28 @@ pairwise 版本还明示 filter 未实现、HIA／native 调用为零；条件�
 PFT 应在指定行为、编辑空间、保护约束与度量下选择有效代表；选出最小改动代表不等于恢复历史真值，也不否定受限规格的直接赋权。
 这是证明与来源核对，不是新模型实验：[固定证明和整合审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/759ceeb6eccbc48d07fcca843f4df304f6e1cd0c/research/pft_stable_transport_20261230_9712/nondegenerate_fbsde_identifiability_v1)。
 
-## 7. 组合架构的下一层准入条件
+## 7. R19：物理时钟与 entropy 共享核心的退出边界
+
+原 `h=1, age=2^-54, T=1` 有严格正活动窗口 `2^-54`，先舍入 `h−age` 却会误产生活动 reset 原子。
+相应原缺陷均已实际复现并留档；后继修复用已存 F64 数的 Fraction 精确差判定 before／equal／after，
+只有真实相等才给 reset 原子，释放后若 F64 算术吞掉正窗口则拒绝。普通 `h=T=1, age=.1` 等可表示正窗口保留。
+
+| 已发布修复 | 本次本地 CPU 范围 | 实际结果 |
+| --- | --- | --- |
+| [ScheduledLaw，568c2bc9][R19S] | 17 新例、94 个仅构造兼容窗口 | **299/299** 检查；17 新例中 6 项预期拒绝、11 项正常返回 |
+| [共享 TransientLaw 及原 entropy 消费者，c163eab3][R19C] | 21 新案各走两个入口，另有旧 34 案仅构造兼容；18 个 Fraction 与 5 个解析参考 | **341/341** 检查；99 entered = 85 returned + 14 预期拒绝 |
+
+Scheduled 的 21 个解析标量比较最大 scaled 差为 `6.07e-17`；共享核心的 185 个数值比较最大为 `1.72e-15`，各自冻结门均为 `3e-12`。
+共享核心的 99 次入口含 76 次候选与 23 次参考；两个消费者共用核心，不是两批独立物理轨迹，构造兼容也不是旧控制／求积面板重跑。
+两项修复保留原 CDF／密度及其他 F64 时间近似，entropy 算术未改。
+尤其共享核心 resolved-tiny 案的真实窗口为 `5×2^-54`，保留值为 `4×2^-54`，相差 **20%**；该案只验非原子结构，不能写成有效时间精度保证。
+
+旧核心 v4、旧 scheduled-clock 的 3300 项、旧 entropy 的 34 案／3265 项与两个后继 gate 分属各自冻结源，资格不自动继承或相加。
+冻结 `FixedQuadrature` 参考未修改，其已披露边界仍保留。固定 7026 的[熵控制审阅](R19_ENTROPY_DELTA_REVIEW_ZH.md)是历史审阅，本节链接的后继提交记录新修复。
+entropy 原资格来自本地 CPU，限定匹配二次漂移费用、共同常数终值和逐事件费用；不自动取得 HIA／实际外部任务能力。
+业务费用、采用与执行边界另见 [NDU／时钟／renderer 增量审阅](NDU_DELTA_REVIEW_ZH.md)。
+
+## 8. 组合架构的下一层准入条件
 
 连续核表达明确动力，必要时保留真实年龄；有限 Erlang phases 不能无条件替代确定不应期。
 已知律用精确 belief，未知参数用声明先验与误差合同；事实／程序保留来源与撤销，角色读出承担具体能力。
@@ -132,3 +153,6 @@ PFT 管理可证明的坐标编辑，theta 保留物理时间与成本；生产 
 
 固定状态、显式物理时间和局部可解释编辑是此组合的可测优势候选；尚无通用质量或设备性能超越 Transformer 的结果。
 本轮候选由外部助手直接编写并验收；持续运行时长、参数规模和通过数量都不能替代以上完成条件。
+
+[R19S]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/568c2bc90ec6acc2283d3c89fbeff34e8fc19c8f/tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md
+[R19C]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c163eab353dd98356bfe4a7c7d5dd99355f91943/tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md

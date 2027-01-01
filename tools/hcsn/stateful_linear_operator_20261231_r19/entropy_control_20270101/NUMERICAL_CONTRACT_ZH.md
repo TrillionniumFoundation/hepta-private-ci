@@ -2,7 +2,9 @@
 
 唯一完整入口是 `evaluate_control(case, max_terms=64)`。case 必须恰含 id、beta、diffusion、reset、refractory、kind、coordinate、time、temperature、hit_cost、terminal_cost。数值均为有限实标量，布尔值拒绝。D、a、h 正，temperature 为正的 normal binary64；完整事件层数最多 64，不能用截断和代替完整尾分布。
 
-本实现复用 R19 v4 原 CDF，SHA256 为 `06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363`。它继承 R19 明示的二进制浮点范围，包括 normal 物理扩散、原 CDF 极小范围保护、原子及年龄舍入拒绝，不具有任意参数统一误差界。
+已归档的本地 v2 资格使用 R19 v4 模块，SHA256 为 `06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363`。当前入口仍复用该 CDF 表达，但活跃共享核心已增加精确初始释放分类，不能将旧 34 案、3265 项资格自动转给新核心身份。历史精确复现须采用原 science archive 的冻结输入。
+
+当前共享核心继承 R19 明示的二进制浮点范围，包括 normal 物理扩散和原 CDF 范围保护；已有年龄按真实已存 F64 数值的精确 Fraction 差分类。释放后若 F64 算术吞掉正活动窗口，则本入口随核心明确拒绝，不能退化成零事件 reset 原子。可表示的普通小数正窗口保留；其他 F64 时间近似仍存在，不具有任意参数统一误差界。旧 `FixedQuadrature` 不属于本入口，保持其冻结身份和已披露边界。
 
 ## 正概率与配分函数
 

@@ -23,6 +23,7 @@ fn digest(seed: u8) -> Digest32 {
 
 fn definition() -> CellDefinitionV2 {
     let role = CellRoleV1::MemoryRead;
+    let profile = profile();
     let capability = CellCapabilityProfileV1 {
         role,
         observation_schema_digest: digest(1),
@@ -35,9 +36,9 @@ fn definition() -> CellDefinitionV2 {
         persistence_class: CellPersistenceClassV1::Checkpointed,
         update_mode: CellUpdateModeV1::InferenceOnly,
         fallback_role: None,
-        objective_digest: digest(7),
+        objective_digest: profile.objective_digest,
         resource_budget_digest: digest(8),
-        evaluation_profile_digest: digest(9),
+        evaluation_profile_digest: profile.content_digest().expect("profile digest"),
         authority: AuthorityPosture::DENY_ALL,
     };
     CellDefinitionV2 {
@@ -51,7 +52,7 @@ fn definition() -> CellDefinitionV2 {
         state_schema_digest: digest(3),
         port_abi_digest: digest(13),
         owner_module: id("hepta.memory.read.owner"),
-        objective_digest: digest(7),
+        objective_digest: profile.objective_digest,
         fallback_role: None,
         evidence_owner: id("learning.eval.memory-read"),
         authority: AuthorityPosture::DENY_ALL,
@@ -424,4 +425,117 @@ fn harness_rejects_a_different_fault_than_requested() {
         ),
         Err(RoleQualificationErrorV1::Binding("requested fault kind"))
     );
+}
+
+#[derive(Clone, Copy, Debug)]
+enum QualificationBindingDrift {
+    DefinitionObjective,
+    CapabilityObjective,
+    MetricObjective,
+    EvaluationProfile,
+}
+
+fn change_qualification_binding(
+    drift: QualificationBindingDrift,
+    definition: &mut CellDefinitionV2,
+    profile: &mut CellRoleMetricProfileV1,
+) -> RoleQualificationErrorV1 {
+    match drift {
+        QualificationBindingDrift::DefinitionObjective => definition.objective_digest = digest(91),
+        QualificationBindingDrift::CapabilityObjective => {
+            definition.capability_profile.objective_digest = digest(92);
+        }
+        QualificationBindingDrift::MetricObjective => profile.objective_digest = digest(93),
+        QualificationBindingDrift::EvaluationProfile => {
+            definition.capability_profile.evaluation_profile_digest = digest(94);
+            return RoleQualificationErrorV1::Binding("evaluation profile");
+        }
+    }
+    RoleQualificationErrorV1::Binding("objective")
+}
+
+#[test]
+fn harness_rejects_objective_and_evaluation_profile_mismatch() {
+    for drift in [
+        QualificationBindingDrift::DefinitionObjective,
+        QualificationBindingDrift::CapabilityObjective,
+        QualificationBindingDrift::MetricObjective,
+        QualificationBindingDrift::EvaluationProfile,
+    ] {
+        let mut definition = definition();
+        let mut profile = profile();
+        let error = change_qualification_binding(drift, &mut definition, &mut profile);
+        assert_eq!(
+            RoleQualificationHarnessV1::new(definition, profile),
+            Err(error),
+            "drift: {drift:?}"
+        );
+    }
+}
+
+#[test]
+fn all_qualification_entrypoints_revalidate_public_configuration() {
+    for drift in [
+        QualificationBindingDrift::DefinitionObjective,
+        QualificationBindingDrift::CapabilityObjective,
+        QualificationBindingDrift::MetricObjective,
+        QualificationBindingDrift::EvaluationProfile,
+    ] {
+        let definition = definition();
+        let mut harness =
+            RoleQualificationHarnessV1::new(definition.clone(), profile()).expect("harness");
+        let mut owner = FixtureOwner { definition };
+        let input = digest(50);
+        let artifact = owner.reload_artifact().expect("artifact");
+        let step = owner.step(input).expect("step");
+        let metric = metric_receipt(&harness.definition);
+        let fault = owner
+            .exercise_fault(RoleQualificationFaultKindV1::Rollback)
+            .expect("fault");
+        let evaluator = RoleIndependentEvaluatorReceiptV1 {
+            cell_id: harness.definition.cell_id.clone(),
+            generation: harness.definition.generation,
+            role: harness.definition.role,
+            evaluator_id: id("independent.observer"),
+            proposer_id: id("memory-read.proposer"),
+            evaluated_receipt_digest: harness
+                .evidence_bundle_digest(&artifact, &step, &metric, &fault)
+                .expect("evidence digest"),
+            disposition: RoleIndependentEvaluatorDispositionV1::InsufficientEvidence,
+            evidence_digest: digest(52),
+            authority: AuthorityPosture::DENY_ALL,
+        };
+        let error = change_qualification_binding(
+            drift,
+            &mut harness.definition,
+            &mut harness.metric_profile,
+        );
+        assert_eq!(
+            harness.qualify(
+                &mut owner,
+                input,
+                &metric,
+                RoleQualificationFaultKindV1::Rollback,
+                digest(51),
+            ),
+            Err(error.clone()),
+            "legacy qualification, drift: {drift:?}"
+        );
+        assert_eq!(
+            harness.qualify_with_independent_evaluator(
+                &mut owner,
+                input,
+                &metric,
+                RoleQualificationFaultKindV1::Rollback,
+                &evaluator,
+            ),
+            Err(error.clone()),
+            "typed qualification, drift: {drift:?}"
+        );
+        assert_eq!(
+            harness.evidence_bundle_digest(&artifact, &step, &metric, &fault),
+            Err(error),
+            "evidence bundle, drift: {drift:?}"
+        );
+    }
 }

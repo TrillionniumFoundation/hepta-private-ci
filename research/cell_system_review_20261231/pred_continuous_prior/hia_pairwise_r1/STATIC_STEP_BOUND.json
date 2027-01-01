@@ -1,0 +1,764 @@
+{
+  "blocks": 147,
+  "bounds": {
+    "add_complement": 315,
+    "add_positive": 242,
+    "assumptions": [
+      "fixed whole graph; declared normal input domain",
+      "positive add/mul outputs normal; <=1 right pack normalization",
+      "complement >=2^-11; <=11 left pack normalizations"
+    ],
+    "divide_positive_normal": 970,
+    "maximum_reference_tick_upper_bound": 7328998,
+    "model_preflight": 24313,
+    "multiply": 242,
+    "original_shrjam": 26,
+    "pack_complement": 196,
+    "pack_positive": 123,
+    "predict_later": 735,
+    "qualification": "static conditional upper bound, not observed VM steps",
+    "seed": 2606801,
+    "step": 7328998,
+    "tree1089": [
+      289720,
+      {
+        "additions": 1088,
+        "levels": 11,
+        "n": 1089,
+        "outputs_across_levels": 1097
+      }
+    ],
+    "tree2178": [
+      579406,
+      {
+        "additions": 2177,
+        "levels": 12,
+        "n": 2178,
+        "outputs_across_levels": 2186
+      }
+    ],
+    "within_original_ten_million_step_contract": true
+  },
+  "compiler": 0,
+  "core_vm": 0,
+  "functions": 16,
+  "instructions_and_terminators": 1159,
+  "inventory": {
+    "add64": {
+      "b0": {
+        "calls": [],
+        "ticks": 8
+      },
+      "b1": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b10": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b12": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b15": {
+        "calls": [],
+        "ticks": 15
+      },
+      "b16": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b17": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b18": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b19": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b2": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b20": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b21": {
+        "calls": [
+          "shrjam"
+        ],
+        "ticks": 7
+      },
+      "b22": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b23": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b24": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b26": {
+        "calls": [
+          "pack64"
+        ],
+        "ticks": 4
+      },
+      "b3": {
+        "calls": [],
+        "ticks": 11
+      },
+      "b4": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b5": {
+        "calls": [],
+        "ticks": 1
+      },
+      "b6": {
+        "calls": [],
+        "ticks": 5
+      },
+      "b7": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b8": {
+        "calls": [],
+        "ticks": 3
+      }
+    },
+    "gp_copy_words": {
+      "copy": {
+        "calls": [],
+        "ticks": 9
+      },
+      "done": {
+        "calls": [],
+        "ticks": 1
+      },
+      "entry": {
+        "calls": [],
+        "ticks": 2
+      },
+      "scan": {
+        "calls": [],
+        "ticks": 2
+      }
+    },
+    "gp_copy_words_within": {
+      "copy": {
+        "calls": [],
+        "ticks": 9
+      },
+      "done": {
+        "calls": [],
+        "ticks": 1
+      },
+      "entry": {
+        "calls": [],
+        "ticks": 2
+      },
+      "scan": {
+        "calls": [],
+        "ticks": 2
+      }
+    },
+    "gp_div_normal": {
+      "bad": {
+        "calls": [],
+        "ticks": 2
+      },
+      "digit": {
+        "calls": [],
+        "ticks": 14
+      },
+      "entry": {
+        "calls": [],
+        "ticks": 10
+      },
+      "guard_83": {
+        "calls": [],
+        "ticks": 7
+      },
+      "guard_9": {
+        "calls": [],
+        "ticks": 26
+      },
+      "loop": {
+        "calls": [],
+        "ticks": 3
+      },
+      "minimum_normal": {
+        "calls": [],
+        "ticks": 6
+      },
+      "normal_edge": {
+        "calls": [],
+        "ticks": 3
+      },
+      "round": {
+        "calls": [],
+        "ticks": 28
+      }
+    },
+    "gp_equal_words": {
+      "entry": {
+        "calls": [],
+        "ticks": 2
+      },
+      "load": {
+        "calls": [],
+        "ticks": 10
+      },
+      "no": {
+        "calls": [],
+        "ticks": 2
+      },
+      "scan": {
+        "calls": [],
+        "ticks": 2
+      },
+      "yes": {
+        "calls": [],
+        "ticks": 2
+      }
+    },
+    "gp_model_valid": {
+      "bad": {
+        "calls": [],
+        "ticks": 2
+      },
+      "check": {
+        "calls": [
+          "add64",
+          "add64"
+        ],
+        "ticks": 28
+      },
+      "complements": {
+        "calls": [],
+        "ticks": 3
+      },
+      "entry": {
+        "calls": [],
+        "ticks": 4
+      },
+      "good": {
+        "calls": [],
+        "ticks": 2
+      },
+      "guard_22": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 6
+      },
+      "guard_27": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 6
+      },
+      "guard_3": {
+        "calls": [],
+        "ticks": 20
+      },
+      "guard_32": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 6
+      },
+      "guard_37": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 6
+      },
+      "guard_42": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 6
+      },
+      "guard_47": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 6
+      },
+      "guard_52": {
+        "calls": [],
+        "ticks": 2
+      }
+    },
+    "gp_pairwise": {
+      "done": {
+        "calls": [],
+        "ticks": 2
+      },
+      "entry": {
+        "calls": [],
+        "ticks": 1
+      },
+      "level": {
+        "calls": [],
+        "ticks": 5
+      },
+      "load": {
+        "calls": [],
+        "ticks": 8
+      },
+      "next": {
+        "calls": [],
+        "ticks": 5
+      },
+      "pair": {
+        "calls": [
+          "add64"
+        ],
+        "ticks": 5
+      },
+      "scan": {
+        "calls": [],
+        "ticks": 2
+      },
+      "write": {
+        "calls": [],
+        "ticks": 9
+      }
+    },
+    "gp_predict_minus": {
+      "entry": {
+        "calls": [],
+        "ticks": 3
+      },
+      "first": {
+        "calls": [],
+        "ticks": 1
+      },
+      "later": {
+        "calls": [
+          "mul64",
+          "mul64",
+          "add64"
+        ],
+        "ticks": 4
+      }
+    },
+    "gp_scan_range": {
+      "entry": {
+        "calls": [],
+        "ticks": 2
+      },
+      "load": {
+        "calls": [],
+        "ticks": 10
+      },
+      "no": {
+        "calls": [],
+        "ticks": 2
+      },
+      "scan": {
+        "calls": [],
+        "ticks": 2
+      },
+      "yes": {
+        "calls": [],
+        "ticks": 2
+      }
+    },
+    "gp_seed": {
+      "bad": {
+        "calls": [],
+        "ticks": 2
+      },
+      "bad_numeric": {
+        "calls": [],
+        "ticks": 4
+      },
+      "entry": {
+        "calls": [
+          "gp_model_valid"
+        ],
+        "ticks": 10
+      },
+      "guard_33": {
+        "calls": [],
+        "ticks": 35
+      },
+      "guard_67": {
+        "calls": [],
+        "ticks": 5
+      },
+      "guard_9": {
+        "calls": [
+          "gp_equal_words"
+        ],
+        "ticks": 25
+      },
+      "half": {
+        "calls": [
+          "gp_div_normal",
+          "mul64"
+        ],
+        "ticks": 13
+      },
+      "normalize": {
+        "calls": [],
+        "ticks": 3
+      },
+      "numeric_guard_105": {
+        "calls": [],
+        "ticks": 2
+      },
+      "numeric_guard_127": {
+        "calls": [
+          "gp_copy_words_within",
+          "gp_pairwise"
+        ],
+        "ticks": 13
+      },
+      "numeric_guard_139": {
+        "calls": [
+          "gp_copy_words",
+          "gp_copy_words",
+          "gp_copy_words"
+        ],
+        "ticks": 57
+      },
+      "prior_sum": {
+        "calls": [
+          "gp_copy_words_within",
+          "gp_pairwise"
+        ],
+        "ticks": 13
+      },
+      "product": {
+        "calls": [
+          "mul64"
+        ],
+        "ticks": 21
+      },
+      "products": {
+        "calls": [],
+        "ticks": 3
+      },
+      "verify": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 8
+      }
+    },
+    "gp_step": {
+      "bad": {
+        "calls": [],
+        "ticks": 2
+      },
+      "bad_numeric": {
+        "calls": [],
+        "ticks": 4
+      },
+      "divide": {
+        "calls": [
+          "gp_div_normal"
+        ],
+        "ticks": 8
+      },
+      "entry": {
+        "calls": [
+          "gp_model_valid"
+        ],
+        "ticks": 14
+      },
+      "forward": {
+        "calls": [],
+        "ticks": 3
+      },
+      "guard_13": {
+        "calls": [
+          "gp_equal_words"
+        ],
+        "ticks": 25
+      },
+      "guard_133": {
+        "calls": [
+          "gp_copy_words",
+          "gp_pairwise"
+        ],
+        "ticks": 16
+      },
+      "guard_37": {
+        "calls": [
+          "gp_equal_words"
+        ],
+        "ticks": 30
+      },
+      "guard_66": {
+        "calls": [],
+        "ticks": 31
+      },
+      "guard_96": {
+        "calls": [],
+        "ticks": 4
+      },
+      "guard_99": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 35
+      },
+      "node": {
+        "calls": [
+          "gp_predict_minus",
+          "gp_predict_minus",
+          "mul64",
+          "mul64",
+          "mul64",
+          "mul64",
+          "add64"
+        ],
+        "ticks": 53
+      },
+      "normalize": {
+        "calls": [],
+        "ticks": 3
+      },
+      "numeric_guard_148": {
+        "calls": [],
+        "ticks": 2
+      },
+      "numeric_guard_228": {
+        "calls": [],
+        "ticks": 2
+      },
+      "numeric_guard_246": {
+        "calls": [
+          "gp_copy_words_within",
+          "gp_pairwise"
+        ],
+        "ticks": 13
+      },
+      "numeric_guard_258": {
+        "calls": [
+          "gp_copy_words",
+          "gp_copy_words",
+          "gp_copy_words"
+        ],
+        "ticks": 60
+      },
+      "reduce": {
+        "calls": [
+          "gp_copy_words_within",
+          "gp_pairwise",
+          "gp_copy_words_within",
+          "gp_pairwise"
+        ],
+        "ticks": 26
+      },
+      "verify": {
+        "calls": [
+          "gp_scan_range"
+        ],
+        "ticks": 9
+      }
+    },
+    "mish_log32_shrjam_r46_v1": {
+      "b0": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b1": {
+        "calls": [],
+        "ticks": 1
+      },
+      "b2": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b3": {
+        "calls": [],
+        "ticks": 5
+      },
+      "b4": {
+        "calls": [],
+        "ticks": 10
+      }
+    },
+    "mul64": {
+      "b0": {
+        "calls": [],
+        "ticks": 11
+      },
+      "b1": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b10": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b11": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b12": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b13": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b14": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b16": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b17": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b18": {
+        "calls": [
+          "multiply_high",
+          "pack64"
+        ],
+        "ticks": 19
+      },
+      "b2": {
+        "calls": [],
+        "ticks": 5
+      },
+      "b3": {
+        "calls": [],
+        "ticks": 9
+      },
+      "b4": {
+        "calls": [],
+        "ticks": 5
+      },
+      "b5": {
+        "calls": [],
+        "ticks": 1
+      },
+      "b6": {
+        "calls": [],
+        "ticks": 12
+      },
+      "b7": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b8": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b9": {
+        "calls": [],
+        "ticks": 3
+      }
+    },
+    "multiply_high": {
+      "b0": {
+        "calls": [],
+        "ticks": 22
+      }
+    },
+    "pack64": {
+      "b0": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b1": {
+        "calls": [],
+        "ticks": 1
+      },
+      "b11": {
+        "calls": [],
+        "ticks": 18
+      },
+      "b12": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b14": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b15": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b16": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b17": {
+        "calls": [],
+        "ticks": 9
+      },
+      "b18": {
+        "calls": [],
+        "ticks": 2
+      },
+      "b3": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b4": {
+        "calls": [
+          "shrjam"
+        ],
+        "ticks": 4
+      },
+      "b6": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b7": {
+        "calls": [],
+        "ticks": 4
+      },
+      "b8": {
+        "calls": [],
+        "ticks": 3
+      },
+      "b9": {
+        "calls": [
+          "shrjam"
+        ],
+        "ticks": 4
+      }
+    },
+    "shrjam": {
+      "b0": {
+        "calls": [
+          "mish_log32_shrjam_r46_v1"
+        ],
+        "ticks": 2
+      }
+    }
+  },
+  "native": 0,
+  "official_parse": 0,
+  "schema": "gaussian-pairwise.static-source-step-bound.r1",
+  "scientific_forward": 0,
+  "source_bytes": 62619,
+  "source_sha256": "23044f6892a52839f698a848b07a6e490e63433667003d37b284b381a537c1f5"
+}
