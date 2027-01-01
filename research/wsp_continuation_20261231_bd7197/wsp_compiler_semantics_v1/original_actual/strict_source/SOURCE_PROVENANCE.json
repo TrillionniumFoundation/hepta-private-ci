@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.wsp-compiler.strict-source-provenance.v1",
+  "repository": "ahmedehabb/wsp-compiler",
+  "commit": "90f9f4aa60c087e9e13657a148a26fc40fb9c918",
+  "original_sha256": {
+    "wsp_compiler/mlp_backend.py": "8fd860d2085b82d4ec8c7bb3eb37e4df4b4ba3688f756a43b6ac98fd1d514236",
+    "wsp_compiler/python_mlp.py": "bc45615ec97de746ca23a42eed74a2f1cd02561c7c0d3a9b5e7d245532e0106d",
+    "wsp_compiler/_validation.py": "4bb15cca538a9a80fb605d3b91b56b6057e0f53cb1546d172c58e4bc93f4b657",
+    "LICENSE": "b5a333dac8e301f8e34ea9577e079774c2e7d21a9ee116996ebf04a7dfc05659"
+  },
+  "changes": [
+    {
+      "source": "wsp_compiler/mlp_backend.py",
+      "original_line": 222,
+      "old": "self.coeffs = {int(k): float(v) for k, v in coeffs.items() if abs(v) > 1e-12}",
+      "new": "self.coeffs = {int(k): float(v) for k, v in coeffs.items() if v != 0}"
+    },
+    {
+      "source": "wsp_compiler/mlp_backend.py",
+      "original_line": 294,
+      "old": "key = (tuple(sorted((k, round(v, 9)) for k, v in expr.coeffs.items())), round(expr.bias, 9))",
+      "new": "key = (tuple(sorted((k, float(v).hex()) for k, v in expr.coeffs.items())), float(expr.bias).hex())"
+    },
+    {
+      "source": "wsp_compiler/mlp_backend.py",
+      "original_line": 296,
+      "old": "ck = (tuple(sorted((k, round(v, 9)) for k, v in c.items())), round(b, 9))",
+      "new": "ck = (tuple(sorted((k, float(v).hex()) for k, v in c.items())), float(b).hex())"
+    },
+    {
+      "source": "wsp_compiler/python_mlp.py",
+      "original_line": 140,
+      "old": "if isinstance(acc, (int, float)) and abs(float(acc)) < 1e-12:",
+      "new": "if isinstance(acc, (int, float)) and float(acc) == 0:"
+    },
+    {
+      "source": "wsp_compiler/python_mlp.py",
+      "original_line": 142,
+      "old": "elif isinstance(b, (int, float)) and abs(float(b)) < 1e-12:",
+      "new": "elif isinstance(b, (int, float)) and float(b) == 0:"
+    }
+  ],
+  "copied_validation_original_bytes": true,
+  "originals_modified": false,
+  "target_imports": 0,
+  "model_compilations": 0,
+  "model_forwards": 0,
+  "splices_executed": 0,
+  "scope": "MLPAffine/MLPCompiler and supported Python frontend; independent guard uses explicit caller-supplied original splice_fn."
+}

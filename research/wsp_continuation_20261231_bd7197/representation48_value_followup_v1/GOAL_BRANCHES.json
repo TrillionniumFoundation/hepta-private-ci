@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.representation48.source-only-value-attribution-plan.v1",
+  "scope": "Pre-result source/algebra only",
+  "scientific_execution_performed": 0,
+  "scientific_execution_admitted": false,
+  "production_adoption": false,
+  "orders": 0,
+  "new_labels_decoded": 0,
+  "new_candidates": 0,
+  "observed_data_status": "64 flows already exposed; not new blind validation",
+  "branches": [
+    {
+      "id": "SCORE_ONLY",
+      "condition": "scores change; actions unchanged",
+      "status": "FIXED_HEAD_SCORE_OR_MARGIN_ONLY",
+      "limitation": "no raw-score probability or NDU claim",
+      "condition_observed": false
+    },
+    {
+      "id": "MARGINAL_HEAD_MISMATCH",
+      "condition": "canonical marginal improves; fixed head does not",
+      "status": "CHECK_B_AND_NONNEGATIVE_GAIN",
+      "limitation": "does not prove encoder must change",
+      "condition_observed": false
+    },
+    {
+      "id": "ASSOCIATION_HURTS",
+      "condition": "independent lift improves",
+      "status": "CHECK_ASSOCIATION_WEIGHT_MISMATCH",
+      "limitation": "no universal joint/history rejection",
+      "condition_observed": false
+    },
+    {
+      "id": "INDEPENDENT_GAIN_CHANGE",
+      "condition": "same m but different independent-lift decisions",
+      "status": "GAIN_VS_B_THRESHOLD",
+      "limitation": "no additional current-Z information",
+      "condition_observed": false
+    },
+    {
+      "id": "ASSOCIATION_HELPS",
+      "condition": "joint beats matching independent lift",
+      "status": "FIXED_HEAD_ASSOCIATION_EFFECT",
+      "limitation": "not financial or Bayes sufficiency improvement",
+      "condition_observed": false
+    },
+    {
+      "id": "NO_PROBE_ADVANTAGE",
+      "condition": "both canonical and fixed head lack desired improvement",
+      "status": "NO_AUTOMATIC_FIT",
+      "limitation": "check law/init/information/time first",
+      "condition_observed": false
+    },
+    {
+      "id": "FIXED_HEAD_EXCLUSION",
+      "condition": "ideal fixed-head interval excludes target sign",
+      "status": "FIXED_HEAD_IDEAL_EXCLUSION",
+      "limitation": "not whole-weight ACTUAL_DOMAIN",
+      "condition_observed": false
+    },
+    {
+      "id": "MISSING_CONSUMER_EDGE",
+      "condition": "probe improves but actual consumer lacks edge",
+      "status": "MISSING_PREREQUISITE",
+      "limitation": "typed integration before value claim",
+      "condition_observed": false
+    }
+  ],
+  "parameter_families": [
+    {
+      "id": "POSTERIOR_SCALAR",
+      "domain": "alpha>=0; ideal a'=alpha*a; stored F32 decoded and rechecked",
+      "old24": "current nonnegative primary frozen",
+      "anchor": "original complete zero-posterior parent; no rebase",
+      "constraints": "all original 354 signs/margins and exact two-row RMS L1<=4",
+      "physical_mutable_words_max": 48,
+      "ideal_degrees_of_freedom": 1,
+      "candidate_generated": false
+    },
+    {
+      "id": "POSTERIOR_12_NONNEGATIVE",
+      "domain": "a' in R_+^12; paired/centered F32",
+      "old24": "current nonnegative primary frozen",
+      "anchor": "same original complete parent",
+      "constraints": "same original protections and full budget",
+      "physical_mutable_words_max": 48,
+      "ideal_degrees_of_freedom": 12,
+      "candidate_generated": false,
+      "requires_separate_protocol": true
+    }
+  ],
+  "target_routing": {
+    "current_binary_Z": {
+      "bayes_information": "marginal q(Z) sufficient for 0-1/proper-score",
+      "raw_score_is_probability": false
+    },
+    "price": {
+      "argmax_exclusion_rejects_brier": false,
+      "old_profile_is_new_adapter_qualification": false
+    },
+    "act": {
+      "existing_target": "frozen parent PRICE correctness",
+      "mapping": {
+        "ACT": 0,
+        "ESCALATE": 1
+      },
+      "is_order_permission": false,
+      "new_candidate_correctness_requires_new_target": true
+    },
+    "financial_ndu": {
+      "negative_brier_is_financial_return": false,
+      "requires_complete_gain_cost": true,
+      "requires_actual_action_coupling": true,
+      "value_only_unused_head_cannot_change_fixed_law_return": true,
+      "fixed_law_conditions": [
+        "complete initial joint law including accumulated gain/cost/history",
+        "information and randomization kernels",
+        "policy",
+        "transition law",
+        "complete reward/cost map"
+      ]
+    }
+  },
+  "prerequisites": [
+    "new representation features for original TRAIN/protection information set and timepoint",
+    "old joint features not usable as Gaussian features",
+    "new unexposed mature cohort for final quality",
+    "consumer/source-profile/evaluated-adapter identities",
+    "actual stored F32 guard and exact rollback"
+  ],
+  "status": "DESIGN_ONLY",
+  "field_identity_source": "FROZEN_FIELD_IDENTITIES.json"
+}
+

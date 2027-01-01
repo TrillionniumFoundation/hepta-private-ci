@@ -1,0 +1,570 @@
+{
+  "archive": {
+    "all_crc_and_33_manifest_hashes": true,
+    "bytes": 102401,
+    "members": 34,
+    "sha256": "f144ba779d409ab75293460336d49d143457159890365e3d202080068cbf0a88",
+    "uncompressed_bytes": 790924
+  },
+  "audit_cost": {
+    "elapsed_before_review_fsync_s": 0.12697029499395285,
+    "metadata_and_saved_tensor_checks": {
+      "complete_state_snapshots_checked": 52,
+      "tensor_descriptors_checked": 461,
+      "tensor_payload_bytes_checked": 253536
+    },
+    "new_H_calls": 0,
+    "new_RNG_calls": 0,
+    "new_gradients": 0,
+    "new_model_imports": 0,
+    "new_numeric_library_imports": 0,
+    "new_target_or_oracle_calls": 0
+  },
+  "complete_restores": [
+    {
+      "all_state_tensors_equal": true,
+      "dtype": "float32",
+      "full_snapshot_sha256": "e135ad2d3ea1c587bc32bac7eb3a5f8037e404d636508bf64e46694df36d63db",
+      "output_raw_equal": true
+    },
+    {
+      "all_state_tensors_equal": true,
+      "dtype": "float64",
+      "full_snapshot_sha256": "bfe912a3dc2355dda37efd03843dd20307502e0ce45c46653f0972bf6deb314c",
+      "output_raw_equal": true
+    }
+  ],
+  "count_scope": "Declared source entry/return counters cross-checked against complete records; deepcopy/splice and zero-gradient counts additionally rely on inspected pinned source control flow. Not all internal arithmetic or entropy.",
+  "evidence_files": [
+    {
+      "bytes": 4418,
+      "path": "ARTIFACT_MANIFEST.json",
+      "sha256": "a4281e9ec855a71c7204e3798e3c31b9fbdb8888106d16acd748b601f25f66c3"
+    },
+    {
+      "bytes": 1872,
+      "path": "ENVIRONMENT_REQUIREMENTS.json",
+      "sha256": "d728edd91ad2f9ad252501a2ac078296442abfdc8cc1f7916da5514c9e6bf69c"
+    },
+    {
+      "bytes": 320,
+      "path": "INTENT.json",
+      "sha256": "be5615329bd2ab40400058042e9e7ee1b6335afb48cb69ed7ea65218827e2830"
+    },
+    {
+      "bytes": 740,
+      "path": "OBSERVED_COUNTS_PREFIX.json",
+      "sha256": "ebd1f0518b2c112e37cb899100abe305f020ac2c72ee295852f3fc400ece7139"
+    },
+    {
+      "bytes": 4105,
+      "path": "PROTOCOL_ZH.md",
+      "sha256": "bfc6cae14de5e1a56b522c019fe2e96fdcf31aafeba7535792fa919f95ea02da"
+    },
+    {
+      "bytes": 580606,
+      "path": "RECORDS.jsonl",
+      "sha256": "ef46071b71972c3f50b58860b6608e860848bc1732ca437dac48b08bd9048d0c"
+    },
+    {
+      "bytes": 11805,
+      "path": "RESULT.json",
+      "sha256": "5a2cb96ea9ab33f08606ea2ef6585c3c17a1bac5a4966a880b5226bad80e7b43"
+    },
+    {
+      "bytes": 1056,
+      "path": "ROOT_ADMISSION.json",
+      "sha256": "5aa084aa3352690d401b5777ef7643e416211caf91982c329f8fb4373a14ef8b"
+    },
+    {
+      "bytes": 4609,
+      "path": "RUNTIME_AFTER.json",
+      "sha256": "b71c81c459b004f6e545124559342460c0177b411cf0fcaac6300f62fa0ff8d7"
+    },
+    {
+      "bytes": 4921,
+      "path": "RUNTIME_BEFORE.json",
+      "sha256": "64d49341445db18fe0bc4b27851c2bcebec32bf57e8c20e047749a1c9cae3f0b"
+    },
+    {
+      "bytes": 4383,
+      "path": "SOURCE_FREEZE.json",
+      "sha256": "5b4e61015c631fda42e2783ebda9650655a3b1edae82498356abab52f4837a80"
+    },
+    {
+      "bytes": 2177,
+      "path": "SOURCE_REVIEW.json",
+      "sha256": "7f57a92dd23e49f2362cba4e74ebadc893303a768e871faf934366a03720067d"
+    },
+    {
+      "bytes": 8649,
+      "path": "STRICT_CONTRACT_ZH.md",
+      "sha256": "4c6b224e0644ca5077c9f149d7aafcfe9a83fc29cb11ea9f33e1b4d834f8ca48"
+    },
+    {
+      "bytes": 1082,
+      "path": "original_source/LICENSE",
+      "sha256": "b5a333dac8e301f8e34ea9577e079774c2e7d21a9ee116996ebf04a7dfc05659"
+    },
+    {
+      "bytes": 758,
+      "path": "original_source/pyproject.toml",
+      "sha256": "64a77bc6646c95d56b9a450a073526f9309c09ad3e78a19f3b7ced64e286cf13"
+    },
+    {
+      "bytes": 1077,
+      "path": "original_source/wsp_compiler/_validation.py",
+      "sha256": "4bb15cca538a9a80fb605d3b91b56b6057e0f53cb1546d172c58e4bc93f4b657"
+    },
+    {
+      "bytes": 21493,
+      "path": "original_source/wsp_compiler/mlp_backend.py",
+      "sha256": "8fd860d2085b82d4ec8c7bb3eb37e4df4b4ba3688f756a43b6ac98fd1d514236"
+    },
+    {
+      "bytes": 25427,
+      "path": "original_source/wsp_compiler/python_mlp.py",
+      "sha256": "bc45615ec97de746ca23a42eed74a2f1cd02561c7c0d3a9b5e7d245532e0106d"
+    },
+    {
+      "bytes": 12423,
+      "path": "source/cloud_entry.py",
+      "sha256": "bbb267c07b395eff8a1a6822ef7be3327e7501b1f12359164ca88876c7cf00e3"
+    },
+    {
+      "bytes": 4613,
+      "path": "source/render_submission.py",
+      "sha256": "3f87047dbad899df77916357fe0015afdd05f5943176475abf8b7b4a75f7ccc3"
+    },
+    {
+      "bytes": 17649,
+      "path": "source/study_cases.py",
+      "sha256": "eb4c9924d7021d749e38c98f8e0f126edda676941f1846f78385024c86613b13"
+    },
+    {
+      "bytes": 3974,
+      "path": "strict_source/FINITE_DRIVER_DRAFT_REVIEW.json",
+      "sha256": "999850a9bc095cf3d0d9085046a7886e82121e8e881b15d580e58aacec7c69ac"
+    },
+    {
+      "bytes": 1082,
+      "path": "strict_source/LICENSE",
+      "sha256": "b5a333dac8e301f8e34ea9577e079774c2e7d21a9ee116996ebf04a7dfc05659"
+    },
+    {
+      "bytes": 2061,
+      "path": "strict_source/PATCH.diff",
+      "sha256": "adbf35c1b57604feba9487c43c55c8e7c301bfc2efd11a0ea5173c58e497b764"
+    },
+    {
+      "bytes": 2683,
+      "path": "strict_source/SOURCE_FREEZE.json",
+      "sha256": "9c9677f3652d98fc05ef60f421111601349a103b4f6a4f682570c3d9cb3e6ce4"
+    },
+    {
+      "bytes": 2224,
+      "path": "strict_source/SOURCE_PROVENANCE.json",
+      "sha256": "843b761c5a7ada70c1924e29f2c205628620006e236625c38de049c387c6f1a1"
+    },
+    {
+      "bytes": 1460,
+      "path": "strict_source/STATIC_SELF_REVIEW.json",
+      "sha256": "e2cbeaeed5ccea125520c532a3e0f197eb0cd1e66ca9273bd508c96696336c68"
+    },
+    {
+      "bytes": 344,
+      "path": "strict_source/__init__.py",
+      "sha256": "d1143992ff60da33d4e6847c8604ab59915f42daac567f41fc7accf05ad43d49"
+    },
+    {
+      "bytes": 1077,
+      "path": "strict_source/_validation.py",
+      "sha256": "4bb15cca538a9a80fb605d3b91b56b6057e0f53cb1546d172c58e4bc93f4b657"
+    },
+    {
+      "bytes": 1910,
+      "path": "strict_source/history_v1/SOURCE_FREEZE.json",
+      "sha256": "9c13a71cf7dbc74565c98f5cf5d9588e4b4cb1d4415410bcce732b622d294978"
+    },
+    {
+      "bytes": 8127,
+      "path": "strict_source/history_v1/STRICT_CONTRACT_ZH.md",
+      "sha256": "abee1e85a22de54efa993dd68d1f5c7e0da98cf57af175e9d524477f596c9b10"
+    },
+    {
+      "bytes": 21497,
+      "path": "strict_source/mlp_backend.py",
+      "sha256": "a0ad93a7605fc1c09e1ac5de24cc54319844fd05339665dc53189f0940310fec"
+    },
+    {
+      "bytes": 25411,
+      "path": "strict_source/python_mlp.py",
+      "sha256": "81d0055394c0427bc23eefa6372b0d3750702297d8b3451a8bc892628263a997"
+    },
+    {
+      "bytes": 4891,
+      "path": "strict_source/strict_contract.py",
+      "sha256": "4700178716ec2b6e47384579b21720d5a4a2972bc81ee0dd55c7fc4f3e23d53f"
+    }
+  ],
+  "gate_edits": [
+    {
+      "after_hex": "000080c2",
+      "before_hex": "000048c2",
+      "dtype": "float32",
+      "index": 0,
+      "tensor": "0.bias"
+    },
+    {
+      "after_hex": "000080c2",
+      "before_hex": "000048c2",
+      "dtype": "float32",
+      "index": 1,
+      "tensor": "0.bias"
+    },
+    {
+      "after_hex": "00008042",
+      "before_hex": "00004842",
+      "dtype": "float32",
+      "index": 0,
+      "tensor": "0.weight"
+    },
+    {
+      "after_hex": "00008042",
+      "before_hex": "00004842",
+      "dtype": "float32",
+      "index": 2,
+      "tensor": "0.weight"
+    },
+    {
+      "after_hex": "00000000000050c0",
+      "before_hex": "00000000000049c0",
+      "dtype": "float64",
+      "index": 0,
+      "tensor": "0.bias"
+    },
+    {
+      "after_hex": "00000000000050c0",
+      "before_hex": "00000000000049c0",
+      "dtype": "float64",
+      "index": 1,
+      "tensor": "0.bias"
+    },
+    {
+      "after_hex": "0000000000005040",
+      "before_hex": "0000000000004940",
+      "dtype": "float64",
+      "index": 0,
+      "tensor": "0.weight"
+    },
+    {
+      "after_hex": "0000000000005040",
+      "before_hex": "0000000000004940",
+      "dtype": "float64",
+      "index": 2,
+      "tensor": "0.weight"
+    }
+  ],
+  "limitations": [
+    "No oracle, compiler, forward, optimizer or model was rerun by this audit.",
+    "Saved input/output and state bytes were decoded only with struct; all mismatch totals compare already saved references.",
+    "Two full stored restored snapshots equal original snapshots. This is not a new live HIA transaction or production rollback test.",
+    "Input immutability for splice uses executed source assertions and saved input values; it is not an independent live-object observation.",
+    "24 constructor RNG state changes and 48 observations are proven; random draw counts and all runtime entropy are not counted.",
+    "The left-side tiny-max branch has source reasoning, not an additional retained execution case.",
+    "No full author benchmark, GPT agent workflow, actual Pocket checkpoint quality, trading gain or universal float equivalence."
+  ],
+  "original_execution_id": "wsp-compiler-semantics-bd719729-v1",
+  "outer_saved_observations": [
+    {
+      "bytes": 3167,
+      "path": "ACTUAL_EXECUTION.public.json",
+      "sha256": "abc44cc9e00dc162e59fcc499bef8470ce17cfaf0c3056b0e96364a9b6eda850"
+    },
+    {
+      "bytes": 11442,
+      "path": "COLLECTED_PROVIDER.private.json",
+      "sha256": "d7d2dee7d72f23cab55fdc58a78dfa848dfeb5e1e23769ed1333aa71955beeab"
+    },
+    {
+      "bytes": 8724,
+      "path": "EXECUTED_PROVIDER.private.json",
+      "sha256": "82b6929aa931315248dc7a2cf4909994f83800926715e6cb9a13013e35e31626"
+    },
+    {
+      "bytes": 2545,
+      "path": "PLANNED_PROVIDER.private.json",
+      "sha256": "fd051f7d0a52a7dfa9f7efa4d79e8309ce675f10c49deecb799a0403cd41b95b"
+    },
+    {
+      "bytes": 1196,
+      "path": "WSP_COMPILER_SUMMARY.json",
+      "sha256": "a61ea9d545aba16af1754b9b2893eb0ad6b050ede096721844859470197cc27b"
+    },
+    {
+      "bytes": 0,
+      "path": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 161,
+      "path": "stdout.log",
+      "sha256": "9a2d113872771db08b6099e424c56b8d422095d6f607d72cc40954c1b2a7b414"
+    }
+  ],
+  "provider": {
+    "H_terminal_source": "Root retained public authoritative observation, byte-bound; not newly queried by this reviewer",
+    "all_four_artifact_digests_match": true,
+    "compute_succeeded": true,
+    "new_H_queries": 0,
+    "normal_state": "COLLECTED",
+    "owned_runtime_and_kernel_released": true,
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "provider": "colab",
+    "scientific_submit_attempts": 1
+  },
+  "qualifications": {
+    "cse_original_counterexamples_retained": true,
+    "gate_M50_failure_at_60_is_outside_declared_domain": true,
+    "gate_M64_edit_has_no_fit": true,
+    "guard_is_real_arithmetic_sufficient_condition_not_full_F32_error_bound": true,
+    "near_threshold_boolean_counterexamples_retained": true,
+    "small_coefficient_and_right_tiny_max_examples_fixed": true,
+    "strict_F32_real_cancellation_remains": true,
+    "unsafe_original_splice_counterexamples_retained": true
+  },
+  "records": {
+    "all_assessments_match_saved_raw_outputs": true,
+    "bytes": 580606,
+    "fixed_record_order_verified": true,
+    "kinds": {
+      "ASSESSMENT": 26,
+      "COMPILE": 24,
+      "NUMPY_FORWARD": 12,
+      "TORCH_FORWARD": 28
+    },
+    "rows": 90,
+    "sha256": "ef46071b71972c3f50b58860b6608e860848bc1732ca437dac48b08bd9048d0c"
+  },
+  "review_pass": true,
+  "reviewer_source": {
+    "bytes": 25523,
+    "path": "source/check_saved_once.py",
+    "sha256": "26f94e0e1bd664f803582a868b46a321033b81a8a247dde4e07a4eeb6c20aa6d"
+  },
+  "runtime": {
+    "before_after_files": 18,
+    "complete_loader_or_FENV_closure_claimed": false,
+    "hash_read_bytes": 1033294026,
+    "hash_read_events": 36,
+    "host_runtime_files_reopened_in_this_audit": 0,
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "saved_selected_keys_equal": true,
+    "versions": {
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu"
+    }
+  },
+  "saved_mismatch_table": [
+    {
+      "id": "cse/original/float32",
+      "mismatches": 5,
+      "rows": 8,
+      "stored_reference": "target_sequence_reference"
+    },
+    {
+      "id": "cse/original/float32",
+      "mismatches": 6,
+      "rows": 8,
+      "stored_reference": "real_dyadic_reference"
+    },
+    {
+      "id": "cse/strict/float32",
+      "mismatches": 0,
+      "rows": 8,
+      "stored_reference": "target_sequence_reference"
+    },
+    {
+      "id": "cse/strict/float32",
+      "mismatches": 1,
+      "rows": 8,
+      "stored_reference": "real_dyadic_reference"
+    },
+    {
+      "id": "tiny/original/float32",
+      "mismatches": 6,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "tiny/strict/float32",
+      "mismatches": 0,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "branch/gt/float32",
+      "mismatches": 3,
+      "rows": 7,
+      "stored_reference": "python_reference"
+    },
+    {
+      "id": "branch/ge/float32",
+      "mismatches": 3,
+      "rows": 7,
+      "stored_reference": "python_reference"
+    },
+    {
+      "id": "tiny_floor/original/float32",
+      "mismatches": 5,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "tiny_floor/strict/float32",
+      "mismatches": 0,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "cse/original/float64",
+      "mismatches": 6,
+      "rows": 8,
+      "stored_reference": "target_sequence_reference"
+    },
+    {
+      "id": "cse/original/float64",
+      "mismatches": 6,
+      "rows": 8,
+      "stored_reference": "real_dyadic_reference"
+    },
+    {
+      "id": "cse/strict/float64",
+      "mismatches": 0,
+      "rows": 8,
+      "stored_reference": "target_sequence_reference"
+    },
+    {
+      "id": "cse/strict/float64",
+      "mismatches": 0,
+      "rows": 8,
+      "stored_reference": "real_dyadic_reference"
+    },
+    {
+      "id": "tiny/original/float64",
+      "mismatches": 6,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "tiny/strict/float64",
+      "mismatches": 0,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "branch/gt/float64",
+      "mismatches": 3,
+      "rows": 7,
+      "stored_reference": "python_reference"
+    },
+    {
+      "id": "branch/ge/float64",
+      "mismatches": 3,
+      "rows": 7,
+      "stored_reference": "python_reference"
+    },
+    {
+      "id": "tiny_floor/original/float64",
+      "mismatches": 5,
+      "rows": 7,
+      "stored_reference": "reference"
+    },
+    {
+      "id": "tiny_floor/strict/float64",
+      "mismatches": 0,
+      "rows": 7,
+      "stored_reference": "reference"
+    }
+  ],
+  "schema": "hepta.wsp-compiler.saved-only-independent-review.v1",
+  "scientific_execution_admitted": false,
+  "scientific_execution_performed": 0,
+  "scope": "Saved finite public synthetic component only",
+  "source": {
+    "author_commit": "90f9f4aa60c087e9e13657a148a26fc40fb9c918",
+    "external_author_repository_fetched_in_this_audit": false,
+    "frozen_bytes": 175889,
+    "frozen_files": 24,
+    "original_validation_bytes_unchanged": true,
+    "originals_match_retained_pinned_hashes": true,
+    "source_freeze_sha256": "5b4e61015c631fda42e2783ebda9650655a3b1edae82498356abab52f4837a80",
+    "strict_current_bound_files": 13,
+    "strict_diff_is_exact_five_lines": true
+  },
+  "splice_checks": [
+    {
+      "guard": "REJECTED: NONZERO_SELECTED_TO_OUTPUT_EDGE",
+      "id": "unsafe_min_norm",
+      "rows": 7,
+      "saved_output_additivity": false,
+      "source_checks_and_saved_final_inputs_only": true
+    },
+    {
+      "guard": "REJECTED: NONZERO_SELECTED_TO_RETAINED_EDGE_AT_LAYER_1",
+      "id": "unsafe_cross_connection",
+      "rows": 7,
+      "saved_output_additivity": false,
+      "source_checks_and_saved_final_inputs_only": true
+    },
+    {
+      "guard": "ACCEPTED_ISOLATED_LANES",
+      "id": "isolated_two_layer",
+      "rows": 7,
+      "saved_output_additivity": true,
+      "source_checks_and_saved_final_inputs_only": true
+    },
+    {
+      "guard": "ACCEPTED_ISOLATED_LANES",
+      "id": "isolated_padded_depth",
+      "rows": 7,
+      "saved_output_additivity": true,
+      "source_checks_and_saved_final_inputs_only": true
+    }
+  ],
+  "successful_execution_counts": {
+    "checkpoint_model_calls": 0,
+    "compile_attempts": 24,
+    "compile_returns": 24,
+    "compiles_with_changed_torch_rng_state": 24,
+    "full_model_restores": 2,
+    "gradient_calls": 0,
+    "guard_attempts": 4,
+    "guard_rejections": 2,
+    "guard_returns": 2,
+    "model_deepcopies": 2,
+    "numpy_forward_attempts": 12,
+    "numpy_forward_returns": 12,
+    "numpy_input_rows": 84,
+    "optimizer_steps": 0,
+    "production_adoptions": 0,
+    "rng_state_observations": 48,
+    "splice_attempts": 4,
+    "splice_returns": 4,
+    "torch_forward_attempts": 28,
+    "torch_forward_returns": 28,
+    "torch_input_rows": 256,
+    "training_batches": 0,
+    "typed_parameter_word_changes": 8
+  },
+  "timing": {
+    "component_cpu_prefix_s": 5.894954,
+    "component_wall_before_runtime_finalization_prefix_s": 8.546729288999927,
+    "cpu_before_summary_fsync_s": 5.926343,
+    "peak_rss_bytes": 250912768,
+    "time_prefixes_overlap_not_additive": true,
+    "wall_after_final_fsync_s": 8.598004683999989,
+    "wall_before_summary_fsync_s": 8.594004610999946,
+    "whole_provider_transfer_and_setup_cost_not_fully_measured": true
+  }
+}

@@ -1,8 +1,8 @@
 # Hepta Weight-Space Programming 连续研究
 
-更新：2027-01-01 12:10:31 America/New_York（17:10:31 UTC）。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
+更新：2027-01-01 13:16:16 America/New_York（18:16:16 UTC）。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
 
-**已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验；85 项目标字离线资格与 Q32 3,444 条记录的实际运行、独审和完整保全。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
+**已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验；85 项目标字离线资格与 Q32 3,444 条记录的实际运行、独审和完整保全；实际 48 维五设计消融与独审；正常 Colab WSP 编译器有限复现、最小修补与独审。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
 
 ## 当前入口
 
@@ -18,7 +18,9 @@
 | 最新 v3 主文与版本差异 | [vision_repair_v3_primary_review](vision_repair_v3_primary_review) |
 | 目标字语义、回滚与统计负对照 | [vision_repair_component_v1](vision_repair_component_v1) |
 | PRED 原字独审与实际外部终态 | [pred_saved_audit_v2](pred_saved_audit_v2/README_ZH.md) |
-| 实际 48 维五设计诊断（未执行） | [representation48_plan_v1](representation48_plan_v1/README_ZH.md) |
+| 实际 48 维五设计诊断：完整结果与源计划 | [当前结果](CURRENT_RESULTS_20270101_ZH.md)；[原计划](representation48_plan_v1/README_ZH.md) |
+| WSP 编译器：正常 Colab 实际复现与修补 | [wsp_compiler_semantics_v1](wsp_compiler_semantics_v1/independent_review/README_ZH.md) |
+| 固定读出价值归因与受保护参数家族 | [representation48_value_followup_v1](representation48_value_followup_v1/VALUE_ATTRIBUTION_PLAN_ZH.md) |
 | 新种子五方法实际结果 | [pred_fresh_seed_v4/actual_root](pred_fresh_seed_v4/actual_root) |
 | 目标字 v3：85 项实际离线结果 | [target_word_contract_v3](target_word_contract_v3/independent_actual_review/README_ZH.md) |
 | Q32 整数域证明与 3,444 条实际记录 | [q32_negative_brier_v1](q32_negative_brier_v1/independent_actual_review/README_ZH.md) |

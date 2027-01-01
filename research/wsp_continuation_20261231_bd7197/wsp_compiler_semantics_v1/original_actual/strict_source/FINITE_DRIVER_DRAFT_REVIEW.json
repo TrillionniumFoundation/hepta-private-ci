@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.wsp-compiler.finite-draft-source-review.v1",
+  "review_pass": true,
+  "scientific_execution_admitted": false,
+  "scope": "Independent static review of Root-authored study and cloud driver; reviewer is author of the separately identified strict patch and guard. No target execution.",
+  "bindings": [
+    {
+      "path": "source/study_cases.py",
+      "bytes": 17649,
+      "sha256": "eb4c9924d7021d749e38c98f8e0f126edda676941f1846f78385024c86613b13"
+    },
+    {
+      "path": "source/cloud_entry.py",
+      "bytes": 12423,
+      "sha256": "bbb267c07b395eff8a1a6822ef7be3327e7501b1f12359164ca88876c7cf00e3"
+    }
+  ],
+  "strict_code_original_tree": "24672f45a5b5f6e49a77b0bcc9d81e796fad51a0",
+  "strict_guard_sha256": "4700178716ec2b6e47384579b21720d5a4a2972bc81ee0dd55c7fc4f3e23d53f",
+  "finite_counts": {
+    "compile_attempts_and_returns": 24,
+    "rng_state_observations": 48,
+    "planned_changed_constructor_rng_states": 24,
+    "compiled_sequential_models": 24,
+    "deepcopies": 2,
+    "torch_forward_batches": 28,
+    "torch_input_rows": 256,
+    "numpy_splices": 4,
+    "numpy_forward_batches": 12,
+    "numpy_input_rows": 84,
+    "records": 90,
+    "guard_attempts": 4,
+    "guard_accepts": 2,
+    "guard_rejects": 2,
+    "f32_edited_parameter_words": 4,
+    "f64_edited_parameter_words": 4,
+    "whole_model_restores": 2
+  },
+  "verified_findings": [
+    "20/24/228/78 original draft plus four tiny-floor compilations, four 7-row forwards, four assessments gives 24/28/256/90.",
+    "Flat strict_source loader now matches delivered relative imports.",
+    "Gate assessment now states inside-domain match; +/-60 leakage is explicitly caller-domain violation.",
+    "CSE exact-real dyadic reference is distinguished from prescribed F32 addition cancellation at x=1.",
+    "All fixed dyadic finite panels have exact source-level expected values; no numeric execution was used in this review.",
+    "Unsafe min_norm selects the same tail lane rejected by the guard; unsafe cross-edge and two isolated positive controls match the guard proof.",
+    "Eight edits across two typed copies and whole-state snapshots/restores include original-instance preservation.",
+    "Original nn.Linear constructors consume RNG before zeroing parameters; state observations and changed-state counter are declared, no zero-RNG assertion.",
+    "No training, optimizer, checkpoint, production or HIA SDK path is present in the frozen finite study.",
+    "Cloud admission binds source review and complete frozen sources, before/after source and selected runtime identities; normal provider terminal remains required.",
+    "120-second entry wall, CPU60/61, AS8GiB, RSS2GiB success cap, file8MiB/work64MiB/128-file caps, one CPU affinity and no network/child/SDK audit hooks are explicit.",
+    "Archive and summary fsync precede final due check; late failure must use actual process/provider exit, not earlier completed result alone."
+  ],
+  "limits": [
+    "This is a draft review of the exact two hashes, not authorization of an unbound future rendered source, environment or provider request.",
+    "Runtime identity is selected files plus distribution metadata/executable, not complete dynamic loader closure or a proof that every dynamic dependency is hashed.",
+    "Python signal and due checks implement cooperative wall enforcement; original provider external terminal remains decisive, not a claim of measured live cgroup quota.",
+    "Only right nonzero-constant max route is directly in the final finite panel; symmetric left change has algebra/source proof only.",
+    "Root immutable full source freeze, actual normal environment identity, rendered request, final review binding and explicit science admission are still required."
+  ],
+  "review_operations": {
+    "stdlib_ast_parses": 2,
+    "target_module_imports": 0,
+    "model_compilations": 0,
+    "model_forwards": 0,
+    "numpy_target_calls": 0,
+    "splices": 0,
+    "scientific_rng": 0
+  }
+}

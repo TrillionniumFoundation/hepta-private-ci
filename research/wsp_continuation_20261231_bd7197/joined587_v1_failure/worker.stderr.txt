@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v1/source/owner587_worker.py", line 103, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v1/source/owner587_worker.py", line 30, in main
+    result=run(b)
+           ^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v1/source/controller587.py", line 148, in run
+    from leased_backend import LeasedBackend
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-binding-bd719729-20261231-v2/source_bundle/upstream_runtime/leased_backend.py", line 8, in <module>
+    from owner_metadata_v2 import OwnerRejected, wire
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-binding-bd719729-20261231-v2/source_bundle/upstream_runtime/owner_metadata_v2.py", line 18, in <module>
+    from word_patch import MAX_EDITS, MAX_WORDS, TARGET, finite, pack
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v1/source/owner587_guards.py", line 32, in audit
+    return super().audit(event,args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v1/upstream_fullnorm/source/bound_open_guard.py", line 406, in audit
+    self.reject("UNBOUND_TASK_FILE_ACCESS")
+  File "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v1/upstream_fullnorm/source/bound_open_guard.py", line 325, in reject
+    raise PermissionError(code)
+PermissionError: UNBOUND_TASK_FILE_ACCESS
