@@ -63,6 +63,12 @@ lineage mismatch, excess regression or an unverified rollback causes terminal ab
 The receipt binds the complete plan and a rolling chain over every observation;
 reaching the minimum successful-step threshold remains `Running` until an explicit
 `finish()` transition.
+`regression_count` is the cumulative number of regressed steps through the reported
+sequence. It may include delayed findings from earlier steps, but must never
+decrease. A decreasing report returns `Sequence` without consuming the sequence
+or changing the receipt history; the observer must supply a consistent report.
+`successful_steps` counts observations admitted within all plan limits, including
+the declared regression allowance; it does not mean regression-free steps.
 `observe_authenticated_structural_canary_v1` is the product-facing observation boundary. A current trusted `Observer` must sign the plan digest and every observation field (health/evidence, regression count, safety violation, lineage mismatch and rollback verification) before the state machine is called. Direct caller assertions are therefore not accepted by the composed canary path. An Accepted source receipt is still not activation authority and is not evidence of a
 real host canary run.
 

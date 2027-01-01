@@ -42,6 +42,8 @@ pub struct StructuralCanaryObservationV1 {
     pub sequence: u32,
     pub health_digest: Digest32,
     pub evidence_digest: Digest32,
+    /// Cumulative regressed steps through `sequence`, including delayed findings.
+    /// A later observation cannot erase a previously recorded regression.
     pub regression_count: u32,
     pub safety_violation: bool,
     pub lineage_mismatch: bool,
@@ -81,6 +83,7 @@ pub struct StructuralCanaryControllerV1 {
     plan_digest: Digest32,
     state: StructuralCanaryStateV1,
     observed_steps: u32,
+    observed_regressions: u32,
     successful_steps: u32,
     last_observation_digest: Digest32,
     observation_chain_digest: Digest32,
@@ -179,6 +182,7 @@ impl StructuralCanaryControllerV1 {
             plan_digest,
             state: StructuralCanaryStateV1::Prepared,
             observed_steps: 0,
+            observed_regressions: 0,
             successful_steps: 0,
             last_observation_digest: Digest32::ZERO,
             observation_chain_digest: Digest32::ZERO,
@@ -211,6 +215,7 @@ impl StructuralCanaryControllerV1 {
         if observation.sequence != expected
             || observation.sequence > self.plan.maximum_steps
             || observation.regression_count > observation.sequence
+            || observation.regression_count < self.observed_regressions
         {
             return Err(StructuralCanaryErrorV1::Sequence);
         }
@@ -237,6 +242,7 @@ impl StructuralCanaryControllerV1 {
         chain.extend_from_slice(self.last_observation_digest.as_array());
         self.observation_chain_digest = Digest32::of_bytes(&chain);
         self.observed_steps = observation.sequence;
+        self.observed_regressions = observation.regression_count;
 
         if observation.safety_violation
             || observation.lineage_mismatch
@@ -296,6 +302,10 @@ impl StructuralCanaryControllerV1 {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "topology_canary_regression_tests.rs"]
+mod regression_tests;
 
 fn digest_plan(plan: &StructuralCanaryPlanV1) -> Digest32 {
     let mut bytes = b"hepta.plasticity.structural-canary-plan.v2\0".to_vec();
