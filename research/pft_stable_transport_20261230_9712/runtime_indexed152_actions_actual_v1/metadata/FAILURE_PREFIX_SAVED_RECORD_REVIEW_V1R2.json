@@ -1,0 +1,550 @@
+{
+  "array_decode": 0,
+  "artifacts": {
+    "bytes": 932557,
+    "count": 4,
+    "nested_members": 22,
+    "outer_members": 30
+  },
+  "checks": 190,
+  "commit": "76ab1c46c9f78384dea45fc57408f3daef85afcf",
+  "cost": {
+    "interfaces": {
+      "owner_prefix": {
+        "child_wait4_records_are_separate": true,
+        "peak_rss_kib": 22884,
+        "setup_python_action_not_included": true,
+        "system_seconds": 0.040646,
+        "user_seconds": 0.103103,
+        "wall_seconds": 0.47942025199999705
+      },
+      "phase_wait4_cpu_sum_seconds": "0.231018",
+      "phases": [
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "interfaces",
+          "peak_rss_max_kib": 20712,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 2160,
+              "involuntary_switches": 10,
+              "major_faults": 5,
+              "minor_faults": 5614,
+              "origin": "normal_poll",
+              "output_blocks": 608,
+              "peak_rss_kib": 20712,
+              "pid": 2389,
+              "status": 0,
+              "system_seconds": 0.059211,
+              "user_seconds": 0.171807,
+              "voluntary_switches": 62
+            }
+          ],
+          "wall_seconds_through_cleanup": 0.40838454699999716,
+          "whole_wait4_cpu_seconds": "0.231018"
+        }
+      ],
+      "scope": "Phase wait4 includes descendants. Inner owner/worker costs are not added again. Owner prefix excludes final serialization. Setup/checkout/upload whole CPU is unknown."
+    },
+    "model": {
+      "owner_prefix": {
+        "child_wait4_records_are_separate": true,
+        "peak_rss_kib": 26324,
+        "setup_python_action_not_included": true,
+        "system_seconds": 2.322101,
+        "user_seconds": 1.784764,
+        "wall_seconds": 29.966082982000003
+      },
+      "phase_wait4_cpu_sum_seconds": "21.8564280000000000",
+      "phases": [
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "A",
+          "peak_rss_max_kib": 31624,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 5800,
+              "involuntary_switches": 205,
+              "major_faults": 8,
+              "minor_faults": 5567,
+              "origin": "normal_poll",
+              "output_blocks": 598384,
+              "peak_rss_kib": 31624,
+              "pid": 2420,
+              "status": 0,
+              "system_seconds": 0.352506,
+              "user_seconds": 0.681848,
+              "voluntary_switches": 1980
+            }
+          ],
+          "wall_seconds_through_cleanup": 2.421459298000002,
+          "whole_wait4_cpu_seconds": "1.034354"
+        },
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "B",
+          "peak_rss_max_kib": 46576,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 488,
+              "involuntary_switches": 145,
+              "major_faults": 1,
+              "minor_faults": 12770,
+              "origin": "normal_poll",
+              "output_blocks": 241200,
+              "peak_rss_kib": 46576,
+              "pid": 2423,
+              "status": 0,
+              "system_seconds": 0.619514,
+              "user_seconds": 4.884125,
+              "voluntary_switches": 10439
+            }
+          ],
+          "wall_seconds_through_cleanup": 7.257685571000003,
+          "whole_wait4_cpu_seconds": "5.503639"
+        },
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "venv",
+          "peak_rss_max_kib": 16612,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 392,
+              "involuntary_switches": 9,
+              "major_faults": 0,
+              "minor_faults": 2261,
+              "origin": "normal_poll",
+              "output_blocks": 184,
+              "peak_rss_kib": 16612,
+              "pid": 2490,
+              "status": 0,
+              "system_seconds": 0.009578,
+              "user_seconds": 0.043635,
+              "voluntary_switches": 16
+            }
+          ],
+          "wall_seconds_through_cleanup": 0.16025103399999807,
+          "whole_wait4_cpu_seconds": "0.053213"
+        },
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "install",
+          "peak_rss_max_kib": 75628,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 5616,
+              "involuntary_switches": 572,
+              "major_faults": 10,
+              "minor_faults": 89845,
+              "origin": "normal_poll",
+              "output_blocks": 1891240,
+              "peak_rss_kib": 75628,
+              "pid": 2491,
+              "status": 0,
+              "system_seconds": 1.483762,
+              "user_seconds": 6.411488,
+              "voluntary_switches": 486
+            }
+          ],
+          "wall_seconds_through_cleanup": 9.421466408,
+          "whole_wait4_cpu_seconds": "7.895250"
+        },
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "pip_check",
+          "peak_rss_max_kib": 37024,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 32,
+              "involuntary_switches": 111,
+              "major_faults": 0,
+              "minor_faults": 11990,
+              "origin": "normal_poll",
+              "output_blocks": 8,
+              "peak_rss_kib": 37024,
+              "pid": 2511,
+              "status": 0,
+              "system_seconds": 0.052021,
+              "user_seconds": 0.880358,
+              "voluntary_switches": 3
+            }
+          ],
+          "wall_seconds_through_cleanup": 1.3866354869999995,
+          "whole_wait4_cpu_seconds": "0.932379"
+        },
+        {
+          "completed": true,
+          "exit_code": 0,
+          "name": "installed",
+          "peak_rss_max_kib": 32816,
+          "raw_wait4": [
+            {
+              "exit_code": 0,
+              "input_blocks": 0,
+              "involuntary_switches": 252,
+              "major_faults": 0,
+              "minor_faults": 7300,
+              "origin": "normal_poll",
+              "output_blocks": 64,
+              "peak_rss_kib": 32816,
+              "pid": 2512,
+              "status": 0,
+              "system_seconds": 0.7067859999999999,
+              "user_seconds": 1.7434720000000001,
+              "voluntary_switches": 5
+            }
+          ],
+          "wall_seconds_through_cleanup": 3.3004952189999983,
+          "whole_wait4_cpu_seconds": "2.4502580000000000"
+        },
+        {
+          "completed": false,
+          "exit_code": 1,
+          "name": "model",
+          "peak_rss_max_kib": 355380,
+          "raw_wait4": [
+            {
+              "exit_code": 1,
+              "input_blocks": 6672,
+              "involuntary_switches": 461,
+              "major_faults": 4,
+              "minor_faults": 61662,
+              "origin": "normal_poll",
+              "output_blocks": 632,
+              "peak_rss_kib": 355380,
+              "pid": 2514,
+              "status": 256,
+              "system_seconds": 0.276505,
+              "user_seconds": 3.71083,
+              "voluntary_switches": 279
+            }
+          ],
+          "wall_seconds_through_cleanup": 5.694360406999998,
+          "whole_wait4_cpu_seconds": "3.987335"
+        }
+      ],
+      "scope": "Phase wait4 includes descendants. Inner owner/worker costs are not added again. Owner prefix excludes final serialization. Setup/checkout/upload whole CPU is unknown."
+    }
+  },
+  "custody_read_identities": {
+    "/home/agent/hepta-research-9712401570d1/runtime_indexed152_actions_v1/source/INDEXED_SOURCE_BINDING_V1.json": {
+      "bytes": 5477,
+      "sha256": "9e9c4f14ba50ce1f839423229829600a2cd4e19ded148f473223579cc6bdd0a5"
+    },
+    "/home/agent/hepta-research-9712401570d1/runtime_indexed152_actions_v1/source/SOURCE_FREEZE_ACTIONS_V1.json": {
+      "bytes": 2181,
+      "sha256": "5662431ea25f27a2fc473354497380321896e4bf84ec976996a8e6784254cd46"
+    },
+    "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1/SOURCE_FREEZE_V1.json": {
+      "bytes": 87614,
+      "sha256": "8606bf291ada234e50bc2bed045bc00f9bf845882286f631db0ba39f93f1867a"
+    },
+    "/home/agent/hepta-research-9712401570d1/runtime_pythia_indexed12_provider_v1/prepared/workers/weight/weight_runtime/HEPTA_SOURCE_CLOSURE_V1.json": {
+      "bytes": 76439,
+      "sha256": "50c838f40619204279a84537caf6a73395bb6547007681d0bb4b1e7deedda7f7"
+    },
+    "artifacts/18411038924.zip": {
+      "bytes": 567790,
+      "sha256": "f4bd48308add5d213c7408e4ecbfad6598cfce56ddbb463b4069d7d09aafea1e"
+    },
+    "artifacts/18411342733.zip": {
+      "bytes": 13969,
+      "sha256": "3364b508cda98b6db99e755c4d462477b109facef3cc778020ec00c5a643f198"
+    },
+    "artifacts/18411785528.zip": {
+      "bytes": 36783,
+      "sha256": "03c28ccba82c5da4db1737b4eb5e186aca9d626b5da6e9cf8d494b3398e9eaa3"
+    },
+    "artifacts/18411870631.zip": {
+      "bytes": 314015,
+      "sha256": "11e52ccfea71522efb4e28da091d7a3beec961ff74bdb154b7574709c7ec8e9c"
+    },
+    "extracted/18411038924/ARCHIVE_MANIFEST.json": {
+      "bytes": 2095,
+      "sha256": "338b9def6ad52a5a187cf39526e2041bb5399a88e18873d41ad26496cc8e9a94"
+    },
+    "extracted/18411038924/INDEXED_RESULTS_ARCHIVE.zip": {
+      "bytes": 185649,
+      "sha256": "5c6284f167b319c5ff6ea2a99c49fc379de026e183234438d1b4f547dd0e969a"
+    },
+    "extracted/18411038924/INTENT.json": {
+      "bytes": 1083,
+      "sha256": "fe1b333de32af8bbebddb5c213f89affc52aac6c0f7d6a1bfbcbf571f51f26c9"
+    },
+    "extracted/18411038924/MODEL_ADMISSION.json": {
+      "bytes": 2913,
+      "sha256": "86d14e5f77c30f3812456129cd5c71ad1278f6d3b8f77bcaff2e290cc6440b88"
+    },
+    "extracted/18411038924/RUN_RECEIPT.json": {
+      "bytes": 33258,
+      "sha256": "02b97d211bf74b963958299a7be87e62c966a04e8d08c305478c4c5ffab9a57a"
+    },
+    "extracted/18411038924/logs/A.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/A.stdout": {
+      "bytes": 23257,
+      "sha256": "42de24106b26a0f82794f06e2361df3da16ffd98396b84560321f8bb4aacea83"
+    },
+    "extracted/18411038924/logs/B.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/B.stdout": {
+      "bytes": 177091,
+      "sha256": "8a4b9e2eb94afbc58096b3e1b4b78b835ae6bf437c97bc4f92f2686d1938bde3"
+    },
+    "extracted/18411038924/logs/install.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/install.stdout": {
+      "bytes": 15732,
+      "sha256": "9569997f076eacaa04623291e946cf65e0e53f38d5fa46184f7754bc1db56ff7"
+    },
+    "extracted/18411038924/logs/installed.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/installed.stdout": {
+      "bytes": 13728,
+      "sha256": "49c06484a7d4502d91743b9cb1666ed47afbe3aab3d2301e2d253a39d3204cb4"
+    },
+    "extracted/18411038924/logs/model.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/model.stdout": {
+      "bytes": 110514,
+      "sha256": "218ffd651c7983932704d5586f35013475bc5da2a5573928b1d433cde1c91f16"
+    },
+    "extracted/18411038924/logs/pip_check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/pip_check.stdout": {
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "extracted/18411038924/logs/venv.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411038924/logs/venv.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411342733/DELIVERY_SEAL.json": {
+      "bytes": 1848,
+      "sha256": "ea2f9833169ce2666ac73db02a53d9fca3ae6b3c207a1d19e2f02d3f1cce542e"
+    },
+    "extracted/18411342733/artifacts/RUN_RECEIPT.json": {
+      "bytes": 11827,
+      "sha256": "bc5c9287dc2287ce2e9221aa9f16c609ef54b8cc6dde13913bc2c833d34ee3d7"
+    },
+    "extracted/18411785528/DELIVERY_SEAL.json": {
+      "bytes": 3231,
+      "sha256": "5a84f763f481b671254c142676bfc4684fdee1803f82d7eebc36efc5e909a48b"
+    },
+    "extracted/18411785528/artifacts/RUN_RECEIPT.json": {
+      "bytes": 33258,
+      "sha256": "02b97d211bf74b963958299a7be87e62c966a04e8d08c305478c4c5ffab9a57a"
+    },
+    "extracted/18411870631/ARCHIVE_MANIFEST.json": {
+      "bytes": 1117,
+      "sha256": "b5217b2ac8f3833fdea93217389aa6ce9e21ea9b7c0303467960a3b418217147"
+    },
+    "extracted/18411870631/INDEXED_RESULTS_ARCHIVE.zip": {
+      "bytes": 188610,
+      "sha256": "a47843a04ad7258bc5b3100f3a26a61acb6899c6ac6793f1795667b223046d06"
+    },
+    "extracted/18411870631/INTENT.json": {
+      "bytes": 1085,
+      "sha256": "710deaa55ee22f5818c4cc522c23e29fade0550e349d6375d05e41e7beea1d5c"
+    },
+    "extracted/18411870631/INTERFACES_ADMISSION.json": {
+      "bytes": 1658,
+      "sha256": "64e125733757ba37fce40bae895eb0e385568a1fbc00e89946d158e9c841e36f"
+    },
+    "extracted/18411870631/RUN_RECEIPT.json": {
+      "bytes": 11827,
+      "sha256": "bc5c9287dc2287ce2e9221aa9f16c609ef54b8cc6dde13913bc2c833d34ee3d7"
+    },
+    "extracted/18411870631/logs/interfaces.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "extracted/18411870631/logs/interfaces.stdout": {
+      "bytes": 108764,
+      "sha256": "bf6f78af73b6afa2aca241eca167228ef9511479508d4876077a1282f9588019"
+    },
+    "metadata/EXTRACTION_MANIFEST_V1.json": {
+      "bytes": 14043,
+      "sha256": "11a83d376d11539323866584b5eb27c7aac133cc1dbfef5476c5c73f560da0a1"
+    },
+    "metadata/INTERFACES_SAVED_RECORD_REVIEW_V1.json": {
+      "bytes": 4820,
+      "sha256": "8f4479d6c8a2922ba5d9cba444c434578c493a94013fdb6ac6827bf294a1e418"
+    },
+    "science_original/18411038924/ARCHIVE_MANIFEST.json": {
+      "bytes": 2095,
+      "sha256": "338b9def6ad52a5a187cf39526e2041bb5399a88e18873d41ad26496cc8e9a94"
+    },
+    "science_original/18411038924/model/CHILD_ADMISSION.json": {
+      "bytes": 2913,
+      "sha256": "86d14e5f77c30f3812456129cd5c71ad1278f6d3b8f77bcaff2e290cc6440b88"
+    },
+    "science_original/18411038924/model/COMBINATION_RESULT.json": {
+      "bytes": 899,
+      "sha256": "702d964172833db54a3d53a0d41d6b1acd97fec5a00a8284b26500c0d302cdf0"
+    },
+    "science_original/18411038924/model/INTENT.json": {
+      "bytes": 55244,
+      "sha256": "480415c53e61700c98d2d442185ae647d6f08570548e1bc5d75f1a5b0a9cb56f"
+    },
+    "science_original/18411038924/model/OUTPUT_MANIFEST.json": {
+      "bytes": 1712,
+      "sha256": "adc9f2191485f115de71dda58e98d480e3576c4e911057648a037e2977193f62"
+    },
+    "science_original/18411038924/model/OWNER_RESULT.json": {
+      "bytes": 110514,
+      "sha256": "218ffd651c7983932704d5586f35013475bc5da2a5573928b1d433cde1c91f16"
+    },
+    "science_original/18411038924/model/REQUESTS.jsonl": {
+      "bytes": 2206,
+      "sha256": "57efeb3ad5fdb9668928d3c91d0775951dea5e96c29fda04359e4e3d71cb9326"
+    },
+    "science_original/18411038924/model/RESPONSES.jsonl": {
+      "bytes": 154,
+      "sha256": "e2e8c1ee0444bcd6e3cd4d44444e10c92402df0da12f15177e24eca7640eb0af"
+    },
+    "science_original/18411038924/model/artifacts/8c4347844b6607eb63c517254a7b3242713782bac20b9312b3c15852ad6e0265.json": {
+      "bytes": 4247,
+      "sha256": "8c4347844b6607eb63c517254a7b3242713782bac20b9312b3c15852ad6e0265"
+    },
+    "science_original/18411038924/model/artifacts/fe4a4084969a6c062a3e53444bf6ae28f4b31e9e1cddc79103dbc16bafcedfcb.ref.json": {
+      "bytes": 408,
+      "sha256": "8588cfb4cd89c4f37c059da672df1f024b56be06929bee0453e15fa56da72830"
+    },
+    "science_original/18411038924/model/artifacts/requests/d4efbdc7204b9984c6c1ccd37df1ee04b38d15d4e9fcb10f7544406a1039532a.done.json": {
+      "bytes": 359,
+      "sha256": "8a4d2bc3c3b45c56ae937f51a8a807fafb6a51f6ff7548ba9eb2016009f24c2b"
+    },
+    "science_original/18411038924/model/artifacts/requests/d4efbdc7204b9984c6c1ccd37df1ee04b38d15d4e9fcb10f7544406a1039532a.pending.json": {
+      "bytes": 2332,
+      "sha256": "ccc3039ecf8af7036d14e6eaaf075680b324d306d512c1f63bf65c988e56a9a0"
+    },
+    "science_original/18411038924/model/worker.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "science_original/18411038924/model/worker.stdout": {
+      "bytes": 288,
+      "sha256": "198f2ee56a93bb594e3a008404174221f2804ae7d415d26bcc7a67d088169028"
+    },
+    "science_original/18411870631/ARCHIVE_MANIFEST.json": {
+      "bytes": 1117,
+      "sha256": "b5217b2ac8f3833fdea93217389aa6ce9e21ea9b7c0303467960a3b418217147"
+    },
+    "science_original/18411870631/interfaces/CHILD_ADMISSION.json": {
+      "bytes": 1658,
+      "sha256": "64e125733757ba37fce40bae895eb0e385568a1fbc00e89946d158e9c841e36f"
+    },
+    "science_original/18411870631/interfaces/INTENT.json": {
+      "bytes": 54358,
+      "sha256": "1848756ab06506e34862a670e2c51ebd54e9fe8cf505d6bb775dc5dd723f39ef"
+    },
+    "science_original/18411870631/interfaces/INTERFACE_RESULT.json": {
+      "bytes": 10463,
+      "sha256": "1e75321eb35698372d9593faa51ee735734e841f670b545d692fb267e775d76e"
+    },
+    "science_original/18411870631/interfaces/OUTPUT_MANIFEST.json": {
+      "bytes": 731,
+      "sha256": "0cc0af69cccd7f705c1998b2772fc2692e375434f111c70a075fb4448aa0ddfe"
+    },
+    "science_original/18411870631/interfaces/OWNER_RESULT.json": {
+      "bytes": 108764,
+      "sha256": "bf6f78af73b6afa2aca241eca167228ef9511479508d4876077a1282f9588019"
+    },
+    "science_original/18411870631/interfaces/worker.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "science_original/18411870631/interfaces/worker.stdout": {
+      "bytes": 10463,
+      "sha256": "1e75321eb35698372d9593faa51ee735734e841f670b545d692fb267e775d76e"
+    }
+  },
+  "failures": [],
+  "inner_nested_cost_not_added": {
+    "interfaces": {
+      "owner_wall_before_final_serialization": 0.30480617000000265,
+      "peak_rss_kib": 20712,
+      "whole_wait4_cpu_seconds": 0.077995,
+      "worker_wall_before_cleanup": 0.20399777600000135
+    },
+    "model": {
+      "owner_wall_before_final_serialization": 5.5564247940000016,
+      "peak_rss_kib": 355380,
+      "whole_wait4_cpu_seconds": 3.715747,
+      "worker_wall_before_cleanup": 5.323806474999998
+    }
+  },
+  "interfaces": {
+    "API_entries": 9,
+    "ELF_calls": 0,
+    "groups": 8,
+    "model_calls": 0,
+    "refusals": 5,
+    "returns": 4
+  },
+  "interfaces_saved_review": {
+    "bytes": 4820,
+    "sha256": "8f4479d6c8a2922ba5d9cba444c434578c493a94013fdb6ac6827bf294a1e418"
+  },
+  "job_id": 164609044033,
+  "model_failure": {
+    "HIA_or_ELF_calls": 0,
+    "Session_open_requests": 1,
+    "checkpoint_decode_attempted": 0,
+    "code": "INDEX_CLOSURE_ROSTER",
+    "geometry_pack_attempted": 0,
+    "model_forwards": 0,
+    "model_init_attempted": 0,
+    "non_Python_resources_rejected_by_original_all_py_predicate": [
+      "hia_binary64_gemm2x128_reference.hepta",
+      "hia_binary64_r50_reference.hepta"
+    ],
+    "old_run_rerun": false,
+    "terminal_unknown": false
+  },
+  "review_cost_cutoff": {
+    "peak_rss_kib": 13332,
+    "process_cpu_seconds": 0.141749347,
+    "wall_seconds": 0.048371657998359296
+  },
+  "run_id": 53157088861,
+  "schema": "pft.indexed152-failed-run-saved-record-review.v1",
+  "scientific_reexecution": 0,
+  "status": "verified_failed_prefix_and_interface_success",
+  "supply": {
+    "body_GETs": 44,
+    "body_bytes": 306218450,
+    "http_opens": 48,
+    "redirect_hops": 4,
+    "six_phases_passed": true
+  }
+}
