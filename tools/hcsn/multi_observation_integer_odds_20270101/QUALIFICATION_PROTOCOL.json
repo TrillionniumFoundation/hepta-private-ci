@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.integer-odds-qualification-protocol.v1",
+  "status_at_freeze": "not executed",
+  "date": "2027-01-01",
+  "timezone": "America/New_York",
+  "candidate_sha256": "ebe5b2d5c9a2326a1ce05cd688f89334099a8c0adf53fa246d421981fefe46e0",
+  "reference_sha256": "21b50cf9b7d13bb28f01adaa452775f6d115d074fda213b079719b12b9180e1e",
+  "cases_sha256": "aa107652a3fe1991c54e28f6115fe8659894c6b0a13f485405074d6c70f44f92",
+  "reference_protocol_sha256": "7f4f781b51ae8839b95d60903fdbcb003eb712affdbb44a557447be2ee089949",
+  "execution": "One frozen HeptaRuntime Colab CPU scientific invocation; preserve failure prefix and do not retry automatically.",
+  "order": "Each candidate compiles before its independent oracle executes. Complete all 18 frozen cases, then disable candidate solve for all load/edit/query gates, then input/resource refusals and three new-process restorations.",
+  "fixed_panel": {"cases": 18, "policy_assignments": 21677, "nonempty_reference_systems": 21673, "exact_residual_equations": 186672},
+  "numeric_acceptance": "Exact equality of every stored belief, Q, V, action, child and saved-state mapping; no floating tolerance.",
+  "grid": "original input integer grid, without gcd normalization",
+  "cache_edits": {"admit": ["accepted_cost_edit", "new_abstain"], "refuse_old_cache_but_require_fresh_compile": ["new_policy_required", "expanded_envelope"]},
+  "cache_mutations": [
+    {"field": "H", "change": "first H row becomes [329/400,71/400], preserving its mass", "error": "cache residual"},
+    {"field": "M", "change": "M[0][1]=1/2", "error": "cache residual"},
+    {"field": "Z", "change": "reverse boundary order only", "error": "cache source mapping"},
+    {"field": "P", "change": "P[0][0]=1/100", "error": "cache source mapping"},
+    {"field": "Q", "change": "initial row weights[2]=1/2", "error": "complete saved head"}
+  ],
+  "input_mutations": [
+    {"name": "zero cost", "field": "costs", "value": "0/1", "error": "positive costs"},
+    {"name": "negative cost", "field": "costs", "value": "-1/10", "error": "positive costs"},
+    {"name": "nonreduced ratio", "field": "costs", "value": "4/50", "error": "canonical ratio range"},
+    {"name": "float cost", "field": "costs", "value": 0.08, "error": "canonical ratio spelling"},
+    {"name": "bool step", "field": "steps", "value": true, "error": "step range"},
+    {"name": "step extent", "field": "steps", "value": 17, "error": "step range"},
+    {"name": "unsupported task field", "field": "extra", "error": "task keys"}
+  ],
+  "limit_mutations": [
+    {"name": "state budget", "limits": {"states": 4}, "error": "state budget"},
+    {"name": "iteration budget", "limits": {"iterations": 1}, "error": "policy iteration budget"},
+    {"name": "arithmetic budget", "limits": {"arithmetic": 1}, "error": "arithmetic budget"},
+    {"name": "bit budget", "limits": {"bits": 4}, "error": "rational bit budget"},
+    {"name": "raise fixed cap", "limits": {"states": 65}, "error": "limit range"}
+  ],
+  "additional_refusals": ["changed prior/law", "cross-head state", "wrong selected channel", "invalid observation sign", "bool channel", "bool row", "head byte limit", "saved row limit"],
+  "cold_cases": ["baseline", "new_policy_required", "expanded_envelope"],
+  "cold_process_contract": "Each fresh Python process reloads canonical head bytes and a persisted noninitial row reached by a real selected-channel observe call. Solver entry is disabled. Compare all query rows and restored state against the already computed independent oracle; do not rerun oracle. Record attempted, started and terminal counts separately; save PID immediately after Popen succeeds. Record source hash before/after, actual return and stderr. At a 60-second timeout, kill and collect the same child, retain stdout/stderr and timeout terminal before reporting failure.",
+  "retention": "All actual canonical heads, independent per-case result summaries and stream hashes, actual forward outputs, progress intents and completions, accepted edited heads, cold packets/results/stdout/stderr, final result including failed phase and complete checks. Independent full policy matrices are reconstructible from frozen source and inputs and not redundantly saved.",
+  "scope": "Bounded exact reference in the declared static binary hidden-state integer-odds family; no arbitrary likelihoods, natural-task gains, HIA/CoreVM/native-owner or global application adoption claim.",
+  "timing": "Report actual scientific wall and parent CPU time; parent CPU excludes cold child processes. Arithmetic counters are not OS hard resource limits.",
+  "no_background_schedule": true
+}
