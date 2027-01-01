@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.portfolio-n32.hand-spec.SOURCE_ONLY.v1",
+  "status": "PROPOSED_FINITE_QUALIFICATION_NOT_EXECUTED",
+  "model": {
+    "p_B0": "1/2",
+    "p_B1": "1/2",
+    "safe_net_value": "-11/20",
+    "risk_net_value": "-B",
+    "control_domain": [
+      "0",
+      "1"
+    ],
+    "beta": "1/2",
+    "delta": "1/8",
+    "payoff_box": [
+      "-1",
+      "0"
+    ],
+    "common_law_fixed": true,
+    "common_H_required_for_inverse_comparison": true,
+    "extra_unrepresented_fees_admitted": false
+  },
+  "grid": {
+    "N": 32,
+    "indices": "all integers j=0..32, each exactly once",
+    "point_count": 33,
+    "precision_bits": 32,
+    "S": "4294967296",
+    "radicand": "(1024+2*j*j)*2^54",
+    "root_rule": "k=isqrt(radicand), including j=0",
+    "root_witness": "k*k<=radicand<(k+1)*(k+1)",
+    "sqrt_lower": "k/S",
+    "sqrt_upper": "(k+1)/S",
+    "mean": "-11/20+j/640",
+    "F_lower": "mean-(sqrt_upper-1)/16",
+    "F_upper": "mean-(sqrt_lower-1)/16",
+    "width": "1/68719476736",
+    "select": "max F_lower; lowest j only if exact tie"
+  },
+  "expected": {
+    "unique_selected_index": 16,
+    "weight": "1/2",
+    "continuous_maximizer": "2/sqrt(17)",
+    "continuous_value": "-(39+sqrt(17))/80",
+    "selected_true_value": "-37/80-sqrt(6)/32",
+    "exact_gap": "(5*sqrt(6)-2*sqrt(17)-4)/160",
+    "curvature_constant": "1/8",
+    "continuous_to_grid_gap_bound": "1/65536",
+    "reported_epsilon_opt": "1048577/68719476736",
+    "special_H_2u_epsilon": "1048577/137438953472",
+    "left_neighbor_margin_strict_lower": "1/620640",
+    "right_neighbor_margin_strict_lower": "1/31360"
+  },
+  "independent_reference": {
+    "moment_method": "each j: construct y0=-11*(32-j)/640 and y1=-(352+9*j)/640, calculate direct mean and centered second moment",
+    "mean_expected": "-11/20+j/640",
+    "variance_expected": "j*j/4096",
+    "full_matrix_representation": {
+      "X_atoms": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "probabilities": [
+        "1/2",
+        "1/2"
+      ],
+      "m": [
+        "1",
+        "1/2"
+      ],
+      "A_upper": [
+        "1",
+        "1/2",
+        "1/2"
+      ],
+      "v": "(-11*(1-w)/20,-w)",
+      "fee": "0"
+    },
+    "one_optional_optimum_root": "sqrt17: r=isqrt(17*2^64); retain r^2<=17*2^64<(r+1)^2 and derive outward F_star",
+    "grid_reference": "derivative brackets show only j15/j16 can maximize; exact positive-square inequalities establish j16",
+    "old_candidate_replays": 0
+  },
+  "work_scope": {
+    "planned_candidate_root_calls": 33,
+    "planned_optional_reference_root_calls": 1,
+    "maximum_root_comparison_integer_bits": "at most76 using unreduced j/N witness; at most69 for the reduced radicands including sqrt17",
+    "H_solver_calls": 0,
+    "model_calls": 0,
+    "provider_calls": 0,
+    "actual_counts": "not yet defined by an executed implementation; final counts and budgets must be frozen from source"
+  },
+  "retention": {
+    "before_each_point": "attach j and exact inputs to caller-owned journal",
+    "after_root": "retain radicand and returned k before witness assertion",
+    "after_interval": "retain L/U before comparison",
+    "selection": "retain complete33 points, selected index, maxU, selectedL and each gap-bound component",
+    "failure": "retain completed points/current stage and first error; no retry or deletion for PASS"
+  },
+  "defensive_obligations": [
+    "reject missing/duplicate/out-of-range grid indices and bool coercions",
+    "reject float parameters in an exact rational interface",
+    "reject negative variance inconsistency rather than clamp",
+    "reject incorrectly oriented sqrt/F endpoints",
+    "retain overlapping intervals as uncertainty rather than claim exact winner",
+    "do not reuse curvature for another target or a law depending on allocation",
+    "common source/fee/clock and H domain must be bound",
+    "H lower slope bounds optimization error above; H upper slope is needed for positive gain below",
+    "all actual physical/statistical/ledger/activation claims remain false"
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "AST_calls": 0,
+    "model_calls": 0,
+    "H_calls": 0,
+    "provider_calls": 0,
+    "ordinary_refs_modified": false
+  }
+}
