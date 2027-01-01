@@ -11,7 +11,8 @@ use pretty_assertions::assert_eq;
 use std::path::PathBuf;
 use tempfile::tempdir;
 
-const FIXED_PREFIX: &str = "2025-02-11T15-35-19-jqmb";
+const FIXED_PREFIX: &str =
+    "2025-02-11T15-35-19-jqmb-0194f5a6-89ab-7cde-8123-456789abcdef";
 
 fn stage1_output_with_slug(thread_id: ThreadId, rollout_slug: Option<&str>) -> Stage1Output {
     Stage1Output {
@@ -144,4 +145,90 @@ async fn sync_rollout_summaries_and_raw_memories_file_keeps_latest_memories_only
     assert!(raw_memories.contains(&format!(
         "rollout_summary_file: {canonical_rollout_summary_file}"
     )));
+}
+
+#[test]
+fn rollout_summary_file_stem_distinguishes_threads_with_the_same_readable_label() {
+    let first_id = fixed_thread_id();
+    let second_id =
+        ThreadId::try_from("0194f5a6-89ab-7cdf-8123-456789abcdef").expect("valid thread id");
+    assert_ne!(first_id, second_id);
+
+    for rollout_slug in [None, Some("same_slug")] {
+        let first = stage1_output_with_slug(first_id, rollout_slug);
+        let second = stage1_output_with_slug(second_id, rollout_slug);
+        assert_ne!(
+            rollout_summary_file_stem(&first),
+            rollout_summary_file_stem(&second),
+            "the optional slug must not be needed to distinguish thread identities"
+        );
+    }
+}
+
+#[tokio::test]
+async fn sync_rollout_summaries_preserves_threads_with_the_same_readable_label() {
+    let dir = tempdir().expect("tempdir");
+    let root = dir.path().join("memory");
+    ensure_layout(&root).await.expect("ensure layout");
+    let legacy_path = rollout_summaries_dir(&root).join("2025-02-11T15-35-19-jqmb.md");
+    tokio::fs::write(&legacy_path, "legacy summary")
+        .await
+        .expect("write old derived artifact");
+
+    let first_id = fixed_thread_id();
+    let second_id =
+        ThreadId::try_from("0194f5a6-89ab-7cdf-8123-456789abcdef").expect("valid thread id");
+    let mut first = stage1_output_with_slug(first_id, /*rollout_slug*/ None);
+    first.raw_memory = "first raw memory".to_string();
+    first.rollout_summary = "first summary".to_string();
+    let mut second = stage1_output_with_slug(second_id, /*rollout_slug*/ None);
+    second.raw_memory = "second raw memory".to_string();
+    second.rollout_summary = "second summary".to_string();
+    let memories = vec![first, second];
+
+    sync_rollout_summaries_from_memories(&root, &memories, memories.len())
+        .await
+        .expect("sync both summaries");
+    rebuild_raw_memories_file_from_memories(&root, &memories, memories.len())
+        .await
+        .expect("rebuild both raw memory references");
+
+    let first_file = format!("{FIXED_PREFIX}.md");
+    let second_file =
+        "2025-02-11T15-35-19-jqmb-0194f5a6-89ab-7cdf-8123-456789abcdef.md".to_string();
+    let mut entries = tokio::fs::read_dir(rollout_summaries_dir(&root))
+        .await
+        .expect("read summary directory");
+    let mut names = Vec::new();
+    while let Some(entry) = entries.next_entry().await.expect("read summary entry") {
+        names.push(entry.file_name().to_string_lossy().into_owned());
+    }
+    names.sort_unstable();
+    assert_eq!(names, vec![first_file.clone(), second_file.clone()]);
+
+    let mut stored = Vec::new();
+    for file_name in [&first_file, &second_file] {
+        let body = tokio::fs::read_to_string(rollout_summaries_dir(&root).join(file_name))
+            .await
+            .expect("read complete summary");
+        stored.push((
+            body.lines().next().expect("thread header").to_string(),
+            body.lines().last().expect("summary text").to_string(),
+        ));
+    }
+    assert_eq!(
+        stored,
+        vec![
+            (format!("thread_id: {first_id}"), "first summary".to_string()),
+            (format!("thread_id: {second_id}"), "second summary".to_string()),
+        ]
+    );
+    let raw = tokio::fs::read_to_string(raw_memories_file(&root))
+        .await
+        .expect("read raw memories");
+    assert!(raw.contains("first raw memory"));
+    assert!(raw.contains("second raw memory"));
+    assert!(raw.contains(&format!("rollout_summary_file: {first_file}")));
+    assert!(raw.contains(&format!("rollout_summary_file: {second_file}")));
+    assert!(!tokio::fs::try_exists(legacy_path).await.expect("legacy path"));
 }

@@ -207,7 +207,9 @@ fn rollout_summary_file_stem_from_parts(
         short_hash_value /= SHORT_HASH_ALPHABET.len() as u32;
     }
     let short_hash: String = short_hash_chars.iter().collect();
-    let file_prefix = format!("{timestamp_fragment}-{short_hash}");
+    // The readable label is not a unique thread identity. Keep the complete ID
+    // before the optional slug so one thread cannot overwrite another summary.
+    let file_prefix = format!("{timestamp_fragment}-{short_hash}-{thread_id}");
 
     let Some(raw_slug) = rollout_slug else {
         return file_prefix;
