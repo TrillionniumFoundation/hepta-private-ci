@@ -1,0 +1,43 @@
+{
+  "actual_audit": {
+    "bytes": 3184,
+    "sha256": "a3eec526683ca40cdaf37f0a57c97564afd623e9d83ea5a56f5f5110589edf04"
+  },
+  "actual_build": {
+    "bytes": 219661,
+    "sha256": "b66c2aa1f758ba786d3d820358bf2a02ab36eb09a814a17b1ae9848758350736"
+  },
+  "conclusion": "No definite new source, reference or producer-field mismatch found.",
+  "findings": [
+    "New keys and integer/boolean types match the fully retrieved actual producer records.",
+    "Actual unsigned APK reference is joined to the exact audit and independently inventoried before preparation; JNI, stem and phone head constraints remain unchanged.",
+    "The fixed 54-entry signing payload requirement is compatible with this exact actual r5 APK; it is not reused as a general successor count rule.",
+    "Prior recovery, runtime and certificate/reference guards remain byte-identical. The code labels historical release evidence separately from required later live-idle installer guards.",
+    "The prep entry reads no private-key bytes and performs no signing, phone or install operation."
+  ],
+  "git_refs_modified": false,
+  "parent": {
+    "bytes": 7925,
+    "sha256": "64ebf28982280b04e2afdf0b272b62b1781946639fcb90bad4d3fb8a2020121c"
+  },
+  "phone_operations": 0,
+  "preparer_executed": false,
+  "reverse_delta_reconstructs_entire_parent_bytes": true,
+  "schema": "hepta.027-r5-signing-preparer-independent-source-review.v1",
+  "scope": "SOURCE_ONLY_AND_EXISTING_ACTUAL_PRODUCER_RECORD_READBACK",
+  "signed": false,
+  "source": {
+    "bytes": 8421,
+    "sha256": "669fd1675b4a21672c372aa34d05dab644ecf6f4f1da11171cc930856fb12b40"
+  },
+  "source_delta": [
+    "Only actual r5 BUILD, r2 audit and unsigned APK pins changed.",
+    "Added explicit exact-successor source count, zero exemptions, two-class delta and unsigned tail checks."
+  ],
+  "tests_rerun": false,
+  "unchanged_helper_names": [
+    "exact_ref",
+    "load",
+    "need"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "additional_capture_not_promoted_to_review": {
+    "capture_original": {
+      "bytes": 5455,
+      "sha256": "d039e23e7cbc19e22b82f68d4d0695d90fcc378c6564ab389350dc3b17669c65"
+    },
+    "classes": [
+      "BackgroundDisplayBroker",
+      "ContactsReadOnlyGroup"
+    ],
+    "full_control_flow_review_claimed": false,
+    "javap_commands_exited_zero": true,
+    "original026_equals_actual_r7": true
+  },
+  "all_direct_caller_control_flow_formally_proved": false,
+  "all_possible_reflective_dispatch_coverage_claimed": false,
+  "all_user_blockers_closed": false,
+  "inventory_caller_class_count": 93,
+  "inventory_is_not_itself_interprocedural_proof": true,
+  "inventory_original": {
+    "bytes": 3960,
+    "sha256": "5d9d21dc628873a5e1a25927ef1b5b7b0194b092e15b489b9e1439ecfe811291"
+  },
+  "inventory_reference_count": 1005,
+  "main_fence_and_history_reader": {
+    "candidate_fence": {
+      "bytes": 164943,
+      "sha256": "efffbdfc1243e420748fcdd1e0b925443e770c61c7f00032b3e507b2a182f863"
+    },
+    "finding": "Fence retains complete raw/internal/hidden identity sets. Reviewed final capture paths require current Activity, window, ownership and retired-row resolution. HistoryContext binds the complete live census; recorded snapshots cannot establish action evidence. These are existing guards, not permissions granted by a parser return.",
+    "source_identity_original": {
+      "bytes": 18402,
+      "sha256": "ed672f176cc626526cf530ce2184af0ec61d85126de1f3977b1f2d564d1214af"
+    }
+  },
+  "personal_notes_legacy_route_compatible": false,
+  "phone_execution": false,
+  "reviewed_groups": [
+    {
+      "finding": "Actual outer methods join complete live task IDs before permits, removal or successful cleanup reads. The no-fragment retained snapshot constructor alone is not the join.",
+      "group": "ProfileOwned detached and retained cleanup",
+      "review_original": {
+        "bytes": 6866,
+        "sha256": "c20f2e7c73eabe336db21f221cb9a79b55bcb7f67afc710cbea47338d4a3b13e"
+      }
+    },
+    {
+      "finding": "Never-effective processing joins both complete Binder and Activity sets. Ordinary dormant reads finish with a complete join; claims bind raw identity, current scope and single use. Discovery and replay are separate.",
+      "group": "Dormant read and never-effective cleanup",
+      "review_original": {
+        "bytes": 6284,
+        "sha256": "9d7bd386564b05f2bf81e1335cbfa96b5a357e3c68d91915ea3e3dd3a3b1c51c"
+      }
+    },
+    {
+      "finding": "The fragment taskLocations successful return is dominated by complete live IDs and retired resolution. The old personal-notes SampleContext still requires display>1 and rejects the new physical-display history shape.",
+      "group": "Personal notes, contacts, foreground and fragment delegation",
+      "review_original": {
+        "bytes": 6974,
+        "sha256": "65bc4d47be38606bfd530a31dbf7c22c5d8e40ea3a353a18d9738c6dfb1ae18b"
+      }
+    },
+    {
+      "finding": "Recorded history is joined to complete attached IDs and cannot establish Baseline or physicalCensus action evidence. Current selected history uses a fresh typed read.",
+      "group": "Selected and recorded history",
+      "review_original": {
+        "bytes": 4651,
+        "sha256": "901c9acb9cc7a68c6217c16011cdc49c8c8571dd0af94cd3a24d7e1bb451642d"
+      }
+    }
+  ],
+  "schema": "hepta.physical-history.public-consumer-coverage.v1",
+  "scope": "STATIC_REVIEW_OF_EXPLICIT_HISTORY_AUTHORITY_PATHS"
+}

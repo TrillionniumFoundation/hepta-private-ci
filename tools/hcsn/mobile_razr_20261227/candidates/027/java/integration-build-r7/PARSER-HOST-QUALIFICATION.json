@@ -1,0 +1,288 @@
+{
+  "candidate_source": {
+    "bytes": 164943,
+    "sha256": "efffbdfc1243e420748fcdd1e0b925443e770c61c7f00032b3e507b2a182f863"
+  },
+  "captured_case_run_final_helper_failure": "ValueError: HOST_COMMAND_FAILED_candidate-final-resolution-guard",
+  "captured_case_run_original": {
+    "bytes": 113015,
+    "sha256": "103d25a055525bc8022fc7806e9e9a8b70080e2288ab0223f355d291e8d74e35"
+  },
+  "captured_case_run_passed_field_preserved": false,
+  "captured_inputs_are_start_adjacent_or_later_snapshots": true,
+  "case_count": 22,
+  "case_observations": [
+    {
+      "case": "b1-before-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "b1-before-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": true,
+      "refusals": [],
+      "variant": "candidate"
+    },
+    {
+      "case": "b1-after-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "b1-after-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": true,
+      "refusals": [],
+      "variant": "candidate"
+    },
+    {
+      "case": "fresh-visible-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": true,
+      "refusals": [],
+      "variant": "candidate"
+    },
+    {
+      "case": "explicit-null-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "explicit-null-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "malformed-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "malformed-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "duplicate-valid-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "duplicate-valid-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "wrong-uid-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_OWNER"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "wrong-uid-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_OWNER"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "wrong-process-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_OWNER"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "wrong-process-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_OWNER"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "fragment-missing-root-baseline",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "baseline"
+    },
+    {
+      "case": "fragment-missing-root-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_PROCESS_MISSING"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "physical-root-null-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_ACTIVITY_MISSING"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "physical-root-duplicate-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_OMITTED_PROFILE_ACTIVITY_MISSING"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "physical-perceptible-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_HISTORY_CANDIDATE_NOT_DETACHED"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "physical-pip-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_HISTORY_CANDIDATE_NOT_DETACHED"
+      ],
+      "variant": "candidate"
+    },
+    {
+      "case": "physical-cross-user-uid-candidate",
+      "cleanup_or_input_authority": false,
+      "parser_returned": false,
+      "refusals": [
+        "PHYSICAL_RECENTS_MEMBERSHIP_INVALID",
+        "PROFILE_RECENT_UID_USER_MISMATCH"
+      ],
+      "variant": "candidate"
+    }
+  ],
+  "completed_current_guard": {
+    "current_guard": {
+      "all_id_count": 7,
+      "all_ids_equal_original_membership_plus_hidden": true,
+      "cleanup_or_input_authority": false,
+      "hidden_count": 1,
+      "hidden_labels_equal_raw_input": true,
+      "hidden_only_id_count": 1,
+      "history_attached_refused": true,
+      "history_candidate_count": 1,
+      "history_null_context_refused": true,
+      "original_internal_id_count": 6,
+      "original_internal_rows_equal_ids": true,
+      "phone_operations": 0,
+      "record_count": 6,
+      "record_ids_equal_original_internal": true,
+      "refusal_code": "PHYSICAL_RETIRED_CURRENT_JOIN_REQUIRED",
+      "requires_retired_read": true,
+      "schema": "hepta.fence-current-resolution-host-check.v2",
+      "unresolved_read_refused": true
+    },
+    "original_result": {
+      "bytes": 10009,
+      "sha256": "e3f1a8d800ea2bc93869c090192561099fccd199a667fe2efd4fc8e90036d983"
+    },
+    "passed": true,
+    "prior_22_raw_cases_verified_without_rerun": true
+  },
+  "historical_exact_failure_instant_input_available": false,
+  "original_failed_records_retained": true,
+  "original_fence_19_class_identity": true,
+  "original_fence_family_class_count": 19,
+  "original_source_lineage": {
+    "families": [
+      {
+        "all_generated_class_bytes_identical": true,
+        "class_count": 5,
+        "family": "org/trillionnium/hepta/local/LocalModelImport",
+        "generated_names_exact": true,
+        "original_and_actual027_bytes_identical": true,
+        "source": {
+          "bytes": 17794,
+          "sha256": "f5ad0146676c19ebd2547eb69c6617936532c7480797d79ee9ca58a929bc4b02"
+        }
+      },
+      {
+        "all_generated_class_bytes_identical": true,
+        "class_count": 14,
+        "family": "org/trillionnium/hepta/background/PublicProfileRecentHistory",
+        "generated_names_exact": true,
+        "original_and_actual027_bytes_identical": true,
+        "source": {
+          "bytes": 221306,
+          "sha256": "2fd4d44b3a47273ea2aac9ee9222174e3872d9d8db683118bcc92592ec403090"
+        }
+      },
+      {
+        "all_generated_class_bytes_identical": true,
+        "class_count": 3,
+        "family": "org/trillionnium/hepta/background/PublicOwnGroupPhysicalReader",
+        "generated_names_exact": true,
+        "original_and_actual027_bytes_identical": true,
+        "source": {
+          "bytes": 40210,
+          "sha256": "a50ff6588faede83f30bfa3d7271bcd189e27d5d37b1bb8d9b689e9927ea7572"
+        }
+      }
+    ],
+    "original_result": {
+      "bytes": 18402,
+      "sha256": "ed672f176cc626526cf530ce2184af0ec61d85126de1f3977b1f2d564d1214af"
+    }
+  },
+  "phone_business_qualified": false,
+  "phone_operations": 0,
+  "private_raw_snapshots_omitted": true,
+  "production_input_mutation": false,
+  "schema": "hepta.physical-history.r2.public-host-qualification.v1",
+  "scope": "ORIGINAL_CLASS_IDENTITY_PARSER_CASES_AND_CURRENT_GUARDS"
+}

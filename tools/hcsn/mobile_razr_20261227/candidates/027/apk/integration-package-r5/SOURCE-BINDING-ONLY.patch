@@ -1,0 +1,39 @@
+--- android-package-r4/package027.py
++++ android-package-r5/package027.py
+@@ -30,11 +30,11 @@
+ PARENT_BUILDER = (27958, "beccf3d2958785e2dd3b0d8635fe3b47ff5118e76be2e481809ec573f07444d7")
+ TOOLCHAIN_SHA = "80b1602869141549f43f2038be756c0fef3a627e2a5e6c94dde6b10fcfdc0b5a"
+ SUPPORT018_SHA = "54c82cfa2753a8eb9462c66494f1bd530b5c6b409ed82359a32cf7290cf287cf"
+-OVERLAY_ENTRY = (19722, "450b7cb5bef143c4608399adcd4fef4e621cef8a02aac703eb5dacc6d6b67a87")
++OVERLAY_ENTRY = (19722, "58856c96ff180f4e13ea55093d72eca4b7bd0856e42d99ac003f9914a81e8e1f")
+ NATIVE_ENTRY = (37407, "1fc711429d388f088030c3f3ca6a3a6a56794892d230ade04efa0420a54f5791")
+ NATIVE_TARGET = "aarch64-none-linux-android31"
+ MIN_ANDROID_API = 31
+-SOURCE_MANIFEST = (12298, "905a6b40961e24f033f76a058271b5b067230bf1375ae3b799b21bf29bf941af")
++SOURCE_MANIFEST = (14912, "f8f37b14ed4f8d53b8df05a64824553cd37c1300ac50cdafad5e7375d9becd42")
+ SOURCE_PREFIX = "tools/hcsn/mobile_razr_20261227/candidates/027/java/"
+ VERSION_CODE = 568766027
+ VERSION_NAME = "0.568766027.0-hcsn-local-bg"
+@@ -283,7 +283,7 @@
+     report = parse(raw)
+     need(report.get("schema") == "hepta.027-java-overlay-build.v1" and report.get("passed") is True
+          and report.get("original_026_jar_amended") is True and report.get("complete_java_overlay_compiled") is True
+-         and report.get("target_bytecode_major") == 52 and report.get("production_sources_compiled") == 21
++         and report.get("target_bytecode_major") == 52 and report.get("production_sources_compiled") == 23
+          and report.get("jdk_release_platform") == 8 and report.get("android_jar_is_java_bootstrap") is False
+          and report.get("source_encoding") == "UTF-8" and report.get("empty_sourcepath_verified") is True
+          and report.get("original_inputs_unchanged") is True, "actual complete fixed Java overlay build required")
+@@ -300,10 +300,10 @@
+     inputs.sibling(root / "bootstrap-probe-classes", "HtpJava8BootstrapProbe.class", probe["class"])
+     need(inputs.sibling(root / "commands", "execute-java8-bootstrap-probe.stdout", probe["stdout"]) == b"JDK8_BOOTSTRAP_UTF8_OK\n",
+          "actual bootstrap runtime assertion output differs")
+-    source_raw = inputs.sibling(root / "sources", "APP-INTEGRATION-SOURCE-r7.json", report["inputs"]["source_manifest"])
++    source_raw = inputs.sibling(root / "sources", "APP-INTEGRATION-SOURCE-r8.json", report["inputs"]["source_manifest"])
+     source_manifest = parse(source_raw)
+-    need(source_manifest.get("schema") == "hepta.027-app-owner-integration-source.v7" and len(source_manifest["files"]) == 21,
+-         "fixed 21-source manifest required")
++    need(source_manifest.get("schema") == "hepta.027-app-owner-integration-source.v8" and len(source_manifest["files"]) == 23,
++         "fixed 23-source manifest required")
+     sources = {}
+     for row in source_manifest["files"] + source_manifest["build_tools"]:
+         need(row["path"].startswith(SOURCE_PREFIX), "production source prefix differs")

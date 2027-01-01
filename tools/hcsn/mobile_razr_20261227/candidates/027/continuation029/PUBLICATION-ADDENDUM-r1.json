@@ -1,0 +1,738 @@
+{
+  "schema": "hepta.029.public-integration-addendum.v1",
+  "parent_commit": "f017277318bdb43cd27bec917d26123c4bf5d8b3",
+  "selected_public_files": [
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/RUN-APK-R5-AFTER-JAVA-R7.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae3dd12fccfe162234645c057df6012aa4c38368",
+      "sha256": "b31684e97827f68fde143279c6033cca736905abf0bffcea9f274e26c892313b",
+      "bytes": 4030
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/SOURCE-BINDING-ONLY.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfcc8ff34f919ed89a3fc4d7e04e279bc0b8b91b",
+      "sha256": "890115bb0820eeec4ddff6c41fe23e55090f0ae953d9a870b33e31fa5569a005",
+      "bytes": 2990
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/check_original_class_abi.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0125ce43b9bfb2f17bd35223d9b0a84cbe95914",
+      "sha256": "101b2d476b22cedf62e675719c7bac2c0e324d133c0d111da5a9eab5db36c686",
+      "bytes": 5153
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/package027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7551609867a9879e0b8929f5d35c6cc506b3a00",
+      "sha256": "51a6187e08a06e5f51df0b53dcc7e2ea51c7294dcb14115a2bdadd8d71e32524",
+      "bytes": 51687
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/APP-INTEGRATION-SOURCE-r8.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "374fc7a5c4617674a35689f27520d6d28fab2cc7",
+      "sha256": "f8f37b14ed4f8d53b8df05a64824553cd37c1300ac50cdafad5e7375d9becd42",
+      "bytes": 14912
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/ACTUAL-HOST-RESULTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae7b2816f4063e781f3bec83c724326b62c8cef0",
+      "sha256": "eec019674fe4a303cc886143cdfe231068610b36574f481a379e35b0a188635e",
+      "bytes": 3778
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/CONSUMER-COVERAGE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42f3787445d03e473e02d6b3859982090b7a3cfa",
+      "sha256": "3a9a61fd499c0220201bfa0a60d34d1ac2c607d790056371ab34434a1a76c670",
+      "bytes": 3461
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/IMPORT-ADMISSION-QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3db3e2141a023be9c0722dfad094fdc5d88f48c",
+      "sha256": "5a8929b22df944573bf26e6baa044bbab8a4a6727155d98876563c0bbe83b505",
+      "bytes": 2303
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/KNOWN-BLOCKERS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94e30a868a3b224ec295434818457e2b089fe0d3",
+      "sha256": "fc84e44cac53cbdd86cb13385615909488321a43af7f272ab8f0a03ef4f3f9f7",
+      "bytes": 1895
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/PARSER-HOST-QUALIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a391aa609b23699fb3e6b374bf922ed5e4cf9d56",
+      "sha256": "48b7fc9dac114541bcf5226d653d809992cb4c2f9cd6a1eed273176dccd23529",
+      "bytes": 8574
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/PUBLICATION-RECEIPT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "725dc5088889c239628faa73cd7624abbabda668",
+      "sha256": "2f92e6c7987615d9eaf51576ae0c2f0ac65801ef9e855e67a99a1565abdd1862",
+      "bytes": 16391
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9da4becfb196deb61c34604adb7ab9c96809ef31",
+      "sha256": "887ddfdf444f5decd35b78fe1d39684847711738920b1e5ed993755007d67050",
+      "bytes": 4122
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/RUN-JAVA-R7-AND-CLASS-GATE.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc3ae210e9a51d5383b4aae5dd2c9a3f83b2f0b9",
+      "sha256": "9b56d4ea183ed85389f3124022f759d77da6511bf772bb1c22695b95e1fe4793",
+      "bytes": 1859
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/SOURCE-BINDING-ONLY.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2f6392d7996d867daa90c31035513ece2086602",
+      "sha256": "00f09a6d0676a1ad2217db047ffbdf3dd6d3fc2003bca0162e74bc11a3e2a823",
+      "bytes": 2401
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/build_java_overlay.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8be165f88a3ae85266150d534018e6b84b8f88c",
+      "sha256": "58856c96ff180f4e13ea55093d72eca4b7bd0856e42d99ac003f9914a81e8e1f",
+      "bytes": 19722
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/import-admission-r2/CHECKER-ONLY-DELTA.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2f58059d6cea96c1109403a6e6867c5a270c593",
+      "sha256": "94d955d61d2946c1e0c58c0283438acdb844adb01acd36df5e5e8d6b37481be0",
+      "bytes": 1868
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/import-admission-r2/CORRECTION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3423d196acde11f656b24af55b1f63deaefd4b20",
+      "sha256": "4998e4646db1dc7de314a9b27935ba9f0264a31294f32eac7fd6c6765cfe9ac5",
+      "bytes": 870
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/import-admission-r2/IMPORT-ADMISSION-ONLY.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "269bfa0fec78885fe69cf3a15a697f40b0ae7061",
+      "sha256": "7cefaec37ed43f9a5248997f9f7d993c03f674881059fae09559c15ec553fc9c",
+      "bytes": 1681
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/import-admission-r2/PREBUILD-SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45f798fcd2f3b1c63398c074be2ca5c249695fa3",
+      "sha256": "1bd46e67eec4471ad73136b9f8a6f63f888ef8478ac3d1593b6f1dce839f110b",
+      "bytes": 1612
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/import-admission-r2/check_import_admission.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5369cc4112e2a138891892d316afe90dc8413aa8",
+      "sha256": "97b95ae3e891b88ddcd55fa2b0eb9159f44288d36e036ac3b4a5d726f8df0847",
+      "bytes": 7058
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/physical-history-r2/FenceGuardProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "149d1a250d9935024efd34b758f7c5c81c403eed",
+      "sha256": "21adffbab86d473574657df3acdb4a0c22556323543598d19dcf740dd62fe263",
+      "bytes": 6543
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/physical-history-r2/TWO-HISTORY-SHAPES.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dea1974009ff414353fc8686bc5c431dd01ba791",
+      "sha256": "28bebdd8a82cba4da3bb99f2c7875abb8c7646a3ec12c14e05639952df47ef55",
+      "bytes": 2773
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/integration-build-r7/provenance/qualify_original_source_lineage.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "799d068e36324e8963bf077e0df25de2517394b3",
+      "sha256": "98865c4fc0b80234f15d517d257c7846687b30cdda0fab4a855d9134c8e54226",
+      "bytes": 7171
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a1db9fc20e8cfd353bf726ebcc4c38e07171c27",
+      "sha256": "efffbdfc1243e420748fcdd1e0b925443e770c61c7f00032b3e507b2a182f863",
+      "bytes": 164943
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ec74396eb533ebf20fe74f09c6a3e9b2f35488d",
+      "sha256": "7f9f788702f470b4c2f416cad4d9372c603ea50161544876f82fe8683bf2e278",
+      "bytes": 20700
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b7b13fd276fbd7daf4c129c4a1de86439c84b5e",
+      "sha256": "73fd24cd9ae921e920416b02bcc7d7309cf125dfad5945f740b10d88cece5ec4",
+      "bytes": 1619
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpReceipts.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b85f31ff4a7b4e2c0e3f9b6e2d82d5729c2fac1",
+      "sha256": "71f08e45d5e675a30e7b317cb77102900db0c5f3cbcd4dab3af09a4e6f260b99",
+      "bytes": 8536
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "110a205dc258981ca59ec9337ea30954cf65d90a",
+      "sha256": "4d4509d401c9785c5f3bc62f48079ada4d66a36cd3e3c52b17d28953dc87e154",
+      "bytes": 28016
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/hcsn/renewal/LeasedStemScopedDenseKernel.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7131a9ec68f3d232d362478b235bd4dc5d56e3c8",
+      "sha256": "715bfa0432de5e66f5022d74b8a8f534c26b0aa16f84d2f322983a879c56ca8f",
+      "bytes": 486
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/GeneralAppHcsnNoteProposal.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac6a77e42b6e8760d28269a26cacbb60fd388963",
+      "sha256": "113d0462d7e63299eb06148884c394437e7912095db4a58eeb7012d306422286",
+      "bytes": 40506
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/GeneralAppHtpOwnerLoop.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35e52b3edd0501ea0ae629a118087367e04f1d3c",
+      "sha256": "2c7a60b4245dd8647bfebdfc9d2363371dd916f71266d763e3cc1cfcb10d415a",
+      "bytes": 7826
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/GeneralAppLeasedStemState.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2726c549f2c966406cc634fc182e539fc562b40c",
+      "sha256": "bc2d7ffb94422194251baf57792d7fbc4072721f8042ef31503caff212826f27",
+      "bytes": 24441
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/HcsnBackendPresentation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97379c500bb9adf4821a1144cb2e99dc53e0230c",
+      "sha256": "08b461adc901bf0bddd5ec36b9503576c9322c7f81b2c323abb31c3a6212a07f",
+      "bytes": 3575
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/HcsnLocalInferenceAdapter.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bbfa37ad44a483f3de8c21e8cbb00069ace31ec",
+      "sha256": "1b97dcede494f01f3631d712d218ece4852a7f1c4f91020fa8bec686c2ae8f20",
+      "bytes": 52197
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/HcsnNpuBackendPicker.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ecd7e9bb92cff32142457840cdcf046d5da6d8d",
+      "sha256": "a95a313fcad3e7544824133bbd7d307c29603154ca525dddb41b39eb0d35b3d0",
+      "bytes": 3302
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/HcsnQnnAppArtifacts.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "143dd5d4d2f379f35cffac8d0dc29b72ab92e209",
+      "sha256": "d3000c27bf088df9856e363954e22972863d5d29db829324087d8541d48ecccd",
+      "bytes": 18942
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LeasedStemHtpArtifacts.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a99cd431865b88f07f831390e2c5bcdb936bcc6",
+      "sha256": "d9ad8188b55deaf63e006dedbc2b5bdc25697ee754cc6f2bd6e86a0b441aa5c8",
+      "bytes": 10682
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LeasedStemHtpConfig.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ae503ed2feafde9145e32fa54d8286835646d73",
+      "sha256": "210666774fd23cd56dabd0844b1749a2bfd6e41d45059c5f0b05679ea6d158b5",
+      "bytes": 3685
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LeasedStemOwnedTrace.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ce8ceb907ce4c5608ba744d30b2a75cb5b7c21a",
+      "sha256": "3c2dd642e920713dd8e8a8facb0b3d708d7a775876de1b63afdd5a9451078f60",
+      "bytes": 4835
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LeasedStemPhoneConfig.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b774e338cdb0efde0782299489d126517cff28d3",
+      "sha256": "365d86ef88100c818bfdd5048919d8ee3f3de70a0ad5bf989f68203e60cbfb41",
+      "bytes": 3334
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LeasedStemStartAssets.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3f597ed1eec0229c0b055f99a1bee24b037110",
+      "sha256": "012adebd167e03225eb4b92d8f929d1d74aef6e198e63a7a016d851af38b1054",
+      "bytes": 2723
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LocalModelEngine.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89fb6735b6f8b586d5a761a50991b50694e24992",
+      "sha256": "d83c70bc8e730636c1ccbee61633e08ee347b218b5fd4022f2885b5fd71408c9",
+      "bytes": 156180
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LocalModelImport.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f6b97065954f44e5e7394a4214f5fa1c685a81b",
+      "sha256": "ce1b90e14676a5bbd1ef0669757fd6174f3745df1a16b1514b7b69b203ebed50",
+      "bytes": 18057
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/LocalRuntimeConfig.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a14317fa7afef178a59b86f30207cb2f27fe612",
+      "sha256": "a8254c225ce27f297dc9f3401389ee4d203008e4f9c882806b41403532a88d2f",
+      "bytes": 8824
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/ModelProfile.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96e221fa183c2076ed1671ef0dbb162d6af66b40",
+      "sha256": "827462153b6a7bb1bc1653fc93cf96b66ac110584acb8d77b2e8b6aa49dea809",
+      "bytes": 19371
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/source/org/trillionnium/hepta/local/RuntimeConfigTransaction.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4251f6f8b6cb48b979a0bd4967fb2e3a281c70d2",
+      "sha256": "f4744b4081d6ab7d48e37c1c5a5f95170f9b29c41694039aabf8a8e17de4d03d",
+      "bytes": 27360
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/tools/PatchHtpOwnerLoop.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12799096fb00e6cc31a48237f8fdbb8a0c1babb9",
+      "sha256": "694f71ffe507f74e93dfa0351eb94497e3767260192508cf7751ac768a4d6da4",
+      "bytes": 13803
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/tools/prepare_htp_artifact_bundle.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b65df21bd7531a74d1e39f6a64746708101e950",
+      "sha256": "e9e9d2156e8ec735655990a43ae93efcb7c9172035fb79fd8a15ba314b1a98fe",
+      "bytes": 7995
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/generated-r2/audit_unsigned_apk_successor_r1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8789e0f4e7793046d8139c0eb712479af3757f72",
+      "sha256": "67e4ca213e4b9617e58880cccf9422e354f465cb7fb9370dc4bc3ceda0c1d210",
+      "bytes": 42272
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/generated-r2/GENERATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d815d88c86f5042378b7b5bf7bbc22d560ca5820",
+      "sha256": "702565a68a419a716aba906aba40afd531f9fc8e5ccce97ebb3dabb1e82ca816",
+      "bytes": 25966
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/generated-r2/EXACT-SOURCE-DELTA.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "717dce883c7295b24c8cd4601469f835ceb8c7fa",
+      "sha256": "299cc335ba95b5653069f1578a8777b246f42d16fd068a30230f747cb03d3f90",
+      "bytes": 26594
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/make_auditor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c795b664f9ee4bfd06e28de4c6a1bfa6ce8911f9",
+      "sha256": "74097da27e84404965828f4ffa0d8bff3faba031744bacb1ec2d7d6aaff7f28b",
+      "bytes": 9887
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/successor_checks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "899b5cb0dfce6fdf66d31c22951110fdf24a4692",
+      "sha256": "58508597713926d33d19aedfb4f320d9882a8d65c1e0ea961342c895b6366b6d",
+      "bytes": 14707
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/qualify_checks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd7baeab609b08a07e7d45ceb56e02bb69c8d207",
+      "sha256": "6f3345bde26669b1c1ee7fad118deebe7b2366f8c3ab623d88fbf22e6886a4ff",
+      "bytes": 6138
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/qualification-a1/RESULT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "960cdad1cf78fb24de7233f271fbd4f547e7888b",
+      "sha256": "4e3e412dff47fb922e64283fdf77fe7564559e56106369b1199c937a2b41e625",
+      "bytes": 2314
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/qualification-a1.stdout",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8063e4c0fe064e018152c7c684684fa0b1212f53",
+      "sha256": "e96c5dfabd6aa00049ca5c17f74eb69e512d7f1bceba14241db53ce68d5b5ec2",
+      "bytes": 46
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/qualification-a1.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/LOCAL-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8c57a1e000998d9c207d85f4810caba121a4994",
+      "sha256": "32345d2d58ea96e64db9f86afcac7e3db27de25d535522ddab6d64cae85508d1",
+      "bytes": 2837
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/verify_archive.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47126bd4f31baa3fde040ec2a8209623aa2d61f3",
+      "sha256": "b747a17ec4d9717fcb7b10f71f8bc5f6a14d42a01283591d5430404d46e15fe7",
+      "bytes": 15526
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/LOCAL-REVIEW.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/VERIFICATION.public.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aec200c842f3f0cfc83c59a14aa6869013678a5",
+      "sha256": "1d6a69c1b4b817438873a44c710be65bc9887bbf56aea3e1c7e46528ef82b015",
+      "bytes": 3120
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/observations/R4-TO-SUCCESSOR-CLASS-DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bd1ac51de39f54762864876521164a0b0a8180d",
+      "sha256": "17290314f4a5645b62455b100aa7377fd21b4834f47fad5965e68a371b31bb75",
+      "bytes": 691
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/observations/ACTUAL-APK-ENTRIES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5ab5af1b1b8ce5c774f8d4feafdf9cdfa4af7e3",
+      "sha256": "e11d6f527708b7edc3370d53fd790b0e68a0a4abdbf6126af85fb37f7ee575a9",
+      "bytes": 8238
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/observations/NATIVE-ZIP-LAYOUT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b8f7b532de19ed922d2875ed848d813cbd22bea",
+      "sha256": "dd9d49a15ea200435383e4908f2db62655473c3e37bd39ae06951ea16acf9b36",
+      "bytes": 3196
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/observations/APK-UNSIGNED-TAIL.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8398f45e716eea99afb4eefbf9ff24103f9624c9",
+      "sha256": "0f2684156984a71505666e642d4d627b9707d29baeddaf2af383be140843b7e4",
+      "bytes": 348
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/payload/leased316-htp-artifacts.v1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2646fec048aa6a00d36aeef93b2643eb96c08bad",
+      "sha256": "507eb77856deeb1cf47a7df6d67f7502a3b3a96fd4c159f1163258081d3ae1d7",
+      "bytes": 2087
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/CAPTURED-INDEX.public.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c55c8ab896ff4aa76ecf8b40b5a47820848ca6b6",
+      "sha256": "a276bb0379cf115388b6e4c6f5060587ae04baf9bc08696e4f5636feaf06bdc0",
+      "bytes": 18165
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/actual-r5-a1/HOST-EXECUTION.public.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6514a06deb3b9d811d7969d3a9fca4d8e37e2a19",
+      "sha256": "0e6d7ca55aba6d95175192d2975f9b0f46e8584363d8e69ea0e82bb451577515",
+      "bytes": 855
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/SOURCE-REVIEW-CORRECTION-r2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1083ecb5f2222c8b86a2f8a7049ce9a571b0bdb5",
+      "sha256": "249b2941ad0c442f124e17a0ae99b69317703c5e755fab8964990990aaab9647",
+      "bytes": 954
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/SIGNING-PREPARER-R5-SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06e9bf23caeb7eb0cfd690c36e50f89f35582b4e",
+      "sha256": "9d4a879df7dd6d09667abc3f4e77ff2abfb41bd329e4a4eeb5bab8d625295678",
+      "bytes": 1917
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-factory-r1/reviews/FACTORY027-MAIN-SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30ee16f3fd8f47c09574a2892fca560e3cd50e56",
+      "sha256": "c4792335dc8c6a7295d1b7ecb6d10289d54607d8063abe2d8be4df1389074db7",
+      "bytes": 4143
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/reviews/personal-consumers-r1/PERSONAL-READONLY-FRAGMENT-REVIEW.public.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdc3a16c3a32a5e46677202ea78c66045a1394f6",
+      "sha256": "1df872c3b715addb6cac000c9dffa3dd1424c59330e8872e6f63540c9445ce8b",
+      "bytes": 7380
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/java/reviews/personal-consumers-r1/GUARD-DOMINANCE.public.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0a49b322e529ed8c5ac082fde69629c505dccdd",
+      "sha256": "7fcfdae25adc76e77339293bc97a9bd4973f3b133674059e07617fe072a8060c",
+      "bytes": 16972
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a36848824ac1a2c221e894a5baa73741c9de340",
+      "sha256": "392d7644d01b1e7b4ee61930a00396c6317ee34ef0f31aac17aab0b1d0d48e0b",
+      "bytes": 2131
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/apk/integration-package-r5/reviews/successor-apk-audit-r1/PUBLICATION-SOURCES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8802729695df25d1a084e518810cacd522ece4d",
+      "sha256": "0617be1787ffc4639035d2895fa32c50b62918682fca01ed8e5cf44f32ed8bab",
+      "bytes": 15012
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-r4/generate_controller027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bab8b071595a63bd58ac6f4aae2c027c8783fd8",
+      "sha256": "3f70745447553bbe80463c296bd946c1a7e2fdce3feaabfa35c46514e9b77b64",
+      "bytes": 30292
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-r4/bind_product027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "500ba00fa6020e60381e6737b7837cafa26edc6f",
+      "sha256": "7db8bb3e6697ee9308f77da7743f6c834b6d6e23b753f61ef746cc637681a19e",
+      "bytes": 16899
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-r4/htp316_controller_support.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f3523ff5bf846c018f72c1e8c9c630cc3d0a654",
+      "sha256": "a6ea7eccd0ab6d5178429db71552f427d4a510bc758df422ad65f7e7d31f2138",
+      "bytes": 9601
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-r4/driver_htp_block.py.inc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e4ac8c7608d5406d353bbc7b3cbee160d25840c",
+      "sha256": "538cd88bd62977d3893dd3273f59860a2804b0be85832c9d675195bfebd74173",
+      "bytes": 4981
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-r4/signature_jar027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "892ccc694c1d9bfac4d7bce0412ba1d5d304c22c",
+      "sha256": "5749d18530c34efd5ea65efcddb9bb3f36b4ea267382fd7f9312156b44399941",
+      "bytes": 1637
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-factory-r1/factory027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ddce00dd1fbd3bf6966885b357c287ccc78ea5d",
+      "sha256": "bc66d6e5d40ea5520d7563570503de67689c1019381a487e42460041de86634d",
+      "bytes": 15635
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-factory-r1/validate_install027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84fbb8f2c708e3a672d849a09b3714ce27bf3317",
+      "sha256": "636dd315d5e30fd3ca3d03e4ec09429cfa6df69fb3ce819fd18371fc12b5ddbd",
+      "bytes": 10496
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/build_candidate/controller027-factory-r1/signature_jar027.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "892ccc694c1d9bfac4d7bce0412ba1d5d304c22c",
+      "sha256": "5749d18530c34efd5ea65efcddb9bb3f36b4ea267382fd7f9312156b44399941",
+      "bytes": 1637
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/deployment/sign027-r2/prepare_signing027_r2.template.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56b49e9ade9a758c9eb02f36fc444af8a47f3eb2",
+      "sha256": "1d7a2b8ab12d015f78b91ea2ebc7b21f9d51ff059af99225fa286a26f1fb0f35",
+      "bytes": 9910
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/deployment/sign027-r2/environment.example.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40004252bb5181c1686cf1822ffa30a41b637c0a",
+      "sha256": "10bb1a72cd55f642792b377082fee3004b098c1fcc1f140f5db05bb91a0dc312",
+      "bytes": 340
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/host_identity/deployment/sign027-r2/PUBLIC-TEMPLATE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93efb26165883741e8df226809953c8e2cefaf48",
+      "sha256": "88c9b874d1fb2205ec83f36a125a12126112da80cf7d888210027b36ae321533",
+      "bytes": 1696
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/continuation029/ACTUAL-027-DELIVERY.public.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91c01bdbcce824f97d9fb26e9a47f31878a0bb0c",
+      "sha256": "e287b9e1cd643ebe77ebe04b2d78d137d4f5ce1b9730993e36280f8417f4924c",
+      "bytes": 10429
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/continuation029/ACTUAL-027-DELIVERY.zh.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c29ac04a980a2fa9c1e0adb634bbac3bc43944bb",
+      "sha256": "1376d4b2fcb2fb368ef21c3e8b19402c4f57d93d19f60e6898dcacca962db1bc",
+      "bytes": 4722
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/continuation029/CONTROL-AND-INSTALL-SOURCES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "493d858a2b2016415016d549b6e86bd0005df883",
+      "sha256": "189ba86ab8e51b37354fd5203d7e46286f2272ee96f2e3ff3d289c1a83030de8",
+      "bytes": 3886
+    },
+    {
+      "path": "tools/hcsn/mobile_razr_20261227/candidates/027/continuation029/CONTROL-SOURCES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3198031e49a73125c69ddb216c141b66aed5d29b",
+      "sha256": "10ad653ae347e8502e5d07825084556a6286bb54513de3902cfb3f962a7e97e9",
+      "bytes": 7744
+    }
+  ],
+  "selected_source_and_report_paths": 90,
+  "all_source_blobs_read_back_exactly": true,
+  "current_manifest_selects_signed_installed_r5": true,
+  "historical_records_not_rewritten": true,
+  "additional_local_duplicate_cleanup": {
+    "files": 69,
+    "bytes": 6759149,
+    "retained_complete_archives": 2,
+    "whole_and_member_bytes_verified": true
+  },
+  "no_private_phone_logs_or_credentials_published": true,
+  "all_blockers_closed": false
+}

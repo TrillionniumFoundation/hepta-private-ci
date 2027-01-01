@@ -1,0 +1,90 @@
+{
+  "omitted_private_reference_fields": [],
+  "original": {
+    "bytes": 6974,
+    "sha256": "65bc4d47be38606bfd530a31dbf7c22c5d8e40ea3a353a18d9738c6dfb1ae18b"
+  },
+  "record": {
+    "actual_027_jar_sha256": "eaf20805756393237e3ea4f7bf63b92552cf2997a3b6259e5dbdea518fb486a4",
+    "all_blockers_closed": false,
+    "analysis_entry": {
+      "bytes": 9283,
+      "path": "continuation028/hexagon-build-r1/reviews/personal-consumers-r1/inspect_actual_guards.py",
+      "sha256": "59dfed04d5118cd1b9df3ff8fcfb9666c53e73f3437d93da5a09f93144277be4"
+    },
+    "candidate_fence": {
+      "bytes": 164943,
+      "path": "continuation028/physical-fence-fix-r2/java/source/org/trillionnium/hepta/background/PublicOwnGroupPhysicalFence.java",
+      "sha256": "efffbdfc1243e420748fcdd1e0b925443e770c61c7f00032b3e507b2a182f863"
+    },
+    "exact_raw_method_blocks": {
+      "bytes": 208018,
+      "path": "continuation028/hexagon-build-r1/reviews/personal-consumers-r1/EXACT-METHOD-BLOCKS.json",
+      "sha256": "b86d59c067c581504233517e50821074f45600336c599039d1f473781ba351ca"
+    },
+    "exclusions": [
+      "SelectedUnassignedRecents and Recorded reviewed by root",
+      "Dormant and NeverEffective callers reviewed by HCSN peer",
+      "No claim that all arbitrary callers of provisional Fragments helpers have been audited here"
+    ],
+    "findings": [
+      {
+        "consumer": "ContactsReadOnlyAbsence.record/require",
+        "evidence": "record calls require at bci462 before its only areturn467. require independently reconstructs all root/leaf IDs, validates complete counts, identity hashes and equality with liveProof.all_task_ids, then calls requireHistoryCandidatesDetached(ids) at1270 before return1537. Target/logical UIDs/packages and matching hidden labels remain excluded. Returned record explicitly grants no action authority; no current observation is inferred from JSON alone.",
+        "status": "COMPLETE_RECORDED_SAMPLE_JOIN_BEFORE_SUCCESS"
+      },
+      {
+        "consumer": "ProfileTargetForeground.scope",
+        "evidence": "All public overloads delegate to the private four-argument scope; bci51 checks census against live.allIds before only areturn1386. Real root/leaf records still require nonempty activities and matching user/display/parent/count/name. Newly accepted Activities[] history cannot enter this physical exemption. retainedOutside is a user0-only observation projection, so the added user10 physical history is outside its accepted row type.",
+        "status": "CURRENT_GLOBAL_IDS_JOIN_BEFORE_NON_NULL_SCOPE"
+      },
+      {
+        "consumer": "ProfileTaskFragments.taskLocations",
+        "evidence": "The two pre-guard returns119/213 return null and delegate decision to the original full reader. The only non-null LocationRead return458 follows global.allIds join385, requireRetiredResolved390, and ProfileTargetForeground.locationScope419. The selected bytecode CFG includes exception edges and establishes both guards on that return. physicalLocationRoot requires a TaskFragment-bearing row and cannot accept the new Activities[] history as a current physical task.",
+        "status": "CURRENT_JOIN_ON_EVERY_NON_NULL_RETURN"
+      },
+      {
+        "consumer": "ProfileTaskFragments.resolveCurrent/replay/resolve",
+        "evidence": "These helpers bind or replay complete fragment/raw identity but do not themselves perform the final complete current history-ID join. resolve may return the original provisional census, and these returns must not be treated as operation or cleanup authority. taskLocations final path is independently checked above; other callers retain their existing final consumers.",
+        "status": "PROVISIONAL_TRANSFORMATION_ONLY"
+      },
+      {
+        "consumer": "PublicPersonalNotesReader.recents",
+        "evidence": "Actual code obtains complete global snapshots before and after raw Recents, checks their allIds at68/78, enforces bounded read deadline, then returns112. Both checks dominate the normal return.",
+        "status": "TWO_COMPLETE_CURRENT_READS_BEFORE_RETURN"
+      },
+      {
+        "consumer": "PublicPersonalNotesCustody",
+        "evidence": "Constructor138, prepareRelease61, verifyTokenPlan947 and observeAbsence299 bind their relevant complete initial/frame/live allIds before normal success returns and success state. Unknown paths mark unresolved and rethrow. Absence remains two separately bounded samples; target UID/package/token, owned leaf, hidden history and release identities remain. New user10 physical history is not excluded by the int-UID unrelatedPhysicalIds helper, whose physical exemption is user0 only.",
+        "status": "CURRENT_JOIN_BEFORE_CUSTODY_OR_CLEANUP_SUCCESS"
+      },
+      {
+        "consumer": "PublicPersonalNotesRetirement.History/PendingRead.facts",
+        "evidence": "History without a current set uses strict inspectRecents; the non-null current-set branch calls inspectHistoryCandidates67 and join84 before constructor return849. The bytecode-derived non-null local6 is never reassigned. PendingRead.facts requires a six-frame bounded batch, constructs History using first global.allIds, preserves baseline history and checks each frame global.allIds at314 before plan verification335 and final return346. This is source/bytecode analysis, not a new cleanup execution.",
+        "status": "CONDITIONAL_FULL_CURRENT_JOIN_PRESERVED"
+      },
+      {
+        "consumer": "PublicPersonalNotesHistory.SampleContext.requireDetached",
+        "evidence": "Actual class aeb82e8b… calls the complete attached-set join23 but then rejects display<=1 at bci99 and invokes the original refusal at129. The r2 Fence explicitly marks user10 display0/1 Activities[] rows as historyCandidate. A Snapshot with SampleContext therefore refuses NOTES_HISTORY_CANDIDATE_DISPLAY_PRESENT_OR_UNKNOWN for this newly recognized row. Snapshot with null context still uses strict inspectRecents. This is an additional conservative refusal, not an unsafe admission.",
+        "required_next_step": "If personal Notes recovery is in the successor scope, provide an explicit successor SampleContext policy for the already strictly classified physical-history shape, preserving the existing complete task/root absence and target/hidden-history joins and preserving the old virtual-display absence condition. Qualify that changed class family and include it in the explicit source manifest; do not silently relax the original virtual history rule.",
+        "status": "CONFIRMED_COMPATIBILITY_BLOCKER"
+      }
+    ],
+    "frozen_production_sources_modified": false,
+    "guard_analysis": {
+      "bytes": 16075,
+      "path": "continuation028/hexagon-build-r1/reviews/personal-consumers-r1/GUARD-DOMINANCE.json",
+      "sha256": "b7818efc97d8120d6e1ba7f00352ea26e46a5c31b51fccc77683b847d35f6abe"
+    },
+    "new_application_compile": false,
+    "new_application_execution": false,
+    "new_phone_or_business_success": false,
+    "overall_state": "REVIEW_COMPLETED_WITH_ONE_CONFIRMED_COMPATIBILITY_BLOCKER",
+    "phone_operations": 0,
+    "same_named_java_source_compilation_identity_claimed": false,
+    "schema": "hepta.028.personal-readonly-fragment-consumer-review.v1",
+    "scope": "SOURCE_READABILITY_PLUS_ACTUAL027_CLASS_AND_BYTECODE_CONTROL_FLOW",
+    "verified_actual_classes": 9
+  },
+  "schema": "hepta.027-public-engineering-record-projection.v1"
+}
