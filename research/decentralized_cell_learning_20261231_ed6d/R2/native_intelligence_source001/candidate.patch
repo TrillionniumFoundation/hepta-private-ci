@@ -1,0 +1,668 @@
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_turn_source.rs b/codex-rs/hepta-infer-worker-host/src/native_turn_source.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_source.rs
+@@ -0,0 +1,184 @@
++//! Read-only join of a live intelligence ACK to its settled physical turn.
++//! No public constructor, wire hydration, selection grant or current authority.
++use std::sync::Arc;
++
++use codex_hepta_agentd::AgentRunPhase;
++use codex_hepta_agentd::AgentRunReceipt;
++use codex_hepta_codex_adapter::CodexOperationIntent;
++use codex_hepta_codex_adapter::request_digest;
++use codex_hepta_infer_core::durable_control::native::NativeDispatch;
++use codex_hepta_infer_core::durable_control::native::NativeRequest;
++use codex_hepta_infer_core::durable_control::native::NativeReservationState;
++use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use serde::Serialize;
++
++use super::super::IntelligenceHandoffFence;
++use super::super::NativeIntelligenceRunBinding;
++use super::super::NativeWorkerConfig;
++use super::super::Result;
++use super::BoundedPayload;
++
++const MAX_SOURCE_BYTES: usize = 8192;
++
++/// Process-local evidence for a later, separately authorized host read.
++/// Fleet generation in the ACK is distinct from NativeRequest worker generation.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct NativeObservedIntelligenceSourceV1 {
++    payload: Arc<[u8]>,
++    observed_turn_digest: Digest32,
++    settled_revision: u64,
++    digest: Digest32,
++}
++
++impl NativeObservedIntelligenceSourceV1 {
++    /// Bounded serialized original request, durable dispatch and actual ACK.
++    /// It contains no reconstructed objective, consent or successor RunStart.
++    pub fn payload(&self) -> &[u8] {
++        &self.payload
++    }
++    pub fn observed_turn_digest(&self) -> Digest32 {
++        self.observed_turn_digest
++    }
++    pub fn settled_revision(&self) -> u64 {
++        self.settled_revision
++    }
++    pub fn digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
++
++#[derive(Serialize)]
++struct SourcePayload<'a> {
++    schema: &'static str,
++    native_request: &'a NativeRequest,
++    native_dispatch_revision: u64,
++    native_dispatch: &'a NativeDispatch,
++    intelligence_run_id: &'a str,
++    expected_run_revision: u64,
++    context_digest: &'a str,
++    envelope_digest: &'a str,
++    dispatch_ack: &'a AgentRunReceipt,
++}
++
++/// Exists only after this live owner's original non-idempotent dispatch ACK.
++/// Failed or unknown ACK paths return before this constructor is called.
++pub(in crate::native_app_server) struct PendingIntelligenceSource {
++    request: NativeRequest,
++    dispatch: NativeDispatch,
++    dispatch_revision: u64,
++    pub(super) payload: Vec<u8>,
++}
++
++impl PendingIntelligenceSource {
++    pub(in crate::native_app_server) fn after_dispatch_ack(
++        record: &NativeRunRecord,
++        binding: &NativeIntelligenceRunBinding,
++        handoff: IntelligenceHandoffFence,
++        ack: &AgentRunReceipt,
++    ) -> Result<Self> {
++        let dispatch = record
++            .dispatch
++            .as_ref()
++            .ok_or("source requires durable dispatch")?;
++        if record.state != NativeReservationState::Dispatching
++            || record.observation.is_some()
++            || record.turn_id.is_some()
++            || record.cancel_requested
++            || record.pre_dispatch_stop.is_some()
++            || record.dispatch_rejection.is_some()
++            || dispatch.codex_source_admission_digest.as_deref()
++                != Some(record.request.payload_digest.as_str())
++            || handoff.revision != binding.expected_revision
++            || ack.run_id != binding.run_id
++            || ack.revision <= binding.expected_revision
++            || ack.generation != handoff.generation
++            || ack.phase != AgentRunPhase::Dispatched
++            || ack.idempotent
++            || ack.terminal_observed
++            || ack.cancel_reason.is_some()
++            || ack.cancel_ack_deadline_ms.is_some()
++            || ack.context_digest.as_deref() != Some(binding.context_digest.as_str())
++            || ack.compilation_receipt_digest.as_deref() != Some(binding.envelope_digest.as_str())
++        {
++            return Err("native intelligence source dispatch/ACK mismatch".into());
++        }
++        let mut encoded = BoundedPayload {
++            bytes: Vec::new(),
++            maximum: MAX_SOURCE_BYTES,
++            exceeded: false,
++        };
++        serde_json::to_writer(
++            &mut encoded,
++            &SourcePayload {
++                schema: "hepta.native.intelligence-source.v1",
++                native_request: &record.request,
++                native_dispatch_revision: record.revision,
++                native_dispatch: dispatch,
++                intelligence_run_id: &binding.run_id,
++                expected_run_revision: binding.expected_revision,
++                context_digest: &binding.context_digest,
++                envelope_digest: &binding.envelope_digest,
++                dispatch_ack: ack,
++            },
++        )?;
++        Ok(Self {
++            request: record.request.clone(),
++            dispatch: dispatch.clone(),
++            dispatch_revision: record.revision,
++            payload: encoded.bytes,
++        })
++    }
++
++    pub(super) fn finish(
++        self,
++        record: &NativeRunRecord,
++        config: &NativeWorkerConfig,
++        intent: &CodexOperationIntent,
++        observed_turn_digest: Digest32,
++    ) -> Result<NativeObservedIntelligenceSourceV1> {
++        let output = record
++            .observation
++            .as_ref()
++            .ok_or("source requires durable settlement")?;
++        let app = intent
++            .app_server_binding
++            .as_ref()
++            .ok_or("source requires App Server binding")?;
++        if record.state != NativeReservationState::Released
++            || record.revision <= self.dispatch_revision
++            || record.request != self.request
++            || record.dispatch.as_ref() != Some(&self.dispatch)
++            || record.cancel_requested
++            || record.pre_dispatch_stop.is_some()
++            || record.dispatch_rejection.is_some()
++            || !output.succeeded()
++            || record.turn_id.as_deref() != Some(output.turn_id.as_str())
++            || self.request.principal_id != config.agent_id.as_str()
++            || self.request.worker_generation != config.generation
++            || self.request.model != config.model
++            || app.client_user_message_id.as_str() != self.request.request_id
++            || app.source_admission_digest.to_string() != self.request.payload_digest
++            || self.dispatch.codex_payload_digest != Some(intent.payload_digest.to_string())
++            || self.dispatch.codex_request_digest != Some(request_digest(intent).to_string())
++        {
++            return Err("native intelligence source settlement association mismatch".into());
++        }
++        let digest = Digest32::of_parts(&[
++            b"hepta.native.observed-intelligence-source.v1",
++            observed_turn_digest.as_array(),
++            &record.revision.to_be_bytes(),
++            Digest32::of_bytes(&self.payload).as_array(),
++        ]);
++        Ok(NativeObservedIntelligenceSourceV1 {
++            payload: Arc::from(self.payload.into_boxed_slice()),
++            observed_turn_digest,
++            settled_revision: record.revision,
++            digest,
++        })
++    }
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -18,13 +18,19 @@
+ use codex_hepta_codex_adapter::CodexOperationIntent;
+ use codex_hepta_codex_adapter::adapt_observed_event;
+ use codex_hepta_contracts::AgentId;
++use codex_hepta_infer_core::durable_control::DurableInferenceControl;
++use codex_hepta_infer_core::durable_control::native::NativeReservationState;
+ use codex_hepta_types::Digest32;
+ 
+ use super::CodexTurnBinding;
+-use super::NativeRunOutput;
+ use super::NativeWorkerConfig;
+ use super::Result;
+ 
++#[path = "native_turn_source.rs"]
++mod source;
++pub use source::NativeObservedIntelligenceSourceV1;
++pub(super) use source::PendingIntelligenceSource;
++
+ const MAX_RECORD_BYTES: usize = 2 * 1024 * 1024;
+ 
+ #[derive(Clone, Copy, Debug)]
+@@ -45,6 +51,7 @@
+     terminal_payload: Arc<[u8]>,
+     output_payload: Arc<[u8]>,
+     digest: Digest32,
++    intelligence_source: Option<NativeObservedIntelligenceSourceV1>,
+ }
+ 
+ impl NativeObservedTurnV1 {
+@@ -77,8 +84,19 @@
+     pub fn authority(&self) -> AuthorityPosture {
+         AuthorityPosture::DENY_ALL
+     }
++    /// Available only for a fresh intelligence ACK joined to this durable settle.
++    /// Absence cannot be repaired by hydrating caller-supplied receipt JSON.
++    pub fn intelligence_source(&self) -> Option<&NativeObservedIntelligenceSourceV1> {
++        self.intelligence_source.as_ref()
++    }
+     fn bytes(&self) -> usize {
+-        self.request_payload.len() + self.terminal_payload.len() + self.output_payload.len()
++        self.request_payload.len()
++            + self.terminal_payload.len()
++            + self.output_payload.len()
++            + self
++                .intelligence_source
++                .as_ref()
++                .map_or(0, |source| source.payload().len())
+     }
+ }
+ 
+@@ -101,11 +119,12 @@
+ }
+ 
+ /// Retains the already-existing payload and observed event until durable settle.
+-/// No new capture payload is cloned/serialized before that commit.
++/// The optional bounded intelligence link was frozen at the actual dispatch ACK.
+ pub(super) struct PendingNativeTurn {
+     pub(super) payload: Vec<u8>,
+     pub(super) binding: CodexTurnBinding,
+     pub(super) event: RemoteAppServerObservedEvent,
++    pub(super) intelligence_source: Option<PendingIntelligenceSource>,
+ }
+ 
+ impl NativeTurnObservationOwnerV1 {
+@@ -177,11 +196,17 @@
+         config: &NativeWorkerConfig,
+         request_id: &str,
+         pending: PendingNativeTurn,
+-        output: &NativeRunOutput,
++        control: &DurableInferenceControl,
+     ) -> Result<()> {
+         self.require_config(config)?;
+-        if !output.succeeded() {
++        let record = control
++            .native_record(request_id)
++            .ok_or("native capture missing record")?;
++        let Some(output) = record.observation.as_ref() else {
+             return Ok(());
++        };
++        if record.state != NativeReservationState::Released || !output.succeeded() {
++            return Ok(());
+         }
+         let intent = &pending.binding.intent;
+         let binding = intent
+@@ -210,15 +235,20 @@
+             .lock()
+             .map_err(|_| "native turn capture owner poisoned")?;
+         let remaining = self.capacity.maximum_payload_bytes - state.bytes;
++        let payload_bytes = pending.payload.len()
++            + pending
++                .intelligence_source
++                .as_ref()
++                .map_or(0, |source| source.payload.len());
+         if state.rows.len() >= self.capacity.maximum_records
+-            || pending.payload.len() > remaining.min(MAX_RECORD_BYTES)
++            || payload_bytes > remaining.min(MAX_RECORD_BYTES)
+         {
+             state.capacity_refusals = state.capacity_refusals.saturating_add(1);
+             return Ok(());
+         }
+         let mut encoded = BoundedPayload {
+             bytes: Vec::new(),
+-            maximum: remaining.min(MAX_RECORD_BYTES) - pending.payload.len(),
++            maximum: remaining.min(MAX_RECORD_BYTES) - payload_bytes,
+             exceeded: false,
+         };
+         let terminal_result = serde_json::to_writer(&mut encoded, completed);
+@@ -255,11 +285,16 @@
+             Digest32::of_bytes(terminal).as_array(),
+             Digest32::of_bytes(observed_output).as_array(),
+         ]);
++        let intelligence_source = pending
++            .intelligence_source
++            .map(|source| source.finish(record, config, intent, digest))
++            .transpose()?;
+         if let Some(previous) = state.rows.get(request_id) {
+             if previous.digest != digest
+                 || previous.request_payload() != pending.payload
+                 || previous.terminal_payload() != terminal
+                 || previous.output_payload() != observed_output
++                || previous.intelligence_source != intelligence_source
+             {
+                 return Err("native capture changed request replay".into());
+             }
+@@ -273,6 +308,7 @@
+             terminal_payload: Arc::from(terminal),
+             output_payload: Arc::from(observed_output),
+             digest,
++            intelligence_source,
+         };
+         state.bytes += value.bytes();
+         state.rows.insert(request_id.to_string(), value);
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -75,9 +75,11 @@
+ mod capture;
+ #[path = "native_run_control.rs"]
+ mod control;
++pub use capture::NativeObservedIntelligenceSourceV1;
+ pub use capture::NativeObservedTurnV1;
+ pub use capture::NativeTurnCaptureCapacityV1;
+ pub use capture::NativeTurnObservationOwnerV1;
++use capture::PendingIntelligenceSource;
+ use capture::PendingNativeTurn;
+ pub use control::NativeAdmission;
+ pub use control::NativeIntelligenceRunBinding;
+@@ -523,6 +525,7 @@
+             None => None,
+         };
+         let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
++        let mut pending_intelligence_source = None;
+         let ingress = owner.session_ingress().await?;
+         let ingress_socket_path = ingress.socket_path;
+         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
+@@ -708,7 +711,7 @@
+             codex_revocation_head_sha256: Some(revocation_head_digest),
+             codex_authority_witness_sha256: Some(authority_witness),
+         };
+-        let (_, pre_effect_abort) =
++        let (native_dispatch, pre_effect_abort) =
+             control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
+         verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
+ 
+@@ -748,6 +751,19 @@
+                 return Err(reason.into());
+             }
+             intelligence_revision = Some(dispatched.revision);
++            if self.observation_owner.is_some()
++                && let Some(handoff) = intelligence_handoff
++            {
++                // Optional bounded evidence cannot create or replace an ACK.
++                // Refusal retains no source; the original execution gates remain.
++                pending_intelligence_source = PendingIntelligenceSource::after_dispatch_ack(
++                    &native_dispatch,
++                    binding,
++                    handoff,
++                    &dispatched,
++                )
++                .ok();
++            }
+         }
+ 
+         let post_health = match owner.health().await {
+@@ -1074,6 +1090,7 @@
+                 payload: turn_payload,
+                 binding,
+                 event,
++                intelligence_source: pending_intelligence_source,
+             });
+         }
+         Ok(output)
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_run_control.rs b/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
+--- a/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
+@@ -181,7 +181,7 @@
+                     .observation
+                     .ok_or("durable execution settlement omitted its normalized observation")?;
+                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
+-                    owner.publish(&self.config, &request_id, pending, &output)?;
++                    owner.publish(&self.config, &request_id, pending, control)?;
+                 }
+                 Ok(output)
+             }
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
+@@ -54,11 +54,59 @@
+             payload,
+             binding,
+             event,
++            intelligence_source: None,
+         },
+         output,
+     )
+ }
+ 
++fn journal(
++    output: Option<NativeRunOutput>,
++) -> (tempfile::TempDir, DurableInferenceControl, NativeRunRecord) {
++    let directory = tempfile::tempdir().unwrap();
++    let capacity = 8;
++    let maximum_in_flight = 1;
++    let mut control = DurableInferenceControl::open(&directory.path().join("native"), capacity).unwrap();
++    let (pending, _) = pending();
++    let intent = &pending.binding.intent;
++    let app = intent.app_server_binding.as_ref().unwrap();
++    let config = config();
++    control.reserve_native(
++        codex_hepta_infer_core::durable_control::native::NativeRequest {
++            request_id: "message-a".into(),
++            principal_id: config.agent_id.to_string(),
++            worker_generation: config.generation,
++            model: config.model,
++            payload_digest: app.source_admission_digest.to_string(),
++        },
++        maximum_in_flight,
++    ).unwrap();
++    let dispatched = control.dispatch_native("message-a", NativeDispatch {
++        thread_id: intent.thread_id.to_string(),
++        model_provider: "provider".into(),
++        context_digest: Digest32::of_bytes(b"fixture context").to_string(),
++        owner_context_digest: None,
++        codex_payload_digest: Some(intent.payload_digest.to_string()),
++        codex_request_digest: Some(codex_request_digest(intent).to_string()),
++        app_server_version: Some(app.app_server_version.clone()),
++        protocol_id: Some(app.protocol_id.to_string()),
++        codex_source_admission_digest: Some(app.source_admission_digest.to_string()),
++        codex_home_digest: Some(app.codex_home_digest.to_string()),
++        codex_connection_id: Some(app.connection_id),
++        codex_session_id: Some(app.session_id.to_string()),
++        codex_deadline_ms: Some(intent.deadline_ms),
++        codex_authority_epoch: Some(1),
++        codex_revocation_revision: Some(1),
++        codex_revocation_head_sha256: Some(Digest32::of_bytes(b"fixture revocation").to_string()),
++        codex_authority_witness_sha256: Some(Digest32::of_bytes(b"fixture witness").to_string()),
++    }).unwrap();
++    if let Some(output) = output {
++        control.native_started("message-a", output.turn_id.clone()).unwrap();
++        control.settle_native("message-a", output).unwrap();
++    }
++    (directory, control, dispatched)
++}
++
+ #[test]
+ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
+     for change in 0..5 {
+@@ -84,9 +132,10 @@
+                 )
+             }
+         }
++        let (_directory, control, _) = journal(Some(output.clone()));
+         assert!(
+             owner
+-                .publish(&config(), "message-a", pending, &output)
++                .publish(&config(), "message-a", pending, &control)
+                 .is_err()
+         );
+         assert!(owner.get("message-a").unwrap().is_none());
+@@ -116,22 +165,24 @@
+             }
+             _ => output.stop_reason = Some("settlement rejected".into()),
+         }
++        let (_directory, control, _) = journal(Some(output.clone()));
+         owner
+-            .publish(&config(), "message-a", pending, &output)
++            .publish(&config(), "message-a", pending, &control)
+             .unwrap();
+         assert!(owner.get("message-a").unwrap().is_none());
+     }
+     let bounded = owner(1);
+     let (pending, output) = pending();
++    let (_bounded_directory, control, _) = journal(Some(output.clone()));
+     bounded
+-        .publish(&config(), "message-a", pending, &output)
++        .publish(&config(), "message-a", pending, &control)
+         .unwrap();
+     assert!(bounded.get("message-a").unwrap().is_none());
+     assert_eq!(bounded.capacity_refusals().unwrap(), 1);
+     let available = owner(1024 * 1024);
+     let (pending, output) = self::pending();
+     available
+-        .publish(&config(), "message-a", pending, &output)
++        .publish(&config(), "message-a", pending, &control)
+         .unwrap();
+     let captured = available.take("message-a").unwrap().unwrap();
+     assert_eq!(
+@@ -143,9 +194,12 @@
+         output
+     );
+     assert!(available.get("message-a").unwrap().is_none());
+-    let (pending, output) = self::pending();
++    let (pending, _) = self::pending();
+     available
+-        .publish(&config(), "message-a", pending, &output)
++        .publish(&config(), "message-a", pending, &control)
+         .unwrap();
+     assert!(available.get("message-a").unwrap().is_some());
+ }
++
++#[path = "native_turn_source_tests.rs"]
++mod source_tests;
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs
+@@ -0,0 +1,149 @@
++use super::*;
++use codex_hepta_agentd::AgentRunReceipt;
++
++fn intelligence() -> (NativeIntelligenceRunBinding, IntelligenceHandoffFence, AgentRunReceipt) {
++    let binding = NativeIntelligenceRunBinding {
++        run_id: "intelligence:fixture".into(),
++        expected_revision: 7,
++        context_digest: Digest32::of_bytes(b"attached context").to_string(),
++        envelope_digest: Digest32::of_bytes(b"original compilation").to_string(),
++    };
++    // Fleet lifecycle generation deliberately differs from worker generation 1.
++    let handoff = IntelligenceHandoffFence { revision: 7, generation: 9 };
++    let ack = AgentRunReceipt {
++        run_id: binding.run_id.clone(),
++        revision: 8,
++        phase: AgentRunPhase::Dispatched,
++        context_digest: Some(binding.context_digest.clone()),
++        compilation_receipt_digest: Some(binding.envelope_digest.clone()),
++        authority_epoch: 3,
++        generation: handoff.generation,
++        fence_digest: Digest32::of_bytes(b"synthetic test fence").to_string(),
++        deadline_ms: 10_000,
++        cancel_reason: None,
++        cancel_ack_deadline_ms: None,
++        terminal_observed: false,
++        idempotent: false,
++    };
++    (binding, handoff, ack)
++}
++
++#[test]
++fn settled_source_preserves_actual_records_and_legacy_turn_bytes() {
++    let (binding, handoff, ack) = intelligence();
++    let (mut pending, output) = pending();
++    let (_directory, control, dispatch) = journal(Some(output));
++    pending.intelligence_source = Some(
++        PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
++    );
++    let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024);
++    owner.publish(&config(), "message-a", pending, &control).unwrap();
++    let captured = owner.get("message-a").unwrap().unwrap();
++    let source = captured.intelligence_source().unwrap();
++    let body: serde_json::Value = serde_json::from_slice(source.payload()).unwrap();
++    assert_eq!(
++        body,
++        serde_json::json!({
++            "schema": "hepta.native.intelligence-source.v1",
++            "native_request": &dispatch.request,
++            "native_dispatch_revision": dispatch.revision,
++            "native_dispatch": &dispatch.dispatch,
++            "intelligence_run_id": &binding.run_id,
++            "expected_run_revision": binding.expected_revision,
++            "context_digest": &binding.context_digest,
++            "envelope_digest": &binding.envelope_digest,
++            "dispatch_ack": &ack,
++        }),
++    );
++    assert_eq!(source.observed_turn_digest(), captured.digest());
++    assert_eq!(source.settled_revision(), control.native_record("message-a").unwrap().revision);
++    assert_eq!(source.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++
++    let legacy = self::owner(/*maximum_payload_bytes*/ 1024 * 1024);
++    let (pending, _) = self::pending();
++    legacy.publish(&config(), "message-a", pending, &control).unwrap();
++    let legacy = legacy.get("message-a").unwrap().unwrap();
++    assert!(legacy.intelligence_source().is_none());
++    assert_eq!(
++        (captured.digest(), captured.request_payload(), captured.terminal_payload(), captured.output_payload()),
++        (legacy.digest(), legacy.request_payload(), legacy.terminal_payload(), legacy.output_payload()),
++    );
++    let retained = captured.request_payload().len() + captured.terminal_payload().len()
++        + captured.output_payload().len() + source.payload().len();
++    let tight = self::owner(retained - 1);
++    let (mut pending, _) = self::pending();
++    pending.intelligence_source = Some(
++        PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
++    );
++    tight.publish(&config(), "message-a", pending, &control).unwrap();
++    assert!(tight.get("message-a").unwrap().is_none());
++    assert_eq!(tight.capacity_refusals().unwrap(), 1);
++}
++
++#[test]
++fn mismatched_or_nonfresh_ack_cannot_construct_source() {
++    let (_directory, _control, dispatch) = journal(/*output*/ None);
++    for change in 0..11 {
++        let (binding, handoff, mut ack) = intelligence();
++        match change {
++            0 => ack.idempotent = true,
++            1 => ack.phase = AgentRunPhase::ContextAttached,
++            2 => ack.run_id = "another-run".into(),
++            3 => ack.generation = dispatch.request.worker_generation,
++            4 => ack.revision = binding.expected_revision,
++            5 => ack.context_digest = Some(Digest32::of_bytes(b"wrong context").to_string()),
++            6 => ack.compilation_receipt_digest = Some(Digest32::of_bytes(b"wrong envelope").to_string()),
++            7 => ack.terminal_observed = true,
++            8 => ack.cancel_reason = Some("cancelled".into()),
++            9 => ack.cancel_ack_deadline_ms = Some(9000),
++            _ => ack.fence_digest = "x".repeat(8193),
++        }
++        assert!(
++            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).is_err(),
++            "change={change}",
++        );
++    }
++}
++
++#[test]
++fn unsettled_and_rejected_settlement_never_publish_source() {
++    let (binding, handoff, ack) = intelligence();
++    for reject_settlement in [false, true] {
++        let (_directory, mut control, dispatch) = journal(/*output*/ None);
++        let (mut pending, mut output) = pending();
++        pending.intelligence_source = Some(
++            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
++        );
++        if reject_settlement {
++            control.native_started("message-a", output.turn_id.clone()).unwrap();
++            output.turn_id = "wrong-turn".into();
++            assert!(control.settle_native("message-a", output).is_err());
++        }
++        let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024);
++        owner.publish(&config(), "message-a", pending, &control).unwrap();
++        assert!(owner.get("message-a").unwrap().is_none());
++    }
++}
++
++#[test]
++fn a_foreign_frozen_request_or_dispatch_cannot_join_the_settled_owner() {
++    let (binding, handoff, ack) = intelligence();
++    for change in 0..3 {
++        let (mut pending, output) = pending();
++        let (_directory, control, mut foreign) = journal(Some(output));
++        // Only a negative private-constructor fixture; no public caller can
++        // hydrate this pending value or replace the live owner's actual record.
++        match change {
++            0 => foreign.request.principal_id = "another-principal".into(),
++            1 => foreign.request.model = "another-model".into(),
++            _ => foreign.dispatch.as_mut().unwrap().context_digest =
++                Digest32::of_bytes(b"another-dispatch-context").to_string(),
++        }
++        pending.intelligence_source = Some(
++            PendingIntelligenceSource::after_dispatch_ack(&foreign, &binding, handoff, &ack).unwrap(),
++        );
++        let owner = owner(/*maximum_payload_bytes*/ 1024 * 1024);
++        assert!(owner.publish(&config(), "message-a", pending, &control).is_err());
++        assert!(owner.get("message-a").unwrap().is_none());
++    }
++}

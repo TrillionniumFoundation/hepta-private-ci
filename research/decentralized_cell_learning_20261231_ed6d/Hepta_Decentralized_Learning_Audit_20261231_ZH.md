@@ -1,13 +1,13 @@
 # Hepta 去中心化轨迹学习、权重编辑与 Neural Circuit 审计
 
-R2 当前研究报告 V11 · 2026-12-31（America/New_York）  
-完整主线清单：hepta-private-ci `a9685740129f2033fb1d9d8764977e6da1605fc0`；Trillionnium-Chain `660e56ddb933c9a30740599d86ea932d07dc6f5e`。源码候选及既有执行各自绑定独立版本，不能互借资格。
+R2 当前研究报告 V13 · 2026-12-31（America/New_York）  
+完整主线清单：hepta-private-ci `1ca1fefeb8d2adc5b60568a5f84cd629e53ae446`；Trillionnium-Chain `660e56ddb933c9a30740599d86ea932d07dc6f5e`。源码候选及既有执行各自绑定独立版本，不能互借资格。
 
 ## 1. 当前判断与实际新增成果
 
 **可实施的路线已经相当明确：经授权的可见 Agent/MCP 轨迹 → 版本化 Cell 局部学习 → 独立任务评价 → 原 owner 采用 → 后继真实使用 → 多运营商保管与结算。现有仓库有实质代码和有限执行结果，但还没有完成这一整条链，也没有证明用户越多就会自动形成更强 foundation model。**
 
-本轮新增的内部仿射算子编辑、有限 Markov 平稳编辑，已经实际完成两次独立、预冻结、无自动重试的精确控制。它们证明了可利用结构直接计算的具体更新及其边界；没有用这些有限数学结果替代真实模型质量、原生采用或系统收益。
+本轮新增的内部仿射算子编辑、有限 Markov 平稳编辑、R19 四状态物理 reset 投影，已经分别完成三次独立、预冻结、无自动重试的精确控制。它们证明了可利用结构直接计算的具体更新及其边界；没有用这些有限数学结果替代真实模型质量、原生采用或系统收益。
 
 | 本轮对象 | 实际结果 | 精确范围 |
 | --- | --- | --- |
@@ -15,9 +15,12 @@ R2 当前研究报告 V11 · 2026-12-31（America/New_York）
 | 有限 Markov 编辑 candidate001 | 7/7 组，2,109 个断言，39,201 个语义步骤；V8 BigInt；一次执行 | 固定 2/3 状态核、平稳读出、可达域、残差与固定持有时间扩展 |
 | Circuit 临界性与切换 | 原一次执行 15/15 组，2,164 个断言；完整源和 RESULT 继续保全 | 有限比较系统与反例，不是实际神经图或网络测试 |
 | 快速特征 codec | 原一次执行 21 组控制；三档共 15,747 次决策保持 | 同一已曝光 5,249 行；完整流节省约 39.64%–46.76%，没有新样本泛化 |
-| 最新完整主线清单 | 42,428 个 blob，6,853 个含 root 的 tree，全部 tree 身份重算一致 | 全路径/对象完整，不声称每行都完成语义审查 |
-| HMCELL3 新 RunStart 消费者 | 15 路径、6 个拟测试方法；完整新候选已写、正在独立静审 | 0 Rust 构建、0 测试、0 实际采用；默认关闭 |
-| Chain C32 计量诊断 | 6 路径、18 个拟测试方法；独立源码候选 | 0 Rust/测试/业务重放；原 C31 UNKNOWN 不重派 |
+| 最新完整主线清单 | 43,262 个 blob，7,036 个含 root 的 tree 路径，6,568 个唯一 tree 对象身份一致 | 全路径/对象完整，不声称每行都完成语义审查 |
+| R19 四状态物理 reset | 6/6组、533个断言，原一次执行 | 固定有限投影；真实中间reset不等于端点仿射混合 |
+| 原连续物理过程 | 再生公式、Poisson缓存、投影误差与多项式矩优化推导已读审 | 0新连续模拟、0原生优化器，不借有限投影通过数 |
+| HMCELL3 新 RunStart 消费者004 | 17路径、8个拟新方法；六阶段已在隔离目录实际应用，19/19目标源相同 | Bazel原门已启动、结果待定；0 Rust测试/采用，默认关闭 |
+| Native来源侧车001 | 6路径、4新方法与2fixture迁移；独立补丁重放和旧门逐字核对 | 0编译/执行；后继输入及实际评分仍在接线 |
+| Chain C32 计量诊断 | 6路径、18个拟新方法；ROG隔离基线准备中 | 尚无新测试终态；C31原任务已恢复为exit1/4个boundary失败 |
 | CI 并发修复 | PR #8906 已推至 2641e0f；原 required 检查正文保持 | 新 architecture 两个资格 job 仍为 queued，没有通过结果 |
 
 本次续进实际始于 **2026-12-31 08:33:04 纽约时间（13:33:04 UTC）**。此报告编制时尚未达到 20 小时；没有创建按小时续研任务，没有用长时间空转或重复实验充当研究。工作仍在推进，所有 blocker 未闭合。
@@ -28,22 +31,11 @@ R2 当前研究报告 V11 · 2026-12-31（America/New_York）
 
 ### 2.1 Hepta 最新完整范围
 
-a968 主线共有 **49,280 个非 root 条目：42,428 个 blob、6,852 个子 tree，0 gitlink**。逻辑文件字节总和为 1,034,038,060 B，按每条路径累计，不是物理 Git 仓库占用。对全部 6,853 个 tree 依 Git 的原始对象编码重建，身份不匹配为零；两次大目录递归查询失败后转为完整分树读取，失败响应没有当成完整结果。
+1ca 主线共有 **50,297个非root条目：43,262个blob、7,035个子tree、0gitlink**。逻辑文件字节总和1,051,520,529B，按每条路径累计。7,036个tree路径对应6,568个唯一tree对象，身份重建不匹配0；完整清单不等于逐行语义审查。
 
-相对上一完整 cut `7600a0becdf68f7afebb9ccc8baf6b96f397ffc5`：
+相对上一完整a968 cut，新增834个blob、修改3个、删除0个，共837个blob路径/1,027个含tree条目变化。根目录只有research和tools变化，**codex-rs子树相同**。27次增量tree读取均未截断。
 
-| 变化 | 数量 |
-| --- | ---: |
-| 新增 blob 路径 | 496 |
-| 修改 blob 路径 | 6 |
-| 删除 blob 路径 | 0 |
-| 全部变化条目（含 tree） | 601 |
-| 变化的顶层目录 | research、tools |
-| codex-rs 整棵子树 | 完全相同 |
-
-旧 cut 的 6,768 个 tree 也根据完整差异重建核对一致。因此上一轮 27 个 Rust 增量的固定审阅没有被这一段新增研究文件改写；新主线的研究成果仍需要逐项审阅，不能因为 Rust 不变就不看。
-
-完整 JSONL 为 9,706,896 B，SHA256 `2c1e096b388a15bd95a94111bba4329b358f5b0335189b580c4fd919588e6a90`。Git 保留分片 gzip 及重组索引；Library 保存原 21 份 JSONL 分片和四份元数据的完整 ZIP。见 [a968 清单与差异](R2/latest_a968/README_ZH.md)、[摘要](R2/latest_a968/SUMMARY.json)、[完整差异](R2/latest_a968/DIFF_7600_TO_A968.json)。
+完整JSONL为9,940,395B，SHA256 `47bc033f046c51bbbf8b2187c8f23ebdc6e30ed92ea75f838f856bfc18fffbe0`。恢复时核对已发布a968原gzip分片、合并字节、CRC及完整解压身份；由原树与新完整对象重建1ca。没有用compare被截断的300项列表冒充完整差异。见[完整新清单](R2/latest_1ca/COMPLETE_INVENTORY_MANIFEST.json)、[全部差异](R2/latest_1ca/DELTA_FROM_A968.json)、[新增tree原件](R2/latest_1ca/INCREMENTAL_TREE_OBJECTS.json)。完整文本尚未另存新Library版本；已发布原a968分片和增量足以重建该固定树。
 
 ### 2.2 新主线的 HCSN 与 NDU 成果
 
@@ -57,12 +49,15 @@ a968 主线共有 **49,280 个非 root 条目：42,428 个 blob、6,852 个子 t
 | 多观察通道 H/M 缓存编辑 | 有限窗口、proper 策略、完整 Bellman 校验的条件理论 | 本次范围内没有对应已运行实现；单通道三对角优势不能直接搬用 |
 | NDU TV24 | 原 24 候选调用：10 返回、14 拒绝；10 独立参考；原终态 exit 0 | 固定精确律/CDF，不是耦合非线性 NDU 全局极值或自然收益 |
 | 两矩核、TV104 适配 | 原两个 ordinary unittest 各 8/8，通过日志和终态已读 | 51/21 个 API 位置是静态计划，不是新增动态计数 |
-| 有号联合 DAG、inner gap | 原完整源码与独立审阅存在 | 新测试和科学执行尚未完成 |
+| 有号联合DAG/TV104-DAG | 原ordinary分别8/8、10/10，终态已读 | 固定有号联合语义，不是自然数据或全部动态策略 |
+| approximate inner gap | 原22候选：8返回/14拒绝，8独立参考、原终态exit0 | 真实MP1/P256 future producer仍未接通 |
 | 原四模态执行器 | FourRegistry、JointForward、JointOwner 及旧目标实际动作/恢复证据 | 新 P256 目标、配对自然数据、真实未来 producer 尚未接通 |
 
 HCSN 的 64 位 loader 会重求解；32 位及有限效用 loader 重建对象并核 Bellman 行。成本与运行时身份不能因同名而合并。跨实现 16 案例对照在该 cut 只有派生摘要，原 JSON 尚未上传；原 Colab 请求的 allocation/execution/release 仍 UNKNOWN。
 
 本根线程完整读取 NDU 当前架构、多个 README、TV24 参考摘要/接受/终态、两组普通测试 stderr/终态，未重跑原科学。HCSN 子审阅另有 29 个固定 blob 的完整/选段范围索引。见 [HCSN 增量审计](R2/latest_a968/MAIN_A968_HCSN_AUDIT_ZH.md)、[NDU/Cell 复核](R2/latest_a968/NDU_CELL_REVIEW_ZH.md)。
+
+1ca 新增审读还确认：leaf9、Q32桥10、frozen family6均有各自原ordinary通过终态；计划API数量不是动态计量。Gap22实际829 attempted/824 completed primitives、1,683/1,681 checkpoints，失败前费用全部保留。新矩形下界与同点Gap11仍为source-only，不能借Gap22结果。当前tabular检索已有predict→排序→context数值消费；新Memory logits进入Intuition是另一缺口。完整来源/范围见[1ca NDU审计](R2/latest_1ca/NDU_CELL_ROOT_AUDIT_ZH.md)和[HCSN/PRED/Memory增量审计](R2/latest_1ca/HCSN_MEMORY_AUDIT_ZH.md)。
 
 关键工程事实是：普通 Cell 决策仍按合法候选 activation 选一个输出；带有 ndu_snapshot_digest 不等于执行 M20。已有研究用组合接口也不是普通 Agentd 已采用新全局目标。源码存在、固定小模型最优、自然任务净收益是不同完成项。
 
@@ -70,9 +65,9 @@ HCSN 的 64 位 loader 会重求解；32 位及有限效用 loader 重建对象�
 
 Chain main 仍固定于 `660e56dd`，实际集成切片在 [PR #1120](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1120)，C30 source=e415a434、metadata=720d318e。原 34/34 publication 与 44/44 source 控制保留，旧 57 项没有重跑。
 
-**原 16-worker、4 秒压力确认门尚未通过，HOLD_NO_GO 保持。** R3 已定位本地 History 重放、资源等待及未覆盖尾段；七个 submission ACK 不是独立确认成功。C31 原 job `1a2ce18f20a-13a23-5e95` 的终态仍未知。
+**原 16-worker、4 秒压力确认门尚未通过，HOLD_NO_GO 保持。** R3 已定位本地 History 重放、资源等待及未覆盖尾段；七个 submission ACK 不是独立确认成功。C31原job `1a2ce18f20a-13a23-5e95` 已找回authoritative终态：**failed、exit1**，完整supervisor stdout2,718B、无截断、stderr0。三组原门分别44/44、16/16、44/44通过；project boundary242方法有4失败。可见失败因目标负控前先触发“incomplete explicit v31 publication paths”；完整独立gate日志和原源身份继续恢复。这不是压力门通过，也没有重派原任务。见[原status与stream](R2/chain_c31/ORIGINAL_JOB_RECOVERY.json)。
 
-新 C32 只补真实计量接口：同一 caller Instant epoch、同步 parse/import 外侧的累计进程 CPU 计数器括号、Linux 实际 PID/TID/starttime/namespace 端点、五阶段及尾段覆盖。该差值只作为声明累计计数器语义下的包含窗口；精确 request CPU、物理 CPU、child/deferred 覆盖不作推定。原四阶段 PhaseCost、容量、截止和最终资格门没有放宽；0 新原生或压力执行。
+新 C32 只补真实计量接口：同一 caller Instant epoch、同步 parse/import 外侧的累计进程 CPU 计数器括号、Linux 实际 PID/TID/starttime/namespace 端点、五阶段及尾段覆盖。该差值只作为声明累计计数器语义下的包含窗口；精确 request CPU、物理 CPU、child/deferred 覆盖不作推定。原四阶段PhaseCost、容量、截止和最终资格门没有放宽。C32的18方法正在ROG隔离来源准备；当前没有测试成功或新压力执行。
 
 ## 3. 去中心化轨迹学习应怎样接入现有系统
 
@@ -106,15 +101,17 @@ Chain main 仍固定于 `660e56dd`，实际集成切片在 [PR #1120](https://gi
 
 生命周期审计确认：CellPopulationRun 冻结完整有序 definition 表；reset 保留旧 definition；Sparse split_state 是纯数值 payload，不是升级授权。Temporal 专用 genesis 不能直接用于 HMCELL3 更换模型。共享 CLI bootstrap 已存在，但所读 compose 没有把 parameter plasticity 资源接入；programmatic 同 live writer producer 则确实存在。
 
-新 Memory RunStart candidate003 已写出：
+新Memory RunStart candidate004已修复003审出的三项源级问题：HMCELL3 bias槽位、port重入可能Sparse回退、完整legal candidate-set未绑定。原003及错误原件保留；004共17路径、8个拟新方法，独立全文静审已完成，Recover仍无新测试覆盖。
 
-原认证/持久 RunStart → State 当前检查 → 默认 None 的 host provider → 完整原 record/canonical snapshot/Cell 表绑定 → 再次原 AuthBus/Fleet 检查 → 原 bounded runner → 真实 HMCELL3 forward → 原 Cell prepare/infer/decide/commit → canonical neural receipt。
+原认证/持久RunStart → State当前检查 → 默认None的host provider → 完整原record/canonical snapshot/Cell表 → 原AuthBus/Fleet复核 → 原bounded runner → HMCELL3 forward → 原Cell prepare/infer/decide/commit → neural receipt。
 
-原 model_tuple_digest、prompt_registry_digest、artifact_set_digest 含义全部保留。新 support descriptor 通过原 artifact manifest 和独立 VerifiedArtifactSelectionV1 绑定，没有用自造选择 token 授权。CURRENT 失败关闭缓存；部分已提交前缀保留；未知/pending 不重新数值派发；同 run 重试读取原 receipt。原全局 run→文件唯一映射仍属于可信宿主。
+原model_tuple_digest、prompt_registry_digest、artifact_set_digest语义保留。support descriptor通过原artifact manifest与独立VerifiedArtifactSelectionV1绑定，完整候选集在support/frontier与实际调用双入口重验。CURRENT失败关闭缓存；部分已提交前缀保留；UNKNOWN/pending不重新数值派发；同run重试读取原receipt。默认关闭，尚无真实采用。
 
-独立静审已发现三个必须修复的源级问题：合成 HMCELL3 权重槽位与预期第一 logit 断言错配；port 取走可选资源后，重复调用可能转入原 Sparse 分支；canonical snapshot 不含完整合法候选集，新 support/frontier 尚未另绑原 candidate_set_digest。当前 canonical driver 在失败后退出，所以不能声称已发生线上回退；但候选必须补上端口层保持/拒绝、原合法候选摘要的双入口核对及相应控制；当前拟测试也只走 Fresh，尚未覆盖 Recover。003 原件保留，修订另版，不能先标为通过。
+六阶段A/B/C/D/E/E2增删分别281/229/174/322/428/224行，根文本重放与实际隔离git apply均完成。实际19/19文件与冻结后像一致（004的17加前件2fixture）。准备检查因两个旧fixture末尾空行exit1，原失败保留。官方Bazel9.0.0身份已核，精确`just bazel-lock-update`首次任务已launch；尚无锁生成成功终态、Rust编译或测试成功。原test→fix→fmt顺序保持。
 
-候选的实际输入目前限定为原 objective_function 字节，输出摘要进入神经 trace。**这还不是任意 MCP 轨迹消费，也未证明 intuition 评分数值依赖新 logits。** 六个拟方法使用合成但原签名/原持久对象；真实 daemon 端到端、CLI 配装、新模型独立发行与真实收益仍未通过。源级审查正在继续，未启动新 native。
+**实际输入仍是objective_function字节，输出是神经trace；尚未证明Intuition评分数值依赖新logits。** 新[Native来源侧车001](R2/native_intelligence_source001/DESIGN_ZH.md)已写6路径/4新方法：原非幂等dispatch ACK后冻结实际NativeRequest、持久dispatch和完整ACK；同control完成settle后才把只读侧车附着到opaque turn。根独立重放完整/分阶段补丁，6后像相同，原ACK门、冷重放块、V1摘要块逐字保持；这仍是source-only，0Rust/native。
+
+侧车只供后继另一次已授权RunStart读取。原Objective/完整RunStart与terminal ACK body没有凭空补齐，也没有把完成后的结果塞回本次动作前输入。State旧request克隆与worker effectiveRequest之间的传递仍需贯通，且Q24/Q32不能替代效用单位或校准。见[精确source→score映射](R2/memory_next_run_candidate004/SOURCE_TO_SCORE_ZH.md)。
 
 见 [固定生命周期审计](R2/memory_lifecycle/LIFECYCLE_REVIEW_ZH.md)、[修正后的原字段合同](R2/memory_next_run_contract_002/CONTRACT_ZH.md)。同 run 热迁移另需真实 drain、持久 fence、状态迁移、新 writer 与路由交接；新开文件不是恢复。
 
@@ -192,7 +189,19 @@ R_q^{(a_1)}-R_q^{(a_0)}
 
 不同 reset 的 \(C_0\) 商图粘合也不同，不能无声明识别为同一 Banach 空间。每个 q 的 resolvent 差秩一不推出固定物理 T 的传播差秩一；确定不应期不能由有限固定 CTMC 隐藏阶段精确代替。独立 CTMC 稿同时区分 q-resolvent、uniformization 和固定时间指数；增加虚 Poisson 步不能产生新增 useful work。
 
-[完整 reset 推导](R2/physical_reset_bridge/RESET_PARAMETER_BRIDGE_ZH.md)、[CTMC 扩展](R2/physical_reset_bridge/CTMC_GENERATOR_BRIDGE_ZH.md)、[范围勘误](R2/physical_reset_bridge/CTMC_SCOPE_CORRECTION_ZH.md)和主审记录已固定。四状态原物理参数控制正在独立编写与冻结；截至本报告没有执行该新控制。
+[完整 reset 推导](R2/physical_reset_bridge/RESET_PARAMETER_BRIDGE_ZH.md)、[CTMC 扩展](R2/physical_reset_bridge/CTMC_GENERATOR_BRIDGE_ZH.md)、[范围勘误](R2/physical_reset_bridge/CTMC_SCOPE_CORRECTION_ZH.md)和主审记录已固定。四状态原物理参数控制现已按冻结源唯一执行：6/6组、533个断言，5,755个有理数构造、4,414次算术、20,911次GCD迭代。科学Date.now观测11ms、外层13ms，CPU/RSS未知。真实reset中点与端点弦线不共线的精确minor为−466/9765；显式随机reset的p=1/2对应弦线31/59。它只证明原固定投影，0native/model/用户/owner采用。见[原完整执行](R2/r19_reset_four_state_candidate001/ACTUAL_READOUT_ZH.md)。
+
+### 4.5 原物理长期目标、投影误差与多项式矩
+
+新的[再生推导](R2/physical_regenerative/THEORY_ZH.md)直接使用活动生成元`(D f''−β f')/s`、命中0后确定不应期h再reset到a。原周期均值为T=h+sa/β，Green密度为K=(s/β)[exp(−b max(y−a,0))−exp(−by)]，b=β/D。物理奖励是周期奖励/T，不能拿嵌入跳链平均或有限投影平稳分布代替。
+
+对分段常奖励，在每一共同分区内R=Aa+B exp(ba)+C；H=R'T−RT'满足H'=R''T，所以非平坦时至多一个内部驻点。线性保护边界最多两个。Poisson缓存003另对固定有限投影共享基线方程，完整最终舍入误差已列明；原001记号冲突及002修正保留。
+
+[投影桥](R2/physical_regenerative/PROJECTION_BRIDGE_ZH.md)给出`ν=µΠ`与`ρ=||νQ−ν||₁`，再由共同小化系数δ获得`||πQ−ν||₁≤min(2,ρ/δ)`，同时计分区、尾部与奖励逼近项。δ很小时界可能无用；当前没有计算实际ρ或宣称新精度达标。
+
+[多项式矩推导](R2/polynomial_reset/THEORY_ZH.md)进一步对总次数d≥1的P(R₁/T,…,Rₖ/T)构造N=TᵈP及H=TN'−dT'N。H在实指数多项式环境空间中，非平坦驻点计重数不超过d(d+5)/2−1；d=1保留原更紧的一根界，二次类保守界6；d=0是常数退化，另行处理。保护多项式、平坦段、切点孤立可行、实际编码参数与所有系数/求根费用单列。多项式的有穷根数不等于已经实现数值根隔离。
+
+以上全文与独立复核已保全；它们推进的是条件数学与确定算法范围，**0新连续求解/模拟、0原生优化器**，没有证明一般NDU或端到端训练全面优于BP。
 
 ## 5. Cell 之间怎样形成高效而可靠的 Circuit
 
@@ -258,15 +267,15 @@ HIA 的价值在于确定的机器码后端、ABI、数值布局、带界算子�
 
 ## 8. 已发布内容与当前工程状态
 
-研究分支 [PR #8911](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8911)保留并行 R3，本轮通过当前 head 为父、expected_sha、force=false 继续提交。不会改写或删除并行 HIA 分支。内部 rank-one 原执行已在 a08faef 后发布，元数据更正在 91af880。新 Markov 原件、a968 清单、物理 reset 推导和审阅作为当前增量发布。
+研究分支 [PR #8911](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8911)保留并行 R3，本轮通过当前 head 为父、expected_sha、force=false 继续提交。不会改写或删除并行 HIA 分支。内部 rank-one 原执行已在 a08faef 后发布，元数据更正在 91af880。V12提交097c5149已把43个新增/更新文件逐一全文回读核对；V13将完整1ca清单、原结果恢复、连续物理推导、Memory来源候选和当前状态合并到本报告。
 
 独立 [CI PR #8906](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8906)已推进到 `2641e0f05f1202d6a29df533df0787bc0e4fcc21`。只把 architecture 的 concurrency 从 workflow 移到具体 qualification job，并按原分支与 matrix lane 分组；required 原 always() 与全部拒绝检查字节不变。PyYAML 6.0.3 结构核对通过，这不是 CI 执行通过。run `53056637561` 的 base-merge/source-head 当前仍 queued。
 
 旧候选把 required 改成 !cancelled() 的建议没有发布；因 GitHub 保护分支可能接受 skipped/neutral，该建议不能证明取消时拒绝合并。独立更正保留，不靠放宽 required checks 解决排队。
 
-直接仿射八组的独立 CI run `53053205769`、job `164280278094` 仍 queued，没有科学结果；它与实际完成的内部 rank-one 九组、Markov 七组是三个不同对象。原 Mac 完整 checkout、C31 等 UNKNOWN 任务保持原身份，没有重新派发。
+直接仿射八组的独立 CI run `53053205769`、job `164280278094` 仍 queued，没有科学结果；它与实际完成的内部 rank-one 九组、Markov 七组是三个不同对象。原未知任务按原身份查证，没有换key重派。C31现已查得exit1；pocket4旧positive准备原job查得exit0但native0。未获终态的其他任务继续保持UNKNOWN。
 
-执行器多次恢复/离线，最近 workspace 原件仍在，/tmp 已重置；H 通道最后仍返回 tunnel_client_not_seen。能做的源码审阅、精确有限数学控制和 Git 发布持续推进，受原生环境阻塞的 gate 继续按实况开放。
+本地执行器仍离线/502；H通道已恢复部分实际主机访问，Mac/x230/pocket4/ROG按各自真实调用结果记账。Memory004隔离资格已从来源准备推进到Bazel首次launch，Chain C32在ROG准备。原科学已在Git持久化，functions运行时替换后从原件恢复，0科学重跑；新Library版本尚未生成，不能把Git发布回执写成Library保存成功。
 
 ## 9. 剩余 blocker 与实际闭合条件
 
@@ -274,13 +283,13 @@ HIA 的价值在于确定的机器码后端、ABI、数值布局、带界算子�
 | --- | --- | --- |
 | 实际模型输入/轨迹 | 可见 cohort 与 callback 接线已有候选/独立旧资格 | 原输入 owner 绑定实际消费，覆盖并发、缺失、撤销与延迟反馈 |
 | 可写参数 | materializer002、Q12 profile001 已静审 | 原 V3 输出到完整实际 HMCELL3 bytes 的原生链，保留全部拒绝 |
-| 下一任务采用 | 新 RunStart 消费者 candidate003 已写 | 编译/完整项目门、原选择与宿主配装、真实评分消费、后继任务 |
+| 下一任务采用 | candidate004修源完成，19文件实际准备，Bazel原门启动；侧车001独立源审 | 完整项目门、真实effective评分、原选择/配装及后继任务 |
 | 同 run 迁移 | 既有 handoff 协议可复用 | Sparse/Memory 实际 fence、状态政策、route 与恢复 |
-| 原物理编辑 | reset rank-one 条件证明已审 | 冻结四状态精确控制；再接原 profile 的数值误差与 owner |
+| 原物理编辑 | 四状态6/6实际；再生/Poisson/多项式矩与投影桥已审 | 实际原物理优化器、误差/完整成本及owner消费 |
 | NDU | 固定小模型、CDF/普通测试已有结果 | 同目标真实 producer、配对条件律、完整成本和 owner 动作 |
 | Circuit 组织 | 稳定/切换/通信理论和有限控制 | 实际图学习的同预算因果对照、异步完整历史及保持 |
 | HIA | 原子核和新完整候选并存 | 每个新候选自己的 admit/refinement/native/ABI 与真实消费者 |
-| Chain 压力 | C30 有限功能通过；C31 UNKNOWN；C32 源码 | 原 16-worker、4 秒独立确认门和真实阶段成本 |
+| Chain 压力 | C30有限功能通过；C31恢复exit1；C32实际资格准备 | 原4项失败修复及完整原门；16-worker/4秒确认与真实成本 |
 | 多运营商与支付 | 接口/局部证据存在 | 独立运营商保管/发现/加载/撤销/消费/结算闭环 |
 | foundation/RSI | 可组合架构与具体学习候选 | 教师关闭、未来任务、跨来源保持及改进器多代因果收益 |
 
@@ -291,7 +300,7 @@ HIA 的价值在于确定的机器码后端、ABI、数值布局、带界算子�
 - [当前机器状态](R2/CURRENT_STATUS.json)：当前固定来源、实际执行和开放项。
 - [Markov 原执行](R2/markov_rank_one_candidate001/ACTUAL_READOUT_ZH.md)：7 组与原始 RESULT、协议、源、前后独审。
 - [内部算子原执行](R2/operator_rank_one_edit/ACTUAL_READOUT_ZH.md)：9 组与修订/元数据更正。
-- [完整清单与差异](R2/latest_a968/README_ZH.md)：42,428 文件和全部 tree 身份。
+- [1ca完整清单](R2/latest_1ca/COMPLETE_INVENTORY_MANIFEST.json)与[增量审读](R2/latest_1ca/NDU_CELL_ROOT_AUDIT_ZH.md)：43,262文件和全部tree对象身份；原a968清单继续保留。
 - [HCSN 增量审计](R2/latest_a968/MAIN_A968_HCSN_AUDIT_ZH.md)：先验、额度、效用、模型 profile 及既有结果。
 - [生命周期审计](R2/memory_lifecycle/LIFECYCLE_REVIEW_ZH.md)：原 owner、CURRENT、handoff 与下一任务接点。
 - [物理 reset 推导](R2/physical_reset_bridge/RESET_PARAMETER_BRIDGE_ZH.md)：从原物理参数到有限秩一差。

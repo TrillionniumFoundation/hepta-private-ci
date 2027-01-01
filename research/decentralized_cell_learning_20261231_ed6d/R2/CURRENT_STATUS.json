@@ -1,7 +1,7 @@
 {
   "schema": "hepta.decentralized-learning.current-status.v11",
-  "report_state": "V12_PROGRESS_WITH_V11_STABLE_REPORT",
-  "source_inventory_hepta": "325d08350a779e25d7b0089fd6dd7ace603ce958",
+  "report_state": "V13_FULL_REPORT_WITH_COMPLETE_1CA_INVENTORY",
+  "source_inventory_hepta": "1ca1fefeb8d2adc5b60568a5f84cd629e53ae446",
   "source_inventory_chain_main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
   "published": {
     "mcp_projection": {
@@ -115,8 +115,8 @@
   "all_blockers_closed": false,
   "twenty_hours_claimed_complete": false,
   "timed_automations_created": 0,
-  "latest_complete_hepta_inventory": "a9685740129f2033fb1d9d8764977e6da1605fc0",
-  "latest_complete_hepta_blob_files": 42428,
+  "latest_complete_hepta_inventory": "1ca1fefeb8d2adc5b60568a5f84cd629e53ae446",
+  "latest_complete_hepta_blob_files": 43262,
   "ci_latest_published_head": "2641e0f05f1202d6a29df533df0787bc0e4fcc21",
   "additional_completed": {
     "sequential_usefulness_exact_groups": 6,
@@ -125,8 +125,8 @@
     "new_model_training_in_these_controls": 0,
     "ci_final_local_controls": 83
   },
-  "latest_complete_hepta_blob_bytes": 1034038060,
-  "status_observation_cutoff_utc": "2027-01-01 00:48:22 UTC",
+  "latest_complete_hepta_blob_bytes": 1051520529,
+  "status_observation_cutoff_utc": "2027-01-01 01:21:47 UTC",
   "operator_profile_comparison": {
     "paired_rows": 5249,
     "model_forwards": 10498,
@@ -248,15 +248,15 @@
     "blob_files": 40807,
     "declared_blob_bytes": 981639138
   },
-  "latest_complete_hepta_subtrees_excluding_root": 6852,
+  "latest_complete_hepta_subtrees_excluding_root": 7035,
   "latest_complete_hepta_inventory_raw": {
-    "bytes": 9706896,
-    "sha256": "2c1e096b388a15bd95a94111bba4329b358f5b0335189b580c4fd919588e6a90",
-    "git_path": "R2/latest_a968",
-    "library_file_id": "libfile_fde3_f-ba98018f67b48191be839afd3557ac0d_8da960a3c0b48191a74898256d846263",
-    "library_version": 0
+    "bytes": 9940395,
+    "sha256": "47bc033f046c51bbbf8b2187c8f23ebdc6e30ed92ea75f838f856bfc18fffbe0",
+    "full_jsonl_in_memory": true,
+    "new_library_version": false,
+    "reconstructible_from_published_a968_and_incremental_tree_objects": true
   },
-  "latest_main_observed_but_not_complete_inventory": "1ca1fefeb8d2adc5b60568a5f84cd629e53ae446",
+  "latest_main_observed_but_not_complete_inventory": null,
   "new_fast_codec": {
     "source_manifest_sha256": "c44f13ca31aab939f75c03473e76d555df7e8aa4dc77ef80d05026b49dcefd57",
     "result_git_blob": "271ce933fcf2b4047da5a8355e43c75d1bb7fc19",
@@ -530,7 +530,8 @@
       "pressure_runs": 0,
       "exact_request_cpu": null,
       "qualification": false,
-      "root_review": "2f6db2ca0a7bd3bbacc6bcd815712bf82223d863"
+      "root_review": "2f6db2ca0a7bd3bbacc6bcd815712bf82223d863",
+      "current_preparation": "ROG isolated exact baseline preparation underway; 18 method run not yet observed"
     },
     "memory_next_run004": {
       "full_payload_git_blob": "d7f2d8d4c350299ae7d3a8ecbc908ee300eaee25",
@@ -553,13 +554,63 @@
           224
         ],
         "author_source_only": true,
-        "root_stage_review_pending": true,
-        "native": 0
+        "root_stage_review_pending": false,
+        "native": 0,
+        "root_strict_replay_hunks": 28,
+        "final_source_paths_exact": 19
       },
       "actual_visible_mcp_input_bound": false,
       "intuition_score_dependency_established": false,
       "recover_mode_test_coverage": false,
-      "bazel_lock_generation": "NOT_RUN"
+      "bazel_lock_generation": {
+        "state": "LAUNCHED_TERMINAL_PENDING",
+        "job": "1a2ced388a4-13a23-6097",
+        "key": "hepta-memory004-bazel-lock-001-ed6d",
+        "exact_command": "/home/alex/.cargo/bin/just bazel-lock-update",
+        "plan_blob": "05c2fb2d02a25adb0777943712b50bacdb195bd0",
+        "version": "9.0.0",
+        "binary_sha256": "c44a93f25398c68f904fa1d19b61d321de6c0d2f09dca375d7bc0dc9b9428403",
+        "success_claimed": false
+      },
+      "preparation": {
+        "host": "pocket4",
+        "job": "1a2cece8af7-13a23-604d",
+        "state": "failed",
+        "exit_code": 1,
+        "git_apply_six_stages_success": true,
+        "source_paths_exact": 19,
+        "source_mismatch": 0,
+        "failure": "git diff --cached --check: existing two fixture terminal blank lines",
+        "rust_builds": 0,
+        "tests": 0
+      },
+      "native_gate_addendum": {
+        "blob": "cf05fc875a3425bd87e4a98482925dd5bc419cbb",
+        "needs_source_built_cli": true,
+        "cli_command": "cargo build --locked -p codex-cli --bin codex",
+        "source_same_fixed_tree": true,
+        "default_two_project_tests_required": true,
+        "cli_started": false
+      }
+    },
+    "native_intelligence_source001": {
+      "bundle": "bb5c7694a8632f624a9bbd75b0845135015a76e0",
+      "root_review": "ddb24719e4f63c4e55503d41388d00a1d28629d6",
+      "source_paths": 6,
+      "authored_methods": 4,
+      "migrated_methods": 2,
+      "source_lines_changed": 470,
+      "stages_changed_lines": [
+        318,
+        152
+      ],
+      "full_patch_hunks_replayed": 20,
+      "staged_patch_hunks_replayed": 21,
+      "source_identity_mismatches": 0,
+      "native": 0,
+      "actual_utility_consumer": false,
+      "production_applied": false,
+      "ack_rpc_fault_injection": false
     }
   },
   "publication_context": {
@@ -570,8 +621,8 @@
     "historical_status_fields_preserved": true
   },
   "environment": {
-    "local_executor": "offline or exec-server502",
-    "heptaruntime": "tunnel_client_not_seen",
+    "local_executor": "offline; last real capability check502",
+    "heptaruntime": "Mac/x230 read-only health succeeded; pocket4 actual source preparation succeeded except recorded whitespace check; ROG source preparation underway.",
     "unknown_jobs_not_relaunched": true,
     "executor_restored_observation_utc": "2026-12-31T23:34:34Z",
     "executor_current_status": "offline; fresh post-runtime-reset exec-server capability probe returned502",
@@ -599,26 +650,35 @@
   },
   "timezone": "America/New_York",
   "latest_inventory_diff": {
-    "from": "7600a0becdf68f7afebb9ccc8baf6b96f397ffc5",
-    "to": "a9685740129f2033fb1d9d8764977e6da1605fc0",
-    "from_blob_files": 41932,
-    "to_blob_files": 42428,
-    "from_subtrees_excluding_root": 6767,
-    "to_subtrees_excluding_root": 6852,
-    "old_tree_objects_recomputed": 6768,
-    "old_tree_identity_mismatches": 0,
-    "changed_entries": 601,
-    "changed_blob_paths": 502,
-    "added_blobs": 496,
+    "schema": "hepta.complete-repository-inventory.v1",
+    "commit": "1ca1fefeb8d2adc5b60568a5f84cd629e53ae446",
+    "root_tree": "5228cea79e9a55b82a90bc3090ecbf15966a9763",
+    "entries": 50297,
+    "blob_files": 43262,
+    "subtrees_excluding_root": 7035,
+    "gitlinks": 0,
+    "declared_blob_bytes": 1051520529,
+    "tree_paths_including_root": 7036,
+    "unique_tree_objects_verified": 6568,
+    "tree_identity_mismatches": 0,
+    "full_jsonl_bytes": 9940395,
+    "full_jsonl_sha256": "47bc033f046c51bbbf8b2187c8f23ebdc6e30ed92ea75f838f856bfc18fffbe0",
+    "full_jsonl_serialization": "fields follow path,mode,type,sha,size from reconstructed entries; lexicographic UTF-16 path order; JSON.stringify per line; final newline",
+    "changed_from": "a9685740129f2033fb1d9d8764977e6da1605fc0",
+    "changed_entries": 1027,
+    "changed_blob_paths": 837,
+    "added_blobs": 834,
     "removed_blobs": 0,
-    "modified_blobs": 6,
-    "product_codex_rs_tree_unchanged": true,
-    "top_level_changes": [
+    "modified_blobs": 3,
+    "top_level_changed": [
       "research",
       "tools"
     ],
-    "tree_diff_api_calls": 13,
-    "semantic_line_review_claim": false
+    "product_codex_rs_tree_unchanged": true,
+    "incremental_tree_api_reads": 27,
+    "recursive_truncations": 0,
+    "semantic_line_review_claim": false,
+    "scientific_executions": 0
   },
   "ci_lane_concurrency": {
     "branch": "fix/hepta-ci-artifact-scope-20261231-ed6d",
@@ -703,7 +763,12 @@
     "compare_files_returned": 300,
     "compare_is_not_complete_file_inventory": true,
     "tree_fetches_completed_before_runtime_reset": 27,
-    "final_new_inventory_reconstruction_not_retained": true
+    "final_new_inventory_reconstruction_not_retained": false,
+    "post_reset_reconstruction_completed": true,
+    "tree_paths": 7036,
+    "unique_tree_objects": 6568,
+    "mismatches": 0,
+    "semantic_all_lines_reviewed": false
   },
   "r19_reset_four_state_actual": {
     "execution_id": "r19_reset_four_state_candidate001/functions_v8_001",
@@ -745,11 +810,92 @@
   "physical_regenerative": {
     "theory": "6b61fd2e290a8590f49c51bb4f212296a1d8d422",
     "root_full_read": true,
-    "peer_review": "IN_PROGRESS",
+    "peer_review": "5485eeb1e2f9e67594dfbd7eaecb62368f7e56e7",
     "new_simulations": 0,
     "new_solvers": 0,
     "native": 0,
     "optimizer_implemented": false,
-    "projection_scope_readback": "6b22bd7dabea801dc8deaf4d9b1223d39c2427d7"
+    "projection_scope_readback": "6b22bd7dabea801dc8deaf4d9b1223d39c2427d7",
+    "projection_bridge": {
+      "source": "80673b86942db5337094be0e2172f00d9c23ce6d",
+      "peer": "df9a5837c4d71b5ca454c0af9e2b4459aa496b50",
+      "root_full_read": true,
+      "new_runs": 0
+    },
+    "polynomial_moments": {
+      "source": "0f9389f22c38f747488e705bfd752b3481bbac62",
+      "root_full_review": "cbfe1c95b80b2e38ce911ce849c8e73cf37c7c76",
+      "formula_peer_scope": "bc9b9d025dc198a76406e693ad010d22f609304d",
+      "new_runs": 0,
+      "numerical_root_isolator": false
+    }
+  },
+  "chain_c31_original_recovery": {
+    "job": "1a2ce18f20a-13a23-5e95",
+    "host": "mac",
+    "state": "failed",
+    "exit_code": 1,
+    "stdout_bytes": 2718,
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "log_truncated": false,
+    "restarts": 0,
+    "summary_gates": [
+      {
+        "methods": 44,
+        "passed": 44
+      },
+      {
+        "methods": 16,
+        "passed": 16
+      },
+      {
+        "methods": 44,
+        "passed": 44
+      },
+      {
+        "methods": 242,
+        "failures": 4
+      }
+    ],
+    "raw_record_blob": "6405a386a0cf0f30ca29319b5b8f298490cdc2b1",
+    "full_separate_gate_logs_recovered": false,
+    "pressure_qualification": false
+  },
+  "upstream_1ca": {
+    "hcsn_audit_bundle": "fc80cdf9166d02210a8e16daa9abf5cdd96bfdc8",
+    "hcsn_status": "6eb4fd4c2dbb117b3f2f7ada0b24de8fa4bea096",
+    "root_ndu_audit": "eab66f884f5010f5d0eb835c973ced1625d06f5f",
+    "old_actuals": {
+      "leaf": 9,
+      "q32": 10,
+      "dag": 8,
+      "tv104_dag": 10,
+      "frozen_family": 6,
+      "gap_candidate_calls": 22,
+      "gap_returns": 8,
+      "gap_rejections": 14,
+      "gap_independent_references": 8
+    },
+    "new_reruns": 0,
+    "existing_tabular_predict_numeric_consumption": true,
+    "new_memory_intuition_numeric_consumption": false
+  },
+  "hia_current_discovery": {
+    "artifact": "a-6a52baa79b384478a0a4db9c9b1d823d",
+    "declared_sha256": "e9525cc95adda2b6a3600f56c1f710dad75708733dfd114104622cf754a68e53",
+    "catalog": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "frontend": "hosted-python",
+    "worker": "hosted-python",
+    "direct_machine_backend": true,
+    "discovery_executed": false,
+    "whole_native_delivery_qualified": false,
+    "tracking_original_reobserve": "UNKNOWN; original job directory missing; exact original request key not restarted"
+  },
+  "publication_v12": {
+    "commit": "097c5149392e96c9b5bbf9fd212b42b60ef7a5b2",
+    "full_files_readback": 43,
+    "mismatches": 0
   }
 }

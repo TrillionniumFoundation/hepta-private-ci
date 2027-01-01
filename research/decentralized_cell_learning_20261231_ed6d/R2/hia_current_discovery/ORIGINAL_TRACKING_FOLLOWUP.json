@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hia.original-tracking-followup.v1",
+  "original_request_key": "r2-tracking-guard-artifact-baseline_core_json-ed6d-v1",
+  "original_job": "1a2cccce008-13a23-4fcc",
+  "process_status_tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 405, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2cccce008-13a23-4fcc'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "same_original_key_tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2cccce008-13a23-4fcc\",\"report_artifact\":null,\"request_sha256\":\"6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28\"},\"request_id\":\"hia_6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2cccce008-13a23-4fcc",
+        "report_artifact": null,
+        "request_sha256": "6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28"
+      },
+      "request_id": "hia_6a27082bc1f89e192eb801d6be7fa754cbc0a6350c02c546770841073af68e28",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "new_restart_keys": 0,
+  "new_compile_calls": 0,
+  "new_adoption": 0
+}
