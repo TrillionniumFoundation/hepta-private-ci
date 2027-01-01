@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.memory004.full-project-native-plan.v1",
+  "fixed_baseline": "2448f2b538120938a0441955357dc4666dc6ae40",
+  "frozen_candidate_bundle": "d7f2d8d4c350299ae7d3a8ecbc908ee300eaee25",
+  "frozen_stage_handoff": "e2053cef93af8f641a40356963e203c28ff64fe7",
+  "host": "pocket4",
+  "root": "/home/alex/work/hepta-memory004-native-ed6d",
+  "repo": "/home/alex/work/hepta-memory004-native-ed6d/repo-2448",
+  "target": "/home/alex/work/hepta-memory004-native-ed6d/target",
+  "isolation": "New repository object alternates are read-only; independent source, Cargo target, Bazel output/cache. Old source and qualified ELF remain untouched.",
+  "resource": {
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "cargo_build_jobs": 1,
+    "test_threads": 1,
+    "mem_available_admission_bytes": 6442450944,
+    "disk_available_admission_bytes": 42949672960,
+    "disk_floor_bytes": 21474836480,
+    "cold_target_increment_budget_bytes": 85899345920
+  },
+  "steps": [
+    {
+      "id": "source-preparation-001",
+      "kind": "source-only",
+      "timeout_seconds": 600,
+      "requirements": [
+        "actual git apply --check then git apply for each frozen stage, in order",
+        "all 19 final source bytes match, including 17 frozen004 identities",
+        "root AGENTS and original wrappers unchanged",
+        "original baseline MODULE.bazel.lock and Cargo.lock preserved"
+      ]
+    },
+    {
+      "id": "bazel-lock-001",
+      "cwd": "repo root",
+      "command": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "timeout_seconds": 1200,
+      "profile": "Actual Bazel9.0.0; own output root; batch JVM and unchanged original .bazelrc; generation diff retained; failure stops the chain"
+    },
+    {
+      "id": "project-tests-001",
+      "cwd": "codex-rs",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "timeout_seconds": 5400,
+      "scope": "Complete default targets/features of both affected packages; no --lib, no -E filter, no features omitted, no all-features expansion"
+    },
+    {
+      "id": "scoped-fix-001",
+      "cwd": "codex-rs",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "timeout_seconds": 3600
+    },
+    {
+      "id": "fmt-001",
+      "cwd": "codex-rs",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    }
+  ],
+  "fail_policy": "Stop each chain at its first actual failure; preserve source, command, logs and outcome. Concrete repairs create explicit new candidate/qualification identity, never replay UNKNOWN or discard failed result. No tests after fix/fmt.",
+  "preserved_boundaries": [
+    "No science/model training",
+    "Synthetic Cell fixture execution is functional qualification, not real user utility",
+    "No canonical Intuition numerical scoring/adoption authority claim",
+    "No shared repository/ref mutation",
+    "No hand-written Bazel lock",
+    "No old ELF or prior test qualification reused"
+  ],
+  "before_execution": {
+    "rust_builds": 0,
+    "tests_run": 0,
+    "bazel_generations": 0
+  }
+}

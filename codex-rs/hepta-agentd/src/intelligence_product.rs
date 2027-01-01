@@ -6,10 +6,12 @@
 //! fact. Only the Agentd caller, after a final currentness fence, may publish the
 //! proposal digest or append the exact Decision/Outcome event.
 //!
-//! A timed-out worker may finish pure computation later, but its result is
-//! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
-//! represented explicitly and reconciled only by replaying the exact event with
-//! its original predecessor through a freshly recovered journal.
+//! A timed-out worker may finish numerical work or retain opt-in advisory Cell
+//! journal facts after its caller has stopped waiting. It cannot publish a dispatch
+//! proposal or learning fact. The Cell owner keeps real committed/pending prefixes;
+//! cancellation never turns those prefixes into successful task admission.
+//! Learning-ledger uncertainty is reconciled only by the original exact event and
+//! predecessor through a freshly recovered journal.
 
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_intelligence::AdvisoryDecisionV1;
@@ -247,6 +249,7 @@ struct AgentdOwnerPortsV1 {
     evaluation_request: Option<EvaluationRequest>,
     evaluation_session: Option<AgentdEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
+    memory_cells: Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>,
 }
 
 impl AgentdOwnerPortsV1 {
@@ -271,6 +274,7 @@ impl AgentdOwnerPortsV1 {
             evaluation_request: Some(value.evaluation_request),
             evaluation_session,
             selected_candidate: None,
+            memory_cells: None,
         }
     }
 
@@ -414,6 +418,19 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some(cells) = self.memory_cells.as_ref() {
+            let started = Instant::now();
+            let output = cells
+                .collect(input)
+                .map_err(|_| Self::reject(input.stage, "selected Memory Cell run"))?;
+            Self::within_budget(input, started)?;
+            return Self::receipt(
+                input,
+                "neuron.runtime",
+                output,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
         let previous = Self::take(&mut self.neural_previous, input.stage, "neural previous")?;

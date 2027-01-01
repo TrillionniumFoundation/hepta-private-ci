@@ -1,0 +1,1998 @@
+diff --git a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+index 5a21330ff6b..515dfec7c19 100644
+--- a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
++++ b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+@@ -137,7 +137,7 @@ impl AgentdCompactionCheckpointHostV1 {
+             let timing = self
+                 .timing
+                 .lock()
+-                .unwrap_or_else(|error| error.into_inner());
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
+             timing.0.clone()
+         };
+         summarize_timings(samples)
+@@ -165,7 +165,7 @@ impl AgentdCompactionCheckpointHostV1 {
+         let end_to_end = started.elapsed();
+         self.timing
+             .lock()
+-            .unwrap_or_else(|error| error.into_inner())
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
+             .record(TimingSample {
+                 queue_wait: queue_wait.unwrap_or(end_to_end),
+                 end_to_end,
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product.rs b/codex-rs/hepta-agentd/src/intelligence_product.rs
+index b3a1711cd98..4b172b06476 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product.rs
+@@ -420,10 +420,16 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
+     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+         if let Some(cells) = self.memory_cells.as_ref() {
+             let started = Instant::now();
+-            let output = cells.collect(input)
++            let output = cells
++                .collect(input)
+                 .map_err(|_| Self::reject(input.stage, "selected Memory Cell run"))?;
+             Self::within_budget(input, started)?;
+-            return Self::receipt(input, "neuron.runtime", output, CanonicalPortDecisionV1::Continue);
++            return Self::receipt(
++                input,
++                "neuron.runtime",
++                output,
++                CanonicalPortDecisionV1::Continue,
++            );
+         }
+         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
+         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+index f3f77754762..573e41cd4d9 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+@@ -83,8 +83,10 @@ impl AgentdIntelligenceProductRunnerV1 {
+         fence_bytes.extend_from_slice(&generation.to_be_bytes());
+         fence_bytes.extend_from_slice(&generation.to_be_bytes());
+         let fence = Digest32::of_bytes(&fence_bytes).to_string();
+-        self.prepare_with_run_fence(request, inputs, generation, fence, /*memory_cells*/ None)
+-            .await
++        self.prepare_with_run_fence(
++            request, inputs, generation, fence, /*memory_cells*/ None,
++        )
++        .await
+     }
+ 
+     /// The signed ObjectiveStart path supplies the previously revalidated durable
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs
+index 0dd41fd0757..893f8cd420b 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs
+@@ -11,7 +11,10 @@ pub(super) fn signed_fixture() -> (
+ 
+ pub(super) fn signed_fixture_from(
+     mut value: Fixture,
+-) -> (Fixture, codex_hepta_learning_ledger::ActivatedLearningTrustV1) {
++) -> (
++    Fixture,
++    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
++) {
+     value.request.legal_candidates.candidates.insert(
+         /*index*/ 0,
+         LegalActionCandidateV1 {
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+index e94fb81407d..e6adf591d01 100644
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -1096,7 +1096,12 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+         .with_evaluation_trust(evaluation_trust)
+         .expect("activated independent evaluator trust");
+     let outcome = runner
+-        .prepare_for_run_start(&record, invocation.request, invocation.inputs, /*memory_cells*/ None)
++        .prepare_for_run_start(
++            &record,
++            invocation.request,
++            invocation.inputs,
++            /*memory_cells*/ None,
++        )
+         .await
+         .expect("owner preparation");
+     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 4cc9b8c8e33..2f77427a0f4 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -217,12 +217,6 @@ pub use evidence_host::kernel_evidence_claims;
+ pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
+ pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
+ pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
+-pub use memory_cell_run::AgentdMemoryCellClockV1;
+-pub use memory_cell_run::AgentdMemoryCellOpenModeV1;
+-pub use memory_cell_run::AgentdMemoryCellPlanV1;
+-pub use memory_cell_run::AgentdMemoryCellRunBindingV1;
+-pub use memory_cell_run::AgentdMemoryCellRunV1;
+-pub use memory_cell_run::AgentdSelectedMemoryCellV1;
+ pub use intelligence_product::AgentdEvaluationBindingV1;
+ pub use intelligence_product::AgentdIntelligenceAdmittedOutcomeV1;
+ pub use intelligence_product::AgentdIntelligenceEvaluationError;
+@@ -258,6 +252,12 @@ pub use lane_b_runtime::RunReceipt;
+ pub use lane_b_runtime::RunRecovery;
+ pub use lane_b_runtime::RunSnapshot;
+ pub use lane_b_runtime::RuntimeComposition;
++pub use memory_cell_run::AgentdMemoryCellClockV1;
++pub use memory_cell_run::AgentdMemoryCellOpenModeV1;
++pub use memory_cell_run::AgentdMemoryCellPlanV1;
++pub use memory_cell_run::AgentdMemoryCellRunBindingV1;
++pub use memory_cell_run::AgentdMemoryCellRunV1;
++pub use memory_cell_run::AgentdSelectedMemoryCellV1;
+ pub use neuron_runtime::AgentdNeuronOwner;
+ pub use objective_input_replay::AgentdObjectiveReplayInputV1;
+ pub use objective_input_replay::AgentdStoredObjectiveInputV1;
+diff --git a/codex-rs/hepta-agentd/src/memory_cell_run.rs b/codex-rs/hepta-agentd/src/memory_cell_run.rs
+index 53557ac5d3e..72d0fe0db72 100644
+--- a/codex-rs/hepta-agentd/src/memory_cell_run.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run.rs
+@@ -103,18 +103,24 @@ impl AgentdMemoryCellRunV1 {
+         {
+             return Err(failure("model table, clock or journal open mode mismatch"));
+         }
+-        let controls = selected.into_iter().zip(&binding.plans)
+-            .map(|(selected, plan)| SelectedControl::load(
+-                selected, plan, &binding, Arc::clone(&clock),
+-            ))
++        let controls = selected
++            .into_iter()
++            .zip(&binding.plans)
++            .map(|(selected, plan)| {
++                SelectedControl::load(selected, plan, &binding, Arc::clone(&clock))
++            })
+             .collect::<Result<Vec<_>, _>>()?;
+         // Exactly one admitted inference, host-cost record and commit per scope.
+         let max_records = 3 * binding.plans.len();
+         let journal = CellOwnerJournalV1::open(file, witness, binding.partitions(), max_records)
+             .map_err(failure)?;
+         Ok(Self {
+-            binding, clock,
+-            state: Mutex::new(RunState { controls, unavailable: false }),
++            binding,
++            clock,
++            state: Mutex::new(RunState {
++                controls,
++                unavailable: false,
++            }),
+             journal: Arc::new(Mutex::new(journal)),
+         })
+     }
+@@ -140,7 +146,10 @@ impl AgentdMemoryCellRunV1 {
+             || input.snapshot_digest != self.binding.canonical_snapshot_digest
+             || input.candidate_set_digest != self.binding.canonical_candidates_digest
+             || input.objective_digest != self.binding.record.snapshot.objective_digest
+-            || self.binding.plans.iter()
++            || self
++                .binding
++                .plans
++                .iter()
+                 .any(|plan| plan.input.ndu_snapshot_digest != input.predecessor_digest)
+         {
+             return Err(failure("canonical predecessor or run binding mismatch"));
+@@ -148,26 +157,38 @@ impl AgentdMemoryCellRunV1 {
+         let started = Instant::now();
+         let mut state = self.state.lock().map_err(failure)?;
+         if state.unavailable {
+-            return Err(failure("run requires explicit original-owner reconciliation"));
++            return Err(failure(
++                "run requires explicit original-owner reconciliation",
++            ));
+         }
+         state.unavailable = true;
+         let mut journal = self.journal.lock().map_err(failure)?;
+         let mut bytes = b"hepta.agentd.memory-cell-neural-signal.v1".to_vec();
+         bytes.extend_from_slice(self.binding.support_digest().as_array());
+         for (plan, control) in self.binding.plans.iter().zip(&mut state.controls) {
+-            require_live(&self.binding, self.clock.as_ref(), started, input.budget_micros)?;
++            require_live(
++                &self.binding,
++                self.clock.as_ref(),
++                started,
++                input.budget_micros,
++            )?;
+             control.require_current()?;
+             let request = canonical_cell_step_request_digest_v1(&plan.definition, &plan.input)
+                 .map_err(failure)?;
+             let snapshot = journal.snapshot(&plan.input.scope).map_err(failure)?;
+             if snapshot.writer_epoch != plan.writer_epoch
+-                || snapshot.definition_digest != plan.definition.semantic_digest().map_err(failure)?
++                || snapshot.definition_digest
++                    != plan.definition.semantic_digest().map_err(failure)?
+                 || snapshot.source_frontier != plan.input.source_frontier
+-                || journal.pending_inference(&plan.input.scope).map_err(failure)?.is_some()
++                || journal
++                    .pending_inference(&plan.input.scope)
++                    .map_err(failure)?
++                    .is_some()
+             {
+                 return Err(failure("pending or changed original partition"));
+             }
+-            let existing = journal.lookup(&plan.input.scope, &plan.input.operation_id, request)
++            let existing = journal
++                .lookup(&plan.input.scope, &plan.input.operation_id, request)
+                 .map_err(failure)?;
+             let receipt = match existing {
+                 Some(receipt) => {
+@@ -181,28 +202,39 @@ impl AgentdMemoryCellRunV1 {
+                         return Err(failure("new run cannot import an existing checkpoint"));
+                     }
+                     let entry = enter_cell_step(
+-                        &plan.definition, &*journal, &control.encoder, plan.input.clone(),
++                        &plan.definition,
++                        &*journal,
++                        &control.encoder,
++                        plan.input.clone(),
+                         self.clock.now_micros(),
+-                    ).map_err(failure)?;
++                    )
++                    .map_err(failure)?;
+                     let CellStepEntryV1::Ready(prepared) = entry else {
+                         return Err(failure("unexpected concurrent operation"));
+                     };
+                     control.dispatch_window = Some((started, input.budget_micros));
+-                    let inferred = infer_cell_with_clock(
+-                        *prepared, &mut *journal, control, || self.clock.now_micros(),
+-                    ).map_err(failure)?;
++                    let inferred = infer_cell_with_clock(*prepared, &mut *journal, control, || {
++                        self.clock.now_micros()
++                    })
++                    .map_err(failure)?;
+                     // Failure after actual work retains the original pending cost;
+                     // it never becomes NoUpdate, a zero-cost result or a re-dispatch.
+                     control.require_current()?;
+-                    require_live(&self.binding, self.clock.as_ref(), started, input.budget_micros)?;
+-                    let proposal = decide_cell(inferred, self.clock.now_micros()).map_err(failure)?;
++                    require_live(
++                        &self.binding,
++                        self.clock.as_ref(),
++                        started,
++                        input.budget_micros,
++                    )?;
++                    let proposal =
++                        decide_cell(inferred, self.clock.now_micros()).map_err(failure)?;
+                     commit_cell_step(&mut *journal, proposal, self.clock.now_micros())
+                         .map_err(failure)?
+                 }
+             };
+-            let observed = journal.witnessed_checkpoint(
+-                &plan.input.scope, &plan.input.operation_id, request,
+-            ).map_err(failure)?;
++            let observed = journal
++                .witnessed_checkpoint(&plan.input.scope, &plan.input.operation_id, request)
++                .map_err(failure)?;
+             if observed.receipt != receipt || receipt.authority.grants_any() {
+                 return Err(failure("original committed receipt mismatch"));
+             }
+@@ -214,7 +246,12 @@ impl AgentdMemoryCellRunV1 {
+         for control in &mut state.controls {
+             control.require_current()?;
+         }
+-        require_live(&self.binding, self.clock.as_ref(), started, input.budget_micros)?;
++        require_live(
++            &self.binding,
++            self.clock.as_ref(),
++            started,
++            input.budget_micros,
++        )?;
+         state.unavailable = false;
+         Ok(Digest32::of_bytes(&bytes))
+     }
+@@ -226,13 +263,18 @@ fn require_live(
+     started: Instant,
+     budget_micros: u64,
+ ) -> Result<(), AgentdError> {
+-    let now = SystemTime::now().duration_since(UNIX_EPOCH).map_err(failure)?.as_micros();
++    let now = SystemTime::now()
++        .duration_since(UNIX_EPOCH)
++        .map_err(failure)?
++        .as_micros();
+     if clock.epoch() != binding.clock_epoch
+         || now >= u128::from(binding.record.admission.deadline_unix_micros)
+         || now >= u128::from(binding.record.authentication.expires_at_ms) * 1_000
+         || started.elapsed().as_micros() > u128::from(budget_micros)
+     {
+-        return Err(failure("clock epoch, original RunStart deadline or stage budget"));
++        return Err(failure(
++            "clock epoch, original RunStart deadline or stage budget",
++        ));
+     }
+     Ok(())
+ }
+@@ -243,15 +285,25 @@ fn append_receipt(bytes: &mut Vec<u8>, receipt: &CellDecisionReceiptV1) {
+         bytes.extend_from_slice(id.as_str().as_bytes());
+     }
+     for digest in [
+-        receipt.scope.digest(), receipt.operation_digest, receipt.semantic_request_digest,
+-        receipt.bundle_digest, receipt.source_frontier, receipt.checkpoint_before,
+-        receipt.checkpoint_after, receipt.model_output_digest,
++        receipt.scope.digest(),
++        receipt.operation_digest,
++        receipt.semantic_request_digest,
++        receipt.bundle_digest,
++        receipt.source_frontier,
++        receipt.checkpoint_before,
++        receipt.checkpoint_after,
++        receipt.model_output_digest,
+     ] {
+         bytes.extend_from_slice(digest.as_array());
+     }
+-    for vector in [&receipt.representation.drive_q24, &receipt.representation.prediction_q24] {
++    for vector in [
++        &receipt.representation.drive_q24,
++        &receipt.representation.prediction_q24,
++    ] {
+         bytes.extend_from_slice(&(vector.len() as u64).to_be_bytes());
+-        for value in vector { bytes.extend_from_slice(&value.to_be_bytes()); }
++        for value in vector {
++            bytes.extend_from_slice(&value.to_be_bytes());
++        }
+     }
+     bytes.extend_from_slice(&(receipt.policy.len() as u64).to_be_bytes());
+     for policy in &receipt.policy {
+@@ -265,9 +317,13 @@ fn append_receipt(bytes: &mut Vec<u8>, receipt: &CellDecisionReceiptV1) {
+     bytes.push(u8::from(receipt.deadline_exceeded));
+     let cost = &receipt.cost;
+     for value in [
+-        cost.model_latency_micros, cost.queue_age_micros, cost.resident_bytes,
+-        cost.transient_allocation_bytes, cost.checkpoint_bytes,
+-        cost.consumed_input_bytes as u64, cost.truncated_input_bytes as u64,
++        cost.model_latency_micros,
++        cost.queue_age_micros,
++        cost.resident_bytes,
++        cost.transient_allocation_bytes,
++        cost.checkpoint_bytes,
++        cost.consumed_input_bytes as u64,
++        cost.truncated_input_bytes as u64,
+     ] {
+         bytes.extend_from_slice(&value.to_be_bytes());
+     }
+diff --git a/codex-rs/hepta-agentd/src/memory_cell_run_binding.rs b/codex-rs/hepta-agentd/src/memory_cell_run_binding.rs
+index afd4fe1a5fa..ad36a9e57ba 100644
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_binding.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_binding.rs
+@@ -65,15 +65,21 @@ impl AgentdMemoryCellRunBindingV1 {
+             || record.objective_semantic_bytes.len() > 256 * 1024
+             || record.objective_function_v1_bytes.is_empty()
+             || record.objective_function_v1_bytes.len() > 65_536
+-            || Digest32::of_bytes(&record.objective_semantic_bytes) != record.snapshot.objective_digest
+-            || Digest32::of_bytes(&record.objective_function_v1_bytes) != record.objective_function_v1_digest
++            || Digest32::of_bytes(&record.objective_semantic_bytes)
++                != record.snapshot.objective_digest
++            || Digest32::of_bytes(&record.objective_function_v1_bytes)
++                != record.objective_function_v1_digest
+             || !(1..=MAX_CELLS).contains(&plans.len())
+         {
+             return Err(failure("invalid run binding"));
+         }
+         let frontier = Self::source_frontier(
+-            &record, &agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, &plans,
++            &record,
++            &agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            &plans,
+         )?;
+         let mut cells = BTreeSet::new();
+         let mut table = b"hepta.agentd.memory-cell-table.v1".to_vec();
+@@ -94,27 +100,46 @@ impl AgentdMemoryCellRunBindingV1 {
+                 || input.monotonic_micros == 0
+                 || input.deadline_micros <= input.monotonic_micros
+                 || input.candidates.len() != plan.definition.candidates.len()
+-                || input.candidates.iter().zip(&plan.definition.candidates)
++                || input
++                    .candidates
++                    .iter()
++                    .zip(&plan.definition.candidates)
+                     .any(|(mask, candidate)| mask.candidate_id != candidate.candidate_id)
+             {
+                 return Err(failure("cell input differs from frozen run"));
+             }
+-            table.extend_from_slice(plan.definition.semantic_digest().map_err(failure)?.as_array());
++            table.extend_from_slice(
++                plan.definition
++                    .semantic_digest()
++                    .map_err(failure)?
++                    .as_array(),
++            );
+             table.extend_from_slice(input.scope.digest().as_array());
+             table.extend_from_slice(&plan.writer_epoch.to_be_bytes());
+             table.extend_from_slice(
+                 canonical_cell_step_request_digest_v1(&plan.definition, input)
+-                    .map_err(failure)?.as_array(),
++                    .map_err(failure)?
++                    .as_array(),
+             );
+         }
+         let table_digest = Digest32::of_bytes(&table);
+         let support_digest = support_digest(
+-            &record, &agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, table_digest,
++            &record,
++            &agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            table_digest,
+         );
+         Ok(Self {
+-            record, agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, plans, table_digest, support_digest,
++            record,
++            agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            plans,
++            table_digest,
++            support_digest,
+         })
+     }
+ 
+@@ -137,8 +162,12 @@ impl AgentdMemoryCellRunBindingV1 {
+             return Err(failure("invalid complete table or original body size"));
+         }
+         let base = support_digest(
+-            record, agent_id, canonical_snapshot_digest, canonical_candidates_digest,
+-            clock_epoch, Digest32::ZERO,
++            record,
++            agent_id,
++            canonical_snapshot_digest,
++            canonical_candidates_digest,
++            clock_epoch,
++            Digest32::ZERO,
+         );
+         let mut bytes = b"hepta.agentd.memory-cell-source-frontier.v2".to_vec();
+         bytes.extend_from_slice(base.as_array());
+@@ -152,7 +181,8 @@ impl AgentdMemoryCellRunBindingV1 {
+             bytes.extend_from_slice(&plan.writer_epoch.to_be_bytes());
+             bytes.extend_from_slice(
+                 canonical_cell_step_request_digest_v1(&plan.definition, &normalized)
+-                    .map_err(failure)?.as_array(),
++                    .map_err(failure)?
++                    .as_array(),
+             );
+         }
+         Ok(Digest32::of_bytes(&bytes))
+@@ -167,12 +197,15 @@ impl AgentdMemoryCellRunBindingV1 {
+     }
+ 
+     pub(super) fn partitions(&self) -> Vec<CellJournalPartitionV1> {
+-        self.plans.iter().map(|plan| CellJournalPartitionV1 {
+-            scope: plan.input.scope.clone(),
+-            definition: plan.definition.clone(),
+-            source_frontier: plan.input.source_frontier,
+-            writer_epoch: plan.writer_epoch,
+-        }).collect()
++        self.plans
++            .iter()
++            .map(|plan| CellJournalPartitionV1 {
++                scope: plan.input.scope.clone(),
++                definition: plan.definition.clone(),
++                source_frontier: plan.input.source_frontier,
++                writer_epoch: plan.writer_epoch,
++            })
++            .collect()
+     }
+ 
+     pub(super) fn require_invocation(
+@@ -184,9 +217,10 @@ impl AgentdMemoryCellRunBindingV1 {
+         if &self.record != record
+             || self.agent_id.as_str() != identity.agent_id.as_str()
+             || self.canonical_snapshot_digest != request.snapshot.digest()
+-            || self.canonical_candidates_digest != build_legal_candidates(
+-                request.legal_candidates.clone(),
+-            ).map_err(failure)?.candidate_set_digest
++            || self.canonical_candidates_digest
++                != build_legal_candidates(request.legal_candidates.clone())
++                    .map_err(failure)?
++                    .candidate_set_digest
+             || request.run_id != record.snapshot.run_id
+             || request.snapshot.objective_digest() != record.snapshot.objective_digest
+         {
+@@ -216,25 +250,47 @@ fn support_digest(
+     let auth = &record.authentication;
+     let admission = &record.admission;
+     let run = &record.snapshot;
+-    for id in [agent_id, &auth.issuer_id, &auth.message_id, &admission.profile_id, &run.run_id] {
++    for id in [
++        agent_id,
++        &auth.issuer_id,
++        &auth.message_id,
++        &admission.profile_id,
++        &run.run_id,
++    ] {
+         push(&mut bytes, id.as_str().as_bytes());
+     }
+     for number in [
+-        auth.key_epoch, auth.sequence, auth.expires_at_ms,
+-        admission.profile_revision, admission.observed_at_unix_micros,
+-        admission.deadline_unix_micros, run.authority_epoch, run.generation,
++        auth.key_epoch,
++        auth.sequence,
++        auth.expires_at_ms,
++        admission.profile_revision,
++        admission.observed_at_unix_micros,
++        admission.deadline_unix_micros,
++        run.authority_epoch,
++        run.generation,
+     ] {
+         bytes.extend_from_slice(&number.to_be_bytes());
+     }
+     for digest in [
+-        auth.scope_digest, auth.signed_body_digest,
+-        admission.profile_digest, admission.supplied_source_digest,
+-        admission.intent_digest, admission.admitted_source_digest,
+-        run.objective_digest, run.hard_constraint_digest,
+-        run.preference_state_digest, run.model_tuple_digest,
+-        run.prompt_registry_digest, run.artifact_set_digest, run.fence_digest,
+-        record.runtime_body_digest, record.objective_function_v1_digest,
+-        snapshot, candidates, clock, table,
++        auth.scope_digest,
++        auth.signed_body_digest,
++        admission.profile_digest,
++        admission.supplied_source_digest,
++        admission.intent_digest,
++        admission.admitted_source_digest,
++        run.objective_digest,
++        run.hard_constraint_digest,
++        run.preference_state_digest,
++        run.model_tuple_digest,
++        run.prompt_registry_digest,
++        run.artifact_set_digest,
++        run.fence_digest,
++        record.runtime_body_digest,
++        record.objective_function_v1_digest,
++        snapshot,
++        candidates,
++        clock,
++        table,
+     ] {
+         bytes.extend_from_slice(digest.as_array());
+     }
+diff --git a/codex-rs/hepta-agentd/src/memory_cell_run_control.rs b/codex-rs/hepta-agentd/src/memory_cell_run_control.rs
+index 6805b490d75..e360ec859c5 100644
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_control.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_control.rs
+@@ -32,9 +32,10 @@ use crate::CurrentCognitiveRegistry;
+ pub(super) struct Encoder(pub Box<dyn CellInputEncoderV1 + Send>);
+ 
+ impl CellInputEncoderV1 for Encoder {
+-    fn encode(&self, request: &CellEncodingRequestV1<'_>)
+-        -> Result<CellEncodedInputV1, CellExecutionError>
+-    {
++    fn encode(
++        &self,
++        request: &CellEncodingRequestV1<'_>,
++    ) -> Result<CellEncodedInputV1, CellExecutionError> {
+         self.0.encode(request)
+     }
+ }
+@@ -70,27 +71,48 @@ impl SelectedControl {
+         let selection_digest = selected.selection.selection_digest();
+         // Consume the actual opaque token from the original verifier.
+         let mut candidate = load_selected_candidate(
+-            selected.registry_snapshot, selected.payload, selected.selection,
+-        ).map_err(failure)?;
++            selected.registry_snapshot,
++            selected.payload,
++            selected.selection,
++        )
++        .map_err(failure)?;
+         let manifest = &candidate.spec().manifest;
+         if manifest.kind != ArtifactKind::Model
+             || manifest.generation != plan.definition.runtime.generation
+             || manifest.content_digest != plan.definition.runtime.weights_digest
+             || manifest.objective_digest != binding.record.snapshot.objective_digest
+             || manifest.support_digest != binding.support_digest()
+-            || manifest.compatibility_digest != plan.definition.semantic_digest().map_err(failure)?
++            || manifest.compatibility_digest
++                != plan.definition.semantic_digest().map_err(failure)?
+         {
+-            return Err(failure("independent selection does not bind the exact run/table/model"));
++            return Err(failure(
++                "independent selection does not bind the exact run/table/model",
++            ));
+         }
+-        let model = candidate.with_current_result(
+-            selected.current.current().map_err(|_| PinnedCandidateLoadError::Unavailable),
+-            |bytes| MemoryCellModelPortV1::from_bytes(
+-                bytes, &selected.native_manifest, &plan.definition.runtime,
+-            ),
+-        ).map_err(failure)?.map_err(failure)?;
++        let model = candidate
++            .with_current_result(
++                selected
++                    .current
++                    .current()
++                    .map_err(|_| PinnedCandidateLoadError::Unavailable),
++                |bytes| {
++                    MemoryCellModelPortV1::from_bytes(
++                        bytes,
++                        &selected.native_manifest,
++                        &plan.definition.runtime,
++                    )
++                },
++            )
++            .map_err(failure)?
++            .map_err(failure)?;
+         Ok(Self {
+-            encoder: Encoder(selected.encoder), selection_digest, dispatch_window: None,
+-            candidate, model, current: selected.current, clock,
++            encoder: Encoder(selected.encoder),
++            selection_digest,
++            dispatch_window: None,
++            candidate,
++            model,
++            current: selected.current,
++            clock,
+             clock_epoch: binding.clock_epoch,
+             run_deadline_micros: binding.record.admission.deadline_unix_micros,
+             authentication_expires_at_ms: binding.record.authentication.expires_at_ms,
+@@ -100,29 +122,38 @@ impl SelectedControl {
+     }
+ 
+     pub fn require_current(&mut self) -> Result<(), AgentdError> {
+-        self.candidate.with_current_result(
+-            self.current.current().map_err(|_| PinnedCandidateLoadError::Unavailable),
+-            |_| (),
+-        ).map_err(failure)
++        self.candidate
++            .with_current_result(
++                self.current
++                    .current()
++                    .map_err(|_| PinnedCandidateLoadError::Unavailable),
++                |_| (),
++            )
++            .map_err(failure)
+     }
+ }
+ 
+ impl NeuronInferenceControlPort for SelectedControl {
+-    fn execute_feature(&mut self, request: &NeuronFeatureRequestV1)
+-        -> Result<NeuronFeatureReceiptV1, NeuronModelError>
+-    {
++    fn execute_feature(
++        &mut self,
++        request: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         self.execute_feature_view(&NeuronFeatureRequestViewV1::from(request))
+     }
+ 
+-    fn execute_feature_view(&mut self, request: &NeuronFeatureRequestViewV1<'_>)
+-        -> Result<NeuronFeatureReceiptV1, NeuronModelError>
+-    {
++    fn execute_feature_view(
++        &mut self,
++        request: &NeuronFeatureRequestViewV1<'_>,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         let (started, budget) = self.dispatch_window.ok_or(NeuronModelError::Rejected)?;
+-        let unix = SystemTime::now().duration_since(UNIX_EPOCH)
+-            .map_err(|_| NeuronModelError::Rejected)?.as_micros();
++        let unix = SystemTime::now()
++            .duration_since(UNIX_EPOCH)
++            .map_err(|_| NeuronModelError::Rejected)?
++            .as_micros();
+         let now = self.clock.now_micros();
+         if self.clock.epoch() != self.clock_epoch
+-            || now < self.input_start_micros || now >= self.input_deadline_micros
++            || now < self.input_start_micros
++            || now >= self.input_deadline_micros
+             || unix >= u128::from(self.run_deadline_micros)
+             || unix >= u128::from(self.authentication_expires_at_ms) * 1_000
+             || started.elapsed().as_micros() > u128::from(budget)
+@@ -132,9 +163,13 @@ impl NeuronInferenceControlPort for SelectedControl {
+         let model = &mut self.model;
+         // Only the numerical read occurs inside the original current-view
+         // closure. Cell admission/cost/commit writes stay with its original owner.
+-        self.candidate.with_current_result(
+-            self.current.current().map_err(|_| PinnedCandidateLoadError::Unavailable),
+-            |_| model.execute_feature_view(request),
+-        ).map_err(|_| NeuronModelError::Rejected)?
++        self.candidate
++            .with_current_result(
++                self.current
++                    .current()
++                    .map_err(|_| PinnedCandidateLoadError::Unavailable),
++                |_| model.execute_feature_view(request),
++            )
++            .map_err(|_| NeuronModelError::Rejected)?
+     }
+ }
+diff --git a/codex-rs/hepta-agentd/src/memory_cell_run_test_support.rs b/codex-rs/hepta-agentd/src/memory_cell_run_test_support.rs
+index 7a9b8da0924..faf688aa1ce 100644
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_test_support.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_test_support.rs
+@@ -9,6 +9,13 @@ use std::sync::atomic::AtomicU64;
+ use std::sync::atomic::AtomicUsize;
+ use std::sync::atomic::Ordering;
+ 
++use crate::AgentdMemoryCellClockV1;
++use crate::AgentdMemoryCellOpenModeV1;
++use crate::AgentdMemoryCellPlanV1;
++use crate::AgentdMemoryCellRunBindingV1;
++use crate::AgentdMemoryCellRunV1;
++use crate::AgentdSelectedMemoryCellV1;
++use crate::CurrentCognitiveRegistry;
+ use codex_hepta_authbus::IssuerRegistration;
+ use codex_hepta_authbus::SignedMessage;
+ use codex_hepta_authbus::SignedMessageClaims;
+@@ -19,14 +26,6 @@ use codex_hepta_learning_ledger::DurableRunStartJournal;
+ use codex_hepta_learning_ledger::RunStartAuthenticationV1;
+ use codex_hepta_learning_ledger::RunStartRecordV1;
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::AuthorityPosture;
+-use crate::AgentdMemoryCellClockV1;
+-use crate::AgentdMemoryCellOpenModeV1;
+-use crate::AgentdMemoryCellPlanV1;
+-use crate::AgentdMemoryCellRunBindingV1;
+-use crate::AgentdMemoryCellRunV1;
+-use crate::AgentdSelectedMemoryCellV1;
+-use crate::CurrentCognitiveRegistry;
+ 
+ pub(super) const TEST_AGENT: &str = "00000000-0000-4000-8000-000000000032";
+ 
+@@ -44,7 +43,11 @@ pub(super) struct TestClock {
+ 
+ impl AgentdMemoryCellClockV1 for TestClock {
+     fn epoch(&self) -> Digest32 {
+-        digest(if self.changed.load(Ordering::SeqCst) { "changed-clock" } else { "clock-v1" })
++        digest(if self.changed.load(Ordering::SeqCst) {
++            "changed-clock"
++        } else {
++            "clock-v1"
++        })
+     }
+     fn now_micros(&self) -> u64 {
+         self.ticks.fetch_add(1, Ordering::SeqCst)
+@@ -57,14 +60,16 @@ struct Encoder {
+ }
+ 
+ impl CellInputEncoderV1 for Encoder {
+-    fn encode(&self, request: &CellEncodingRequestV1<'_>)
+-        -> Result<CellEncodedInputV1, CellExecutionError>
+-    {
++    fn encode(
++        &self,
++        request: &CellEncodingRequestV1<'_>,
++    ) -> Result<CellEncodedInputV1, CellExecutionError> {
+         self.calls.fetch_add(1, Ordering::SeqCst);
+         Ok(CellEncodedInputV1 {
+             encoder_digest: request.encoder_digest,
+             feature_vector_q24: vec![if self.invalid { Q24 + 1 } else { Q24 }, Q24 / 2],
+-            consumed_bytes: request.observation.len(), truncated_bytes: 0,
++            consumed_bytes: request.observation.len(),
++            truncated_bytes: 0,
+         })
+     }
+ }
+@@ -75,7 +80,9 @@ impl CurrentCognitiveRegistry for Current {
+         let guard = self.0.lock().map_err(|error| error.to_string())?;
+         let (path, receipt, predecessor) = guard.as_ref().ok_or("missing independent CURRENT")?;
+         crate::cognitive_ranker::verified_fixture_current_view(
+-            File::open(path).map_err(|error| error.to_string())?, *receipt, *predecessor,
++            File::open(path).map_err(|error| error.to_string())?,
++            *receipt,
++            *predecessor,
+         )
+     }
+ }
+@@ -91,16 +98,21 @@ pub(super) struct ArtifactFixture {
+ impl ArtifactFixture {
+     pub fn revoke(&mut self) {
+         let previous = self.registry.snapshot().head_digest;
+-        self.registry.append(ArtifactEvent::Revoke(StateChange {
+-            event_id: id("revoke"), artifact_id: self.manifest.artifact_id.clone(),
+-            evaluator_id: id("independent-fixture-evaluator"),
+-            reason_digest: digest("withdrawn"),
+-        })).expect("original artifact revocation");
++        self.registry
++            .append(ArtifactEvent::Revoke(StateChange {
++                event_id: id("revoke"),
++                artifact_id: self.manifest.artifact_id.clone(),
++                evaluator_id: id("independent-fixture-evaluator"),
++                reason_digest: digest("withdrawn"),
++            }))
++            .expect("original artifact revocation");
+         let path = self.directory.path().join("revoked");
+         let receipt = write_registry_snapshot(
+             CreateOnlyArtifactFile::create(&path).expect("new snapshot"),
+-            &self.registry, digest("memory-test-registry-binding"),
+-        ).expect("original snapshot encoder");
++            &self.registry,
++            digest("memory-test-registry-binding"),
++        )
++        .expect("original snapshot encoder");
+         *self.view.0.lock().expect("view") = Some((path, receipt, previous));
+     }
+ }
+@@ -114,100 +126,180 @@ fn selected_model(
+ ) -> ArtifactFixture {
+     let directory = tempfile::tempdir().expect("artifact owner directory");
+     let manifest = ArtifactManifest {
+-        artifact_id: plan.definition.cell_id.clone(), kind: ArtifactKind::Model,
+-        generation: plan.definition.runtime.generation, predecessor_id: None,
+-        content_digest: Digest32::of_bytes(payload), objective_digest: plan.input.objective_digest,
+-        support_digest: binding.support_digest(), producer_id: id("model-fixture-producer"),
+-        compatibility_digest: plan.definition.semantic_digest().expect("complete definition"),
++        artifact_id: plan.definition.cell_id.clone(),
++        kind: ArtifactKind::Model,
++        generation: plan.definition.runtime.generation,
++        predecessor_id: None,
++        content_digest: Digest32::of_bytes(payload),
++        objective_digest: plan.input.objective_digest,
++        support_digest: binding.support_digest(),
++        producer_id: id("model-fixture-producer"),
++        compatibility_digest: plan
++            .definition
++            .semantic_digest()
++            .expect("complete definition"),
+         encoded_size_bytes: payload.len() as u64,
+     };
+     let mut registry = ArtifactRegistry::new();
+-    registry.append(ArtifactEvent::Register {
+-        event_id: id("register"), manifest: manifest.clone(),
+-    }).expect("original artifact register");
++    registry
++        .append(ArtifactEvent::Register {
++            event_id: id("register"),
++            manifest: manifest.clone(),
++        })
++        .expect("original artifact register");
+     let payload_path = directory.path().join("payload");
+     write_candidate_payload(
+         CreateOnlyArtifactFile::create(&payload_path).expect("payload file"),
+-        &registry, &manifest.artifact_id, payload,
+-    ).expect("original exact payload writer");
++        &registry,
++        &manifest.artifact_id,
++        payload,
++    )
++    .expect("original exact payload writer");
+     let snapshot_path = directory.path().join("snapshot");
+     let receipt = write_registry_snapshot(
+         CreateOnlyArtifactFile::create(&snapshot_path).expect("snapshot file"),
+-        &registry, digest("memory-test-registry-binding"),
+-    ).expect("original snapshot writer");
+-    let view = Arc::new(Current(Mutex::new(Some((snapshot_path.clone(), receipt, Digest32::ZERO)))));
+-    let current = view.current().expect("original independently signed CURRENT");
++        &registry,
++        digest("memory-test-registry-binding"),
++    )
++    .expect("original snapshot writer");
++    let view = Arc::new(Current(Mutex::new(Some((
++        snapshot_path.clone(),
++        receipt,
++        Digest32::ZERO,
++    )))));
++    let current = view
++        .current()
++        .expect("original independently signed CURRENT");
+     // Match the existing signed CURRENT fixture's real owner trust, while
+     // giving the selector a separate key and identity.
+     let owner_key = SigningKey::from_bytes(&[23; 32]);
+     let owner = TrustedArtifactSignerV1 {
+         signer_id: id("agentd-current-fixture-signer"),
+         verifying_key: owner_key.verifying_key().to_bytes(),
+-        minimum_authority_epoch: 1, maximum_authority_epoch: 10,
+-        valid_from: 1, expires_at: 1_000, revoked_at: None,
++        minimum_authority_epoch: 1,
++        maximum_authority_epoch: 10,
++        valid_from: 1,
++        expires_at: 1_000,
++        revoked_at: None,
+     };
+     let owner_trust = ArtifactOwnerTrustV1 {
+         registry_id: id("agentd-current-fixture-registry"),
+         withdrawal_scope_digest: digest("agentd-current-fixture-scope"),
+-        minimum_registry_generation: generation(1), genesis_predecessor_head_digest: Digest32::ZERO,
+-        minimum_authority_epoch: 1, writer_signers: vec![owner.clone()], head_signers: vec![owner],
++        minimum_registry_generation: generation(1),
++        genesis_predecessor_head_digest: Digest32::ZERO,
++        minimum_authority_epoch: 1,
++        writer_signers: vec![owner.clone()],
++        head_signers: vec![owner],
+     };
+     let selector_key = SigningKey::from_bytes(&[41; 32]);
+-    let verifier = ArtifactSelectionVerifierV1::new(ArtifactSelectionTrustV1 {
+-        registry_id: owner_trust.registry_id.clone(),
+-        withdrawal_scope_digest: owner_trust.withdrawal_scope_digest,
+-        minimum_authority_epoch: 1,
+-        selectors: vec![TrustedArtifactSelectorV1 {
+-            selector_id: id("independent-model-selector"),
+-            verifying_key: selector_key.verifying_key().to_bytes(),
+-            minimum_authority_epoch: 1, maximum_authority_epoch: 10,
+-            valid_from: 1, expires_at: 1_000, revoked_at: None,
+-        }],
+-    }, &owner_trust).expect("original independent selector trust");
++    let verifier = ArtifactSelectionVerifierV1::new(
++        ArtifactSelectionTrustV1 {
++            registry_id: owner_trust.registry_id.clone(),
++            withdrawal_scope_digest: owner_trust.withdrawal_scope_digest,
++            minimum_authority_epoch: 1,
++            selectors: vec![TrustedArtifactSelectorV1 {
++                selector_id: id("independent-model-selector"),
++                verifying_key: selector_key.verifying_key().to_bytes(),
++                minimum_authority_epoch: 1,
++                maximum_authority_epoch: 10,
++                valid_from: 1,
++                expires_at: 1_000,
++                revoked_at: None,
++            }],
++        },
++        &owner_trust,
++    )
++    .expect("original independent selector trust");
+     let mut signed = SignedArtifactSelectionV1 {
+-        selection_id: id("selected-memory"), artifact_id: manifest.artifact_id.clone(),
++        selection_id: id("selected-memory"),
++        artifact_id: manifest.artifact_id.clone(),
+         registry_id: owner_trust.registry_id.clone(),
+         withdrawal_scope_digest: owner_trust.withdrawal_scope_digest,
+         registry_head_digest: current.receipt().head_digest,
+-        current_witness_digest: current.witness_digest(), current_trust_digest: current.trust_digest(),
+-        artifact_kind: manifest.kind, artifact_generation: manifest.generation,
+-        predecessor_id: manifest.predecessor_id.clone(), content_digest: manifest.content_digest,
+-        objective_digest: manifest.objective_digest, support_digest: manifest.support_digest,
+-        compatibility_digest: manifest.compatibility_digest, encoded_size_bytes: manifest.encoded_size_bytes,
+-        selector_id: id("independent-model-selector"), selector_credential_digest: digest("selector-credential"),
++        current_witness_digest: current.witness_digest(),
++        current_trust_digest: current.trust_digest(),
++        artifact_kind: manifest.kind,
++        artifact_generation: manifest.generation,
++        predecessor_id: manifest.predecessor_id.clone(),
++        content_digest: manifest.content_digest,
++        objective_digest: manifest.objective_digest,
++        support_digest: manifest.support_digest,
++        compatibility_digest: manifest.compatibility_digest,
++        encoded_size_bytes: manifest.encoded_size_bytes,
++        selector_id: id("independent-model-selector"),
++        selector_credential_digest: digest("selector-credential"),
+         signing_key_digest: Digest32::of_bytes(&selector_key.verifying_key().to_bytes()),
+-        authority_epoch: 1, issued_at: 20, expires_at: 800, signature: [0; 64],
++        authority_epoch: 1,
++        issued_at: 20,
++        expires_at: 800,
++        signature: [0; 64],
+     };
+     signed.signature = selector_key.sign(&signed.signing_bytes()).to_bytes();
+-    let selection = verifier.verify(&signed, &current, 30).expect("real opaque selection");
++    let selection = verifier
++        .verify(&signed, &current, 30)
++        .expect("real opaque selection");
+     let selected = AgentdSelectedMemoryCellV1 {
+         registry_snapshot: File::open(&snapshot_path).expect("selected registry"),
+         payload: File::open(&payload_path).expect("selected payload"),
+-        selection, native_manifest, current: view.clone(), encoder: Box::new(encoder),
++        selection,
++        native_manifest,
++        current: view.clone(),
++        encoder: Box::new(encoder),
+     };
+-    ArtifactFixture { directory, registry, manifest, view, selected: Some(selected) }
++    ArtifactFixture {
++        directory,
++        registry,
++        manifest,
++        view,
++        selected: Some(selected),
++    }
+ }
+ 
+ fn rfc3339(seconds: u64) -> String {
+     let mut days = seconds / 86_400;
+     let mut year = 1970_u64;
+-    let leap = |year: u64| year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
++    let leap = |year: u64| {
++        year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400))
++    };
+     loop {
+         let length = if leap(year) { 366 } else { 365 };
+-        if days < length { break; }
++        if days < length {
++            break;
++        }
+         days -= length;
+         year += 1;
+         assert!(year <= 9999);
+     }
+-    let months = [31, if leap(year) { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
++    let months = [
++        31,
++        if leap(year) { 29 } else { 28 },
++        31,
++        30,
++        31,
++        30,
++        31,
++        31,
++        30,
++        31,
++        30,
++        31,
++    ];
+     let mut month = 1;
+     for length in months {
+-        if days < length { break; }
++        if days < length {
++            break;
++        }
+         days -= length;
+         month += 1;
+     }
+     let time = seconds % 86_400;
+-    format!("{year:04}-{month:02}-{:02}T{:02}:{:02}:{:02}Z", days + 1, time / 3600, time / 60 % 60, time % 60)
++    format!(
++        "{year:04}-{month:02}-{:02}T{:02}:{:02}:{:02}Z",
++        days + 1,
++        time / 3600,
++        time / 60 % 60,
++        time % 60
++    )
+ }
+ 
+ pub(super) fn fresh_fixture() -> Fixture {
+@@ -215,40 +307,67 @@ pub(super) fn fresh_fixture() -> Fixture {
+     let mut envelope = objective_envelope();
+     envelope.observed_at = rfc3339(seconds);
+     envelope.deadline = Some(rfc3339(seconds + 300));
+-    envelope.intent_digest = canonical_objective_intent_digest_v1(&envelope).expect("original intent");
++    envelope.intent_digest =
++        canonical_objective_intent_digest_v1(&envelope).expect("original intent");
+     fixture_for_objective(owner_bindings(), envelope, seconds * 1_000_000)
+ }
+ 
+-fn published_record(value: &Fixture, run_id: StableId) -> (RunStartRecordV1, DurableRunStartJournal) {
++fn published_record(
++    value: &Fixture,
++    run_id: StableId,
++) -> (RunStartRecordV1, DurableRunStartJournal) {
+     let now = wall_clock_ms().expect("clock");
+     let key = SigningKey::from_bytes(&[77; 32]);
+     let claims = SignedMessageClaims {
+-        issuer_id: id("memory-run-fixture-issuer"), key_epoch: generation(1),
+-        message_id: id(&format!("message:{run_id}")), subject_id: id("agent"),
++        issuer_id: id("memory-run-fixture-issuer"),
++        key_epoch: generation(1),
++        message_id: id(&format!("message:{run_id}")),
++        subject_id: id("agent"),
+         scope_digest: digest("memory-run-fixture-scope"),
+         payload_digest: digest(&format!("synthetic-signed-run-body:{run_id}")),
+-        sequence: 1, expires_at_ms: now + 300_000,
++        sequence: 1,
++        expires_at_ms: now + 300_000,
+     };
+     let signature = key.sign(&claims.signing_bytes()).to_bytes();
+-    SignedMessage { claims: claims.clone(), signature }.authenticate(
++    SignedMessage {
++        claims: claims.clone(),
++        signature,
++    }
++    .authenticate(
+         &IssuerRegistration {
+-            issuer_id: claims.issuer_id.clone(), key_epoch: claims.key_epoch,
+-            verifying_key: key.verifying_key(), revoked: false,
+-        }, claims.scope_digest, claims.payload_digest, now,
+-    ).expect("original AuthBus signature verification for synthetic issuer");
++            issuer_id: claims.issuer_id.clone(),
++            key_epoch: claims.key_epoch,
++            verifying_key: key.verifying_key(),
++            revoked: false,
++        },
++        claims.scope_digest,
++        claims.payload_digest,
++        now,
++    )
++    .expect("original AuthBus signature verification for synthetic issuer");
+     let mut journal = DurableRunStartJournal::create(
+-        tempfile::tempfile().expect("run-start file"), digest("run-start-owner"), 4,
+-    ).expect("original durable RunStart owner");
++        tempfile::tempfile().expect("run-start file"),
++        digest("run-start-owner"),
++        4,
++    )
++    .expect("original durable RunStart owner");
+     compile_and_publish_objective_run_v1(
+-        &value.inputs.objective_envelope, &value.inputs.objective_profile,
+-        &value.inputs.objective_context, ObjectiveRunBindingsV1 {
++        &value.inputs.objective_envelope,
++        &value.inputs.objective_profile,
++        &value.inputs.objective_context,
++        ObjectiveRunBindingsV1 {
+             authentication: RunStartAuthenticationV1 {
+-                issuer_id: claims.issuer_id, key_epoch: claims.key_epoch.get(),
+-                message_id: claims.message_id, sequence: claims.sequence,
+-                expires_at_ms: claims.expires_at_ms, scope_digest: claims.scope_digest,
+-                signed_body_digest: claims.payload_digest, signature,
++                issuer_id: claims.issuer_id,
++                key_epoch: claims.key_epoch.get(),
++                message_id: claims.message_id,
++                sequence: claims.sequence,
++                expires_at_ms: claims.expires_at_ms,
++                scope_digest: claims.scope_digest,
++                signed_body_digest: claims.payload_digest,
++                signature,
+             },
+-            run_id: run_id.clone(), runtime_body_digest: digest("runtime-body"),
++            run_id: run_id.clone(),
++            runtime_body_digest: digest("runtime-body"),
+             preference_state_digest: digest("preferences"),
+             model_tuple_digest: digest("original-prompt-model-tuple"),
+             prompt_registry_digest: digest("original-prompt-registry"),
+@@ -257,15 +376,23 @@ fn published_record(value: &Fixture, run_id: StableId) -> (RunStartRecordV1, Dur
+             generation: value.request.snapshot.body_generation().get(),
+             fence_digest: digest("synthetic-test-host-fence"),
+             expected_run_start_head: Digest32::ZERO,
+-        }, &mut journal,
+-    ).expect("original compile and durable publication");
+-    let record = journal.get(&run_id).expect("read original").expect("published").clone();
++        },
++        &mut journal,
++    )
++    .expect("original compile and durable publication");
++    let record = journal
++        .get(&run_id)
++        .expect("read original")
++        .expect("published")
++        .clone();
+     (record, journal)
+ }
+ 
+ fn model_definition(version: u64, index: usize) -> (CellDefinitionV1, Vec<u8>, Vec<u8>) {
+     let mut bytes = b"HMCELL3\0".to_vec();
+-    for value in [1_u16, 2, 1, 2] { bytes.extend_from_slice(&value.to_le_bytes()); }
++    for value in [1_u16, 2, 1, 2] {
++        bytes.extend_from_slice(&value.to_le_bytes());
++    }
+     bytes.extend_from_slice(&4_096_u32.to_le_bytes());
+     bytes.extend_from_slice(&7_u32.to_le_bytes());
+     let bias = if version == 1 { 0 } else { 1_024 };
+@@ -291,7 +418,8 @@ fn model_definition(version: u64, index: usize) -> (CellDefinitionV1, Vec<u8>, V
+         "input_dimension": artifact.input_dimension(),
+         "hidden_width": artifact.hidden_width(),
+         "output_bits": artifact.output_bits()
+-    })).expect("native manifest");
++    }))
++    .expect("native manifest");
+     definition.native.model_digest = artifact.head_digest();
+     definition.runtime.head_digest = artifact.head_digest();
+     definition.runtime.weights_digest = artifact.digest();
+@@ -299,7 +427,8 @@ fn model_definition(version: u64, index: usize) -> (CellDefinitionV1, Vec<u8>, V
+     definition.runtime.quantization_digest = Digest32::of_bytes(MEMORY_CELL_Q12_PROFILE_V1);
+     definition.runtime.native_config_digest = definition.native.digest().expect("Sparse profile");
+     definition.bundle_digest = Digest32::of_parts(&[
+-        b"synthetic-memory-model-bundle", artifact.digest().as_array(),
++        b"synthetic-memory-model-bundle",
++        artifact.digest().as_array(),
+         definition.runtime.model_manifest_digest.as_array(),
+     ]);
+     (definition, bytes, manifest)
+@@ -317,40 +446,85 @@ pub(super) struct Case {
+ }
+ 
+ impl Case {
+-    pub fn new(value: &Fixture, run_id: &str, version: u64, count: usize, invalid: Option<usize>) -> Self {
++    pub fn new(
++        value: &Fixture,
++        run_id: &str,
++        version: u64,
++        count: usize,
++        invalid: Option<usize>,
++    ) -> Self {
+         let (record, run_start) = published_record(value, id(run_id));
+-        let clock = Arc::new(TestClock { ticks: AtomicU64::new(10), changed: AtomicBool::new(false) });
+-        let models: Vec<_> = (0..count).map(|index| model_definition(version, index)).collect();
+-        let mut plans: Vec<_> = models.iter().enumerate().map(|(index, (definition, _, _))| {
+-            let mut input = cell_fixture::input(run_id);
+-            input.operation_id = id(&format!("step-{index}"));
+-            input.scope.cell_id = definition.cell_id.clone();
+-            input.scope.agent_id = id(TEST_AGENT);
+-            input.scope.principal_digest = record.authentication.scope_digest;
+-            input.objective_digest = record.snapshot.objective_digest;
+-            input.ndu_snapshot_digest = value.inputs.neural_tick.ndu_digest;
+-            input.deadline_micros = 1_000_000;
+-            input.observation = record.objective_function_v1_bytes.clone();
+-            AgentdMemoryCellPlanV1 { definition: definition.clone(), input, writer_epoch: 1 }
+-        }).collect();
++        let clock = Arc::new(TestClock {
++            ticks: AtomicU64::new(10),
++            changed: AtomicBool::new(false),
++        });
++        let models: Vec<_> = (0..count)
++            .map(|index| model_definition(version, index))
++            .collect();
++        let mut plans: Vec<_> = models
++            .iter()
++            .enumerate()
++            .map(|(index, (definition, _, _))| {
++                let mut input = cell_fixture::input(run_id);
++                input.operation_id = id(&format!("step-{index}"));
++                input.scope.cell_id = definition.cell_id.clone();
++                input.scope.agent_id = id(TEST_AGENT);
++                input.scope.principal_digest = record.authentication.scope_digest;
++                input.objective_digest = record.snapshot.objective_digest;
++                input.ndu_snapshot_digest = value.inputs.neural_tick.ndu_digest;
++                input.deadline_micros = 1_000_000;
++                input.observation = record.objective_function_v1_bytes.clone();
++                AgentdMemoryCellPlanV1 {
++                    definition: definition.clone(),
++                    input,
++                    writer_epoch: 1,
++                }
++            })
++            .collect();
+         let candidate_set_digest = codex_hepta_intelligence::build_legal_candidates(
+             value.request.legal_candidates.clone(),
+-        ).expect("original complete legal candidates").candidate_set_digest;
++        )
++        .expect("original complete legal candidates")
++        .candidate_set_digest;
+         let frontier = AgentdMemoryCellRunBindingV1::source_frontier(
+-            &record, &id(TEST_AGENT), value.request.snapshot.digest(), candidate_set_digest,
+-            clock.epoch(), &plans,
+-        ).expect("complete input/clock frontier");
+-        for plan in &mut plans { plan.input.source_frontier = frontier; }
++            &record,
++            &id(TEST_AGENT),
++            value.request.snapshot.digest(),
++            candidate_set_digest,
++            clock.epoch(),
++            &plans,
++        )
++        .expect("complete input/clock frontier");
++        for plan in &mut plans {
++            plan.input.source_frontier = frontier;
++        }
+         let binding = AgentdMemoryCellRunBindingV1::new(
+-            record.clone(), id(TEST_AGENT), value.request.snapshot.digest(), candidate_set_digest,
+-            clock.epoch(), plans.clone(),
+-        ).expect("complete original definition/input table");
++            record.clone(),
++            id(TEST_AGENT),
++            value.request.snapshot.digest(),
++            candidate_set_digest,
++            clock.epoch(),
++            plans.clone(),
++        )
++        .expect("complete original definition/input table");
+         let calls: Vec<_> = (0..count).map(|_| Arc::new(AtomicUsize::new(0))).collect();
+-        let artifacts = models.into_iter().zip(&plans).enumerate()
+-            .map(|(index, ((_, bytes, manifest), plan))| selected_model(
+-                &binding, plan, &bytes, manifest,
+-                Encoder { calls: calls[index].clone(), invalid: invalid == Some(index) },
+-            )).collect();
++        let artifacts = models
++            .into_iter()
++            .zip(&plans)
++            .enumerate()
++            .map(|(index, ((_, bytes, manifest), plan))| {
++                selected_model(
++                    &binding,
++                    plan,
++                    &bytes,
++                    manifest,
++                    Encoder {
++                        calls: calls[index].clone(),
++                        invalid: invalid == Some(index),
++                    },
++                )
++            })
++            .collect();
+         let stage = CanonicalPortInputV1 {
+             run_id: record.snapshot.run_id.clone(),
+             snapshot_digest: value.request.snapshot.digest(),
+@@ -360,28 +534,57 @@ impl Case {
+             budget_micros: value.request.budget.neural_micros,
+             stage: CanonicalStageV1::NeuralSignalCollected,
+         };
+-        Self { record, binding, plans, artifacts, calls, clock, stage, _run_start: run_start }
++        Self {
++            record,
++            binding,
++            plans,
++            artifacts,
++            calls,
++            clock,
++            stage,
++            _run_start: run_start,
++        }
+     }
+ 
+     pub fn open(&mut self) -> Result<Arc<AgentdMemoryCellRunV1>, crate::AgentdError> {
+         let witness = FileAnchorWitnessStore::open(
+             tempfile::tempfile().expect("independent original witness"),
+-            JournalScope { scope_digest: digest("memory-run-owner"), objective_digest: self.record.snapshot.objective_digest },
+-            generation(1), 64,
+-        ).expect("original Cell witness");
+-        let selected = self.artifacts.iter_mut()
+-            .map(|artifact| artifact.selected.take().expect("consume each token once")).collect();
++            JournalScope {
++                scope_digest: digest("memory-run-owner"),
++                objective_digest: self.record.snapshot.objective_digest,
++            },
++            generation(1),
++            64,
++        )
++        .expect("original Cell witness");
++        let selected = self
++            .artifacts
++            .iter_mut()
++            .map(|artifact| artifact.selected.take().expect("consume each token once"))
++            .collect();
+         AgentdMemoryCellRunV1::open(
+-            self.binding.clone(), selected, tempfile::tempfile().expect("original Cell file"),
+-            witness, AgentdMemoryCellOpenModeV1::Fresh, self.clock.clone(),
+-        ).map(Arc::new)
++            self.binding.clone(),
++            selected,
++            tempfile::tempfile().expect("original Cell file"),
++            witness,
++            AgentdMemoryCellOpenModeV1::Fresh,
++            self.clock.clone(),
++        )
++        .map(Arc::new)
+     }
+ 
+     pub fn receipt(&self, run: &AgentdMemoryCellRunV1, index: usize) -> CellDecisionReceiptV1 {
+         let plan = &self.plans[index];
+-        run.cell_owner().lock().expect("same owner").witnessed_checkpoint(
+-            &plan.input.scope, &plan.input.operation_id,
+-            canonical_cell_step_request_digest_v1(&plan.definition, &plan.input).expect("original request"),
+-        ).expect("original witnessed receipt").receipt
++        run.cell_owner()
++            .lock()
++            .expect("same owner")
++            .witnessed_checkpoint(
++                &plan.input.scope,
++                &plan.input.operation_id,
++                canonical_cell_step_request_digest_v1(&plan.definition, &plan.input)
++                    .expect("original request"),
++            )
++            .expect("original witnessed receipt")
++            .receipt
+     }
+ }
+diff --git a/codex-rs/hepta-agentd/src/memory_cell_run_tests.rs b/codex-rs/hepta-agentd/src/memory_cell_run_tests.rs
+index 87b2a14f79f..6dd7d6bc425 100644
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_tests.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_tests.rs
+@@ -8,77 +8,149 @@ use std::sync::Arc;
+ use std::sync::Mutex;
+ use std::sync::atomic::Ordering;
+ 
+-use codex_hepta_neuron::CellStateOwnerV1;
+ use crate::AgentdMemoryCellRunBindingV1;
++use codex_hepta_neuron::CellStateOwnerV1;
+ 
+ #[path = "memory_cell_run_test_support.rs"]
+ mod support;
+ use support::Case;
+-use support::fresh_fixture;
+ use support::TEST_AGENT;
++use support::fresh_fixture;
+ 
+ #[test]
+ fn selected_memory_new_runs_keep_original_tuples_and_exact_per_cell_retry() {
+     let value = fresh_fixture();
+-    let mut old = Case::new(&value, "memory-run-old", /*version*/ 1, /*count*/ 2, /*invalid*/ None);
++    let mut old = Case::new(
++        &value,
++        "memory-run-old",
++        /*version*/ 1,
++        /*count*/ 2,
++        /*invalid*/ None,
++    );
+     let original_snapshot = old.record.snapshot.clone();
+     let old_run = old.open().expect("independently selected old models");
+     let output = old_run.collect(&old.stage).expect("actual old model steps");
+-    let old_receipts = [old.receipt(&old_run, /*index*/ 0), old.receipt(&old_run, /*index*/ 1)];
++    let old_receipts = [
++        old.receipt(&old_run, /*index*/ 0),
++        old.receipt(&old_run, /*index*/ 1),
++    ];
+     assert_eq!(old_receipts[0].representation.drive_q24[0], Q24);
+-    assert_eq!(old_run.collect(&old.stage).expect("original receipts"), output);
+-    assert_eq!(old.calls.iter().map(|x| x.load(Ordering::SeqCst)).collect::<Vec<_>>(), vec![1, 1]);
++    assert_eq!(
++        old_run.collect(&old.stage).expect("original receipts"),
++        output
++    );
++    assert_eq!(
++        old.calls
++            .iter()
++            .map(|x| x.load(Ordering::SeqCst))
++            .collect::<Vec<_>>(),
++        vec![1, 1]
++    );
+     assert_eq!(old.record.snapshot, original_snapshot);
+ 
+-    let mut next = Case::new(&value, "memory-run-next", /*version*/ 2, /*count*/ 2, /*invalid*/ None);
+-    let next_run = next.open().expect("separately selected complete next-run table");
+-    next_run.collect(&next.stage).expect("actual changed bytes in next new run");
++    let mut next = Case::new(
++        &value,
++        "memory-run-next",
++        /*version*/ 2,
++        /*count*/ 2,
++        /*invalid*/ None,
++    );
++    let next_run = next
++        .open()
++        .expect("separately selected complete next-run table");
++    next_run
++        .collect(&next.stage)
++        .expect("actual changed bytes in next new run");
+     let changed = next.receipt(&next_run, /*index*/ 0);
+     assert_eq!(changed.representation.drive_q24[0], Q24 + Q24 / 4);
+-    assert_ne!(changed.model_output_digest, old_receipts[0].model_output_digest);
++    assert_ne!(
++        changed.model_output_digest,
++        old_receipts[0].model_output_digest
++    );
+     assert_eq!(changed.checkpoint_before, Digest32::ZERO);
+     assert!(!changed.authority.grants_any());
+     for (index, original) in old_receipts.iter().enumerate() {
+         assert_eq!(&old.receipt(&old_run, index), original);
+     }
+     // These original fields never become a Cell table slot.
+-    assert_eq!(next.record.snapshot.model_tuple_digest, original_snapshot.model_tuple_digest);
+-    assert_eq!(next.record.snapshot.prompt_registry_digest, original_snapshot.prompt_registry_digest);
+-    assert_eq!(next.record.snapshot.artifact_set_digest, original_snapshot.artifact_set_digest);
++    assert_eq!(
++        next.record.snapshot.model_tuple_digest,
++        original_snapshot.model_tuple_digest
++    );
++    assert_eq!(
++        next.record.snapshot.prompt_registry_digest,
++        original_snapshot.prompt_registry_digest
++    );
++    assert_eq!(
++        next.record.snapshot.artifact_set_digest,
++        original_snapshot.artifact_set_digest
++    );
+ }
+ 
+ #[test]
+ fn selected_memory_old_token_cannot_bind_changed_operation_or_source_bytes() {
+     let value = fresh_fixture();
+-    let mut case = Case::new(&value, "memory-binding", /*version*/ 1, /*count*/ 1, /*invalid*/ None);
++    let mut case = Case::new(
++        &value,
++        "memory-binding",
++        /*version*/ 1,
++        /*count*/ 1,
++        /*invalid*/ None,
++    );
+     let mut plans = case.plans.clone();
+     plans[0].input.operation_id = id("changed-operation");
+     let changed_frontier = AgentdMemoryCellRunBindingV1::source_frontier(
+-        &case.record, &id(TEST_AGENT), value.request.snapshot.digest(), case.stage.candidate_set_digest,
+-        crate::AgentdMemoryCellClockV1::epoch(case.clock.as_ref()), &plans,
+-    ).expect("new complete input frontier");
++        &case.record,
++        &id(TEST_AGENT),
++        value.request.snapshot.digest(),
++        case.stage.candidate_set_digest,
++        crate::AgentdMemoryCellClockV1::epoch(case.clock.as_ref()),
++        &plans,
++    )
++    .expect("new complete input frontier");
+     plans[0].input.source_frontier = changed_frontier;
+     case.binding = AgentdMemoryCellRunBindingV1::new(
+-        case.record.clone(), id(TEST_AGENT), value.request.snapshot.digest(), case.stage.candidate_set_digest,
+-        crate::AgentdMemoryCellClockV1::epoch(case.clock.as_ref()), plans,
+-    ).expect("different well-formed descriptor");
+-    let error = case.open().err().expect("old signed manifest must not be relabeled");
++        case.record.clone(),
++        id(TEST_AGENT),
++        value.request.snapshot.digest(),
++        case.stage.candidate_set_digest,
++        crate::AgentdMemoryCellClockV1::epoch(case.clock.as_ref()),
++        plans,
++    )
++    .expect("different well-formed descriptor");
++    let error = case
++        .open()
++        .err()
++        .expect("old signed manifest must not be relabeled");
+     assert!(error.to_string().contains("independent selection"));
+     assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+ 
+     let mut plans = case.plans.clone();
+     plans[0].input.observation.push(0);
+-    assert!(AgentdMemoryCellRunBindingV1::new(
+-        case.record.clone(), id(TEST_AGENT), value.request.snapshot.digest(), case.stage.candidate_set_digest,
+-        crate::AgentdMemoryCellClockV1::epoch(case.clock.as_ref()), plans,
+-    ).is_err());
++    assert!(
++        AgentdMemoryCellRunBindingV1::new(
++            case.record.clone(),
++            id(TEST_AGENT),
++            value.request.snapshot.digest(),
++            case.stage.candidate_set_digest,
++            crate::AgentdMemoryCellClockV1::epoch(case.clock.as_ref()),
++            plans,
++        )
++        .is_err()
++    );
+ }
+ 
+ #[test]
+ fn selected_memory_missing_or_revoked_current_closes_without_sparse_fallback() {
+     for revoked in [false, true] {
+         let value = fresh_fixture();
+-        let mut case = Case::new(&value, "memory-current", /*version*/ 1, /*count*/ 1, /*invalid*/ None);
++        let mut case = Case::new(
++            &value,
++            "memory-current",
++            /*version*/ 1,
++            /*count*/ 1,
++            /*invalid*/ None,
++        );
+         let run = case.open().expect("selected candidate");
+         let original = case.artifacts[0].view.0.lock().expect("view").clone();
+         if revoked {
+@@ -91,15 +163,28 @@ fn selected_memory_missing_or_revoked_current_closes_without_sparse_fallback() {
+         *case.artifacts[0].view.0.lock().expect("view") = original;
+         assert!(run.collect(&case.stage).is_err());
+         assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+-        assert!(run.cell_owner().lock().expect("owner")
+-            .snapshot(&case.plans[0].input.scope).expect("original scope").checkpoint.is_none());
++        assert!(
++            run.cell_owner()
++                .lock()
++                .expect("owner")
++                .snapshot(&case.plans[0].input.scope)
++                .expect("original scope")
++                .checkpoint
++                .is_none()
++        );
+     }
+ }
+ 
+ #[test]
+ fn selected_memory_partial_failure_preserves_commit_and_real_pending_request() {
+     let value = fresh_fixture();
+-    let mut case = Case::new(&value, "memory-partial", /*version*/ 1, /*count*/ 2, Some(1));
++    let mut case = Case::new(
++        &value,
++        "memory-partial",
++        /*version*/ 1,
++        /*count*/ 2,
++        Some(1),
++    );
+     let run = case.open().expect("selected complete table");
+     // The second original encoder emits Q24+1, within the Cell envelope but
+     // outside the actual Memory port's [-Q24,Q24] model domain.
+@@ -107,20 +192,35 @@ fn selected_memory_partial_failure_preserves_commit_and_real_pending_request() {
+     let first = case.receipt(&run, /*index*/ 0);
+     assert_eq!(first.representation.drive_q24[0], Q24);
+     let owner = run.cell_owner();
+-    let pending = owner.lock().expect("owner")
+-        .pending_inference(&case.plans[1].input.scope).expect("original pending")
++    let pending = owner
++        .lock()
++        .expect("owner")
++        .pending_inference(&case.plans[1].input.scope)
++        .expect("original pending")
+         .expect("actual admitted failed model request");
+     assert_eq!(pending.model_request.feature_vector_q24[0], Q24 + 1);
+     assert!(pending.host_queue_age_micros.is_some());
+     assert!(run.collect(&case.stage).is_err());
+-    assert_eq!(case.calls.iter().map(|x| x.load(Ordering::SeqCst)).collect::<Vec<_>>(), vec![1, 1]);
++    assert_eq!(
++        case.calls
++            .iter()
++            .map(|x| x.load(Ordering::SeqCst))
++            .collect::<Vec<_>>(),
++        vec![1, 1]
++    );
+     assert_eq!(case.receipt(&run, /*index*/ 0), first);
+ }
+ 
+ #[test]
+ fn selected_memory_clock_epoch_and_canonical_predecessor_are_checked_before_encoding() {
+     let value = fresh_fixture();
+-    let mut case = Case::new(&value, "memory-clock", /*version*/ 1, /*count*/ 1, /*invalid*/ None);
++    let mut case = Case::new(
++        &value,
++        "memory-clock",
++        /*version*/ 1,
++        /*count*/ 1,
++        /*invalid*/ None,
++    );
+     let run = case.open().expect("selected model");
+     let mut substituted = case.stage.clone();
+     substituted.predecessor_digest = digest("other-ndu");
+@@ -135,32 +235,55 @@ fn selected_memory_clock_epoch_and_canonical_predecessor_are_checked_before_enco
+ async fn selected_memory_actual_canonical_runner_consumes_commits_and_keeps_owner_freshness() {
+     for stale in [false, true] {
+         let (value, trust) = signed::signed_fixture_from(fresh_fixture());
+-        let mut case = Case::new(&value, value.request.run_id.as_str(), /*version*/ 2, /*count*/ 1, /*invalid*/ None);
++        let mut case = Case::new(
++            &value,
++            value.request.run_id.as_str(),
++            /*version*/ 2,
++            /*count*/ 1,
++            /*invalid*/ None,
++        );
+         let run = case.open().expect("selected model/table");
+         let directory = tempfile::tempdir().expect("authority owner");
+         let path = directory.path().join("authority.json");
+         let mut owners = value.owners.clone();
+         if stale {
+-            let neuron = owners.iter_mut().find(|owner| owner.owner_id.as_str() == "neuron.runtime")
++            let neuron = owners
++                .iter_mut()
++                .find(|owner| owner.owner_id.as_str() == "neuron.runtime")
+                 .expect("original neuron owner");
+             neuron.generation = neuron.generation.next().expect("changed original owner");
+         }
+-        write_authority_file(&path, &owners, value.request.snapshot.revocation_frontier_digest());
++        write_authority_file(
++            &path,
++            &owners,
++            value.request.snapshot.revocation_frontier_digest(),
++        );
+         let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+-            .expect("original bounded runner").with_evaluation_trust(trust).expect("evaluation trust");
+-        let outcome = runner.prepare_for_run_start(
+-            &case.record, value.request, value.inputs, Some(run.clone()),
+-        ).await;
++            .expect("original bounded runner")
++            .with_evaluation_trust(trust)
++            .expect("evaluation trust");
++        let outcome = runner
++            .prepare_for_run_start(&case.record, value.request, value.inputs, Some(run.clone()))
++            .await;
+         if stale {
+             assert!(outcome.is_err());
+             assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+         } else {
+-            let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome.expect("original seven-owner path")
+-                else { panic!("expected original ready envelope"); };
++            let AgentdIntelligenceProductOutcomeV1::Ready(prepared) =
++                outcome.expect("original seven-owner path")
++            else {
++                panic!("expected original ready envelope");
++            };
+             assert_eq!(case.calls[0].load(Ordering::SeqCst), 1);
+-            assert_eq!(prepared.envelope.neural_receipt_digest, run.collect(&case.stage).expect("exact replay"));
++            assert_eq!(
++                prepared.envelope.neural_receipt_digest,
++                run.collect(&case.stage).expect("exact replay")
++            );
+             assert_eq!(case.calls[0].load(Ordering::SeqCst), 1);
+-            assert_eq!(case.receipt(&run, /*index*/ 0).representation.drive_q24[0], Q24 + Q24 / 4);
++            assert_eq!(
++                case.receipt(&run, /*index*/ 0).representation.drive_q24[0],
++                Q24 + Q24 / 4
++            );
+             assert!(!prepared.envelope.authority.grants_any());
+         }
+     }
+@@ -170,7 +293,11 @@ async fn selected_memory_actual_canonical_runner_consumes_commits_and_keeps_owne
+ fn selected_memory_port_failure_stays_closed_without_sparse_fallback() {
+     let value = fresh_fixture();
+     let mut case = Case::new(
+-        &value, "memory-port-current", /*version*/ 1, /*count*/ 1, /*invalid*/ None,
++        &value,
++        "memory-port-current",
++        /*version*/ 1,
++        /*count*/ 1,
++        /*invalid*/ None,
+     );
+     let run = case.open().expect("selected candidate");
+     let original = case.artifacts[0].view.0.lock().expect("view").clone();
+@@ -182,7 +309,11 @@ fn selected_memory_port_failure_stays_closed_without_sparse_fallback() {
+     assert!(ports.collect_neural_signal(&case.stage).is_err());
+     assert_eq!(case.calls[0].load(Ordering::SeqCst), 0);
+     assert!(matches!(
+-        (&ports.neural_config, &ports.neural_tick, &ports.neural_previous),
++        (
++            &ports.neural_config,
++            &ports.neural_tick,
++            &ports.neural_previous
++        ),
+         (Some(_), Some(_), Some(_)),
+     ));
+ }
+@@ -191,7 +322,10 @@ fn selected_memory_port_failure_stays_closed_without_sparse_fallback() {
+ fn selected_memory_binds_legal_support_at_invocation_and_port() {
+     let value = fresh_fixture();
+     let mut case = Case::new(
+-        &value, value.request.run_id.as_str(), /*version*/ 1, /*count*/ 1,
++        &value,
++        value.request.run_id.as_str(),
++        /*version*/ 1,
++        /*count*/ 1,
+         /*invalid*/ None,
+     );
+     let run = case.open().expect("selected candidate");
+@@ -202,8 +336,13 @@ fn selected_memory_binds_legal_support_at_invocation_and_port() {
+     let layout = fleet.layout().agent(&agent_id);
+     let identity = crate::AgentdIdentity {
+         agent_id,
+-        spawn_generation: value.request.snapshot.body_generation().get()
+-            .checked_sub(1).expect("spawn predecessor"),
++        spawn_generation: value
++            .request
++            .snapshot
++            .body_generation()
++            .get()
++            .checked_sub(1)
++            .expect("spawn predecessor"),
+         home_root: layout.home_root().to_owned(),
+         run_root: layout.run_root().to_owned(),
+         fleet_root: root.join("fleet"),
+@@ -223,16 +362,28 @@ fn selected_memory_binds_legal_support_at_invocation_and_port() {
+             changed.legal_candidates.grammar_digest = digest("changed-grammar");
+         }
+         assert_eq!(
+-            changed.legal_candidates.candidates.iter().map(|row| &row.candidate_id)
++            changed
++                .legal_candidates
++                .candidates
++                .iter()
++                .map(|row| &row.candidate_id)
+                 .collect::<Vec<_>>(),
+-            value.request.legal_candidates.candidates.iter().map(|row| &row.candidate_id)
++            value
++                .request
++                .legal_candidates
++                .candidates
++                .iter()
++                .map(|row| &row.candidate_id)
+                 .collect::<Vec<_>>(),
+         );
+-        let actual = codex_hepta_intelligence::build_legal_candidates(
+-            changed.legal_candidates.clone(),
+-        ).expect("different well-formed original legal set");
++        let actual =
++            codex_hepta_intelligence::build_legal_candidates(changed.legal_candidates.clone())
++                .expect("different well-formed original legal set");
+         assert_ne!(actual.candidate_set_digest, case.stage.candidate_set_digest);
+-        assert!(run.require_invocation(&identity, &case.record, &changed).is_err());
++        assert!(
++            run.require_invocation(&identity, &case.record, &changed)
++                .is_err()
++        );
+         let mut stage = case.stage.clone();
+         stage.candidate_set_digest = actual.candidate_set_digest;
+         assert!(run.collect(&stage).is_err());
+diff --git a/codex-rs/hepta-agentd/src/plasticity_cell_source_tests.rs b/codex-rs/hepta-agentd/src/plasticity_cell_source_tests.rs
+index 1e96fdde8ab..5039ef2347a 100644
+--- a/codex-rs/hepta-agentd/src/plasticity_cell_source_tests.rs
++++ b/codex-rs/hepta-agentd/src/plasticity_cell_source_tests.rs
+@@ -234,4 +234,3 @@ fn real_resolver_rejects_latest_shared_head_as_the_ndu_action_subject() {
+ 
+ #[path = "plasticity_memory_source_tests.rs"]
+ mod memory_source;
+-
+diff --git a/codex-rs/hepta-agentd/src/plasticity_memory_source_tests.rs b/codex-rs/hepta-agentd/src/plasticity_memory_source_tests.rs
+index d7254ab1706..f9855619f1a 100644
+--- a/codex-rs/hepta-agentd/src/plasticity_memory_source_tests.rs
++++ b/codex-rs/hepta-agentd/src/plasticity_memory_source_tests.rs
+@@ -36,7 +36,8 @@ fn memory_definition() -> (CellDefinitionV1, Vec<u8>, Vec<u8>) {
+         "input_dimension": artifact.input_dimension(),
+         "hidden_width": artifact.hidden_width(),
+         "output_bits": artifact.output_bits()
+-    })).expect("frozen manifest");
++    }))
++    .expect("frozen manifest");
+     definition.native.model_digest = artifact.head_digest();
+     definition.runtime.head_digest = artifact.head_digest();
+     definition.runtime.weights_digest = artifact.digest();
+@@ -71,22 +72,36 @@ fn actual_memory_control_preserves_request_tuple_and_rejects_stale_model() {
+     let mut control = MemoryCellModelPortV1::from_bytes(&bytes, &manifest, &definition.runtime)
+         .expect("explicitly selected synthetic host fixture");
+     let request = control_request(&definition);
+-    let receipt = control.execute_feature(&request).expect("actual integer control execution");
++    let receipt = control
++        .execute_feature(&request)
++        .expect("actual integer control execution");
+     verify_neuron_feature_receipt_v1(&request, &receipt).expect("original control verifier");
+     assert_eq!(receipt.drive_q24, vec![Q24, 0, 0, 0, 0]);
+-    assert_eq!(receipt.runtime_tuple.weights_digest, Digest32::of_bytes(&bytes));
++    assert_eq!(
++        receipt.runtime_tuple.weights_digest,
++        Digest32::of_bytes(&bytes)
++    );
+     assert!(!receipt.authority.grants_any());
+     assert!(receipt.transient_allocation_bytes >= 2 * std::mem::size_of::<i64>() as u64);
+     let mut stale = request.clone();
+     stale.generation = stale.generation.next().expect("next generation");
+-    assert_eq!(control.execute_feature(&stale), Err(NeuronModelError::Rejected));
++    assert_eq!(
++        control.execute_feature(&stale),
++        Err(NeuronModelError::Rejected)
++    );
+     let mut substitute = request.clone();
+     substitute.weights_digest = d("substitute-weights");
+-    assert_eq!(control.execute_feature(&substitute), Err(NeuronModelError::Rejected));
++    assert_eq!(
++        control.execute_feature(&substitute),
++        Err(NeuronModelError::Rejected)
++    );
+     let mut invalid = request.clone();
+     invalid.feature_vector_q24[0] = Q24 + 1;
+-    assert_eq!(control.execute_feature(&invalid), Err(NeuronModelError::Rejected));
+-    let mut changed_bytes = bytes.clone();
++    assert_eq!(
++        control.execute_feature(&invalid),
++        Err(NeuronModelError::Rejected)
++    );
++    let mut changed_bytes = bytes;
+     changed_bytes[34] = 1;
+     assert!(matches!(
+         MemoryCellModelPortV1::from_bytes(&changed_bytes, &manifest, &definition.runtime),
+@@ -99,49 +114,81 @@ fn actual_memory_cell_frame_enters_original_history_resolver_without_owner_conve
+     let (definition, bytes, manifest) = memory_definition();
+     let witness = FileAnchorWitnessStore::open(
+         tempfile().expect("independent witness"),
+-        JournalScope { scope_digest: d("cell-owner"), objective_digest: d("journal-owner") },
++        JournalScope {
++            scope_digest: d("cell-owner"),
++            objective_digest: d("journal-owner"),
++        },
+         definition.runtime.generation,
+         /*max_records*/ 64,
+-    ).expect("original Cell witness owner");
++    )
++    .expect("original Cell witness owner");
+     let mut owner = CellOwnerJournalV1::open(
+-        tempfile().expect("original Cell journal"), witness,
++        tempfile().expect("original Cell journal"),
++        witness,
+         vec![CellJournalPartitionV1 {
+-            scope: cell_fixture::scope("run1"), definition: definition.clone(),
+-            source_frontier: d("frontier"), writer_epoch: 1,
++            scope: cell_fixture::scope("run1"),
++            definition: definition.clone(),
++            source_frontier: d("frontier"),
++            writer_epoch: 1,
+         }],
+         /*max_records*/ 64,
+-    ).expect("original Sparse Cell owner");
++    )
++    .expect("original Sparse Cell owner");
+     let mut control = MemoryCellModelPortV1::from_bytes(&bytes, &manifest, &definition.runtime)
+         .expect("real original payload");
+     let input = cell_fixture::input("run1");
+     let prepared = prepare_cell_step(
+-        &definition, &owner, &cell_fixture::Encoder, input, /*now_micros*/ 10,
+-    ).expect("original Cell prepare");
++        &definition,
++        &owner,
++        &cell_fixture::Encoder,
++        input,
++        /*now_micros*/ 10,
++    )
++    .expect("original Cell prepare");
+     let mut clock = [11_u64, 12].into_iter();
+-    let inferred = infer_cell_with_clock(
+-        prepared, &mut owner, &mut control,
+-        || clock.next().expect("two original clock samples"),
+-    ).expect("real model enters existing inference admission");
++    let inferred = infer_cell_with_clock(prepared, &mut owner, &mut control, || {
++        clock.next().expect("two original clock samples")
++    })
++    .expect("real model enters existing inference admission");
+     let proposal = decide_cell(inferred, /*now_micros*/ 13).expect("original decision");
+     let receipt = commit_cell_step(&mut owner, proposal, /*now_micros*/ 14)
+         .expect("original Cell frame commit");
+-    let committed = owner.witnessed_checkpoint(
+-        &receipt.scope, &receipt.operation_id, receipt.semantic_request_digest,
+-    ).expect("original complete Cell receipt");
++    let committed = owner
++        .witnessed_checkpoint(
++            &receipt.scope,
++            &receipt.operation_id,
++            receipt.semantic_request_digest,
++        )
++        .expect("original complete Cell receipt");
+     let query = CellHistoricalCheckpointQueryV1 {
+         commit_frame_anchor: committed.shared_frame_anchor,
+-        scope: receipt.scope.clone(), operation_id: receipt.operation_id.clone(),
++        scope: receipt.scope.clone(),
++        operation_id: receipt.operation_id.clone(),
+         semantic_request_digest: receipt.semantic_request_digest,
+     };
+-    let original = owner.witnessed_plasticity_action(&query).expect("typed original action");
++    let original = owner
++        .witnessed_plasticity_action(&query)
++        .expect("typed original action");
+     assert_eq!(original.weights_digest(), Digest32::of_bytes(&bytes));
+     assert_eq!(original.generation(), definition.runtime.generation);
+-    assert!(original.eligibility().eligibility_q24().iter().any(|value| *value != 0));
++    assert!(
++        original
++            .eligibility()
++            .eligibility_q24()
++            .iter()
++            .any(|value| *value != 0)
++    );
+     let owner = Arc::new(Mutex::new(owner));
+-    let (resolver, evidence_query) = super::resolver(&owner, &query, None).expect("same live owner captured");
+-    let observed = resolver.resolve(&evidence_query).expect("same-owner original history");
++    let (resolver, evidence_query) =
++        super::resolver(&owner, &query, None).expect("same live owner captured");
++    let observed = resolver
++        .resolve(&evidence_query)
++        .expect("same-owner original history");
+     assert_eq!(observed.evidence_digest, original.eligibility_digest());
+-    assert_eq!(observed.selected_artifact_digest, Digest32::of_bytes(&bytes));
++    assert_eq!(
++        observed.selected_artifact_digest,
++        Digest32::of_bytes(&bytes)
++    );
+ 
+     // A later real operation advances this same owner. The original action
+     // remains bound to its original frame and the original model, not a new head.
+@@ -150,20 +197,39 @@ fn actual_memory_cell_frame_enters_original_history_resolver_without_owner_conve
+     later.monotonic_micros = 20;
+     let mut guard = owner.lock().expect("same Cell owner");
+     let prepared = prepare_cell_step(
+-        &definition, &*guard, &cell_fixture::Encoder, later, /*now_micros*/ 20,
+-    ).expect("later original model prepare");
++        &definition,
++        &*guard,
++        &cell_fixture::Encoder,
++        later,
++        /*now_micros*/ 20,
++    )
++    .expect("later original model prepare");
+     let mut clock = [21_u64, 22].into_iter();
+-    let inferred = infer_cell_with_clock(prepared, &mut *guard, &mut control,
+-        || clock.next().expect("later original clock samples")).expect("later real model");
++    let inferred = infer_cell_with_clock(prepared, &mut *guard, &mut control, || {
++        clock.next().expect("later original clock samples")
++    })
++    .expect("later real model");
+     let proposal = decide_cell(inferred, /*now_micros*/ 23).expect("later decision");
+     commit_cell_step(&mut *guard, proposal, /*now_micros*/ 24).expect("later real commit");
+-    let retained = guard.witnessed_plasticity_action(&query).expect("original retained action");
+-    assert_eq!(retained.action_subject_digest(), original.action_subject_digest());
++    let retained = guard
++        .witnessed_plasticity_action(&query)
++        .expect("original retained action");
++    assert_eq!(
++        retained.action_subject_digest(),
++        original.action_subject_digest()
++    );
+     assert_eq!(retained.eligibility(), original.eligibility());
+-    assert_ne!(retained.observed_current_head(), original.observed_current_head());
++    assert_ne!(
++        retained.observed_current_head(),
++        original.observed_current_head()
++    );
+     drop(guard);
+-    let after = resolver.resolve(&evidence_query).expect("same original source after later work");
++    let after = resolver
++        .resolve(&evidence_query)
++        .expect("same original source after later work");
+     assert_eq!(after.evidence_digest, observed.evidence_digest);
+-    assert_ne!(after.owner_store_head_digest, observed.owner_store_head_digest);
++    assert_ne!(
++        after.owner_store_head_digest,
++        observed.owner_store_head_digest
++    );
+ }
+-
+diff --git a/codex-rs/hepta-neuron/src/memory_model_control.rs b/codex-rs/hepta-neuron/src/memory_model_control.rs
+index 920adc8cc43..bf999e67ca3 100644
+--- a/codex-rs/hepta-neuron/src/memory_model_control.rs
++++ b/codex-rs/hepta-neuron/src/memory_model_control.rs
+@@ -37,8 +37,7 @@ impl NeuronInferenceControlPort for MemoryCellModelPortV1 {
+         request: &NeuronFeatureRequestViewV1<'_>,
+     ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         let started = Instant::now();
+-        neuron_feature_request_view_digest_v1(request)
+-            .map_err(|_| NeuronModelError::Rejected)?;
++        neuron_feature_request_view_digest_v1(request).map_err(|_| NeuronModelError::Rejected)?;
+         let local = NeuronModelRequestV1 {
+             request_id: (*request.request_id).clone(),
+             config_id: self.selected.config_id.clone(),

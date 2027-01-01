@@ -231,3 +231,6 @@ fn real_resolver_rejects_latest_shared_head_as_the_ndu_action_subject() {
         Err(PlasticityOwnerEvidenceErrorV1::ContextMismatch)
     ));
 }
+
+#[path = "plasticity_memory_source_tests.rs"]
+mod memory_source;
