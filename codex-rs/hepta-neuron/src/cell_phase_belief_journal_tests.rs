@@ -1,6 +1,7 @@
 //! Real typed journal/witness with a fixture observation transport. This is not
 //! daemon admission, empirical calibration, or device-effect qualification.
 use super::Fixture;
+use crate::cell_journal::tests::journal_bytes;
 use crate::cell_test_support::checked;
 use crate::cell_test_support::d;
 use crate::cell_test_support::definition;

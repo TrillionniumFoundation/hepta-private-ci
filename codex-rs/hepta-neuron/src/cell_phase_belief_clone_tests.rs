@@ -1,5 +1,6 @@
 //! Real two-partition journal warm clone and same-process drop/reopen controls.
 use super::*;
+use crate::cell_journal::tests::journal_bytes;
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
 
