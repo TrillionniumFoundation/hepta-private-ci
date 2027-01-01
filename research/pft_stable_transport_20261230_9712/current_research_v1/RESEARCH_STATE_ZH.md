@@ -10,13 +10,15 @@
 
 私有NDU的207路由候选已完成115,270次真实Actor前向，并保留完整400字节输出和参数恢复记录。它在冻结TRAIN有限状态下满足191/377个目标，原60,607个保护别名均保持。独立保存记录审阅14,027,204个谓词通过，属于对原件的检查次数。净效用相对父策略提高，来源是带价格的调用数下降；平均收益下降的负结果一并保留。完整数值、原始记录与当前仍为负的净效用见[私有实际提交](https://github.com/TrillionniumFoundation/hepta-papers/commit/e4930f7b9425498f461f3823cc5f98235c0df537)和[独立审阅提交](https://github.com/TrillionniumFoundation/hepta-papers/commit/eb109ad12a3e4966c330a7a8d5f5b21996970ee3)。
 
-多tick联合非负优势选择已完成一次真实材料化：原205路由加91或95个新类，生成296或300路由，保留150份科学文件共8086652字节。548个输入、26件绑定源码前后匹配；两个tick0 seed的精确正下界与J205相加的恒等式通过独立整数核验。完整child wait4 CPU为3.582265秒。这一阶段没有运行新Actor、DP或PMF；目标覆盖280或284仍须联合新头真实前向和完整新策略分布验收。状态为MATERIALIZED_NATIVE_VALIDATION_PENDING。[完整材料化结果与独立数学审阅](https://github.com/TrillionniumFoundation/hepta-papers/commit/474d1998a72cdc42730f5e429d5778a71e9ee187)。完整原始状态、零占用别名和原205路由优先权保持约束。
+多tick联合非负优势选择已完成一次真实材料化：原205路由加91或95个新类，生成296或300路由，保留150份科学文件共8086652字节。548个输入、26件绑定源码前后匹配；两个tick0 seed的精确正下界与J205相加的恒等式通过独立整数核验。完整child wait4 CPU为3.582265秒。这一阶段没有运行新Actor、DP或PMF；目标覆盖280或284仍须联合新头真实前向和完整新策略分布验收。状态为MATERIALIZED_NATIVE_VALIDATION_PENDING。新保存标量审计精确得到Gamma=J207−J205，因此联合条件下界为J_joint≥J207，不保证严格胜207；三臂实际仍待执行。完整155原文件与变分/占用证明已推[098c962b提交](https://github.com/TrillionniumFoundation/hepta-papers/commit/098c962b4480c27192095bf2eae30cc6879a36f6)。[完整材料化结果与独立数学审阅](https://github.com/TrillionniumFoundation/hepta-papers/commit/474d1998a72cdc42730f5e429d5778a71e9ee187)。完整原始状态、零占用别名和原205路由优先权保持约束。
 
-## 进行中：逐条到达请求的持久原生helper
+## 新完成：逐条到达请求的持久原生helper
 
-[已冻结并全文审阅的实现](../native_persistent_sequential_helper_prepared_v1/README.md)保持一个helper和一个未完成请求，逐条保留原始帧及两份readbuf。各次回复一直处于临时状态，父进程仅在真实wait4成功、176个完整退出后快照一致、源/输入/运行时身份一致及完整留存后接受整批结果。源码部署、AST和16组纯协议控制已通过；随后唯一首轮真实执行在第1条query发送前触发SEND_DEADLINE，整批接受0条。READY已完成，0条query完整写入、0个reply，子进程已清理并取得终态。原始日志完整持久化。源码把两份snapshot、pending及stdin的持久化开销纳入1秒query截止；当前继续分离准备、通信与验证的计时范围，并保持115秒全局上限。[首次实际失败与修复方向](../native_persistent_sequential_actual_v1/FIRST_LIVE_RESULT_ZH.md)。
+R2唯一实机执行完成88个已保存请求、176份退出后快照和单helper真实wait4 exit0。361件原文件1151643字节保全，Root独立核全部原件、inventory与raw stream。完整helper CPU为0.183011秒；owner自身CPU/墙钟前缀为0.152963461秒与3.369214747秒，不含最终receipt写出及退出。88次通信合计65.436971毫秒，含准备/保全查询合计2.649900243秒。[实际结果与测量范围](../native_persistent_sequential_actual_v2/ACTUAL_RESULT_ZH.md)。
 
-新准备修正了原设计的CPU硬限额继承冲突，并给owner增加115秒主截止和5秒后硬退出边界。此前设计、逐条/批量实际运行、原339件Hepta源和ELF/body均保留。当前仍未实现生产Runtime generation lease与adoption，后续须接入真实body和逐步产生的hidden。
+R1首query发送前的SEND_DEADLINE失败保留。R2将一秒通信窗放在持久准备之后，准备/验证仍受115秒全程预算；新局部时长不是旧端到端窗口的同指标。14组字面控制、7个AST及全文回读先通过，随后唯一实机成功。
+
+外部Runtime generation lease与adoption仍未实现，输入仍为已保存query。通过Indexed152的研究provider尚未进入最新默认weight worker包；下一步将持久router、真实body逐步hidden及同generation账本接入实际接口，测量完整系统费用。
 
 ## 已完成：同一运行时的逐条与批量原生路由对照
 
@@ -93,6 +95,6 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 私有原始数据、动作/收益记录及相关Cell推导仅在[hepta-papers的研究分支](https://github.com/TrillionniumFoundation/hepta-papers/tree/journal/jmlr/research/ndu_net_utility_repair_971240_v1)保全，不复制到公开仓库。固定射线头的实际零增益、可观察单Cell诊断与后续完整Actor验收按独立版本记录，条件证明不代替实际新策略净效用。
 
-私有207路由候选及其独立原件审阅已经完成，296/300路由已完成材料化，当前继续真实Actor和完整新分布验证；每个新候选都须完成原生前向、完整策略分布与净效用验收。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper的部署与协议控制已通过，首轮真实执行的发送前截止失败已完整保留，当前修复计时范围并准备重新冻结的版本；真实body接线、独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
+私有207路由候选及其独立原件审阅已经完成，296/300路由已完成材料化，当前继续真实Actor和完整新分布验证；每个新候选都须完成原生前向、完整策略分布与净效用验收。公开运行时已完成88条保存查询的逐条/批量对照，持久顺序helper R2已完成唯一真实88请求及完整保全，首轮发送前截止失败仍保留；真实body接线、独立轨迹、多运营商和生产部署义务继续推进。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
