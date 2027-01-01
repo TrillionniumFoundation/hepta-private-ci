@@ -1,0 +1,146 @@
+{
+  "schema": "pft.runtime-readonly-recovery-public.v1",
+  "scope": "Read-only recovery and original-identity inspection; no new science, cloud allocation, authentication retry, configuration, permission, or Git ref mutation.",
+  "observation_clock_utc": "2027-01-01 15:51:59 UTC",
+  "actions": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "76ab1c46c9f78384dea45fc57408f3daef85afcf",
+    "run_id": 53157088861,
+    "job_id": 164609044033,
+    "status": "queued",
+    "conclusion": null,
+    "steps": null,
+    "reruns": 0,
+    "new_dispatches": 0
+  },
+  "host_observations": [
+    {
+      "label": "configured_worker_A",
+      "authenticated": true,
+      "reachable": true,
+      "status": "healthy",
+      "challenge_timeout_ms": 10000,
+      "ssh_command_roundtrip_ms": 20.031041,
+      "memory_available_reported": "22674316 kB",
+      "memory_total_reported": "128651308 kB",
+      "swap_free_reported": "140 kB",
+      "resource_reserved": false
+    },
+    {
+      "label": "configured_worker_B",
+      "authenticated": true,
+      "reachable": true,
+      "status": "healthy",
+      "challenge_timeout_ms": 10000,
+      "ssh_command_roundtrip_ms": 14.120000000000001,
+      "memory_available_reported": "6475148 kB",
+      "memory_total_reported": "7824884 kB",
+      "swap_free_reported": "2097148 kB",
+      "resource_reserved": false
+    }
+  ],
+  "health_scope": "Authenticated SSH command roundtrip includes authentication/startup; not pure network RTT, CPU, reservation or cloud-provider readiness.",
+  "original_colab": {
+    "request_id": "pft971240-disjoint-rankone-native88-colab-v1",
+    "operation": "normal hepta-compute inspect --request-id ORIGINAL_ID",
+    "readonly_process_job_id": "1a2d1f2008f-5600-12bc",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout": {
+      "bytes": 6060,
+      "sha256": "4725fdea3bbf406f388d9b94393e959b0f11f3fd986c1df55776dbcc5bfcf8df",
+      "eof": true,
+      "identical_to_original_execute_stdout_pin": true
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eof": true
+    },
+    "state": "REJECTED",
+    "last_error": "COLAB_RUNTIME_NOT_TASK_OWNED",
+    "outcome": {
+      "compute_succeeded": false,
+      "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+      "provider_terminal_state": "not_dispatched",
+      "resource_released": false
+    },
+    "runtime_submit_attempts": 0,
+    "kernel_submit_attempts": 0,
+    "old_execute_replayed": false,
+    "new_plan": false,
+    "new_model": false,
+    "controller_cpu_seconds": null,
+    "controller_peak_rss_bytes": null,
+    "scope": "Current readback of the original terminal request; not a new cloud eligibility probe or proof of global Colab unavailability."
+  },
+  "original_kaggle": {
+    "historical_source_blob": "231d5c7cd78eb6c78fcfb14af8ef7da44b121843",
+    "historical_stdout": {
+      "bytes": 1379,
+      "sha256": "b7dd49c62858ddf0823728f48523523527f472796370e4e3d6a809e005451b3d"
+    },
+    "historical_ready": 0,
+    "historical_candidates": 3,
+    "historical_http_status": 401,
+    "historical_rpc_action": "refresh",
+    "historical_remote_effect_unknown": true,
+    "historical_new_plans": 0,
+    "current_readiness_remeasured": false,
+    "current_original_server_request_id_recovered": false,
+    "authentication_retried": false,
+    "scope": "The original evaluate was not a science plan. Its historical 401/remote_effect_unknown remains; present eligibility is not established."
+  },
+  "old_staging": {
+    "source_status_blob": "db71d0a3e1c9fdbeb8545870ff921d6eda300650",
+    "directory_create": "UNKNOWN",
+    "first_file_write": "UNKNOWN",
+    "job_handle_originally_received": false,
+    "file_version_originally_received": false,
+    "exact_server_request_id_recovered": false,
+    "new_status_by_guessed_identity": 0,
+    "acquire_dispatches": 0,
+    "verify_dispatches": 0,
+    "downloads": 0,
+    "library_locator_search": {
+      "metadata_pages": 8,
+      "metadata_items": 1600,
+      "scope_complete_library": false,
+      "matching_original_private_package_identified": false
+    },
+    "scope": "Missing exact original identity is not proof of absent effects. No mkdir, write, acquire or verify replay."
+  },
+  "sources": {
+    "installed_launcher": {
+      "bytes": 470,
+      "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8",
+      "full_read": true
+    },
+    "installed_bootstrap": {
+      "bytes": 4618,
+      "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0",
+      "full_read": true
+    },
+    "installed_compute_base": {
+      "bytes": 144607,
+      "sha256": "63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f",
+      "whole_sha_observed": true,
+      "full_read": false,
+      "relevant_blocks_read": [
+        "evaluate",
+        "inspect",
+        "inspect_submit_key surrounding block"
+      ]
+    },
+    "public_runtime_commit": "0bbdc2fb99e967aa98a175a38a8288e3e91a4376",
+    "public_router_readme_blob": "801e897660df074d1e6f348b8141302e0f23934b",
+    "public_cloud_readme_blob": "207099fca151faa270ef2be1469f512f87774d78",
+    "public_research_commit": "76ab1c46c9f78384dea45fc57408f3daef85afcf"
+  },
+  "privacy": {
+    "private_accounts_endpoints_sessions_hostnames_paths_omitted": true,
+    "full_original_new_observations_private": true
+  },
+  "no_scientific_reexecution": true
+}
