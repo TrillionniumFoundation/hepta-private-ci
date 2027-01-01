@@ -47,7 +47,7 @@
     "result_sha256": "c0d6ca564cb0b93643c668f1087b78c9af6983fe37f27f870c7d018e4a16df39"
   },
   "raw_cross_comparison_files_uploaded": false,
-  "publication_limitation": "The validated replay script and protocol have been restored exactly and published. The relocation receipt is restored from complete observed tool output. Full original comparison result JSON files remain unavailable for upload while the workspace is offline; this file is a derived summary.",
+  "publication_limitation": "Historical raw cross-comparison files were lost with the previous temporary workspace and remain unavailable; their recorded hashes are retained. A new execution of the unchanged, hash-pinned portable validator is now saved separately as REPLAY_RESULT_20270101.json. It is not a reconstruction of either historical run.",
   "reference_archive": {
     "filename": "FROZEN_REFERENCE_V3.tar.gz",
     "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd",
@@ -77,5 +77,19 @@
       "sha256": "338b6bc87855e6d82d974dbf362c2d6e752580b552e65b0308842f83e81b4985",
       "provenance": "Restored from complete observed tool output; no independent pre-offline file digest was available."
     }
-  ]
+  ],
+  "replay_20270101": {
+    "result": "concurrent_comparison/REPLAY_RESULT_20270101.json",
+    "sha256": "303e8579ed7fe0cdb3f61beb9fdbf06bcdccdd103fd9ccedcc7181215ef9102c",
+    "status": "passed",
+    "case_inputs": 17,
+    "shared_states": 122,
+    "unchanged_input_hashes": 29,
+    "input_hashes_unchanged": true,
+    "python": "3.12.16",
+    "wall_seconds": 0.7358705159999772,
+    "cpu_seconds": 1.55687598,
+    "source_identity_matches_main": "7ef551bb88742cd8bf49d4dc5d80469ddc4505ed",
+    "scope": "New local execution of the pinned 17-input cross-validation; not cloud, native or production adoption."
+  }
 }

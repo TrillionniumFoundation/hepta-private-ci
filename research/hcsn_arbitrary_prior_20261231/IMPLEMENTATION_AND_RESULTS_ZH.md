@@ -38,7 +38,7 @@ v3 本地 17 案例、233 状态、34 条精确吸收链误差为零，小包络
 
 v1 的 Python 版本绑定和 v2 的旧 helper 多尾换行均已修复，历史原件保留。本地 Python 3.13.5、3.14.11 分别成功装载 Python 3.12.16 的 17 个头、核对 233 状态，fresh 编译字节一致；见 [可移植性记录](LOCAL_PORTABILITY_ZH.md)。不把它继承为规范实现的 native 或云端资格。
 
-本轮交叉验收及 portable 移址已在工作区离线前执行并回读；原始结果、协议和脚本已保存在工作区，但部分尚未上传。公开 [CROSS_VALIDATION_SUMMARY.json](CROSS_VALIDATION_SUMMARY.json)是已观察结果的派生摘要，记录原件 SHA-256，明确不冒充原始结果文件。工作区恢复后才能补齐未上传原件。
+历史交叉验收及 portable 移址已在前一工作区离线前执行并回读；两份未上传结果随后随临时工作区丢失。公开 [CROSS_VALIDATION_SUMMARY.json](CROSS_VALIDATION_SUMMARY.json)保留历史派生摘要和原件 SHA-256。2027-01-01 使用未修改的 portable 脚本、协议及绑定源码完成新执行，完整新原件 [REPLAY_RESULT_20270101.json](concurrent_comparison/REPLAY_RESULT_20270101.json)通过同一 17 输入面板，29 输入摘要不变。新结果不替代历史原件，也不改写历史耗时。
 
 ## 云端与剩余边界
 
@@ -50,4 +50,4 @@ v1 的 Python 版本绑定和 v2 的旧 helper 多尾换行均已修复，历史
 
 [portable 脚本](concurrent_comparison/cross_validate_arbitrary_prior.py)与[协议](concurrent_comparison/CROSS_VALIDATION_PROTOCOL.json)已从完整缓存精确恢复，SHA-256 与离线前成功回读值一致。原件曾在无关工作目录、移址的规范源码和归档上实际执行，通过后 29 输入摘要不变。
 
-[移址回执](concurrent_comparison/RELOCATION_RECEIPT.json)来自完整已观察工具输出的恢复；没有离线前独立文件摘要可比对，该来源等级单独记录。完整 CROSS_VALIDATION_RESULT.json 与最初 COMPARISON_RESULT.json 暂未上传，未重新编造原件。复验命令见[入口说明](concurrent_comparison/README.md)。
+[移址回执](concurrent_comparison/RELOCATION_RECEIPT.json)来自完整已观察工具输出的恢复；没有离线前独立文件摘要可比对，该来源等级单独记录。历史 CROSS_VALIDATION_RESULT.json 与 COMPARISON_RESULT.json 已无法从当前工作区恢复，未重新编造原件。新执行完整结果已另存，复验命令和身份见[入口说明](concurrent_comparison/README.md)。
