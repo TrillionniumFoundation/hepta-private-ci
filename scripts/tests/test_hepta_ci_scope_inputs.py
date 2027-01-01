@@ -222,6 +222,60 @@ class ScopeInputTests(unittest.TestCase):
         self.assertFalse(expected_scope["scope"]["learning"])
         self.assertFalse(expected_scope["scope"]["full_repo"])
 
+    def test_recursive_source_frontiers_batch_breadth_and_preserve_cycles(self):
+        declarations = []
+        source_paths = set()
+        for number in range(64):
+            include_path = f"fragments/siblings/include-{number}.inc"
+            module_path = f"fragments/siblings/module-{number}.part"
+            leaf_path = f"fragments/leaf-{number}.fragment"
+            declarations.extend(
+                (
+                    f'include!("siblings/include-{number}.inc");',
+                    f'#[path = "siblings/module-{number}.part"] mod leaf_{number};',
+                )
+            )
+            self.write(
+                include_path,
+                f'include!("../leaf-{number}.fragment");\n'
+                'const DATA: &str = include_str!("../../assets/text-payload.txt");\n',
+            )
+            self.write(module_path, f'include!("../leaf-{number}.fragment");\n')
+            self.write(
+                leaf_path,
+                f'const LEAF_ID: usize = {number};\ninclude!("entry.part");\n',
+            )
+            source_paths.update((include_path, module_path, leaf_path))
+        self.write("fragments/entry.part", "\n".join(declarations) + "\n")
+        self.write("assets/text-payload.txt", "An embedded payload, not Rust source.\n")
+        self.head = self.commit()
+        inputs.history.prepare(self.partial, [self.head, self.base])
+        expected = {
+            revision: ci.graph(self.origin, revision)
+            for revision in (self.head, self.base)
+        }
+        expected_scope = self.scope(self.origin)
+        original_fetch = inputs._fetch_blobs
+        batches = []
+
+        def fetch(root, object_ids):
+            batches.append(set(object_ids))
+            return original_fetch(root, object_ids)
+
+        with patch.object(inputs, "_fetch_blobs", side_effect=fetch):
+            report = inputs.prepare(self.partial, [self.head, self.base])
+        self.assertEqual(report["total_fetches"], len(batches))
+        self.assertLess(len(batches), 10)
+        self.assertGreaterEqual(max(map(len, batches)), 128)
+        requested = set().union(*batches)
+        self.assertTrue({self.oid(path) for path in source_paths} <= requested)
+        self.assertNotIn(self.oid("assets/text-payload.txt"), self.available())
+        self.assertNotIn(self.oid("assets/unused.bin"), self.available())
+        self.unavailable_origin()
+        for revision, graph in expected.items():
+            self.assertEqual(ci.graph(self.partial, revision), graph)
+        self.assertEqual(self.scope(self.partial), expected_scope)
+
     def test_blob_requests_are_batched_and_credentials_are_not_persisted(self):
         before_config = self.git(self.partial, "config", "--local", "--list")
         before_refs = self.git(self.partial, "show-ref")

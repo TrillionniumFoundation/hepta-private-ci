@@ -7,6 +7,7 @@ import os
 import subprocess
 from pathlib import Path
 from pathlib import PurePosixPath
+from typing import Iterable
 
 if __package__:
     from . import hepta_ci_dependencies as dependencies
@@ -166,6 +167,18 @@ class ScopeTree(dependencies.ExactTree):
             # Their actual recursive discovery remains in the original _graph.
             self.inputs.ensure({entry[1]})
         return super().read(path)
+
+    def prepare_reads(self, paths: Iterable[str]) -> None:
+        """Admit exactly the source blobs discovered by the original graph walk."""
+        object_ids = set()
+        for path in paths:
+            entry = self.entries.get(path)
+            if entry is None:
+                continue
+            if entry[0] != "blob":
+                raise ScopeInputError("requested scope source is not a blob")
+            object_ids.add(entry[1])
+        self.inputs.ensure(object_ids)
 
 
 def prepare(root: Path, revisions: list[str]) -> dict:
