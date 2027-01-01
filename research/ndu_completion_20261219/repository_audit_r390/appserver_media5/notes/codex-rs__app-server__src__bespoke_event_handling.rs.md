@@ -1,0 +1,33 @@
+# bespoke_event_handling.rs — 完整语义审阅
+
+固定85f原件e15d859cce6288c5c27986d65e37bf20364b299c，162,687 B，1–4149连续EOF，包括全部内嵌测试。生产主dispatch 143开始，辅助函数至2132，测试2133–4149；只计该完整文件1件。
+
+## 完成、失败与取消真实序列
+
+159–188 TurnStarted先撤销pending server requests、更新watch和TurnSummary，并构造不含全部items的started通知。189–218 TurnComplete同样先撤销server requests并响应pending interrupts；若Core提供pending_normal_turn_finish_completion，则biased等待conversation.terminated或该完成future，随后才note_turn_completed与handle_turn_complete。这是明确的既有完成等待反证，不能报告“所有TurnComplete在Core收尾前立即发送”。listener外层还只对TurnComplete包cancel select，另件说明。
+
+1501–1530完成通知的Failed/Completed来自已累积TurnSummary.last_error，成功末尾可带last_agent_message；1531–1554中断通知清error且不附final agent message。950–991 Error按affects_turn_status过滤并处理RollbackFailed；992–1008 StreamError标记will_retry=true，不改最终summary。原TurnComplete payload与Error事件的完整生产者排序未在本批审完，不能从summary读取方式单独推出丢失最终错误的事故。
+
+1128–1143 TurnAborted完成pending interrupts并发布Interrupted。1592–1606在锁内取走全部pending中断请求后逐个await回复；ACK不是目标工具物理静止证明。1145–1206 rollback在真实thread-list permit下读取history/rebuild，并保留错误回复。1251以后ShutdownComplete更新watch；不是单独join所有工具线程的实现。
+
+## 媒体输入/输出的可见桥
+
+431–588处理已经存在的realtime事件：session/id/version、SDP、speech-start、用户/助手transcript、AudioOut、ResponseCancelled、ConversationItemAdded、HandoffRequested、Error/Closed。AudioOut转ThreadRealtimeOutputAudioDeltaNotification。SessionUpdated、ResponseCreated/Done、ConversationItemDone、NoopRequested在这里显式忽略，故不能称无损转发全部provider事件。该层没有解码音频原字节后建立HCSN/NeuralCell初态，也没有直接NDU训练调用。
+
+920–931的文本/reasoning/plan/tool输出delta走item_event_to_server_notification。1010–1073 canonical ItemStarted/Completed维护command去重与subagent watch；DynamicToolCall生成真实ServerRequest并等待另一个callback。1094–1126原始response item/completed usage可通知，但是否启用raw由listener先过滤。
+
+## 权限与请求生命周期
+
+219–430包括MCP/environment/warning/guardian等分支；guardian的Denied/Aborted、TimedOut与Approved行为不同，不将批准本身当命令完成。589–891创建server requests及callback并持有ThreadWatchActiveGuard；不合法elicitation schema提交Cancel。已有设计在callback内等待oneshot，notify resolved沿同一listener排序后再drop guard；turn-transition取消不是一般客户端错误。
+
+1663–1742用户输入、1744–1809 elicitation、1811–1954权限分别保留typed结果和默认拒绝规则。权限交集使用请求/授权集合与捕获cwd；strict session grant被拒绝，native path失败会发错误并提交Interrupt。1956–1996 patch approval解析/客户端失败默认Denied；1998–2124 exec approval保留Guardian/CommandExecution特殊完成与Some(event_turn_id)提交。没有改变权限或错误优先级。
+
+## 费用与遥测
+
+946、1608–1634 TokenCount转token usage/rate limits通知；1103 RawResponseCompleted携已有usage。它们不是本文件内计算的美元费用，也未进入NDU。实际费用worker先于raw事件过滤观察事件，详见support全文和source join；不能把单条usage通知当完整费用账本。
+
+## 全部测试读取范围
+
+2133–4149已全文读：rollback/pathless history；guardian fallback/denied/aborted和command-start/completion去重；patch approval；elicitation/permissions的transition、partial、session、strict以及cwd scope；Error summary；started items省略；subagent/dynamic tool；completed/interrupted/failed/plan；token usage/no-info；跨turn错误与diff通知。它们是现有测试定义，0运行，不按数量推通过。
+
+固定main e336fc408c75453cd1f33fc5e8ca0b0b34c4896b同原blob；旧85f全文credit与该身份核分开。未将callback/output发送等待是否可取消扩为已验证全生命周期。

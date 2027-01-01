@@ -1,0 +1,7 @@
+# turn_aborted.rs — 完整语义审阅
+
+固定85f：9d350c13546899c3c76fcfaed39c873a256553bc，1,358 B，1–40连续EOF。TurnAborted只保存guidance字符串；两段INTERRUPTED_*_GUIDANCE明确提示已启动exec仍可能后台运行、已中止命令可能部分执行。
+
+ContextualUserFragment实现把kind设generic.turn_aborted、role设user、markers设turn_aborted标签并对body加换行。它是上下文说明构造，既不杀进程、不rollback工具效果，也不保证费用取消。不能把这个片段的存在当作真实completion/取消fence。
+
+无内嵌测试，无I/O、模型或NDU计算。该文件只计自身1条；trait/用户上下文聚合器未随之获得信用。当前固定e336fc408c75453cd1f33fc5e8ca0b0b34c4896b同blob；0实际测试。

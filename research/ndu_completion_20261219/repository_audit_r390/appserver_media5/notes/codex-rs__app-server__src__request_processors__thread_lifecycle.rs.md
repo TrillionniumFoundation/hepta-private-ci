@@ -1,0 +1,25 @@
+# thread_lifecycle.rs — 完整语义审阅
+
+固定85f：debe83f10960391fc831556168f38e13ea5a4272，34,056 B，1–925连续EOF。另完整读取固定main e336fc408c75453cd1f33fc5e8ca0b0b34c4896b的5ef5ece0c6efeee24810015803c0d3cf8cad0b50（941行）；新main只作单独适用性/语义delta，0额外canonical信用。
+
+## 真实监听与费用接点
+
+142–190 ensure_conversation_listener在pending_unloads锁下拒绝closing和已断connection，然后通过真实ThreadStateManager订阅。ensure_listener_task_running（217起）建立skills/config/watch、对同一Core Arc重复attach短路；set_listener持ThreadState锁建立generation和command channel并登记manager global sender。loop优先cancel，再串行command、Core next_event与idle卸载。
+
+85f 316–325在过滤raw之前调用TurnCostWorkerHandle.observe_event；328–339更新ThreadState并只对未opt-in的RawResponseItem/Completed过滤。发送typed通知用当前订阅connection集合。340–377的apply_bespoke_event_handling只有TurnComplete外包cancel select；其他handler按原await执行。先track再translation是真实顺序，不证明每个handler在取消时立即退出。
+
+费用worker支持全文表明：只在部分OTLP/非Bedrock条件spawn；provider一致与API-key auth gate；容量16384 try_send失败被丢弃，tracked turns最多4096，后端最多100turn/批、15s请求timeout、150s轮询，失败5次可丢弃。收到Priced且response_count覆盖expected才把total_usd发SessionTelemetry。这里接的是有损费用遥测，未把金额用于admission/预算/NDU反馈。
+
+## 卸载和状态重建
+
+7–125在无subscriber且inactive的两个时间戳最大值后等待30分钟；watch关闭返回false，不轮询忙等。378起重新核watch/Core Running，再在pending_unloads锁中二次检查并插入。431–484的卸载撤销pending requests、移除ThreadState，再独立等待shutdown10秒；只有Core Arc匹配才移除runtime，超时/提交失败清pending而保留loaded。该既有Arc保护反驳“旧卸载必删除新Core”的泛化说法。
+
+487–576串行处理resume、goal、queue、warning和ResolveServerRequest；后者通知完成后发送completion_tx。577–807 warm resume以active snapshot/history状态合并、分页/脱敏/游标读取、pending_unload门和connection liveness为前件，按response→usage→goal→pending requests replay→idle lifecycle执行。809–925保留goal查询错误日志、history/active merge及stale状态修正；不把它们当模型执行。
+
+## 新main增量与剩余义务
+
+当前main改为ThreadStateManager::spawn_listener_task注册listener及unload continuation；注册被shutdown关闭时拒绝并清本代listener。对应manager clear_all_listeners已建立owned abort+join的独立drain。此新行为不存在于85f，packet附完整current两源与精确diff，不能继续说main全局teardown只是drop detached handles。
+
+仍观察到本地ThreadState generation检查后的global unregister按ThreadId删除；不同ThreadState Arc重建的旧cleanup是否可能删新登记，必须结合完整remove/replace caller。已读current thread_revert明确保留同一ThreadState、先drain ShutdownComplete，正常attach也有pending_unloads门；这些是反证，故本批不将形状怀疑定为可达P1。不用无界队列的存在直接发明新cap。
+
+无本文件inline tests；0Rust/H/执行。支持调用方只计实际区间，未新增其全文信用。

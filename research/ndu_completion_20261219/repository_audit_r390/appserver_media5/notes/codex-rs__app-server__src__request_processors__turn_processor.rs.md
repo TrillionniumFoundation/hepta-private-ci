@@ -1,0 +1,27 @@
+# turn_processor.rs — 完整语义审阅
+
+固定85f原件：9fd203f3d16b03e5c7edafbdb45b63dc741badc5，72,090 B，1–1825连续EOF。此文件仅计1件；所有被调用Core/协议模块不随导入增加覆盖。
+
+## 真实媒体准入与提交
+
+17–69的两个validate_*函数拒绝被is_remote_image_url识别为remote的图像URL：既查V2 UserInput::Image，也查注入ResponseItem的Message与Function/CustomToolCallOutput内InputImage。这里不是媒体解码器，也不能仅凭URL检查宣称音频/图像字节大小或所有协议格式已验证。450–468只对文本text_char_count求和并比较既有MAX_USER_INPUT_TEXT_CHARS。
+
+470–650真实turn_start先load_thread、direct-input gate、文本上限和client信息，再处理环境/设置预览、parent权限与输入转换。memory分支使用start_or_steer_turn_and_capture_memory_policy，仅Started启动detached memory；普通分支走start_or_steer_turn。两者对NotSubmitted返回错误、对Started/Steered返回turn id。返回的Turn为InProgress、items NotLoaded，并非已取得模型输出或完成计费。request trace与responses_metadata沿TurnInputRequest进入Core，未见此函数直接调用HCSN/Cell/NDU或对原媒体求梯度。
+
+907–935 inject_items先反序列化ResponseItem集合，再做相同图像URL检查，随后调用真实inject_response_items。957–1096 steer要求非空expected_turn_id并把Core详细提交结果映射成可辨别错误；没有把一个成功send解释为整回合成功。
+
+## 实时音频与完成信号边界
+
+1098–1129 prepare_realtime先建立/确认listener、检查RealtimeConversation特性。1131–1222区分Websocket/Webrtc/ExistingCall；ExistingCall对prompt、初始items、model、voice和filler等组合有明确拒绝。1224–1249将API音频frame转换后提交Op::RealtimeConversationAudio，文本、合成语音和stop同样提交各自typed Op（1251–1321）；这些ACK表示Op进入Core的提交结果，不是远端音频已生成/已播放。实际输出在bespoke_event_handling分发，另件全文接合。
+
+## 状态、review、取消与恢复
+
+652–713保留明确environment selection并对cwd-only情况更新/去重；715–905在sandboxPolicy与permission profile冲突、startup warning、preview失败时拒绝，并按队列语义提交ThreadSettings。938–955保留Xcode 26.4兼容分支。341–420 review target有空白/空值校验；1323–1525 inline与detached review分别走Core Op或AgentRunner，detached的摘要/监听失败是日志路径，未修改为假成功证明。
+
+1527–1590 interrupt区分startup空id和正常回合。正常路径在ThreadState锁内核active/terminal/running并登记pending request，之后记录trace、提交Op::Interrupt；失败删除对应pending项。普通返回None等待终态，startup可以直接ACK。这里只证明当前检查和请求队列，不能从本函数单独保证expected id与后续无id Op跨await的全局原子性；需要Core实际调度闭包，未将其认定为P1。
+
+1592–1735 recover启用专门feature、direct-input gate并先捕获Core recovery epoch，结合最新history尾Turn、Interrupted状态与epoch，调用submit_recover_if_idle；不是对任意旧turn重放。1737–1783区分ephemeral/分页/legacy history读取。1785–1813把turn_cost_worker传给实际listener上下文，费用观测的后续真实实现另作为0信用支持全文读取。
+
+## 范围与反证
+
+本文件没有inline测试；0编译/测试/H。当前固定main e336fc408c75453cd1f33fc5e8ca0b0b34c4896b同blob同原文，仅身份继承。真实typed媒体输入链成立；自然媒体字节→局部神经初态→统一NDU、精确物理费用对控制反馈均不能由此文件推出。没有新增阈值/权限或执行。
