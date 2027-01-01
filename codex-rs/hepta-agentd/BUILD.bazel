@@ -61,7 +61,10 @@ codex_rust_crate(
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
     test_data_extra = [":infer-worker-test-data"],
-    unit_test_compile_data_extra = ["//codex-rs/state:sqlite-test-fixture-source"],
+    unit_test_compile_data_extra = [
+        "//codex-rs/state:sqlite-test-fixture-source",
+        "//codex-rs/hepta-neuron:src/cell_test_support.rs",
+    ],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
 

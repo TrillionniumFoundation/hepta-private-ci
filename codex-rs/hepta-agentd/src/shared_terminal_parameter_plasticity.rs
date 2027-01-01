@@ -9,14 +9,23 @@ use std::sync::Mutex;
 use codex_hepta_intelligence::AnchoredPlasticityWriterV1;
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
+use codex_hepta_intelligence::PlasticityProposalReadErrorV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_ledger::LedgerWriter;
+use codex_hepta_plasticity::ParameterProposalV2;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 
 use crate::AgentdPlasticityAnchorStoreV1;
+use crate::AgentdPlasticityHostErrorV1;
 use crate::PlasticityOwnerEvidencePolicyV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
 use crate::SharedTerminalRuntimeErrorV1;
 use crate::plasticity_host::propose_agentd_plasticity_from_snapshot_v1;
+
+#[path = "shared_terminal_parameter_context.rs"]
+mod context;
+use context::ParameterContextCacheV1;
 
 /// Explicitly supplied proposal writer, independent rollback anchor and original
 /// evidence resolver. Constructing this value neither starts nor activates work.
@@ -27,6 +36,7 @@ pub struct SharedTerminalParameterPlasticityV1 {
     policy: PlasticityOwnerEvidencePolicyV1,
     writer: AnchoredPlasticityWriterV1,
     anchor: AgentdPlasticityAnchorStoreV1,
+    contexts: ParameterContextCacheV1,
 }
 
 impl SharedTerminalParameterPlasticityV1 {
@@ -41,7 +51,20 @@ impl SharedTerminalParameterPlasticityV1 {
             policy,
             writer,
             anchor,
+            contexts: ParameterContextCacheV1::new(),
         }
+    }
+
+    /// Inspect an exact proposal using this owner's retained independent anchor
+    /// store. Callers supply only the proposal identity, never an anchor source.
+    /// The returned record grants no acceptance, publication or execution right.
+    pub fn get_v2(
+        &self,
+        proposal_id: &StableId,
+        expected_proposal_digest: Digest32,
+    ) -> Result<Option<&ParameterProposalV2>, PlasticityProposalReadErrorV1> {
+        self.writer
+            .get_v2(proposal_id, expected_proposal_digest, &self.anchor)
     }
 
     pub(super) fn propose(
@@ -65,7 +88,12 @@ impl SharedTerminalParameterPlasticityV1 {
         }
         let view = artifacts.current_registry_view(now)?;
         artifacts.revalidate_current_registry_view(&view, now)?;
-        Ok(propose_agentd_plasticity_from_snapshot_v1(
+        let baseline = artifacts
+            .registry()
+            .manifest(&request.admission.baseline_id)
+            .ok_or(AgentdPlasticityHostErrorV1::ArtifactMissing)?;
+        let prepared = self.contexts.prepare(&request, baseline, &view, now)?;
+        let receipt = propose_agentd_plasticity_from_snapshot_v1(
             request,
             artifacts.registry(),
             &snapshot,
@@ -78,7 +106,10 @@ impl SharedTerminalParameterPlasticityV1 {
             &mut self.writer,
             &mut self.anchor,
             now,
-        )?)
+        )?;
+        self.contexts
+            .retain_after_commit(prepared, receipt.proposal.proposal_digest);
+        Ok(receipt)
     }
 }
 

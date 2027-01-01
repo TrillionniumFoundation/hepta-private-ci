@@ -55,3 +55,9 @@ exports_files(
         "//codex-rs/hepta-infer-worker-host:__pkg__",
     ],
 )
+
+# Shared original Cell lifecycle test factory; no product API is exported.
+exports_files(
+    ["src/cell_test_support.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
