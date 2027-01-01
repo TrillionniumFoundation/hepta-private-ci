@@ -1,0 +1,128 @@
+{
+  "V_T": 0.8293323906487204,
+  "baseline": 0.8584819535736987,
+  "cells": [
+    {
+      "V_x": -1.6312623753657638,
+      "V_xx": 2.6952699446985506,
+      "V_z": null,
+      "Z": -1.4590454241822504,
+      "conditional_components": 1,
+      "conditional_weight_sum": 1.0,
+      "kind": "active",
+      "prior_count": 0,
+      "psi_x": 0.8749291697761662,
+      "psi_xx": -0.018371634013118233,
+      "psi_z": null,
+      "u_star": 1.3050099002926112
+    },
+    {
+      "V_x": null,
+      "V_xx": null,
+      "V_z": -0.0,
+      "Z": 0.0,
+      "conditional_components": 2,
+      "conditional_weight_sum": 0.9999999999999999,
+      "kind": "refractory",
+      "prior_count": 63,
+      "psi_x": null,
+      "psi_xx": null,
+      "psi_z": 0.0,
+      "u_star": 0.0
+    }
+  ],
+  "complete_event_bounds": [
+    1,
+    0
+  ],
+  "cost_gradient": [
+    0.5030902197460895,
+    0.0,
+    31.694683844003638
+  ],
+  "cost_hessian": [
+    [
+      -0.24999045054192084,
+      -0.0,
+      -15.749398384141013
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -15.749398384141013,
+      -0.0,
+      -992.2120982008838
+    ]
+  ],
+  "cost_parameter_order": [
+    "kappa:0",
+    "kappa:1",
+    "J:0:1"
+  ],
+  "counters": {
+    "cdf_queries": 2,
+    "conditional_components": 3,
+    "control_evaluations": 4,
+    "dense_solves": 0,
+    "derivative_terms": 1,
+    "exact_joint_cost_rows": 2,
+    "joint_rows": 2,
+    "policy_iterations": 0,
+    "positive_joint_rows": 2,
+    "sampled_paths": 0,
+    "survival_queries": 2,
+    "time_steps": 0
+  },
+  "energy_cost": 0.11987630347341395,
+  "hjb_residual": 0.0,
+  "id": "history_integer_cancellation",
+  "joint": [
+    {
+      "cost": 0.0,
+      "counts": [
+        0,
+        0
+      ],
+      "optimal": 0.49690978025391036,
+      "passive": 0.2665180464263012
+    },
+    {
+      "cost": 1.0,
+      "counts": [
+        1,
+        0
+      ],
+      "optimal": 0.5030902197460895,
+      "passive": 0.7334819535736987
+    }
+  ],
+  "kl": 0.11987630347341395,
+  "linear_residual": -4.163336342344337e-17,
+  "log_psi": -0.6229665232195035,
+  "objective": 0.7479665232195034,
+  "optimal_covariance": [
+    [
+      0.24999045054192084,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "optimal_means": [
+    0.5030902197460895,
+    0.0
+  ],
+  "passive_means": [
+    0.7334819535736987,
+    0.0
+  ],
+  "passive_regret": 0.11051543035419518,
+  "psi": 0.5363509776163313,
+  "psi_T": -0.44481323849333043,
+  "value": 0.7479665232195035
+}
