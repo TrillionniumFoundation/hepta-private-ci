@@ -1,0 +1,11 @@
+--- a/raw32_generation_handoff.py
++++ b/raw32_generation_handoff.py
+@@ -143,7 +143,7 @@
+ 
+     def admit_handoff(self, evidence):
+         """Caller keeps this object before calling; a failure poisons it once."""
+-        def compute(row):
++        def compute(row, evidence=evidence):
+             _need(not self._handoff_complete and self._bank is None,
+                   "one fresh explicit handoff")
+             self._parent_attempt = evidence
