@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 12,
+  "sequence": 13,
   "created_ms": 1798810276165,
-  "previous_commit": "66967f2a4ff62acde1d2b330320c836b6f3bd892",
-  "phase": "SCIENCE_PREFIX_LIBRARY_RESERVED",
+  "previous_commit": "e8dbc4ccc800c8961001fba005eadbbf66cd249c",
+  "phase": "SCIENCE_PREFIX_LIBRARY_RESPONSE",
   "science": {
     "reserved": true,
     "job": {
@@ -116,7 +116,7 @@
       "lines": 89
     },
     "private_prefix": {
-      "phase": "LIBRARY_SAVE_RESERVED",
+      "phase": "LIBRARY_RESPONSE_RETAINED",
       "identity": {
         "bytes": 10802,
         "sha256": "d191ef25a097ab77196c59629466f8cecb56229c35d7cea9aabf3b9abe798bd7",
@@ -173,13 +173,47 @@
             "entries": 4
           }
         }
-      }
+      },
+      "Library": [
+        {
+          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_PRIVATE_SCIENCE_PREFIX_V1.json",
+          "status": "succeeded",
+          "library_file_id": "libfile_fde3_f-32b27329c1f08191890216ed1005cdf6_8da960a3c0b48191a74898256d846263",
+          "file_name": "GAMMA95_PRIVATE_SCIENCE_PREFIX_V1.json",
+          "path": "/GAMMA95_PRIVATE_SCIENCE_PREFIX_V1.json",
+          "current_version_number": 0,
+          "file_size_bytes": 10802,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "expected_sha256": "d191ef25a097ab77196c59629466f8cecb56229c35d7cea9aabf3b9abe798bd7"
+        },
+        {
+          "original_path": "/tmp/ndu-gamma95-volume-retention-ca8ebade3ce1-v1/science_prefix/GAMMA95_SCIENCE_TERMINAL_V1.json",
+          "status": "succeeded",
+          "library_file_id": "libfile_fde3_f-f8de4c65e9708191995c55424f485a78_8da960a3c0b48191a74898256d846263",
+          "file_name": "GAMMA95_SCIENCE_TERMINAL_V1.json",
+          "path": "/GAMMA95_SCIENCE_TERMINAL_V1.json",
+          "current_version_number": 0,
+          "file_size_bytes": 2782,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "expected_sha256": "2a6643bacb7cdfff7d88e11b8e626d5ec8a7302f13990c3c62fa6968a809e752"
+        }
+      ]
     }
   },
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810399698,
+    "last_clock_ms": 1798810405831,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -273,5 +307,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810399698
+  "updated_ms": 1798810405831
 }
