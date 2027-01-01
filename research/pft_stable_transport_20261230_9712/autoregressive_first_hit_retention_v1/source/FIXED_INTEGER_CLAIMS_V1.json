@@ -1,0 +1,99 @@
+{
+  "schema": "pft.first_hit.fixed_integer_claims.v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "zero_hit_minima": [
+    {
+      "id": "epsilon_1_100_delta_1_20",
+      "epsilon": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "delta": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "n": 299
+    },
+    {
+      "id": "epsilon_1_5000_delta_1_20",
+      "epsilon": {
+        "numerator": 1,
+        "denominator": 5000
+      },
+      "delta": {
+        "numerator": 1,
+        "denominator": 20
+      },
+      "n": 14978
+    },
+    {
+      "id": "epsilon_1_100_delta_1_40",
+      "epsilon": {
+        "numerator": 1,
+        "denominator": 100
+      },
+      "delta": {
+        "numerator": 1,
+        "denominator": 40
+      },
+      "n": 368
+    },
+    {
+      "id": "epsilon_1_5000_delta_1_40",
+      "epsilon": {
+        "numerator": 1,
+        "denominator": 5000
+      },
+      "delta": {
+        "numerator": 1,
+        "denominator": 40
+      },
+      "n": 18443
+    },
+    {
+      "id": "round_20_epsilon_1_5000_delta_1_8400",
+      "epsilon": {
+        "numerator": 1,
+        "denominator": 5000
+      },
+      "delta": {
+        "numerator": 1,
+        "denominator": 8400
+      },
+      "n": 45176
+    }
+  ],
+  "fresh_64_hypothetical": {
+    "n": 64,
+    "k": 0,
+    "delta": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "strict_lower": {
+      "numerator": 457,
+      "denominator": 10000
+    },
+    "strict_upper": {
+      "numerator": 229,
+      "denominator": 5000
+    },
+    "applies_to_exposed_development_64": false
+  },
+  "expected_reference_counts": {
+    "claims": 7,
+    "integer_relations": 12,
+    "power_calls": 24
+  },
+  "limits": {
+    "integer_bits": 600000,
+    "multiplication_attempts": 1024,
+    "exponent": 45176,
+    "power_iterations_total": 384,
+    "bit_inspections": 4096,
+    "result_ascii_bytes": 16384
+  },
+  "numerical_runs": 0,
+  "model_calls": 0,
+  "samples_drawn": 0
+}
