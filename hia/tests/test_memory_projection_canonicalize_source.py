@@ -129,6 +129,69 @@ class CanonicalSourceTests(unittest.TestCase):
         self.assertEqual(raw.census()["planned_native_call_total"], 367)
         self.assertFalse(raw.census()["native_executed"])
 
+    def test_ordered_sort_sources_recover_complete_fixed_predecessors(self):
+        ordered = load("canonical_ordered_sort_source", ROOT / "hia/ordered_stable_sort.py")
+        for kind, name in ordered.MODULES.items():
+            with self.subTest(module=name):
+                current = (ROOT / "hia" / (name + ".hepta")).read_bytes()
+                before = ordered.recover(current, kind)
+                blob = hashlib.sha1(b"blob " + str(len(before)).encode() + b"\0" + before).hexdigest()
+                self.assertEqual(blob, ordered.BLOBS[kind])
+                regenerated, metadata = ordered.generate(before, kind)
+                self.assertEqual(regenerated, current)
+                self.assertTrue(metadata["no_population_reduction"])
+                self.assertFalse(metadata["new_occurrence_cap"])
+                self.assertFalse(metadata["capacity_qualified"])
+
+    def test_ordered_sort_rejects_changed_complete_images_and_predicates(self):
+        ordered = load("canonical_ordered_sort_refusals", ROOT / "hia/ordered_stable_sort.py")
+        for kind, name in ordered.MODULES.items():
+            current = (ROOT / "hia" / (name + ".hepta")).read_bytes()
+            before = ordered.recover(current, kind)
+            variants = [current + b"\n", current[:-1], before]
+            marker = b"fn complete_ordered_indices("
+            self.assertEqual(current.count(marker), 1)
+            at = current.index(marker)
+            suffix = current[at:]
+            self.assertIn(b"compare.eq", suffix)
+            variants.append(current[:at] + suffix.replace(b"compare.eq", b"compare.ne", 1))
+            variants.append(current.replace(b"sort_indices_full_stable", b"sort_indices_other_stable", 1))
+            for changed in variants:
+                with self.subTest(module=name, length=len(changed)):
+                    with self.assertRaises(ValueError):
+                        ordered.recover(changed, kind)
+
+    def test_ordered_sort_author_checks_both_complete_current_sources(self):
+        result = subprocess.run([sys.executable, "-I", "-B", str(ROOT / "hia/ordered_stable_sort.py"),
+                                 "--repo", str(ROOT), "--check"], capture_output=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        receipt = json.loads(result.stdout)
+        self.assertEqual({row["kind"] for row in receipt["modules"]}, {"support", "canonical"})
+        self.assertEqual((receipt["native_calls"], receipt["rust_tests"]), (0, 0))
+        self.assertFalse(receipt["capacity_qualified"])
+
+    def test_ordered_role_identity_cannot_cross_the_current_and_projected_views(self):
+        module = load("canonical_ordered_registration", ROOT / "hia/memory_projection_digest_composition.py")
+        composition = module.Composition(ROOT)
+        lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
+        roles = json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())
+        old_lock, old_roles, composed = composition.project_registrations(lock, roles)
+        self.assertIs(composed, True)
+        current_role, = [row for row in roles["modules"] if row["module"] == "knowledge_support_normalize"]
+        old_role, = [row for row in old_roles["modules"] if row["module"] == "knowledge_support_normalize"]
+        self.assertNotEqual(current_role["source_git_blob"], old_role["source_git_blob"])
+        self.assertEqual(composition.project_registrations(old_lock, old_roles),
+                         (old_lock, old_roles, False))
+        for selected_lock, selected_roles, substituted in (
+            (lock, roles, old_role), (old_lock, old_roles, current_role),
+        ):
+            changed = copy.deepcopy(selected_roles)
+            row, = [row for row in changed["modules"] if row["module"] == "knowledge_support_normalize"]
+            for key in module.SOURCE_FIELDS:
+                row[key] = substituted[key]
+            with self.assertRaises(AssertionError):
+                composition.project_registrations(selected_lock, changed)
+
     def test_original_function_and_outer_error_order_preserved(self):
         source = (ROOT / "codex-rs/hepta-memory/src/cognitive_kg_store.rs").read_text()
         reference = function(source, "pub(crate) fn canonical_generation_from_projection_reference(")

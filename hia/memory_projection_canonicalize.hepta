@@ -2445,84 +2445,18 @@ end
 fn sort_indices(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:u64) -> () effects(read,write,trap) entry(entry)
 block entry(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:u64)
   v6:usize = const() {"value":1}
-  jump width(v0,v1,v2,v3,v4,v5,v6)
-block width(v7:readbuf,v8:mutbuf,v9:usize,v10:usize,v11:usize,v12:u64,v13:usize)
-  v14:bool = compare.lt(v13,v11)
-  v15:usize = const() {"value":0}
-  branch v14 start(v7,v8,v9,v10,v11,v12,v13,v15) done()
-block start(v16:readbuf,v17:mutbuf,v18:usize,v19:usize,v20:usize,v21:u64,v22:usize,v23:usize)
-  v24:bool = compare.lt(v23,v20)
-  branch v24 bounds(v16,v17,v18,v19,v20,v21,v22,v23) copy(v16,v17,v18,v19,v20,v21,v22)
-block bounds(v25:readbuf,v26:mutbuf,v27:usize,v28:usize,v29:usize,v30:u64,v31:usize,v32:usize)
-  v33:usize = int.add.checked(v32,v31)
-  v34:bool = compare.lt(v33,v29)
-  v35:usize = select(v34,v33,v29)
-  v36:usize = int.add.checked(v35,v31)
-  v37:bool = compare.lt(v36,v29)
-  v38:usize = select(v37,v36,v29)
-  jump merge(v25,v26,v27,v28,v29,v30,v31,v35,v38,v32,v35,v32)
-block merge(v39:readbuf,v40:mutbuf,v41:usize,v42:usize,v43:usize,v44:u64,v45:usize,v46:usize,v47:usize,v48:usize,v49:usize,v50:usize)
-  v51:bool = compare.lt(v50,v47)
-  branch v51 left_available(v39,v40,v41,v42,v43,v44,v45,v46,v47,v48,v49,v50) run_done(v39,v40,v41,v42,v43,v44,v45,v47)
-block left_available(v52:readbuf,v53:mutbuf,v54:usize,v55:usize,v56:usize,v57:u64,v58:usize,v59:usize,v60:usize,v61:usize,v62:usize,v63:usize)
-  v64:bool = compare.lt(v61,v59)
-  branch v64 right_available(v52,v53,v54,v55,v56,v57,v58,v59,v60,v61,v62,v63) take_right(v52,v53,v54,v55,v56,v57,v58,v59,v60,v61,v62,v63)
-block right_available(v65:readbuf,v66:mutbuf,v67:usize,v68:usize,v69:usize,v70:u64,v71:usize,v72:usize,v73:usize,v74:usize,v75:usize,v76:usize)
-  v77:bool = compare.lt(v75,v73)
-  branch v77 compare(v65,v66,v67,v68,v69,v70,v71,v72,v73,v74,v75,v76) take_left(v65,v66,v67,v68,v69,v70,v71,v72,v73,v74,v75,v76)
-block compare(v78:readbuf,v79:mutbuf,v80:usize,v81:usize,v82:usize,v83:u64,v84:usize,v85:usize,v86:usize,v87:usize,v88:usize,v89:usize)
-  v90:usize = const() {"value":8}
-  v91:usize = int.mul.checked(v87,v90)
-  v92:usize = int.add.checked(v80,v91)
-  v93:u64 = buffer.load.u64.le(v79,v92)
-  v94:usize = int.cast(v93) {"mode":"checked"}
-  v95:usize = const() {"value":8}
-  v96:usize = int.mul.checked(v88,v95)
-  v97:usize = int.add.checked(v80,v96)
-  v98:u64 = buffer.load.u64.le(v79,v97)
-  v99:usize = int.cast(v98) {"mode":"checked"}
-  v100:u64 = call(v78,v79,v83,v94,v99) {"function":"compare_indices"}
-  v101:u64 = const() {"value":2}
-  v102:bool = compare.eq(v100,v101)
-  branch v102 take_right(v78,v79,v80,v81,v82,v83,v84,v85,v86,v87,v88,v89) take_left(v78,v79,v80,v81,v82,v83,v84,v85,v86,v87,v88,v89)
-block take_left(v103:readbuf,v104:mutbuf,v105:usize,v106:usize,v107:usize,v108:u64,v109:usize,v110:usize,v111:usize,v112:usize,v113:usize,v114:usize)
-  v115:usize = const() {"value":8}
-  v116:usize = int.mul.checked(v112,v115)
-  v117:usize = int.add.checked(v105,v116)
-  v118:u64 = buffer.load.u64.le(v104,v117)
-  v119:usize = const() {"value":8}
-  v120:usize = int.mul.checked(v114,v119)
-  v121:usize = int.add.checked(v106,v120)
-  _ = buffer.store.u64.le(v104,v121,v118)
-  v122:usize = const() {"value":1}
-  v123:usize = int.add.checked(v112,v122)
-  v124:usize = const() {"value":1}
-  v125:usize = int.add.checked(v114,v124)
-  jump merge(v103,v104,v105,v106,v107,v108,v109,v110,v111,v123,v113,v125)
-block take_right(v126:readbuf,v127:mutbuf,v128:usize,v129:usize,v130:usize,v131:u64,v132:usize,v133:usize,v134:usize,v135:usize,v136:usize,v137:usize)
-  v138:usize = const() {"value":8}
-  v139:usize = int.mul.checked(v136,v138)
-  v140:usize = int.add.checked(v128,v139)
-  v141:u64 = buffer.load.u64.le(v127,v140)
-  v142:usize = const() {"value":8}
-  v143:usize = int.mul.checked(v137,v142)
-  v144:usize = int.add.checked(v129,v143)
-  _ = buffer.store.u64.le(v127,v144,v141)
-  v145:usize = const() {"value":1}
-  v146:usize = int.add.checked(v136,v145)
-  v147:usize = const() {"value":1}
-  v148:usize = int.add.checked(v137,v147)
-  jump merge(v126,v127,v128,v129,v130,v131,v132,v133,v134,v135,v146,v148)
-block run_done(v149:readbuf,v150:mutbuf,v151:usize,v152:usize,v153:usize,v154:u64,v155:usize,v156:usize)
-  jump start(v149,v150,v151,v152,v153,v154,v155,v156)
-block copy(v157:readbuf,v158:mutbuf,v159:usize,v160:usize,v161:usize,v162:u64,v163:usize)
-  v164:usize = const() {"value":8}
-  v165:usize = int.mul.checked(v161,v164)
-  _ = buffer.move_within(v158,v159,v160,v165)
-  v166:usize = const() {"value":2}
-  v167:usize = int.mul.checked(v163,v166)
-  jump width(v157,v158,v159,v160,v161,v162,v167)
-block done()
+  v7:bool = compare.gt(v4,v6)
+  branch v7 check(v0,v1,v2,v3,v4,v5) full(v0,v1,v2,v3,v4,v5)
+block check(v8:readbuf,v9:mutbuf,v10:usize,v11:usize,v12:usize,v13:u64)
+  v14:bool = call(v8,v9,v10,v11,v12,v13) {"function":"complete_ordered_indices"}
+  branch v14 already(v8,v9,v10,v11,v12,v13) full(v8,v9,v10,v11,v12,v13)
+block already(v15:readbuf,v16:mutbuf,v17:usize,v18:usize,v19:usize,v20:u64)
+  v21:usize = const() {"value":8}
+  v22:usize = int.mul.checked(v19,v21)
+  _ = buffer.move_within(v16,v18,v17,v22)
+  ret()
+block full(v23:readbuf,v24:mutbuf,v25:usize,v26:usize,v27:usize,v28:u64)
+  _ = call(v23,v24,v25,v26,v27,v28) {"function":"sort_indices_full_stable"}
   ret()
 end
 fn find_node(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:usize,v6:usize,v7:bool) -> (u64) effects(read,trap) entry(entry)
@@ -7432,4 +7366,122 @@ block length_block(v20:mutbuf)
   v29:usize = const() {"value":24}
   _ = buffer.store.u64.le(v20,v29,v28)
   ret()
+end
+fn sort_indices_full_stable(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:u64) -> () effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:u64)
+  v6:usize = const() {"value":1}
+  jump width(v0,v1,v2,v3,v4,v5,v6)
+block width(v7:readbuf,v8:mutbuf,v9:usize,v10:usize,v11:usize,v12:u64,v13:usize)
+  v14:bool = compare.lt(v13,v11)
+  v15:usize = const() {"value":0}
+  branch v14 start(v7,v8,v9,v10,v11,v12,v13,v15) done()
+block start(v16:readbuf,v17:mutbuf,v18:usize,v19:usize,v20:usize,v21:u64,v22:usize,v23:usize)
+  v24:bool = compare.lt(v23,v20)
+  branch v24 bounds(v16,v17,v18,v19,v20,v21,v22,v23) copy(v16,v17,v18,v19,v20,v21,v22)
+block bounds(v25:readbuf,v26:mutbuf,v27:usize,v28:usize,v29:usize,v30:u64,v31:usize,v32:usize)
+  v33:usize = int.add.checked(v32,v31)
+  v34:bool = compare.lt(v33,v29)
+  v35:usize = select(v34,v33,v29)
+  v36:usize = int.add.checked(v35,v31)
+  v37:bool = compare.lt(v36,v29)
+  v38:usize = select(v37,v36,v29)
+  jump merge(v25,v26,v27,v28,v29,v30,v31,v35,v38,v32,v35,v32)
+block merge(v39:readbuf,v40:mutbuf,v41:usize,v42:usize,v43:usize,v44:u64,v45:usize,v46:usize,v47:usize,v48:usize,v49:usize,v50:usize)
+  v51:bool = compare.lt(v50,v47)
+  branch v51 left_available(v39,v40,v41,v42,v43,v44,v45,v46,v47,v48,v49,v50) run_done(v39,v40,v41,v42,v43,v44,v45,v47)
+block left_available(v52:readbuf,v53:mutbuf,v54:usize,v55:usize,v56:usize,v57:u64,v58:usize,v59:usize,v60:usize,v61:usize,v62:usize,v63:usize)
+  v64:bool = compare.lt(v61,v59)
+  branch v64 right_available(v52,v53,v54,v55,v56,v57,v58,v59,v60,v61,v62,v63) take_right(v52,v53,v54,v55,v56,v57,v58,v59,v60,v61,v62,v63)
+block right_available(v65:readbuf,v66:mutbuf,v67:usize,v68:usize,v69:usize,v70:u64,v71:usize,v72:usize,v73:usize,v74:usize,v75:usize,v76:usize)
+  v77:bool = compare.lt(v75,v73)
+  branch v77 compare(v65,v66,v67,v68,v69,v70,v71,v72,v73,v74,v75,v76) take_left(v65,v66,v67,v68,v69,v70,v71,v72,v73,v74,v75,v76)
+block compare(v78:readbuf,v79:mutbuf,v80:usize,v81:usize,v82:usize,v83:u64,v84:usize,v85:usize,v86:usize,v87:usize,v88:usize,v89:usize)
+  v90:usize = const() {"value":8}
+  v91:usize = int.mul.checked(v87,v90)
+  v92:usize = int.add.checked(v80,v91)
+  v93:u64 = buffer.load.u64.le(v79,v92)
+  v94:usize = int.cast(v93) {"mode":"checked"}
+  v95:usize = const() {"value":8}
+  v96:usize = int.mul.checked(v88,v95)
+  v97:usize = int.add.checked(v80,v96)
+  v98:u64 = buffer.load.u64.le(v79,v97)
+  v99:usize = int.cast(v98) {"mode":"checked"}
+  v100:u64 = call(v78,v79,v83,v94,v99) {"function":"compare_indices"}
+  v101:u64 = const() {"value":2}
+  v102:bool = compare.eq(v100,v101)
+  branch v102 take_right(v78,v79,v80,v81,v82,v83,v84,v85,v86,v87,v88,v89) take_left(v78,v79,v80,v81,v82,v83,v84,v85,v86,v87,v88,v89)
+block take_left(v103:readbuf,v104:mutbuf,v105:usize,v106:usize,v107:usize,v108:u64,v109:usize,v110:usize,v111:usize,v112:usize,v113:usize,v114:usize)
+  v115:usize = const() {"value":8}
+  v116:usize = int.mul.checked(v112,v115)
+  v117:usize = int.add.checked(v105,v116)
+  v118:u64 = buffer.load.u64.le(v104,v117)
+  v119:usize = const() {"value":8}
+  v120:usize = int.mul.checked(v114,v119)
+  v121:usize = int.add.checked(v106,v120)
+  _ = buffer.store.u64.le(v104,v121,v118)
+  v122:usize = const() {"value":1}
+  v123:usize = int.add.checked(v112,v122)
+  v124:usize = const() {"value":1}
+  v125:usize = int.add.checked(v114,v124)
+  jump merge(v103,v104,v105,v106,v107,v108,v109,v110,v111,v123,v113,v125)
+block take_right(v126:readbuf,v127:mutbuf,v128:usize,v129:usize,v130:usize,v131:u64,v132:usize,v133:usize,v134:usize,v135:usize,v136:usize,v137:usize)
+  v138:usize = const() {"value":8}
+  v139:usize = int.mul.checked(v136,v138)
+  v140:usize = int.add.checked(v128,v139)
+  v141:u64 = buffer.load.u64.le(v127,v140)
+  v142:usize = const() {"value":8}
+  v143:usize = int.mul.checked(v137,v142)
+  v144:usize = int.add.checked(v129,v143)
+  _ = buffer.store.u64.le(v127,v144,v141)
+  v145:usize = const() {"value":1}
+  v146:usize = int.add.checked(v136,v145)
+  v147:usize = const() {"value":1}
+  v148:usize = int.add.checked(v137,v147)
+  jump merge(v126,v127,v128,v129,v130,v131,v132,v133,v134,v135,v146,v148)
+block run_done(v149:readbuf,v150:mutbuf,v151:usize,v152:usize,v153:usize,v154:u64,v155:usize,v156:usize)
+  jump start(v149,v150,v151,v152,v153,v154,v155,v156)
+block copy(v157:readbuf,v158:mutbuf,v159:usize,v160:usize,v161:usize,v162:u64,v163:usize)
+  v164:usize = const() {"value":8}
+  v165:usize = int.mul.checked(v161,v164)
+  _ = buffer.move_within(v158,v159,v160,v165)
+  v166:usize = const() {"value":2}
+  v167:usize = int.mul.checked(v163,v166)
+  jump width(v157,v158,v159,v160,v161,v162,v167)
+block done()
+  ret()
+end
+fn complete_ordered_indices(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:usize,v3:usize,v4:usize,v5:u64)
+  v6:usize = const() {"value":1}
+  jump loop(v0,v1,v2,v3,v4,v5,v6)
+block loop(v7:readbuf,v8:mutbuf,v9:usize,v10:usize,v11:usize,v12:u64,v13:usize)
+  v14:bool = compare.lt(v13,v11)
+  branch v14 compare(v7,v8,v9,v10,v11,v12,v13) yes()
+block compare(v15:readbuf,v16:mutbuf,v17:usize,v18:usize,v19:usize,v20:u64,v21:usize)
+  v22:usize = const() {"value":1}
+  v23:usize = int.sub.checked(v21,v22)
+  v24:usize = const() {"value":8}
+  v25:usize = int.mul.checked(v23,v24)
+  v26:usize = int.add.checked(v17,v25)
+  v27:u64 = buffer.load.u64.le(v16,v26)
+  v28:usize = int.cast(v27) {"mode":"checked"}
+  v29:usize = const() {"value":8}
+  v30:usize = int.mul.checked(v21,v29)
+  v31:usize = int.add.checked(v17,v30)
+  v32:u64 = buffer.load.u64.le(v16,v31)
+  v33:usize = int.cast(v32) {"mode":"checked"}
+  v34:u64 = call(v15,v16,v20,v28,v33) {"function":"compare_indices"}
+  v35:u64 = const() {"value":2}
+  v36:bool = compare.eq(v34,v35)
+  branch v36 no() advance(v15,v16,v17,v18,v19,v20,v21)
+block advance(v37:readbuf,v38:mutbuf,v39:usize,v40:usize,v41:usize,v42:u64,v43:usize)
+  v44:usize = const() {"value":1}
+  v45:usize = int.add.checked(v43,v44)
+  jump loop(v37,v38,v39,v40,v41,v42,v45)
+block yes()
+  v46:bool = const() {"value":true}
+  ret(v46)
+block no()
+  v47:bool = const() {"value":false}
+  ret(v47)
 end

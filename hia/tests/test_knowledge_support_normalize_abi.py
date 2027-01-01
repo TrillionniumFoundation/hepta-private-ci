@@ -49,6 +49,8 @@ CURRENT_INPUTS = (
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
     "codex-rs/hepta-memory/src/cognitive_store.rs",
+    "hia/ordered_stable_sort.py",
+    "hia/tests/fixtures/memory_projection_digest_stateless_author_v1.py",
 )
 
 

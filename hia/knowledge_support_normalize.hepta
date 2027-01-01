@@ -580,31 +580,21 @@ block done()
 end
 fn sort_indices(v0:readbuf,v1:mutbuf,v2:usize) -> () effects(read,write,trap) entry(entry)
 block entry(v0:readbuf,v1:mutbuf,v2:usize)
-  _ = call(v1,v2) {"function":"initialize_indices"}
   v3:usize = const() {"value":1}
-  jump width(v0,v1,v2,v3)
-block width(v4:readbuf,v5:mutbuf,v6:usize,v7:usize)
-  v8:bool = compare.lt(v7,v6)
-  v9:usize = const() {"value":0}
-  branch v8 runs(v4,v5,v6,v7,v9) done()
-block runs(v10:readbuf,v11:mutbuf,v12:usize,v13:usize,v14:usize)
-  v15:bool = compare.lt(v14,v12)
-  branch v15 merge(v10,v11,v12,v13,v14) copy(v10,v11,v12,v13)
-block merge(v16:readbuf,v17:mutbuf,v18:usize,v19:usize,v20:usize)
-  v21:usize = int.add.checked(v20,v19)
-  v22:usize = call(v21,v18) {"function":"minimum"}
-  v23:usize = const() {"value":2}
-  v24:usize = int.mul.checked(v19,v23)
-  v25:usize = int.add.checked(v20,v24)
-  v26:usize = call(v25,v18) {"function":"minimum"}
-  _ = call(v16,v17,v18,v20,v22,v26) {"function":"merge_run"}
-  jump runs(v16,v17,v18,v19,v26)
-block copy(v27:readbuf,v28:mutbuf,v29:usize,v30:usize)
-  _ = call(v28,v29) {"function":"copy_indices"}
-  v31:usize = const() {"value":2}
-  v32:usize = int.mul.checked(v30,v31)
-  jump width(v27,v28,v29,v32)
-block done()
+  v4:bool = compare.gt(v2,v3)
+  branch v4 check(v0,v1,v2) full(v0,v1,v2)
+block check(v5:readbuf,v6:mutbuf,v7:usize)
+  v8:bool = call(v5,v6,v7) {"function":"complete_ordered_indices"}
+  branch v8 already(v5,v6,v7) full(v5,v6,v7)
+block already(v9:readbuf,v10:mutbuf,v11:usize)
+  v12:usize = const() {"value":8}
+  v13:usize = int.mul.checked(v11,v12)
+  _ = call(v10,v11) {"function":"initialize_indices"}
+  v14:usize = const() {"value":0}
+  _ = buffer.move_within(v10,v13,v14,v13)
+  ret()
+block full(v15:readbuf,v16:mutbuf,v17:usize)
+  _ = call(v15,v16,v17) {"function":"sort_indices_full_stable"}
   ret()
 end
 fn digest_nonzero(v0:readbuf,v1:usize) -> (bool) effects(read,trap) entry(entry)
@@ -815,4 +805,58 @@ block end_pass(v62:readbuf,v63:mutbuf,v64:mutbuf,v65:usize,v66:usize,v67:u64,v68
   branch v70 loop(v62,v63,v64,v65,v71,v66,v72,v66) done(v68)
 block done(v73:usize)
   ret(v73)
+end
+fn sort_indices_full_stable(v0:readbuf,v1:mutbuf,v2:usize) -> () effects(read,write,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:usize)
+  _ = call(v1,v2) {"function":"initialize_indices"}
+  v3:usize = const() {"value":1}
+  jump width(v0,v1,v2,v3)
+block width(v4:readbuf,v5:mutbuf,v6:usize,v7:usize)
+  v8:bool = compare.lt(v7,v6)
+  v9:usize = const() {"value":0}
+  branch v8 runs(v4,v5,v6,v7,v9) done()
+block runs(v10:readbuf,v11:mutbuf,v12:usize,v13:usize,v14:usize)
+  v15:bool = compare.lt(v14,v12)
+  branch v15 merge(v10,v11,v12,v13,v14) copy(v10,v11,v12,v13)
+block merge(v16:readbuf,v17:mutbuf,v18:usize,v19:usize,v20:usize)
+  v21:usize = int.add.checked(v20,v19)
+  v22:usize = call(v21,v18) {"function":"minimum"}
+  v23:usize = const() {"value":2}
+  v24:usize = int.mul.checked(v19,v23)
+  v25:usize = int.add.checked(v20,v24)
+  v26:usize = call(v25,v18) {"function":"minimum"}
+  _ = call(v16,v17,v18,v20,v22,v26) {"function":"merge_run"}
+  jump runs(v16,v17,v18,v19,v26)
+block copy(v27:readbuf,v28:mutbuf,v29:usize,v30:usize)
+  _ = call(v28,v29) {"function":"copy_indices"}
+  v31:usize = const() {"value":2}
+  v32:usize = int.mul.checked(v30,v31)
+  jump width(v27,v28,v29,v32)
+block done()
+  ret()
+end
+fn complete_ordered_indices(v0:readbuf,v1:mutbuf,v2:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(v0:readbuf,v1:mutbuf,v2:usize)
+  v3:usize = const() {"value":1}
+  jump loop(v0,v1,v2,v3)
+block loop(v4:readbuf,v5:mutbuf,v6:usize,v7:usize)
+  v8:bool = compare.lt(v7,v6)
+  branch v8 compare(v4,v5,v6,v7) yes()
+block compare(v9:readbuf,v10:mutbuf,v11:usize,v12:usize)
+  v13:usize = const() {"value":1}
+  v14:usize = int.sub.checked(v12,v13)
+  v15:u32 = call(v9,v14,v12) {"function":"compare_support"}
+  v16:u32 = const() {"value":2}
+  v17:bool = compare.eq(v15,v16)
+  branch v17 no() advance(v9,v10,v11,v12)
+block advance(v18:readbuf,v19:mutbuf,v20:usize,v21:usize)
+  v22:usize = const() {"value":1}
+  v23:usize = int.add.checked(v21,v22)
+  jump loop(v18,v19,v20,v23)
+block yes()
+  v24:bool = const() {"value":true}
+  ret(v24)
+block no()
+  v25:bool = const() {"value":false}
+  ret(v25)
 end

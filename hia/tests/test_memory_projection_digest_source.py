@@ -211,7 +211,9 @@ CURRENT_INPUTS = [
   "hia/tests/fixtures/memory_projection_digest_stateless_author_v1.py",
   "hia/tests/memory_projection_digest_memo_raw.py",
   "hia/tests/test_memory_projection_digest_memo_source.py",
-  "hia/tests/fixtures/memory_projection_digest_memo_report_v1.json"
+  "hia/tests/fixtures/memory_projection_digest_memo_report_v1.json",
+  "hia/ordered_stable_sort.py",
+  "hia/knowledge_support_normalize.hepta",
 ]
 
 

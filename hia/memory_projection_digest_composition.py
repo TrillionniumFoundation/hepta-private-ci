@@ -7,6 +7,7 @@ native, Rust consumer, capacity, or full-product qualification.
 
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -68,6 +69,14 @@ def encoded(value):
 def source_fields(content):
     row = identity(content)
     return {"source_sha256": row["sha256"], "source_git_blob": row["git_blob"]}
+
+
+def ordered_sort_api():
+    path = Path(__file__).with_name("ordered_stable_sort.py")
+    spec = importlib.util.spec_from_file_location("ordered_sort_source_author", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class Composition:
@@ -174,6 +183,18 @@ class Composition:
         assert {key: digest_role[key] for key in SOURCE_FIELDS} == source_fields(
             (self.root / "hia/memory_projection_digest.hepta").read_bytes()
         )
+        # The complete ordered-support source is a separate implementation
+        # layer.  Admit all of its current bytes before recovering its exact
+        # original role identity in the returned predecessor view.  A projected
+        # 189 view must already contain that identity; it cannot accept the
+        # current 190 registration in place of its complete original source.
+        support_source = (self.root / "hia/knowledge_support_normalize.hepta").read_bytes()
+        support_before = ordered_sort_api().recover(support_source, "support")
+        support_role, = [row for row in roles["modules"]
+                         if row["module"] == "knowledge_support_normalize"]
+        expected_support = support_source if composed else support_before
+        assert {key: support_role[key] for key in SOURCE_FIELDS} == source_fields(expected_support)
+        support_role.update(source_fields(support_before))
         # Only this component's two current-source fields are normalized for the
         # predecessor identity proof.  All role metadata and every other role
         # remain covered by the exact complete predecessor serialization.

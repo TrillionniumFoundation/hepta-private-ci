@@ -46,6 +46,14 @@ def memo_api():
     return module
 
 
+def ordered_sort_api():
+    path = Path(__file__).with_name("ordered_stable_sort.py")
+    spec = importlib.util.spec_from_file_location("ordered_sort_source_author", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 class Generator:
     def __init__(self, api):
         self.a = api
@@ -856,7 +864,7 @@ class Generator:
         source = "hia-asm.v1 hepta.hia.program.v9 codex_memory_projection_canonicalize\n"
         source += "".join(f.render() for f in self.functions)
         source += "".join(helpers.values())
-        raw = source.encode()
+        raw, ordered_sort = ordered_sort_api().generate(source.encode(), "canonical")
         return raw, {
             "schema": "codex.hia.memory-projection-canonicalize.source-generation.v1",
             "source_base": BASE,
@@ -866,7 +874,8 @@ class Generator:
             "source_author_sha256": AUTHOR_SHA,
             "sha_helpers": {name: {"bytes": len(body.encode()), "sha256": hashlib.sha256(body.encode()).hexdigest()}
                             for name, body in helpers.items()},
-            "functions": [f.name for f in self.functions],
+            "functions": [f.name for f in self.functions] + ["sort_indices_full_stable", "complete_ordered_indices"],
+            "ordered_stable_sort": ordered_sort,
             "assembler_executed": False, "vm_cases": 0, "native_calls": 0, "rust_tests": 0,
         }
 
