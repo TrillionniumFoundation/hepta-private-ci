@@ -612,3 +612,38 @@ HIA 候选显式采用 Core v9 的 u64 little-endian buffer 指令。两个状�
 原10803基底及其Git元数据前后全等；候选目录无57路径以外变化、无模式变化、独立target仍空。该次资格为格式和源码身份，实际Rust编译/测试仍为0。五个完整lib、两个完整capture目标、54必现新增用例，以及同源构建的Codex与worker将使用独立执行请求；N2b.2不包含在该57源组合中。
 
 见[完整公开结果](canonical_rust_materialization/NATIVE_N2B57_FORMAT_R1_RESULT_AND_REVIEW.json)和[格式审查说明](canonical_rust_materialization/NATIVE_N2B57_FORMAT_R1_RESULT.md)。本节不覆盖旧UNKNOWN记录，也不把新基底的声明输入审查描述成任意运行时I/O或全部第三方测试的依赖证明。
+
+
+## 66. 连续先验首次短流数学资格的实际通过
+
+固定3源只执行一次：原作业外层与child均exit0，stdout147B完整持久、stderr0。765案例覆盖(1,1,1,1)、(2,1,1,3)、(2,2,2,2)三个先验各255个完整0—7长度前缀；下一观察oracle最长路径8。共73,686比较和196,602精确路径权重，最大误差2.983724378680108e-16，小于事先固定2e-12。5379枚举forward，含拒绝后entered5383/completed5380/rejected3；10项非法输入按各自阶段拒绝。
+
+root独立全量读取231143B原RESULT（SHA cf6264b131b56c14fbafc6e97a7823dcf6e8fdc8b0493db31a2f8cf43e55e1d9），重新核全部前缀、逐案比较数/路径权重、最大误差及调用计数；另查询原runtime确认权威outer0，没有重跑候选。child内部结果前0.788624441s、CPU合计0.817338s、启动至reap11.348564289s、wrapper终态写前51.002326963s分别保留。
+
+归档collector自身child0/outer125、effect_unknown、output-drain deadline保留。原ZIP实际字节已读回；独立只读checker随后outer0，公有14成员、私密16成员CRC/SHA全部匹配，13份共同原件相同。该检查未重新打包或调用数学模块。公有ZIP28664B，原私密请求和账户路径未公开。
+
+上述资格不覆盖全部4096先验shape组合、64步浮点流、自然任务收益或HIA执行。参见[原报告](pred_continuous_prior/math_qualification_r0/RESULTS_ZH.md)、[原逐案结果](pred_continuous_prior/math_qualification_r0/RAW_RESULT.json)、[root读回](pred_continuous_prior/math_qualification_r0/ROOT_RESULT_READBACK.json)和[完整公有原件](pred_continuous_prior/math_qualification_r0/PUBLIC_RAW.zip)。
+
+
+## 67. 不复用候选递推的64步组合计数参考
+
+新增combinatorial_oracle.mjs先固定Git blob，再完整回读。在本会话V8移除行首export并保持函数体后实际执行。通过游程正整数分拆闭式、常量/交替观察双射及末观察单点变换产生正确计数；短例独立枚举完整隐路径。
+
+96个带标签短帧、65,520隐路径、798,720槽逐格相同；t1—64共512个带标签帧通过85,760边缘等式与2,795,520非活跃零槽检查。另9帧74,880个u64编码逐字读回，9个参数拒绝通过。最大实际单计数93238099417432800；8384个带标签计数超过2^53−1，全部保留BigInt精度。t64每平面2^63，总2^64，不用u64跨平面求和。
+
+8例完整状态/观察/期望缓冲已固定：genesis追加0/1、零观察t1追加0/1、全零t63追加0/1、交替t63追加0/1。胶囊1429369B，SHA d8b06772203664aaf6139de22466b9b4112c2e6257f46d749f50e17b9bd00207；每状态66688B、每观察32B。全部base64经独立解码和SHA核对，完整Git文本回读相同。镜像、短重复帧不是独立科学样本。
+
+该次实际HIA parse、VM、native、owner均0；后续新计数核须按原预算逐例核自身输出。见[闭式证明](pred_count_kernel/COMBINATORIAL_ORACLE_PROOF_ZH.md)、[实际结果](pred_count_kernel/COMBINATORIAL_ORACLE_RESULT_R0.json)、[8例身份](pred_count_kernel/REFERENCE_FIXTURE_INDEX_R0.json)和[完整字节](pred_count_kernel/REFERENCE_FIXTURES_R0.json)。
+
+
+## 68. N2b.2生命周期先限界修订与57源格式独审
+
+N2b.2 R0的具体缺陷是新的Observe去重先clone、共享提交先serde编码，晚于原输入限界。R1在请求、turn、reason、拒绝digest、输出、stop_reason及Lost.reason上先作borrowed检查，再由原NativeJournal决定状态与终态语义。root追读完整原apply_observation及Dispatch/Started，检查域与原合法状态一致；caller已经分配的String不在本模块的先限界承诺内。
+
+两份静审各自核全10源、3before及17完整patch hunks；root另核12个R0→R1 hunks。九项真实journal用例仍仅写成源码，包括超长输入后原字节/记录/8MiB预留保持不变以及冷重开；实际Rust编译测试0。输入失败消耗本地一次proof后仍保留未决事实，不把它换成重发权。
+
+三份父文件依赖原未格式化57源，与已实际格式化父文件均不同；本研究包不覆盖57源。后继须显式三方合并和实际回归。原physical consumer、绝对deadline、当前Agentd/Memory/FinalUse及Decision与retrieval episode关联仍为另一个接线范围。见[完整研究源码](native_retrieval_prepared_dispatch_r1/SOURCE_TRANSPORT.json)、[独审](native_retrieval_prepared_dispatch_r1/INDEPENDENT_REVIEW.json)及[root审查](native_retrieval_prepared_dispatch_r1/ROOT_REVIEW.json)。
+
+另一个独立词法与人工审查重核57源格式差异：全部字面量/注释、430属性、962宏token及宏标点joint/alone关系相同，159hunks精确重建36变化文件；两个属性后token探针误报按原始false保留并解释。该审查没有运行Rust，不替代正在进行的五库与capture门。[报告](canonical_rust_materialization/NATIVE_N2B57_FORMAT_INDEPENDENT_REVIEW_ZH.md)
+
+本节发布前已取得57源原组合门权威outer1、完整stdout1024B、stderr0、非超时。作者原编译日志定位唯一E0599：native_retrieval_context_test_support.rs的Sha256Digest没有Display。两同源binary build实际0，lib --no-run失败、nextest/capture实际0。最小fixture修复另存新版本，不抹去此失败或把编译成功算作测试通过；后续结果独立追加。
