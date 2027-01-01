@@ -1,3 +1,11 @@
+## 本轮实际推进（2027-01-01T10:27:58Z）
+
+SCAN 的8组全因子消融和两条Adam轨迹已实际完成并通过独立的保存证据复核。完整编辑2563/2568、E+B2044/2568、仅B600/2568；全部旧任务996/1000。八个Adam快照新任务均0/2568，但确实都改变257个参数。两方法的语法信息暴露及计算预算不同，结论限定于固定机制对照。完整50文件ZIP、源、63项实验交付及两轮审计见 [REPORT_ZH.md](weightcode_scan_factorial_adam_v1/REPORT_ZH.md)。
+
+SDK已修复原始checkout标记遗漏，v3初始化实际成功；随后原生资格步骤在hia_evaluate内部触发45秒CPU限制而失败，未最终确认VM/native计数，也未进入参数事务。全768维A的条件性数学分析已推Trader `3c1bc879`。最新12月30日研究的公开代码尚未发布；12月9日研究的原统计程序已产生可核验输出，外层记录失败与后续只读恢复均保留。见 [RESEARCH_UPDATE_ZH.md](latest_wsp_release_and_records_20270101_v1/RESEARCH_UPDATE_ZH.md)。
+
+全部blocker尚未闭合；生产采纳和订单为0。
+
 # Hepta WSP：实际权重、解析修复与原生组件
 
 ## 2027-01-01 04:49（America/New_York）：官方重放和解析组件取得实际结果

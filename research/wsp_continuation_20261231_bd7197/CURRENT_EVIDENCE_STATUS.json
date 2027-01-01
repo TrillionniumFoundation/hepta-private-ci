@@ -198,7 +198,7 @@
     "rng_calls": 0,
     "training_steps": 0
   },
-  "updated_at_utc": "2027-01-01T09:49:07Z",
+  "updated_at_utc": "2027-01-01T10:27:58Z",
   "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57",
   "upstream_latest_observed_main": "e367716b6b1edc02d3670bcdc9f52dfe51c1003d",
   "upstream_latest_deep_reviewed_main": "e9f798dd2d6d34872a6d1df0789c98d080e9c5a8",
@@ -1034,6 +1034,91 @@
     "scope": "Two deterministic constructions of the same synthetic fixture, not four scientific checkpoints, new independent data, a general lifecycle qualification or Hepta quality."
   },
   "latest_sdk_execution": {
+    "revision": 3,
+    "metadata": {
+      "job_id": "1a2d0c03ddc-5600-28c",
+      "status": "SUCCEEDED_EXIT0_OUTPUT_COMPLETE_DURABLE",
+      "constructor_attempts": 1,
+      "constructor_completed": 1,
+      "result_bytes": 34806,
+      "result_sha256": "5bc007b141d49c8bf67cfe513bc576a4dced87e44d42201e21ca789518cddf72",
+      "original_compiler_files_preserved": 492,
+      "original_marker_added_bytes": 426,
+      "source_checkout_resource_resolution": true
+    },
+    "qualification": {
+      "job_id": "1a2d0c410c2-5600-2dd",
+      "status": "FAILED_CPU_LIMIT_DURING_HIA_EVALUATE",
+      "provider_exit_code": 1,
+      "worker_exit_code": -24,
+      "worker_CPU_limit_s": 45,
+      "owner_elapsed_prefix_s": 46.590480271,
+      "worker_reaped": true,
+      "external_output_complete": true,
+      "external_output_durable": true,
+      "completed_tool_pairs": 12,
+      "journal_events": 25,
+      "last_persisted_tool_intent": "hia_evaluate",
+      "last_tool_return_available": false,
+      "actual_native_or_VM_counts_finalized": false,
+      "all_target_children_terminal_qualified": false,
+      "journal_adoption_or_acquisition_events": 0,
+      "replayed": false
+    },
+    "transactions_dispatched": false,
+    "production_adoptions": 0,
+    "live_orders": 0
+  },
+  "scan_factorial_adam_followup": {
+    "status": "ACTUAL_COMPLETED_INDEPENDENT_SAVED_TEXT_AND_BINARY_REVIEW_PASS",
+    "path": "weightcode_scan_factorial_adam_v1",
+    "job_id": "1a2d0b2fb2b-5600-1b1",
+    "provider_exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "old_correct_all_arms": 996,
+    "old_rows": 1000,
+    "new_rows": 2568,
+    "factorial_new_correct": {
+      "E0H0B0": 0,
+      "E0H0B1": 600,
+      "E0H1B0": 0,
+      "E0H1B1": 683,
+      "E1H0B0": 0,
+      "E1H0B1": 2044,
+      "E1H1B0": 0,
+      "E1H1B1": 2563
+    },
+    "adam_trajectories": 2,
+    "adam_snapshots": 8,
+    "adam_new_correct_all": 0,
+    "adam_changed_coordinates_all": 257,
+    "gradient_steps": 600,
+    "optimizer_steps": 600,
+    "train_loss_forwards": 608,
+    "training_count_basis": "unchanged original control flow and two durable full returns",
+    "numpy_forwards": 66,
+    "numpy_forward_rows": 57218,
+    "primary_Adam": "lr0.001_step300 predeclared",
+    "grammar_exposure_matched": false,
+    "compute_matched": false,
+    "prospective_unseen_holdout": false,
+    "claimed_general_BP_dominance": false,
+    "Hepta_quality_or_NDU_claim": false,
+    "archive_bytes": 358629,
+    "archive_sha256": "647b3763c4506fbd070176e8b7a2961b96211392dae749fe2c0a8a0ca46f7a7b",
+    "independent_review_sha256": "f4bf94ecb662e55d9e6901d68f47360eb2e59d018ad02c3ed9e9985b58b45cba",
+    "binary_review": {
+      "NPZ": 17,
+      "coordinate_F32_words": 4112,
+      "prediction_integer_positions": 3368192,
+      "gold_labels_independently_reconstructed": false
+    },
+    "old_prediction_array_bit_identity": false,
+    "owner_wall_prefix_s": 125.61256380599661,
+    "cgroup_cpu_prefix_s": 460.863578
+  },
+  "latest_sdk_execution_prior": {
     "scope": "Pocket ordinary SDK metadata, target-native cap 0",
     "source_stage_original_key_reconciliation": {
       "job": "1a2d0909595-5600-2f",
@@ -1066,13 +1151,48 @@
     "old_failed_source_retained": true,
     "automatic_phase_retry": false
   },
-  "scan_factorial_adam_followup": {
-    "status": "SOURCE_PROTOCOL_DRAFT_UNEXECUTED_INDEPENDENT_REVIEW_PENDING",
-    "factorial_arms": 8,
-    "adam_trajectories": 2,
-    "adam_snapshots": 8,
-    "coordinates": 257,
-    "source_freeze_sha256": "b56c90e3d7b9a6d133ad38474ae9e3f8376b1000cd99e684c99c6650165948c7",
-    "new_scientific_calls": 0
+  "latest_literature_update": {
+    "path": "latest_wsp_release_and_records_20270101_v1",
+    "systematic_study": {
+      "arxiv": "2612.48142v1",
+      "submitted": "2026-12-30",
+      "repository": "Jiawen-Dai/Systematic-Study-WSP",
+      "commit": "5a2a19d80aecc463f5112f717e83f273e5e1f972",
+      "released_files": 1,
+      "released_bytes": 74,
+      "numerical_code_available": false,
+      "numerical_reproduction_performed": false
+    },
+    "diagnosis_repair": {
+      "arxiv": "2612.14947v1",
+      "commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+      "source_files_verified": 229,
+      "source_bytes": 22537403,
+      "original_author_program_calls": 1,
+      "original_owner_failed_after_author_return": true,
+      "original_owner_job": "1a2d0c0f455-5600-29d",
+      "output_custody_job": "1a2d0c4648b-5600-2e3",
+      "output_custody_exit": 0,
+      "record_totals": {
+        "sessions": 629,
+        "accepted": 147,
+        "heldout": 133,
+        "evaluated_changes": 581,
+        "output_only_evaluations": 571,
+        "output_only_accepted": 146
+      },
+      "model_calls": 0,
+      "training_steps": 0,
+      "new_editor_sessions": 0,
+      "fresh_numerical_reproduction": false
+    }
+  },
+  "latest_whole_A_norm_publication": {
+    "trader_commit": "3c1bc8795647c297351136aad03a1d14dad84223",
+    "new_source_review_files": 39,
+    "classification": "SOURCE_CONDITIONAL_ONLY",
+    "actual_geometry_dispatched": false,
+    "actual_backend_qualified": false,
+    "actual_domain_qualified": false
   }
 }

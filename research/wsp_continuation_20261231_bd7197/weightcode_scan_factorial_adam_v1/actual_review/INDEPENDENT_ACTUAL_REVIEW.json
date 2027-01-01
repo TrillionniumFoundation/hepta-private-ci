@@ -1,0 +1,891 @@
+{
+  "schema": "hepta.weightcode.scan.factorial-adam-independent-actual-review.v1",
+  "review_pass": true,
+  "verdict": "PASS_WITH_EXPLICIT_SCOPE_LIMITS",
+  "scope": "Saved-only text, provenance, archive-byte, F32-coordinate and integer-prediction review of the one completed fixed SCAN session. No model or training replay.",
+  "execution_id": "wsp-bd719729-weightcode-scan-factorial-adam-once-v1",
+  "scientific_execution_performed_by_reviewer": false,
+  "new_scientific_execution_admitted": false,
+  "publication_scope": "public benchmark artifacts and aggregate conclusions; no Pocket checkpoint/market data or provider capability",
+  "original_execution": {
+    "job_id": "1a2d0b2fb2b-5600-1b1",
+    "source_freeze": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-factorial-adam-bd719729-v1/SOURCE_FREEZE.json",
+      "bytes": 1216,
+      "sha256": "81392f8ad5c2ad0211af463731d92b17277d5f8dc2022059a724c040ff96d190"
+    },
+    "input_freeze": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-factorial-adam-bd719729-v1/INPUT_FREEZE.json",
+      "bytes": 111636,
+      "sha256": "045daf1f47dc4de3463d6eaefe137ce3651b74c1fa436db814f7a4804737582f"
+    },
+    "config": {
+      "bytes": 2767,
+      "sha256": "075b1724a76d13e3c04c83cf9aa7f36ee3e931c8ad45f417a80f1204661f4f3d"
+    },
+    "final_source_review": {
+      "bytes": 4170,
+      "sha256": "d9d360577ae7be8aa4839d16af6c45ba090af760f374f8bcc1f8317875ada2de"
+    },
+    "original_independent_source_review": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "c97fd72bd323de7a2753f3e02e32ad78eee44ef4",
+      "bytes": 20361,
+      "sha256": "32a8a1cbc983c0a7dc9dde5d649979c773ba260aa1f019d0baad80e0ec0f0249"
+    },
+    "archive": {
+      "bytes": 358629,
+      "sha256": "647b3763c4506fbd070176e8b7a2961b96211392dae749fe2c0a8a0ca46f7a7b"
+    },
+    "result": {
+      "bytes": 72449,
+      "sha256": "ed9dae25984ddeee9f555bade92827d73ef48307ecf93997e79fb6fd0bf7885f"
+    },
+    "owner_terminal": {
+      "bytes": 1692,
+      "sha256": "3fa4ca1fe1c39162f45d3eec3383afb16ebb0de5ec48a0cd3f0bd488afd2c53a"
+    },
+    "worker_terminal": {
+      "bytes": 2192,
+      "sha256": "7d0836e6a2e5973786a7d6f6a9ac672cabfb711de6e105b12ebe3fa99e5a6d34"
+    },
+    "provider_terminal_projection": {
+      "bytes": 534,
+      "sha256": "c101f43a22bcef078a7036d23282eb57fdc435ab1fef626333a6489b77aca1b3"
+    },
+    "provider_evidence_level": "Root-preserved exact sanitized projection of authoritative H terminal; reviewer read local projection and cross-bound job to owner cgroup, without a fresh H call. Full original includes private capability and is not in this review.",
+    "provider_terminal": {
+      "job_id": "1a2d0b2fb2b-5600-1b1",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false,
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "automatic_retry": false,
+      "audit_recorded": true,
+      "terminal_publication_protocol": 1,
+      "at_unix_ms": 1798797846535
+    },
+    "physical_completed": true,
+    "automatic_retry": false,
+    "worker_spawn_attempts": 1,
+    "cleanup": {
+      "WNOWAIT_observed_before_final_group_kill_and_reap": true,
+      "actual_worker_exit": 0,
+      "all_direct_children_reaped": true
+    },
+    "original_scientific_failure_reported": false
+  },
+  "verified": {
+    "original_author_code": "16 pinned official source files unchanged, per earlier independent source review; no official algorithm imports or replay in this actual review.",
+    "original_author_source_bindings": [
+      {
+        "path": "weightcode/baselines/fit/seqgrad.py",
+        "blob": "b10356ea66ca4a5a1cc49a8dcc8224431c9f42c3",
+        "bytes": 15834,
+        "sha256": "c4ad6004e580c2dd59b4c2834a91a480f2449b5b4c7ad2867fc4e93245f50bc4",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/models/transformer.py",
+        "blob": "058e42d1100bb67e9ddc0c444a80dd92428e5cb8",
+        "bytes": 13902,
+        "sha256": "caa13801e2d08cfaa3d7d843d42c37581626de4e26174dd7f80a4aee949656ef",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/baselines/fit/runner.py",
+        "blob": "c896b0cc9ae3bfd7f1de595c3135d19d5e02cfeb",
+        "bytes": 60267,
+        "sha256": "c3546e11a912862510ea85338560d696e1bf086c1077b0abdb228ad5caddee72",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/evalkit/scanskill.py",
+        "blob": "d62190ef41627f80cc77042bbd2095c0cabc492f",
+        "bytes": 46539,
+        "sha256": "f7b557e68730b61b9e52625b2fafe4f4e576de02c909dac71e7e496f54c1ec2b",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/evalkit/patch_check.py",
+        "blob": "a5fbd9622e506f7c657ef68d08467cbf52f14998",
+        "bytes": 13201,
+        "sha256": "f0d702dc274db6529fcb7b149d07b41749bf2e41f0b0cd2b7e6d2bed48a83ab2",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/examples/scan.py",
+        "blob": "b46996b919cb6caa85337628f27ee84d0fa53299",
+        "bytes": 8286,
+        "sha256": "a6590ddb909dbe26b414a3321651dfdf247730bf39d5ab48aa39feadeaff11bd",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/baselines/instance_io.py",
+        "blob": "fce463a812a5aa2301eb2308bfe87902a94dabc9",
+        "bytes": 8083,
+        "sha256": "f8803b98a95f3ef4320ec1809a2753ff3c4eca15545dc6ea4babecbaf9cde2bc",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/common/identity.py",
+        "blob": "669fa9f965b6b36dd249dcfe10899f40f49e3f94",
+        "bytes": 3213,
+        "sha256": "716543727e7f9b3ebc1390d1f281a592f624a698da59cbf259a1dfec68df8471",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/data/scan.py",
+        "blob": "6bd986fa011f40a2d9a757811da78ec2945f8136",
+        "bytes": 26693,
+        "sha256": "d13f910391617d353adedb92c02cce5a86a0cf9394c91c407374c7cbbd21007b",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/data/seqops.py",
+        "blob": "785440e396bdffea7ffe1f3f5aa8d24c7d012f4c",
+        "bytes": 30812,
+        "sha256": "ab16cbe22a6152db4e3c6f472bddfc2100b2af25c1fd17981c7ea5afb710e654",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/data/seqops_build.py",
+        "blob": "24d2ba3c2919fed2cd0649132da12a903697a67d",
+        "bytes": 13388,
+        "sha256": "c9492c28604aac15a57bb030113245fa9ebc2f0a0029ed1ed3c8c11b03e956a7",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/models/seq_export.py",
+        "blob": "deae20712de65b80e9da6d85d06f0ad8c2d40197",
+        "bytes": 16710,
+        "sha256": "1eeb40e255024bd95a30ddb1b1f8fb9a9098de9023a4e0f9f31560dcdb240df9",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/baselines/fit/grad.py",
+        "blob": "050a510d856548cc26c313a88d3871f28ab75647",
+        "bytes": 24796,
+        "sha256": "f72ea28c163f7593ec46ab631579c8becba0b39e78bb95a995752380ccf6d023",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/evalkit/metrics.py",
+        "blob": "c66102b9b25506943d686ef27af0506bf7b6a83a",
+        "bytes": 13697,
+        "sha256": "83539171a516b37ea1fd068848d70d8d35af9f2b325d9cae7e51fdb4df8f46f8",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/models/parity.py",
+        "blob": "1a503e8c74a1415f0c20c7626aac3638696d0826",
+        "bytes": 3246,
+        "sha256": "cb5b3678417bbb972defe88029c87e7b5a18b101866396c3eeabda80716cbc75",
+        "freeze_matches": true
+      },
+      {
+        "path": "weightcode/models/templates/forward_seq.py.tmpl",
+        "blob": "b3a5ed724bcebe466777671e2cdddfd3349fe958",
+        "bytes": 5972,
+        "sha256": "445ea645bdfe0d3e0d8cb21d5cbb3a0e737a414cb0e5205db58ca16f96893f38",
+        "freeze_matches": true
+      }
+    ],
+    "text": {
+      "original_files": 33,
+      "bytes": 170594,
+      "checks": 133,
+      "all_pass": true,
+      "events": 138,
+      "exact_rational_contrasts": 14
+    },
+    "archive": {
+      "members": 50,
+      "all_CRC_and_bytes_verified": true,
+      "manifest_members": 48,
+      "manifest_bytes": 15502,
+      "manifest_sha256": "09c71cfaaf127cecab22fbe26a9f44cf2a342b1189bbfecddba0029a53127e56",
+      "sum_member_bytes": 3576372,
+      "npz_members": 17,
+      "npz_member_bytes": 3405778
+    },
+    "binary": {
+      "check_count": 889,
+      "all_pass": true,
+      "checks_artifact": {
+        "bytes": 86325,
+        "sha256": "714b3be2d82c4b486df34ad63917bcb0fca1188cc9962f73655ffe34f92f9e5b"
+      },
+      "coordinate_archives": 16,
+      "coordinate_arrays": 48,
+      "coordinate_F32_words": 4112,
+      "canonical_coordinate_hashes_verified": 16,
+      "full_factorial_group_substitutions_exact": 24,
+      "prediction_arrays": 32,
+      "prediction_integer_positions": 3368192,
+      "canonical_prediction_archive_hash_verified": true,
+      "all_prediction_values_in_0_to_6": true,
+      "all_saved_coordinate_words_finite": true,
+      "gold_label_accuracy_recomputed": false,
+      "gold_label_caveat": "The NPZ contains predictions, not gold labels or validity masks. Reported exact-match/token metrics were source- and saved-text-checked; this review did not reconstruct test_rows or independently compare predictions with gold.",
+      "full_checkpoints_reconstructed": false,
+      "fixed_outside_257_words_caveat": "Full-model canonical and fixed-coordinate invariants are asserted by the frozen successful worker and recorded hashes. Only the257 saved coordinates per policy were independently decoded here."
+    }
+  },
+  "actual_scientific_cost": {
+    "ledger": {
+      "numpy_forward_attempts": 66,
+      "numpy_forward_returns": 66,
+      "numpy_forward_rows": 57218,
+      "fit_calls_attempted": 2,
+      "fit_calls_returned": 2,
+      "coordinate_arms_created": 8,
+      "coordinate_arms_evaluated": 8,
+      "adam_snapshots_returned": 8,
+      "adam_snapshots_evaluated": 8,
+      "parity_attempts": 1,
+      "parity_returns": 1,
+      "coordinate_archives_saved": 16,
+      "prediction_archives_saved": 1
+    },
+    "numpy_forward_calls": 66,
+    "numpy_forward_rows": 57218,
+    "numpy_internal_512_chunks": 130,
+    "torch_fit_calls": 2,
+    "backward_steps": 600,
+    "optimizer_updates": 600,
+    "train_loss_forwards": 608,
+    "parity_torch_forwards": 1,
+    "control_flow_inferred_counts": "600/600/608 are from unchanged SG.adam_checkpoints and two completed durable returns; no per-step runtime hooks.",
+    "three_Torch_model_rebuilds_and_manual_seed_calls": 3,
+    "original_test_rows_NumPy_generator_instances": 1,
+    "original_test_rows_permutations": 2,
+    "raw_RNG_draw_count": "not measured",
+    "model_parameter_entries": 803975,
+    "gradient_enabled_tensor_entries": 3079,
+    "mutable_coordinates": 257,
+    "actual_environment": {
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "numpy": "2.3.5",
+      "torch": "2.9.1+cpu",
+      "torch_threads": 4,
+      "torch_interop_threads": 1
+    },
+    "owner_wall_before_terminal_fsync_s": 125.61256380599661,
+    "worker_wall_before_terminal_s": 124.49104445999546,
+    "result_wall_before_result_fsync_s": 124.4771246839955,
+    "cgroup_cpu_before_terminal_fsync_s": 460.863578,
+    "aggregate_cgroup_cpu_may_include_other_members": true,
+    "lr001_fit_interval_s": 19.237706551000883,
+    "lr01_fit_interval_s": 16.895877698996628,
+    "lr001_snapshot_persistence_interval_s": 0.07758796300186077,
+    "lr01_snapshot_persistence_interval_s": 0.07058283600053983,
+    "all_intervals_are_distinct_prefix_or_call_measurements": true,
+    "complete_provider_wall_duration_s": null,
+    "timing_limitations": [
+      "Owner125.61256s and cgroup460.863578 CPU s are explicitly before final terminal fsync, not complete external end-to-end duration.",
+      "Each fit interval is repeated in four snapshot records as provenance and must be counted only once.",
+      "The remaining wall interval includes imports, input hashing, parity, evaluation, serialization, fsync and other work; no pure-readout elapsed was measured.",
+      "Preparation records are partial category observations, not a complete setup bill."
+    ],
+    "resources": {
+      "cpu_quota_cores": 4,
+      "memory_max_bytes": 2147483648,
+      "owner_success_s": 600,
+      "owner_hard_s": 604,
+      "provider_requested_s": 605,
+      "cgroup_cpu_budget_s": 2400
+    }
+  },
+  "findings": {
+    "all_8_factorial_and_8_Adam_records_complete": true,
+    "factorial": [
+      {
+        "kind": "factorial",
+        "tag": "factorial_000",
+        "bits": "000",
+        "changed": 0,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.8759410695742471
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_001",
+        "bits": "001",
+        "changed": 1,
+        "new_correct": 600,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.9233839563862928
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_010",
+        "bits": "010",
+        "changed": 128,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.8759329569055037
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_011",
+        "bits": "011",
+        "changed": 129,
+        "new_correct": 683,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.9282272196261683
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_100",
+        "bits": "100",
+        "changed": 128,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.9136406412253375
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_101",
+        "bits": "101",
+        "changed": 129,
+        "new_correct": 2044,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.9933719496365524
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_110",
+        "bits": "110",
+        "changed": 256,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.9136406412253375
+      },
+      {
+        "kind": "factorial",
+        "tag": "factorial_111",
+        "bits": "111",
+        "changed": 257,
+        "new_correct": 2563,
+        "old_correct": 996,
+        "train_loss": null,
+        "new_token_accuracy": 0.9999350986500519
+      }
+    ],
+    "adam": [
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.001_step10",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 4.202891368265682e-9,
+        "new_token_accuracy": 0.8759410695742471
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.001_step30",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 4.164683264917812e-9,
+        "new_token_accuracy": 0.8756733515057114
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.001_step100",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 4.088267058222073e-9,
+        "new_token_accuracy": 0.8750730140186916
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.001_step300",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 4.050058954874203e-9,
+        "new_token_accuracy": 0.8740102544132918
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.01_step10",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 4.088267058222073e-9,
+        "new_token_accuracy": 0.873791212357217
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.01_step30",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 4.011850851526333e-9,
+        "new_token_accuracy": 0.8729961708203531
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.01_step100",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 3.935434644830593e-9,
+        "new_token_accuracy": 0.8738236630321911
+      },
+      {
+        "kind": "adam",
+        "tag": "adam_lr0.01_step300",
+        "changed": 257,
+        "new_correct": 0,
+        "old_correct": 996,
+        "train_loss": 3.935434644830593e-9,
+        "new_token_accuracy": 0.8753731827622014
+      }
+    ],
+    "finite_factorial_contrasts": [
+      {
+        "part": "new",
+        "letters": "E",
+        "numerator": "277",
+        "denominator": "856"
+      },
+      {
+        "part": "new",
+        "letters": "H",
+        "numerator": "301",
+        "denominator": "5136"
+      },
+      {
+        "part": "new",
+        "letters": "B",
+        "numerator": "2945",
+        "denominator": "5136"
+      },
+      {
+        "part": "new",
+        "letters": "EH",
+        "numerator": "109",
+        "denominator": "1284"
+      },
+      {
+        "part": "new",
+        "letters": "EB",
+        "numerator": "277",
+        "denominator": "428"
+      },
+      {
+        "part": "new",
+        "letters": "HB",
+        "numerator": "301",
+        "denominator": "2568"
+      },
+      {
+        "part": "new",
+        "letters": "EHB",
+        "numerator": "109",
+        "denominator": "642"
+      },
+      {
+        "part": "old",
+        "letters": "E",
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "part": "old",
+        "letters": "H",
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "part": "old",
+        "letters": "B",
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "part": "old",
+        "letters": "EH",
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "part": "old",
+        "letters": "EB",
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "part": "old",
+        "letters": "HB",
+        "numerator": "0",
+        "denominator": "1"
+      },
+      {
+        "part": "old",
+        "letters": "EHB",
+        "numerator": "0",
+        "denominator": "1"
+      }
+    ],
+    "primary_Adam_reference": "lr0.001_step300, declared before execution; no test-selected winner",
+    "exact_full_child_readout_reproduction": "Frozen worker demanded111 full canonical child and all prior readout fields equal; completed.",
+    "parent_integrity": {
+      "before": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "after_fit": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "after_readout": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    "input_files_unchanged_reported": 355,
+    "old_task_correctness_sets": "All16 saved policy records retain996/1000 exact-match with fixed=broken=0. This is not a claim of identical token predictions.",
+    "Adam_changed_words": "All8 saved Adam coordinate archives differ from base at all257 F32 words; bitwise and numerical changed counts agree.",
+    "factor_B_necessary_scope": "Among these8 fixed subsets only, every B=0 arm has0 new exact-match. No universal necessity over other edits or weights is established.",
+    "E_without_B": "E-only raises new token accuracy from.8759410695742471 to.9136406412253375 despite0 exact-match.",
+    "Adam_outcome": "All8 new exact-match remain0/2568; token accuracy is unchanged at first .001 checkpoint and lower at the other7. Tiny recorded train losses do not establish zero gradients or inability of general BP.",
+    "unmeasured_step0_loss": true,
+    "unmeasured_per_step_gradient_norm": true,
+    "predictions_vs_base_raw_positions": [
+      {
+        "name": "base_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 0,
+        "changed_rows_vs_base_including_ignored": 0,
+        "payload_sha256": "55d9c900ff5b2183c44548b58c14e56ba3476b93728c3a09ae1d1f99eebc44b9"
+      },
+      {
+        "name": "base_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 0,
+        "changed_rows_vs_base_including_ignored": 0,
+        "payload_sha256": "671cfdbcf2742d2cd7d0145dbae2fb3eefb1f057789468fb23c03857919dfc22"
+      },
+      {
+        "name": "factorial_001_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 8869,
+        "changed_rows_vs_base_including_ignored": 2504,
+        "payload_sha256": "76ae7e19c53e3b6c5d2fd280310273228adee659c004e0ff8aed8c3a21ddd82b"
+      },
+      {
+        "name": "factorial_001_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 628,
+        "changed_rows_vs_base_including_ignored": 550,
+        "payload_sha256": "148fd0d245705285b5d389910f25abfaa15b62f62258808e2703a9901231c450"
+      },
+      {
+        "name": "factorial_010_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 1677,
+        "changed_rows_vs_base_including_ignored": 1674,
+        "payload_sha256": "1c32fd80f09513b49390ef4e226b2b79e4d6b486783358ac526ecc13d0d8afdc"
+      },
+      {
+        "name": "factorial_010_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 586,
+        "changed_rows_vs_base_including_ignored": 586,
+        "payload_sha256": "ee76b34065e9a1feb8ce9b8e18a32828f2baa5e648e3d73c5c3e988a7d71aad4"
+      },
+      {
+        "name": "factorial_011_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 10815,
+        "changed_rows_vs_base_including_ignored": 2493,
+        "payload_sha256": "99249122f017c428902b816dca5de4deaa5e112869ab60a6b5b0a0e708543625"
+      },
+      {
+        "name": "factorial_011_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 453,
+        "changed_rows_vs_base_including_ignored": 405,
+        "payload_sha256": "e5612b7d6c63defb3b387ed8575576fff1974c0320e2c9ac57dc495d38f9855f"
+      },
+      {
+        "name": "factorial_100_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 13718,
+        "changed_rows_vs_base_including_ignored": 2463,
+        "payload_sha256": "7d259a1027419bc1721c48168f860cd49c6b3e76a5f07f19c51525e18e68efee"
+      },
+      {
+        "name": "factorial_100_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 0,
+        "changed_rows_vs_base_including_ignored": 0,
+        "payload_sha256": "671cfdbcf2742d2cd7d0145dbae2fb3eefb1f057789468fb23c03857919dfc22"
+      },
+      {
+        "name": "factorial_101_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 16297,
+        "changed_rows_vs_base_including_ignored": 2565,
+        "payload_sha256": "fca41510406914d27d2bc1e73e57912c669f9a281747e4164848805eed18c39f"
+      },
+      {
+        "name": "factorial_101_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 628,
+        "changed_rows_vs_base_including_ignored": 550,
+        "payload_sha256": "148fd0d245705285b5d389910f25abfaa15b62f62258808e2703a9901231c450"
+      },
+      {
+        "name": "factorial_110_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 15161,
+        "changed_rows_vs_base_including_ignored": 2512,
+        "payload_sha256": "63fbc9a067c160ad7a4958ca670122cb773cd4288434c23de7cc56b1cfb688d9"
+      },
+      {
+        "name": "factorial_110_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 586,
+        "changed_rows_vs_base_including_ignored": 586,
+        "payload_sha256": "ee76b34065e9a1feb8ce9b8e18a32828f2baa5e648e3d73c5c3e988a7d71aad4"
+      },
+      {
+        "name": "factorial_111_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 16426,
+        "changed_rows_vs_base_including_ignored": 2568,
+        "payload_sha256": "cbc673bdb94b787898568d09bdd6099abef18d6801e0aea2144c8f4a490d6d94"
+      },
+      {
+        "name": "factorial_111_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 453,
+        "changed_rows_vs_base_including_ignored": 405,
+        "payload_sha256": "e5612b7d6c63defb3b387ed8575576fff1974c0320e2c9ac57dc495d38f9855f"
+      },
+      {
+        "name": "adam_lr0.001_step10_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 145,
+        "changed_rows_vs_base_including_ignored": 144,
+        "payload_sha256": "541d48077ad3faceae78caad9a9d775d3a07403ee2786b7b142608a52414d08a"
+      },
+      {
+        "name": "adam_lr0.001_step10_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 44,
+        "changed_rows_vs_base_including_ignored": 44,
+        "payload_sha256": "9dd06329dca48d07c1f46cccafc6567cbf3554378e9d5a4c430c0d832fb3bcb4"
+      },
+      {
+        "name": "adam_lr0.001_step30_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 383,
+        "changed_rows_vs_base_including_ignored": 370,
+        "payload_sha256": "c2531214aee046c1fb54e456f1bed8823ded7dea2e5548cd4900f3a7081d77c1"
+      },
+      {
+        "name": "adam_lr0.001_step30_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 94,
+        "changed_rows_vs_base_including_ignored": 94,
+        "payload_sha256": "8e940eaf17e966388d9f64651cb22d4144c8a0793723825951c2331a9898f8ba"
+      },
+      {
+        "name": "adam_lr0.001_step100_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 611,
+        "changed_rows_vs_base_including_ignored": 551,
+        "payload_sha256": "3ab5da8dbed016748d077d39a196046230858ed9adf5217041cacf29670ca5a7"
+      },
+      {
+        "name": "adam_lr0.001_step100_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 94,
+        "changed_rows_vs_base_including_ignored": 94,
+        "payload_sha256": "8e940eaf17e966388d9f64651cb22d4144c8a0793723825951c2331a9898f8ba"
+      },
+      {
+        "name": "adam_lr0.001_step300_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 1221,
+        "changed_rows_vs_base_including_ignored": 947,
+        "payload_sha256": "caec9ca76b934ca4a18c6744f8b32497cb512f9b40034db23c4ffa2c9ab856a0"
+      },
+      {
+        "name": "adam_lr0.001_step300_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 114,
+        "changed_rows_vs_base_including_ignored": 114,
+        "payload_sha256": "494e5642c5a719514bc1e6c7ed20cfeb63c407cdb1eeb247ea9a899306a6525a"
+      },
+      {
+        "name": "adam_lr0.01_step10_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 1053,
+        "changed_rows_vs_base_including_ignored": 848,
+        "payload_sha256": "1a8aebf2b810f660a3d6124f41e89ddd71aa5b113090cffe196d09c8fbbe1b67"
+      },
+      {
+        "name": "adam_lr0.01_step10_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 109,
+        "changed_rows_vs_base_including_ignored": 109,
+        "payload_sha256": "3bb053796c8375c539ca991a590be3f6ba52e7e31afcc6342faced181d421bc6"
+      },
+      {
+        "name": "adam_lr0.01_step30_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 1589,
+        "changed_rows_vs_base_including_ignored": 1154,
+        "payload_sha256": "32d9c90e3bb2647a632f4bb5ef2b73417326ee8b53167718a943d5c829d53745"
+      },
+      {
+        "name": "adam_lr0.01_step30_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 148,
+        "changed_rows_vs_base_including_ignored": 148,
+        "payload_sha256": "5132807416540cc88bd11cece3278244a716eb375a85b53c4286da01873fcfc7"
+      },
+      {
+        "name": "adam_lr0.01_step100_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 1414,
+        "changed_rows_vs_base_including_ignored": 1058,
+        "payload_sha256": "51445d194da47dd0decb3a51728103fad2de523ffc7c7dd32054c4d75e6f2ac5"
+      },
+      {
+        "name": "adam_lr0.01_step100_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 129,
+        "changed_rows_vs_base_including_ignored": 129,
+        "payload_sha256": "6aeceec92bc30e652e051f3e1dd9ea882ae7d5270bb38f68930311c252db5eab"
+      },
+      {
+        "name": "adam_lr0.01_step300_new",
+        "rows": 2568,
+        "positions_including_ignored": 151512,
+        "changed_positions_vs_base_including_ignored": 744,
+        "changed_rows_vs_base_including_ignored": 627,
+        "payload_sha256": "4d5b2a293e7d68c600eb426112ff3d000288a69a7e007ed548af539ef933c8c1"
+      },
+      {
+        "name": "adam_lr0.01_step300_old",
+        "rows": 1000,
+        "positions_including_ignored": 59000,
+        "changed_positions_vs_base_including_ignored": 59,
+        "changed_rows_vs_base_including_ignored": 59,
+        "payload_sha256": "a6be78738042615b52f0ddcf3e87b84c44e35d05e4722921344c399ef29f7786"
+      }
+    ],
+    "prediction_bit_difference_caveat": "Counts include ignored/padding positions. They are not correctness changes and cannot replace the reported supervised metrics."
+  },
+  "comparison_limits": {
+    "post_publication": true,
+    "prospective_unseen_generalization": false,
+    "same_base": true,
+    "same_257_mutable_coordinates": true,
+    "Adam_supervised_rows": 65,
+    "grammar_input_exposure_matched": false,
+    "compute_matched": false,
+    "coordinate_locations_inherited_from_successful_edit": true,
+    "grammar_calibration_outputs_available_to_editor": true,
+    "no_claim_of_general_weight_edit_superiority_or_BP_impossibility": true,
+    "no_claim_of_Hepta_model_improvement_profit_or_NDU": true,
+    "no_statistical_significance_or_new_CI_claim": true,
+    "no_new_threshold_seed_candidate_or_hyperparameter_selection": true
+  },
+  "reviewer_work_and_failures": {
+    "stdlib_only": true,
+    "review_python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "new_model_forwards": 0,
+    "new_fits": 0,
+    "new_backward": 0,
+    "new_optimizer_updates": 0,
+    "new_RNG_calls": 0,
+    "H_calls": 0,
+    "source_program_imports": 0,
+    "saved_binary_audit_attempts": 2,
+    "first_attempt": {
+      "exit_code": 1,
+      "reason": "review checker final descriptor lookup omitted prediction_archive.file nesting; scientific output intact",
+      "source_preserved": "audit_saved_binary.py",
+      "receipt": "AUDIT_ATTEMPT_1_FAILED.json",
+      "no_binary_checks_output_created": true
+    },
+    "second_attempt": {
+      "exit_code": 0,
+      "source": "audit_saved_binary_r2.py",
+      "tool_receipt": "AUDIT_ATTEMPT_2_TOOL_RESPONSE.json",
+      "checks": 889,
+      "wall_time_s": 0.5526291
+    },
+    "correction": "r2 corrects one schema path and additionally checks saved prediction canonical hash; does not change or execute original science.",
+    "decoded_saved_NPZ_attempt_total": 34,
+    "inspection_header_scan_in_addition_to_two_full_checks": true,
+    "saved_byte_rechecks_are_not_model_experiments": true
+  },
+  "remaining_evidence_limits": [
+    "No fresh provider query by reviewer; provider status is exact root-preserved sanitized terminal evidence.",
+    "No gold labels/masks in the saved NPZ; no independent label reconstruction in this review.",
+    "No full checkpoint archive here; outside-coordinate invariants use source/runtime checks and recorded canonical hashes.",
+    "No timing allocation for each NumPy evaluation or fsync phase, and no exact complete provider elapsed/CPU tail.",
+    "This single fixed public session with unmatched exposure/budgets does not settle prospective generalization, general BP comparison, Pocket quality or end-to-end financial value."
+  ],
+  "authorization": {
+    "new_model_or_native_dispatch": false,
+    "production_adoption": false,
+    "orders": false
+  }
+}
