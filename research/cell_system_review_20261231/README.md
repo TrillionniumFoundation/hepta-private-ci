@@ -263,3 +263,12 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 完整6,607,290B原始测量由 root 另行只读核对：72份输入缓冲、288份输出摘要记录、逐例返回码与步数全部匹配；未重跑内核。原接口提供输出摘要，本门没有取得实际返回帧完整字节，owner/采用/模型任务调用仍为0。下一项是原 owned invocation 的完整帧保管与真实宿主消费。详见[独立原件复核](pred_count_kernel/COUNT_NUMERIC_ROOT_RAW_REVIEW_R0.json)及[验证第73节](VALIDATION.md)。
 
 并发主线新增的[phase-type stem架构](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8a71409833de700492cef0db8b4669639560c5b6/research/hcsn/20270101_phase_type_stem/ARCHITECTURE_ZH.md)也已纳入架构审阅：四相 belief 是连续核的一项专化，事实、程序与owner状态仍保持各自合同。本段审阅的是架构全文，未将该目录其他执行记录计为本轮新测试。
+
+
+## 当前增量：连续先验的高斯节点构造取得实际资格
+
+[Gaussian R0 原执行](pred_continuous_prior/gaussian_rule_r0/EXECUTION_RESULT_R0_ZH.md)已在 HeptaRuntime Colab CPU 完成一次固定资格实验：10条规则、204个严格隔离的实根、204个正权重、408个矩、3374项正交关系，以及20个输入/篡改拒绝条件均通过。原子进程约212.70秒；完整原始归档已返回，root另以保存的F64字面值和独立有理积分重算408个矩，最大绝对误差约5.49e-17。
+
+这为PRED增加了可复核的有限节点表示：两个未知连续参数各33节点、两个隐状态，共2178个质量槽。当前已验证的是节点、权重和有限阶多项式积分；后验长流舍入、实际滤波速度、HIA执行与任务收益需要各自实测。相对投影误差推导和同先验/同观察的滤波器正在继续实现。原连续计数与物理年龄/有限相位核仍保留各自语义。
+
+[交付索引](pred_continuous_prior/gaussian_rule_r0/DELIVERY_R0.json)、[root保存原件复核](pred_continuous_prior/gaussian_rule_r0/ROOT_SAVED_REVIEW_R0.json)、[验证第74节](VALIDATION.md)。

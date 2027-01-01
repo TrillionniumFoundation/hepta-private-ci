@@ -703,3 +703,18 @@ R1原outer1、完整持久、非超时。两binary构建与前置fmt均0；五�
 当前接口返回的是完整缓冲的摘要记录；上述原件核对没有解码原返回帧字节。HIA执行owner、PRED业务owner、真实观察语义、后验层、模型收益和采用分别保留为独立事项。本次新增owner/adopt/model均0。另拟完整帧profile须使用原OwnedSlotLeases与原artifact store，不能由摘要或期望输出重建实际输出。
 
 [完整交付索引](pred_count_kernel/COUNT_NUMERIC_DELIVERY_R0.json)、[原数值结果](pred_count_kernel/COUNT_NUMERIC_RESULT_R0.json)、[原收集器核对](pred_count_kernel/COUNT_NUMERIC_READONLY_RESULT_R0.json)、[root保存原件复核](pred_count_kernel/COUNT_NUMERIC_ROOT_RAW_REVIEW_R0.json)、[只读checker](../../tools/hcsn/pred_observation_counts_20261231/verify_count_numeric_saved.py)、[静态步数证明](pred_count_kernel/COUNT_STATIC_STEP_PROOF_ZH.md)。
+
+
+## 74. 连续先验 Gaussian R0 原构造、独立审计和保存原件复核
+
+本轮固定10条截断Beta Gaussian规则：uniform下半/上半各1、2、33阶，Beta(2,1)上半33阶，Beta(1,3)下半33阶，Beta(2,2)下半/上半33阶。原HeptaRuntime Colab CPU请求仅执行一次，取得平台succeeded、原exit0和process group stopped；child212.701698621秒，wrapper保存结果前213.408162297秒，平台开始至完成约213.7416秒。原500/510/550/560/570秒分层界保持，未以重跑、筛例或延长原截止时间取得通过。
+
+实际结果包括10规则、204根、204正权重、408矩、3374正交检查、408Jacobi检查、204范数、194正beta比、78Rodrigues关系和276反射检查；6个构造输入拒绝及14个审计篡改拒绝均通过。根区间宽不超过2^-256、权重区间宽不超过2^-128；F64投影的逐项界不超过2^-48。保留有理数最大位长33143；构造/审计guard计数是程序中有理结果检查次数，不是CPU指令数。
+
+完整CLOSED_RAW归档2,074,673B，SHA256023df9adcea1861da9b65e507a5638352203be18bc57d342e90ff4195513fb31；40成员、39外层成员摘要及27原始层摘要均核对。七份平台原产物逐个按原manifest取回。公开回执只保留运行类别、时间与产物身份；账户、会话、原操作请求及机器路径留在私密Library材料中。
+
+root额外执行一次只读checker，2.314230359秒：直接从保存的十条规则F64字面值建立Fraction，使用独立单项式积分重算408个矩，并核408个投影区间。最大绝对矩误差5.487698972944471e-17，通过原2^-40门；全过程未重新构造根、运行原auditor或执行模型。原根隔离与正交成绩来自上段原审计，不能将保存结果阅读写成第二次独立根构造。
+
+有限阶Gaussian精确性针对相同截断先验和有界多项式次数。它不推出连续参数分布的总变差接近，也不覆盖无限流。小绝对矩误差本身不能控制极小证据下的相对后验误差，因此后续分别研究正路径相对投影界、F64滤波累计误差与实际同条件时间。当前Gaussian filter/HIA/owner/任务采用调用均为0。
+
+[原结果](pred_continuous_prior/gaussian_rule_r0/RESULT_R0.json)、[公开平台回执](pred_continuous_prior/gaussian_rule_r0/PUBLIC_RUNTIME_RECEIPT_R0.json)、[原wrapper结果](pred_continuous_prior/gaussian_rule_r0/WRAPPER_RESULT_R0.json)、[root复核](pred_continuous_prior/gaussian_rule_r0/ROOT_SAVED_REVIEW_R0.json)、[只读源码](../../tools/hcsn/truncated_beta_gaussian_20261231/verify_gaussian_saved.py)、[完整交付](pred_continuous_prior/gaussian_rule_r0/DELIVERY_R0.json)。
