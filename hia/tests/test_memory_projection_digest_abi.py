@@ -49,9 +49,13 @@ CURRENT_INPUTS = [
   "hia/consumer_manifest.py",
   "hia/control_candidate_digest.hepta",
   "hia/joint_module_roles.json",
+  "hia/memory_projection_canonicalize.hepta",
   "hia/memory_projection_digest.hepta",
+  "hia/memory_projection_digest_composition.json",
+  "hia/memory_projection_digest_composition.py",
   "hia/tests/memory_projection_digest_raw.py",
   "hia/tests/test_memory_projection_digest_abi.py",
+  "hia/tests/test_memory_projection_digest_composition.py",
   "hia/tests/test_memory_projection_digest_source.py",
   "hia/tests/test_network_host_abi.py",
   "hia/toolchain.json",
@@ -176,6 +180,19 @@ def main():
             "tests": 5, "native_calls": 0, "original_rust_executed": False,
             "stdout": identity(directory / "source-admission.stdout.log"),
             "stderr": identity(directory / "source-admission.stderr.log"),
+        }
+        composition_check = run_logged(
+            [sys.executable, "-I", "-B", str(HERE / "test_memory_projection_digest_composition.py")],
+            directory, "composition-admission", 60)
+        assert composition_check.returncode == 0, composition_check.stderr[-4096:]
+        composition_counts = re.findall(rb"Ran ([0-9]+) tests? in ", composition_check.stderr)
+        assert composition_counts == [b"8"] and b"OK" in composition_check.stderr
+        report["composition_admission"] = {
+            "tests": 8, "native_calls": 0, "original_rust_executed": False,
+            "original_189_qualification_transferred": False,
+            "canonical_190_independent_qualification_required": True,
+            "stdout": identity(directory / "composition-admission.stdout.log"),
+            "stderr": identity(directory / "composition-admission.stderr.log"),
         }
         raw_module = corpus_module()
         plan = raw_module.census()
