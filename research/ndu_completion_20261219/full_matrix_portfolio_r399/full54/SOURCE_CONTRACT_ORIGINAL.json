@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.r399-full-coordinate-grid-source-contract.v2",
+  "status": "SOURCE_ONLY_UNREVIEWED",
+  "prior_source_packet": "8117deb0dedb969cc8f78130ba21147049c8eca6",
+  "change": "Route beta*payoff_diameter through Work.op before setting the numerical monotonicity predicate; original V1 unrun retained.",
+  "candidate_calls": 0,
+  "AST_or_import_calls": 0,
+  "dependencies_unchanged": [
+    "R398 grid_confidence.py 8172 bytes/a15c11a67fe77fbb640611f625fe6c1ca72f04ccb7b62319abdaedda1a93c411",
+    "joint_moment_state.py 11423 bytes/1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db"
+  ],
+  "mathematical_composition": "Explicit new full family with p<=54. One-coordinate child uses alpha/p and p_child=1. Every point allocation rechecked against alpha/[e(e+1)Kp(j+1)(j+2)]. No old family coverage is reused.",
+  "entries": [
+    "full_grid_radius",
+    "apply_full_radius",
+    "full_error_bound"
+  ],
+  "zero_positive_family": "Radius creation and error-box application reject p=0; conditional full_error_bound may still return exact zero algebra for zero support.",
+  "normal_static_operation_bounds": {
+    "full_grid_radius": {
+      "own": "2J+7, at most47",
+      "child": "5J+10, at most110",
+      "including_child": 157
+    },
+    "apply_full_radius": {
+      "own": "d(d+1)/2+d+1+4p_raw, at most261",
+      "nested_radius_including_grid": 157,
+      "including_nested": 418
+    },
+    "full_error_bound": {
+      "own": "(3d*d+11d)/2+24, at most164"
+    }
+  },
+  "limits_unchanged": {
+    "fraction_bits": 256,
+    "per_Work_operations": 8192,
+    "count": 1000000,
+    "maximum_grid_index": 20,
+    "integer_exponent": 48,
+    "grid_integer_bits": 1024
+  },
+  "scope": [
+    "Full positive family registry and global budget are caller obligations",
+    "All effects and model/H/provider flags remain false",
+    "No physical receipt, joint-law, sampling/deployment bias or policy admission",
+    "Nested journals retain separate Work counters and must be recursively serialized by owner",
+    "Final monotonicity numerical condition is not full Bellman admission"
+  ]
+}
