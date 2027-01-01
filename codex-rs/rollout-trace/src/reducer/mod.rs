@@ -58,6 +58,7 @@ pub fn replay_bundle(bundle_dir: impl AsRef<Path>) -> Result<RolloutTrace> {
         next_conversation_item_ordinal: 1,
         next_terminal_operation_ordinal: 1,
         thread_conversation_snapshots: BTreeMap::new(),
+        conversation_json_sources: BTreeMap::new(),
         pending_compaction_replacement_item_ids: BTreeMap::new(),
         code_cell_ids_by_runtime: BTreeMap::new(),
         pending_code_cell_starts: BTreeMap::new(),
@@ -85,6 +86,15 @@ pub fn replay_bundle(bundle_dir: impl AsRef<Path>) -> Result<RolloutTrace> {
     Ok(reducer.rollout)
 }
 
+/// Location of a full JSON body in the original replay payload.
+/// Values stay in payload files; the reduced graph keeps its existing small schema.
+#[derive(Clone)]
+struct JsonItemSource {
+    payload: RawPayloadRef,
+    array_key: &'static str,
+    index: usize,
+}
+
 struct TraceReducer {
     rollout: RolloutTrace,
     bundle_dir: PathBuf,
@@ -97,6 +107,7 @@ struct TraceReducer {
     /// when the same normalized item appears at the same position; identical
     /// content at a new position must remain a distinct conversation item.
     thread_conversation_snapshots: BTreeMap<String, Vec<String>>,
+    conversation_json_sources: BTreeMap<String, JsonItemSource>,
     /// Replacement snapshot installed by compaction but not yet seen in a sampling request.
     ///
     /// The first full request after compaction should compare against the installed replacement

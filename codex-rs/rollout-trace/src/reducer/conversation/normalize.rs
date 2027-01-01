@@ -15,6 +15,7 @@ use crate::model::ConversationPart;
 use crate::model::ConversationRole;
 use crate::model::TokenUsage;
 use crate::payload::RawPayloadRef;
+use crate::reducer::JsonItemSource;
 
 /// Conversation fields parsed from one Responses item before trace identity.
 ///
@@ -28,15 +29,24 @@ pub(super) struct NormalizedConversationItem {
     pub(super) kind: ConversationItemKind,
     pub(super) agent_message: Option<AgentMessageMetadata>,
     pub(super) body: ConversationBody,
+    pub(super) json_identity: Option<NormalizedJsonIdentity>,
     pub(super) call_id: Option<String>,
+}
+
+/// Full values are temporary; only their source location survives in the reducer.
+#[derive(Clone)]
+pub(super) struct NormalizedJsonIdentity {
+    pub(super) source: JsonItemSource,
+    pub(super) values: Vec<Value>,
 }
 
 pub(super) fn normalize_model_items(
     items: &[Value],
     raw_payload: &RawPayloadRef,
+    array_key: &'static str,
 ) -> Result<Vec<NormalizedConversationItem>> {
     let mut normalized_items = Vec::new();
-    for item in items {
+    for (index, item) in items.iter().enumerate() {
         if item.get("type").and_then(Value::as_str) == Some("additional_tools") {
             continue;
         }
@@ -45,7 +55,20 @@ pub(super) fn normalize_model_items(
         if let Some(object) = model_visible_item.as_object_mut() {
             object.remove("internal_chat_message_metadata_passthrough");
         }
-        normalized_items.push(normalize_model_item(&model_visible_item, raw_payload)?);
+        let mut json_values = Vec::new();
+        let mut normalized =
+            normalize_model_item(&model_visible_item, raw_payload, &mut json_values)?;
+        if !json_values.is_empty() {
+            normalized.json_identity = Some(NormalizedJsonIdentity {
+                source: JsonItemSource {
+                    payload: raw_payload.clone(),
+                    array_key,
+                    index,
+                },
+                values: json_values,
+            });
+        }
+        normalized_items.push(normalized);
     }
     Ok(normalized_items)
 }
@@ -63,6 +86,7 @@ pub(super) fn token_usage_from_value(value: &Value) -> Option<TokenUsage> {
 fn normalize_model_item(
     item: &Value,
     raw_payload: &RawPayloadRef,
+    json_values: &mut Vec<Value>,
 ) -> Result<NormalizedConversationItem> {
     let Some(item_type) = item.get("type").and_then(Value::as_str) else {
         bail!(
@@ -79,7 +103,8 @@ fn normalize_model_item(
             channel: Some(ConversationChannel::Commentary),
             kind: ConversationItemKind::FunctionCall,
             agent_message: None,
-            body: raw_text_or_json_body(item.get("arguments"), raw_payload),
+            json_identity: None,
+            body: raw_text_or_json_body(item.get("arguments"), raw_payload, json_values),
             call_id: item
                 .get("call_id")
                 .and_then(Value::as_str)
@@ -90,7 +115,8 @@ fn normalize_model_item(
             channel: Some(ConversationChannel::Commentary),
             kind: ConversationItemKind::FunctionCallOutput,
             agent_message: None,
-            body: tool_output_body(item.get("output"), raw_payload),
+            json_identity: None,
+            body: tool_output_body(item.get("output"), raw_payload, json_values),
             call_id: item
                 .get("call_id")
                 .and_then(Value::as_str)
@@ -101,7 +127,8 @@ fn normalize_model_item(
             channel: Some(ConversationChannel::Commentary),
             kind: ConversationItemKind::CustomToolCall,
             agent_message: None,
-            body: custom_tool_call_body(item, raw_payload),
+            json_identity: None,
+            body: custom_tool_call_body(item, raw_payload, json_values),
             call_id: item
                 .get("call_id")
                 .and_then(Value::as_str)
@@ -112,7 +139,8 @@ fn normalize_model_item(
             channel: Some(ConversationChannel::Commentary),
             kind: ConversationItemKind::CustomToolCallOutput,
             agent_message: None,
-            body: tool_output_body(item.get("output"), raw_payload),
+            json_identity: None,
+            body: tool_output_body(item.get("output"), raw_payload, json_values),
             call_id: item
                 .get("call_id")
                 .and_then(Value::as_str)
@@ -124,7 +152,8 @@ fn normalize_model_item(
                 channel: Some(ConversationChannel::Commentary),
                 kind: ConversationItemKind::FunctionCall,
                 agent_message: None,
-                body: json_body(item, raw_payload),
+                json_identity: None,
+                body: json_body(item, raw_payload, json_values),
                 call_id: item
                     .get("call_id")
                     .and_then(Value::as_str)
@@ -136,7 +165,8 @@ fn normalize_model_item(
             channel: Some(ConversationChannel::Commentary),
             kind: ConversationItemKind::FunctionCallOutput,
             agent_message: None,
-            body: json_body(item, raw_payload),
+            json_identity: None,
+            body: json_body(item, raw_payload, json_values),
             call_id: item
                 .get("call_id")
                 .and_then(Value::as_str)
@@ -148,6 +178,7 @@ fn normalize_model_item(
                 channel: Some(ConversationChannel::Summary),
                 kind: ConversationItemKind::Message,
                 agent_message: None,
+                json_identity: None,
                 body: compaction_body(item, raw_payload)?,
                 call_id: None,
             })
@@ -183,6 +214,7 @@ fn normalize_message_item(
             .and_then(channel_from_phase),
         kind: ConversationItemKind::Message,
         agent_message: None,
+        json_identity: None,
         body: ConversationBody {
             parts: content_parts(item.get("content"), raw_payload),
         },
@@ -229,6 +261,7 @@ fn normalize_agent_message_item(
         channel: Some(ConversationChannel::Analysis),
         kind: ConversationItemKind::Message,
         agent_message: Some(AgentMessageMetadata { author, recipient }),
+        json_identity: None,
         body: ConversationBody { parts },
         call_id: None,
     })
@@ -285,6 +318,7 @@ fn normalize_reasoning_item(
         channel: Some(ConversationChannel::Analysis),
         kind: ConversationItemKind::Reasoning,
         agent_message: None,
+        json_identity: None,
         body: ConversationBody { parts },
         call_id: None,
     })
@@ -410,9 +444,13 @@ fn content_parts(content: Option<&Value>, raw_payload: &RawPayloadRef) -> Vec<Co
     parts
 }
 
-fn custom_tool_call_body(item: &Value, raw_payload: &RawPayloadRef) -> ConversationBody {
+fn custom_tool_call_body(
+    item: &Value,
+    raw_payload: &RawPayloadRef,
+    json_values: &mut Vec<Value>,
+) -> ConversationBody {
     let Some(input) = item.get("input").and_then(Value::as_str) else {
-        return json_body(item, raw_payload);
+        return json_body(item, raw_payload, json_values);
     };
     if item.get("name").and_then(Value::as_str) == Some("exec") {
         ConversationBody {
@@ -430,25 +468,33 @@ fn custom_tool_call_body(item: &Value, raw_payload: &RawPayloadRef) -> Conversat
     }
 }
 
-fn raw_text_or_json_body(value: Option<&Value>, raw_payload: &RawPayloadRef) -> ConversationBody {
+fn raw_text_or_json_body(
+    value: Option<&Value>,
+    raw_payload: &RawPayloadRef,
+    json_values: &mut Vec<Value>,
+) -> ConversationBody {
     match value {
         Some(Value::String(text)) => {
             if let Ok(json) = serde_json::from_str::<Value>(text) {
-                json_body(&json, raw_payload)
+                json_body(&json, raw_payload, json_values)
             } else {
                 ConversationBody {
                     parts: vec![ConversationPart::Text { text: text.clone() }],
                 }
             }
         }
-        Some(value) => json_body(value, raw_payload),
+        Some(value) => json_body(value, raw_payload, json_values),
         None => ConversationBody {
             parts: vec![payload_ref_part("payload", raw_payload)],
         },
     }
 }
 
-fn tool_output_body(output: Option<&Value>, raw_payload: &RawPayloadRef) -> ConversationBody {
+fn tool_output_body(
+    output: Option<&Value>,
+    raw_payload: &RawPayloadRef,
+    json_values: &mut Vec<Value>,
+) -> ConversationBody {
     match output {
         Some(Value::String(text)) => ConversationBody {
             parts: vec![ConversationPart::Text { text: text.clone() }],
@@ -456,7 +502,7 @@ fn tool_output_body(output: Option<&Value>, raw_payload: &RawPayloadRef) -> Conv
         Some(Value::Array(_)) => ConversationBody {
             parts: content_parts(output, raw_payload),
         },
-        Some(value) => json_body(value, raw_payload),
+        Some(value) => json_body(value, raw_payload, json_values),
         None => ConversationBody {
             parts: vec![payload_ref_part("tool_output", raw_payload)],
         },
@@ -481,7 +527,12 @@ fn compaction_body(item: &Value, raw_payload: &RawPayloadRef) -> Result<Conversa
     })
 }
 
-fn json_body(value: &Value, raw_payload: &RawPayloadRef) -> ConversationBody {
+fn json_body(
+    value: &Value,
+    raw_payload: &RawPayloadRef,
+    json_values: &mut Vec<Value>,
+) -> ConversationBody {
+    json_values.push(value.clone());
     ConversationBody {
         parts: vec![ConversationPart::Json {
             summary: summarize_json(value),

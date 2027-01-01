@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.trace-source-integration-status.v1",
+  "status": "SOURCE_REVIEWED_RUST_UNRUN",
+  "parent": "0391c32b194eaec5f7e99a6a84b15ba1b512b890",
+  "source_packet": {
+    "blob": "100b91132f5163f5c770f523fd5dab9feacf6789",
+    "bytes": 970837,
+    "sha256": "1d8531edf1ee381baab7168ac4edcd451e6febdc6d2e11f0ade70cad00952fb9"
+  },
+  "change": "Compare full semantic JSON values during conversation identity reconciliation; retain private raw-payload array location for the previous item.",
+  "arrays": [
+    "input",
+    "output_items",
+    "input_history",
+    "replacement_history"
+  ],
+  "public_schema_changed": false,
+  "old_payload_read_parse_failure": "Reject the identity match; never fall back to a truncated display summary.",
+  "repeated_parse_cost": "Present; performance has not been measured.",
+  "static_checks_in_packet": 41,
+  "static_checks_are_rust_tests": false,
+  "root_source_review": "Complete patch, new regressions, normalizer, reducer state, and changed creation/matching paths reviewed.",
+  "rust_compile_executed": false,
+  "rust_tests_executed": false,
+  "normal_required_order": [
+    "just test",
+    "just fix",
+    "just fmt"
+  ],
+  "remaining_gate": "Run the repository's normal Rust gate on the exact integrated revision.",
+  "further_open_item": "Callee name/namespace identity is a separate follow-up; this commit does not close it."
+}

@@ -53,7 +53,7 @@ impl TraceReducer {
             );
         };
 
-        let items = normalize::normalize_model_items(request_items, request_payload)?;
+        let items = normalize::normalize_model_items(request_items, request_payload, "input")?;
 
         let previous_response_id = payload.get("previous_response_id").and_then(Value::as_str);
         // After compaction, the next full request is compared against the installed replacement
@@ -152,7 +152,7 @@ impl TraceReducer {
             bail!("inference response referenced unknown call {inference_call_id}");
         };
 
-        let items = normalize::normalize_model_items(output_items, response_payload)?;
+        let items = normalize::normalize_model_items(output_items, response_payload, "output_items")?;
         // Response output is appended immediately: it was produced by the model,
         // so it is conversation even before a later request carries it forward.
         let append_at = self
@@ -211,13 +211,13 @@ impl TraceReducer {
             let tool_link_item = item.clone();
             self.ensure_call_id_consistency(context.thread_id, &item)?;
             let item_id = if let Some(previous_item_id) = previous_snapshot.get(index) {
-                if self.item_matches(previous_item_id, &item)
+                if self.item_matches(previous_item_id, &item)?
                     && (matches!(context.mode, ReconcileMode::AppendOnly)
                         || !item_ids.contains(previous_item_id))
                 {
                     previous_item_id.clone()
                 } else if matches!(context.mode, ReconcileMode::FullSnapshot) {
-                    self.find_matching_snapshot_item(&previous_snapshot, &item_ids, &item)
+                    self.find_matching_snapshot_item(&previous_snapshot, &item_ids, &item)?
                         .unwrap_or_else(|| {
                             self.create_conversation_item(
                                 context.thread_id,
@@ -237,7 +237,7 @@ impl TraceReducer {
                     );
                 }
             } else if matches!(context.mode, ReconcileMode::FullSnapshot) {
-                self.find_matching_snapshot_item(&previous_snapshot, &item_ids, &item)
+                self.find_matching_snapshot_item(&previous_snapshot, &item_ids, &item)?
                     .unwrap_or_else(|| {
                         self.create_conversation_item(
                             context.thread_id,
@@ -296,9 +296,13 @@ impl TraceReducer {
         let replacement_history =
             required_array(&payload, "replacement_history", checkpoint_payload)?;
 
-        let input_items = normalize::normalize_model_items(input_history, checkpoint_payload)?;
-        let replacement_items =
-            normalize::normalize_model_items(replacement_history, checkpoint_payload)?;
+        let input_items =
+            normalize::normalize_model_items(input_history, checkpoint_payload, "input_history")?;
+        let replacement_items = normalize::normalize_model_items(
+            replacement_history,
+            checkpoint_payload,
+            "replacement_history",
+        )?;
         let input_candidates = self
             .thread_conversation_snapshots
             .get(thread_id)
@@ -329,6 +333,7 @@ impl TraceReducer {
                 // The summary is a separate model/provider-visible item. Keep the marker body
                 // empty so transcript renderers cannot mistake the boundary for prompt content.
                 body: ConversationBody { parts: Vec::new() },
+                json_identity: None,
                 call_id: None,
             },
             vec![ProducerRef::Compaction {
@@ -371,7 +376,7 @@ impl TraceReducer {
             let tool_link_item = item.clone();
             self.ensure_call_id_consistency(context.thread_id, &item)?;
             let item_id = self
-                .find_matching_snapshot_item(&context.candidates, &item_ids, &item)
+                .find_matching_snapshot_item(&context.candidates, &item_ids, &item)?
                 .unwrap_or_else(|| {
                     self.create_conversation_item(
                         context.thread_id,
@@ -413,6 +418,10 @@ impl TraceReducer {
         produced_by: Vec<ProducerRef>,
     ) -> String {
         let item_id = self.next_conversation_item_id();
+        if let Some(identity) = item.json_identity {
+            self.conversation_json_sources
+                .insert(item_id.clone(), identity.source);
+        }
         self.rollout.conversation_items.insert(
             item_id.clone(),
             ConversationItem {
@@ -472,13 +481,13 @@ impl TraceReducer {
         previous_snapshot: &[String],
         used_item_ids: &[String],
         normalized: &NormalizedConversationItem,
-    ) -> Option<String> {
-        previous_snapshot
-            .iter()
-            .find(|item_id| {
-                !used_item_ids.contains(item_id) && self.item_matches(item_id, normalized)
-            })
-            .cloned()
+    ) -> Result<Option<String>> {
+        for item_id in previous_snapshot {
+            if !used_item_ids.contains(item_id) && self.item_matches(item_id, normalized)? {
+                return Ok(Some(item_id.clone()));
+            }
+        }
+        Ok(None)
     }
 
     fn ensure_call_id_consistency(
@@ -493,7 +502,7 @@ impl TraceReducer {
             if item.thread_id == thread_id
                 && item.call_id.as_deref() == Some(call_id)
                 && item.kind == normalized.kind
-                && !conversation_item_matches(item, normalized)
+                && !self.item_matches(&item.item_id, normalized)?
             {
                 bail!("model-visible call id {call_id} was reused with different content");
             }
@@ -501,11 +510,52 @@ impl TraceReducer {
         Ok(())
     }
 
-    fn item_matches(&self, item_id: &str, normalized: &NormalizedConversationItem) -> bool {
+    fn item_matches(&self, item_id: &str, normalized: &NormalizedConversationItem) -> Result<bool> {
         let Some(item) = self.rollout.conversation_items.get(item_id) else {
-            return false;
+            return Ok(false);
         };
-        conversation_item_matches(item, normalized)
+        if !conversation_item_shape_matches(item, normalized) {
+            return Ok(false);
+        }
+        if !normalized
+            .body
+            .parts
+            .iter()
+            .any(|part| matches!(part, ConversationPart::Json { .. }))
+        {
+            return Ok(!self.conversation_json_sources.contains_key(item_id));
+        }
+        let incoming = normalized
+            .json_identity
+            .as_ref()
+            .context("normalized JSON body omitted its full identity")?;
+        let source = self
+            .conversation_json_sources
+            .get(item_id)
+            .context("existing JSON body omitted its original payload location")?;
+        let payload = self.read_payload_json(&source.payload)?;
+        let original = payload
+            .get(source.array_key)
+            .and_then(Value::as_array)
+            .and_then(|items| items.get(source.index))
+            .with_context(|| {
+                format!(
+                    "JSON body source {} no longer contains {}[{}]",
+                    source.payload.raw_payload_id, source.array_key, source.index
+                )
+            })?;
+        // Reuse the complete normalizer, including ignored outer metadata and
+        // parsed argument strings. Only its JSON values are needed here.
+        let previous = normalize::normalize_model_items(
+            std::slice::from_ref(original),
+            &source.payload,
+            source.array_key,
+        )?;
+        let previous = previous
+            .first()
+            .and_then(|item| item.json_identity.as_ref())
+            .context("original payload item no longer has a JSON body")?;
+        Ok(previous.values == incoming.values)
     }
 
     fn next_conversation_item_id(&mut self) -> String {
@@ -569,7 +619,7 @@ fn required_array<'a>(
     })
 }
 
-fn conversation_item_matches(
+fn conversation_item_shape_matches(
     item: &ConversationItem,
     normalized: &NormalizedConversationItem,
 ) -> bool {
@@ -578,7 +628,7 @@ fn conversation_item_matches(
     {
         reasoning_body_matches(&item.body, &normalized.body)
     } else {
-        conversation_body_matches(&item.body, &normalized.body)
+        conversation_body_shape_matches(&item.body, &normalized.body)
     };
 
     item.role == normalized.role
@@ -589,29 +639,22 @@ fn conversation_item_matches(
         && item.call_id == normalized.call_id
 }
 
-fn conversation_body_matches(left: &ConversationBody, right: &ConversationBody) -> bool {
+fn conversation_body_shape_matches(left: &ConversationBody, right: &ConversationBody) -> bool {
     left.parts.len() == right.parts.len()
         && left
             .parts
             .iter()
             .zip(&right.parts)
             .all(|(left, right)| match (left, right) {
-                (
-                    ConversationPart::Json {
-                        summary: left_summary,
-                        raw_payload_id: _,
-                    },
-                    ConversationPart::Json {
-                        summary: right_summary,
-                        raw_payload_id: _,
-                    },
-                ) => left_summary == right_summary,
+                // Display summaries and observation-local raw IDs are not identity.
+                // TraceReducer::item_matches compares complete normalized JSON values.
+                (ConversationPart::Json { .. }, ConversationPart::Json { .. }) => true,
                 _ => left == right,
             })
 }
 
 fn reasoning_body_matches(left: &ConversationBody, right: &ConversationBody) -> bool {
-    if conversation_body_matches(left, right) {
+    if conversation_body_shape_matches(left, right) {
         return true;
     }
 
@@ -634,7 +677,7 @@ fn merge_reasoning_body(
     existing: &mut ConversationBody,
     incoming: &ConversationBody,
 ) -> Result<()> {
-    if conversation_body_matches(existing, incoming) {
+    if conversation_body_shape_matches(existing, incoming) {
         return Ok(());
     }
     if !reasoning_body_matches(existing, incoming) {
@@ -713,3 +756,7 @@ mod tests;
 #[cfg(test)]
 #[path = "conversation_identity_tests.rs"]
 mod identity_tests;
+
+#[cfg(test)]
+#[path = "conversation_json_identity_tests.rs"]
+mod json_identity_tests;
