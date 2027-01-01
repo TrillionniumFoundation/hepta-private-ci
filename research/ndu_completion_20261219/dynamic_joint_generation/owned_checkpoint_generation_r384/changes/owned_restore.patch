@@ -1,0 +1,17 @@
+--- a/owned_epoch_restore.py
++++ b/owned_epoch_restore.py
+@@ -1,4 +1,4 @@
++"""Private owned-epoch restore; original complete 48-tensor checks retained.
+-"""Restore the exact original 48-tensor context checkpoint for input-bank use.
+ 
+ This successor removes the old composite restore's mean-target/Fence dependency.
+ It does not construct models, initialize missing heads, or invoke a model.
+@@ -27,7 +27,7 @@
+                 sha256=hashlib.sha256(words).hexdigest())
+ 
+ 
++def _restore_owned(raw, binding_raw, models, heads, original_config_raw, journal, _identity):
+-def restore_for_input_bank(raw, binding_raw, models, heads, original_config_raw, journal):
+     if type(journal) is not dict or journal:
+         raise ValueError("fresh caller-retained restore journal")
+     journal.update(status="STARTED", tensors_validated=0, copies_started=0,
