@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.h36_n32_table.ordinary8-binding-delta.v1",
+  "parent_preparation": "9a7e6d8a45b34624536511c04d2ab01155e997d5",
+  "parent_acceptance": "053d3a0bce5d4fdce8ca03aee997bb390f6a1394",
+  "actual_parent_launcher": "1e7f6c25192c83776184f36cfb8882e7e9de7165",
+  "actual_parent_builder": "e5738ab6a1b93c442e88823cef4424433b4bf5eb",
+  "new_launcher": "7b1527393e474fd6d16e0a08c8f88d2188764509",
+  "new_builder": "3eb62a0665ddf6da0e8a353c96907dba043efed9",
+  "supervisor": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+  "replacements": {
+    "launcher": [
+      {
+        "before": "if len(entries) > 143 or sum(row[\"bytes\"] for row in entries) > 4 << 20:",
+        "after": "if len(entries) > 181 or sum(row[\"bytes\"] for row in entries) > 4 << 20:"
+      }
+    ],
+    "builder": [
+      {
+        "before": "base=Path(\"/tmp/ndu-ordinary-h36-full-graph-preparation-ca8ebade3ce1-v1\")",
+        "after": "base=Path(\"/tmp/ndu-ordinary-h36-n32-table-preparation-ca8ebade3ce1-v1\")"
+      },
+      {
+        "before": "    if roots != [\"tests\",\"science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\",\"basis/h36_p256_fixed_family_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\",\"basis/h36_p256_fixed_family_source_v1/basis/science_repo\",\"basis/h36_p256_fixed_family_source_v1/basis/h36_is_quality_replay_source_v1/basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\"]: raise ValueError(\"IMPORT_ROOTS\")",
+        "after": "    if roots != [\"tests\",\"science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\",\"basis/h36_p256_full_graph_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\",\"basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\",\"basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/science_repo\",\"basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/h36_is_quality_replay_source_v1/basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\"]: raise ValueError(\"IMPORT_ROOTS\")"
+      },
+      {
+        "before": "(\"test_full_graph\",\"tests/test_full_graph.py\")",
+        "after": "(\"test_table_graph\",\"tests/test_table_graph.py\")"
+      },
+      {
+        "before": "\"archive_originals\":143,",
+        "after": "\"archive_originals\":181,"
+      }
+    ]
+  },
+  "patches": [
+    {
+      "kind": "launcher",
+      "hunks": 1,
+      "changed_lines": [
+        124
+      ],
+      "exact_reconstruction": true
+    },
+    {
+      "kind": "builder",
+      "hunks": 3,
+      "changed_lines": [
+        8,
+        44,
+        49,
+        64
+      ],
+      "exact_reconstruction": true
+    }
+  ],
+  "source_packet": "d8ed70a6093fe2e5bbcd1fc6ef8e04f916e675af",
+  "source_map": "c722c3a882576353a37f132c3ddef68962eda469",
+  "source_acceptance": "3138773fa096767e8784296e516947d934f30d99",
+  "all_original167_exact": true,
+  "source_files": 170,
+  "source_bytes": 1884040,
+  "test_module": "test_table_graph",
+  "test_class": "SharedTableTests",
+  "test_methods": [
+    "test_current_complete_lower_path",
+    "test_exact_endpoints_and_both_shift_remainders",
+    "test_graph_late_check_retains_full_provisional",
+    "test_original_h1_nodes_are_retained_and_charged",
+    "test_query_late_check_retains_rhs_and_local_value",
+    "test_real_tail_slots_and_zero_remaining",
+    "test_rejections_preserve_charges_and_no_clipped_rhs",
+    "test_shared_dag_policy_and_complete_query_originals"
+  ],
+  "import_roots": [
+    "tests",
+    "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs",
+    "basis/h36_p256_full_graph_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs",
+    "basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs",
+    "basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/science_repo",
+    "basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/h36_is_quality_replay_source_v1/basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs"
+  ],
+  "ordinary_binding": "23df7b9c2e78fd12829b55c99a00d28143357a93",
+  "source_generation": "849d9e9691fed064e058b58eb83137d70aecf73ec468c4c51a9a1b73f25e3cf6",
+  "input_cap_bytes": 2097152,
+  "input_gate_changed": false,
+  "source_per_file_limit_unchanged": 2097152,
+  "metadata_fsize_unchanged": 2097152,
+  "final_manifest_gate_unchanged": true,
+  "normal_count": [
+    179,
+    180
+  ],
+  "hard_count": [
+    181,
+    182
+  ],
+  "fresh_task_root": "/tmp/ndu-h36-n32-table-ordinary8-ca8ebade3ce1-v1",
+  "request_id": "ndu-h36-n32-table-ordinary8-ca8ebade3ce1-v1",
+  "fresh_preparation_root": "/tmp/ndu-ordinary-h36-n32-table-preparation-ca8ebade3ce1-v1",
+  "scope": "No changes to scientific/testing bodies, calls, Work, fixture, controller or solver. Metadata/readable source only.",
+  "execution_all_zero": true
+}
