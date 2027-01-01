@@ -1,0 +1,312 @@
+{
+  "schema": "hepta.arbitrary-prior-portable-cross-validation-result.v1",
+  "status": "passed",
+  "protocol": {
+    "schema": "hepta.arbitrary-prior-portable-cross-validation.v1",
+    "canonical_main": "93652f5b63fef6b57266189c2afce215d990b456",
+    "reference_protocol": "research/hcsn_arbitrary_prior_20261231/PROTOCOL_V3.json",
+    "reference_heads": "research/hcsn_arbitrary_prior_20261231/run_v3/heads",
+    "shared_domain": "Compare all exact semantic fields and loader outputs for the 16 saved reference cases admitted by the canonical 64-interior-state profile.",
+    "expected_profile_rejection": {
+      "name": "weak_signal",
+      "reference_interior_states": 109,
+      "canonical_limit": "max_interior_states"
+    },
+    "semantic_fields": [
+      "state_indices",
+      "initial_state",
+      "beliefs",
+      "positive_observation",
+      "actions",
+      "children",
+      "linear_head",
+      "values",
+      "expected_steps",
+      "success_probability"
+    ],
+    "independent_reference": "Evaluate the canonical policy with two exact absorbing chains conditioned separately on hidden state, using the frozen reference qualifier's generic dense rational elimination. Do not rerun the full reference panel.",
+    "policy_bound": "Each admitted case must obey evaluations <= N+1, disjoint nonempty additions, and final continue set equal to their union.",
+    "boundary_probe": "prior 99/1000, accuracy 9/10, cost 1/10: initial stops, positive successor continues, exact observation Q equals 42713/50000.",
+    "serialization_probe": "Record identical schema identifier but unequal wire contracts; each unmodified loader must reject the other format safely.",
+    "scope": "Targeted 17-input comparison of newly observed main implementation with immutable local reference evidence. No re-execution of the historical 140-case/6581-check or portability panels, no cloud/native/training task.",
+    "reference_manifest": "research/hcsn_arbitrary_prior_20261231/CLOUD_INPUT_MANIFEST_V3.json",
+    "reference_manifest_sha256": "771303c84fe95184d31c310352376eac4b871dc48b93de2b7f3452744e4b07c5",
+    "reference_archive": {
+      "bytes": 125330,
+      "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd"
+    },
+    "canonical_sources": {
+      "tools/hcsn/binary_stopping_field_20261231/field.py": "89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8",
+      "tools/hcsn/binary_stopping_field_20261231/arbitrary_solver.py": "09a0e2f778a750f8af8421f17fbb0f83b389aba116b67a2360eb2e72791c680e",
+      "tools/hcsn/binary_stopping_field_20261231/arbitrary_prior.py": "c52a76b0251e5e1d18cf420551f11c5ccfdcd29a66de18801ad31eff8dfecd2d"
+    }
+  },
+  "python": "3.12.16",
+  "reference_archive": {
+    "bytes": 125330,
+    "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd"
+  },
+  "reference_mode": "archive",
+  "sources_before": {
+    "canonical/tools/hcsn/binary_stopping_field_20261231/field.py": "89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8",
+    "canonical/tools/hcsn/binary_stopping_field_20261231/arbitrary_solver.py": "09a0e2f778a750f8af8421f17fbb0f83b389aba116b67a2360eb2e72791c680e",
+    "canonical/tools/hcsn/binary_stopping_field_20261231/arbitrary_prior.py": "c52a76b0251e5e1d18cf420551f11c5ccfdcd29a66de18801ad31eff8dfecd2d",
+    "reference/tools/hcsn/arbitrary_prior_stopping_20261231/qualify.py": "e793098cbfd08f1c53ae5a8920b4dc73a61cdb9cf77bd86fa812d75a30a7ef06",
+    "reference/tools/hcsn/arbitrary_prior_stopping_20261231/field.py": "a97e44fe6edf25c62be846816adb94b47a01c1195ac5a5ecad3faa1466bf8d06",
+    "reference/tools/hcsn/arbitrary_prior_stopping_20261231/__init__.py": "6066159ff3230edad8a0348390f843d5e1bc5760d71d1345f25787777572fb98",
+    "reference/tools/hcsn/binary_stopping_field_20261231/field.py": "89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8",
+    "reference/research/hcsn_arbitrary_prior_20261231/PROTOCOL_V3.json": "eb9bbdc0fc71dd8c2f112a871b43dde63c6894ae9cd39de02d23288de06e9a5f",
+    "reference/research/hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_THEORY_ZH.md": "36515af3e123b4c1647ca131701931886407696ab1ed35eb0a27cffb00f4cddd",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/cost_over_one.json": "3c65efa91fb12f6824d2a0a90ea9f5751bd8020fc22ca009f5e9a8581e0d419e",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/low_cost.json": "6957fad91c54ed5e984d739fbf3f34806485829fc3fc0bb7b284a5b07e674ffb",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/origin_action_tie.json": "ae3039ae199ba7dcdd52a9c558b3e9b2790a35afe1907d98e4b03614decd7efd",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/cost_half.json": "d261f21fe83cf1b911f01035a2d72b14aae56e2bc8839d672c0374f9c0b20e37",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/weak_signal.json": "717bdc8a9f613644482bcd46ee464039d03d064ca0f98f9a2cd866a86473fa54",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/asymmetric.json": "b33e428dbbb51cb7b2842a9f8564d344ebdbc40032aebe0e53090a968b41bfab",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/external_one_step_continuation.json": "ded477ca8fc053e824a535f31214d093c52bd9dfc7d63088239e2eeb820332d1",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/far_external.json": "0c1b271e34a8f293d553ecb54c6dce31b0a3745cf306ee31564c97a77e1a7719",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/off_lattice_mirror.json": "ffa9ba7261d1b322e2dbf55dc8e6e86120d4a19c6309c029143c16645548e967",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/boundary_action_tie.json": "951e36b643623c52440c0994a7e4ffff636e0de303dc8bb8f48dd4d673c50b87",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/half_classic.json": "e14933ad97800e4b19203317e870a1a6ecf05d8f6517c647d1baf51f1cef70b7",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/skewed.json": "ce163964e907766459ade58df80c175e2baec44e38a2a1d2d0d28bbffe315749",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/certain_one.json": "534be0b4ca7143bcad5f8519ade348b851952b8892d01d640f95f657684ac47d",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/moderate_signal.json": "9d8d262eb7d40b451e622bb16e0bdb94e92a01e2ae63665b5faf8b76a42f28cf",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/off_lattice.json": "7830f946f18085f4b900a23d0a1d9a3e2e5199ee443beb7f50cd91b8c31ec6f4",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/empty_envelope.json": "02f38647ddecd8f923996f8eff5fb4643538d066cdf2779d2fe0077bdbaa0fdc",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/certain_zero.json": "1e9aaa0b21ad2cee4281148d228c78414adf2896bb89b015b61d82ac1379255e",
+    "validator": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45",
+    "protocol": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec",
+    "reference_manifest": "771303c84fe95184d31c310352376eac4b871dc48b93de2b7f3452744e4b07c5"
+  },
+  "cases": [
+    {
+      "name": "half_classic",
+      "states": 9,
+      "interior": 7,
+      "policy_evaluations": 4,
+      "policy_evaluation_bound": 8,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "103e05435d5552061c59257679c08a56e780131b5357c0f5e2f750c2dd3532f0",
+      "reference_artifact_sha256": "e14933ad97800e4b19203317e870a1a6ecf05d8f6517c647d1baf51f1cef70b7"
+    },
+    {
+      "name": "off_lattice",
+      "states": 10,
+      "interior": 8,
+      "policy_evaluations": 4,
+      "policy_evaluation_bound": 9,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "8cbdb04d4cf800e5d1b33300ae524e0ef210153d33df3bb33b88ed2c789c2338",
+      "reference_artifact_sha256": "7830f946f18085f4b900a23d0a1d9a3e2e5199ee443beb7f50cd91b8c31ec6f4"
+    },
+    {
+      "name": "off_lattice_mirror",
+      "states": 10,
+      "interior": 8,
+      "policy_evaluations": 4,
+      "policy_evaluation_bound": 9,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "1047dee6db713abb811b964f80797da95570bf8af58479da460cf87c091304b6",
+      "reference_artifact_sha256": "ffa9ba7261d1b322e2dbf55dc8e6e86120d4a19c6309c029143c16645548e967"
+    },
+    {
+      "name": "skewed",
+      "states": 12,
+      "interior": 10,
+      "policy_evaluations": 3,
+      "policy_evaluation_bound": 11,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "c4c83b3bcf6e15c547f49663f6c767bf22916214f7fd6ccda1899a244f758e90",
+      "reference_artifact_sha256": "ce163964e907766459ade58df80c175e2baec44e38a2a1d2d0d28bbffe315749"
+    },
+    {
+      "name": "external_one_step_continuation",
+      "states": 4,
+      "interior": 2,
+      "policy_evaluations": 2,
+      "policy_evaluation_bound": 3,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "8dc2e572cad6cd2c61ba133a9c7562c5e4d468254e4b28660c8bc17229dc8fff",
+      "reference_artifact_sha256": "ded477ca8fc053e824a535f31214d093c52bd9dfc7d63088239e2eeb820332d1"
+    },
+    {
+      "name": "far_external",
+      "states": 11,
+      "interior": 8,
+      "policy_evaluations": 4,
+      "policy_evaluation_bound": 9,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "d9bc7cac16702a33c7ef7233e6532e4d430f0c938e06036f4260b1dd8ff07072",
+      "reference_artifact_sha256": "0c1b271e34a8f293d553ecb54c6dce31b0a3745cf306ee31564c97a77e1a7719"
+    },
+    {
+      "name": "asymmetric",
+      "states": 6,
+      "interior": 4,
+      "policy_evaluations": 3,
+      "policy_evaluation_bound": 5,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "3131424d33f9f205ef977d1b7b04ed682b9e10544e011aa31ce1a4e3563073da",
+      "reference_artifact_sha256": "b33e428dbbb51cb7b2842a9f8564d344ebdbc40032aebe0e53090a968b41bfab"
+    },
+    {
+      "name": "origin_action_tie",
+      "states": 3,
+      "interior": 1,
+      "policy_evaluations": 1,
+      "policy_evaluation_bound": 2,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "b5e97a48384d55a3b35a725ceefc2260d4f9852218653ad5524fc3b4286e9278",
+      "reference_artifact_sha256": "ae3039ae199ba7dcdd52a9c558b3e9b2790a35afe1907d98e4b03614decd7efd"
+    },
+    {
+      "name": "boundary_action_tie",
+      "states": 7,
+      "interior": 5,
+      "policy_evaluations": 2,
+      "policy_evaluation_bound": 6,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "00e3b2550e54bea5dfe5da239bc2efd98d6e78d17920aabd4f48fdbf2a363d24",
+      "reference_artifact_sha256": "951e36b643623c52440c0994a7e4ffff636e0de303dc8bb8f48dd4d673c50b87"
+    },
+    {
+      "name": "empty_envelope",
+      "states": 2,
+      "interior": 0,
+      "policy_evaluations": 0,
+      "policy_evaluation_bound": 1,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "492324a0819a45aa5c7ad87045bf3f6744107940a3ee9054d1d2c9c93ce2fe32",
+      "reference_artifact_sha256": "02f38647ddecd8f923996f8eff5fb4643538d066cdf2779d2fe0077bdbaa0fdc"
+    },
+    {
+      "name": "cost_half",
+      "states": 1,
+      "interior": 0,
+      "policy_evaluations": 0,
+      "policy_evaluation_bound": 1,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "0fe4a3d62cc835980c8badccd094ff16449d103a35d23404088c814e99cb434b",
+      "reference_artifact_sha256": "d261f21fe83cf1b911f01035a2d72b14aae56e2bc8839d672c0374f9c0b20e37"
+    },
+    {
+      "name": "cost_over_one",
+      "states": 1,
+      "interior": 0,
+      "policy_evaluations": 0,
+      "policy_evaluation_bound": 1,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "eb9fd4b0e561bdc955669d69aa5f4a03389a3a7791ce85a6bddb8eb7a35afc13",
+      "reference_artifact_sha256": "3c65efa91fb12f6824d2a0a90ea9f5751bd8020fc22ca009f5e9a8581e0d419e"
+    },
+    {
+      "name": "certain_zero",
+      "states": 1,
+      "interior": 0,
+      "policy_evaluations": 0,
+      "policy_evaluation_bound": 1,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "d3fa38fcf4185e9bb1e1542073f830b5395923bdec8d4bb7ed48434a6dccda1d",
+      "reference_artifact_sha256": "1e9aaa0b21ad2cee4281148d228c78414adf2896bb89b015b61d82ac1379255e"
+    },
+    {
+      "name": "certain_one",
+      "states": 1,
+      "interior": 0,
+      "policy_evaluations": 0,
+      "policy_evaluation_bound": 1,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "170f6701873f79344eef137444be3c40130a6cd1f8b48f24e7ad47f844fb2c5b",
+      "reference_artifact_sha256": "534be0b4ca7143bcad5f8519ade348b851952b8892d01d640f95f657684ac47d"
+    },
+    {
+      "name": "weak_signal",
+      "expected_rejection": "max_interior_states",
+      "reference_interior_states": 109
+    },
+    {
+      "name": "low_cost",
+      "states": 27,
+      "interior": 25,
+      "policy_evaluations": 13,
+      "policy_evaluation_bound": 26,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "9d5bf62ac49b0f5c19319366ae813dd37415215ea99a817b18bcce7e10168e10",
+      "reference_artifact_sha256": "6957fad91c54ed5e984d739fbf3f34806485829fc3fc0bb7b284a5b07e674ffb"
+    },
+    {
+      "name": "moderate_signal",
+      "states": 17,
+      "interior": 15,
+      "policy_evaluations": 2,
+      "policy_evaluation_bound": 16,
+      "exact_semantics_equal": true,
+      "exact_hidden_chain_error": "0",
+      "canonical_artifact_sha256": "656d8608ac37645aa1f98c5edc76def5cf7d8286d83f9fa44df1184ac19f9619",
+      "reference_artifact_sha256": "9d8d262eb7d40b451e622bb16e0bdb94e92a01e2ae63665b5faf8b76a42f28cf"
+    }
+  ],
+  "schema_rejections": [
+    {
+      "name": "canonical_loader_on_reference",
+      "message": "incomplete arbitrary-prior artifact"
+    },
+    {
+      "name": "reference_loader_on_canonical",
+      "message": "incomplete arbitrary-prior artifact"
+    }
+  ],
+  "canonical_profile_sources_verified": true,
+  "external_initial_true_observe_q": [
+    42713,
+    50000
+  ],
+  "sources_after": {
+    "canonical/tools/hcsn/binary_stopping_field_20261231/field.py": "89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8",
+    "canonical/tools/hcsn/binary_stopping_field_20261231/arbitrary_solver.py": "09a0e2f778a750f8af8421f17fbb0f83b389aba116b67a2360eb2e72791c680e",
+    "canonical/tools/hcsn/binary_stopping_field_20261231/arbitrary_prior.py": "c52a76b0251e5e1d18cf420551f11c5ccfdcd29a66de18801ad31eff8dfecd2d",
+    "reference/tools/hcsn/arbitrary_prior_stopping_20261231/qualify.py": "e793098cbfd08f1c53ae5a8920b4dc73a61cdb9cf77bd86fa812d75a30a7ef06",
+    "reference/tools/hcsn/arbitrary_prior_stopping_20261231/field.py": "a97e44fe6edf25c62be846816adb94b47a01c1195ac5a5ecad3faa1466bf8d06",
+    "reference/tools/hcsn/arbitrary_prior_stopping_20261231/__init__.py": "6066159ff3230edad8a0348390f843d5e1bc5760d71d1345f25787777572fb98",
+    "reference/tools/hcsn/binary_stopping_field_20261231/field.py": "89ebdc5e9af764c730b67ee919a4b272c5d7d1825011a24f984cc3fe6f156ad8",
+    "reference/research/hcsn_arbitrary_prior_20261231/PROTOCOL_V3.json": "eb9bbdc0fc71dd8c2f112a871b43dde63c6894ae9cd39de02d23288de06e9a5f",
+    "reference/research/hcsn_binary_stopping_field_20261231/ARBITRARY_PRIOR_THEORY_ZH.md": "36515af3e123b4c1647ca131701931886407696ab1ed35eb0a27cffb00f4cddd",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/cost_over_one.json": "3c65efa91fb12f6824d2a0a90ea9f5751bd8020fc22ca009f5e9a8581e0d419e",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/low_cost.json": "6957fad91c54ed5e984d739fbf3f34806485829fc3fc0bb7b284a5b07e674ffb",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/origin_action_tie.json": "ae3039ae199ba7dcdd52a9c558b3e9b2790a35afe1907d98e4b03614decd7efd",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/cost_half.json": "d261f21fe83cf1b911f01035a2d72b14aae56e2bc8839d672c0374f9c0b20e37",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/weak_signal.json": "717bdc8a9f613644482bcd46ee464039d03d064ca0f98f9a2cd866a86473fa54",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/asymmetric.json": "b33e428dbbb51cb7b2842a9f8564d344ebdbc40032aebe0e53090a968b41bfab",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/external_one_step_continuation.json": "ded477ca8fc053e824a535f31214d093c52bd9dfc7d63088239e2eeb820332d1",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/far_external.json": "0c1b271e34a8f293d553ecb54c6dce31b0a3745cf306ee31564c97a77e1a7719",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/off_lattice_mirror.json": "ffa9ba7261d1b322e2dbf55dc8e6e86120d4a19c6309c029143c16645548e967",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/boundary_action_tie.json": "951e36b643623c52440c0994a7e4ffff636e0de303dc8bb8f48dd4d673c50b87",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/half_classic.json": "e14933ad97800e4b19203317e870a1a6ecf05d8f6517c647d1baf51f1cef70b7",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/skewed.json": "ce163964e907766459ade58df80c175e2baec44e38a2a1d2d0d28bbffe315749",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/certain_one.json": "534be0b4ca7143bcad5f8519ade348b851952b8892d01d640f95f657684ac47d",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/moderate_signal.json": "9d8d262eb7d40b451e622bb16e0bdb94e92a01e2ae63665b5faf8b76a42f28cf",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/off_lattice.json": "7830f946f18085f4b900a23d0a1d9a3e2e5199ee443beb7f50cd91b8c31ec6f4",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/empty_envelope.json": "02f38647ddecd8f923996f8eff5fb4643538d066cdf2779d2fe0077bdbaa0fdc",
+    "reference/research/hcsn_arbitrary_prior_20261231/run_v3/heads/certain_zero.json": "1e9aaa0b21ad2cee4281148d228c78414adf2896bb89b015b61d82ac1379255e",
+    "validator": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45",
+    "protocol": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec",
+    "reference_manifest": "771303c84fe95184d31c310352376eac4b871dc48b93de2b7f3452744e4b07c5"
+  },
+  "wall_seconds": 0.7358705159999772,
+  "cpu_seconds": 1.55687598
+}
