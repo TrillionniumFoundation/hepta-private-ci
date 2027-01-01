@@ -579,3 +579,36 @@ R3 原唯一任务 outer 1，已确认终态且无 timeout/cancel。13 个阶段
 下一轮计划合并 C1、N1、N2a、N2b.1，共 57 份候选源；五个完整 lib、两项完整 capture 与 54 项必选新增用例另行执行，之前的 23、122+2 或单项通过均不移植为本轮成绩。需要在同一完整基底构建 Codex 与 hepta-infer-worker，显式绑定实际二进制，并核外部 include/build/fixture 路径。37 个动态 include 位点展开的 370 文件、9 个 build.rs 和资源 helper 的静审正在纳入新基底说明；vendor 自身未选测试 fixture 不被掩盖成全仓全目标依赖已闭合。当前新组合与 N2b.1 均无 Rust 编译或测试成绩。
 
 见[原 R3 终态](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)与[完整实际源码保管补充](canonical_rust_materialization/CLEAN39_R3_SOURCE_CUSTODY_ADDENDUM.json)：原包两份 source capsule 各含39份完整实际源码，内容与原 fmt 后身份逐项相等。后续新输入、新测试与 typed 连接各有独立版本；不会覆盖原 R3 协议和失败证据。
+
+
+## 64. 连续先验参考、新 Core v9 计数核及有限求积推导
+
+本节发布的是两个独立候选及数学推导。原 HIA bulk/full-frame R1 的执行记录不迁移给新程序。
+
+| 对象 | 本节实际完成 | 本节仍为 0 或未建立 |
+|---|---|---|
+| continuous_count.py、path_oracle.py、qualify_reference.py | 三份完整源、395 行；作者一次 AST 解析；root 全文与数学静审 | 候选 import、forward、隐路径枚举及新 seed |
+| 新 pred_count_step_v1 HIA | 572 行、9 函数；两份静审；root 一次 JS 生成器重建与冻结源码逐字一致 | 官方 HIA parse、compile、CoreVM、native、owner |
+| 833 项生成器断言 | 仅 JS 构造期 SSA/类型/边连接检查；root 重建也得到同计数 | 不是 833 个 HIA 测试或数值用例 |
+| 有限时域求积 | 次数、正分母比值、状态 payload 与朴素分支计数推导 | 节点构造、浮点误差门、实际速度、模型采用 |
+
+连续参考把固定 \((z,f,c)\) 分量内的截断 Beta 条件矩写成精确有理数，然后以 F64 保留完整联合质量；独立 oracle 展开多项式并显式枚举短隐路径。拟小数学门为 765 前缀、5,379 次枚举 forward、196,602 个路径权重、73,686 项联合/标量比较和 10 项拒绝检查。这些数字在本节是由源码得到的计划计数，不能登记为已通过。
+
+HIA 候选显式采用 Core v9 的 u64 little-endian buffer 指令。两个状态各 66,688 B、观察 32 B；每符号平面在 t64 合计 \(2^{63}\)，两个平面合计 \(2^{64}\) 不放入单个 u64。t64 输入拒绝追加；前置拒绝不改 next，成功 marker 必须与原成功 receipt 和宿主版本提交联合使用。计数守恒不认证真实历史。Beta 积分和实际宿主 PRED state 接线各有独立工作。
+
+求积推导中，40×40 Legendre 规则在整数 shape≤8、t≤64 的理想实数范围内覆盖所列证据/预测/矩。直接对先验测度构造 Gaussian，33×33 已足够；单质量 payload 17,424 B。40×40 和 33×33 的朴素分支分别为 406,400 和 276,606；count 的种子/累加计数为 349,442。不同操作类型、节点构造、运行时和保管成本未同量纲测量，不能宣称加速。节点 joint 和 count joint 坐标不同，未来独立检查须分别核节点上的路径和与积分后的后验量。
+
+见 [连续参考理论](pred_continuous_prior/THEORY_ZH.md)、[根静审](pred_continuous_prior/ROOT_STATIC_REVIEW_R0.json)、[计数核独审](pred_count_kernel/INDEPENDENT_STATIC_REVIEW_R0.json)、[生成器原文读回](pred_count_kernel/ROOT_MATERIALIZER_READBACK_R0.json)、[有限求积](pred_continuous_prior/FINITE_QUADRATURE_THEORY_ZH.md)和[先验 Gaussian](pred_continuous_prior/PRIOR_GAUSSIAN_BOUND_ZH.md)。
+
+
+## 65. 新10803基底与57源原始格式门
+
+[输入补齐实际记录](canonical_rust_materialization/RUST_EXTERNAL_INPUT_R1_PUBLIC_RESULT.json)确认唯一补充为固定57a来源的 docs/modules/MODULES.json，60,117 B；原10,802路径及Git元数据保持不变。新基底为10,574个codex-rs文件和229个声明根/外部输入，总10,803。所有manifest路径、模式、字节数、SHA及计算Git blob匹配，local HEAD 85d5189521ef5bf32e8a799513adcd29ff7444c0；它不是完整main checkout。12个材料化阶段均exit0；编译/测试0。原74成员R3失败包、原exit101与实际测试0保留。
+
+后续唯一57源FORMAT R1请求实际outer0，16阶段均0；fmt用时1.322191秒、fmt --check用时0.337815秒。结果写入前为11.670409秒，最后stdout为11.670701秒；不把前保管时钟称作完整总墙钟。stdout931 B完整、stderr0；原记录output_complete/durable为真，无超时截断，FAILURE精确ENOENT。root另经原runtime查询确认这一原终态，未增加格式调用。
+
+57源从814,596 B变为838,149 B：36文件产生159个hunk，21文件字节不变。完整格式源capsule为23f218b826cab468756a70749ae03fcfbc7553d5，完整diff为3387ad48ac0923a0845ee9cf57c4c98bc6640594。root独立读取全部源及差异，逐项核57条原结果身份，词法对照为25文件token全等、所有注释序列全等；其余变化逐项核为尾逗号、表达式块、发散return分号与独立use重排。作者还核全部430显式属性和962宏token保持相同，并按完整patch逐字重建36文件。这些辅助检查不是Rust解析器或形式语义证明。
+
+原10803基底及其Git元数据前后全等；候选目录无57路径以外变化、无模式变化、独立target仍空。该次资格为格式和源码身份，实际Rust编译/测试仍为0。五个完整lib、两个完整capture目标、54必现新增用例，以及同源构建的Codex与worker将使用独立执行请求；N2b.2不包含在该57源组合中。
+
+见[完整公开结果](canonical_rust_materialization/NATIVE_N2B57_FORMAT_R1_RESULT_AND_REVIEW.json)和[格式审查说明](canonical_rust_materialization/NATIVE_N2B57_FORMAT_R1_RESULT.md)。本节不覆盖旧UNKNOWN记录，也不把新基底的声明输入审查描述成任意运行时I/O或全部第三方测试的依赖证明。

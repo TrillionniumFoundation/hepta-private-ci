@@ -2,13 +2,15 @@
 
 ## 当前新增结果
 
+新增[连续先验联合参考](pred_continuous_prior/THEORY_ZH.md)与[Core v9 整数计数核](pred_count_kernel/COUNT_KERNEL_PROOF_ZH.md)，两者均保留首观察无 hazard、完整参数–状态相关和 64 步上限。三份 Python 源已 AST 检查，HIA 的九函数已独立静审且生成器逐字复现；此处发布时的新候选 import、forward、官方 HIA 解析、编译与 native 均为 0。[有限求积推导](pred_continuous_prior/FINITE_QUADRATURE_THEORY_ZH.md)及[33×33 先验 Gaussian 附加命题](pred_continuous_prior/PRIOR_GAUSSIAN_BOUND_ZH.md)给出另一种有限积分表示，尚无节点构造、机器精度或速度成绩。真实参数不在节点集内，本身不是有限积分错误的充分证据。
+
 [HIA bulk 数值资格](finite_native_bridge/bulk_numeric_v1/NUMERIC_RESULT_V1_ZH.md)与后续[完整输出帧 R1](finite_native_bridge/FULL_FRAME_R1_RESULT_ZH.md)各自保留原始终态。后者实际 outer 0：2 次编译发射、6 个 CoreVM case、6 次 admission native 调用，再进行 1 次原 owner 调用；正常路径 6,663,754 步。原 106,136 字节输出、15 个节点及头部通过 272 项独立只读检查，root Q 为 (1/2,1/2,413/512)，动作 observe；原调用完成、pending 为空、lease 释放。完整 162 成员私密归档已经原宿主持久化。该资格限于固定数值核、ABI 和原 owner 接口，生产模型采用为 0。
 
 [PRED 新诊断完整结果](pred_fresh_diagnostic_r1/RESULTS_ZH.md)已取回全部原始数组并核对 12 个成员 hash、1,257,728 个有限数值和 3,120 项聚合。两族全时点准确率仅增加 0.09765625 和 0.0732421875 个百分点；事后条件风险仍显示约 1.85 和 4.88 个百分点的分类超额。固定 bank 不含真参数，下一步检验观察驱动的参数表示与联合后验。[只读分析独审](pred_fresh_diagnostic_r1/SAVED_CONDITIONAL_RISK_INDEPENDENT_REVIEW_ZH.md)保留 64 独立 seed 对、特权 oracle 与事后分析的边界。
 
 [PRED 可辨识性与采样设计](pred_moment_identifiability/RESULT_ZH.md)完成一次 29,581 项精确检查，给出固定参数模型的反演条件、重叠协方差、颜色组界与共享参数反例；这不是实际 PRED 样本的模型资格或新采用决定。
 
-[Rust 39 源 R2 原终态](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)确认监督入口 PermissionError，未开始编译或测试；另行审查的[R3 原终态](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)完成同源 Codex 构建，库测试编译因缺少 docs/modules/MODULES.json 而 exit 101，outer 1，实际测试数为 0。原 10,802 路径恢复验证了声明输入的字节，未覆盖这项外部编译依赖。当前正在准备包含新增 typed retrieval 接线的 57 源组合及完整目标输入，尚未执行该新组合。旧 UNKNOWN 与 SOURCE_ONLY 段落保留历史时点；最新状态见[验证记录第58—63节](VALIDATION.md)。
+[Rust 39 源 R2](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)的监督失败和[R3](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)的缺输入编译失败保留。现已将原 docs/modules/MODULES.json 加入独立的[10,803 路径基底](canonical_rust_materialization/RUST_EXTERNAL_INPUT_R1_PUBLIC_RESULT.json)，原基底及 Git 元数据保持不变。随后[57 源 FORMAT R1](canonical_rust_materialization/NATIVE_N2B57_FORMAT_R1_RESULT.md)的 fmt 与 fmt --check 均真实 exit 0；36 文件格式变化、21 不变，全 57 源已取回并核对。该次调用实际 Rust 编译和测试仍为 0；五库、两个完整 capture 目标及 54 项必选新增用例另行执行。旧 UNKNOWN 与 SOURCE_ONLY 段落保留历史时点，最新状态见[验证记录第58—65节](VALIDATION.md)。
 
 并发主线已推进至 99041e08440d9952b81fee198cb62eea6642189c。其 NDU V10 发布记录包含完整 H36 图的原 8 项低层普通测试通过，原 7 项固定策略族测试另存；完整 2,478 节点 public entry、真实 owner 全图运行与新目标自然收益仍未由这两套测试建立。本轮读取原公开接受和说明，没有重跑这些套件。
 
@@ -224,7 +226,7 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 [三 helper 的 ABI 保持优化](finite_native_bridge/BULK_KERNEL_SOURCE_REVIEW_ZH.md)及完整源码已保留。新 [compile-only 原执行](finite_native_bridge/bulk_compile_only_v1/BUILD_ONLY_RESULT_ZH.md) outer0：Core admission、同安装encoding重发检查通过，ELF150008B/SHA `e3848ba6d5064a141ab3fbdfd90136dddf9dbc464695c168ae8cbf30bd2959f2`；2次发射，CoreVM/native/owner/采用均0。固定H3头的7,540,370步是有前提的静态上界，尚无新参考执行步数。原R2的10M失败保留，下一独立资格继续使用原3case与10M门。
 
 
-## 干净 Rust 源、PRED 实际诊断与下一资格
+## 历史记录：干净 Rust 源、PRED 诊断与下一资格（后续状态见第63—65节）
 
 [原内容基底恢复](canonical_rust_materialization/RESULTS_ZH.md)实际outer0：10,802路径全部核对，codex-rs子树与固定57a一致，独立local HEAD和原失败历史分别保留；构建/测试0。[39源组合协议R2](canonical_rust_materialization/CLEAN39_PROTOCOL_R2.json)保持4全lib、31必选新例和2个完整capture集成，使用同源Codex，最终字节必须等于受测源。唯一请求的观察通道报错，尚无可核终态或测试数；旧23或122+2不能代替它。
 
