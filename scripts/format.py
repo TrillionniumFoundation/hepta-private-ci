@@ -366,10 +366,14 @@ def rustfmt_discovery_blocks(
         and executable is not None
         and process.args[0] == str(executable)
         and configuration is not None
-        and tomllib is not None
-        and tomllib.loads(configuration.read_text()).get("imports_granularity")
-        == "Item"
     )
+    if known_warning:
+        parser = tomllib
+        if parser is None:
+            import tomli as parser
+
+        document = parser.loads(configuration.read_text(encoding="utf-8"))
+        known_warning = document.get("imports_granularity") == "Item"
     if process.returncode not in (0, 1) or (process.stderr and not known_warning):
         raise ValueError(
             f"Rust ownership discovery failed for {source}: "
@@ -486,6 +490,7 @@ def external_rust_contexts(paths: list[str]) -> dict[Path, ExternalRustContext]:
             ],
             cwd=workspace.parent,
             text=True,
+            encoding="utf-8",
         )
     )
     members = set(metadata["workspace_members"])
@@ -507,6 +512,7 @@ def external_rust_contexts(paths: list[str]) -> dict[Path, ExternalRustContext]:
             cwd=manifest.parent,
             capture_output=True,
             text=True,
+            encoding="utf-8",
         )
         tool_path = tool.stdout.removesuffix("\n")
         if tool.returncode or tool.stderr or "\n" in tool_path or "\r" in tool_path:
@@ -578,6 +584,7 @@ def external_rust_contexts(paths: list[str]) -> dict[Path, ExternalRustContext]:
                 cwd=context.manifest.parent,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
             )
             blocks, differences = rustfmt_discovery_blocks(
                 process, sources, configuration, executable=executable

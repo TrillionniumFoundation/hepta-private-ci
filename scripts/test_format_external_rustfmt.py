@@ -11,6 +11,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from unittest.mock import patch
 
@@ -51,7 +52,7 @@ class ExternalRustfmtTests(unittest.TestCase):
     def write(self, path, text):
         target = self.root / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text)
+        target.write_text(text, encoding="utf-8")
         return target
 
     def workspace(self, owners=(("owner", "2024"),), *, explicit=False):
@@ -99,7 +100,9 @@ class ExternalRustfmtTests(unittest.TestCase):
         )
         raw = source.read_bytes()
         root = self.root / "codex-rs/owner/src/lib.rs"
-        root.write_text(root.read_text() + "mod neighbor;\n")
+        root.write_text(
+            root.read_text(encoding="utf-8") + "mod neighbor;\n", encoding="utf-8"
+        )
         neighbor = self.write(
             "codex-rs/owner/src/neighbor.rs", "pub fn neighbor(){let a=1;}\n"
         )
@@ -111,7 +114,7 @@ class ExternalRustfmtTests(unittest.TestCase):
         )
         expected = source.read_bytes()
         source.write_bytes(raw)
-        neighbor.write_text("pub fn neighbor(){let a=1;}\n")
+        neighbor.write_text("pub fn neighbor(){let a=1;}\n", encoding="utf-8")
         neighbor_before = neighbor.read_bytes()
         with contextlib.redirect_stderr(io.StringIO()) as discovery:
             (group,) = FMT.scoped_formatter_groups(["shared/helper.rs"], check=False)
@@ -185,7 +188,10 @@ class ExternalRustfmtTests(unittest.TestCase):
             relative = f"roots/{'源' * 48}/{index}.rs"
             roots.add(self.write(f"codex-rs/owner/{relative}", "fn main() {}\n"))
             declarations.append(f"\n[[bin]]\nname='tool{index}'\npath='{relative}'\n")
-        manifest.write_text(manifest.read_text() + "".join(declarations))
+        manifest.write_text(
+            manifest.read_text(encoding="utf-8") + "".join(declarations),
+            encoding="utf-8",
+        )
         native_run = subprocess.run
         calls = []
 
@@ -208,6 +214,60 @@ class ExternalRustfmtTests(unittest.TestCase):
             actual.extend(Path(path) for path in batch)
         self.assertEqual(len(actual), len(roots))
         self.assertEqual(set(actual), roots)
+
+    def test_native_unicode_paths_do_not_use_the_default_text_encoding(self):
+        self.workspace()
+        source = self.write("shared/源.rs", "fn main() {}\n")
+        configuration = self.write("rustfmt.toml", '# 源\nimports_granularity="Item"\n')
+        manifest = self.root / "codex-rs/owner/Cargo.toml"
+        manifest.write_text(
+            manifest.read_text(encoding="utf-8")
+            + '\n[[bin]]\nname="unicode_tool"\npath="../../shared/源.rs"\n',
+            encoding="utf-8",
+        )
+        script = textwrap.dedent("""
+            import importlib.util
+            import json
+            import locale
+            from pathlib import Path
+            import sys
+            from unittest.mock import patch
+
+            assert sys.flags.utf8_mode == 0
+            spec = importlib.util.spec_from_file_location("locale_target", sys.argv[1])
+            fmt = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = fmt
+            spec.loader.exec_module(fmt)
+            fmt.REPO_ROOT = Path(sys.argv[2])
+            default_encoding = "getencoding" if hasattr(locale, "getencoding") else "getpreferredencoding"
+            with patch.object(locale, default_encoding, return_value="cp1252"):
+                owners = fmt.external_rust_contexts(["shared/源.rs"])
+            source = fmt.REPO_ROOT / "shared/源.rs"
+            context = owners[source]
+            print(json.dumps({"sources": [str(path) for path in owners], "edition": context.edition, "configuration": str(context.configuration)}))
+        """)
+        observed = subprocess.run(
+            [
+                sys.executable,
+                "-X",
+                "utf8=0",
+                "-c",
+                script,
+                FMT.__file__,
+                str(self.root),
+            ],
+            capture_output=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(observed.returncode, 0, observed.stderr)
+        self.assertEqual(
+            json.loads(observed.stdout),
+            {
+                "sources": [str(source)],
+                "edition": "2024",
+                "configuration": str(configuration),
+            },
+        )
 
     def test_external_module_uses_root_config_instead_of_its_own_directory_config(self):
         self.workspace()
@@ -306,7 +366,7 @@ class ExternalRustfmtTests(unittest.TestCase):
                 configuration,
                 executable=executable.with_name("another-rustfmt"),
             )
-        configuration.write_text("max_width=88\n")
+        configuration.write_text("max_width=88\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "ownership discovery failed"):
             FMT.rustfmt_discovered_files(
                 process, source, configuration, executable=executable
@@ -359,10 +419,12 @@ class ExternalRustfmtTests(unittest.TestCase):
     def test_next_batch_observes_uncommitted_module_edges_and_untracked_files(self):
         self.workspace()
         crate = self.root / "codex-rs/owner/src/lib.rs"
-        crate.write_text("pub fn original() {}\n")
+        crate.write_text("pub fn original() {}\n", encoding="utf-8")
         self.assertEqual(self.contexts(), {})
         self.write("shared/new.rs", "pub fn new_entry() {}\n")
-        crate.write_text('#[path="../../../shared/new.rs"]\nmod new;\n')
+        crate.write_text(
+            '#[path="../../../shared/new.rs"]\nmod new;\n', encoding="utf-8"
+        )
         context = self.contexts("shared/new.rs")[self.root / "shared/new.rs"]
         self.assertEqual(context.edition, "2024")
 
@@ -406,10 +468,10 @@ class ExternalRustfmtTests(unittest.TestCase):
             ("pub fn broken( {\n", 'imports_granularity="Item"\n'),
         ):
             with self.subTest(body=body, config=config):
-                source.write_text(body)
+                source.write_text(body, encoding="utf-8")
                 configuration = self.root / "codex-rs/rustfmt.toml"
                 if config is not None:
-                    configuration.write_text(config)
+                    configuration.write_text(config, encoding="utf-8")
                 before = source.read_bytes()
                 with self.assertRaisesRegex(ValueError, "ownership discovery failed"):
                     self.contexts()
@@ -427,14 +489,18 @@ class ExternalRustfmtTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             outside = Path(directory).resolve()
             other = outside / "other.rs"
-            other.write_text("pub fn unrelated() {}\n")
+            other.write_text("pub fn unrelated() {}\n", encoding="utf-8")
             crate = self.root / "codex-rs/owner/src/lib.rs"
-            crate.write_text(f"#[path={json.dumps(str(other))}]\nmod escaped;\n")
+            crate.write_text(
+                f"#[path={json.dumps(str(other))}]\nmod escaped;\n", encoding="utf-8"
+            )
             with self.assertRaisesRegex(ValueError, "escapes repository"):
                 self.contexts()
-            crate.write_text('#[path="../../../shared/helper.rs"]\nmod helper;\n')
+            crate.write_text(
+                '#[path="../../../shared/helper.rs"]\nmod helper;\n', encoding="utf-8"
+            )
             configuration = outside / "rustfmt.toml"
-            configuration.write_text("max_width=88\n")
+            configuration.write_text("max_width=88\n", encoding="utf-8")
             (self.root / "codex-rs/rustfmt.toml").symlink_to(configuration)
             with self.assertRaisesRegex(ValueError, "configuration escapes"):
                 self.contexts()
@@ -443,10 +509,12 @@ class ExternalRustfmtTests(unittest.TestCase):
         self.workspace()
         with tempfile.TemporaryDirectory() as directory:
             outside = Path(directory).resolve() / "outside.rs"
-            outside.write_text("pub fn unrelated() {}\n")
+            outside.write_text("pub fn unrelated() {}\n", encoding="utf-8")
             manifest = self.root / "codex-rs/owner/Cargo.toml"
             manifest.write_text(
-                manifest.read_text() + f"[lib]\npath={json.dumps(str(outside))}\n"
+                manifest.read_text(encoding="utf-8")
+                + f"[lib]\npath={json.dumps(str(outside))}\n",
+                encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "target escapes repository"):
                 self.contexts()
