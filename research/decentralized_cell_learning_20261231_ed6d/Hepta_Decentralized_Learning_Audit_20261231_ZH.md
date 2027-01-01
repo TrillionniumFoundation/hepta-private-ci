@@ -305,7 +305,7 @@ n_j^*=C\sqrt{v_j/c_j}/L_m,\qquad
 \]
 当全部n*≥2，向下取整给出成本不超C、方差至多2Lₘ²/C的可实施界。同质整数式要求cⱼ=1、vⱼ=V>0、⌊C⌋=km+r、k≥1、0≤r<m；均衡分配精确方差为V[(m−r)/k+r/(k+1)]，只有C本身为可整除整数时才等于Vm²/C。
 
-若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}，在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。新增Cell的连续收益条件是θ_new²>(2Lₘ√(vc)+vc)/C；同质整数扩容还要求m+1≤⌊C⌋。因此扩容必须支付重新分配预算的方差代价。
+在同质cⱼ=1、vⱼ=V>0、B>0、s>0的条件下，若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}优化的是上包络Bm^{-2s}+Vm²/C，并不必然是实际风险的最优Cell数。在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。新增Cell的连续收益条件是θ_new²>(2Lₘ√(vc)+vc)/C；同质整数扩容还要求m+1≤⌊C⌋。因此扩容必须支付重新分配预算的方差代价。
 
 严格反例：总预算12、两个方差/成本均为1的Cell，第二个没有新信号时，扩容使方差从1/12升到1/3。配额依赖同批数据的停止规则还可造成偏差；复制轨迹也不能降低原观测方差。定理要求固定配额或独立pilot后用新数据、固定表示与真实方差合同；方差上界只可优化代理上界。共享前向和R轮有向通信成本单独核算；稀疏通信κRdm不自动证明特征正交。
 
@@ -318,7 +318,7 @@ n_j^*=C\sqrt{v_j/c_j}/L_m,\qquad
 | 同质整数配额 | C=11,m=3；(4,4,3)及排列风险5/6，连续界9/11，差1/66 |
 | 无用与有用扩容 | 无用Cell使1/12→1/3；新系数为1时13/12→1/3 |
 | 同批自适应停止 | 均值11/32、MSE3/16，错误随机配额代入15/128不成立 |
-| 复制同一观测 | 风险仍1；两独立观测均值为1/2 |
+| 复制同一观测 | 风险仍1；两独立观测均值的风险为1/2 |
 | 代理方差上界 | 实际风险0，代理“下界”1/4不能解释成真实风险下界 |
 | 整数包络取等 | 总体尾1/4＋估计方差1/4＝风险1/2 |
 
@@ -327,7 +327,7 @@ n_j^*=C\sqrt{v_j/c_j}/L_m,\qquad
 外部chunk b655f3、exit0，唯一科学调用、自动重试0；入口墙时1.320576867秒，进程累计user/system CPU1.185356/0.083387秒，峰值RSS34048KiB。真实资源门和全部原件均保存，root对56件索引原件、10件源码及封存顺序复核相等，没有再执行实验。这是固定正交表示、冻结预算和合成计价下的精确控制，0模型、0原生、0真实用户和0网络实验；共享编码器、通信、验证和持久化的生产成本仍须实测。见[实际报告](R2/V18/actual/CELL_BUDGET_CONTROL001_REPORT_ZH.md)、[完整原件索引](R2/V18/actual/CELL_BUDGET_CONTROL001_COMPLETE_INDEX.json)、[根复核](R2/V18/audit/CELL_BUDGET_CONTROL001_ROOT_REVIEW.json)。
 
 
-进一步把Circuit固定开销纳入同一总预算：令总预算B、固定初始化/通信/验证开销H、C=B−H。新增Cell令a=√(vc)，额外固定开销为h，且旧表示与v/c不变、H+h≥0、C−h>0。两个各自重新优化配额的连续风险前沿相比，严格改善当且仅当
+进一步把Circuit固定开销纳入同一总预算：令总预算B、固定初始化/通信/验证开销H≥0，并要求C=B−H>0。新增Cell令a=√(vc)，额外固定开销为h，且旧表示与v/c不变、H+h≥0、C−h>0。两个各自重新优化配额的连续风险前沿相比，严格改善当且仅当
 \[
 \theta_{\rm new}^{2}>
 \frac{(2L_ma+a^2)C+L_m^2h}{C(C-h)}.
@@ -389,13 +389,13 @@ Cell 合同至少绑定 schema、单位、表示/时间 epoch、内部状态、�
 
 ### 7.4 新增 Cell 的反馈准入
 
-本轮进一步完整推导并独立逐式审查了增长条件。设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]。令 K=(I−C)⁻¹，则
+本轮进一步完整推导并独立逐式审查了增长条件。设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]，四块C、A、B、D均非负。令 K=(I−C)⁻¹，则
 
 \[
 \rho(G)<1\quad\Longleftrightarrow\quad\rho(D+AKB)<1.
 \]
 
-它把新增 Cell 直接影响与经过旧网络返回的所有反馈路径一起核算。单个 Cell 对应 σ=d+aᵀKb<1。已有正权重 w、Cw≤q₀w 时，使用 z₀=0、zₖ₊₁=Czₖ+b、rₖ=Cᵏb，可得到 σ 的有限计算包络：
+它把新增 Cell 直接影响与经过旧网络返回的所有反馈路径一起核算。单个 Cell 对应 σ=d+aᵀKb<1。已有正权重w>0、Cw≤q₀w且0≤q₀<1时，使用 z₀=0、zₖ₊₁=Czₖ+b、rₖ=Cᵏb，可得到 σ 的有限计算包络：
 
 \[
 d+a^\top z_k\le\sigma\le
@@ -497,6 +497,8 @@ cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，�
 
 V8单distdir预取011随后达到原预算：fetch返回−9、timed_out=true、记录墙时599.865秒，外层failed/1；原workspace shutdown成功并确认子进程回收。其当时等待的是Protobuf，13件完整原件保留；后继013使用已核对的两个独立distdir，正常预取实际状态另列，没有修改011的活动输入或将失败改名为成功。见[011完整失败](R2/V18/actual/PR8937_BAZEL_DISTDIR011_FAILED_COMPLETE.json)。
 
+双distdir预取013随后实际exit2、58.734581秒、未超时；所属Bazel shutdown0，cleanup_qualified=true。阻断是固定BCR Protobuf的load.patch连接超时，完整13原件保留。按原MODULE锁盘点44份source.json全部身份匹配；32份归档94,198,730B已核，11缺失、1超原单件核验预算；53份patch/overlay已核、29缺失。实际失败的load.patch已在ROG找到463B同摘要原件。随后017将346个固定摘要对象与33个原canonical标记复制到Mac独立cache，379文件/128,199,007B逐件通过，0原cache写、0仓库写、0外网GET，实际新cache写为379件。新018通过原.bazelrc已有try-import挂载create-only局部配置，运行原just recipe；局部配置须在终态按摘要移除，锁和最终format结果另记。见[013失败](R2/V18/actual/PR8937_BAZEL_DISTDIR013_FAILED_COMPLETE.json)、[归档盘点](R2/V18/audit/PR8937_BAZEL_CACHE_INVENTORY014.json)、[补丁盘点](R2/V18/audit/PR8937_BAZEL_PATCH_INVENTORY015.json)、[缓存实际转运](R2/V18/actual/PR8937_BAZEL_CACHE_SEED017_COMPLETE.json)。
+
 HIA刷新工作树已按固定b38恢复4661路径、117639658B，含完整3883个HIA路径，源码身份错配0、tracked/untracked均clean、named refs不变。恢复过程完整346原件（原字节34812452B）已经固定version文件通道取回、逐件length/SHA/Git核对并存Library；一次缺块读取失败及此前网络失败均保留。该状态只表示最终输入准备完成，生成器与新native资格仍须等待最终33后像。见[完整源码交接](R2/V18/actual/PR8937_HIA_FIXED_SOURCE008_HANDOFF.json)及[346原件最终归档回执](R2/V18/custody/PR8937_HIA_FIXED_SOURCE346_COMPLETE_HANDOFF.json)。
 
 Rustfmt完整日志明确列出20个文件；最终原格式过程将覆盖这些文件、Objective后像以及新增Memory源和Worker BUILD，目前该最终过程尚未执行。锁和原20源变化直接触及47份当前HIA合同，加入新Memory输入后直接影响估计为49份，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；实际changed数待生成。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](R2/V18/PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
@@ -549,6 +551,8 @@ Windows Os33四文件候选已冻结：历史Cell owner退出后再读原文件�
 | RSI | 局部编辑器/验证器 | 多代改进器更新的实际持久净收益 |
 
 没有把所有状态统一改成“全部闭合”。已完成的有限门直接交付源码与原件；开放项明确到真实验收，避免将计划、作者声称、旧成绩和当前运行混在一起。
+
+两项历史UNKNOWN在12:42 UTC又各完成一次按原host和原幂等键的有界只读恢复。Mac诊断与ROG C32均先返回pending，再沿原游标返回durable inventory source time budget exceeded；没有完整清单、权威ID或终态。没有重派执行，也不把查不到解释为未运行。原失败与不确定状态保留，见[诊断恢复](R2/V18/audit/N2B59_UNKNOWN_READONLY_RECOVERY002.json)和[C32恢复](R2/V18/audit/C32_UNKNOWN_READONLY_RECOVERY002.json)。
 
 ## 12. 持续工作与交付
 

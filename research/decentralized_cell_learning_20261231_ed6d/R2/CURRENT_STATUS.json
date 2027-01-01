@@ -1,7 +1,7 @@
 {
   "schema": "hepta.decentral-learning.current.v18",
   "state": "ACTIVE_FINAL_CI_REPAIR",
-  "cutoff_utc": "2027-01-01 12:35:29 UTC",
+  "cutoff_utc": "2027-01-01 12:44:25 UTC",
   "active_started_utc": "2026-12-31 13:33:04 UTC",
   "twenty_hour_point_utc": "2027-01-01 09:33:04 UTC",
   "twenty_hours_completed": true,
@@ -596,7 +596,14 @@
     "historical_branch_tree_paths_including_root": 4657,
     "historical_branch_tree_identity_mismatches": 0,
     "final_report_blob": "ff7b0bb27471058fab8ba4a1af65f61246c9061f",
-    "final_evidence_library": "libfile_fde3_f-8cc73be507ac81919ac4ff971ca6375f_8da960a3c0b48191a74898256d846263"
+    "final_evidence_library": "libfile_fde3_f-8cc73be507ac81919ac4ff971ca6375f_8da960a3c0b48191a74898256d846263",
+    "latest_metadata_readonly_recovery": {
+      "at": "2027-01-01 12:42:41 UTC",
+      "state": "UNKNOWN",
+      "outcome": "durable inventory source time budget exceeded; no partial inventory returned",
+      "launches": 0,
+      "source": "R2/V18/audit/C32_UNKNOWN_READONLY_RECOVERY002.json"
+    }
   },
   "actual": {
     "em003": {
@@ -812,7 +819,14 @@
       "job_id": null,
       "restarted": false,
       "latest_readback": "expected directory absent and complete inventory refused its own time budget without partial output",
-      "nonexecution_inferred": false
+      "nonexecution_inferred": false,
+      "latest_readonly_recovery": {
+        "at": "2027-01-01 12:42:20 UTC",
+        "state": "UNKNOWN",
+        "outcome": "durable inventory source time budget exceeded; no partial inventory returned",
+        "launches": 0,
+        "source": "R2/V18/audit/N2B59_UNKNOWN_READONLY_RECOVERY002.json"
+      }
     },
     "pr8937_ci": {
       "time": "2027-01-01 10:50:43 UTC",
@@ -4852,6 +4866,55 @@
       "source": "R2/V18/audit/PR8937_B38_JOBS_OBSERVATION_1232.json",
       "head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
       "qualification_transfer": false
+    },
+    "bazel_distdir013": {
+      "state": "failed",
+      "fetch_exit": 2,
+      "fetch_wall_seconds": 58.734581,
+      "timed_out": false,
+      "cleanup_qualified": true,
+      "shutdown_exit": 0,
+      "lock_qualified": false,
+      "actual_failure": "Pinned protobuf remote load.patch download Connect timed out",
+      "source": "R2/V18/actual/PR8937_BAZEL_DISTDIR013_FAILED_COMPLETE.json"
+    },
+    "bazel_fixed_cache_inventory": {
+      "archives": {
+        "source_metadata_verified": 44,
+        "verified": 32,
+        "missing": 11,
+        "present_not_hashed_due_to_individual_budget": 1,
+        "hashed_bytes": 94198730
+      },
+      "patch_overlay": {
+        "verified": 53,
+        "missing": 29,
+        "hashed_bytes": 764552
+      },
+      "cache_writes": 0,
+      "external_requests": 0,
+      "publication_status": "new owned normal repository-cache seed prepared separately"
+    },
+    "bazel_cache_seed017": {
+      "result": "verified_owned_cache_ready",
+      "files": 379,
+      "bytes": 128199007,
+      "archive_bytes": 128512000,
+      "cache_writes": 379,
+      "donor_cache_writes": 0,
+      "repo_writes": 0,
+      "http_downloads": 0,
+      "lock_qualification": false,
+      "source": "R2/V18/actual/PR8937_BAZEL_CACHE_SEED017_COMPLETE.json"
+    },
+    "bazel_lock018": {
+      "state": "RUNNING_AT_AGENT_REPORT",
+      "job": "1a2d145da02-5600-9c3",
+      "command": "just bazel-lock-update",
+      "source_blob": "93fe0b7ffd2c3eabed716f103e577df39182fa87",
+      "uses_new_owned_repository_cache": true,
+      "local_user_bazelrc_create_only": true,
+      "new_lock_qualified": false
     }
   },
   "general_bp_replacement_proved": false,
@@ -4859,11 +4922,11 @@
   "teacher_disabled_natural_task_qualification": false,
   "publication": {
     "branch": "feature/hepta-decentral-learning-20261231-ed6d",
-    "prior_head": "0c5833fef842c9b9c6afaa16a53870caf42673c2",
+    "prior_head": "8c05df1736423d7e52765c4e13d1daae37eee80d",
     "force": false,
     "main_or_hia_branches_modified": false,
-    "stage": "V18_PROGRESS_CIRCUIT_FEEDBACK_AND_COMPLETE_GAUSSIAN",
-    "previous_progress_head": "0c5833fef842c9b9c6afaa16a53870caf42673c2"
+    "stage": "V18_PROGRESS_SUMMARY_CONDITIONS_AND_ORIGINAL_CACHE_RECOVERY",
+    "previous_progress_head": "8c05df1736423d7e52765c4e13d1daae37eee80d"
   },
   "new_theory": {
     "cell_budget": {
@@ -5003,7 +5066,12 @@
       "common invariant complete product domain and same weighted norm",
       "Taylor terms zero through 32 inclusive"
     ],
-    "scientific_reruns": 0
+    "scientific_reruns": 0,
+    "prefinal_new_sections_review_blob": "e47fc9d1e52726a7f2397b6bb92e229e8153372c",
+    "prefinal_summary_conditions_corrected": true,
+    "prefinal_corrections_source": "R2/V18/audit/PREFINAL_RESEARCH_SUMMARY_CORRECTIONS.json",
+    "no_new_experiments": true,
+    "prefinal_corrections_accepted_blob": "c895333043e3d8253d8bf59fdc29edd36a52f951"
   },
-  "elapsed_wall_seconds": 82945
+  "elapsed_wall_seconds": 83481
 }

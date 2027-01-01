@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.v18.prefinal-research-summary-corrections.v1",
+  "review_blob": "e47fc9d1e52726a7f2397b6bb92e229e8153372c",
+  "before": {
+    "bytes": 80087,
+    "sha": "f247dc551c5958199cdf5a5cbdc427d6c9507035",
+    "sha256": "70761e74e4fc37b5ed6280cb80b61c4d425f62da6d178ce00ca82cd07067853f"
+  },
+  "after": {
+    "bytes": 80290,
+    "sha": "01ce8bfeb09e7ffbfaf4b832dc4e951fe10befd2",
+    "sha256": "cab90b681d58eea4aa58ac4bbe47d30812c320e013a448a2f21bb83440dfed60"
+  },
+  "changes": [
+    {
+      "before": "若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}，在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。",
+      "after": "在同质cⱼ=1、vⱼ=V>0、B>0、s>0的条件下，若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}优化的是上包络Bm^{-2s}+Vm²/C，并不必然是实际风险的最优Cell数。在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。",
+      "occurrences": 1
+    },
+    {
+      "before": "| 复制同一观测 | 风险仍1；两独立观测均值为1/2 |",
+      "after": "| 复制同一观测 | 风险仍1；两独立观测均值的风险为1/2 |",
+      "occurrences": 1
+    },
+    {
+      "before": "令总预算B、固定初始化/通信/验证开销H、C=B−H。",
+      "after": "令总预算B、固定初始化/通信/验证开销H≥0，并要求C=B−H>0。",
+      "occurrences": 1
+    },
+    {
+      "before": "设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]。",
+      "after": "设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]，四块C、A、B、D均非负。",
+      "occurrences": 1
+    },
+    {
+      "before": "已有正权重 w、Cw≤q₀w 时，",
+      "after": "已有正权重w>0、Cw≤q₀w且0≤q₀<1时，",
+      "occurrences": 1
+    }
+  ],
+  "theorem_sources_changed": false,
+  "new_experiments": 0
+}

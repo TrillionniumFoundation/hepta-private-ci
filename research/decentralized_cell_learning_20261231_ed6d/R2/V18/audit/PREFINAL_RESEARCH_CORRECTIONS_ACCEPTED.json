@@ -1,0 +1,84 @@
+{
+  "schema": "hepta-v18-research-summary-condition-corrections-acceptance-v1",
+  "reviewer": "chain_audit",
+  "verdict": "ACCEPTED_FOR_THE_FIVE_REQUESTED_SUMMARY_CORRECTIONS",
+  "prior_review_git_blob": "e47fc9d1e52726a7f2397b6bb92e229e8153372c",
+  "before": {
+    "path": "/workspace/scratch/ed6d7ac40131/deliverables/Hepta_V18_PreFinal_Research_Review_20270101_ZH.md",
+    "bytes": 80087,
+    "sha256": "70761e74e4fc37b5ed6280cb80b61c4d425f62da6d178ce00ca82cd07067853f",
+    "computed_git_blob_sha": "f247dc551c5958199cdf5a5cbdc427d6c9507035"
+  },
+  "after": {
+    "path": "/workspace/scratch/ed6d7ac40131/deliverables/Hepta_V18_Research_Conditions_Corrected_20270101_ZH.md",
+    "bytes": 80290,
+    "sha256": "cab90b681d58eea4aa58ac4bbe47d30812c320e013a448a2f21bb83440dfed60",
+    "computed_git_blob_sha": "01ce8bfeb09e7ffbfaf4b832dc4e951fe10befd2"
+  },
+  "verification": {
+    "exact_unique_literal_replacements": 5,
+    "changed_lines": [
+      308,
+      321,
+      330,
+      392,
+      398
+    ],
+    "before_and_after_line_count": 558,
+    "strict_replay_equals_complete_afterimage": true,
+    "other_bytes_changed": false,
+    "byte_count_delta": 203,
+    "original_report_written": false,
+    "old_review_overwritten": false,
+    "proof_text_or_references_changed_by_this_delta": false
+  },
+  "accepted_changes": [
+    "明确同质 c=1、v=V>0、B>0、s>0，m*只优化风险上包络。",
+    "两独立观测均值的风险为1/2，不把风险写成均值。",
+    "旧固定开销 H≥0、旧有效预算 C=B-H>0 已恢复。",
+    "块反馈条件显式要求 C、A、B、D 均非负。",
+    "有限残差包络显式要求 w>0、Cw≤q0w、0≤q0<1。"
+  ],
+  "delta": [
+    {
+      "line": 308,
+      "before": "若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}，在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。新增Cell的连续收益条件是θ_new²>(2Lₘ√(vc)+vc)/C；同质整数扩容还要求m+1≤⌊C⌋。因此扩容必须支付重新分配预算的方差代价。",
+      "after": "在同质cⱼ=1、vⱼ=V>0、B>0、s>0的条件下，若表示尾项Tₘ≤Bm^{-2s}，连续规模m*=(sBC/V)^{1/(2s+2)}优化的是上包络Bm^{-2s}+Vm²/C，并不必然是实际风险的最优Cell数。在完整证明的可行内点和各配额n*≥2条件下，配合整数界可得固定字典下O(C^{-s/(s+1)})的风险上界。新增Cell的连续收益条件是θ_new²>(2Lₘ√(vc)+vc)/C；同质整数扩容还要求m+1≤⌊C⌋。因此扩容必须支付重新分配预算的方差代价。"
+    },
+    {
+      "line": 321,
+      "before": "| 复制同一观测 | 风险仍1；两独立观测均值为1/2 |",
+      "after": "| 复制同一观测 | 风险仍1；两独立观测均值的风险为1/2 |"
+    },
+    {
+      "line": 330,
+      "before": "进一步把Circuit固定开销纳入同一总预算：令总预算B、固定初始化/通信/验证开销H、C=B−H。新增Cell令a=√(vc)，额外固定开销为h，且旧表示与v/c不变、H+h≥0、C−h>0。两个各自重新优化配额的连续风险前沿相比，严格改善当且仅当",
+      "after": "进一步把Circuit固定开销纳入同一总预算：令总预算B、固定初始化/通信/验证开销H≥0，并要求C=B−H>0。新增Cell令a=√(vc)，额外固定开销为h，且旧表示与v/c不变、H+h≥0、C−h>0。两个各自重新优化配额的连续风险前沿相比，严格改善当且仅当"
+    },
+    {
+      "line": 392,
+      "before": "本轮进一步完整推导并独立逐式审查了增长条件。设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]。令 K=(I−C)⁻¹，则",
+      "after": "本轮进一步完整推导并独立逐式审查了增长条件。设旧 Circuit 的非负影响界为 C，ρ(C)<1；加入一组 Cell 后整体界为 G=[[C,B],[A,D]]，四块C、A、B、D均非负。令 K=(I−C)⁻¹，则"
+    },
+    {
+      "line": 398,
+      "before": "它把新增 Cell 直接影响与经过旧网络返回的所有反馈路径一起核算。单个 Cell 对应 σ=d+aᵀKb<1。已有正权重 w、Cw≤q₀w 时，使用 z₀=0、zₖ₊₁=Czₖ+b、rₖ=Cᵏb，可得到 σ 的有限计算包络：",
+      "after": "它把新增 Cell 直接影响与经过旧网络返回的所有反馈路径一起核算。单个 Cell 对应 σ=d+aᵀKb<1。已有正权重w>0、Cw≤q₀w且0≤q₀<1时，使用 z₀=0、zₖ₊₁=Czₖ+b、rₖ=Cᵏb，可得到 σ 的有限计算包络："
+    }
+  ],
+  "qualifications": {
+    "previous_mathematical_review_findings_resolved": true,
+    "no_scientific_or_engineering_status_upgrade": true,
+    "engineering_pending_remains_a_stage_snapshot": true,
+    "final_hia_afterimage_review_not_included": true
+  },
+  "activity": {
+    "science": 0,
+    "model": 0,
+    "native": 0,
+    "project_tests": 0,
+    "generator": 0,
+    "proof_controls": 0,
+    "remote_ref_mutations": 0
+  }
+}
