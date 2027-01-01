@@ -7,10 +7,10 @@
     "request_key": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
     "contract_sha256": "fe6425b4d06ba4b806340e6546bb55155169cbc09c93192256ff1b51055f2040"
   },
-  "sequence": 8,
+  "sequence": 9,
   "created_ms": 1798810276165,
-  "previous_commit": "cb3d2056896703da80194dd810904917eed3c740",
-  "phase": "SCIENCE_LOG_READ_RESERVED",
+  "previous_commit": "c16301a742b67062b4ba4d57e5b75e47d5c41d54",
+  "phase": "SCIENCE_LOG_PREFIX_OBSERVED",
   "science": {
     "reserved": true,
     "job": {
@@ -72,17 +72,18 @@
       "git_blob": "28a4830ffb36162f3b3508a962d38f1625424c0b",
       "lines": 108
     },
-    "pending_log_read": {
-      "number": 0,
-      "stdout_offset": 0,
-      "stderr_offset": 0,
-      "limit": 16384
+    "pending_log_read": null,
+    "log_offsets": {
+      "stdout": 1318,
+      "stderr": 0,
+      "stdout_eof": true,
+      "stderr_eof": true
     }
   },
   "collection": {
     "start_ms": 1798810372734,
     "deadline_ms": 1798817572734,
-    "last_clock_ms": 1798810376546,
+    "last_clock_ms": 1798810383608,
     "start_reason": "FIRST_RETAINED_ORIGINAL_TERMINAL_OBSERVATION",
     "maximum_binary_reads": 2560,
     "maximum_file_info": 2,
@@ -176,5 +177,5 @@
   },
   "first_error": null,
   "secondary": [],
-  "updated_ms": 1798810376546
+  "updated_ms": 1798810383608
 }
