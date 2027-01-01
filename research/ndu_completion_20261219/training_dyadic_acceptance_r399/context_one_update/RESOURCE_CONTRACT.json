@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.r399.context-one-update.transport-resource.v1",
+  "status": "SOURCE_ONLY_WAITING_PHYSICAL_ENVIRONMENT_AND_ROOT_TRAINING_ADMISSION",
+  "scientific_source_commit": "adc9ad18c4091fe67ea71674b6f9b36d077ca02a",
+  "scientific_freeze": {
+    "bytes": 14334,
+    "sha256": "7e6240b4cd4f12211c86135d2780493c093088e3555564c2fce58b339143d396"
+  },
+  "scientific_files": 37,
+  "scientific_source_bytes": 237326,
+  "original_science_sources_mutated": false,
+  "scope": {
+    "arm": "context_ndu",
+    "updates": 1,
+    "maximum_candidate_trials": 6,
+    "atoms_per_law": 128,
+    "new_models_or_seeds": 0,
+    "extra_heldout_forwards": 0,
+    "recentered_gate": false,
+    "objective": "observed reconstruction proxy, not actual net terminal value"
+  },
+  "bounds": {
+    "H_seconds": 600,
+    "tree_seconds": 540,
+    "scientific_activity_seconds": 450,
+    "CPU_percent": 100,
+    "H_memory_bytes": 2147483648,
+    "per_process_AS_bytes": 17179869184,
+    "Torch_threads": 1,
+    "Torch_interop_threads": 1,
+    "source_members": 42,
+    "source_bytes": 300308,
+    "source_member_cap": 262144,
+    "source_total_cap": 2097152,
+    "input_files": 14,
+    "input_bytes": 3248049,
+    "private_success_files": 15,
+    "private_retained_bytes": 67108864,
+    "private_file_cap": 4194304,
+    "public_internal_bytes": 33554432,
+    "public_file_cap": 4194304,
+    "dyadic_witness_files": 6,
+    "dyadic_witness_file_bound": 65536,
+    "additional_private_completed_file_hard_budget": 33554432,
+    "additional_logical_tensor_bytes": 10625024,
+    "artifact_file_cap": 4194304,
+    "user_artifact_files": 29,
+    "user_artifact_bytes": 92274688,
+    "reserved_provider_artifact_files": 2,
+    "reserved_provider_artifact_bytes": 8388608,
+    "total_external_artifact_bytes": 100663296,
+    "outer_archive_working_cap": 134217728,
+    "minimum_task_filesystem_free_bytes": 1073741824
+  },
+  "model_counts": {
+    "full_law_forward_limit": 12,
+    "B8_prediction_attempt_limit": 192,
+    "B8_backward_attempt_limit": 16,
+    "dense_MAC_limit": 1023541248,
+    "block_event_limit": 141312,
+    "model_output_byte_limit": 29982720
+  },
+  "source_only_validation": {
+    "AST": true,
+    "candidate_imports": 0,
+    "model_calls": 0
+  },
+  "limits": "Per-file saved bytes and aggregate retained bounds are not a bound on intermediate Torch BytesIO allocation. Existing public four-volume capacity can fail closed below the broader internal public cap. No directory durability claim is derived from Evidence.document; outer metadata does not prove malicious same-UID TOCTOU resistance.",
+  "no_retry": true,
+  "success_requires": "Root-admitted physical environment; exact normal request; actual H0/full/durable/dual EOF; supervisor ECHILD; all original scientific/transport invariants; full saved artifact verification. A file saying passed alone is insufficient."
+}
