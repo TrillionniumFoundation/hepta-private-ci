@@ -348,28 +348,28 @@ impl SigningFixture {
     }
 }
 
-struct OwnerSources {
-    artifacts: ArtifactRegistry,
+pub(crate) struct OwnerSources {
+    pub(crate) artifacts: ArtifactRegistry,
     dataset: codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     ndu: Arc<RwLock<NduProjectionJournalV1>>,
     neuron: Arc<Mutex<SparseJournal>>,
     neuron_anchor: codex_hepta_neuron::JournalAnchor,
-    binding: PlasticityDynamicSignalBindingV1,
+    pub(crate) binding: PlasticityDynamicSignalBindingV1,
     modulator_values: Vec<FixedQ32>,
-    profile: ParameterGeneratorProfileV3,
-    generated: codex_hepta_plasticity::GeneratedParameterCandidateSetV3,
-    owner_policy: PlasticityOwnerEvidencePolicyV1,
-    objective_digest: Digest32,
-    dataset_digest: Digest32,
-    update_rule_digest: Digest32,
-    modulator_digest: Digest32,
-    broadcast_digest: Digest32,
-    eligibility_digest: Digest32,
+    pub(crate) profile: ParameterGeneratorProfileV3,
+    pub(crate) generated: codex_hepta_plasticity::GeneratedParameterCandidateSetV3,
+    pub(crate) owner_policy: PlasticityOwnerEvidencePolicyV1,
+    pub(crate) objective_digest: Digest32,
+    pub(crate) dataset_digest: Digest32,
+    pub(crate) update_rule_digest: Digest32,
+    pub(crate) modulator_digest: Digest32,
+    pub(crate) broadcast_digest: Digest32,
+    pub(crate) eligibility_digest: Digest32,
 }
 
-fn build_owner_sources(
+pub(crate) fn build_owner_sources_with_dataset(
     root: &Path,
-    ledger: &DurableLedger,
+    dataset: codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     objective_digest: Digest32,
     selected_artifact_digest: Digest32,
 ) -> OwnerSources {
@@ -525,33 +525,6 @@ fn build_owner_sources(
             .expect("artifact append");
     }
 
-    let ledger_snapshot = ledger.snapshot().expect("ledger snapshot");
-    let dataset = freeze_dataset_receipt_v3(
-        DatasetFreezeRequestV1 {
-            snapshot_id: id("dataset:lifetime"),
-            producer: AuthenticatedPrincipalV1 {
-                principal_id: id("owner:dataset"),
-                credential_chain_digest: digest("dataset:credential"),
-                signing_key_digest: digest("dataset:key"),
-                scope_digest: digest("dataset:scope"),
-                authority_epoch: 1,
-                authenticated_at: 10,
-                expires_at: 100,
-            },
-            ledger_head_digest: ledger_snapshot.head_digest,
-            objective_digest,
-            eligible_frontier: 1,
-            outcome_watermark: 1,
-            correction_cut_digest: digest("dataset:correction"),
-            revocation_cut_digest: digest("dataset:revocation"),
-            inclusion_policy_digest: digest("dataset:policy"),
-            source_record_digests: vec![ledger_snapshot.head_digest],
-            pending_outcomes: 0,
-            censored_outcomes: 0,
-        },
-        50,
-    )
-    .expect("dataset freeze");
     let dataset_digest = dataset.snapshot.dataset_digest;
 
     let profile = ParameterGeneratorProfileV3 {
@@ -636,7 +609,51 @@ fn build_owner_sources(
     }
 }
 
+fn build_owner_sources(
+    root: &Path,
+    ledger: &DurableLedger,
+    objective_digest: Digest32,
+    selected_artifact_digest: Digest32,
+) -> OwnerSources {
+    let ledger_snapshot = ledger.snapshot().expect("ledger snapshot");
+    let dataset = freeze_dataset_receipt_v3(
+        DatasetFreezeRequestV1 {
+            snapshot_id: id("dataset:lifetime"),
+            producer: AuthenticatedPrincipalV1 {
+                principal_id: id("owner:dataset"),
+                credential_chain_digest: digest("dataset:credential"),
+                signing_key_digest: digest("dataset:key"),
+                scope_digest: digest("dataset:scope"),
+                authority_epoch: 1,
+                authenticated_at: 10,
+                expires_at: 100,
+            },
+            ledger_head_digest: ledger_snapshot.head_digest,
+            objective_digest,
+            eligible_frontier: 1,
+            outcome_watermark: 1,
+            correction_cut_digest: digest("dataset:correction"),
+            revocation_cut_digest: digest("dataset:revocation"),
+            inclusion_policy_digest: digest("dataset:policy"),
+            source_record_digests: vec![ledger_snapshot.head_digest],
+            pending_outcomes: 0,
+            censored_outcomes: 0,
+        },
+        50,
+    )
+    .expect("dataset freeze");
+    build_owner_sources_with_dataset(root, dataset, objective_digest, selected_artifact_digest)
+}
+
 fn resolver(sources: &OwnerSources) -> ConcretePlasticityOwnerEvidenceResolverV1 {
+    resolver_at(sources, /*observed_at*/ 40, /*expires_at*/ 60)
+}
+
+pub(crate) fn resolver_at(
+    sources: &OwnerSources,
+    observed_at: u64,
+    expires_at: u64,
+) -> ConcretePlasticityOwnerEvidenceResolverV1 {
     let dynamic = PlasticityDynamicOwnerEvidenceResolverV1::new(
         sources.objective_digest,
         digest("agent:plasticity-subject"),
@@ -649,15 +666,15 @@ fn resolver(sources: &OwnerSources) -> ConcretePlasticityOwnerEvidenceResolverV1
         sources.artifacts.clone(),
         id("policy:broadcast"),
         vec![sources.binding.clone()],
-        40,
-        60,
+        observed_at,
+        expires_at,
     )
     .expect("dynamic resolver");
     ConcretePlasticityOwnerEvidenceResolverV1::new(
         sources.dataset.clone(),
         sources.artifacts.clone(),
-        40,
-        60,
+        observed_at,
+        expires_at,
         vec![
             PlasticityArtifactOwnerBindingV1 {
                 kind: PlasticityOwnerEvidenceKindV1::UpdateRule,
