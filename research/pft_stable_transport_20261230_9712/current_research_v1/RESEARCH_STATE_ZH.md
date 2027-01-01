@@ -2,7 +2,15 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
-## 最新完成：HIA 索引、Runtime 与真实模型联合验证
+## 最新完成：同一运行时的逐条与批量原生路由对照
+
+固定88条已保存query、generation 2的6272 B body和原HIA ELF，在同一精确CPython 3.14.4运行时完成single88与batch88两组：88个helper对1个helper，每组88次真实原生路由。完整176个u32结果、readbuf身份、前后源/输入身份全部匹配；独立保存字节审阅1730项通过，完整原始275件实际文件与642成员源/输入归档已保全。[完整结果、原件身份与成本范围](../native_saved88_runtime314_actual_v1/RESULTS_V1_ZH.md)。
+
+这次完整arm wait4 CPU分别6.590930与0.212789秒，墙钟（含cleanup）分别7.11034983600257与0.24437938100163592秒；单次观测比值约30.974与29.096。两条路径同时改变helper启动、加载、序列化、留存成本，不能把差额全部归为纯进程启动。顺序固定A→B、各一次，未作统计重复；没有新增模型前向、权重构造或训练。native内部仍执行原gate的Q16解码/量化，不把这些内部操作计为零。
+
+这88条query已预先存在，包括先前生成的递归输入；在线自回归不能提前取得未来hidden。下一步需要逐条真实请求可用的驻留调用及其generation/lease合同，或接回真实body后的批量调度与成本验证。该结果不等于LLM推理或去中心化训练的端到端加速比。
+
+## HIA 索引、Runtime 与真实模型联合验证
 
 **Indexed152 R2 已完成并通过原八项科学门。** 唯一运行 [53173533283](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53173533283) 绑定源提交 `21ecb6eff887aa0091902bf52ab273bdabc69cf6`：152 次真实模型前向、2032 个返回位置、88 次原生 HIA 索引路由及 154 次完整 RPC。12 个 teacher 的完整词表 target margin 均≥1；64 个保护输入实际走 parent，并与同过程父模型的 128 维 hidden 和全部 50304 logits 逐字相等；四条递归序列各三步到达冻结 EOS；每次返回后的全部 76 参数恢复通过。[完整结果、成本与原件](../runtime_indexed152_actions_actual_v1r2/ACTUAL_RESULT_V1_ZH.md)。
 
@@ -39,10 +47,10 @@ Actions V1 在 HIA 安装 roster 对资源文件的检查处失败，0 模型/EL
 | 从输入输出反推未知历史权重 | FBSDE解的唯一性不推出系数场可识别性；已有明确非唯一反例 | 额外观测、结构与选择原则须先固定，不能把缺失信息当待优化参数 |
 | 求满足指定行为的参数场 | 固定父body、结构约束和有限状态下，已有闭式rank-one、共享key约束及有限自回归实现推导 | 跨分布与大模型规模、真正新鲜整轨迹验证 |
 | 存储后的真实模型编辑 | Native176当前12Cell完整词表与递归效果通过 | 原生算术图的全域形式证明；历史逐位漂移保持失败 |
-| HIA可用性 | indexed13、Variable24资格与Indexed152真实hidden索引—模型联合运行通过 | 生产调用、全输入机器语义、多平台资格及启动/通信成本比较 |
+| HIA可用性 | indexed13、Variable24、Indexed152联合运行和已保存88查询的逐条/批量原生对照通过 | 生产调用、全输入机器语义、多平台资格及真实body接入后的端到端成本比较 |
 | 完整F32输出持久保存 | F32 raw sidecar V2原锁offline构建、12父控制和4个受控SIGKILL恢复通过 | 真正checkpoint/lease/驻留tensor生产闭环、断电情形 |
 | Runtime接口 | 原接口控制及Indexed152实际模型后端、持久Session与76参数恢复通过 | 生产checkpoint/lease、崩溃恢复与多运营商闭环 |
-| 去中心化权重编辑 | 本地四分块精确合并与共同见证相同 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
+| 去中心化权重编辑 | 本地四分块精确合并通过；四台同一用户主机的保存分布精确归约已核验 | 四个独立运营商的覆盖、传输、故障、成本和版本一致性实测 |
 | 高效训练与净效用 | 已有具体构造/执行成本，私有NDU逐代完整Actor验收及正负结果 | 匹配任务强基线、净效用转正、独立轨迹与跨来源收益 |
 
 ## 已完成理论及其范围
@@ -69,6 +77,6 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 私有原始数据、动作/收益记录及相关Cell推导仅在[hepta-papers的研究分支](https://github.com/TrillionniumFoundation/hepta-papers/tree/journal/jmlr/research/ndu_net_utility_repair_971240_v1)保全，不复制到公开仓库。固定射线头的实际零增益、可观察单Cell诊断与后续完整Actor验收按独立版本记录，条件证明不代替实际新策略净效用。
 
-当前继续推进私有策略的当前continuation/精确风险阈值更新、第五种完整head及净效用验证；公开运行时推进88次native启动的真实接口与成本分析，并保留独立轨迹、多运营商和生产部署义务。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
+当前继续推进私有策略的完整head验收、可观察目标冲突分析和多tick联合非负优势编辑；原生前向与真实净效用尚须按新候选逐次验证。公开运行时已完成88条保存查询的逐条/批量对照，继续研究可处理逐步到达请求的驻留调用与真实body接线，并保留独立轨迹、多运营商和生产部署义务。正常HeptaRuntime链已用于HIA资格。当前正常Kaggle readiness命令已结束，三个候选均401且authenticated/ready=false，remote_effect_unknown原样保留；未分配资源或重试认证。[云状态与实际运行分表](../runtime_indexed152_actions_actual_v1r2/CURRENT_EVIDENCE_TABLE_V1_ZH.md)。此前Colab提交前所有权拒绝及旧UNKNOWN不因Actions成功而消除。GitHub Actions承担独立后备实验，未冒充Colab/Kaggle运行。
 
 全仓路径清点不等于所有文件语义审查。先前覆盖记录是10个仓库、11个完整ref加PFT子树共568001路径，语义读取48份完整、3份局部。生产安全、跨运营商收益、全平台机器证明和完整大模型训练不能由这些有限资格统一标为“所有blocker闭合”。
