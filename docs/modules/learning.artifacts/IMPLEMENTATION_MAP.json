@@ -132,7 +132,7 @@
       "designOperation": "validate_manifest_v2",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f4dd597289e5c01f3181b5f0a17b1cd7ab36bcbd"
+      "sourceBlob": "497c00da58813c4569d20e3d44b46791e226fe0a"
     },
     {
       "operation": "withdrawal_append",
@@ -145,7 +145,7 @@
       "designOperation": "withdrawal_append",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "f4dd597289e5c01f3181b5f0a17b1cd7ab36bcbd"
+      "sourceBlob": "497c00da58813c4569d20e3d44b46791e226fe0a"
     },
     {
       "operation": "admit_manifest_at_withdrawal_head_v3",
@@ -184,7 +184,7 @@
       "designOperation": "publication_checkpoint",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "sourceBlob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "operation": "authenticated_current_head",
@@ -197,7 +197,7 @@
       "designOperation": "authenticated_current_head",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "sourceBlob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "operation": "authenticated_current_registry_view",
@@ -210,7 +210,7 @@
       "designOperation": "authenticated_current_registry_view",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef"
+      "sourceBlob": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf"
     },
     {
       "operation": "owner_writer_fence",
@@ -223,7 +223,7 @@
       "designOperation": "owner_writer_fence",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "sourceBlob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "operation": "lifecycle_journal_append",
@@ -365,7 +365,7 @@
           "symbol": "pub(crate) fn require_publication_capacity("
         }
       ],
-      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef",
+      "sourceBlob": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf",
       "sourceSemantics": "The original artifact writer service checks the union of registry event charges, checkpoint operations, history reservations and PFT transaction markers under its existing exclusive writer fence. Only an exact publication Register event and its checkpoint/history operation share a slot; duplicate event matches and conflicting intent-to-operation bindings are refused. The original 4096-record ceiling applies on service open and before a new publication operation."
     },
     {
@@ -386,7 +386,7 @@
           "symbol": "pub(crate) fn require_publication_capacity("
         }
       ],
-      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef",
+      "sourceBlob": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf",
       "sourceSemantics": "The original artifact writer service checks the union of registry event charges, checkpoint operations, history reservations and PFT transaction markers under its existing exclusive writer fence. Only an exact publication Register event and its checkpoint/history operation share a slot; duplicate event matches and conflicting intent-to-operation bindings are refused. The original 4096-record ceiling applies on service open and before a new publication operation."
     },
     {
@@ -400,7 +400,7 @@
       "designOperation": "recover_current_registry",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "sourceBlob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "operation": "recover_registry_by_head",
@@ -413,7 +413,7 @@
       "designOperation": "recover_registry_by_head",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "sourceBlob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "operation": "current_head_restart_anchor",
@@ -426,7 +426,7 @@
       "designOperation": "current_head_restart_anchor",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "sourceBlob": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "operation": "independent_selection_verify",
@@ -502,7 +502,7 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "sourceSemantics": "Read-only recovery requires the independently configured original required_current_head to be Some. It never derives a floor from historical claims or the disk's latest head. It retains RecoveryRequired refusal, monotonic current now, the original authenticated CURRENT reader, and original storage-binding/head/record/trust revalidation. Historical ACK lookup remains a separate operation and does not prove current payload availability or eligibility.",
-      "sourceBlob": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef"
+      "sourceBlob": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf"
     },
     {
       "operation": "retain_artifact_publication_history_material",
@@ -680,7 +680,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts",
-      "object": "e811c0f97558566fd69c0df58b5287d9ea3f546a"
+      "object": "544126b2a9af5070cda9d64b602bd23187e5704b"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
@@ -688,7 +688,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
-      "object": "f4dd597289e5c01f3181b5f0a17b1cd7ab36bcbd"
+      "object": "497c00da58813c4569d20e3d44b46791e226fe0a"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/durable_snapshots.rs",
@@ -716,7 +716,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
-      "object": "a2c4f8b1c2394c110c2029c220f68dbe9be946ba"
+      "object": "2a1577646c8d7121ca12c80b9b89ee39d74b584d"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_capacity.rs",
@@ -724,15 +724,15 @@
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_history.rs",
-      "object": "702e189d6cc9f917c90591fee23f480f8479838c"
+      "object": "df752cfd8910f9c84d483845cd03500caf7d3097"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_publication_history_tests.rs",
-      "object": "f24655d5dc294818277387376a8c0d6fdef8a2df"
+      "object": "beef3489c073227af522aaac3c76499b2bd52808"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
-      "object": "7ccdb85cc99c8309d8c3dcac40deba7d788b5cef"
+      "object": "03353f80d052b8ee5a70b0a4e85841a5e53dd5bf"
     },
     {
       "path": "codex-rs/hepta-learning-artifacts/src/owner_service_history.rs",
@@ -797,8 +797,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
-    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+    "commit": "e2c6868aecb0c80bca85c475fa89481f8cf5feb5",
+    "tree": "f2072592375600cc0a9c3f46cfb3d521e1b9ef7b"
   },
   "observedSourcePaths": [
     "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
