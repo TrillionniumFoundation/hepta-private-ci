@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.handoff8.original-cache.root-acceptance.v1",
+  "request_id": "ndu-memory-handoff8-282018-colab-qiqian-v1",
+  "adapter_job_id": "f9d397e9-2e75-40d4-9149-bc452b195422",
+  "original_submit_attempts": 1,
+  "original_remote_outcome": "failed",
+  "cloud_execution_stopped": true,
+  "normal_outputs_exact": 20,
+  "additional_original_adapter_cache_outputs_exact": 5,
+  "total_independently_verified": 25,
+  "expected_total": 26,
+  "missing": [
+    "H8_SUBMITTED_SOURCE.original.py"
+  ],
+  "normal_collection_complete": false,
+  "release_completed_claimed": false,
+  "new_provider_science_calls": 0,
+  "new_provider_gets_this_cache_read": 0,
+  "job_ledger_writes_this_cache_read": 0,
+  "package": {
+    "bytes": 169631,
+    "sha256": "0cf805ca2c8d89fa40df5b35d17d6b92ac651db898fd478a54de4f3a96aedcbd"
+  },
+  "cache_stdout": {
+    "bytes": 82661,
+    "sha256": "cffd1504336da9acbc61f172fb407e517759d3d0ce81ee5a799defc6a8f64479"
+  },
+  "source_absent_in_original_cache": true,
+  "original_source_not_reconstructed": true,
+  "sdk_behavior": "non-base64 SDK download responses are string-encoded; this source finding alone does not establish the actual failed response",
+  "original_failure_preserved": {
+    "error": {
+      "message": "cannot access local variable 'evidence' where it is not associated with a value",
+      "notes": [],
+      "traceback": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/H8_WORKER.py\", line 99, in main\n    result[\"candidate_return\"]=module.run_handoff_cases(ROOT/\"repo\",inputs,binding,journal,retained)\n                               ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/qualify_handoff8.py\", line 685, in run_handoff_cases\n    run_case(case_id)\n    ~~~~~~~~^^^^^^^^^\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/qualify_handoff8.py\", line 494, in run_case\n    view=stream.admit_handoff(parents[kind])\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/qualify_handoff8.py\", line 387, in call\n    result=method(*args)\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/memory_generation_handoff_v2/raw32_generation_handoff.py\", line 293, in admit_handoff\n    return self._run(\"admit_closed_encoding\", lambda row: self._meter(\n           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        row, \"complete-parent-handoff-admission\", dict(admission_calls=1),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        lambda: compute(row)))\n        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/memory_generation_handoff_v2/raw32_generation_handoff.py\", line 133, in _run\n    return super()._run(phase, checked)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/full_input_bank_r383/context_input_bank.py\", line 247, in _run\n    result = body(row)\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/memory_generation_handoff_v2/raw32_generation_handoff.py\", line 132, in checked\n    return body(row)\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/memory_generation_handoff_v2/raw32_generation_handoff.py\", line 293, in <lambda>\n    return self._run(\"admit_closed_encoding\", lambda row: self._meter(\n                                                          ~~~~~~~~~~~^\n        row, \"complete-parent-handoff-admission\", dict(admission_calls=1),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        lambda: compute(row)))\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/full_input_bank_r383/context_input_bank.py\", line 131, in _meter\n    result = body()\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/memory_generation_handoff_v2/raw32_generation_handoff.py\", line 295, in <lambda>\n    lambda: compute(row)))\n            ~~~~~~~^^^^^\n  File \"/content/hepta_jobs/f9d397e9-2e75-40d4-9149-bc452b195422/work/handoff8_runtime_v1/repo/research/ndu_completion_20261219/dynamic_joint_generation/memory_generation_handoff_v2/raw32_generation_handoff.py\", line 149, in compute\n    self._parent_attempt = evidence\n                           ^^^^^^^^\nUnboundLocalError: cannot access local variable 'evidence' where it is not associated with a value\n",
+      "type": "UnboundLocalError"
+    },
+    "stage": "main"
+  }
+}
