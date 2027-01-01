@@ -1,0 +1,60 @@
+{
+  "schema": "R386_MEMORY_SNAPSHOT_NORMAL_GATE_PLAN_V1",
+  "status": "UNRUN",
+  "source_commit": "a757ad8bcf1236d1bef28037188baa7a8bb83828",
+  "candidate": "SOURCE_FREEZE.json",
+  "required_guard_sequence": [
+    "Recover full isolated checkout of the exact source commit and normal workspace inputs",
+    "Verify complete before blob and new test path absence; apply exact patch",
+    "Verify complete after/source/lock/AGENTS identities and normal runtime resources",
+    "Execute TEST, then FIX, then FMT only after each actual predecessor succeeds",
+    "Retain real H identity/status/full streams/results and final source diff; do not rerun tests after FIX or FMT"
+  ],
+  "commands": [
+    {
+      "stage": "TEST",
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-state"
+      ]
+    },
+    {
+      "stage": "FIX",
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-state"
+      ]
+    },
+    {
+      "stage": "FMT",
+      "cwd": "codex-rs",
+      "argv": [
+        "just",
+        "fmt"
+      ]
+    }
+  ],
+  "profiles_features_retries_timeouts": "Use unchanged repository normal runner/profile and resource-reviewed owner; no new limits chosen in this source packet",
+  "changed_crates": [
+    "codex-state"
+  ],
+  "full_suite_required_by_changed_paths": false,
+  "tests_defined": 3,
+  "existing_tests_unchanged": 40,
+  "tests_executed": 0,
+  "compiler_executed": 0,
+  "no_cargo_test": true,
+  "no_dependency_or_lock_edits": true,
+  "no_test_filter_to_replace_package_gate": true,
+  "no_sandbox_changes": true,
+  "resource_ready": false,
+  "resource_note": "Root owns normal resource qualification / H dispatch. No current machine availability is inferred here."
+}

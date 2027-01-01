@@ -1,0 +1,70 @@
+{
+  "schema": "R386_MEMORY_PHASE2_SNAPSHOT_SOURCE_FREEZE_V1",
+  "status": "SOURCE_ONLY_RUST_UNRUN",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "canonical_audit_base": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "design_parent": "7db5844140eb7433add4b0f50677f6d1f0b4d8a8",
+  "applicability_commit": "a757ad8bcf1236d1bef28037188baa7a8bb83828",
+  "scope": "One memory-DB read snapshot for all Phase2 selector candidate pages and payload hydration. Existing state-DB eligibility checks remain live and separate.",
+  "changes": [
+    {
+      "path": "codex-rs/state/src/runtime/memories.rs",
+      "before": {
+        "git_blob_sha": "c23494b97494141879154d6c2341ad552a3eee7e",
+        "bytes": 203148,
+        "sha256": "1479be4b0dcb2814322bb44be26ba0bdae785b9040e37a51223302dea8ffa1d6"
+      },
+      "after": {
+        "git_blob_sha": "695301421cc1c6f5f7385c42912460ac843342ca",
+        "bytes": 203483,
+        "sha256": "de7eefdea4f4710b84268e5f2d81598ac31d46e180c51a28009bed4a40cf9131"
+      }
+    },
+    {
+      "path": "codex-rs/state/src/runtime/memories_selection_snapshot_tests.rs",
+      "before": {
+        "required": "absent",
+        "evidence": "receipts/current_new_tests.original.json"
+      },
+      "after": {
+        "git_blob_sha": "9dc458b44a1594740bc88e32784fea2d69169535",
+        "bytes": 10456,
+        "sha256": "5a388378b40f5ff0b74e5ddfc5baae29082751c69e7940d5fba7d3d01c939128"
+      }
+    }
+  ],
+  "unchanged": [
+    "All 40 existing Tokio test definitions and bodies in memories.rs",
+    "SQL text, bindings, n/cutoff/page-size rules, sort order, source watermark checks",
+    "State DB eligibility lookups, ownership tokens, leases, accounting, retry policy and schema",
+    "Cargo manifests, Cargo.lock, BUILD.bazel, normal runner and feature flags"
+  ],
+  "expected_test_definitions": [
+    "phase2_selection_keeps_one_snapshot_when_usage_reorders_pages",
+    "phase2_selection_hydrates_the_same_snapshot_after_output_replacement",
+    "cancelling_phase2_selection_releases_its_single_connection_snapshot"
+  ],
+  "static_result": {
+    "file": "checks/STATIC_CHECK_RESULT.V2.json",
+    "kind": "saved-source byte/shape checks only",
+    "pass": 25,
+    "fail": 0,
+    "source_changes": 331
+  },
+  "actual_execution": {
+    "h": 0,
+    "sql": 0,
+    "rust_compile": 0,
+    "rust_test": 0,
+    "model": 0,
+    "provider": 0,
+    "ordinary_ref_writes": 0
+  },
+  "scope_limits": [
+    "Not a cross-database snapshot or revocation-at-return guarantee",
+    "Not a global cap on history scanned or WAL growth",
+    "Cancellation rollback/connection return depends on the existing live SQLx/Tokio runtime",
+    "No before/after regression has been executed in this packet"
+  ],
+  "adoption": false
+}
