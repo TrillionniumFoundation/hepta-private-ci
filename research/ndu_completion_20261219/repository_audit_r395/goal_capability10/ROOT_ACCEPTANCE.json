@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.repository.audit.goal-capability.root-acceptance.v1",
+  "status": "PASS",
+  "fixed_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "denominator": 3898,
+  "accepted_before": 2005,
+  "accepted_after": 2015,
+  "remaining_after": 1883,
+  "steps": [
+    {
+      "label": "goal4",
+      "remaining_before": 1893,
+      "remaining_after": 1889,
+      "new_sources": 4,
+      "source_lines": 1764,
+      "source_bytes": 65353,
+      "packet_blob": "137d4b8d868126c8217689d5f8e81e1ac3bb1058"
+    },
+    {
+      "label": "capability6",
+      "remaining_before": 1889,
+      "remaining_after": 1883,
+      "new_sources": 6,
+      "source_lines": 1410,
+      "source_bytes": 51417,
+      "packet_blob": "23d19a8e2a9772fde768996119df76ee859912f4"
+    }
+  ],
+  "source_lines": 3174,
+  "source_bytes": 116770,
+  "whole_packet_members_checked": 36,
+  "ordered_original_rows_and_fields_preserved": true,
+  "root_fresh_identity_commit": "57c7b86a93a38bf70923f0cdc548aec957c2a6b6",
+  "root_fresh_all_ten_sources_equal": true,
+  "support_and_current_identity_credit": 0,
+  "semantic_basis": "Delegated complete EOF source reads; root complete semantic notes, exact coverage and source identity joins.",
+  "root_did_not_claim_ten_independent_full_semantic_rereads": true,
+  "findings": [
+    "No new confirmed P0/P1. Goal runtime effects require the full request lifecycle for cancellation claims.",
+    "InMemoryThreadStore is a tests/debug adapter, not production StateRuntime goal storage.",
+    "Capability discovery accepted UTF-8 payload bound is not an aggregate serialized-response or total I/O bound."
+  ],
+  "counterevidence": [
+    "Goal API holds a prepare/write permit and uses expected_goal_id.",
+    "Sandbox fallback retains the original per-root sandbox parameters.",
+    "Captured environment handles and real caller root bounds restrict lower-level interpretations."
+  ],
+  "no_rust_tests_run": true,
+  "h_calls": 0,
+  "model_calls": 0,
+  "production_activation": false
+}
