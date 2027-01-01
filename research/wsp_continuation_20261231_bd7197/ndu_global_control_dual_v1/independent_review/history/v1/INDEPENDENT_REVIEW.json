@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.ndu-global-control-dual.independent-static-review.v1",
+  "review_status": "SCALAR_THEOREMS_PASS_BELLMAN_SCOPE_CLARIFICATION_REQUIRED",
+  "review_pass": false,
+  "scalar_identity_and_parameter_error_bound_pass": true,
+  "source": {
+    "original_path": "/workspace/scratch/bd719729a748/wsp_active_20270101/ndu_global_control_dual_v1/THEOREM_ZH.md",
+    "bytes": 10480,
+    "sha256": "0307c3263b1ce4722a96c3e191d24f539be83a60efac8af432a354555520e47e",
+    "terminal_LF": true
+  },
+  "checks": [
+    {
+      "name": "L2 identity and unique optimum",
+      "pass": true,
+      "detail": "Complete the square in b, then AM-GM or direct differentiation for positive lambda. beta>0 and Delta>0; each policy may induce a different law."
+    },
+    {
+      "name": "Compact domain and outer maximum",
+      "pass": true,
+      "detail": "For a nonempty policy class with a common finite support interval, each policy optimizer lies in D. Supremum order exchange is sup/sup, and uniform Lipschitz continuity gives outer attainment; inner policy attainment is not implied."
+    },
+    {
+      "name": "Parameter derivative bounds",
+      "pass": true,
+      "detail": "Partial lambda lies in [-R^2,R^2/4], partial b magnitude at most beta R. These bounds hold uniformly over the fixed policy class on D."
+    },
+    {
+      "name": "Four deterministic-policy counterexample",
+      "pass": true,
+      "detail": "All four NDU expressions, inequalities, b*=1/2, lambda*=4/sqrt(5), and the fixed-parameter action comparison are correct."
+    },
+    {
+      "name": "Continuation Bellman formula",
+      "pass": false,
+      "detail": "The displayed equality requires an admissible strategy class stable under history/state pasting, with all cross-state constraints represented, or must be identified as a full-feedback relaxation. Markov sufficiency alone does not establish equality for arbitrary protected shared-weight P."
+    }
+  ],
+  "findings": [
+    {
+      "id": "GC1",
+      "severity": "scope_condition_required",
+      "section": "3",
+      "finding": "Move the policy-class closure/relaxation condition next to the Bellman equality. Section 6 already explains the broader-vs-restricted distinction but does not make the local antecedent mathematically sufficient."
+    },
+    {
+      "id": "GC2",
+      "severity": "clarification",
+      "section": "5",
+      "finding": "For a claim over randomized policies, add the convex-in-law argument: J is a supremum of affine functionals of the law, so mixing the four deterministic laws cannot improve on their largest value. Alternatively restrict the example's P to the four deterministic strategies."
+    },
+    {
+      "id": "GC3",
+      "severity": "clarification",
+      "section": "4",
+      "finding": "State B is a subrectangle of D; derivative constants were established only on D."
+    }
+  ],
+  "evidence_limits": {
+    "source_text_read_only": true,
+    "source_modified": false,
+    "mathematical_derivation_only": true,
+    "numerical_cases": 0,
+    "model": 0,
+    "forward": 0,
+    "H": 0,
+    "SDK": 0,
+    "VM": 0,
+    "native": 0,
+    "production_admitted": false
+  },
+  "prior_review_not_rewritten": true
+}

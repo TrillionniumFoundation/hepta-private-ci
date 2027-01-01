@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.two-parameter-stage-a.protocol.v1",
+  "execution_id": "wsp-bd719729-two-parameter-stage-a-colab-v1",
+  "revision": "v1",
+  "research_date": "2027-01-01",
+  "timezone": "America/New_York",
+  "scientific_scope": "ORIGINAL_TRAIN_EXACT_PARAMETER_DOMAIN_ONLY",
+  "source_status": "SOURCE_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_ROOT_ADMISSION",
+  "source_freeze_is_execution_permission": false,
+  "task": {
+    "representations": [
+      "hcsn",
+      "ewma"
+    ],
+    "fixed_old24": "Keep current nonnegative primary old24 unchanged; budget relative to original zero-q parent.",
+    "family": "a'_h=gamma+alpha*(a_h-mean(a)); alpha in[0,1], gamma>=0, every a'_h>=0",
+    "anchor": "(alpha,gamma)=(1,mean(a)); exact current raw field must pass original stored-q halfspaces; failure is source/construction discrepancy.",
+    "budget": "Weighted physical two-row L1 relative to original parent <=4, with current old24 fixed spend included.",
+    "output_domain": "All370 halfspaces per representation and alpha=0 real interval / inward nonnegative finite F32 halfword range only.",
+    "not_permitted": [
+      "candidate selection/materialization",
+      "new stored features/filter",
+      "score or consumer evaluation",
+      "model forward/backward",
+      "training/solver",
+      "new seed/sample",
+      "Gaussian TRAIN substitution",
+      "evaluation64/1536 reuse",
+      "production/ACT/financial action"
+    ]
+  },
+  "data": {
+    "data_files": 9,
+    "data_bytes": 479120,
+    "original_training_rows": 384,
+    "protected_rows_per_representation": 354,
+    "independent_full48_anchor_rows": 708,
+    "all_training_rows_parsed": true,
+    "lexical_label_and_latent_exposure": "Both are present in mixed JSON and decoded; neither is consulted for selection, constraints or objectives.",
+    "unused_npz_members": "CRC/SHA only, no array decode; full original archive bytes retained.",
+    "required_npz_containers": 5,
+    "required_npz_arrays": 10,
+    "standalone_q_array": 1,
+    "npz_allow_pickle": false,
+    "finite_f32_check_count": 768,
+    "q_f64_words": 9216,
+    "old_feature_f64_words": 18432
+  },
+  "numerical": {
+    "helper": {
+      "bytes": 7754,
+      "sha256": "0b8d7ed76c9058d05486be83d9ae9fece2192b161bf111c222d79023b0516cf7",
+      "unchanged": true
+    },
+    "reference_source_blob": "75b88a075e549f116f76cb4ec8dfba45060f92bf",
+    "reference_use": "Source-level adaptation of input provenance checks; original ray helper is neither imported nor invoked.",
+    "all_numeric_values": "Exact Fraction values from original IEEE32/64 words; JSON feature/RMS/margin numbers are rounded once by CPython float and interpreted exactly.",
+    "finite_F32_word_policy": "Accept finite words, preserving original signed-zero bytes; exponent255 rejected. No write/rounding of candidate.",
+    "Gamma99": "99/(2^53-99)",
+    "underflow": "196/2^1074",
+    "independent_anchor": "For each protected row recompute all48 exact dot/absolute scale and signed lower margin, compare helper's anchor slack exactly.",
+    "halfspaces_per_representation": 370,
+    "halfspaces_total": 740,
+    "first16_anchor_checks": "alpha>=0, alpha<=1, gamma>=0,12 coefficient nonnegative conditions, original parent budget.",
+    "alpha_zero": "One exact interval reduction per stem; nonempty is not general2D feasibility. Empty interval/grid is valid negative output.",
+    "searches": "Original helper's two monotone word bisections only for each nonempty real alpha0 interval; at most4 searches and31 iterations/search. Empty real interval runs0 searches for that stem.",
+    "endpoint_independence": "Independent bit_length/quotient floor-ceil IEEE32 arithmetic, no extra bisection, verifies helper first/last/count. Nonempty range verifies first,last and available predecessor/successor against every halfspace.",
+    "actual_readout_enclosure_checked": false,
+    "feature_generation_error_checked": false,
+    "score_interpretation": "708 reference rational expressions are margin/geometry verification, not calls to an actual F64 scoring kernel. Nonzero arithmetic cost is fully acknowledged.",
+    "strict_action_warning": "Required margin0 does not itself prove a strict score>0 action preserved; actual scorer and F32 candidate verification remain future gates."
+  },
+  "counter_semantics": {
+    "helper_enter_return_raise": "Exact entry/return/exception counts around unchanged helper.",
+    "array_row_product_counts": "Completed validations/iterations only; do not claim attempted-completion bounds inside interrupted standard-library calls.",
+    "mixed_json_counts": "Per decoded row with named fields; decoded labels unused.",
+    "binary_iterations": "Not instrumented inside unchanged helper; only source-inferred bound31/search, at most124; actual successful search count0,2,4 inferred from real-interval branch.",
+    "primitive_scalar_count": "Not exhaustively instrumented; exact independent dot products33984 and scale products33984, weighted-cost terms96.",
+    "expected_complete": {
+      "derive": 2,
+      "interval": 2,
+      "grid": 2,
+      "helper_compile": 1,
+      "helper_exec": 1,
+      "helper_f32_decodes": 384,
+      "independent_field_f32_decodes": 384,
+      "rms_decodes": 96,
+      "margin_decodes": 708,
+      "halfspace_reductions": 740
+    },
+    "maximum_neighbor_word_checks": 8,
+    "maximum_neighbor_halfspace_checks": 2960,
+    "before_actual_execution_all_counts": 0
+  },
+  "resource": {
+    "route": "normal installed hepta-compute plan/execute/inspect/collect",
+    "provider_preference": "colab",
+    "private_profile": "private-cpu-process-60-v1",
+    "normal_provider_wall_seconds": 60,
+    "provider_cpu_soft_hard": [
+      45,
+      46
+    ],
+    "provider_address_space_bytes": 1073741824,
+    "provider_file_bytes": 4194304,
+    "provider_one_cpu": true,
+    "provider_nice": 15,
+    "provider_cgroup_enforced": false,
+    "self_wall_from_entry_seconds": 30,
+    "self_work_deadline_seconds": 24,
+    "self_finalization_reserve_seconds": 6,
+    "self_cpu_soft_hard": [
+      20,
+      22
+    ],
+    "self_address_space_bytes": 268435456,
+    "self_file_bytes": 4194304,
+    "self_deadline_scope": "Entry monotonic timestamp after importing time; final success requires after-fsync check before30s. Provider owns whole child including bootstrap under60s.",
+    "cgroup_or_fully_fixed_runtime_claim": false,
+    "python": {
+      "version_info": [
+        3,
+        13,
+        18
+      ],
+      "path": "/usr/bin/python3.13",
+      "bytes": 6536120,
+      "sha256": "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f",
+      "byteorder": "little",
+      "optimize": 0
+    },
+    "explicit_numerical_imports": [],
+    "python_stdlib_only": true,
+    "startup_internal_rng_exhaustively_measured": false
+  },
+  "custody": {
+    "private_input_files": 15,
+    "source_entry_separate": true,
+    "private_total_limit_bytes": 8388608,
+    "private_individual_limit_bytes": 4194304,
+    "private_bundle_limit_bytes": 9437184,
+    "input_names": [
+      "TRAIN_EPISODES.jsonl.gz",
+      "TRAIN_FIELDS.npz",
+      "ORIGINAL_CONSTRAINTS.json",
+      "ORIGINAL_FIELDS.npz",
+      "POSTERIOR_FIT_RESULT.json",
+      "POSTERIOR_FIELDS.npz",
+      "POSTERIOR_JOINT.npy",
+      "HCSN_FIELDS.npz",
+      "EWMA_FIELDS.npz",
+      "two_parameter_contract.py",
+      "STAGE_A_PROTOCOL.json",
+      "INPUT_DESCRIPTORS.json",
+      "SOURCE_FREEZE.json",
+      "SOURCE_REVIEW.json",
+      "ROOT_ADMISSION.json"
+    ],
+    "original_private_data_embedded_in_entry": false,
+    "input_environment": "HEPTA_PRIVATE_INPUT_ROOT",
+    "before_after_all15_and_entry": true,
+    "source_freeze_members": "9 data + original helper + protocol + input descriptors. Root review/admission bind freeze without a hash cycle; normal private manifest binds all15.",
+    "source_and_context_are_not_production_authority": true,
+    "output_artifacts": [
+      "TWO_PARAMETER_STAGE_A_COMPLETE.private.zip",
+      "STAGE_A_SUMMARY.json"
+    ],
+    "output_zip_plus_summary_less_than_bytes": 4194304,
+    "maximum_zip_members": 64,
+    "maximum_uncompressed_archive_bytes": 12582912,
+    "final_provider_attestation": "Provider mutates its normal attestation after child exits; final after-child receipt is auto-collected separately. Archive preserves observed before-child attestation only.",
+    "publish_policy": "Private complete input/output archive goes to Library. Public Git source/protocol/review may expose hashes and aggregate counts only, not protected rows/halfspaces/raw inputs/route capability values."
+  },
+  "lifecycle": {
+    "one_attempt": true,
+    "retry": false,
+    "namespace_create_only": true,
+    "originals_unchanged": true,
+    "partial_prefix": "First completed stem and complete halfspaces/anchor rows fsynced before next stem; helper entry/return/raised and successful prefix counts retained.",
+    "prebinding_failure": "Before owned output directory exists, normal provider stderr and terminal retain failure; no fabricated complete artifact.",
+    "empty_is_successful_analysis": true,
+    "anchor_failure_is_failed_analysis": true,
+    "authoritative_success": "Source/input binding, exact checks, both stems complete, output fsync<30s, real child/provider exit0, successful collect and provider input-after attestation. A completed JSON never overrides nonzero outer exit.",
+    "provider_runtime_release": "Use only normal owned runtime cleanup/collect; record actual lifecycle. No profile edits or account rotation."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--request-id",
+    "wsp-bd719729-two-parameter-stage-a-colab-v1",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "60",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-two-parameter-stage-a-bd719729-colab-v1/stage_a_colab.py",
+    "--private-input-manifest",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-two-parameter-stage-a-bd719729-colab-v1/PRIVATE_INPUT_MANIFEST.json",
+    "--colab-private-inputs-v1",
+    "--artifact",
+    "TWO_PARAMETER_STAGE_A_COMPLETE.private.zip",
+    "--artifact",
+    "STAGE_A_SUMMARY.json",
+    "--json"
+  ],
+  "cwd": "/home/qian-qi",
+  "idempotency_key": "wsp-bd719729-two-parameter-stage-a-colab-v1-normal-plan-v1",
+  "timeout_seconds": 90,
+  "nice": 15
+}

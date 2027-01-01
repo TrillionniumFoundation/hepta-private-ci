@@ -1,15 +1,20 @@
 # Hepta Weight-Space Programming 连续研究
 
-更新：2027-01-01 14:34:13 America/New_York（19:34:13 UTC）。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
+更新：2027-01-01 15:40 America/New_York（20:40 UTC）。本目录保留实际 checkpoint、证明、源码、固定实验、失败与当前范围。
 
 **已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验；85 项目标字离线资格与 Q32 3,444 条记录的实际运行、独审和完整保全；实际 48 维五设计消融与独审；正常 Colab WSP 编译器有限复现、最小修补与独审。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
 
-新增 R24：联合 587 项原生操作实际全过、完整原件保全；48 维消融的新保存件审计实际通过且完整私包已入 Library；收益耦合和正值过滤数学独审通过其条件范围。两参数 TRAIN 可行性与 NDU 原生算子资格正在准备。
+新增 R25：NDU 条件算术核实际 18 VM / 18 native 通过；总体矩界与全局控制证明通过数学复核。Stage A 正常 Colab 在科学提交前拒绝非本任务环境，原失败保留。Pocket4 新观察定位窗口、owner 未登记与行情连接故障。587/NDU 新包保存在 ROG；本地离线使 Library 交付待完成。
 
 ## 当前入口
 
 | 内容 | 入口 |
 |---|---|
+| NDU u512 实际原生结果 | [ndu_u512_v1/actual](ndu_u512_v1/actual/README_ZH.md) |
+| 全局 NDU 与 Continuation Q | [证明](ndu_global_control_dual_v1/THEOREM_ZH.md) |
+| 总体矩域与 cluster 界 | [ndu_cluster_moment_bounds_v1](ndu_cluster_moment_bounds_v1) |
+| Stage A 与正常云拒绝 | [调度记录](two_parameter_stage_a_v1/actual_dispatch/README_ZH.md) |
+| 新包准确传输状态 | [r25_archive_transfer_state](r25_archive_transfer_state) |
 | 本轮完整结果与阻塞项 | [CURRENT_RESULTS_20270101_ZH.md](CURRENT_RESULTS_20270101_ZH.md) |
 | 机器可读状态及历史 | [CURRENT_EVIDENCE_STATUS.json](CURRENT_EVIDENCE_STATUS.json) |
 | 全研究报告与前序细节 | [WSP_CONTINUATION_REPORT_ZH.md](WSP_CONTINUATION_REPORT_ZH.md) |

@@ -1,9 +1,45 @@
 # 本轮连续研究结果与当前阻塞项（2027-01-01）
 
-本轮新增完成联合 587 项 HIA 原生事务：768 个目标权重字的安装与恢复，与同一私有预算接收器逐字连接，随后 582 项完整图像范数核验全部通过。完整原件已经一次性保全。实际 48 维五设计消融的原始 ZIP 恢复后，新身份的独立保存件重算实际通过并已完整进入 Library。收益尾部传递和正值过滤舍入界也完成独立数学复核。接续工作是实际 TRAIN 上受保护两参数族的 Colab 可行性，以及 NDU 整数核的真实原生资格；这两项当前尚未执行。生产采用与真实交易仍为 0；所有阻塞项和 20 小时连续研究均未宣布完成。
+R25 完成 NDU 条件算术核的真实原生资格，总体矩界和全局 NDU 控制证明通过独立数学复核。Pocket4 新观察定位前向窗口等待、未登记 owner 与实际行情连接故障。两参数 Stage A 在正常 Colab 科学提交前被所有权检查拒绝，尚无数值结果。生产采用和真实交易仍为 0；全部 blocker 与 20 小时持续研究均未宣布完成。
 
+## R25：实际执行与数学进展
 
-## R24 新增：事务闭合、原始记录保全与数学独审
+[完整 NDU 源、审阅和实际记录](ndu_u512_v1/actual/README_ZH.md)：原 16 次编码得到 9 合法实例、7 次宿主拒绝；独立 Fraction 参考产生 7 个 Core status 0 和 2 个 κ 边界 status 2。18 VM、18 native 均符合完整预期输出长度及哈希，计 36 个输入/输出比较和 72 个缓冲区身份。两角色使用同一 ELF，因此这里检验算术实现，没有把它作为编辑后的模型收益对照。外部科学终态 succeeded / exit 0；实测 wall 前缀 17.569195892 秒，120 秒为预算。新模型、梯度、科学采样、候选优化、参数 owner 和生产采用调用均为 0。
+
+113 份原件共 3,480,899 字节，609,847 字节 ZIP 含 116 成员，保存实际 50,976 字节 ELF 与关闭的 SDK store。预期输出原字节、实测完整缓冲区长度/哈希均保留；实测输出原字节和外部完整 Runtime 镜像未保存。
+
+[全局 NDU 控制证明](ndu_global_control_dual_v1/THEOREM_ZH.md) 和独立审阅给出
+\[
+J(\pi)=\mathbb EG^\pi-\beta\Delta(\sqrt{1+\operatorname{Var}(G^\pi)/\Delta}-1)
+=\max_{\lambda>0,b}\{\mathbb E[(1+2\lambda b)G^\pi-\lambda(G^\pi)^2]-\lambda b^2-\Delta\lambda-\beta^2\Delta/(4\lambda)+\beta\Delta\}.
+\]
+每个策略可拥有不同的收益 law；共有界收益下得到紧搜索域及统一 Lipschitz 上界。Continuation Q 应针对全局固定的两个标量、完整累计收益/费用/停止重置状态和终端效用计算。逐状态重选局部 NDU 的四策略反例已给出。首次审阅发现的策略类缺口已补齐：Bellman 等式要求完整反馈类与历史拼接闭包；任意受保护神经参数族未证明同值时只得到松弛。原缺口及未通过审阅保留。当前负 Brier Q32 消费者尚未替换为这个全局消费者，数学 PASS 不代表实际端到端收益。
+
+[矩域证明和精确参考](ndu_cluster_moment_bounds_v1) 给出支持在固定区间、满足 \(\mu^2\le\nu\le\mu\) 的全部可行 law 的 NDU 精确上下界，处理空域、退化范围及端点/内部驻点；下界不能错误截断到收益下限。参考使用有理数、整数平方根及带余项的对数级数。固定 \(K\) 个 law、独立 cluster 向量及预先固定权重的两矩统一半径为
+\[
+t=\sqrt{\tfrac12\sum_r w_r^2\log(4K/\delta)}.
+\]
+等大小的 \(n\) 对样本对应 \(1/n\)，不能用 \(1/(2n)\)；二阶矩平均成员平方而非 pair 均值平方。基础集中界见 [Hoeffding (1963), JASA 58(301), 13–30](https://www.tandfonline.com/doi/full/10.1080/01621459.1963.10500830)。实际收益范围、风险参数、独立性、抽样设计和 ε/η 仍需当前模型绑定。新有限核验包仅完成源码冻结，数值尚未执行。
+
+## Stage A 与 Pocket4 的新事实
+
+[Stage A 完整调度记录](two_parameter_stage_a_v1/actual_dispatch/README_ZH.md) 保留 9 原输入与 15 私有输入的逐字封存和独立源审阅。qiqian 首次计划预检在写入计划前拒绝已有 assignment；Root 根据正常 inventory 初次选择当时空闲的 sunfo，冻结相同科学代码、输入与预算。execute 随后得到非本任务 runtime，provider REJECTED / COLAB_RUNTIME_NOT_TASK_OWNED，runtime/kernel submit 均为 0。正常 inspect/collect 保持拒绝并释放预约。H 控制命令 exit 0 不代表科学通过。
+
+观察与期间 assignment/inventory 变化相容，创建者未确认。完整 229,778 字节原始调度回执已在 ROG 保全；原拒绝身份不重放、不绕过所有权。新身份的正常 plan→核验→execute 紧接流程正在准备，算法、输入和科学预算保持不变。
+
+Pocket4 v9 在 20:29:07 UTC 实际成功，完整 stdout 为 374,086 字节，SHA-256 b7eabd002d657a35d87df76eeed27019dbc321843eb4a6a71c260d88c18eacf6。控制器 114 COMPLETED、2 FAILED、0 RUNNING，仍为前向窗口 hold；本次 memory PSI avg10/60 都为 0，资源 blocker 为空。mature/new_mature 缺失，保持 UNKNOWN。canonical false 来自未登记配置与源码常量，不是连接探测。
+
+行情段 152 次 socket 连接失败、0 报价；固定 tools/supervisor socket 缺失，TCP 4002 无监听，execution auto-restart/status6。完整 source-health 单 fd 读取仍显示陈旧报价，24 项 operational probes 不能当训练行。父子 adapter 及消费元数据 SHA 未变，live-serving 模型身份未建立。观察没有刷新报价/标签、前向、训练、控制服务或下单。私 stdout、process status 和页身份已在 Pocket4 任务目录 create-only 保全。
+
+## 环境中断与开放事项
+
+本地执行器再次离线。587 原包 13,671,012 字节与 NDU 原包 609,847 字节均在原截止内完成远端全 SHA 校验，ROG 原件不变；587 本地最后确认 12,386,304 字节，随后 receiver 写入 UNKNOWN。两份新包的 Library 保存尚未完成，见[准确传输状态](r25_archive_transfer_state)。原 48 维恢复审计的完整 Library 保存保持有效；没有重启 UNKNOWN receiver 或延长原期限。
+
+仍开放：实际数据入口及新 cohort；完整收益、风险参数、策略可实现性与全局 Q 的真实绑定；端到端金融价值与训练基线比较；全 A 浮点前向域；原 Colab 收尾资源门；完整作者 REA 私有会话/checkpoint；587 保存结果的完整独立算术审计。以下保留前序记录，当前状态以 R25 本节和机器状态文件为准。
+
+---
+
+## R24 历史记录：事务闭合、原始记录保全与数学独审
 
 ### 联合 587 项实际结果
 
