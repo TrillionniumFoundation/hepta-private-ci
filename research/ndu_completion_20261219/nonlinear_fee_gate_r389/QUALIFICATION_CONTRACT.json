@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.nonlinear-fee-gate.saved8.physical-contract.v1",
+  "status": "SOURCE_ONLY_NOT_DISPATCHED",
+  "operation_key": "ndu-nonlinear-fee-gate-saved8-282018-r388-v1",
+  "execution_root": "/workspace/scratch/282018167c22/r388_saved_fee_gate8_execution_v1",
+  "entry": "qualify_saved_fee_gate8.run_saved_fixed8(raw, accepted_join, contract, report)",
+  "entry_calls_allowed": 1,
+  "original_source_package_blob": "83cde8ec89ba4a55b751356a30cefee9999a9a9b",
+  "original_source_package_sha256": "eede41a999720df23318d4f4b8a2f65929c87e30b832c43b5cb47a398ea862fa",
+  "unchanged_runtime_modules": [
+    "exact_fee_gate_adapter.py",
+    "nonlinear_fee_gate.py",
+    "nonlinear_fee_gate_saved.py",
+    "qualify_saved_fee_gate8.py"
+  ],
+  "input_read_cap_bytes": 2097152,
+  "input_reads": "Complete no-follow regular-file reads with stable fstat and EOF size equality before, at numerical use, and after the call.",
+  "input_set": [
+    "inputs/NONLINEAR_RESULT.original.json",
+    "inputs/ROOT_SAVED_JOIN.original.json",
+    "inputs/SAVED_FIXED8_INPUT.json"
+  ],
+  "expected_original_RESULT": {
+    "bytes": 1621089,
+    "sha256": "b50aa6efc1f0414f56e39394ee74c761aa1b10d1c0f1337d96fb2dc7a3cbdbd2"
+  },
+  "expected_original_ROOT_SAVED_JOIN": {
+    "bytes": 12967,
+    "sha256": "17e0b9308fa6df3b4d51e2db758592001793f6e42c246a108cffc1cb81921ec3"
+  },
+  "counts_on_success": {
+    "saved_consumer_entered": 8,
+    "saved_consumer_returned": 8,
+    "explicit_pack": 8,
+    "record_validation_pack": 8,
+    "workload_validation_pack": 8,
+    "total_pack": 24,
+    "gate_true": 4,
+    "gate_false": 4
+  },
+  "new_H_risk_sqrt_isqrt_model_provider_native_calls": 0,
+  "original_qualification_calls": 0,
+  "hand16_called": false,
+  "workload_function": "ndu_gate",
+  "workload_is_unexecuted_exact_UTF8": true,
+  "resource_limits": {
+    "CPU_soft_seconds": 120,
+    "CPU_hard_seconds": 150,
+    "AS_bytes": 536870912,
+    "FSIZE_bytes": 67108864,
+    "NOFILE": 64,
+    "CORE": 0,
+    "one_eligible_CPU": true,
+    "nice_minimum": 15,
+    "child_alarm_seconds": 180,
+    "parent_wait_seconds": 195,
+    "cleanup_wait_seconds": 5,
+    "free_disk_floor_bytes": 268435456
+  },
+  "complete_RESULT_cap_bytes": 2097152,
+  "outer_capture_each_readback_cap_bytes": 2097152,
+  "outer_capture_cap_is_not_an_OS_rlimit": true,
+  "actual_launch_performed": false,
+  "approval": "ROOT_ONLY_AFTER_FULL_SOURCE_REVIEW",
+  "failure_semantics": [
+    "Preserve the first scientific or identity error separately from later IO or cleanup errors.",
+    "Preserve caller-owned mapping prefixes and complete retained JSON when serialization stays within its cap.",
+    "On complete RESULT retention failure, report failure and a bounded terminal summary; do not claim the missing JSON is durable.",
+    "An attempted Popen without a returned child object is an unknown launch outcome, not zero launches.",
+    "Every acquired child without confirmed termination receives the existing bounded kill-and-reap path.",
+    "No retry or same-key replay after a failed or unknown launch.",
+    "Signals observed by the installed handler fail the owner; no atomic signal-free exit window is claimed."
+  ],
+  "all_external_physical_model_cost_machine_FP_and_native_admission_remain_false": true,
+  "standard_library_closure_pinned": false
+}
