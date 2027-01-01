@@ -2,6 +2,10 @@
 
 ## 当前综合结论、数值资格与真实 native 历史
 
+[固定有限网格的统一数值误差界](positive_filter_roundoff_r0/RESULT_ZH.md)已完成源级推导、独立审阅与唯一只读精确检查：t≤64后验相对/L1误差<2^-43，累计证据相对误差<2^-44；4模型/792正正规字及197有理不等式通过。范围限定为固定输入与正规RNE算法，不把它记作新native轨迹、连续积分全域证明或任务收益。
+
+本轮 [hazard prior真实原生资格](hazard_prior_native_r1/RESULT_ZH.md)完成402调用/390完整帧；[完整episode精确拟合](hazard_prior_exact_fit_r0/RESULT_ZH.md)完成38个穷举对照及Q24资格；[两族完整保存件审计](new_seed_saved_state_review_r0/SAVED_STATE_REVIEW_ZH.md)保留high-hazard改善与IID退化。原R0观察器失败及原新seed outer失败均未改写。HIA整数选择、普通启动冷撤回和业务净收益分别继续验证。
+
 [Gaussian 正式原生接入与活动源码](gaussian_native_integration_r5/README_ZH.md)已完成并保留并发 Phase 修复：固定 3b 的 578 项、固定 ead9 的 604 项均实际全通过；ff52 后续只运行 4 项受影响用例并通过。最终 24 源、独立原件核对和精确差异已保留。OOM 故障恢复与业务 owner 采用继续单独推进。
 
 [PRED解析学习信号](prior_score_eligibility_r0/THEORY_AND_HIA_ELIGIBILITY_ZH.md)已用独立前向tangent核对63条历史/126个下一观察/504个导数分量，10项汇总通过；同时保留Q24零和的1 LSB残差及同历史posterior重装prior的证据重复计数。它补的是具体损失的解析信号，未接入owner采用。

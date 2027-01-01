@@ -113,6 +113,11 @@ CURRENT_MAIN_CONTINUATION_DIGEST = (
 )
 CURRENT_MAIN_CONTINUATION_COMMIT = "c89c01b0ddc8184174589f893393fe78ecd78176"
 CURRENT_MAIN_CONTINUATION_TREE = "342d759ce4799ffd8a9b5a2ebd9a6f0a0277db97"
+CURRENT_SOURCE_CAPSULE_PATH = "scripts/codespell_fixed_source_capsule_review.json"
+CURRENT_SOURCE_CAPSULE_DIGEST = (
+    "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
+)
+CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -569,6 +574,31 @@ def load_main_continuation_review(data, expected_digest):
     )
 
 
+def load_source_capsule_review(data, expected_digest):
+    """Bind one later fixture payload without changing any earlier review."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("fixed source capsule review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != CURRENT_SOURCE_CAPSULE_COMMIT
+        or review.get("prior_main_continuation_sha256")
+        != CURRENT_MAIN_CONTINUATION_DIGEST
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("fixed source capsule source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-fixed-source-capsule-review",
+        (1, 1, 0),
+        {"encoded source payload"},
+    )
+
+
 def combine_main_sync_review(current, main_review):
     """Count an identically bound shared source once; reject other overlap."""
     current_files, current_expected, current_warnings = current
@@ -790,6 +820,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), continuation
         )
+        capsule_path = root / CURRENT_SOURCE_CAPSULE_PATH
+        capsule = load_source_capsule_review(
+            capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
+        )
+        capsule_blob = actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), capsule
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -875,6 +913,8 @@ def main():
             raise ValueError("main scan review changed during scan")
         if actual_blob(root, CURRENT_MAIN_CONTINUATION_PATH) != continuation_blob:
             raise ValueError("main continuation review changed during scan")
+        if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
+            raise ValueError("fixed source capsule review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -887,6 +927,9 @@ def main():
         load_main_sync_review(main_sync_path.read_bytes(), CURRENT_MAIN_SYNC_DIGEST)
         load_main_continuation_review(
             continuation_path.read_bytes(), CURRENT_MAIN_CONTINUATION_DIGEST
+        )
+        load_source_capsule_review(
+            capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
@@ -901,6 +944,8 @@ def main():
             "review of 65 diagnostics and no encoding warnings, plus the separate main "
             "review of 22 diagnostics and no encoding warnings, plus the separate main continuation review of 120 diagnostics and no encoding warnings. The 3 identical "
             "diagnostics in the explicitly bound shared source are counted once. "
+            "The separate fixed source capsule review adds exactly 1 diagnostic "
+            "and no encoding warnings. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
