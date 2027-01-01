@@ -9,7 +9,7 @@
 
 v3 沿原 guard 直接事件入口修复调用帧，保留精确来源、文件描述符、祖先、叶名和 flags 约束。实际作业 `1a2d2a52e84-5600-1a45` 已 succeeded/exit 0，外部输出完整、持久和终态确认均为 true。2 个页操作、3 个参数状态转移，加 578 个范数页与 4 个合并，共 587 次 native。768 个 A 的 F32 字与预先保存目标和私有预算接收器逐字相同；完整适配器、A 和原状态在 582 次范数调用前恢复。4 个新租约全部释放，owner generation 不变、epoch 增加 2。完整 591,104 对 F32 值与所有范数输出通过精确整数参考；新训练、前向、编译、VM、候选选择与生产采用均为 0。
 
-外层 wall 114.280169519 秒，reaped worker CPU 107.309664 秒；这是不同计量，不能相加成总 wall。完整 [原结果](joined587_v3_actual_early/original_receipts/RESULT.private.json) 和 [外部终态](joined587_v3_actual_early/original_receipts/EXTERNAL_TERMINAL.private.json) 保留。独立保全进程也实际 exit 0：2,641 份原始文件共 43,371,683 字节，ZIP 13,671,012 字节、2,644 成员；两遍原字节、最终身份、全 ZIP CRC/SHA 均一致。完整包 SHA-256 为 `2599fd4a29c06d5a09c52ed0023f6f2f74a7f7407f2223e02c109971c6b1d67e`，见 [保全记录](joined587_v3_custody/README_ZH.md)。独立保存数值审计和完整包 Library 传输继续推进。v1/v2 的失败均保持原样。
+外层终态写入前 wall 前缀 114.280169519 秒，reaped worker CPU 107.309664 秒；这是不同计量，不能相加成总 wall。完整 [原结果](joined587_v3_actual_early/original_receipts/RESULT.private.json) 和 [外部终态](joined587_v3_actual_early/original_receipts/EXTERNAL_TERMINAL.private.json) 保留。独立保全进程也实际 exit 0：2,641 份原始文件共 43,371,683 字节，ZIP 13,671,012 字节、2,644 成员；两遍原字节、最终身份、全 ZIP CRC/SHA 均一致。完整包 SHA-256 为 `2599fd4a29c06d5a09c52ed0023f6f2f74a7f7407f2223e02c109971c6b1d67e`，见 [保全记录](joined587_v3_custody/README_ZH.md)。独立保存数值审计和完整包 Library 传输继续推进。v1/v2 的失败均保持原样。
 
 ### 48 维结果的新恢复审计
 
@@ -231,3 +231,7 @@ Root进一步给出[首次分歧、完整收益与尾部传递](complete_payoff_
 两项目的“pass”计数单位不同：一处默认在forward之前按批计，另有整个generate归一请求的模式；另一处在完整请求成功后落盘，内部可有多批生成、retention基线和OOM尝试。下一轮四臂比较继续固定同信息、同目标、同参数域及原父预算，分别报告实际行数、token、解码步、求解、梯度、Editor成本和全部失败。未发布组件保持未闭合，未来日期的UnWSP条目不纳入当前成果。
 
 实际48的[全部66个聚合与86个对照](representation48_saved_review_v1/README_ZH.md)现已完整公开保全，独审源码也有确切Git原件。62,221 B完整独审报告仍仅在离线本地workspace，未将摘要伪装成原报告，也没有为补存储而重跑科学。
+
+## R24.1 运行时发布与计时字段校正
+
+同一份联合事务源码、独审、运输、保全导出器和去除私有能力字段的实际结果已推送到 hepta-runtime 提交 fdcbf9e478567cd0d3d534bfa5b853c777913c35，研究目录共 534 件文件。原结果字段 success_wall_seconds 表示 600 秒成功预算；实测 elapsed_before_terminal_fsync_seconds 为 114.280169519 秒。机器状态已用这两个明确字段分别记录，不把预算当作实际耗时。
