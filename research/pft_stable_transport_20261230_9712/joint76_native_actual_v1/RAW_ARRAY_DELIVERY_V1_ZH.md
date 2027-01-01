@@ -15,7 +15,7 @@
 
 Root 负责 FREE 的 37 个成功范围；协作代理负责另外三件的235个唯一成功范围、15,333,598 B。每块最多65,536 B，原字节、路径、version、边界和块 SHA 均核对后才拼接。三件代理运输有一次 SSH Broken pipe 失败，无数据返回，按相同 version/offset/length 恢复成功。Root 早先并发范围运输有八次 SSH 连接失败，原返回保留；随后降低并发并按原范围恢复。Root 先前也读过 NEW32 前九块，共589,824 B，与协作读取重叠，不将两者相加写成唯一数据量。
 
-FREE 已通过正常 Git commit 文件接口完整读取并再次核对字节与 SHA。另三件当前已核对固定原字节完整 SHA、create_blob 成功及 Git tree 中大小/对象身份；最终 Git 正文的正常有界 HTTP 回读另记。此前 UTF-8-only 接口拒绝二进制、tree 不是 commit 的错误以及一次大响应 Transport closed 均保留，不把它们写成科学计算失败或已完成的正文回读。
+四份 NPZ 已从固定 Git commit 49b780afed8afd4edc2e88f14f03412cb0bde6e0 通过正常公开 HTTP 接口逐件完整流式读回，共17,754,984 B，全部与冻结字节数及完整 SHA 一致；[完整读回结果](GIT_RAW_BODY_READBACK_V1.json)和[读取源码](git_raw_body_readback_v1.py)一并保留。正常 durable job 终态 succeeded、exit0，完整 stdout1494 B、stderr0，无日志截断。这一读回只进行原字节完整性核对，未解码NPZ或运行模型。此前 UTF-8-only 接口拒绝二进制、tree 不是 commit 的错误以及一次大响应 Transport closed 均保留，不把它们写成科学计算失败或已完成的正文回读。
 
 本记录只公开科学原件及非敏感汇总，不包含正常生命周期中的账户、endpoint、session，也不复制原工具回执中可能存在的基础设施细节。文件名中的 private 不代表访问控制；本仓库为公开仓库。
 
