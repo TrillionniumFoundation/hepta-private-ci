@@ -123,6 +123,81 @@ def profile_module_count(source, profile):
     return len(modules)
 
 
+# BEGIN EXACT GAUSSIAN OWNED ARTIFACT ADMISSION
+def gaussian_owned_inputs(source, lock, build, bind):
+    """Bind the one owned profile without changing the pure-module admission."""
+    import importlib.util
+    module = "gaussian_pairwise_frame"
+    field = "gaussian_pairwise_allocator_profile"
+    if module not in lock["modules"]:
+        if field in lock or field in build:
+            raise RuntimeError("orphan Gaussian allocator profile")
+        return None
+    if (lock.get(field) != "libc-calloc-free-v1"
+            or build.get(field) != "libc-calloc-free-v1"
+            or build.get("schema") != "codex.hia.native-build.v1"
+            or build.get("build_mode") != "native-selfhost"):
+        raise RuntimeError("Gaussian allocator requires the exact complete native-selfhost profile")
+    for path, key in (
+            ("owned_allocator_backend.py", "owned_build_helper_sha256"),
+            ("cargo_owned_build.rs", "owned_cargo_helper_sha256"),
+            ("cargo_owned_object.rs", "owned_object_helper_sha256")):
+        bind(source.parent / path, build[key])
+    path = source.parent / "owned_allocator_backend.py"
+    spec = importlib.util.spec_from_file_location("current_gaussian_owned_admission", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load the bound Gaussian object admission")
+    api = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(api)
+    if (api.MODULE != module or api.PROFILE != "libc-calloc-free-v1"
+            or api.admitted_profile(lock, seed_only=False) != api.PROFILE
+            or api.PROFILE_FIELDS != (
+                "allocator_profile", "owned_build_helper_sha256",
+                "owned_cargo_helper_sha256", "owned_object_helper_sha256")):
+        raise RuntimeError("bound Gaussian allocator helper contract differs")
+    return api
+
+
+def gaussian_owned_link(api, directory, name, module, build, fields, bind):
+    """Verify the complete named object and the distinct canonical owned receipt."""
+    if name != api.MODULE or module.get("allocator_profile") != api.PROFILE:
+        raise RuntimeError("allocator artifacts require their sole explicit module")
+    original_fields = (
+        "module", "target", "mode", "revision", "symbol", "object", "archive",
+        "archive_member", "source_sha256", "toolchain_lock_sha256",
+        "build_driver_sha256", "cargo_helper_sha256", "object_sha256",
+        "text_sha256", "archive_sha256", "compiler_sha256", "build_report_sha256",
+    )
+    if tuple(fields) != original_fields:
+        raise RuntimeError("Gaussian owned receipt lost original field order")
+    domain = {
+        "maximum_live_payload_bytes": 62984,
+        "maximum_seed_allocations": 3,
+        "maximum_step_allocations": 4,
+        "scope": "source bound; allocator bookkeeping and call time measured separately",
+    }
+    canonical = lambda value: json.dumps(value, sort_keys=True, allow_nan=False)
+    if canonical(module.get("allocation_domain")) != canonical(domain):
+        raise RuntimeError("Gaussian allocation domain differs")
+    link = module["codex_link_abi"]
+    named_path = directory / link["object"]
+    bind(named_path, link["object_sha256"])
+    actual = api.inspect_named_object(named_path.read_bytes(), fields["symbol"])
+    if (canonical(actual) != canonical(module.get("named_owned_inventory"))
+            or actual["text_sha256"] != link["text_sha256"]):
+        raise RuntimeError("Gaussian named object inventory differs")
+    api.require_same_relocations(module["object_inventory"], actual)
+    values = dict(fields)
+    values.update(allocator_profile=api.PROFILE,
+                  owned_build_helper_sha256=build["owned_build_helper_sha256"],
+                  owned_cargo_helper_sha256=build["owned_cargo_helper_sha256"],
+                  owned_object_helper_sha256=build["owned_object_helper_sha256"])
+    expected = ("codex.hia.owned-static-link.v1\n"
+                + "".join(f"{key}={value}\n" for key, value in values.items()))
+    return expected, directory / f"{name}.owned.link"
+# END EXACT GAUSSIAN OWNED ARTIFACT ADMISSION
+
+
 def native_inputs(library, source, profile, report):
     """Bind existing artifacts only; never load or execute native code here."""
     compiler_sha = COMPILER_SHA
@@ -194,6 +269,8 @@ def native_inputs(library, source, profile, report):
         entry_profiles = {'token_budget': 'u64-pair-to-u64-v1', 'prefix_admission': 'u64-pair-to-u64-v1'}
         if profile == 'current-locked' and 'neuron_phase_belief' in modules:
             entry_profiles['neuron_phase_belief'] = 'borrowed-buffers-u32-v1'
+        if profile == 'current-locked' and 'gaussian_pairwise_frame' in modules:
+            entry_profiles['gaussian_pairwise_frame'] = 'borrowed-buffers-u32-v1'
         if (build.get('status') != 'built'
                 or (not source_producer and build.get('build_mode') != 'native-selfhost')
                 or build.get('compiler_fixed_point') is not True
@@ -208,6 +285,8 @@ def native_inputs(library, source, profile, report):
         bind(lock_path, build['toolchain_lock_sha256'])
         bind(source.parent / 'build.py', build['build_driver_sha256'])
         bind(source.parent / 'cargo_build.rs', build['cargo_helper_sha256'])
+        owned_api = (gaussian_owned_inputs(source, lock, build, bind)
+                     if profile == 'current-locked' else None)
         if source_producer:
             for path, expected in admit_source_producer(directory, build, source.parent).items():
                 bind(path, expected)
@@ -235,6 +314,7 @@ def native_inputs(library, source, profile, report):
         for name in modules:
             module = build['modules'][name]
             link = module['codex_link_abi']
+            owned = owned_api is not None and name == owned_api.MODULE
             symbol = 'codex_hia_' + name
             profile_name = 'u64-pair-to-u64-v1' if name in ('prefix_admission', 'token_budget') else 'borrowed-buffers-u32-v1'
             if (module['entry_profile'] != profile_name
@@ -244,7 +324,9 @@ def native_inputs(library, source, profile, report):
                         or module['compilation']['image_sha256'] != compiler_sha
                         or module['compilation']['source_unchanged'] is not True))
                     or link['symbol'] != symbol or link['defined_symbols'] != [symbol]
-                    or link['undefined_symbols'] or link['archive_member'] != 'hia.o'
+                    or (link['undefined_symbols'] != ['calloc', 'free']
+                        if owned else link['undefined_symbols'])
+                    or link['archive_member'] != 'hia.o'
                     or link['archive'] != f'lib{symbol}.a'
                     or link['library'] != f'lib{symbol}.so'
                     or link['object'] != f'{name}.namespaced.o'):
@@ -281,10 +363,16 @@ def native_inputs(library, source, profile, report):
             }
             # Exact field order from the unchanged builder and Cargo helper.
             fields.update(archive_link_fields(build, module))
-            version = build['schema'].rsplit('.', 1)[1]
-            expected_link = (f'codex.hia.static-link.{version}\n'
-                             + ''.join(f'{key}={value}\n' for key, value in fields.items()))
-            receipt = directory / f'{name}.link'
+            if owned:
+                expected_link, receipt = gaussian_owned_link(
+                    owned_api, directory, name, module, build, fields, bind)
+            else:
+                if module.get('allocator_profile') is not None:
+                    raise RuntimeError('allocator profile on an ordinary module')
+                version = build['schema'].rsplit('.', 1)[1]
+                expected_link = (f'codex.hia.static-link.{version}\n'
+                                 + ''.join(f'{key}={value}\n' for key, value in fields.items()))
+                receipt = directory / f'{name}.link'
             bind(receipt)
             if receipt.read_bytes() != expected_link.encode('ascii'):
                 raise RuntimeError(f'{profile} actual static-link receipt mismatch: {name}')

@@ -23,6 +23,9 @@ class CompositionControls(unittest.TestCase):
         cls.composition = MODULE.Composition(ROOT)
         cls.lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
         cls.roles = json.loads((ROOT / "hia/joint_module_roles.json").read_bytes())
+        cls.lock, cls.roles = MODULE.project_gaussian_registration(
+            ROOT, cls.lock, cls.roles
+        )
         cls.lock, cls.roles = MODULE.project_phase_registration(
             ROOT, cls.lock, cls.roles
         )

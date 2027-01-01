@@ -41,7 +41,7 @@ import core_test_support
 import core_runtime_workspace as core_workspace
 import artifact_fixture_policy
 import exec_server_version_support
-from consumer_manifest import select_consumers
+from consumer_manifest import select_consumers, selected_native_command
 from python_consumer_manifest import python_consumer
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
@@ -1631,8 +1631,12 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
         retained = None
         current_custody = complete or support_module is core_test_support
         if current_custody:
+            inventory_command = None
+            if owner.get("additional_native_features") is not None:
+                inventory_command = selected_native_command(owner, native,
+                    qualification.full_inventory_command(owner["package"], native, owner_config))
             retained = qualification.capture_stage(run, repo, owner["package"], native, owner_config,
-                env, deps, name)
+                env, deps, name, command=inventory_command)
             deps += (retained,)
             if selection is not None:
                 checked_selection = run.stage(name + "-current-selection-custody", depends=deps,
@@ -1678,6 +1682,7 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                         repo, retained, selection["result"], saved, item["stderr"])
             return actual
         command = owner_command(owner["package"], native, owner_config)
+        command = selected_native_command(owner, native, command)
         if runtime_state is not None and runtime_state.get("ready") is True:
             command = core_workspace.execution_command(command, runtime_state)
         if complete and owner["package"] == "codex-hepta-infer-worker-host":

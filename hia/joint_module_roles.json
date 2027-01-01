@@ -6377,6 +6377,39 @@
       "owner_qualification_required": true,
       "whole_product_qualified": false,
       "production_source_revision": "21a961ba9c155077414c90d6ceb31721f9221121"
+    },
+    {
+      "module": "gaussian_pairwise_frame",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "allocator_profile": "libc-calloc-free-v1",
+      "hia_source": "hia/gaussian_pairwise_frame.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The explicit gaussian-pairwise-native Neuron feature selects its safe six-argument Gaussian frame bridge and the independently guarded gaussian-pairwise-frame owned linker. The fixed profile admits only the complete B3 seven-section object with its single export and calloc/free imports. Default and ordinary hia-native dispatch remain unchanged. This declares the local library opt-in, not typed business-owner adoption, allocator-failure recovery, historical qualification or whole-product qualification; each final source tuple must run its complete original build and consumer gates.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "route_kind": "gaussian-pairwise-owned-opt-in-v1",
+          "feature": "gaussian-pairwise-native",
+          "link_feature": "gaussian-pairwise-frame"
+        }
+      ],
+      "source_git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
+      "source_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+      "authored_from_revision": "14e9b584625b0605da6a29a997350da7e1569824",
+      "production_source_revision": "14e9b584625b0605da6a29a997350da7e1569824",
+      "historical_qualification_transferred": false,
+      "performance_qualified": false,
+      "production_owner_linked": false,
+      "static_native_qualification_required": true,
+      "owner_qualification_required": true,
+      "whole_product_qualified": false,
+      "allocator_failure_recovery_qualified": false
     }
   ],
   "platform_components": [

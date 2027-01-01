@@ -38,8 +38,15 @@ def platform_entries(repo, lock, roles):
 
 def native_links(text, platforms):
     import re
-    pairs = re.findall(r'\b(link_native(?:_fd)?)\s*\(\s*"([a-z0-9_]+)"\s*\)', text)
+    pairs = re.findall(
+        r'\b((?:[a-zA-Z_][a-zA-Z0-9_]*::)?link_owned_native|link_native(?:_fd)?)'
+        r'\s*\(\s*"([a-z0-9_]+)"\s*\)', text)
     for function, name in pairs:
-        require((function == "link_native_fd") == (name in platforms),
-                "platform and pure HIA link profiles must stay separate")
+        if function.endswith("link_owned_native") or name == "gaussian_pairwise_frame":
+            require(function == "gaussian_owned::link_owned_native"
+                    and name == "gaussian_pairwise_frame" and name not in platforms,
+                    "only the explicit Gaussian owned link is admitted")
+        else:
+            require((function == "link_native_fd") == (name in platforms),
+                    "platform and pure HIA link profiles must stay separate")
     return [name for _, name in pairs]

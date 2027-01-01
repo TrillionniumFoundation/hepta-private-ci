@@ -113,8 +113,94 @@ def direct_utility_route(repo, workspace, consumer, owner, row):
             "direct utility shared builder identity differs")
 
 
+# BEGIN EXACT GAUSSIAN OWNED CONSUMER ROUTE
+GAUSSIAN_OWNED_ROUTE = "gaussian-pairwise-owned-opt-in-v1"
+GAUSSIAN_CONSUMER = {
+    "package": "codex-hepta-neuron",
+    "path": "codex-rs/hepta-neuron",
+    "route_kind": GAUSSIAN_OWNED_ROUTE,
+    "feature": "gaussian-pairwise-native",
+    "link_feature": "gaussian-pairwise-frame",
+}
+
+
+def gaussian_owned_route(repo, workspace, consumer, owner, row):
+    require(consumer == GAUSSIAN_CONSUMER,
+            "Gaussian consumer must use its exact independent opt-in route")
+    require(owner["package"] == "codex-utils-hia-native"
+            and owner["path"] == "codex-rs/utils/hia-native",
+            "Gaussian owned route has an unexpected bridge")
+    require(row["module"] == "gaussian_pairwise_frame"
+            and row["entry_profile"] == "borrowed-buffers-u32-v1"
+            and row["role"] == "current_opt_in_production"
+            and row["production_link_sites"] == ["codex-rs/utils/hia-native/build.rs"]
+            and row["allocator_profile"] == "libc-calloc-free-v1",
+            "Gaussian owned role and profile differ")
+    import json
+    lock = json.loads((repo / "hia/toolchain.json").read_bytes())
+    require(lock["modules"].count(row["module"]) == 1
+            and lock.get("gaussian_pairwise_allocator_profile") == "libc-calloc-free-v1"
+            and lock.get("entry_profiles", {}).get(row["module"]) == row["entry_profile"],
+            "Gaussian owned lock and role differ")
+    _, cargo = package_source(repo, consumer)
+    bridge_root, bridge = package_source(repo, owner)
+    expected = {"dep:codex-utils-hia-native",
+                "codex-utils-hia-native/gaussian-pairwise-frame"}
+    require(feature_closure(cargo, consumer["feature"]) == expected,
+            "Gaussian opt-in must enable exactly its optional native dependency")
+    native = feature_closure(cargo, "hia-native")
+    defaults = feature_closure(cargo, "default")
+    require(not expected.intersection(defaults)
+            and "codex-utils-hia-native/gaussian-pairwise-frame" not in native,
+            "Gaussian local profile must remain separate from default and ordinary native dispatch")
+    dependency_edge(repo, workspace, consumer, owner, consumer["link_feature"],
+                    bridge=True, source_feature=consumer["feature"])
+    require(bridge["features"][consumer["link_feature"]] == ["hia-native"],
+            "Gaussian bridge feature must enable exactly native linking")
+    build = (bridge_root / "build.rs").read_text()
+    declaration = ('#[cfg(feature = "gaussian-pairwise-frame")]\n'
+                   'mod gaussian_owned {\n'
+                   '    include!("../../../hia/cargo_owned_build.rs");\n'
+                   '}\n')
+    call = ('    #[cfg(feature = "gaussian-pairwise-frame")]\n'
+            '    gaussian_owned::link_owned_native("gaussian_pairwise_frame");\n')
+    require(build.count(declaration) == build.count(call) == 1,
+            "Gaussian bridge lacks its exact cfg, owned helper include or call")
+    helper = repo / "hia/cargo_owned_build.rs"
+    require(helper.is_file() and not helper.is_symlink()
+            and (bridge_root / "../../../hia/cargo_owned_build.rs").resolve(strict=True)
+            == helper.resolve(strict=True),
+            "Gaussian owned helper path differs")
+
+
+def selected_native_command(owner, native, command):
+    """Apply only the separately admitted Gaussian opt-in to complete commands."""
+    extras = owner.get("additional_native_features")
+    if extras is None:
+        return command
+    require(owner["package"] == "codex-hepta-neuron"
+            and owner["path"] == "codex-rs/hepta-neuron"
+            and owner["modules"].count("gaussian_pairwise_frame") == 1
+            and type(extras) is list and extras == ["gaussian-pairwise-native"],
+            "unexpected additional native consumer feature")
+    if not native:
+        return command
+    require(type(command) is list and command.count("--features") == 1,
+            "Gaussian complete command must retain one original feature option")
+    index = command.index("--features") + 1
+    require(index < len(command)
+            and command[index] == "codex-hepta-neuron/hia-native",
+            "Gaussian opt-in cannot replace or widen the original native feature set")
+    result = command[:]
+    result[index] += ",codex-hepta-neuron/gaussian-pairwise-native"
+    return result
+# END EXACT GAUSSIAN OWNED CONSUMER ROUTE
+
+
 def native_route(repo, workspace, consumer, owner, row):
     kind = consumer.get("route_kind", OPTIONAL_BRIDGE_ROUTE)
+    if kind == GAUSSIAN_OWNED_ROUTE:
+        return gaussian_owned_route(repo, workspace, consumer, owner, row)
     if kind == DIRECT_UTILITY_ROUTE:
         return direct_utility_route(repo, workspace, consumer, owner, row)
     require(kind == OPTIONAL_BRIDGE_ROUTE, "unknown native consumer route kind")
@@ -203,7 +289,7 @@ def select_consumers(repo, rows, link_owners):
         seen = set()
         for consumer in consumers:
             kind = consumer.get("route_kind", OPTIONAL_BRIDGE_ROUTE)
-            require(kind in (OPTIONAL_BRIDGE_ROUTE, DIRECT_UTILITY_ROUTE),
+            require(kind in (OPTIONAL_BRIDGE_ROUTE, DIRECT_UTILITY_ROUTE, GAUSSIAN_OWNED_ROUTE),
                     "unknown native consumer route kind")
             package, relative = consumer["package"], consumer["path"]
             package_source(repo, consumer)
@@ -228,6 +314,10 @@ def select_consumers(repo, rows, link_owners):
                                                       "modules": []})
             require(existing["path"] == relative, "consumer has multiple source paths")
             existing["modules"].append(row["module"])
+            if kind == GAUSSIAN_OWNED_ROUTE:
+                require("additional_native_features" not in existing,
+                        "duplicate Gaussian opt-in declaration")
+                existing["additional_native_features"] = ["gaussian-pairwise-native"]
     for consumer in selected.values():
         consumer["modules"] = sorted(set(consumer["modules"]))
     require(selected, "manifest has no real production consumers")
