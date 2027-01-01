@@ -517,11 +517,12 @@ impl TraceReducer {
         if !conversation_item_shape_matches(item, normalized) {
             return Ok(false);
         }
-        if !normalized
-            .body
-            .parts
-            .iter()
-            .any(|part| matches!(part, ConversationPart::Json { .. }))
+        if normalized.json_identity.is_none()
+            && !normalized
+                .body
+                .parts
+                .iter()
+                .any(|part| matches!(part, ConversationPart::Json { .. }))
         {
             return Ok(!self.conversation_json_sources.contains_key(item_id));
         }
@@ -545,7 +546,7 @@ impl TraceReducer {
                 )
             })?;
         // Reuse the complete normalizer, including ignored outer metadata and
-        // parsed argument strings. Only its JSON values are needed here.
+        // parsed argument strings and tool identity. Only its full values are needed here.
         let previous = normalize::normalize_model_items(
             std::slice::from_ref(original),
             &source.payload,
@@ -760,3 +761,7 @@ mod identity_tests;
 #[cfg(test)]
 #[path = "conversation_json_identity_tests.rs"]
 mod json_identity_tests;
+
+#[cfg(test)]
+#[path = "conversation_tool_identity_tests.rs"]
+mod tool_identity_tests;

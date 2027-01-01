@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.trace-source-integration-status.v1",
+  "status": "SOURCE_REVIEWED_RUST_UNRUN",
+  "parent": "d4e7d6fdd2ef1fb538f709027ca7448b8a628067",
+  "source_packet": {
+    "blob": "e8a35c5ea8bcd0e61d0f3a81d6ac528eb84e5014",
+    "bytes": 721524,
+    "sha256": "119049fbfaafdb4c91228017f214fefd17ab066291128f3b5907c78db74aef93"
+  },
+  "change": "Include normalized callee name/namespace in full function/custom conversation identity, including custom Text bodies.",
+  "default_namespace_aliases": [
+    "missing",
+    "null",
+    "empty string",
+    "functions"
+  ],
+  "public_schema_changed": false,
+  "root_review": "Complete 208-line patch and four replay regressions; changed normalizer and matching paths; full ToolRouter call identity path; 24 exact parent dependency pins.",
+  "static_text_checks_observed": 27,
+  "rust_compile_executed": false,
+  "rust_tests_executed": false,
+  "normal_required_order": [
+    "just test -p codex-rollout-trace",
+    "just fix -p codex-rollout-trace",
+    "just fmt"
+  ],
+  "remaining_gate": "Run the normal Rust gate on this exact integrated source/dependency revision. The source counterexample is not an observed wrong tool execution or permission incident."
+}

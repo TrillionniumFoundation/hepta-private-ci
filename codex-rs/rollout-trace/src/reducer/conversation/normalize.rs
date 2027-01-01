@@ -3,6 +3,7 @@
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::bail;
+use codex_protocol::DEFAULT_FUNCTION_NAMESPACE;
 use codex_protocol::models::AgentMessageInputContent;
 use codex_protocol::models::ResponseItem;
 use serde_json::Value;
@@ -33,7 +34,7 @@ pub(super) struct NormalizedConversationItem {
     pub(super) call_id: Option<String>,
 }
 
-/// Full values are temporary; only their source location survives in the reducer.
+/// Full body/callee values are temporary; only their source location survives in the reducer.
 #[derive(Clone)]
 pub(super) struct NormalizedJsonIdentity {
     pub(super) source: JsonItemSource,
@@ -58,6 +59,24 @@ pub(super) fn normalize_model_items(
         let mut json_values = Vec::new();
         let mut normalized =
             normalize_model_item(&model_visible_item, raw_payload, &mut json_values)?;
+        // Routing distinguishes the callee even when its arguments are unchanged.
+        // Match ToolRouter's default-namespace aliases without changing the body.
+        if matches!(
+            model_visible_item.get("type").and_then(Value::as_str),
+            Some("function_call" | "custom_tool_call")
+        ) {
+            let namespace = match model_visible_item.get("namespace") {
+                None | Some(Value::Null) => Value::String(DEFAULT_FUNCTION_NAMESPACE.to_string()),
+                Some(Value::String(namespace)) if namespace.is_empty() => {
+                    Value::String(DEFAULT_FUNCTION_NAMESPACE.to_string())
+                }
+                Some(namespace) => namespace.clone(),
+            };
+            json_values.push(serde_json::json!({
+                "name": model_visible_item.get("name"),
+                "namespace": namespace,
+            }));
+        }
         if !json_values.is_empty() {
             normalized.json_identity = Some(NormalizedJsonIdentity {
                 source: JsonItemSource {
