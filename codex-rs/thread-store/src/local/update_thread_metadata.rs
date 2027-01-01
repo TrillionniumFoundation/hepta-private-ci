@@ -34,6 +34,9 @@ pub(super) async fn update_thread_metadata(
     params: UpdateThreadMetadataParams,
 ) -> ThreadStoreResult<StoredThread> {
     let thread_id = params.thread_id;
+    // Persisting compatibility history below can acquire the live writer lock. Keep metadata
+    // ownership separate and acquire it before the optional pending metadata entry.
+    let _metadata_guard = store.metadata_update_locks.lock(thread_id).await;
     let mut pending_metadata = store.pending_thread_metadata.lock(thread_id).await;
     let pending_patch = pending_metadata
         .as_ref()
@@ -315,6 +318,21 @@ async fn apply_metadata_update(
                     .map_err(|err| ThreadStoreError::Internal {
                         message: format!("failed to read thread metadata for {thread_id}: {err}"),
                     })?;
+            #[cfg(test)]
+            {
+                let pause = {
+                    let mut pause = store.metadata_read_pause.lock().await;
+                    if pause.as_ref().is_some_and(|pause| pause.thread_id == thread_id) {
+                        pause.take()
+                    } else {
+                        None
+                    }
+                };
+                if let Some(pause) = pause {
+                    let _ = pause.reached.send(());
+                    let _ = pause.resume.await;
+                }
+            }
             let project_id = if existing.is_none()
                 && let Some(Some(project_id)) = patch.project_id.as_ref()
                 && state_db

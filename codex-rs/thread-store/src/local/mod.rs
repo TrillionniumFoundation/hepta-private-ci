@@ -4,6 +4,7 @@ mod delete_thread;
 mod helpers;
 mod list_threads;
 mod live_writer;
+mod metadata_update_locks;
 mod model_context;
 mod move_thread_to_section;
 mod paginated_fork;
@@ -125,10 +126,20 @@ pub struct LocalThreadStore {
     pub(super) config: LocalThreadStoreConfig,
     live_recorders: Arc<Mutex<HashMap<ThreadId, LiveRecorderEntry>>>,
     pending_thread_metadata: pending_thread_metadata::PendingThreadMetadataRegistry,
+    metadata_update_locks: Arc<metadata_update_locks::MetadataUpdateLocks>,
+    #[cfg(test)]
+    metadata_read_pause: Arc<Mutex<Option<MetadataReadPause>>>,
     live_writer_locks: Arc<LiveWriterLocks>,
     writer_lock_coordinator: Arc<WriterLockCoordinator>,
     state_db: Option<StateDbHandle>,
     thread_history_db: Arc<OnceCell<sqlx::SqlitePool>>,
+}
+
+#[cfg(test)]
+struct MetadataReadPause {
+    thread_id: ThreadId,
+    reached: tokio::sync::oneshot::Sender<()>,
+    resume: tokio::sync::oneshot::Receiver<()>,
 }
 
 struct LiveRecorderEntry {
@@ -238,6 +249,9 @@ impl LocalThreadStore {
             live_recorders: Arc::new(Mutex::new(HashMap::new())),
             pending_thread_metadata:
                 pending_thread_metadata::PendingThreadMetadataRegistry::default(),
+            metadata_update_locks: Arc::default(),
+            #[cfg(test)]
+            metadata_read_pause: Arc::default(),
             live_writer_locks: Arc::new(LiveWriterLocks::default()),
             writer_lock_coordinator,
             state_db,
