@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.predictive-state-closure.fixed-algebra-protocol.v1",
+  "inputs": "Four-state clockwise CTMC at lambda=1; rate scaling theorem covers all lambda>0",
+  "cases": [
+    {
+      "id": "endpoint",
+      "expected_rank": 3
+    },
+    {
+      "id": "first_passage_high",
+      "expected_rank": 3
+    },
+    {
+      "id": "both_first_passages",
+      "expected_rank": 4
+    },
+    {
+      "id": "repeated_binary_bayes",
+      "expected_rank": 4
+    }
+  ],
+  "checks": [
+    "exact invariant closure over Fraction",
+    "unique coefficient matrix for every required operator",
+    "MB=BA for every entry",
+    "single high first-passage closure vs two channel closure",
+    "binary aggregation collision and different first derivatives in both channels",
+    "correct reset keeps constant coordinate one"
+  ],
+  "new_models": 0,
+  "training": 0,
+  "RNG": 0,
+  "market_data": 0,
+  "native_or_VM": 0,
+  "max_wall_seconds": 20,
+  "max_CPU_seconds": 15,
+  "max_memory_bytes": 201326592,
+  "scope": "known-law exact algebra, not live checkpoint diagnosis or general global NDU optimum"
+}

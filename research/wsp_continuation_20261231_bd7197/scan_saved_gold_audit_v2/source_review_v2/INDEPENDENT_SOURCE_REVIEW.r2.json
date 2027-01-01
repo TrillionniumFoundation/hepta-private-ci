@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.scan-gold-audit.source-review.v1",
+  "reviewer": "shadow_resume",
+  "review_pass": true,
+  "review_scope": "Independent r2 incremental source/semantic/byte-identity review against the original full source review. No SCAN target or data execution.",
+  "source_freeze_sha256": "f93dbab10cd26b4224195acaa5127c09d352240e2ca6b40afe7941132497abcc",
+  "input_bindings_sha256": "bb9e96ec337f59ac98040c0a938863b1add49fdd0b046a9d5348a86b6676eaea",
+  "source_tree": null,
+  "root": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-gold-audit-bd719729-v2",
+  "independent_readback": {
+    "source_freeze_bytes": 3027,
+    "files": [
+      {
+        "path": "source/audit_common.py",
+        "bytes": 8828,
+        "sha256": "75f9eee116d92b13d5d56b82250c057f0f6318e37e391b66d4fd7032e4489f9e"
+      },
+      {
+        "path": "source/builder_bridge.py",
+        "bytes": 4756,
+        "sha256": "9ddae68ac49ecde6c618d9ab4a2bd3ff3e9c2b16a7f93c2dee88d614282bc76b"
+      },
+      {
+        "path": "source/audit_once.py",
+        "bytes": 14781,
+        "sha256": "e6bf4faecb59a165bfe915e88cf41b8826f5fc007c19fb9e93a67bd21bf2d285"
+      },
+      {
+        "path": "source/METADATA_STAGER.py",
+        "bytes": 4034,
+        "sha256": "bf5b9bd81058b84a4bc59dd74444e656c4647a4e0eaa854cc4b3da7e1c4d6a21"
+      },
+      {
+        "path": "INPUT_BINDINGS.json",
+        "bytes": 9664,
+        "sha256": "bb9e96ec337f59ac98040c0a938863b1add49fdd0b046a9d5348a86b6676eaea"
+      },
+      {
+        "path": "PROTOCOL_ZH.md",
+        "bytes": 8053,
+        "sha256": "ef7cd63bc10767f04b4bf51517646fc6f41f51fa43974e426daf344ae8e2628b"
+      },
+      {
+        "path": "README_ZH.md",
+        "bytes": 3049,
+        "sha256": "6eec00d964d9f4371b3125ecbc326e4132490486712ebc64a138260b573d249c"
+      },
+      {
+        "path": "reference_sources/LICENSE",
+        "bytes": 1065,
+        "sha256": "90ba27dfdbe2a75cfcbf0aeb148b48e521216910c92cba66a5e0c39133f56a86"
+      },
+      {
+        "path": "reference_sources/weightcode/data/scan.py",
+        "bytes": 26693,
+        "sha256": "d13f910391617d353adedb92c02cce5a86a0cf9394c91c407374c7cbbd21007b"
+      },
+      {
+        "path": "reference_sources/weightcode/examples/scan.py",
+        "bytes": 8286,
+        "sha256": "a6590ddb909dbe26b414a3321651dfdf247730bf39d5ab48aa39feadeaff11bd"
+      },
+      {
+        "path": "reference_sources/weightcode/common/identity.py",
+        "bytes": 3213,
+        "sha256": "716543727e7f9b3ebc1390d1f281a592f624a698da59cbf259a1dfec68df8471"
+      },
+      {
+        "path": "reference_sources/weightcode/evalkit/metrics.py",
+        "bytes": 13697,
+        "sha256": "83539171a516b37ea1fd068848d70d8d35af9f2b325d9cae7e51fdb4df8f46f8"
+      },
+      {
+        "path": "reference_sources/weightcode/evalkit/scanskill.py",
+        "bytes": 46539,
+        "sha256": "f7b557e68730b61b9e52625b2fafe4f4e576de02c909dac71e7e496f54c1ec2b"
+      },
+      {
+        "path": "PATCH_R2_ZH.md",
+        "bytes": 1409,
+        "sha256": "72d23eab6cf26be317b9da0063dd4f3c180d177d4d85a9b53537d6ee14d128df"
+      },
+      {
+        "path": "R1_ACTUAL_FAILURE.json",
+        "bytes": 1324,
+        "sha256": "785869bf3bf12de12a72216088f7c8bfc017065cc2b2c38cc3ad0feedaee58d7"
+      }
+    ],
+    "all15_exact_bytes_and_SHA_verified": true,
+    "math_worker_and_builder_and_all_six_reference_files_identical_to_v1": true,
+    "twenty_external_input_descriptors_unchanged": true,
+    "input_binding_document_changed_only_root": true,
+    "source_files_read_as_text": true,
+    "target_modules_imported": 0,
+    "target_functions_executed": 0,
+    "arrays_decoded": 0,
+    "RNG_executed": 0,
+    "models": 0,
+    "H_calls_for_this_SCAN_review": 0,
+    "scientific_dispatches": 0,
+    "static_compilation_in_this_review": 0
+  },
+  "input_origin": {
+    "fixed_file_descriptors": 20,
+    "exact_matches_to_previous_355_input_freeze": 17,
+    "remaining_three": [
+      "original_exposure_input_freeze",
+      "producer_result",
+      "saved_predictions"
+    ],
+    "remaining_three_previously_byte_audited_in_source_review_tree": "4490afcfc51cbc8137e3fe151bd0e796025a97c8",
+    "original_data_root_not_reopened_in_this_review": true,
+    "prior_actual_reviews_unmodified": true,
+    "raw_binary_source_custody_not_reclaimed": true
+  },
+  "semantic_checks": [
+    {
+      "name": "official source boundary",
+      "pass": true,
+      "detail": "data/scan.py full frozen data module executes once. examples/scan.py contributes only original test_rows AST plus literal constants; its replay/model entrypoints are not imported. Five reference bodies are bound; only data construction and selected test function are executed."
+    },
+    {
+      "name": "RNG identity and counts",
+      "pass": true,
+      "detail": "One original default_rng([100,1301]) PCG64; two original permutations in old then new order. Proxy returns original arrays, records before/after state and copies saved permutations. No claim of zero RNG or complete raw-word/import-entropy accounting."
+    },
+    {
+      "name": "gold independence and order",
+      "pass": true,
+      "detail": "Raw tasks/train/test bytes independently determine gold through original interpret/build_condition_splits. Original test_rows checks private V_select/old_select identities and sealed SHA 32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a. Sealed order is 2568 new then 1000 old; each split command ids increasing."
+    },
+    {
+      "name": "mask and END",
+      "pass": true,
+      "detail": "Each sequence has 59 positions, exactly 48 OUT positions labelled; IGNORE=-1 elsewhere. END=6 after final action remains scored, including every trailing END slot. The appended supervised_mask is not mislabelled as part of original six-array canonical identity."
+    },
+    {
+      "name": "canonical bytes",
+      "pass": true,
+      "detail": "Independent canonical routine uses key, NUL, dtype.str, NUL, comma-joined shape, NUL, C-order bytes in sorted-key order, matching official identity.py. Gold uses i64; predictions exactly i1 and frozen canonical."
+    },
+    {
+      "name": "independent integer scoring",
+      "pass": true,
+      "detail": "20 fixed prediction arrays only; Python integer loops accumulate row EM and token correct counts without original metrics/forward. New/old summaries and six overlapping construction groups plus none match original membership and floating display order. c-b=fixed-broken checked exactly."
+    },
+    {
+      "name": "report comparison is downstream",
+      "pass": true,
+      "detail": "Producer RESULT is read after gold construction. It is only compared against integer-derived metrics, never used to construct gold or the row-correctness array."
+    },
+    {
+      "name": "saves full audit evidence",
+      "pass": true,
+      "detail": "Six original sealed arrays plus mask, two original permutations, ordered per-row identities, per-prediction row counts and exact numerator/denominator aggregates are durably written. No silent test-gold metric-only summary."
+    },
+    {
+      "name": "scope guard",
+      "pass": true,
+      "detail": "No model package/weight payload/forward/training/child process/network. Exact original task inputs are read-only; new output create-only. NumPy/native CPU execution occurs but HIA VM/native and model calls remain absent. Python audit hook is not an OS/adversarial-filesystem sandbox."
+    },
+    {
+      "name": "resource/terminal gate",
+      "pass": true,
+      "detail": "45s success and 47s absolute failure-writing deadline; CPU30/31,AS512MiB,H47s/1CPU/512MiB. No child means no orphan cleanup. SIGXCPU default may end without FAILURE; protocol correctly requires actual external exit0+complete/durable, absence of FAILURE, full result and final stats rather than terminal text alone."
+    }
+  ],
+  "planned_exact_work": {
+    "test_builder": 1,
+    "condition_builder": 1,
+    "PCG64_generator": 1,
+    "permutations": 2,
+    "decoded_prediction_arrays": 20,
+    "integer_scored_rows": 35680,
+    "integer_labelled_positions": 1712640,
+    "aggregate_groups": 90,
+    "model_forwards": 0,
+    "training": 0,
+    "HIA_VM": 0,
+    "HIA_native": 0
+  },
+  "prerequisites_before_root_dispatch": [
+    "Root must accept the real r2 metadata terminal and all frozen identities; the reviewer has not rerun or reissued metadata.",
+    "Create the separate true one-run admission with the r2 input-binding hash bb9e96ec… and this exact review hash; the corrected false template is not execution authority.",
+    "Use the precise reviewed fresh-v2 request; original failed/UNKNOWN identities are never replayed."
+  ],
+  "request_review": {
+    "host": "rog",
+    "python": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "argv_mode": "-B script (not -I); source directory import is intentional and no claim of isolated Python flag is made",
+    "idempotency_key": "wsp-bd719729-scan-gold-audit-v2",
+    "timeout_s": 47,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "data_audit_source_qualified": true,
+  "actual_dispatch_performed": false,
+  "actual_dispatch_authority": "root only after prerequisites",
+  "model_forward_or_training_admitted": false,
+  "production_adoption_admitted": false,
+  "limitations": [
+    "This is a new finite data reconstruction/scoring experiment, not free bookkeeping or an already successful audit.",
+    "Prior public test-input/gold exposure and retrospective design remain; no new unseen generalization claim.",
+    "Eight key runtime files plus fixed NumPy RECORD checking loaded payloads are not a complete runtime-image proof.",
+    "Additional comparisons validate these stored predictions, not the original training dynamics or fairness of direct versus Adam compute.",
+    "No target imports, arrays or PRNG were executed for this review."
+  ],
+  "blocking_findings": [],
+  "revision": 2,
+  "prior_source_tree": "9b67118b500f56a52e5ebbf1fb7d01f365779ef9",
+  "prior_independent_review_sha256": "d22c7921464ca985b4bd3efb20c03761f2e450a6fd1c47e69673454ed25fc899",
+  "r2_delta": {
+    "namespace": "fresh v2 ROOT and KEY; original failed v1 namespace never reused",
+    "guard": "Replace blanket urllib with urllib.request. A shared exact-name-or-dot-prefix predicate governs both current sys.modules and subsequent import events. Pure urllib.parse no longer causes an unrelated network-import rejection.",
+    "unchanged": [
+      "all socket.* / subprocess / fork / exec audit prohibitions",
+      "frozen-only task reads and create-only output write policy",
+      "source/data/runtime identities",
+      "original test_rows/data builder and 20-array scoring",
+      "45s/47s, CPU30/31, AS512MiB, 16MiB/32-file limits",
+      "all planned counts and failure lower-bound semantics"
+    ],
+    "metadata_payload_exactly_matches_local_fifteen_bound_files_plus_freeze": true,
+    "metadata_stager_request_source_matches": true,
+    "corrected_admission_template": {
+      "bytes": 450,
+      "sha256": "7a4405c6ad9ed4434f46567bbad63aeca283b364e103ff4ff0a454cbe7ace1fd",
+      "execute_data_audit": false
+    }
+  },
+  "resolved_findings": [
+    {
+      "finding": "The first r2 admission template retained v1 input_bindings_sha256 although the binding document ROOT changed.",
+      "repair": "Root corrected only the non-frozen false template to bb9e96ec337f59ac98040c0a938863b1add49fdd0b046a9d5348a86b6676eaea. Reviewer reread its actual 450 bytes/SHA7a4405…; the frozen source and metadata payload do not change.",
+      "status": "closed_before_this_final_review"
+    }
+  ],
+  "prior_actual_failure": {
+    "source": "R1_ACTUAL_FAILURE.json exact bound bytes, plus Root's separately observed authoritative terminal",
+    "status": "failed",
+    "phase": "startup",
+    "error": "forbidden module already imported",
+    "H_job_id": "1a2d127baea-5600-843",
+    "H_exit_code_reported_by_root": 1,
+    "pre_numeric_completed_counts": 0,
+    "original_failure_preserved": true,
+    "independent_startup_diagnostic": {
+      "H_job_id": "1a2d12abb72-5600-868",
+      "result_reported_by_root": "forbidden intersection only urllib; only child urllib.parse; NumPy/Torch absent",
+      "new_diagnostic_executed_by_this_review": false
+    }
+  },
+  "actual_r2_materialization_qualification": "Root reports metadata job 1a2d12d8fe6-5600-884; final actual metadata gate is retained for Root, not self-attested here."
+}

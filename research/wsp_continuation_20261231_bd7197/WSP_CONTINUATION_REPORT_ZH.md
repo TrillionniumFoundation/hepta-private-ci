@@ -1,5 +1,20 @@
 # Hepta Weight-Space Programming：实际权重、实验与原生实现进展
 
+## 当前实际进展（2027-01-01 07:37 America/New_York）
+
+[SCAN 独立 gold 与整数评分](scan_saved_gold_audit_v2/README_ZH.md)已实际完成。重新构造固定官方 gold、mask、两次排列和行顺序后，独立核对20组保存预测、35,680行、1,712,640个标记位置及90项汇总，全部一致。直接编辑2563/2568，预定主Adam2317/2568，另一个固定Adam终点2489/2568；全部8个Adam快照、旧任务995/1000的负结果和v1启动guard失败原件均保留。完整51成员ZIP、逐行整数数组、原预测和所有gold已保存。本轮闭合缺少独立gold的证据缺口；信息与总计算量公平、全新测试泛化和金融收益仍须另外证明。
+
+[状态混叠与单步NDU分析](state_aliasing_first_passage_v2/README_ZH.md)给出同一随机过程下两类历史在相同表示中需要相反动作的构造。下游编辑面对正价值间隙时具有不可消除的条件期望遗憾；NDU版直接处理随机策略引入的额外方差，并把真实单步目标与期望Q值区别开。解析证明及两轮独立审查保留原字。它要求检测实际checkpoint是否真的丢失信息，不能由构造直接判定Pocket模型存在该碰撞。
+
+[预测状态闭包](predictive_state_closure_v1/README_ZH.md)从生成元、首次到达杀死算子、reset和观测似然构造共同不变线性空间。四状态例的精确有理数实际运行得到维数3、3、4、4，去掉恒等坐标后为2、2、3、3；核对160项算子等式与两例精确Bayes更新。原证明的基选择措辞已单独修正并复审，原冻结、原结果与修订文本均保留。该结果适用于列明的有限已知算子，不代替全局多期NDU策略取得或实际模型地址映射。
+
+[Colab 正常运行环境](dec9_colab_metadata_v1/ACTUAL_README_ZH.md)通过标准plan/execute/collect完成一次metadata任务，并释放本次owned runtime。实际是Python3.13.18、Torch2.14.1+cpu、NumPy2.4.6、SciPy1.16.3；这些版本由包元数据读取，数值包尚未在该任务中导入。原ROG的92个键文件均不匹配，12月9日论文的数值复现正按实际≤600秒正常合同重新绑定。原900秒ROG草案未冒充云运行，未改profile或凭证来取得资格。
+
+Pocket4于07:06:20复查为114 completed、2 failed、0 running、0 admitted，最近adapter哈希保持一致。当前HOLD_NEW_TRAINING_FORWARD_WINDOW，mature_rows没有在该状态接口中计算，保持未知；引用此前的0会误导。权威quote时间仍为2026-11-04，source health也处于窗口等待，正继续追查链路。原native norm r3完成page的66 VM与66 native，merge因97914字节inline workload超限而失败；修订r4使用原正式path API，已独立源审，尚未发生其新metadata/资格执行。本轮仅报告已观察到的状态。
+
+生产采用0、真实下单0；全部blocker与持续20小时完成状态仍为false。以下历史段落保留当时记录，其“待执行/缺少gold”应以本节的新结果为准。
+
+
 ## 当前实际进展（2027-01-01 06:33 America/New_York）
 
 [教师暴露对齐的SCAN对照](weightcode_scan_exposure_adam_v1/README_ZH.md)已完成并通过完整63文件/15 NPZ独审。原直接编辑2563/2568；固定主Adam（0.001，300步）2317/2568，另一固定末快照（0.01，300步）2489/2568。全部8快照保留，包括一项旧任务降为995/1000的负结果。旧65-gold Adam全零不能解释成BP不能修复。信息和算力尚未完全对齐，测试输入已暴露；当前独审未从缺失的test gold重算EM。

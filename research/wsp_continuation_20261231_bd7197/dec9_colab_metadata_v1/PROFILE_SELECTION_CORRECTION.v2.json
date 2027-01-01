@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.dec9.cloud-metadata.plan-profile-correction.v2",
+  "original_source_tree": "1f12efa647e7827cd9501f74dbc491884688d5ee",
+  "original_source_freeze_sha256": "ca17582d34d5cf1c9ce443ae300842d4da7c633803b9d3366f1695fff4c9802a",
+  "original_plan_unchanged": true,
+  "original_expected_public_ml_not_met": true,
+  "reason": "The installed normal router preserves the legacy contract when --colab-resource-profile is absent. The first draft omitted that optional flag and incorrectly expected an explicit PUBLIC_ML selector.",
+  "actual_selected_contract": {
+    "name": "legacy-600s-32m-v1",
+    "max_wall_seconds": 600,
+    "max_artifact_bytes": 33554432,
+    "max_output_bytes": 8388608
+  },
+  "authorized_metadata_within_actual_contract": {
+    "provider_wall_seconds": 90,
+    "source_success_wall_seconds": 60,
+    "artifact_bytes_max": 1048576,
+    "scientific_or_dataset_operations": false
+  },
+  "route_unchanged": true,
+  "profile_state_selector_edits": 0,
+  "new_plan_or_account_rotation": 0,
+  "old_draft_retained": true,
+  "resource_source": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/resource_profiles.py",
+    "bytes": 14926,
+    "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+  },
+  "root_notice_sent": true,
+  "future_dec9_science_still_requires_new_profile_environment_and_source_freeze": true
+}

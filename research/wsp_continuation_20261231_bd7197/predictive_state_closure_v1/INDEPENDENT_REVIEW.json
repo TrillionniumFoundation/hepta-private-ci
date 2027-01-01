@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.predictive-state-closure.independent-review.v1",
+  "reviewer": "hia_resume",
+  "review_pass": true,
+  "scope": "REVISED_MATHEMATICS_AND_SAVED_EXACT_ALGEBRA_SOURCE_RESULT_REVIEW",
+  "original_documents": [
+    {
+      "path": "PROOF_ZH.md",
+      "bytes": 6527,
+      "sha256": "7d333607a00a0a23f0920e398996584dc0a85304f431ed57aea871a4cbc635b9"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 1094,
+      "sha256": "00a183779c51d6b9374166ca4f82b537cd1401396acc39138eb4feef2facad3a"
+    }
+  ],
+  "additional_files": [
+    {
+      "path": "PROOF_REVISED_ZH.md",
+      "bytes": 6745,
+      "sha256": "ef11a7000a57b37272fdde3c1e7d7d07f0ca929a551429b498552e5bc6cef148"
+    },
+    {
+      "path": "EXACT_PREDICTIVE_CLOSURE.py",
+      "bytes": 7044,
+      "sha256": "d200dcd4a137e15fdcb271d801e5561291e2c1f2de58e79030414ce50ec66dd2"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 580,
+      "sha256": "1e5e8979d2533da7ba8719f33fd21c18abc44f18453685e9e4db3c79e5df3a3d"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 9337,
+      "sha256": "a6d05891ffba2189fcf74b278dc0706eabe31b374c7ea532c398eca49f2bc7a6"
+    }
+  ],
+  "preserved_findings": [
+    {
+      "id": "BASIS_WORDING",
+      "original_text_defect": "The remaining d-1 columns cannot span a d-dimensional space while the first constant column is independent.",
+      "status": "FIXED_IN_SEPARATE_REVISED_DOCUMENT",
+      "revision": "All columns jointly form a basis of S*, first column 1; original proof/freeze unchanged."
+    },
+    {
+      "id": "RESET_EVENT_MEMORY",
+      "original_risk": "Physical-state R0 cannot erase an already-hit flag for a cumulative event spanning resets.",
+      "status": "CLARIFIED_IN_SEPARATE_REVISED_DOCUMENT",
+      "revision": "Table resets restart an episode/query; a cross-reset ever-hit event requires augmented hit memory and its own reset kernel."
+    }
+  ],
+  "mathematical_checks": {
+    "finite_invariant_closure_and_unique_MB_equals_BA": true,
+    "linear_minimality_scope_only": true,
+    "normalization_uses_first_constant_coordinate": true,
+    "positive_likelihood_only_update": true,
+    "fixed_generator_matrix_exponential_identity": true,
+    "endpoint_basis": "[1,g,v], v=Qg; Qv=1-2g-2v",
+    "high_passage_basis": "[1,g,e1]; K_H g=e1; K_H e1=1-g-2e1",
+    "both_passages_basis_as_saved": "[1,g,e1,-e3]; K_L g=-e3; K_L(-e3)=-g-2(-e3)",
+    "repeated_Bayes_basis_as_saved": "[1,g,v,e1]; D_L v=e1; D_H v=v-e1",
+    "predeclared_ranks": [
+      3,
+      3,
+      4,
+      4
+    ],
+    "all_saved_coordinate_matrices_match_symbolic_identities": true,
+    "reset_maps_to_B_row0_not_zero": true,
+    "variable_coordinate_counts": [
+      2,
+      2,
+      3,
+      3
+    ],
+    "observations_require_valid_likelihood_kernel": true,
+    "no_global_NDU_optimality_inferred": true
+  },
+  "saved_result_review": {
+    "status": "completed_fixed_rational_algebra",
+    "freeze_sha256": "1e5e8979d2533da7ba8719f33fd21c18abc44f18453685e9e4db3c79e5df3a3d",
+    "operator_entry_equalities_reported": 160,
+    "entry_count_scope": "24 endpoint +24 high +48 both +64 repeated Bayes",
+    "two_saved_Bayes_examples": {
+      "initial_p": "[1,2,3,4]/10",
+      "D_L_probability": "3/10",
+      "D_L_state": "[1,0,2/3,2/3]",
+      "D_H_probability": "7/10",
+      "D_H_state": "[1,1,-4/7,0]"
+    },
+    "exact_checker_source_reviewed_in_full": true,
+    "checker_algebra_reexecuted_by_reviewer": false,
+    "actual_prefix_time_saved": 0.09102557799997157,
+    "Root_reported_total_seconds_approx": 0.092,
+    "original_external_process_tool_return_independently_read": false,
+    "process_evidence_scope": "Root-reported actual completion plus exact saved result/source bytes; this review does not replace a separate raw outer tool receipt."
+  },
+  "source_checker_checks": {
+    "row_vector_and_column_operator_orientation": true,
+    "closure_algorithm_may_close_faster_than_synchronous_rounds_but_same_least_space": true,
+    "independent_rank_and_coordinates_reconstruction": true,
+    "five_round_bound_sufficient_for_n4_initial_rank2": true,
+    "basis_columns_order_and_operator_matrix_orientation": true,
+    "pre_and_post_frozen_source_checks": true,
+    "create_only_fsynced_result": true,
+    "max_wall_seconds": 20,
+    "max_CPU_soft_hard_seconds": [
+      15,
+      16
+    ],
+    "max_AS_bytes": 201326592,
+    "initial_freeze_preserved_as_preexecution_document": true,
+    "revised_proof_not_misrepresented_as_in_original_executed_freeze": true,
+    "redundant_zero_vector_all_check": "Tautological but harmless; the distinct reset != zero assertion and reset[0]==1 enforce the claimed normalization check."
+  },
+  "unsupported_claims": [
+    "not an actual Pocket alias diagnosis",
+    "not an arbitrary nonlinear encoder dimension bound",
+    "not a floating-point/native implementation qualification",
+    "not a whole-network repair impossibility",
+    "not a proof of all adaptive-policy or multi-period global NDU optimality",
+    "not an original live-state/reset rollback test"
+  ],
+  "reviewer_work": {
+    "hand_algebra": true,
+    "saved_source_json_hash_reads": true,
+    "new_Fraction_checker_runs": 0,
+    "new_matrix_oracle_runs": 0,
+    "new_models": 0,
+    "new_sampling": 0,
+    "new_RNG": 0,
+    "new_H": 0,
+    "new_Core_VM_native": 0
+  },
+  "modified_root_files": false,
+  "scientific_dispatch_admitted_by_this_review": false
+}

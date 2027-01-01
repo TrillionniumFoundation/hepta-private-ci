@@ -1,0 +1,180 @@
+{
+  "actual_test_hash": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "builder_record": {
+    "held_out_ids_sha256": "6c7c1051736e6e9cbaf34925cc45947beebff2570fb2a729d6a3854388ec6068",
+    "n_new_commands": 7706,
+    "n_old_commands": 13203,
+    "n_primitive_rows_in_train": 1467,
+    "n_train_distinct_commands": 10204,
+    "n_train_rows": 11670,
+    "n_train_rows_official": 14670,
+    "sealed_sizes": {
+      "new": 2568,
+      "old": 1000
+    }
+  },
+  "canonical_identity_schema": "weightcode.params_sha256.v0",
+  "data_module_sha256": "d13f910391617d353adedb92c02cce5a86a0cf9394c91c407374c7cbbd21007b",
+  "examples_module_imported": false,
+  "gold": {
+    "arrays": {
+      "idx": {
+        "bytes": 28544,
+        "dtype": "<i8",
+        "shape": [
+          3568
+        ]
+      },
+      "n_act": {
+        "bytes": 28544,
+        "dtype": "<i8",
+        "shape": [
+          3568
+        ]
+      },
+      "n_cmd": {
+        "bytes": 28544,
+        "dtype": "<i8",
+        "shape": [
+          3568
+        ]
+      },
+      "part": {
+        "bytes": 28544,
+        "dtype": "<i8",
+        "shape": [
+          3568
+        ]
+      },
+      "supervised_mask": {
+        "bytes": 210512,
+        "dtype": "|b1",
+        "shape": [
+          3568,
+          59
+        ]
+      },
+      "x": {
+        "bytes": 1684096,
+        "dtype": "<i8",
+        "shape": [
+          3568,
+          59
+        ]
+      },
+      "y": {
+        "bytes": 1684096,
+        "dtype": "<i8",
+        "shape": [
+          3568,
+          59
+        ]
+      }
+    },
+    "canonical_sha256": "037a1e2c30278971945c709d99ebb486934c85b1b6c42272590b39bd17a108e9",
+    "file": {
+      "bytes": 3694594,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-gold-audit-bd719729-v2/actual_once/GOLD_MASK_ORDER.npz",
+      "sha256": "e939a139f5cb173264145febad80096b72cee25c51d01a155f8127054bf5d59e"
+    }
+  },
+  "official_commit": "401fe225f9553156a6f34bfa723dc965ee33a096",
+  "official_test_hash": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "order": {
+    "bytes": 1554406,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-gold-audit-bd719729-v2/actual_once/TEST_ORDER.jsonl",
+    "sha256": "69f9621f7439f1ba76b2c50479ba253fa38deb14b777c45a9be0f3e2f690fe13"
+  },
+  "original_private_field_checks_completed": true,
+  "permutations": {
+    "arrays": {
+      "new": {
+        "bytes": 61648,
+        "dtype": "<i8",
+        "shape": [
+          7706
+        ]
+      },
+      "old": {
+        "bytes": 105624,
+        "dtype": "<i8",
+        "shape": [
+          13203
+        ]
+      }
+    },
+    "canonical_sha256": "dba585ee7b5fc879d38b66bcadcf35be0d88d67cc617343da3e817f3b98af82f",
+    "file": {
+      "bytes": 167770,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-gold-audit-bd719729-v2/actual_once/BUILDER_PERMUTATIONS.npz",
+      "sha256": "27cb466a907393eb9891508184a1062716841f3de8dd5d8664778f27b7178e98"
+    }
+  },
+  "private_V_select_hash": "a5bd23d886bf86a232c4012e147dcb198d3d9b770f9ea86c013d418db1938cb8",
+  "private_old_select_hash": "c946d3a2d89e9ea533f856e56a0346c403bba6ce33d79c8754c25451a5248900",
+  "rng": {
+    "generator": "NumPy PCG64",
+    "generator_calls": 1,
+    "permutations": [
+      {
+        "method": "Generator.permutation",
+        "n": 13203,
+        "ordinal": 0,
+        "part": "old",
+        "returned_array_sha256": "344ef4911c4047d795f0a5aa9a9da36162dfc9aee67439040be8319e1c8f0a87",
+        "state_after": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 145353894183999305898654020821885395275,
+            "state": 260823565638317367692766022781659562870
+          },
+          "uinteger": 3907085290
+        },
+        "state_before": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 145353894183999305898654020821885395275,
+            "state": 305303394510980700300270164955744905483
+          },
+          "uinteger": 0
+        }
+      },
+      {
+        "method": "Generator.permutation",
+        "n": 7706,
+        "ordinal": 1,
+        "part": "new",
+        "returned_array_sha256": "bd4ae8eed6318a3e13fa5da67f5cf5ba5b47ff9a0f4844d843810c2eb197b36f",
+        "state_after": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 145353894183999305898654020821885395275,
+            "state": 48015225674944773428434799641973001477
+          },
+          "uinteger": 2012598155
+        },
+        "state_before": {
+          "bit_generator": "PCG64",
+          "has_uint32": 0,
+          "state": {
+            "inc": 145353894183999305898654020821885395275,
+            "state": 260823565638317367692766022781659562870
+          },
+          "uinteger": 3907085290
+        }
+      }
+    ],
+    "raw_random_words": null,
+    "runtime_import_initialization_randomness_not_instrumented": true,
+    "seed": [
+      100,
+      1301
+    ]
+  },
+  "schema": "hepta.scan-gold-audit.builder-proof.v1",
+  "test_rows_ast_only": true,
+  "token_mask": "all 48 OUT slots including END; -1 elsewhere"
+}

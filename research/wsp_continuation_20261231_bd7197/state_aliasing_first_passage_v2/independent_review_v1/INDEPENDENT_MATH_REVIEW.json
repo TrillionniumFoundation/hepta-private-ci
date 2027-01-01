@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.first-passage-state-aliasing.independent-math-review.v1",
+  "reviewer": "hia_resume",
+  "risk_neutral_first_passage_example_pass": true,
+  "expected_action_Q_loss_formulas_pass": true,
+  "abstract_generic_nonlinear_randomized_payoff_identity_admitted": false,
+  "required_scope_clarification": "The abstract q*delta equalities are expected per-action Q loss; the nonlinear actual-payoff NDU regret is separately bounded by the supplement's inequality proof.",
+  "single_step_NDU_supplement_math_pass": true,
+  "inverse_H_bound_pass": true,
+  "original_source_modified": false,
+  "source_observations": [
+    {
+      "path": "/dev/shm/bd719729_wsp/state_aliasing_first_passage_v1/PROPOSITION_ZH.md",
+      "bytes": 5678,
+      "sha256": "e7fe392726cbf29260ce2a5175e2154f26603c01b9a84e1e2d7fb8525967c2bc",
+      "root_declared_bytes": 5677,
+      "root_declared_sha256": "cf2ad918f7b3bf907fb2f862546a56b4f071089e7af94223667d772fcc4c0845",
+      "one_final_LF_difference_verified": true
+    },
+    {
+      "path": "/dev/shm/bd719729_wsp/state_aliasing_first_passage_v1/NDU_SINGLE_STEP_EXTENSION_ZH.md",
+      "bytes": 3923,
+      "sha256": "19259de2379be4bc738aaf8d1c80262a8845a6a94dc7ea38d6e7a7e02dc76fd3",
+      "root_declared_bytes": 3922,
+      "root_declared_sha256": "7a02c28ead15132e37075b6b8157cbe547272c2142d4be9394c3d10b031dc086",
+      "one_final_LF_difference_verified": true
+    }
+  ],
+  "conditions": [
+    "exactly two actions; same shared controller/weights",
+    "identical representation; no hidden-history information in randomization",
+    "known stated initial phase posteriors; low observation alone is insufficient",
+    "action randomization independent of future first-passage event conditional on history",
+    "finite lambda*T>0; finite beta>=0; Delta>0",
+    "single complete payoff with cost only on opening; external scalar reward zero",
+    "rho>kappa>=0 for stated H inverse"
+  ],
+  "clarifications": [
+    "A known initial context may provide a single-law construction of the two histories.",
+    "Exponential holding-time age is memoryless given phase; remaining deadline is relevant.",
+    "Randomized NDU minimax receives only a lower bound.",
+    "No former Q16/native payoff range, Pocket state collision, full-network impossibility, recursive NDU solution or live-state rollback is certified."
+  ],
+  "reviewer_operations": {
+    "new_H": 0,
+    "new_models": 0,
+    "new_training": 0,
+    "new_Core_VM": 0,
+    "new_native": 0,
+    "new_numerical_reference": 0,
+    "new_samples": 0
+  },
+  "mathematical_details": "INDEPENDENT_MATH_REVIEW_ZH.md"
+}

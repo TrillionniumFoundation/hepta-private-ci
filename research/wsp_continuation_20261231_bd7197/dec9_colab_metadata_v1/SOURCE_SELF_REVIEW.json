@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.dec9.cloud-metadata.source-self-review.v1",
+  "reviewer": "shadow_resume",
+  "review_kind": "static source self-review under explicit Root delegation",
+  "review_pass": true,
+  "source_freeze_sha256": "ca17582d34d5cf1c9ce443ae300842d4da7c633803b9d3366f1695fff4c9802a",
+  "source_sha256": "d72364a3971d15fbdaeb133eccc6ecb36cf2f39a8d2b47229298c8758fa4cb71",
+  "source_bytes": 23815,
+  "metadata_execution_admitted": true,
+  "model_or_training_execution_admitted": false,
+  "prior_compile_only": {
+    "count": 1,
+    "local_tool_chunk": "5f85ee",
+    "exit_code": 0
+  },
+  "scope": [
+    "one existing normal hepta-compute request-id",
+    "Colab qiqian CPU metadata only",
+    "importlib.metadata plus bounded hashing of known runtime keys; no numerical package import or arrays",
+    "one <=1MiB JSON; no dataset/checkpoint access",
+    "no selector/profile/state rewrites, account rotation, or UNKNOWN replay",
+    "actual plan identity and source hash must be inspected before execute",
+    "normal collect must verify artifact and release only this owned allocation"
+  ],
+  "bounds": {
+    "source_success_wall_s": 60,
+    "source_absolute_finalization_s": 64,
+    "source_cpu_soft_hard_s": [
+      20,
+      21
+    ],
+    "source_address_space_bytes": 536870912,
+    "provider_wall_s": 90
+  },
+  "limits": [
+    "source timer starts after stdlib imports; provider90s covers source startup",
+    "old 92-file mapping observes differences and missing files; it does not require or certify environment equivalence",
+    "process prefix timing, final stdout interval and provider timing remain separate; no invented total",
+    "provider startup numerical modules may preexist; source does not import them",
+    "runtime metadata alone cannot authorize Dec9 scientific execution"
+  ],
+  "dispatch_state": "NOT_DISPATCHED",
+  "parent_delegation": "Root explicitly assigned this metadata plan/execute/read/collect/release one-shot lifecycle to shadow_resume; model science remains Root-only"
+}
