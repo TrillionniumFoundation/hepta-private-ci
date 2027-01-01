@@ -1,0 +1,299 @@
+{
+  "schema": "hepta.variance-history.fixed20.run-freeze.v1",
+  "operation_key": "ndu-variance-history-fixed20-282018-v1",
+  "source_package_blob": "9091e630b9646ce74d2bb06fb33196e0bf6f86d5",
+  "files": {
+    "README_ZH.md": {
+      "bytes": 3319,
+      "sha256": "4e6b14139a2d4ae617bea68a604ed2c16ed333905303e5f0853ead8c6eea47f5"
+    },
+    "source/variance_history_types.py": {
+      "bytes": 7309,
+      "sha256": "24bc2ab572ce67d6dec2e3b047431b0c5706c515f9cedf0715dc32850e6cd97f"
+    },
+    "source/variance_history_admission.py": {
+      "bytes": 9403,
+      "sha256": "8d54dbf3f2ff76e9a3865a4dd41def0a8772c51f5fe37715cc3943140bbafc4a"
+    },
+    "source/variance_history_kernel.py": {
+      "bytes": 11249,
+      "sha256": "3b24cefe83f45892b95dd0fb0da737f455f30d39cd44cdadd5c9e97e7ec86002"
+    },
+    "source/variance_history_cases.py": {
+      "bytes": 6696,
+      "sha256": "a34834a4231128e904dd633fb3fb6122de61446b9e5ec522928b92f11130af5d"
+    },
+    "source/qualify_variance_history20.py": {
+      "bytes": 15901,
+      "sha256": "c67df77f3377bff268f59f1ec4621070ad2e318d7febb89dcfe69f5675a1b775"
+    },
+    "proof/VARIANCE_HISTORY_PROOF_ZH.md": {
+      "bytes": 12464,
+      "sha256": "fa9808a406bb456827ecb24304cf1bcfb3611d848c9d834f6c2d91c14f216222"
+    },
+    "contracts/FIXED20_SPEC.json": {
+      "bytes": 3968,
+      "sha256": "01068d4cde77871dd098ff0f9dbe92f6b4a83fe1f1b64fd94f348be953da2df6"
+    },
+    "contracts/SOURCE_CONTRACT.json": {
+      "bytes": 3355,
+      "sha256": "725fb3cd861668a01a40e88de681a5a9541d6e152c6a2a66a1c70ba2fe70b344"
+    },
+    "contracts/SOURCE_LINEAGE.json": {
+      "bytes": 1149,
+      "sha256": "05c8d56fbdf3fb8adb37bb15ef7973ddfe0b581735f079ae81a3e47dae1b0053"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 2993,
+      "sha256": "868737e4b55869809aaaf29f359b5a803c3b42069dd72dbc8a0294845bbe6083"
+    },
+    "FILES.json": {
+      "bytes": 3147,
+      "sha256": "59f9a30ff925021bbc0c5b2a182f3949ad52f254cba3a11d5bc55d4dc6bbe2ce"
+    },
+    "SOURCE_PACKAGE.original.json": {
+      "bytes": 156677,
+      "sha256": "423ff404b93fd5dd8722d6796a5dbd43a53e96fccf5a53d4929324c269b5b352"
+    },
+    "RUN_OWNER.py": {
+      "bytes": 6787,
+      "sha256": "e727d3d51eaf1f483bb5ef486462c43e1a1aabad7486163ba337c62663345a0f"
+    },
+    "RUN_ONCE.py": {
+      "bytes": 3181,
+      "sha256": "eb158eb5b141839a676518e9e78780d894fcd5f27611d97fd76599e37005cd1b"
+    }
+  },
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "qualification_spec": {
+    "schema": "hepta.variance-history.fixed20.spec.v1",
+    "status": "SOURCE_ONLY_NOT_EXECUTED",
+    "normal": [
+      {
+        "id": "P01",
+        "root_gain_lower": [
+          "15",
+          "256"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P02",
+        "root_gain_lower": [
+          "0",
+          "1"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P03",
+        "root_gain_lower": [
+          "1",
+          "16"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P04",
+        "root_gain_lower": [
+          "0",
+          "1"
+        ],
+        "root_selected_action": "F"
+      },
+      {
+        "id": "P05",
+        "root_gain_lower": [
+          "29",
+          "2048"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P06",
+        "root_gain_lower": [
+          "0",
+          "1"
+        ],
+        "root_selected_action": "F"
+      },
+      {
+        "id": "P07",
+        "root_gain_lower": [
+          "15",
+          "256"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P08",
+        "root_gain_lower": [
+          "15",
+          "256"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P09",
+        "root_gain_lower": [
+          "15",
+          "256"
+        ],
+        "root_selected_action": "CONT"
+      },
+      {
+        "id": "P10",
+        "root_gain_lower": [
+          "1",
+          "2"
+        ],
+        "root_selected_action": "WAIT"
+      }
+    ],
+    "refusals": [
+      {
+        "id": "R01",
+        "class": "ValueError",
+        "message": "global monotone payoff span exceeded"
+      },
+      {
+        "id": "R02",
+        "class": "ValueError",
+        "message": "delta must be positive"
+      },
+      {
+        "id": "R03",
+        "class": "ValueError",
+        "message": "affine H slope must be positive"
+      },
+      {
+        "id": "R04",
+        "class": "ValueError",
+        "message": "beta must be nonnegative"
+      },
+      {
+        "id": "R05",
+        "class": "ValueError",
+        "message": "probability box has no unit-mass law"
+      },
+      {
+        "id": "R06",
+        "class": "ValueError",
+        "message": "declared continuation payoff outside global box"
+      },
+      {
+        "id": "R07",
+        "class": "ValueError",
+        "message": "action image outside declared domain"
+      },
+      {
+        "id": "R08",
+        "class": "ValueError",
+        "message": "full history child identity mismatch"
+      },
+      {
+        "id": "R09",
+        "class": "ValueError",
+        "message": "baseline action missing"
+      },
+      {
+        "id": "R10",
+        "class": "ValueError",
+        "message": "integer square-root precision in 0..128"
+      }
+    ],
+    "expected_counts": {
+      "candidate_entered": 20,
+      "candidate_returned": 10,
+      "expected_refusals": 10,
+      "candidate_isqrt": 8,
+      "candidate_backup_records": 58,
+      "candidate_gain_records": 28,
+      "reference_central_moment_calls": 28,
+      "reference_bisection_roots": 18,
+      "maximum_bisection_steps_per_reference_root": 112
+    },
+    "setup_expectations": {
+      "P07_net_lower": [
+        "15",
+        "512"
+      ],
+      "P07_conditional_positive": true,
+      "P08_net_lower": [
+        "-1",
+        "512"
+      ],
+      "P08_net_upper_strictly_negative": true,
+      "P08_conditional_positive": false
+    },
+    "not_claimed": [
+      "real R381 nonlinear H",
+      "real data or model reward",
+      "actual generator admission",
+      "new-parameter floating-point bridge",
+      "global neural optimum",
+      "coverage of every possible refusal path"
+    ],
+    "provenance": "fixed synthetic full-history examples; no old actual is replayed",
+    "joint_uncertainty_case": {
+      "id": "P05",
+      "probability_endpoints": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "discount_endpoints": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "corner_models": 8,
+      "reference_values_per_corner": 2,
+      "factor": [
+        "29",
+        "64"
+      ],
+      "root_gain_lower": [
+        "29",
+        "2048"
+      ]
+    }
+  },
+  "root_review": {
+    "complete_runtime_semantic_read": true,
+    "complete_proof_read": true,
+    "source_only_before_this_run": true,
+    "scope": "Finite synthetic variance F and affine H; actual R381 nonlinear H/FP/model/cost bridges not supplied by this run."
+  },
+  "limits": {
+    "worker_cpu_seconds": [
+      30,
+      40
+    ],
+    "worker_wall_seconds": 45,
+    "parent_wall_seconds": 55,
+    "worker_address_space_bytes": 536870912,
+    "per_file_output_bytes": 8388608,
+    "fd_limit": 64,
+    "core_bytes": 0,
+    "cpus": 1,
+    "nice_minimum": 15
+  },
+  "one_attempt": true
+}
