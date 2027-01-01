@@ -775,7 +775,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70",
-      "current_sha256": "753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b",
+      "current_sha256": "b529511e6eecd32d544bb21bebb2281a9f3b9a5132ef054875a9ddd2bf431cf1",
       "changes": [
         {
           "current_start": 15,
@@ -833,17 +833,18 @@
         },
         {
           "current_start": 128,
-          "current_end": 131,
+          "current_end": 132,
           "current_lines": [
             "neuron-f32-q24 = [\"hia-native\"]\n",
             "neuron-f32le-q24 = [\"hia-native\"]\n",
+            "neuron-phase-belief = [\"hia-native\"]\n",
             "neuron-multimodal-affine = [\"hia-native\"]\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 144,
-          "current_end": 148,
+          "current_start": 145,
+          "current_end": 149,
           "current_lines": [
             "native-turn-capture-state = [\"hia-native\"]\n",
             "knowledge-support-normalize = [\"hia-native\"]\n",
@@ -856,12 +857,24 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159",
-      "current_sha256": "a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255",
+      "current_sha256": "6ce57033123da9c12311619ddd5d67cb01f7d1d5dff77e516c2f35e1af05d1d2",
       "changes": [
         {
           "current_start": 6,
-          "current_end": 18,
+          "current_end": 30,
           "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_PHASE_BELIEF\").is_some() {\n",
+            "        link_native(\"neuron_phase_belief\");\n",
+            "        // link_native has admitted and captured these exact archive bytes.\n",
+            "        let out =\n",
+            "            std::path::PathBuf::from(std::env::var_os(\"OUT_DIR\").expect(\"Cargo output directory\"));\n",
+            "        let archive = std::fs::read(out.join(\"libcodex_hia_neuron_phase_belief.a\"))\n",
+            "            .expect(\"read admitted Phase archive from Cargo output directory\");\n",
+            "        println!(\n",
+            "            \"cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}\",\n",
+            "            hia_sha256(&archive)\n",
+            "        );\n",
+            "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
             "        link_native(\"native_turn_capture_state\");\n",
             "    }\n",
@@ -878,8 +891,8 @@
           "original_lines": []
         },
         {
-          "current_start": 23,
-          "current_end": 32,
+          "current_start": 35,
+          "current_end": 44,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_EPOCH\").is_some() {\n",
@@ -894,8 +907,8 @@
           "original_lines": []
         },
         {
-          "current_start": 81,
-          "current_end": 84,
+          "current_start": 93,
+          "current_end": 96,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
@@ -904,8 +917,8 @@
           "original_lines": []
         },
         {
-          "current_start": 184,
-          "current_end": 193,
+          "current_start": 196,
+          "current_end": 205,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
@@ -920,8 +933,8 @@
           "original_lines": []
         },
         {
-          "current_start": 252,
-          "current_end": 261,
+          "current_start": 264,
+          "current_end": 273,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
@@ -936,8 +949,8 @@
           "original_lines": []
         },
         {
-          "current_start": 415,
-          "current_end": 418,
+          "current_start": 427,
+          "current_end": 430,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
             "        link_native(\"control_cart\");\n",
@@ -946,8 +959,8 @@
           "original_lines": []
         },
         {
-          "current_start": 427,
-          "current_end": 439,
+          "current_start": 439,
+          "current_end": 451,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -968,7 +981,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad",
-      "current_sha256": "c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5",
+      "current_sha256": "32710ba02df654c383ed869dc6f1a789cc622459a707de964f4b17e9adcc39f3",
       "changes": [
         {
           "current_start": 53,
@@ -1028,8 +1041,16 @@
           "original_lines": []
         },
         {
-          "current_start": 189,
-          "current_end": 194,
+          "current_start": 177,
+          "current_end": 178,
+          "current_lines": [
+            "    feature = \"neuron-phase-belief\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 190,
+          "current_end": 195,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"arg0-dispatch\")]\n",
@@ -1040,8 +1061,8 @@
           "original_lines": []
         },
         {
-          "current_start": 362,
-          "current_end": 387,
+          "current_start": 363,
+          "current_end": 388,
           "current_lines": [
             "#[cfg(feature = \"event-buffer-batch\")]\n",
             "mod event_buffer_batch;\n",
@@ -1072,8 +1093,8 @@
           "original_lines": []
         },
         {
-          "current_start": 511,
-          "current_end": 526,
+          "current_start": 512,
+          "current_end": 534,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
@@ -1089,13 +1110,20 @@
             "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
             "mod neuron_multimodal_affine;\n",
             "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
-            "pub use neuron_multimodal_affine::neuron_multimodal_affine;\n"
+            "pub use neuron_multimodal_affine::neuron_multimodal_affine;\n",
+            "\n",
+            "#[cfg(feature = \"neuron-phase-belief\")]\n",
+            "mod neuron_phase_belief;\n",
+            "#[cfg(feature = \"neuron-phase-belief\")]\n",
+            "pub use neuron_phase_belief::NEURON_PHASE_BELIEF_ARCHIVE_SHA256;\n",
+            "#[cfg(feature = \"neuron-phase-belief\")]\n",
+            "pub use neuron_phase_belief::neuron_phase_belief;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 690,
-          "current_end": 695,
+          "current_start": 698,
+          "current_end": 703,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
@@ -1106,8 +1134,8 @@
           "original_lines": []
         },
         {
-          "current_start": 868,
-          "current_end": 873,
+          "current_start": 876,
+          "current_end": 881,
           "current_lines": [
             "#[cfg(feature = \"control-cart\")]\n",
             "mod control_cart;\n",
@@ -1118,8 +1146,8 @@
           "original_lines": []
         },
         {
-          "current_start": 883,
-          "current_end": 890,
+          "current_start": 891,
+          "current_end": 898,
           "current_lines": [
             "#[cfg(feature = \"model-metadata-lookup\")]\n",
             "mod model_metadata_lookup;\n",
@@ -1132,8 +1160,8 @@
           "original_lines": []
         },
         {
-          "current_start": 894,
-          "current_end": 945,
+          "current_start": 902,
+          "current_end": 953,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-arithmetic\")]\n",
@@ -1616,7 +1644,7 @@
     },
     "hia/timestamp_deadline.buffer_contract.json": {
       "original_sha256": "2744024e8963983323144defda2cc03b3a153ccca3a92a433555139955f11a6f",
-      "current_sha256": "ed08cfd7a1e7bbbaa53df3a46982861d26bf79f847dbe229c312505469ff7678",
+      "current_sha256": "6c8d6b2292da528104ea38a0bca51a49fe3076f50c0d5ba9b297ac92818abf05",
       "changes": [
         {
           "current_start": 119,
@@ -1693,9 +1721,9 @@
           "current_start": 173,
           "current_end": 176,
           "current_lines": [
-            "      \"bytes\": 5998,\n",
-            "      \"sha256\": \"753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b\",\n",
-            "      \"git_blob\": \"47c060069e84c3c47f72829d6eadfc417765225f\"\n"
+            "      \"bytes\": 6035,\n",
+            "      \"sha256\": \"b529511e6eecd32d544bb21bebb2281a9f3b9a5132ef054875a9ddd2bf431cf1\",\n",
+            "      \"git_blob\": \"3be44e41cb89c9b477d5478ffba055b79f58f66e\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 5268,\n",
@@ -1707,9 +1735,9 @@
           "current_start": 179,
           "current_end": 182,
           "current_lines": [
-            "      \"bytes\": 18626,\n",
-            "      \"sha256\": \"a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255\",\n",
-            "      \"git_blob\": \"813abacfa7f2db0768c719338a6faf78fc86ea12\"\n"
+            "      \"bytes\": 19241,\n",
+            "      \"sha256\": \"6ce57033123da9c12311619ddd5d67cb01f7d1d5dff77e516c2f35e1af05d1d2\",\n",
+            "      \"git_blob\": \"db4148160bc0e7104aff4b8c01c20e917c1110a5\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 16235,\n",
@@ -1721,9 +1749,9 @@
           "current_start": 191,
           "current_end": 194,
           "current_lines": [
-            "      \"bytes\": 32259,\n",
-            "      \"sha256\": \"c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5\",\n",
-            "      \"git_blob\": \"34ae71c422d749107ebdbd465f19b2461e61911f\"\n"
+            "      \"bytes\": 32557,\n",
+            "      \"sha256\": \"32710ba02df654c383ed869dc6f1a789cc622459a707de964f4b17e9adcc39f3\",\n",
+            "      \"git_blob\": \"7e2b45f1fa3541617e93c74f73b5da39da864c54\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 27668,\n",
@@ -1863,9 +1891,9 @@
           "current_start": 371,
           "current_end": 374,
           "current_lines": [
-            "      \"bytes\": 84925,\n",
-            "      \"sha256\": \"658298e81c52ac31ef35f5a39a84357f2dcf9910513911e89010911a61097b08\",\n",
-            "      \"git_blob\": \"d57de9577f1663b6e889856dd08702c7f4ec3449\"\n"
+            "      \"bytes\": 86411,\n",
+            "      \"sha256\": \"b4364ac55bce3144efb50935c84674d0666ca21b41791dbe1c1da694aa2c3e79\",\n",
+            "      \"git_blob\": \"07919a1041b4627edc0e32d987cb2456ce94575a\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 7709,\n",
@@ -2126,7 +2154,7 @@
     },
     "hia/timestamp_validation.buffer_contract.json": {
       "original_sha256": "d44b52d305b8cce59e87a6f1f177101ff9c8187826b1f1ce7e956871f9eb1b04",
-      "current_sha256": "db9c60fafbe0cff2e833709402b9bcc6ef669485e12c93b60c55f817f00307d4",
+      "current_sha256": "c790a144bffa20a8b39053d281a9fdfaa5fb0682c34eb378e80ec4acc8b5e63a",
       "changes": [
         {
           "current_start": 106,
@@ -2160,9 +2188,9 @@
           "current_start": 124,
           "current_end": 127,
           "current_lines": [
-            "      \"bytes\": 5998,\n",
-            "      \"sha256\": \"753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b\",\n",
-            "      \"git_blob\": \"47c060069e84c3c47f72829d6eadfc417765225f\"\n"
+            "      \"bytes\": 6035,\n",
+            "      \"sha256\": \"b529511e6eecd32d544bb21bebb2281a9f3b9a5132ef054875a9ddd2bf431cf1\",\n",
+            "      \"git_blob\": \"3be44e41cb89c9b477d5478ffba055b79f58f66e\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 5268,\n",
@@ -2174,9 +2202,9 @@
           "current_start": 130,
           "current_end": 133,
           "current_lines": [
-            "      \"bytes\": 18626,\n",
-            "      \"sha256\": \"a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255\",\n",
-            "      \"git_blob\": \"813abacfa7f2db0768c719338a6faf78fc86ea12\"\n"
+            "      \"bytes\": 19241,\n",
+            "      \"sha256\": \"6ce57033123da9c12311619ddd5d67cb01f7d1d5dff77e516c2f35e1af05d1d2\",\n",
+            "      \"git_blob\": \"db4148160bc0e7104aff4b8c01c20e917c1110a5\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 16235,\n",
@@ -2188,9 +2216,9 @@
           "current_start": 142,
           "current_end": 145,
           "current_lines": [
-            "      \"bytes\": 32259,\n",
-            "      \"sha256\": \"c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5\",\n",
-            "      \"git_blob\": \"34ae71c422d749107ebdbd465f19b2461e61911f\"\n"
+            "      \"bytes\": 32557,\n",
+            "      \"sha256\": \"32710ba02df654c383ed869dc6f1a789cc622459a707de964f4b17e9adcc39f3\",\n",
+            "      \"git_blob\": \"7e2b45f1fa3541617e93c74f73b5da39da864c54\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 27668,\n",
@@ -2298,9 +2326,9 @@
           "current_start": 340,
           "current_end": 343,
           "current_lines": [
-            "      \"bytes\": 83695,\n",
-            "      \"sha256\": \"90c46b52c24b6513a941a1f5c3ff099803e1a2765f5026d856ca2cb4bb1b666a\",\n",
-            "      \"git_blob\": \"fdf3b84c3d04aba71832e83056452c59b486952d\"\n"
+            "      \"bytes\": 85181,\n",
+            "      \"sha256\": \"2dafbc98139bf42b6aa6898037fbd04e1cad5d8fc75b87e43e895d665e66056a\",\n",
+            "      \"git_blob\": \"ed2b7724c9d552131e5b3ad7d9e7be617b033e53\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 6014,\n",

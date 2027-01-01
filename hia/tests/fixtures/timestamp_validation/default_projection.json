@@ -775,7 +775,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "45bc1ca4c8a54e82b54d7e8d92f017e22ec15a5eb518ed4959730d4891cad5e8",
-      "current_sha256": "753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b",
+      "current_sha256": "b529511e6eecd32d544bb21bebb2281a9f3b9a5132ef054875a9ddd2bf431cf1",
       "changes": [
         {
           "current_start": 15,
@@ -834,17 +834,18 @@
         },
         {
           "current_start": 128,
-          "current_end": 131,
+          "current_end": 132,
           "current_lines": [
             "neuron-f32-q24 = [\"hia-native\"]\n",
             "neuron-f32le-q24 = [\"hia-native\"]\n",
+            "neuron-phase-belief = [\"hia-native\"]\n",
             "neuron-multimodal-affine = [\"hia-native\"]\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 144,
-          "current_end": 148,
+          "current_start": 145,
+          "current_end": 149,
           "current_lines": [
             "native-turn-capture-state = [\"hia-native\"]\n",
             "knowledge-support-normalize = [\"hia-native\"]\n",
@@ -857,12 +858,24 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "ab4ce28893bae7f1fe152eed13cf802d50aa7b7b97ae4bd0750217ec4b6ce14a",
-      "current_sha256": "a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255",
+      "current_sha256": "6ce57033123da9c12311619ddd5d67cb01f7d1d5dff77e516c2f35e1af05d1d2",
       "changes": [
         {
           "current_start": 6,
-          "current_end": 18,
+          "current_end": 30,
           "current_lines": [
+            "    if std::env::var_os(\"CARGO_FEATURE_NEURON_PHASE_BELIEF\").is_some() {\n",
+            "        link_native(\"neuron_phase_belief\");\n",
+            "        // link_native has admitted and captured these exact archive bytes.\n",
+            "        let out =\n",
+            "            std::path::PathBuf::from(std::env::var_os(\"OUT_DIR\").expect(\"Cargo output directory\"));\n",
+            "        let archive = std::fs::read(out.join(\"libcodex_hia_neuron_phase_belief.a\"))\n",
+            "            .expect(\"read admitted Phase archive from Cargo output directory\");\n",
+            "        println!(\n",
+            "            \"cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}\",\n",
+            "            hia_sha256(&archive)\n",
+            "        );\n",
+            "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
             "        link_native(\"native_turn_capture_state\");\n",
             "    }\n",
@@ -879,8 +892,8 @@
           "original_lines": []
         },
         {
-          "current_start": 20,
-          "current_end": 32,
+          "current_start": 32,
+          "current_end": 44,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_VALIDATION\").is_some() {\n",
@@ -898,8 +911,8 @@
           "original_lines": []
         },
         {
-          "current_start": 81,
-          "current_end": 84,
+          "current_start": 93,
+          "current_end": 96,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
@@ -908,8 +921,8 @@
           "original_lines": []
         },
         {
-          "current_start": 184,
-          "current_end": 193,
+          "current_start": 196,
+          "current_end": 205,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
@@ -924,8 +937,8 @@
           "original_lines": []
         },
         {
-          "current_start": 252,
-          "current_end": 261,
+          "current_start": 264,
+          "current_end": 273,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
@@ -940,8 +953,8 @@
           "original_lines": []
         },
         {
-          "current_start": 415,
-          "current_end": 418,
+          "current_start": 427,
+          "current_end": 430,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
             "        link_native(\"control_cart\");\n",
@@ -950,8 +963,8 @@
           "original_lines": []
         },
         {
-          "current_start": 427,
-          "current_end": 439,
+          "current_start": 439,
+          "current_end": 451,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -972,7 +985,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "a0dc382f409d89887a2992958d03544e510a4f7fb2bfae20185659ec92ae07a3",
-      "current_sha256": "c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5",
+      "current_sha256": "32710ba02df654c383ed869dc6f1a789cc622459a707de964f4b17e9adcc39f3",
       "changes": [
         {
           "current_start": 53,
@@ -1033,8 +1046,16 @@
           "original_lines": []
         },
         {
-          "current_start": 189,
-          "current_end": 194,
+          "current_start": 177,
+          "current_end": 178,
+          "current_lines": [
+            "    feature = \"neuron-phase-belief\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 190,
+          "current_end": 195,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"arg0-dispatch\")]\n",
@@ -1045,8 +1066,8 @@
           "original_lines": []
         },
         {
-          "current_start": 362,
-          "current_end": 387,
+          "current_start": 363,
+          "current_end": 388,
           "current_lines": [
             "#[cfg(feature = \"event-buffer-batch\")]\n",
             "mod event_buffer_batch;\n",
@@ -1077,8 +1098,8 @@
           "original_lines": []
         },
         {
-          "current_start": 511,
-          "current_end": 526,
+          "current_start": 512,
+          "current_end": 534,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
@@ -1094,13 +1115,20 @@
             "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
             "mod neuron_multimodal_affine;\n",
             "#[cfg(feature = \"neuron-multimodal-affine\")]\n",
-            "pub use neuron_multimodal_affine::neuron_multimodal_affine;\n"
+            "pub use neuron_multimodal_affine::neuron_multimodal_affine;\n",
+            "\n",
+            "#[cfg(feature = \"neuron-phase-belief\")]\n",
+            "mod neuron_phase_belief;\n",
+            "#[cfg(feature = \"neuron-phase-belief\")]\n",
+            "pub use neuron_phase_belief::NEURON_PHASE_BELIEF_ARCHIVE_SHA256;\n",
+            "#[cfg(feature = \"neuron-phase-belief\")]\n",
+            "pub use neuron_phase_belief::neuron_phase_belief;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 690,
-          "current_end": 695,
+          "current_start": 698,
+          "current_end": 703,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
@@ -1111,8 +1139,8 @@
           "original_lines": []
         },
         {
-          "current_start": 868,
-          "current_end": 873,
+          "current_start": 876,
+          "current_end": 881,
           "current_lines": [
             "#[cfg(feature = \"control-cart\")]\n",
             "mod control_cart;\n",
@@ -1123,8 +1151,8 @@
           "original_lines": []
         },
         {
-          "current_start": 882,
-          "current_end": 945,
+          "current_start": 890,
+          "current_end": 953,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"model-metadata-lookup\")]\n",
