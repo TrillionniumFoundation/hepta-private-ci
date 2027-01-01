@@ -863,3 +863,14 @@ R4原测试509通过/1失败/1忽略保留：零elapsed首观察fixture的poster
 [收益命题](RSI_GAIN_AND_LINEAGE_CRITERION_ZH.md)给出条件独立有界任务块、冻结候选、跨代可求和错误预算和全部成本下的置信下界。独立审阅指出并修订了评价后G_g部署条件均值桥；仅有相同边际分布的反例保留。此为数学研究，无新任务数据或生产采用。[独立修订记录](RSI_GAIN_CRITERION_REVIEW.json)。
 
 [当前综合审计](CURRENT_CELL_SYSTEM_STATUS_ZH.md)把五个活动内核标签与七功能族/十一角色区分，明确原owner/journal保留、普通任务学习coordinator、typed迁移与cold next-use的缺口，并将2026年树突credit、受保护低秩适应和agent经验因果消融映射为具体实验。没有把新增名字、长时间运行或外部助手代码修补计作RSI。
+
+
+## 91. 原 R2 ELF 的真实 seed→64 状态链完成
+
+唯一原历史门外层exit0，stdout374B/stderr0，输出完整持久，失败文件明确不存在。实际1 seed+64更新+1 T64后拒绝，共66原native进程、65成功帧、263完整buffer/2,424,944B。每次更新只把上一原进程捕获输出作为下一输入，65个旧Fraction前缀只用于比较；原T64状态随后实际再次调用返回10，完整输入和marker=1的输出均不变。
+
+原5,135,474B ZIP共738成员/737payload，总原负载9,620,603B，全CRC/SHA通过。root全文审阅只读checker后独立执行，2,139检查通过，结果107,829B/SHA13d69a2a8540a300031aeb391e3bfcc2e2955b318724e4d31bcc6fed7aca25e9，与此前独立结果逐字一致。核全部原请求、stdout/返回码、完整capture、相邻关系、控制/模型/cursor/sequence/nonce、fsync先后、源码/输入身份及66原进程组结束；此检查新oracle/VM/native调用0。
+
+实际native measured合计64,324,042ns，66 child wall合计5,770,053,169ns；runner结果写入前区间9.795556586s不是完整外层wall。一次进度手工误抄的6,581,416,521ns已明确更正，原件从未改变。固定源Core/ELF保持，未重编译。
+
+该门限于uniform先验的64次负号序列，使用66个一次性原进程；未取得任意序列、持续业务进程、冷恢复owner、当前观察来源或采用资格。T64后只读下一预测不受本HIA图支持。研究ET_DYN图的此项结果也不自动等于生产静态链接profile通过。[实际报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)、[最终索引](pred_continuous_prior/hia_pairwise_r2/native_history_r0/FINAL_DELIVERY_INDEX_R0.json)、[root复核](pred_continuous_prior/hia_pairwise_r2/native_history_r0/ROOT_SAVED_READBACK_R0.json)。

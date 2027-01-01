@@ -46,7 +46,7 @@
 
 固定的原始 Core 与 ELF 经真实执行取得 **36 个 VM cases、20 次 native 调用、75 个完整实际 buffer**。其中 native 正例 6 个、return10 拒绝 13 个、return11 拒绝 1 个；原 21 个子进程全部终止，源码、依赖及 artifact 前后保持一致。完整原始证据由主审只读复核器执行了 560 项检查。[数值报告](pred_continuous_prior/hia_pairwise_r2/original_numeric_r0/NUMERIC_RESULT_ZH.md)
 
-该结果针对固定调用面板。真实 seed→64 步历史是单独的后续实验：每一步只允许上一实际 native 输出成为下一状态，原有 65 个 oracle prefix 仅用于比较；第 64 步之后保留明确的耗尽拒绝。本报告冻结时，该原始任务已返回 outer0，报告 66 次 native、65 帧、263 个 buffer；完整因果链的保存后复核仍在进行。不能用 64 个独立 oracle 状态分别调用，冒充连续执行。
+该结果针对固定调用面板。真实 seed→64 步历史是单独的后续实验：每一步只允许上一实际 native 输出成为下一状态，原有 65 个 oracle prefix 仅用于比较；第 64 步之后保留明确的耗尽拒绝。后续原始任务已返回 outer0；完整归档的 737 个负载及全部实际因果链经主审独立保存件复核，2,139 项通过：66 次 native、65 个实际成功帧、263 个完整 buffer、64 条上一实际输出到下一原请求的关系，以及 T64 拒绝后的全状态保持。[实际连续执行报告](pred_continuous_prior/hia_pairwise_r2/native_history_r0/NATIVE_HISTORY_RESULT_R0_ZH.md)。不能用 64 个独立 oracle 状态分别调用，冒充连续执行。
 
 ### 3.3 Gaussian 与 direct-complement 科学面板
 
