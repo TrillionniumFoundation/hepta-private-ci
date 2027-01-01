@@ -60,6 +60,47 @@ def source_fields(content):
     return {"source_sha256": row["sha256"], "source_git_blob": row["git_blob"]}
 
 
+# BEGIN EXACT MAIN3D7 SOURCE COMPOSITION
+MAIN3D7_SOURCE_LAYER = json.loads('{\n  "schema": "hia.private.reviewed-main3d7-source-inverse.v1",\n  "previous_source": "400e3f64bdad23a41aa46977b2e5ee27d9747602",\n  "incoming_source": "3d7ef8c15f402afd165e5e231f5fb716ffed4c89",\n  "source_merge": "c4c85e64d07ddba82894b610a69499b8822c9128",\n  "historical_qualification_transferred": false,\n  "native_qualification_transferred": false,\n  "performance_qualification_transferred": false,\n  "sources": [\n    {\n      "path": "codex-rs/hepta-neuron/Cargo.toml",\n      "current_identity": {\n        "bytes": 1940,\n        "sha256": "e47b6ea10168f4ff6159e71586f2a2d87c49c16ed4053f50e87844d8072f4756",\n        "git_blob": "2679a3e34d1f2aae31196fdeafe9856c46ba5f53"\n      },\n      "previous_identity": {\n        "bytes": 1720,\n        "sha256": "d18f18403ca52a80968e99430b1beb2b42436ff090624ad3c81ff66596ac17ae",\n        "git_blob": "58b6235acf85df55e8598c3c56d1794146823c86"\n      },\n      "operations": [\n        {\n          "occurrences": 1,\n          "current_text": "\\n[[example]]\\nname = \\"cell_head_artifact_readback_v1\\"\\ntest = true\\n",\n          "previous_text": ""\n        },\n        {\n          "occurrences": 1,\n          "current_text": "hmac = { workspace = true }\\n",\n          "previous_text": ""\n        },\n        {\n          "occurrences": 1,\n          "current_text": "sha2 = { workspace = true }\\n\\n[target.\'cfg(unix)\'.dev-dependencies]\\nlibc = { workspace = true }\\n",\n          "previous_text": ""\n        },\n        {\n          "occurrences": 1,\n          "current_text": "tempfile = { workspace = true }\\n",\n          "previous_text": ""\n        }\n      ]\n    },\n    {\n      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",\n      "current_identity": {\n        "bytes": 76235,\n        "sha256": "3a40522cb1e276dbd9357bc4c6e4a961e68a1a333d5104eeaf520e9b2ba8c5e2",\n        "git_blob": "0dbd1929c899de4284f048439aa4cd117ba652e3"\n      },\n      "previous_identity": {\n        "bytes": 76235,\n        "sha256": "a43d22d596e5b8f6d08e0ba59c5ae137d81bbeb38ed550556ed688693f290553",\n        "git_blob": "f576ec173e21c81dc1c659a5b6a21a4c51dd1db2"\n      },\n      "operations": [\n        {\n          "occurrences": 1,\n          "current_text": "1b54e19892c2b2a85322e83dd9c1f58381cf70b0a0d218a28cafef4eaa7b0d14",\n          "previous_text": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8"\n        }\n      ]\n    },\n    {\n      "path": "codex-rs/hepta-memory/src/lib.rs",\n      "current_identity": {\n        "bytes": 26557,\n        "sha256": "a223d2d45934a6993f9b095f0ebac44f1d79205f8bb1877b293d0ef20c7bbb82",\n        "git_blob": "c03235aea1264bd1b1cbb87e0415c738bb1b37cc"\n      },\n      "previous_identity": {\n        "bytes": 26412,\n        "sha256": "00b3ee79bbc96c76c19fb0e7f127cfa4ae48a3bdec353c63b5be4276d39a5bb4",\n        "git_blob": "1cde060e74b6b61e580fdf7af28ccfa9bcbc31c7"\n      },\n      "operations": [\n        {\n          "occurrences": 1,\n          "current_text": "mod compact_capacity;\\n",\n          "previous_text": ""\n        },\n        {\n          "occurrences": 1,\n          "current_text": "pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;\\n",\n          "previous_text": ""\n        },\n        {\n          "occurrences": 1,\n          "current_text": "pub use shared_experience::SharedExperienceReadbackV1;\\n",\n          "previous_text": ""\n        }\n      ]\n    },\n    {\n      "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",\n      "current_identity": {\n        "bytes": 44081,\n        "sha256": "510b8c89557dba90d8edf525543a36c8d3bb30174f92fa27482ab2b002768ed8",\n        "git_blob": "eeb2c0376100c5feb82402e9131dfd7f84e7da24"\n      },\n      "previous_identity": {\n        "bytes": 44078,\n        "sha256": "0ea9edce63c4073cb370353cf19afc64f3a192b7baf46173f80f6a4b6bae5e21",\n        "git_blob": "5b6993b778883d1bc2f5e3e7bfcaa6e4c26360e3"\n      },\n      "operations": [\n        {\n          "occurrences": 1,\n          "current_text": "\\"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17\\"",\n          "previous_text": "\\"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16\\""\n        }\n      ]\n    }\n  ]\n}\n')
+MAIN3D7_SOURCE_LAYER_SHA256 = '66bb4a101e01c6e7ec26b60a9a6c634e5851020617f635ac477c569975bad5e0'
+
+
+def validated_main3d7_source_layer(value):
+    if sys.flags.optimize:
+        raise RuntimeError("main source composition requires active assertions")
+    assert type(value) is dict
+    assert hashlib.sha256(encoded(value)).hexdigest() == MAIN3D7_SOURCE_LAYER_SHA256
+    for field in ("historical_qualification_transferred",
+                  "native_qualification_transferred",
+                  "performance_qualification_transferred"):
+        assert value[field] is False
+    assert type(value["sources"]) is list and len(value["sources"]) == 4
+    assert len({row["path"] for row in value["sources"]}) == 4
+    return value
+
+
+def project_main3d7_source(path, content):
+    assert type(path) is str and type(content) is bytes
+    layer = validated_main3d7_source_layer(MAIN3D7_SOURCE_LAYER)
+    rows = [row for row in layer["sources"] if row["path"] == path]
+    if not rows:
+        return content
+    row, = rows
+    exact(row["current_identity"], content)
+    text = content.decode("utf-8")
+    for operation in row["operations"]:
+        assert set(operation) == {"occurrences", "current_text", "previous_text"}
+        assert type(operation["occurrences"]) is int and operation["occurrences"] == 1
+        assert type(operation["current_text"]) is str and operation["current_text"]
+        assert type(operation["previous_text"]) is str
+        assert text.count(operation["current_text"]) == 1, path
+        text = text.replace(operation["current_text"], operation["previous_text"], 1)
+    restored = text.encode("utf-8")
+    exact(row["previous_identity"], restored)
+    return restored
+# END EXACT MAIN3D7 SOURCE COMPOSITION
+
+
 # BEGIN EXACT PHASE REGISTRATION LAYER
 PHASE_MODULE = "neuron_phase_belief"
 PHASE_PROFILE = "borrowed-buffers-u32-v1"
@@ -160,12 +201,21 @@ def project_phase_consumer_role(root, row):
     assert actual == json.dumps(
         PHASE_CONSUMER_ROLE, sort_keys=True, ensure_ascii=False, allow_nan=False)
     for item in PHASE_CONSUMER_SOURCE_FILES:
-        exact(item, (Path(root) / item["path"]).read_bytes())
+        exact(item, project_main3d7_source(
+            item["path"], (Path(root) / item["path"]).read_bytes()))
     return copy.deepcopy(PHASE_ROLE)
 # END EXACT PHASE OWNER SOURCE REGISTRATION
 
 
 class Composition:
+
+    # BEGIN EXACT MAIN3D7 COMPOSITION ADAPTER
+    def project_current_main_source(self, path, content):
+        if not self.composed:
+            return content
+        return project_main3d7_source(path, content)
+    # END EXACT MAIN3D7 COMPOSITION ADAPTER
+
     def __init__(self, root, *, manifest_bytes=None):
         if sys.flags.optimize:
             raise RuntimeError("composition admission requires active assertions")
@@ -284,6 +334,8 @@ class Composition:
         """Undo only registered source layers, then verify the complete d5 image."""
         assert type(path) is str and path in self.production
         assert type(content) is bytes
+        if self.composed:
+            content = project_main3d7_source(path, content)
         row = self.production[path]
         expected = (
             row["current_identity"] if self.composed

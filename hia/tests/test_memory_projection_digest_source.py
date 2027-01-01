@@ -363,7 +363,8 @@ class SourceAdmission(unittest.TestCase):
         frozen = self.contract["frozen_unchanged_sources"]
         self.assertEqual(frozen, FROZEN_TEST_IDENTITIES)
         for row in frozen:
-            exact(row, (ROOT / row["path"]).read_bytes())
+            exact(row, self.composition.project_current_main_source(
+                row["path"], (ROOT / row["path"]).read_bytes()))
         wrapper = (ROOT / "codex-rs/hepta-memory/src/memory_projection_digest.rs").read_text()
         self.assertEqual(wrapper.count('#[cfg(feature = "hia-native")]'), 3)
         self.assertEqual(wrapper.count('#[cfg(not(feature = "hia-native"))]'), 2)

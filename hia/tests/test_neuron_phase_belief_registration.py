@@ -50,6 +50,73 @@ def pin(raw):
     return len(raw), hashlib.sha256(raw).hexdigest()
 
 
+# BEGIN EXACT MAIN3D7 SOURCE CONTROLS
+MAIN3D7_HELPER_BEFORE = (19439, '83c11c8232fcb366a5964b0b010cd90665f15546c9e6c8a466ab305f71238232')
+MAIN3D7_HELPER_AFTER = (25866, '39f37ae8ba101fd0fcba5b783bf0096cb58be31e73436e97de40abd3cade26df')
+MAIN3D7_DIGEST_BEFORE = (18529, '0f6052c7e5c2fc5d0393345da6a1e23b79d17873a5036d8e21d2d1d84921756e')
+MAIN3D7_DIGEST_AFTER = (18605, 'c87f99859e13254225852391abbf2d5366dee9c99fb43f9846c797749fe7d9bb')
+MAIN3D7_ABI_UNCHANGED = (15059, 'f17bcfbf6bd1e3e2d92391799e412623988cb88b708e846d233bf74e4ced847b')
+MAIN3D7_REGISTRATION_BEFORE = (46403, '5f487e89016b39862356952b2873cd1cbacf2e2aa4fdc60a6e1546d53216421a')
+MAIN3D7_HELPER_BLOCK_SHA256 = '1fb1aba965a56ba05dfa6fc32fd08a5cd40d0964964a1d788605023ea7f75914'
+MAIN3D7_PHASE_CALL_BEFORE = '        exact(item, (Path(root) / item["path"]).read_bytes())\n'
+MAIN3D7_PHASE_CALL_AFTER = '        exact(item, project_main3d7_source(\n            item["path"], (Path(root) / item["path"]).read_bytes()))\n'
+MAIN3D7_PRODUCTION_CALL_BEFORE = '        assert type(content) is bytes\n        row = self.production[path]\n'
+MAIN3D7_PRODUCTION_CALL_AFTER = '        assert type(content) is bytes\n        if self.composed:\n            content = project_main3d7_source(path, content)\n        row = self.production[path]\n'
+MAIN3D7_DIGEST_CALL_BEFORE = '        for row in frozen:\n            exact(row, (ROOT / row["path"]).read_bytes())\n'
+MAIN3D7_DIGEST_CALL_AFTER = '        for row in frozen:\n            exact(row, self.composition.project_current_main_source(\n                row["path"], (ROOT / row["path"]).read_bytes()))\n'
+
+
+def inverse_main3d7_helper(raw):
+    assert type(raw) is str and pin(raw.encode()) == MAIN3D7_HELPER_AFTER
+    begin = "\n# BEGIN EXACT MAIN3D7 SOURCE COMPOSITION\n"
+    end = "# END EXACT MAIN3D7 SOURCE COMPOSITION\n\n"
+    assert raw.count(begin) == raw.count(end) == 1
+    first, last = raw.index(begin), raw.index(end) + len(end)
+    assert hashlib.sha256(raw[first:last].encode()).hexdigest() == MAIN3D7_HELPER_BLOCK_SHA256
+    raw = raw[:first] + raw[last:]
+    raw = remove_phase_owner_block(
+        raw, "\n    # BEGIN EXACT MAIN3D7 COMPOSITION ADAPTER\n",
+        "    # END EXACT MAIN3D7 COMPOSITION ADAPTER\n\n")
+    for current, previous in (
+            (MAIN3D7_PHASE_CALL_AFTER, MAIN3D7_PHASE_CALL_BEFORE),
+            (MAIN3D7_PRODUCTION_CALL_AFTER, MAIN3D7_PRODUCTION_CALL_BEFORE)):
+        assert raw.count(current) == 1
+        raw = raw.replace(current, previous, 1)
+    assert pin(raw.encode()) == MAIN3D7_HELPER_BEFORE
+    return raw
+
+
+def inverse_main3d7_digest_control(raw):
+    assert type(raw) is str
+    observed = pin(raw.encode())
+    if observed == MAIN3D7_ABI_UNCHANGED:
+        return raw
+    assert observed == MAIN3D7_DIGEST_AFTER
+    assert raw.count(MAIN3D7_DIGEST_CALL_AFTER) == 1
+    raw = raw.replace(MAIN3D7_DIGEST_CALL_AFTER, MAIN3D7_DIGEST_CALL_BEFORE, 1)
+    assert pin(raw.encode()) == MAIN3D7_DIGEST_BEFORE
+    return raw
+
+
+def inverse_main3d7_registration_test(raw):
+    assert type(raw) is str
+    for begin, end in (
+            ("\n# BEGIN EXACT MAIN3D7 SOURCE CONTROLS\n",
+             "# END EXACT MAIN3D7 SOURCE CONTROLS\n\n"),
+            ("\n    # BEGIN EXACT MAIN3D7 TEST METHODS\n",
+             "    # END EXACT MAIN3D7 TEST METHODS\n\n")):
+        raw = remove_phase_owner_block(raw, begin, end)
+    for line in (
+            "    raw = inverse_main3d7_helper(raw)\n",
+            "    raw = inverse_main3d7_digest_control(raw)\n",
+            "    raw = inverse_main3d7_registration_test(raw)\n"):
+        assert raw.count(line) == 1
+        raw = raw.replace(line, "", 1)
+    assert pin(raw.encode()) == MAIN3D7_REGISTRATION_BEFORE
+    return raw
+# END EXACT MAIN3D7 SOURCE CONTROLS
+
+
 # BEGIN EXACT MAIN PHASE PRODUCTION LAYER
 MAIN_PHASE_MANIFEST_SHA256 = '5998e9c1d407b0f62b2fbd44c6a16c1399d8ac0e1227f039a2efe04ba3901720'
 MAIN_PHASE_OLD_MANIFEST = (60364, "061d9cbb4e2184fc9c3b56dbe24d7679c680d79578046bcfd02afb5bff3495bd")
@@ -100,6 +167,7 @@ def remove_phase_owner_block(raw, begin, end):
 
 
 def inverse_phase_owner_helper(raw):
+    raw = inverse_main3d7_helper(raw)
     raw = remove_phase_owner_block(
         raw, "\n# BEGIN EXACT PHASE OWNER SOURCE REGISTRATION\n",
         "# END EXACT PHASE OWNER SOURCE REGISTRATION\n\n")
@@ -111,6 +179,7 @@ def inverse_phase_owner_helper(raw):
 
 
 def inverse_phase_owner_input_lines(raw):
+    raw = inverse_main3d7_digest_control(raw)
     assert type(raw) is str
     for line in PHASE_OWNER_ADDED_INPUT_LINES:
         assert raw.count(line) == 1
@@ -119,6 +188,7 @@ def inverse_phase_owner_input_lines(raw):
 
 
 def inverse_phase_owner_test(raw):
+    raw = inverse_main3d7_registration_test(raw)
     raw = remove_phase_owner_block(
         raw, "\n# BEGIN EXACT PHASE OWNER CONTROL LAYER\n",
         "# END EXACT PHASE OWNER CONTROL LAYER\n\n")
@@ -612,6 +682,126 @@ class PhaseRegistrationTests(unittest.TestCase):
                          [{"package": "codex-hepta-neuron", "path": "codex-rs/hepta-neuron",
                            "link_feature": "neuron-phase-belief"}])
     # END EXACT PHASE OWNER CONTROLS
+
+    # BEGIN EXACT MAIN3D7 TEST METHODS
+    def test_main3d7_four_complete_sources_have_exact_previous_images(self):
+        layer = API.validated_main3d7_source_layer(API.MAIN3D7_SOURCE_LAYER)
+        self.assertEqual(layer["previous_source"], "400e3f64bdad23a41aa46977b2e5ee27d9747602")
+        self.assertEqual(layer["incoming_source"], "3d7ef8c15f402afd165e5e231f5fb716ffed4c89")
+        self.assertEqual([row["path"] for row in layer["sources"]], [
+            "codex-rs/hepta-neuron/Cargo.toml",
+            "codex-rs/hepta-memory/src/cognitive_store.rs",
+            "codex-rs/hepta-memory/src/lib.rs",
+            "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+        ])
+        self.assertEqual(sum(len(row["operations"]) for row in layer["sources"]), 9)
+        for row in layer["sources"]:
+            current = (ROOT / row["path"]).read_bytes()
+            API.exact(row["current_identity"], current)
+            restored = API.project_main3d7_source(row["path"], current)
+            API.exact(row["previous_identity"], restored)
+            self.assertNotEqual(current, restored)
+            for operation in reversed(row["operations"]):
+                # Insertion inverses carry empty previous text, so the exact
+                # current/previous complete hashes, not an empty-string replace,
+                # establish those images.
+                self.assertEqual(operation["occurrences"], 1)
+            self.assertEqual(API.project_main3d7_source(row["path"], current), restored)
+        frozen = layer["sources"][-1]
+        self.assertIn(b'"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17"',
+                      (ROOT / frozen["path"]).read_bytes())
+        self.assertIn(b'"1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"',
+                      API.project_main3d7_source(frozen["path"], (ROOT / frozen["path"]).read_bytes()))
+
+    def test_main3d7_rejects_changed_bytes_before_any_previous_identity(self):
+        for row in API.MAIN3D7_SOURCE_LAYER["sources"]:
+            current = (ROOT / row["path"]).read_bytes()
+            for changed in (current + b"\n", current[:-1],
+                            bytes([current[0] ^ 1]) + current[1:],
+                            bytearray(current), current.decode()):
+                with self.subTest(path=row["path"], kind=type(changed).__name__):
+                    with self.assertRaises((AssertionError, TypeError, ValueError)):
+                        API.project_main3d7_source(row["path"], changed)
+            previous = API.project_main3d7_source(row["path"], current)
+            with self.assertRaises(AssertionError):
+                API.project_main3d7_source(row["path"], previous)
+        untouched = b"unregistered exact bytes"
+        self.assertIs(API.project_main3d7_source("unregistered-path", untouched), untouched)
+        with self.assertRaises(AssertionError):
+            API.project_main3d7_source(Path("unregistered-path"), untouched)
+
+    def test_main3d7_metadata_is_exact_and_transfers_no_qualification(self):
+        original = copy.deepcopy(API.MAIN3D7_SOURCE_LAYER)
+        variants = []
+        for field in original:
+            value = copy.deepcopy(original); del value[field]; variants.append(value)
+        for field in ("historical_qualification_transferred",
+                      "native_qualification_transferred",
+                      "performance_qualification_transferred"):
+            self.assertIs(original[field], False)
+            for changed in (True, 0, 0.0, None):
+                value = copy.deepcopy(original); value[field] = changed; variants.append(value)
+        for field in ("bytes", "sha256", "git_blob"):
+            value = copy.deepcopy(original)
+            value["sources"][0]["current_identity"][field] = 0
+            variants.append(value)
+        for mode in ("missing", "duplicate", "reordered", "bool-count", "wrong-path", "extra"):
+            value = copy.deepcopy(original)
+            if mode == "missing": value["sources"].pop()
+            elif mode == "duplicate": value["sources"].append(copy.deepcopy(value["sources"][0]))
+            elif mode == "reordered": value["sources"].reverse()
+            elif mode == "bool-count": value["sources"][0]["operations"][0]["occurrences"] = True
+            elif mode == "wrong-path": value["sources"][0]["path"] += ".unknown"
+            else: value["extra"] = False
+            variants.append(value)
+        for value in variants:
+            with self.subTest(value=value):
+                with self.assertRaises((AssertionError, TypeError, ValueError)):
+                    API.validated_main3d7_source_layer(value)
+        self.assertEqual(API.MAIN3D7_SOURCE_LAYER, original)
+
+    def test_main3d7_all_original_source_controls_have_complete_inverses(self):
+        self.assertEqual(pin(inverse_main3d7_helper(SOURCE.read_text()).encode()),
+                         MAIN3D7_HELPER_BEFORE)
+        self.assertEqual(pin(inverse_main3d7_digest_control(
+            (ROOT / "hia/tests/test_memory_projection_digest_source.py").read_text()).encode()),
+            MAIN3D7_DIGEST_BEFORE)
+        self.assertEqual(pin(inverse_main3d7_registration_test(
+            Path(__file__).read_text()).encode()), MAIN3D7_REGISTRATION_BEFORE)
+        for current, inverse in (
+                (SOURCE.read_text(), inverse_main3d7_helper),
+                ((ROOT / "hia/tests/test_memory_projection_digest_source.py").read_text(),
+                 inverse_main3d7_digest_control),
+                (Path(__file__).read_text(), inverse_main3d7_registration_test)):
+            for changed in (current + "\n", current[:-1], current.replace("import hashlib", "import hashlib\n# unreviewed", 1)):
+                with self.assertRaises(AssertionError):
+                    inverse(changed)
+
+    def test_main3d7_retained_189_preimages_still_use_the_original_exact_admission(self):
+        lock, roles, _ = self.composition.project_registrations(self.lock, self.roles)
+        with tempfile.TemporaryDirectory(prefix="main3d7-original189-") as directory:
+            root = Path(directory)
+            (root / "hia").mkdir()
+            (root / "hia/toolchain.json").write_bytes(API.encoded(lock))
+            (root / "hia/joint_module_roles.json").write_bytes(API.encoded(roles))
+            (root / API.MANIFEST).write_bytes((ROOT / API.MANIFEST).read_bytes())
+            (root / "hia/memory_projection_digest.hepta").write_bytes(
+                (ROOT / "hia/memory_projection_digest.hepta").read_bytes())
+            retained = API.Composition(root)
+            self.assertIs(retained.composed, False)
+            for path in self.composition.production:
+                current = (ROOT / path).read_bytes()
+                previous = self.composition.project_production(path, current)
+                self.assertEqual(retained.project_production(path, previous), previous)
+                with self.assertRaises(AssertionError):
+                    retained.project_production(path, previous + b"\n")
+            for row in API.MAIN3D7_SOURCE_LAYER["sources"]:
+                current = (ROOT / row["path"]).read_bytes()
+                previous = API.project_main3d7_source(row["path"], current)
+                self.assertIs(retained.project_current_main_source(row["path"], previous), previous)
+
+    # END EXACT MAIN3D7 TEST METHODS
+
 
 
 if __name__ == "__main__":
