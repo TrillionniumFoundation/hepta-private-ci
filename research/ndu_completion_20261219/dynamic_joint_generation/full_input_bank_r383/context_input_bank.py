@@ -305,3 +305,227 @@ class InputBankContextStream:
             observation["observation_error"] = dict(
                 type=type(observation_error).__name__, message=str(observation_error))
 
+    def capture_once(self, inputs, valid_samples, expected_input_sha256):
+        """Copy exactly one normalized input; no input encoder or model forward."""
+        def compute(row):
+            if self._bank is not None:
+                raise ValueError("one charged immutable input capture")
+            if not self._admitted:
+                self._admit(row)
+            if (type(inputs) is not torch.Tensor or not finite64(inputs) or
+                    tuple(inputs.shape) != SHAPES[self.kind] or not inputs.is_contiguous() or
+                    inputs.requires_grad):
+                raise ValueError("one contiguous fixed-shape CPU float64 non-gradient input")
+            input_version = (id(inputs), inputs._version)
+            if self.kind == "image":
+                if valid_samples is not None:
+                    raise ValueError("image has exactly 784 valid coordinates")
+                length, length_version = 784, None
+            else:
+                if (type(valid_samples) is not torch.Tensor or
+                        valid_samples.dtype != torch.int64 or valid_samples.device.type != "cpu" or
+                        tuple(valid_samples.shape) != (1,)):
+                    raise ValueError("one original CPU int64 speech length")
+                length_version = (id(valid_samples), valid_samples._version)
+                length = self._meter(row, "read-valid-length", dict(integrity_read_bytes=8),
+                                     lambda: int(valid_samples.item()))
+            nbytes = ELEMENTS[self.kind] * 8
+            original_words = self._meter(row, "copy-normalized-input", dict(copied_bytes=nbytes),
+                                        lambda: _raw(inputs))
+            units = FrozenInputBank.construction_work(self.kind)
+            units["bank_retained_bytes"] = units.pop("retained_payload_bytes")
+            bank = self._meter(
+                row, "validate-and-pack-immutable-bank", units,
+                lambda: FrozenInputBank.from_normalized_words(
+                    self.kind, original_words, length, expected_input_sha256))
+            def verify_input_again():
+                after = _raw(inputs)
+                if after != original_words or (id(inputs), inputs._version) != input_version:
+                    raise ValueError("source words changed during immutable bank capture")
+                if valid_samples is not None and (
+                        (id(valid_samples), valid_samples._version) != length_version or
+                        int(valid_samples.item()) != length):
+                    raise ValueError("source valid length changed during capture")
+            self._meter(row, "source-after-copy",
+                        dict(copied_bytes=nbytes, integrity_read_bytes=2 * nbytes +
+                             (8 if valid_samples is not None else 0)),
+                        verify_input_again)
+            states = self._meter(
+                row, "initialize-new-episode-fast-state", dict(initialized_state_bytes=1024),
+                lambda: tuple((torch.full((1, 32), .5, dtype=torch.float64, device="cpu"),
+                               torch.full((1, 32), .5, dtype=torch.float64, device="cpu"))
+                              for _ in range(2)))
+            state_records, state_words = self._state_snapshot(row, states)
+            generation = hashlib.sha256(canonical(dict(
+                plant=PLANT, contract_sha256=hashlib.sha256(self._contract_json).hexdigest(),
+                parent_generation=self.parent_generation, bank=bank.manifest()))).hexdigest()
+            def commit():
+                row["state_commit_effect"] = "STARTED_OUTCOME_UNKNOWN"
+                row["state_commit_started"] = True
+                self._bank, self._states = bank, states
+                self._state_records, self._state_words = state_records, state_words
+                self._cursor, self._generation = 0, generation
+                self._state_history.append((0, state_words))
+                row["state_commit_effect"] = "COMPLETED"
+            self._meter(row, "commit-initial-bank-and-state",
+                        dict(logical_state_commit_bytes=1024,
+                             state_evidence_retained_bytes=1024), commit)
+            row.update(bank=bank.manifest(), generation=generation,
+                       original_input_projection_calls=0, original_context_head_calls=0,
+                       checkpoint_reinitialized=False, checkpoint_container_read_here=False,
+                       old_two_read_coverage=bank.covered_coordinates(min(2, bank.required_reads)))
+            return dict(bank.manifest(), generation=generation, read_budget=self.read_budget)
+        return self._run("capture", compute)
+
+    def advance_one(self):
+        """Consume exactly the next raw32 token through the unchanged HCSN body."""
+        def compute(row):
+            if self._bank is None or self._cursor >= self._bank.required_reads:
+                raise ValueError("unconsumed valid-coordinate token required")
+            if self._cursor >= self.read_budget:
+                raise ValueError("new-plant read budget exhausted")
+            def read_token():
+                token = self._bank.token(self._cursor)
+                return token, token.descriptor()
+            token, descriptor = self._meter(
+                row, "read-next-immutable-token",
+                dict(token_read_bytes=256, copied_bytes=256, integrity_read_bytes=256), read_token)
+            def materialize():
+                mutable_copy = bytearray(token.words_le)
+                return torch.frombuffer(mutable_copy, dtype=torch.float64).clone().reshape(1, 1, 32)
+            embedded = self._meter(row, "materialize-private-token", dict(copied_bytes=512), materialize)
+            before_versions = tuple((id(v), v._version) for pair in self._states for v in pair)
+            hidden, proposed, caches = self._meter(
+                row, "actual-original-two-block-forward",
+                dict(recurrent_calls=1, dense_macs=8192),
+                lambda: self.model.stem._forward_blocks(
+                    embedded, self._states, True, (0,), "sequential"))
+            if (not finite64(hidden) or tuple(hidden.shape) != (1, 1, 32) or
+                    type(caches) is not dict or set(caches) != {0} or
+                    caches[0].get("input") is not embedded):
+                raise ArithmeticError("actual first-block input/read-port join")
+            consumed, consumed_words = self._tensor_record(
+                row, "actual-first-block-input", caches[0]["input"])
+            if consumed_words != token.words_le:
+                raise ArithmeticError("original first block did not consume the frozen token words")
+            if before_versions != tuple((id(v), v._version) for pair in self._states for v in pair):
+                raise ValueError("original forward mutated the predecessor fast state")
+            states = tuple(tuple(pair) for pair in proposed)
+            records, state_words = self._state_snapshot(row, states)
+            row.update(prepared_token=descriptor, prepared_actual_first_block_input=consumed,
+                       prepared_successor_state_records=list(records))
+            def commit():
+                row["state_commit_effect"] = "STARTED_OUTCOME_UNKNOWN"
+                row["state_commit_started"] = True
+                self._states, self._state_records, self._state_words = states, records, state_words
+                self._cursor += 1
+                self._state_history.append((self._cursor, state_words))
+                self._consumed_history.append((token.ordinal, consumed_words))
+                row["state_commit_effect"] = "COMPLETED"
+            self._meter(row, "commit-one-forward-state",
+                        dict(logical_state_commit_bytes=1024,
+                             state_evidence_retained_bytes=1024,
+                             read_evidence_retained_bytes=256), commit)
+            row.update(token=descriptor, actual_first_block_input=consumed,
+                       covered_coordinates=self._bank.covered_coordinates(self._cursor),
+                       full_valid_coverage=self._cursor == self._bank.required_reads,
+                       remaining_read_budget=self.read_budget - self._cursor,
+                       original_block_calls=2, original_input_projection_calls=0,
+                       original_context_head_calls=0)
+            return dict(cursor=self._cursor, token=descriptor,
+                        covered_coordinates=row["covered_coordinates"],
+                        full_valid_coverage=row["full_valid_coverage"])
+        return self._run("advance", compute)
+
+    def decode_terminal(self):
+        """One original decoder call, only after complete valid-input coverage."""
+        def compute(row):
+            if self._bank is None or self._cursor != self._bank.required_reads:
+                raise ValueError("complete valid-coordinate read coverage before terminal decode")
+            latent = self._meter(row, "concatenate-original-fast-state",
+                                 dict(copied_bytes=1024),
+                                 lambda: torch.cat([v for pair in self._states for v in pair], dim=-1))
+            output = self._meter(row, "actual-original-decoder",
+                                 dict(decoder_calls=1, dense_macs=DECODE_MACS[self.kind]),
+                                 lambda: self.model.decode(latent))
+            if (not finite64(output) or tuple(output.shape) != SHAPES[self.kind] or
+                    not bool(((output >= (0 if self.kind == "image" else -1)) &
+                              (output <= 1)).all())):
+                raise ArithmeticError("bounded original same-modality decoder output")
+            identity, words = self._tensor_record(row, "preserve-terminal-decoder-words", output)
+            def commit():
+                row["terminal_output_effect"] = "STARTED_OUTCOME_UNKNOWN"
+                self._terminal_words, self._terminal_identity = words, identity
+                self._closed = True
+                row["terminal_output_effect"] = "COMPLETED"
+            self._meter(row, "retain-terminal-output", dict(output_retained_bytes=len(words)), commit)
+            row.update(output=identity, generated_output_source="original model.decode(fast_states)",
+                       input_or_target_copy_used_as_output=False,
+                       target_quality_reads=0, original_input_projection_calls=0,
+                       original_context_head_calls=0)
+            return dict(reconstruction=output, output_identity=dict(identity),
+                        generation=self.generation,
+                        complete_valid_input_coverage=True)
+        return self._run("decode_terminal", compute)
+
+    def report(self):
+        """Historical work uses the accepted contract; current labels are observations."""
+        accepted = json.loads(self._contract_json)
+        accepted_tariff = accepted["tariff"]
+        prices = {key: Fraction(int(value[0]), int(value[1]))
+                  for key, value in accepted_tariff["prices"].items()}
+        prepaid = Fraction(*(int(v) for v in accepted_tariff["prepaid_shared_model_fee"]))
+        charged = sum((prices[k] * self._completed[k] for k in WORK_KEYS), Fraction(0))
+        observed = dict(available=False, matches_accepted=False)
+        try:
+            current_raw = self._current_contract()
+            observed.update(available=True, matches_accepted=current_raw == self._contract_json,
+                            contract=json.loads(current_raw))
+        except BaseException as error:
+            try:
+                message = str(error)[:4096]
+            except BaseException:
+                message = "<current-contract observation error message unavailable>"
+            observed["error"] = dict(type=type(error).__name__, message=message)
+        data = dict(schema=PLANT, kind=accepted["kind"], generation=self.generation,
+                    parent_generation=accepted["parent_generation"],
+                    checkpoint_container_sha256=accepted["checkpoint_container_sha256"],
+                    checkpoint_container_read_here=False,
+                    full_state_registry_sha256=accepted["expected_full_state_sha256"],
+                    original_configuration_sha256=accepted["expected_configuration_sha256"],
+                    accepted_contract=accepted,
+                    accepted_contract_sha256=hashlib.sha256(self._contract_json).hexdigest(),
+                    observed_current_contract=observed,
+                    state_of_execution=("FAILED" if self._poisoned else
+                                        "TERMINAL" if self._closed else
+                                        "READY" if self._bank is not None else "NEW"),
+                    read_budget=accepted["read_budget"], completed_reads=self._cursor,
+                    bank=None if self._bank is None else self._bank.manifest(),
+                    work_started=self._started, work_completed=self._completed,
+                    completed_operation_fee=_fraction(charged),
+                    prepaid_shared_model_fee=accepted_tariff["prepaid_shared_model_fee"],
+                    known_declared_subtotal=_fraction(charged + prepaid),
+                    complete_stream_declared_fee=(
+                        _fraction(charged + prepaid)
+                        if self._closed and not self._poisoned else None),
+                    additional_failed_work_unquantified=self._poisoned,
+                    do_not_sum_duplicate_whole_invoice_shares=True,
+                    tariff=accepted_tariff, first_error=self._first_error,
+                    failed_commit_observation=self._failure_observation,
+                    commit_effects_are_not_atomic_transactions=True,
+                    events=self._events, target_quality_reads=0,
+                    graph_mode=self._grad_mode,
+                    mathematical_exact_reconstruction_claim=False,
+                    physical_total_time_or_RSS_claim=False)
+        return json.loads(canonical(data))
+
+    def retained_evidence_bytes(self):
+        """Frozen last-commit evidence only; not a resume API or decoded input skip."""
+        return dict(bank=None if self._bank is None else self._bank.payload_le,
+                    retained_fast_state_words_field=self._state_words,
+                    failure_observed_fast_states=self._failure_state_words,
+                    state_history_entries=tuple(self._state_history),
+                    consumed_input_history_entries=tuple(self._consumed_history),
+                    history_is_complete_only_if_report_succeeded=not self._poisoned,
+                    terminal_decoder_words=self._terminal_words,
+                    report=self.report())
