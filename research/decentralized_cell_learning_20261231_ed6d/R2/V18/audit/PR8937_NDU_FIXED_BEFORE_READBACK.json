@@ -1,0 +1,11 @@
+{
+  "schema": "pr8937.ndu-fixed-before-final-readback.v1",
+  "base": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "path": ".github/workflows/hia-ndu-bridge.yml",
+  "before_sha": "37f1f0a42554cdccf600b67d1c1df7fea12b4cda",
+  "after_sha": "2beff01fbc8e666f128b7ff2fc419addcc6a1a17",
+  "before_bytes": 14688,
+  "after_bytes": 14856,
+  "diff": "--- b38/hia-ndu-bridge.yml\n+++ candidate/hia-ndu-bridge.yml\n@@ -185,15 +185,19 @@\n               if \"hia-native\" not in features[package]:\n                   raise ValueError(\"bridge omitted native owner feature: \" + package)\n           expected = {\n-              \"binary64-affine\", \"default\", \"hia-native\", \"memory-cell-q12\",\n-              \"ndu-aggregation\", \"ndu-candidate-admission\", \"ndu-pareto\",\n+              \"binary64-affine\", \"default\", \"hia-native\", \"joint-action-table-owner\",\n+              \"memory-cell-q12\",\n+              \"ndu-aggregation\", \"ndu-candidate-admission\", \"ndu-coefficient-profile\",\n+              \"ndu-pareto\",\n               \"ndu-preference\", \"ndu-recursive\", \"ndu-scalarization\",\n               \"neuron-calibration\", \"neuron-calibration-profile\", \"neuron-f32-q24\",\n-              \"neuron-f32le-q24\", \"neuron-interval-plan\", \"neuron-output-plan\",\n+              \"neuron-f32le-q24\", \"neuron-interval-plan\", \"neuron-multimodal-affine\",\n+              \"neuron-output-plan\",\n               \"neuron-plasticity\", \"neuron-runtime-config\", \"neuron-sparse\",\n               \"neuron-temporal-credit\", \"neuron-temporal-trace\", \"neuron-tick-input\",\n               \"numeric-rescale\", \"tabular-cell-bounds\", \"tabular-grid-lookup\",\n               \"tabular-statistics\", \"types-fixed\", \"types-identity\",\n+              \"world-model-probabilities\",\n           }\n           if features[\"codex-utils-hia-native\"] != expected:\n               raise ValueError(\"bridge native module closure changed and requires review\")\n",
+  "new_project_or_scientific_executions": 0
+}

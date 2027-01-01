@@ -1,0 +1,881 @@
+--- a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+@@ -223,8 +223,7 @@
+         invocation_budget: Option<AgentdInvocationBudgetV1>,
+         memory_cells: Option<std::sync::Arc<crate::AgentdMemoryCellRunV1>>,
+     ) -> Result<AgentdCanonicalOwnerResultV1, AgentdIntelligenceProductError> {
+-        if memory_cells.is_some()
+-            && !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_))
++        if memory_cells.is_some() && !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_))
+         {
+             return Err(AgentdIntelligenceProductError::CurrentNeuron(
+                 AgentdMemoryNeuronErrorV1::RunBinding,
+--- a/codex-rs/hepta-agentd/src/memory_cell_run_tests.rs
++++ b/codex-rs/hepta-agentd/src/memory_cell_run_tests.rs
+@@ -264,7 +264,12 @@
+             .expect("evaluation trust");
+         let expected_request = value.inputs.intuition_request.clone();
+         let outcome = runner
+-            .prepare_selected_cells_for_run_start(&case.record, value.request, value.inputs, Some(run.clone()))
++            .prepare_selected_cells_for_run_start(
++                &case.record,
++                value.request,
++                value.inputs,
++                Some(run.clone()),
++            )
+             .await;
+         if stale {
+             assert!(outcome.is_err());
+@@ -272,9 +277,7 @@
+         } else {
+             let result = outcome.expect("original seven-owner path");
+             assert_eq!(result.intuition_request, Some(expected_request));
+-            let AgentdIntelligenceProductOutcomeV1::Ready(prepared) =
+-                result.outcome
+-            else {
++            let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = result.outcome else {
+                 panic!("expected original ready envelope");
+             };
+             assert_eq!(case.calls[0].load(Ordering::SeqCst), 1);
+@@ -399,7 +402,6 @@
+ #[path = "memory_cell_run_observation_tests.rs"]
+ mod observation_tests;
+ 
+-
+ #[test]
+ fn selected_cells_and_current_memory_port_refuse_before_either_source_is_consumed() {
+     let value = fresh_fixture();
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -758,7 +758,11 @@
+         let record = objective.record();
+         self.require_current_run_start(record)?;
+         let (invocation, memory_cells, budget) = runner
+-            .build_invocation_with_cells_from_published(&self.identity, objective, Arc::clone(provider))
++            .build_invocation_with_cells_from_published(
++                &self.identity,
++                objective,
++                Arc::clone(provider),
++            )
+             .await?;
+         self.require_current_run_start(record)?;
+         invocation.validate(&self.identity, record)?;
+--- a/codex-rs/hepta-control-plane/src/embodiment/cart_native.rs
++++ b/codex-rs/hepta-control-plane/src/embodiment/cart_native.rs
+@@ -2,6 +2,8 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+ 
++use super::super::io::EmbodimentIoError;
++use super::super::io::TypedActuatorDispatchV1;
+ use super::CartCommandV1;
+ use super::CartControlMode;
+ use super::CartControllerV1;
+@@ -11,8 +13,6 @@
+ use super::CartStateV1;
+ use super::SyntheticCartObservationV1;
+ use super::SyntheticCartPlant;
+-use super::super::io::EmbodimentIoError;
+-use super::super::io::TypedActuatorDispatchV1;
+ 
+ #[path = "cart_native_transport.rs"]
+ mod transport;
+@@ -26,10 +26,7 @@
+     packet.invoke()?.cart_result()
+ }
+ 
+-pub(super) fn new_plant(
+-    state: CartStateV1,
+-    profile: CartSensorProfileV1,
+-) -> Result<(), CartError> {
++pub(super) fn new_plant(state: CartStateV1, profile: CartSensorProfileV1) -> Result<(), CartError> {
+     let mut packet = Packet::new(Operation::NewPlant);
+     packet.state(state);
+     packet.profile(profile);
+@@ -84,9 +81,18 @@
+     let mut packet = Packet::new(Operation::Command);
+     packet.profile(controller.profile);
+     packet.sample(*sample);
+-    packet.word(/*offset*/ 208, u64::from(controller.last_tick.is_some()));
+-    packet.word(/*offset*/ 216, controller.last_tick.unwrap_or_default());
+-    packet.word(/*offset*/ 224, u64::from(controller.last_now.is_some()));
++    packet.word(
++        /*offset*/ 208,
++        u64::from(controller.last_tick.is_some()),
++    );
++    packet.word(
++        /*offset*/ 216,
++        controller.last_tick.unwrap_or_default(),
++    );
++    packet.word(
++        /*offset*/ 224,
++        u64::from(controller.last_now.is_some()),
++    );
+     packet.word(/*offset*/ 232, controller.last_now.unwrap_or_default());
+     packet.word(/*offset*/ 240, u64::from(controller.stopped));
+     packet.word(/*offset*/ 248, now_tick);
+@@ -189,8 +195,14 @@
+     let mut packet = Packet::new(Operation::NewIo);
+     packet.profile_identity(profile);
+     packet.sample_identity(sample);
+-    packet.id(/*length_offset*/ 512, /*data_offset*/ 544, sensor_id)?;
+-    packet.id(/*length_offset*/ 520, /*data_offset*/ 672, actuator_id)?;
++    packet.id(
++        /*length_offset*/ 512, /*data_offset*/ 544, sensor_id,
++    )?;
++    packet.id(
++        /*length_offset*/ 520,
++        /*data_offset*/ 672,
++        actuator_id,
++    )?;
+     match packet.invoke()?.status {
+         0 => Ok(()),
+         9 => Err(EmbodimentIoError::SensorIdentityMismatch),
+@@ -216,9 +228,20 @@
+     dispatch: &TypedActuatorDispatchV1,
+ ) -> Result<(), EmbodimentIoError> {
+     let mut packet = Packet::new(Operation::DispatchIo);
+-    packet.id(/*length_offset*/ 520, /*data_offset*/ 672, actuator_id)?;
+-    packet.id(/*length_offset*/ 528, /*data_offset*/ 800, &dispatch.actuator_id)?;
+-    packet.word(/*offset*/ 536, u64::from(dispatch.authority.flags().wire_mask()));
++    packet.id(
++        /*length_offset*/ 520,
++        /*data_offset*/ 672,
++        actuator_id,
++    )?;
++    packet.id(
++        /*length_offset*/ 528,
++        /*data_offset*/ 800,
++        &dispatch.actuator_id,
++    )?;
++    packet.word(
++        /*offset*/ 536,
++        u64::from(dispatch.authority.flags().wire_mask()),
++    );
+     match packet.invoke()?.status {
+         0 => Ok(()),
+         10 => Err(EmbodimentIoError::AuthorityNotDenied),
+--- a/codex-rs/hepta-control-plane/src/embodiment/cart_native_tests.rs
++++ b/codex-rs/hepta-control-plane/src/embodiment/cart_native_tests.rs
+@@ -26,7 +26,10 @@
+ 
+ #[test]
+ fn terminal_digest_failure_leaves_all_plant_state_unchanged() {
+-    for mode in [CartControlMode::TrackOrigin, CartControlMode::EmergencyBrake] {
++    for mode in [
++        CartControlMode::TrackOrigin,
++        CartControlMode::EmergencyBrake,
++    ] {
+         let (mut plant, command) = fixture(mode);
+         let before = (plant.observe(), plant.profile, plant.stop_latched);
+         let mut encoded = None;
+@@ -35,19 +38,16 @@
+             Err(CartError::NativeBoundary)
+         });
+         assert_eq!(result, Err(CartError::NativeBoundary));
+-        assert_eq!(
+-            encoded.map(|sample| sample.tick),
+-            Some(before.0.tick + 1),
+-        );
+-        assert_eq!(
+-            (plant.observe(), plant.profile, plant.stop_latched),
+-            before,
+-        );
++        assert_eq!(encoded.map(|sample| sample.tick), Some(before.0.tick + 1),);
++        assert_eq!((plant.observe(), plant.profile, plant.stop_latched), before,);
+         let (terminal, digest) =
+             advance_with_digest(&mut plant, command).expect("retry before any commit");
+         assert_eq!(terminal, plant.observe());
+         assert_eq!(terminal.tick, before.0.tick + 1);
+-        assert_eq!(digest, observation_digest(terminal).expect("terminal digest"));
++        assert_eq!(
++            digest,
++            observation_digest(terminal).expect("terminal digest")
++        );
+         assert_eq!(plant.stop_latched, mode == CartControlMode::EmergencyBrake);
+     }
+ }
+--- a/codex-rs/hepta-control-plane/src/embodiment/cart_native_transport.rs
++++ b/codex-rs/hepta-control-plane/src/embodiment/cart_native_transport.rs
+@@ -133,11 +133,17 @@
+         workspace: &[u8],
+     ) -> Result<Reply, CartError> {
+         let read = |offset: usize| -> u64 {
+-            u64::from_le_bytes(bytes[offset..offset + 8].try_into().expect("fixed reply word"))
++            u64::from_le_bytes(
++                bytes[offset..offset + 8]
++                    .try_into()
++                    .expect("fixed reply word"),
++            )
+         };
+         let source_word = |offset: usize| -> u64 {
+             u64::from_le_bytes(
+-                self.bytes[offset..offset + 8].try_into().expect("fixed source word"),
++                self.bytes[offset..offset + 8]
++                    .try_into()
++                    .expect("fixed source word"),
+             )
+         };
+         if used != REPLY_BYTES as u32
+@@ -197,10 +203,11 @@
+                         && match self.operation {
+                             Operation::Emergency => values[3] == 1,
+                             Operation::Command => {
+-                                values[3] == u64::from(
+-                                    source_word(/*offset*/ 240) == 1
+-                                        || source_word(/*offset*/ 256) == 1,
+-                                )
++                                values[3]
++                                    == u64::from(
++                                        source_word(/*offset*/ 240) == 1
++                                            || source_word(/*offset*/ 256) == 1,
++                                    )
+                             }
+                             _ => false,
+                         }
+@@ -208,8 +215,8 @@
+                 Operation::Advance => {
+                     let position = i64::from_le_bytes(values[0].to_le_bytes());
+                     let velocity = i64::from_le_bytes(values[1].to_le_bytes());
+-                    let stopped = source_word(/*offset*/ 272) == 1
+-                        || source_word(/*offset*/ 360) == 1;
++                    let stopped =
++                        source_word(/*offset*/ 272) == 1 || source_word(/*offset*/ 360) == 1;
+                     position.unsigned_abs() <= CART_Q24_SCALE as u64
+                         && velocity.unsigned_abs() <= CART_Q24_SCALE as u64
+                         && {
+@@ -219,7 +226,8 @@
+                             100 * position * scale + 25 * velocity * velocity + velocity * scale
+                                 <= 100 * scale * scale
+                         }
+-                        && Some(values[2]) == source_word(/*offset*/ 264).checked_add(/*rhs*/ 1)
++                        && Some(values[2])
++                            == source_word(/*offset*/ 264).checked_add(/*rhs*/ 1)
+                         && values[3] == u64::from(stopped)
+                 }
+                 Operation::ValidateState
+--- a/codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs
++++ b/codex-rs/hepta-control-plane/src/embodiment/cart_native_transport_tests.rs
+@@ -42,9 +42,8 @@
+ fn native_reply(packet: &Packet) -> (u32, [u8; REPLY_BYTES], [u8; REPLY_BYTES]) {
+     let mut output = [0_u8; REPLY_BYTES];
+     let mut workspace = [0_u8; REPLY_BYTES];
+-    let used =
+-        codex_utils_hia_native::control_cart(&packet.bytes, &mut output, &mut workspace)
+-            .expect("actual HIA reply");
++    let used = codex_utils_hia_native::control_cart(&packet.bytes, &mut output, &mut workspace)
++        .expect("actual HIA reply");
+     assert_eq!(used, REPLY_BYTES as u32);
+     (used, output, workspace)
+ }
+@@ -66,7 +65,10 @@
+         (command_packet, 122),
+     ] {
+         let (used, output, workspace) = native_reply(&packet);
+-        assert_eq!(packet.decode_reply(used, output, &workspace).map(|_| ()), Ok(()));
++        assert_eq!(
++            packet.decode_reply(used, output, &workspace).map(|_| ()),
++            Ok(())
++        );
+         for index in 64..64 + preimage_len {
+             let mut changed = output;
+             changed[index] ^= 1;
+@@ -95,11 +97,15 @@
+     let mut changed_workspace = workspace;
+     changed_workspace[REPLY_BYTES - 1] = 1;
+     assert_eq!(
+-        packet.decode_reply(used, output, &changed_workspace).map(|_| ()),
++        packet
++            .decode_reply(used, output, &changed_workspace)
++            .map(|_| ()),
+         Err(CartError::NativeBoundary)
+     );
+     assert_eq!(
+-        packet.decode_reply(used - 1, output, &workspace).map(|_| ()),
++        packet
++            .decode_reply(used - 1, output, &workspace)
++            .map(|_| ()),
+         Err(CartError::NativeBoundary)
+     );
+ }
+@@ -120,7 +126,10 @@
+     packet.digest(/*offset*/ 448, sample.observation_digest());
+     packet.digest(/*offset*/ 480, command.calculated_binding_digest());
+     let (used, output, workspace) = native_reply(&packet);
+-    assert_eq!(packet.decode_reply(used, output, &workspace).map(|_| ()), Ok(()));
++    assert_eq!(
++        packet.decode_reply(used, output, &workspace).map(|_| ()),
++        Ok(())
++    );
+     for (offset, value) in [
+         (24, (CART_Q24_SCALE + 1) as u64),
+         (32, (CART_Q24_SCALE + 1) as u64),
+--- a/codex-rs/hepta-infer-worker-host/src/native_memory_history_provider.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_memory_history_provider.rs
+@@ -5,11 +5,11 @@
+ use codex_hepta_agentd::AgentdIntelligenceInvocationProviderV1;
+ use codex_hepta_agentd::AgentdIntelligenceInvocationV1;
+ use codex_hepta_agentd::AgentdIntelligenceInvocationV2;
+-use codex_hepta_agentd::AgentdPublishedObjectiveInputV1;
+ use codex_hepta_agentd::AgentdMemoryCellClockV1;
+ use codex_hepta_agentd::AgentdMemoryCellOpenModeV1;
+ use codex_hepta_agentd::AgentdMemoryCellPlanV1;
+ use codex_hepta_agentd::AgentdMemoryCellRunV1;
++use codex_hepta_agentd::AgentdPublishedObjectiveInputV1;
+ use codex_hepta_agentd::AgentdSelectedMemoryCellV1;
+ use codex_hepta_contracts::AgentId;
+ use codex_hepta_intelligence::build_legal_candidates;
+@@ -121,7 +121,8 @@
+         objective: &AgentdPublishedObjectiveInputV1<'_>,
+     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+         self.build_legacy_with(identity, objective.record(), || {
+-            self.delegate.build_from_published_objective(identity, objective)
++            self.delegate
++                .build_from_published_objective(identity, objective)
+         })
+     }
+ 
+@@ -131,7 +132,10 @@
+         objective: &AgentdPublishedObjectiveInputV1<'_>,
+     ) -> Result<AgentdIntelligenceInvocationV2, AgentdError> {
+         self.build_legacy_with(identity, objective.record(), || {
+-            match self.delegate.build_with_owner_sources(identity, objective)? {
++            match self
++                .delegate
++                .build_with_owner_sources(identity, objective)?
++            {
+                 AgentdIntelligenceInvocationV2::Legacy(value) => Ok(*value),
+                 AgentdIntelligenceInvocationV2::CurrentMemory(_)
+                 | AgentdIntelligenceInvocationV2::CurrentMemoryContext(_) => Err(failure(
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -132,7 +132,6 @@
+     state: Mutex<CapturedTurns>,
+     objective_input_owner: Option<Arc<AgentdObjectiveInputOwnerV1>>,
+ }
+-
+ 
+ /// Retains the already-existing payload and observed event until durable settle.
+ /// The optional bounded intelligence link was frozen at the actual dispatch ACK.
+@@ -320,7 +319,12 @@
+         let payload_bytes = pending
+             .payload
+             .len()
+-            .checked_add(pending.intelligence_source.as_ref().map_or(0, |source| source.payload.len()))
++            .checked_add(
++                pending
++                    .intelligence_source
++                    .as_ref()
++                    .map_or(0, |source| source.payload.len()),
++            )
+             .and_then(|bytes| bytes.checked_add(historical_bytes))
+             .ok_or("native capture retained payload length overflow")?;
+         let Some(maximum) = state.capture_budget(payload_bytes)? else {
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture_state.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture_state.rs
+@@ -195,7 +195,15 @@
+             candidate.intelligence_source.as_ref(),
+             candidate.canonical_history.as_ref(),
+         );
+-        let new = [prefix[0], prefix[1], prefix[2], prefix[3], prefix[4], candidate.terminal, candidate.output];
++        let new = [
++            prefix[0],
++            prefix[1],
++            prefix[2],
++            prefix[3],
++            prefix[4],
++            candidate.terminal,
++            candidate.output,
++        ];
+         let lengths = [
+             prefix.iter().map(|bytes| bytes.len()).sum::<usize>(),
+             candidate.terminal.len(),
+@@ -222,7 +230,15 @@
+                 value.intelligence_source.as_ref(),
+                 value.canonical_history.as_ref(),
+             );
+-            let old = [prefix[0], prefix[1], prefix[2], prefix[3], prefix[4], value.terminal_payload(), value.output_payload()];
++            let old = [
++                prefix[0],
++                prefix[1],
++                prefix[2],
++                prefix[3],
++                prefix[4],
++                value.terminal_payload(),
++                value.output_payload(),
++            ];
+             let lengths = [
+                 prefix.iter().map(|bytes| bytes.len()).sum::<usize>(),
+                 value.terminal_payload().len(),
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs
+@@ -246,7 +246,9 @@
+     )
+     .unwrap();
+     let (first, output) = pending();
+-    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
++    owner
++        .publish(&config, "message-a", first, &settled(&output).control)
++        .unwrap();
+     let captured = owner.get("message-a").unwrap().unwrap();
+     let (again, same_output) = pending();
+     owner
+@@ -270,7 +272,12 @@
+     changed_output.output.push_str(" changed");
+     assert!(
+         owner
+-            .publish(&config, "message-a", changed, &settled(&changed_output).control)
++            .publish(
++                &config,
++                "message-a",
++                changed,
++                &settled(&changed_output).control
++            )
+             .is_err()
+     );
+     assert_eq!(owner.capacity_refusals().unwrap(), 0);
+@@ -368,7 +375,9 @@
+         .unwrap(),
+     );
+     let (first, output) = pending();
+-    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
++    owner
++        .publish(&config, "message-a", first, &settled(&output).control)
++        .unwrap();
+     let before = owner.get("message-a").unwrap().unwrap();
+     let threads: Vec<_> = (0..8)
+         .map(|_| {
+@@ -377,7 +386,12 @@
+                 for _ in 0..8 {
+                     let (replay, output) = pending();
+                     owner
+-                        .publish(&self::config(), "message-a", replay, &settled(&output).control)
++                        .publish(
++                            &self::config(),
++                            "message-a",
++                            replay,
++                            &settled(&output).control,
++                        )
+                         .unwrap();
+                     assert!(owner.get("message-a").unwrap().is_some());
+                 }
+@@ -415,7 +429,9 @@
+     // Its complete serialized NativeRunOutput still exceeds the generic 1 MiB
+     // buffer, preserving this capture-state regression without bypassing settle.
+     output.output = "x".repeat(1024 * 1024);
+-    owner.publish(&config, "message-a", first, &settled(&output).control).unwrap();
++    owner
++        .publish(&config, "message-a", first, &settled(&output).control)
++        .unwrap();
+     let captured = owner.get("message-a").unwrap().unwrap();
+     assert!(captured.output_payload().len() > 1024 * 1024);
+     let (replay, _) = pending();
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_source_tests.rs
+@@ -240,7 +240,9 @@
+         PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+     );
+     let probe = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+-    probe.publish(&config, "message-a", first, &control).unwrap();
++    probe
++        .publish(&config, "message-a", first, &control)
++        .unwrap();
+     let captured = probe.get("message-a").unwrap().unwrap();
+     let retained = captured.request_payload().len()
+         + captured.terminal_payload().len()
+@@ -254,13 +256,17 @@
+             maximum_records: 2,
+             maximum_payload_bytes: 2 * retained - 1,
+         },
+-    ).unwrap();
++    )
++    .unwrap();
+     for expected_refusals in [0, 1] {
+         let (mut next, _) = pending();
+         next.intelligence_source = Some(
+-            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+-        );
+-        bounded.publish(&config, "message-a", next, &control).unwrap();
++            PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack)
++                .unwrap(),
++        );
++        bounded
++            .publish(&config, "message-a", next, &control)
++            .unwrap();
+         assert_eq!(bounded.capacity_refusals().unwrap(), expected_refusals);
+     }
+     let outside = bounded.take("message-a").unwrap().unwrap();
+@@ -268,10 +274,16 @@
+     next.intelligence_source = Some(
+         PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+     );
+-    bounded.publish(&config, "message-a", next, &control).unwrap();
++    bounded
++        .publish(&config, "message-a", next, &control)
++        .unwrap();
+     assert_eq!(bounded.capacity_refusals().unwrap(), 1);
+     assert_eq!(
+-        bounded.get("message-a").unwrap().unwrap().intelligence_source(),
++        bounded
++            .get("message-a")
++            .unwrap()
++            .unwrap()
++            .intelligence_source(),
+         outside.intelligence_source(),
+     );
+ }
+@@ -287,14 +299,17 @@
+             maximum_records: 2,
+             maximum_payload_bytes: 1024 * 1024,
+         },
+-    ).unwrap();
++    )
++    .unwrap();
+     let (binding, handoff, ack) = intelligence();
+     let (mut first, output) = pending();
+     let (_directory, control, dispatch) = journal(Some(output));
+     first.intelligence_source = Some(
+         PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &ack).unwrap(),
+     );
+-    owner.publish(&config, "message-a", first, &control).unwrap();
++    owner
++        .publish(&config, "message-a", first, &control)
++        .unwrap();
+     let before = owner.get("message-a").unwrap().unwrap();
+     for with_changed_source in [false, true] {
+         let (mut replay, _) = pending();
+@@ -302,13 +317,26 @@
+             let mut changed_ack = ack.clone();
+             changed_ack.fence_digest = Digest32::of_bytes(b"changed source fence").to_string();
+             replay.intelligence_source = Some(
+-                PendingIntelligenceSource::after_dispatch_ack(&dispatch, &binding, handoff, &changed_ack).unwrap(),
++                PendingIntelligenceSource::after_dispatch_ack(
++                    &dispatch,
++                    &binding,
++                    handoff,
++                    &changed_ack,
++                )
++                .unwrap(),
+             );
+         }
+-        assert!(owner.publish(&config, "message-a", replay, &control).is_err());
++        assert!(
++            owner
++                .publish(&config, "message-a", replay, &control)
++                .is_err()
++        );
+         let after = owner.get("message-a").unwrap().unwrap();
+         assert_eq!(after.intelligence_source(), before.intelligence_source());
+-        assert_eq!(after.output_payload().as_ptr(), before.output_payload().as_ptr());
++        assert_eq!(
++            after.output_payload().as_ptr(),
++            before.output_payload().as_ptr()
++        );
+     }
+     assert_eq!(owner.capacity_refusals().unwrap(), 0);
+ }
+@@ -323,16 +351,25 @@
+                 maximum_records: 1,
+                 maximum_objective_bytes: 1024 * 1024,
+             },
+-        ).unwrap(),
++        )
++        .unwrap(),
+     );
+     let populated = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+     let (pending, output) = pending();
+     let (_directory, control, _) = journal(Some(output));
+-    populated.publish(&config(), "message-a", pending, &control).unwrap();
+-    assert!(populated.with_objective_input_owner(Arc::clone(&objective_owner)).is_err());
++    populated
++        .publish(&config(), "message-a", pending, &control)
++        .unwrap();
++    assert!(
++        populated
++            .with_objective_input_owner(Arc::clone(&objective_owner))
++            .is_err()
++    );
+     let drained = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+     let (pending, _) = self::pending();
+-    drained.publish(&config(), "message-a", pending, &control).unwrap();
++    drained
++        .publish(&config(), "message-a", pending, &control)
++        .unwrap();
+     let outside = drained.take("message-a").unwrap().unwrap();
+     let attached = drained.with_objective_input_owner(objective_owner).unwrap();
+     assert!(attached.get("message-a").unwrap().is_none());
+--- a/codex-rs/hepta-kg/src/generation.rs
++++ b/codex-rs/hepta-kg/src/generation.rs
+@@ -976,11 +976,8 @@
+ fn canonicalize_supports(
+     supports: &mut [KnowledgeSupportV2],
+ ) -> Result<(), KnowledgeGenerationErrorV2> {
+-    support_normalization_native::normalize(
+-        supports,
+-        support_normalization_native::Action::KeepAll,
+-    )
+-    .map(|_| ())
++    support_normalization_native::normalize(supports, support_normalization_native::Action::KeepAll)
++        .map(|_| ())
+ }
+ 
+ fn canonicalize_live_supports(
+--- a/codex-rs/hepta-kg/src/support_normalization_native.rs
++++ b/codex-rs/hepta-kg/src/support_normalization_native.rs
+@@ -38,12 +38,9 @@
+     };
+     let mut output = vec![0xa5; HEADER_BYTES + encoded_count * 8];
+     let mut workspace = vec![0; encoded_count * 16];
+-    let written = codex_utils_hia_native::knowledge_support_normalize(
+-        &source,
+-        &mut output,
+-        &mut workspace,
+-    )
+-    .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
++    let written =
++        codex_utils_hia_native::knowledge_support_normalize(&source, &mut output, &mut workspace)
++            .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
+     let reply = decode(&source, supports.len(), written, &output)?;
+     if reply.status == 1 {
+         return Err(KnowledgeGenerationErrorV2::SupportLimitExceeded);
+@@ -63,8 +60,8 @@
+     supports: &[KnowledgeSupportV2],
+     action: u64,
+ ) -> Result<Vec<u8>, KnowledgeGenerationErrorV2> {
+-    let count = u64::try_from(supports.len())
+-        .map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
++    let count =
++        u64::try_from(supports.len()).map_err(|_| KnowledgeGenerationErrorV2::NativeBoundary)?;
+     let encoded_count = if supports.len() <= MAX_SUPPORTS_PER_RELATION_V2 {
+         supports.len()
+     } else {
+@@ -100,11 +97,7 @@
+             /* offset */ 208,
+             support.valid_from_unix_seconds,
+         );
+-        put_option(
+-            record,
+-            /* offset */ 224,
+-            support.valid_to_unix_seconds,
+-        );
++        put_option(record, /* offset */ 224, support.valid_to_unix_seconds);
+         put(record, /* offset */ 240, u64::from(support.tombstoned));
+     }
+     Ok(source)
+@@ -183,8 +176,7 @@
+     }
+     let mut destinations = vec![usize::MAX; count];
+     for (destination, bytes) in output[HEADER_BYTES..].chunks_exact(8).enumerate() {
+-        let original =
+-            usize::try_from(word(bytes, /* offset */ 0)).map_err(|_| boundary())?;
++        let original = usize::try_from(word(bytes, /* offset */ 0)).map_err(|_| boundary())?;
+         let slot = destinations.get_mut(original).ok_or_else(boundary)?;
+         if *slot != usize::MAX {
+             return Err(boundary());
+--- a/codex-rs/hepta-kg/src/support_normalization_native_tests.rs
++++ b/codex-rs/hepta-kg/src/support_normalization_native_tests.rs
+@@ -138,7 +138,14 @@
+ 
+ #[test]
+ fn native_order_uses_full_signed_options_unsigned_revisions_and_lexical_fields() {
+-    let options = [None, Some(i64::MIN), Some(-1), Some(0), Some(1), Some(i64::MAX)];
++    let options = [
++        None,
++        Some(i64::MIN),
++        Some(-1),
++        Some(0),
++        Some(1),
++        Some(i64::MAX),
++    ];
+     let mut fields = Vec::new();
+     for from in options {
+         for to in options {
+@@ -157,7 +164,13 @@
+     fields.reverse();
+     agrees_with_original(&fields);
+     let mut ids = Vec::new();
+-    for id in ["a".to_string(), "a0".to_string(), "a".repeat(127), "a".repeat(128), "b".to_string()] {
++    for id in [
++        "a".to_string(),
++        "a0".to_string(),
++        "a".repeat(127),
++        "a".repeat(128),
++        "b".to_string(),
++    ] {
+         for revision in [1, 2, 256, 1_u64 << 63, u64::MAX] {
+             ids.push(support(&id, revision));
+         }
+@@ -224,7 +237,8 @@
+         for index in 0..values.len() {
+             assert_eq!(word(&output, HEADER_BYTES + index * 8), index as u64);
+         }
+-        let reply = decode(&source, values.len(), written, &output).expect("complete rejected reply");
++        let reply =
++            decode(&source, values.len(), written, &output).expect("complete rejected reply");
+         assert_eq!(reply.retained, values.len());
+     }
+ }
+@@ -296,7 +310,12 @@
+     base.valid_from_unix_seconds = None;
+     base.valid_to_unix_seconds = None;
+     let source = encode(&[base], /*action*/ 1).expect("typed source");
+-    let mut cases = vec![(source.clone(), 16, 63, KnowledgeSupportNormalizeAbiError::InsufficientBuffer)];
++    let mut cases = vec![(
++        source.clone(),
++        16,
++        63,
++        KnowledgeSupportNormalizeAbiError::InsufficientBuffer,
++    )];
+     for (offset, value) in [
+         (0, 2),
+         (16, 2),
+@@ -311,9 +330,19 @@
+     ] {
+         let mut malformed = source.clone();
+         put(&mut malformed, offset, value);
+-        cases.push((malformed, 16, 63, KnowledgeSupportNormalizeAbiError::InvalidRequest));
+-    }
+-    cases.push((source.clone(), 15, 63, KnowledgeSupportNormalizeAbiError::InvalidRequest));
++        cases.push((
++            malformed,
++            16,
++            63,
++            KnowledgeSupportNormalizeAbiError::InvalidRequest,
++        ));
++    }
++    cases.push((
++        source.clone(),
++        15,
++        63,
++        KnowledgeSupportNormalizeAbiError::InvalidRequest,
++    ));
+     for (frame, workspace_len, output_len, expected) in cases {
+         let before = frame.clone();
+         let mut output = vec![0xa5; output_len];
+--- a/codex-rs/hepta-learning-ledger/src/historical_append_tests.rs
++++ b/codex-rs/hepta-learning-ledger/src/historical_append_tests.rs
+@@ -50,7 +50,10 @@
+ }
+ 
+ fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
+-    let mut witness = must(LedgerWitnessStore::recover(fixture.file("witness"), binding()));
++    let mut witness = must(LedgerWitnessStore::recover(
++        fixture.file("witness"),
++        binding(),
++    ));
+     if readonly_witness {
+         // Recovery must synchronize the owner before read-only historical use.
+         // A real read-only handle still refuses any later attempted append.
+--- a/codex-rs/hepta-ndu/src/coefficient_profile_native.rs
++++ b/codex-rs/hepta-ndu/src/coefficient_profile_native.rs
+@@ -103,7 +103,14 @@
+     {
+         return Err(boundary);
+     }
+-    for (offset, expected) in [(0, 1), (16, SOURCE_BYTES as u64), (32, 0), (40, 0), (48, 0), (56, 0)] {
++    for (offset, expected) in [
++        (0, 1),
++        (16, SOURCE_BYTES as u64),
++        (32, 0),
++        (40, 0),
++        (48, 0),
++        (56, 0),
++    ] {
+         if word(output, offset, ByteOrder::Little)? != expected {
+             return Err(boundary);
+         }
+--- a/codex-rs/hepta-ndu/src/coefficient_profile_native_tests.rs
++++ b/codex-rs/hepta-ndu/src/coefficient_profile_native_tests.rs
+@@ -142,16 +142,12 @@
+     let (specification, covariance, conversion) = fixture();
+     let source = request(&specification, &covariance, &conversion);
+     let mut output = [SENTINEL; REPLY_BYTES + GUARD_BYTES];
+-    let written =
+-        codex_utils_hia_native::ndu_coefficient_profile(&source, &mut output, &mut [])
+-            .expect("actual HIA reply");
++    let written = codex_utils_hia_native::ndu_coefficient_profile(&source, &mut output, &mut [])
++        .expect("actual HIA reply");
+     let payload = decode(&source, &output, written).expect("canonical reply");
+-    let expected = super::super::admit_ndu_coefficient_profile_rust(
+-        specification,
+-        &covariance,
+-        &conversion,
+-    )
+-    .expect("original admission");
++    let expected =
++        super::super::admit_ndu_coefficient_profile_rust(specification, &covariance, &conversion)
++            .expect("original admission");
+     assert_eq!(Digest32::of_bytes(payload), expected.digest());
+     for index in 0..output.len() {
+         let mut changed = output;
+@@ -189,11 +185,16 @@
+         assert_eq!(result, Err(NduCoefficientProfileError::NativeBoundary));
+         assert_eq!(calls, 1);
+     }
+-    let result = admit_with(specification, &covariance, &conversion, |source, output, workspace| {
+-        let written = codex_utils_hia_native::ndu_coefficient_profile(source, output, workspace)?;
+-        output[PAYLOAD_AT] ^= 1;
+-        Ok(written)
+-    });
++    let result = admit_with(
++        specification,
++        &covariance,
++        &conversion,
++        |source, output, workspace| {
++            let written =
++                codex_utils_hia_native::ndu_coefficient_profile(source, output, workspace)?;
++            output[PAYLOAD_AT] ^= 1;
++            Ok(written)
++        },
++    );
+     assert_eq!(result, Err(NduCoefficientProfileError::NativeBoundary));
+ }
+-
+--- a/codex-rs/utils/hia-native/src/knowledge_support_normalize.rs
++++ b/codex-rs/utils/hia-native/src/knowledge_support_normalize.rs
+@@ -19,9 +19,14 @@
+         match self {
+             Self::InvalidExtent => formatter.write_str("support-normalization extent is invalid"),
+             Self::InvalidRequest => formatter.write_str("support-normalization frame is invalid"),
+-            Self::InsufficientBuffer => formatter.write_str("support-normalization output is short"),
++            Self::InsufficientBuffer => {
++                formatter.write_str("support-normalization output is short")
++            }
+             Self::InvalidResult(value) => {
+-                write!(formatter, "support-normalization returned invalid status {value}")
++                write!(
++                    formatter,
++                    "support-normalization returned invalid status {value}"
++                )
+             }
+         }
+     }
+@@ -52,10 +57,10 @@
+     {
+         return Err(KnowledgeSupportNormalizeAbiError::InvalidExtent);
+     }
+-    let source_len =
+-        u64::try_from(source.len()).map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
+-    let output_len =
+-        u64::try_from(output.len()).map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
++    let source_len = u64::try_from(source.len())
++        .map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
++    let output_len = u64::try_from(output.len())
++        .map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
+     let workspace_len = u64::try_from(workspace.len())
+         .map_err(|_| KnowledgeSupportNormalizeAbiError::InvalidExtent)?;
+     // SAFETY: The three disjoint live borrows are retained for this fixed
+--- a/codex-rs/utils/hia-native/src/ndu_coefficient_profile.rs
++++ b/codex-rs/utils/hia-native/src/ndu_coefficient_profile.rs
+@@ -16,10 +16,5 @@
+     output: &mut [u8],
+     workspace: &mut [u8],
+ ) -> Result<u32, NativeAbiError> {
+-    crate::borrowed::invoke(
+-        codex_hia_ndu_coefficient_profile,
+-        source,
+-        output,
+-        workspace,
+-    )
++    crate::borrowed::invoke(codex_hia_ndu_coefficient_profile, source, output, workspace)
+ }

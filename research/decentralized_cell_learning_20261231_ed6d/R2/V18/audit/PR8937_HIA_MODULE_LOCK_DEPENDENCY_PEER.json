@@ -1,0 +1,37 @@
+{
+  "schema": "hia.current-bindings.module-lock-independence.peer.v1",
+  "reviewer": "chain_audit",
+  "source_commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "generator": {
+    "path": "tools/refresh_hia_union_current_bindings_v2.py",
+    "git_blob": "3d2e0a1b424d69d8c8e7dece55229d96d95877ee",
+    "bytes": 15751,
+    "sha256": "cd9fd7a23ba28520508961374e064f05159a5560ac497fa704a1ef34343b0f07"
+  },
+  "prior_full_review": "dff8f3ffaa9918e2f57f74f6c333fc8bd5b97581",
+  "prior_source_bundle": "748b6b6f196e4c0f22b2f01e6745e7696a19e844",
+  "checks": [
+    "Re-read the complete fixed v2 generator and original admission. Its only subprocess call is git rev-parse HEAD for source_head, explicitly not a worktree-clean claim; it does not read a Git full tree or launch Bazel.",
+    "The 2353 fixed unique current inputs contain neither MODULE.bazel nor MODULE.bazel.lock. The DAG reads only current descriptor paths and the explicit projection input sets.",
+    "The eight projection input sets omit MODULE.bazel.lock. Independently enumerated fixed original manifests have 31/122/31/28/35/35/35/35 source rows, none containing MODULE or root Bazel paths. default_projection may additionally read all original source paths, but those finite manifests also omit this lock.",
+    "The projector/common helpers read only passed paths, fixed manifests/commit raws, the declared original rows and explicit current parser/rule/build files. No whole-repository snapshot is on this call graph.",
+    "example_validation_oracle.materialize has a package.rglob under codex-rs/execpolicy and consumer_qualification has work.rglob output walks, but neither is invoked by this metadata refresh main. They are not hidden MODULE reads by generation.",
+    "compiler_identity is a pure validation of the supplied hia/toolchain.json object; no independent MODULE read.",
+    "Fixed AGENTS mentions refreshing MODULE.bazel.lock with dependency changes. This is an independent final dependency/publication obligation, not an input edge of the HIA current-binding generator."
+  ],
+  "conclusion": "No hidden MODULE.bazel.lock dependency found on the fixed generator invocation and preservation-check call graph. Subject to the final 32 inputs and fixed historical sources being complete, unchanged and individually bound, metadata generation can precede completion of this separate MODULE lock. This is a source-level dependency result, not an executed refresh or an approval to omit the final lock/required gates.",
+  "conditions": [
+    "Do not change current descriptor or PROJECTED_PATHS sets to achieve independence.",
+    "Final HIA output must still prove current rows, frozen originals and eight inverse projections against the actual 32 inputs; current Cargo.lock remains a real HIA input.",
+    "Final commit/tree and full-source custody must include the actual final MODULE lock afterward. Any outer exact-source/overlay manifest must accurately record this order rather than label a stale full tree as final.",
+    "This review neither authorizes concurrent mutation of a file currently read by Bazel/fmt nor transfers old native/CI qualification. The owning agent must finish or isolate those processes.",
+    "Any change to the generator/helpers/input graph requires renewed dependency review."
+  ],
+  "actual": {
+    "generator_runs": 0,
+    "project_tests": 0,
+    "native_runs": 0,
+    "source_changes": 0,
+    "ref_mutations": 0
+  }
+}

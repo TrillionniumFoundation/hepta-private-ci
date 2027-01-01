@@ -1,0 +1,291 @@
+{
+  "schema": "hepta.pr8937.hia-module-lock-independence.static-review.v1",
+  "source_commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "source_root_tree": "6c766a0311b3c8a532adee3293530fd3ddff79f0",
+  "decision": "MODULE.bazel.lock is not a semantic input to the original current-binding refresh; scheduling may separate its final delivery after final formatting and Cargo.lock are fixed.",
+  "counts": {
+    "current_inventories": 74,
+    "unique_current_input_paths": 2353,
+    "inverse_projection_modules": 8,
+    "derived_nodes": 82,
+    "toolchain_modules": 189
+  },
+  "module_lock_membership": {
+    "current_inputs": false,
+    "projection_inputs": false
+  },
+  "cargo_lock_membership": {
+    "current_inputs": true,
+    "projection_inputs": true
+  },
+  "generator_read_and_effects": [
+    "Current identities are calculated only for the existing qualification_sources, qualification_inputs, and current_sources inventory rows.",
+    "Eight inverse projections use their exact fixed PROJECTED_PATHS (example_validation uses Cargo.lock and Cargo.toml).",
+    "Original four-contract admission reads hia/toolchain.json and the four explicit qualification_sources inventories.",
+    "The generator subprocess is git rev-parse HEAD; it does not invoke Bazel or compute a whole-repository content digest.",
+    "Physical safety/read-stability checks and existing immutable originals remain mandatory."
+  ],
+  "admission_conditions": [
+    "Weight must independently confirm that final formatting does not mutate inputs currently read by its live Bazel transaction, or use a separate reviewed source tree.",
+    "Receive final formatted 32 afterimages including final Cargo.lock; do not substitute provisional Rust or Cargo bytes.",
+    "Keep original 33-file plan as historical draft and freeze a scheduling addendum plus exact execution manifest before the first generator invocation.",
+    "The owned refresh checkout may retain baseline MODULE.bazel.lock; label it as baseline custody, not as the final newly generated Bazel lock.",
+    "Root may append the final normally generated MODULE.bazel.lock to its submission only after that independent process actually succeeds.",
+    "Any later change to Cargo.lock, source afterimages, generator, inventory paths, or projection inputs requires reassessment; this result is only for fixed b38 sources."
+  ],
+  "preserved_validation": [
+    "original before-check",
+    "original write",
+    "original after-check",
+    "original 45 metadata tests",
+    "all 74 noncurrent checks",
+    "all 8 original projection validations",
+    "original four-contract check",
+    "unchanged source/ref checks"
+  ],
+  "qualification_boundary": "This is static input-dependency analysis. It does not establish a successful generator invocation, metadata test result, Bazel lock completion, compilation, native qualification, or a new head CI pass.",
+  "executions": {
+    "generator": 0,
+    "metadata_tests": 0,
+    "bazel": 0,
+    "compiler": 0,
+    "native": 0,
+    "scientific_model": 0
+  },
+  "primary_sources": [
+    {
+      "path": "tools/refresh_hia_union_current_bindings_v2.py",
+      "bytes": 15751,
+      "sha256": "cd9fd7a23ba28520508961374e064f05159a5560ac497fa704a1ef34343b0f07",
+      "git_blob": "3d2e0a1b424d69d8c8e7dece55229d96d95877ee"
+    },
+    {
+      "path": "hia/tests/refresh_qualification_contracts.py",
+      "bytes": 7904,
+      "sha256": "5e2174a9f937b320fa0a9afacec1f4a294003c9d82eacd6357bdf98f84d7668e",
+      "git_blob": "942df871a89b4d50dff8b99ea144301947c47e25"
+    }
+  ],
+  "all_source_bytes_identity_checked": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "tools/refresh_hia_union_current_bindings_v2.py",
+      "bytes": 15751,
+      "sha256": "cd9fd7a23ba28520508961374e064f05159a5560ac497fa704a1ef34343b0f07",
+      "git_blob": "3d2e0a1b424d69d8c8e7dece55229d96d95877ee"
+    },
+    {
+      "path": "hia/tests/refresh_qualification_contracts.py",
+      "bytes": 7904,
+      "sha256": "5e2174a9f937b320fa0a9afacec1f4a294003c9d82eacd6357bdf98f84d7668e",
+      "git_blob": "942df871a89b4d50dff8b99ea144301947c47e25"
+    },
+    {
+      "path": "hia/tests/test_current_sources_contract_refresh.py",
+      "bytes": 6290,
+      "sha256": "6cc509736738240334bc3edbed3dcca9b8879cc9f3815ce8164c4bf0e3d2b44e",
+      "git_blob": "9dbf6f8f1a35758ffd9f7b3b8e1cce51dc72ebc9"
+    },
+    {
+      "path": "hia/tests/test_qualification_source_bindings.py",
+      "bytes": 8720,
+      "sha256": "88dda2397068e71579b827907d6c9530d4e1bb63206bf45fca1173be9757ee1e",
+      "git_blob": "ca78398b65ab4ed160134a2e8dd7f96782d4c419"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 12708,
+      "sha256": "eea04aefa9c4fef21e2617fd5e810c3caec8e0d9989b1821491cc96162898b45",
+      "git_blob": "db4ac91bcc8713740564cf47432277c709468448"
+    },
+    {
+      "path": "hia/consumer_qualification.py",
+      "bytes": 46943,
+      "sha256": "e997fa923f8f9510a5688bc12023932d67ab26fe5eb56a12d411ba1a13aa6857",
+      "git_blob": "d4f0fae9222b2ec272bf2f50b44aee116bc6a863"
+    },
+    {
+      "path": "hia/tests/test_algorithm_input_provenance.py",
+      "bytes": 18460,
+      "sha256": "f51d988041fdb558daa1a1252273a1df5ca23670f53dbe5c3c1512b4ab275165",
+      "git_blob": "30a33ece6779b8e6774ebbdb814eacf5574de809"
+    },
+    {
+      "path": "hia/tests/example_validation_common.py",
+      "bytes": 4882,
+      "sha256": "cd3b081b453914e56929809240f9f3c239bf53ca68dc205f8c040e88ad17d12b",
+      "git_blob": "ec46f91f10fc1a41b2b6be115a35a78d655f8185"
+    },
+    {
+      "path": "hia/tests/example_validation_oracle.py",
+      "bytes": 20186,
+      "sha256": "d86f77cbe1ef8f9ff099f5c8a5c50f0ab2d3d7479707975056b8972785592544",
+      "git_blob": "32dee008b7e8511509dd5a1c16fa6134ed999487"
+    },
+    {
+      "path": "hia/tests/model_metadata_lookup_common.py",
+      "bytes": 5029,
+      "sha256": "dc57b8a1f9e54fab79626e2b84fcf27b7cc25088dfa5ac3399ebe076f08d5349",
+      "git_blob": "2da10c93f92a89bb302ff2a57b1c3e557060ff4b"
+    },
+    {
+      "path": "hia/tests/model_metadata_lookup_sources.py",
+      "bytes": 4699,
+      "sha256": "e32b334fddc56e9dace4bf62596adeae986ab7710e38d5a6e514e6956af777a0",
+      "git_blob": "3b329f4377775b685ee24c921b016ae466462231"
+    },
+    {
+      "path": "hia/tests/timestamp_arithmetic_common.py",
+      "bytes": 5037,
+      "sha256": "d69317d2341c89c28b3d1dafe4d4860a1a4c1f92ace68ba0e3a898e3a80f7cea",
+      "git_blob": "6794312f9882f760b8c7c371107b44b793db1633"
+    },
+    {
+      "path": "hia/tests/timestamp_arithmetic_sources.py",
+      "bytes": 4446,
+      "sha256": "9d758f4d166755076a33fca85bccef33aa25bb11b57b60d4218111143087e43a",
+      "git_blob": "316e45fef4c0a397c2dc9cf0cf74a9ac8f6afed6"
+    },
+    {
+      "path": "hia/tests/timestamp_calendar_common.py",
+      "bytes": 5048,
+      "sha256": "42cff4c2813d107a7018e4e4f4056a65d9127892d1deae5198085b6a3fe25633",
+      "git_blob": "4aaa312517fcb2ee3e362b537a8f0fae14536e7e"
+    },
+    {
+      "path": "hia/tests/timestamp_calendar_sources.py",
+      "bytes": 4436,
+      "sha256": "9f4f4a5971a66fd84686543ae60a1ff09d8813fa07b50c5af56160c754ca8d0e",
+      "git_blob": "d38f9c09d79f1c17c8ba1f4d939eda20f30bfb8e"
+    },
+    {
+      "path": "hia/tests/timestamp_deadline_common.py",
+      "bytes": 5035,
+      "sha256": "3161a6be872343801c8c705861e2e680718dfac6e588277fd7adb829a53de509",
+      "git_blob": "5e7f5be70acdd0269ec0cb5aa7b63b2280bde76e"
+    },
+    {
+      "path": "hia/tests/timestamp_deadline_sources.py",
+      "bytes": 4385,
+      "sha256": "c8b6d35fe338c65bef273b2f268f8ad39f54d6f718b63c3bff1e0612a63d1861",
+      "git_blob": "da92e1bc1929d32b7556f12a519fbcc1658431a4"
+    },
+    {
+      "path": "hia/tests/timestamp_epoch_common.py",
+      "bytes": 5032,
+      "sha256": "c3de84cf68beaa6997c31d9ab9ad1dec2fe313903b5d0511b35468a289e83fef",
+      "git_blob": "ba43611c0549d854fb64aba7e73960ad815d4cd9"
+    },
+    {
+      "path": "hia/tests/timestamp_epoch_sources.py",
+      "bytes": 4421,
+      "sha256": "69152d56f13e032a855ef3cde782d17baca9063a4d74b4f33fcad83a278d9c1b",
+      "git_blob": "19bbf9998c9561f0f5491e09f883af4028c7f3ff"
+    },
+    {
+      "path": "hia/tests/timestamp_format_common.py",
+      "bytes": 5037,
+      "sha256": "36901b37ca0cd4d170153c8c3045f19bb9ed1dbbe0d8d324aa1cfb400a4d5b34",
+      "git_blob": "4c377c2b8a855837f4bfa2ebc6c35cd48f6933ae"
+    },
+    {
+      "path": "hia/tests/timestamp_format_sources.py",
+      "bytes": 4426,
+      "sha256": "eda7700549d049efd2b770c3f0edf3baba64fdbebd48601324662bb5fe58c813",
+      "git_blob": "fe1a468341ea55878590c50aa8499e76822d89c3"
+    },
+    {
+      "path": "hia/tests/timestamp_validation_common.py",
+      "bytes": 5039,
+      "sha256": "e68612f49f254b996a9a48111beaa410d9bf0cb696e59e6b314b81c5428dc6c5",
+      "git_blob": "63bfc89aaae55a70c31372a0fda4d097d2c8dfc4"
+    },
+    {
+      "path": "hia/tests/timestamp_validation_sources.py",
+      "bytes": 4395,
+      "sha256": "ab5b3d8adf5104a9b0b03c2f11ae027b680af3c1edb71ae0e75396e0d8646a4b",
+      "git_blob": "6b6007f6f14ab20b387b8ee4251007e58b37e4a9"
+    },
+    {
+      "path": "hia/tests/fixtures/example_validation/originals.json",
+      "bytes": 12445,
+      "sha256": "29a977e2b40c40e1c3cf4535b80709de8693b89126561a68e1a902f8ae6c7c06",
+      "git_blob": "44ee7a858f1708846cb331a2385606980dba8e83"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/originals.json",
+      "bytes": 45108,
+      "sha256": "0eb8887e0e9b2e205439d56b4ecde1f85b902c18b15df9b8d27bdfb05eb76884",
+      "git_blob": "1b30b2fc5e4019e9b6f17e7a92504f7f67413627"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_validation/originals.json",
+      "bytes": 11437,
+      "sha256": "ae7fe3a5551421a24c3da36ae5a7949a8a6ca2138a2ad408c9fa0130d5e07ab7",
+      "git_blob": "05abf817d548dc645946154fb308badbf9e68292"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/originals.json",
+      "bytes": 10190,
+      "sha256": "e8d087a0272add4b5d18b7cb22438b1baaa5b82746abe91869e72f93dac8c6c5",
+      "git_blob": "62cd6349f8d7827eb7155941b5ebbad9de6f35a1"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_arithmetic/originals.json",
+      "bytes": 13101,
+      "sha256": "44925e89c7e143b8b6a4c6f2fda2abdcbfde2981aa4c4f525ed4e47bb18ffe26",
+      "git_blob": "0a277625deb8142ab66fc2678da3afd8addc6fb4"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/originals.json",
+      "bytes": 12921,
+      "sha256": "8d90a1b43134f1e2384d3ec78234aabb2cd3a4ba776dd73118c8c2c4e14d6b0e",
+      "git_blob": "e97ef934e9ec054e851595fc7a42fe8110674447"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_format/originals.json",
+      "bytes": 12957,
+      "sha256": "70a7fc6c24dabafab08c815dc849d6203ff1facd69a3c0d63b406e38182c0764",
+      "git_blob": "d4ebb5e9940569221101b53bc2a8ee05bc8c8e61"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_calendar/originals.json",
+      "bytes": 13029,
+      "sha256": "14aff5bf4766f55c7157e8260cbf4b98b0bf9bbbc4038c556e968e0282ba80c4",
+      "git_blob": "3ca98e7f77b067dbb935f0399d03495a16b5f13a"
+    },
+    {
+      "path": "hia/tests/test_qualification_contract_refresh.py",
+      "bytes": 10706,
+      "sha256": "6a48342a3951d6804138e8f0a510aa5ccfee0a5edf8686478a00fbc3833e805f",
+      "git_blob": "f4f2a365f3a996dda8844bcca0f71650ad742562"
+    }
+  ],
+  "projection_inputs": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/models-manager/Cargo.toml",
+    "codex-rs/models-manager/src/lib.rs",
+    "codex-rs/models-manager/src/manager.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/time/Cargo.toml",
+    "codex-rs/utils/time/src/lib.rs",
+    "hia/build.py",
+    "hia/cargo_build.rs",
+    "hia/timestamp_deadline.buffer_contract.json",
+    "hia/timestamp_validation.buffer_contract.json",
+    "hia/toolchain.json"
+  ],
+  "review_graph": {
+    "path": "recovery/pr8937_hia_final_bindings001/RECOVERED_REVIEWED_GRAPH.json",
+    "sha256": "1bb0b42ae6635cc3f1e8fcd5fe23efaee6320fe96b24abf83c1e7e805e01253a"
+  },
+  "previous_chain_review_blob": "dff8f3ffaa9918e2f57f74f6c333fc8bd5b97581"
+}

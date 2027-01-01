@@ -1,22 +1,22 @@
 {
   "schema": "hepta.decentral-learning.current.v18",
-  "state": "ACTIVE_FINAL_CI_REPAIR",
-  "cutoff_utc": "2027-01-01 12:44:25 UTC",
+  "state": "R2_V18_FINAL_PUBLICATION_PAYLOAD_OPEN_BLOCKERS",
+  "cutoff_utc": "2027-01-01 14:06:27 UTC",
   "active_started_utc": "2026-12-31 13:33:04 UTC",
   "twenty_hour_point_utc": "2027-01-01 09:33:04 UTC",
   "twenty_hours_completed": true,
   "all_blockers_closed": false,
   "scheduled_continuations": 0,
   "hepta": {
-    "full_inventory_commit": "b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc",
-    "root_tree": "098685a02a38a36cfa90196d225ed3c22c50c9e5",
-    "blob_paths": 54112,
-    "tree_paths_including_root": 8995,
-    "unique_trees": 7295,
-    "logical_blob_bytes": 1309235730,
+    "full_inventory_commit": "8849d1af11a157f8d8a7fb8965f1df3048d6e9c7",
+    "root_tree": "de0cd5ecccb8b2cfdb2d8e7aa85ec94a745958a3",
+    "blob_paths": 54637,
+    "tree_paths_including_root": 9087,
+    "unique_trees": 7384,
+    "logical_blob_bytes": 1328500435,
     "c35_integration_base": "c35d156a427628d229815809c625285c86841741",
     "all_blob_semantic_review_claim": false,
-    "previous_full_inventory_commit": "65034801a8272cc693b9fe8046a85ed397252dda",
+    "previous_full_inventory_commit": "71deb99e030db5a80feeb134f66a7137801a294c",
     "delta_from_7026": {
       "all_paths": 235,
       "blob_paths": 186,
@@ -46,7 +46,7 @@
       "root_full_production_files": 3,
       "scope": "c35 to 7026; zero codex-rs changes 7026 to 650"
     },
-    "observed_main_ref_utc": "2027-01-01 11:32:55 UTC",
+    "observed_main_ref_utc": "2027-01-01 13:49:22 UTC",
     "delta_from_650": {
       "schema": "hepta.main-b522.complete-tree-closure.v1",
       "repository": "TrillionniumFoundation/hepta-private-ci",
@@ -158,7 +158,7 @@
       "repository_code_imports": 0,
       "ref_mutations": 0
     },
-    "latest_codex_afterimages": 17,
+    "latest_codex_afterimages": 18,
     "latest_codex_preimages": 10,
     "latest_forecast_original_gate": {
       "schema": "hepta.main-b522.phase-forecast-root-original-review.v1",
@@ -572,6 +572,182 @@
       },
       "codespell_original_input_addendum_preserved": true,
       "review_library_file_id": "libfile_fde3_f-8d346e6ae340819180c257e1e3c37945_8da960a3c0b48191a74898256d846263"
+    },
+    "prior_b522_full_inventory": {
+      "full_inventory_commit": "b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc",
+      "root_tree": "098685a02a38a36cfa90196d225ed3c22c50c9e5",
+      "blob_paths": 54112,
+      "tree_paths_including_root": 8995,
+      "unique_trees": 7295,
+      "logical_blob_bytes": 1309235730,
+      "observed_main_ref_utc": "2027-01-01 11:32:55 UTC"
+    },
+    "delta_from_b522": {
+      "ahead_commits": 61,
+      "behind_commits": 0,
+      "all_path_delta": 540,
+      "blob_changes": 446,
+      "added_blobs": 434,
+      "modified_blobs": 12,
+      "deleted_blobs": 0,
+      "codex_rs_changes": 8,
+      "hia_changes": 2,
+      "new_tree_objects_verified": 93,
+      "old_tree_paths_verified": 8995,
+      "source_images_retrieved": 458,
+      "source_image_git_sha_mismatches": 0,
+      "full_archive_bytes": 14278276,
+      "full_archive_sha256": "b9a72d08fc853a3185f3ec83b622f112aeffcd65d68226f6582e570d699f46b1",
+      "library_file_id": "libfile_fde3_f-ded8715c34b88191855b27b202992fad_8da960a3c0b48191a74898256d846263",
+      "all_446_semantic_reviews_claim": false,
+      "build_root_and_locks_unchanged": true
+    },
+    "current_mixed_kernel_source": {
+      "blob": "2ea607e51b03818713ec5869bcaca66268f0fc4e",
+      "bytes": 10131,
+      "root_full_source_and_diff_read": true,
+      "types": [
+        "Sparse",
+        "Temporal",
+        "TemporalV2",
+        "Program",
+        "PhaseBelief"
+      ],
+      "source_read_is_execution": false
+    },
+    "latest_main_semantic_review": {
+      "commit": "71deb99e030db5a80feeb134f66a7137801a294c",
+      "report_blob": "aa466bb2b1636573fc342165c7765e575c92e072",
+      "complete_review_blob": "faaf54fb600785a350d07ab19a8b8ab83883a646",
+      "root_verified_payloads": 25,
+      "payload_bytes": 2130636,
+      "full_repository_semantic_proof": false,
+      "mixed_r6_original_passed": 516,
+      "mixed_r6_original_ignored": 1,
+      "phase_hia_original_modules": 190,
+      "phase_native_owner_calls_in_build_gate": 0,
+      "gaussian_original_forward": 1536,
+      "serial2_original_timeout": 124,
+      "serial2_actual_vm_native_count": "UNKNOWN",
+      "recovered_original_archives": 3,
+      "recovery_scientific_execution": 0,
+      "recovery_addendum_blob": "0cbfe25d4b914d401034913b7bf9704842f44cff",
+      "scope": "PRIOR_71DEB_CUT; latest_8849_review is the final observed increment"
+    },
+    "later_direct_ref_observation": {
+      "observed_utc": "2027-01-01 13:49:22 UTC",
+      "commit": "8849d1af11a157f8d8a7fb8965f1df3048d6e9c7",
+      "complete_audited_inventory_commit": "71deb99e030db5a80feeb134f66a7137801a294c",
+      "new_fixed_delta_review": "COMPLETE_71DEB_TO_8849",
+      "later_heads_not_assumed_reviewed": true
+    },
+    "prior_71deb_full_inventory": {
+      "full_inventory_commit": "71deb99e030db5a80feeb134f66a7137801a294c",
+      "root_tree": "7f071e62433bbc4d060dc6f2429a8bc3987d2aaa",
+      "blob_paths": 54546,
+      "tree_paths_including_root": 9067,
+      "unique_trees": 7365,
+      "logical_blob_bytes": 1326521209,
+      "observed_main_ref_utc": "2027-01-01 13:05:46 UTC",
+      "latest_codex_afterimages": 17,
+      "latest_codex_preimages": 10
+    },
+    "delta_from_71deb": {
+      "schema": "hepta.main-8849.complete-metadata.v1",
+      "base_commit": "71deb99e030db5a80feeb134f66a7137801a294c",
+      "base_tree": "7f071e62433bbc4d060dc6f2429a8bc3987d2aaa",
+      "target_commit": "8849d1af11a157f8d8a7fb8965f1df3048d6e9c7",
+      "root_tree": "de0cd5ecccb8b2cfdb2d8e7aa85ec94a745958a3",
+      "ref_observed_utc_by_root": "2027-01-01 13:49:22 UTC",
+      "commit_utc": "2027-01-01T13:47:56Z",
+      "parents": [
+        "58853560a69f1bfaca3b306f6b09fbd288b20db8"
+      ],
+      "old_tree_paths_verified": 9067,
+      "old_unique_trees": 7365,
+      "new_tree_objects_verified": 34,
+      "entry_count": 63723,
+      "types": {
+        "blob": 54637,
+        "tree": 9086
+      },
+      "tree_paths_including_root": 9087,
+      "unique_target_trees": 7384,
+      "logical_blob_bytes": 1328500435,
+      "all_path_delta": 138,
+      "blob_path_delta": 104,
+      "statuses": {
+        "modified": 13,
+        "added": 91
+      },
+      "areas": {
+        "codex-rs": 18,
+        "research": 86
+      },
+      "changed_rust_paths": 13,
+      "changed_after_bytes": 2302057,
+      "tree_hash_mismatches": 0,
+      "duplicate_paths": 0,
+      "unexpanded_trees": 0,
+      "compare_complete_equality_checked": true,
+      "compare_used_for_enumeration": false,
+      "base_jsonl_bytes": 12891121,
+      "base_jsonl_sha256": "249f1e1cf2a9c1552cdcb9ffe627eaedde09c656d0da6d0d360b1bd4898aaa2d",
+      "verifier_sha256": "665d1d45b81428d737259aa9c1496c5d81d657a886bb45228b1786c39f4380a6",
+      "artifacts": {
+        "FULL_TREE.jsonl": {
+          "bytes": 12913073,
+          "sha256": "23ee48929a1220aff37d1b915a54f278fd9dcbc9c3e98895bf0e1c02e3f9a3c5",
+          "gzip_bytes": 2322503,
+          "gzip_sha256": "0fe3b7474ecdaad88e1cf8a4371b61c335a9a85df2173d74c25d58fb4887f67a"
+        },
+        "TREE_CHECKS.jsonl": {
+          "bytes": 1722515,
+          "sha256": "ed16bd63642fa63c47ab126ed0a4d86a0408c1f966751b4e54a12d9566fcd051",
+          "gzip_bytes": 292334,
+          "gzip_sha256": "6b816bc3ecf746e5aaf3724578ef36f65dd4661adfbc40c30fc95a2c4bb0c6d3"
+        },
+        "EXACT_DELTA.json": {
+          "bytes": 55906,
+          "sha256": "e1f65b16003000c43450b24a9d51e888095d5d895256d97a83fd660952d4dcb3",
+          "gzip_bytes": 7705,
+          "gzip_sha256": "a49886f836eec9a86a7b61837c3c5d03c616aee800acac88554d988ce765353d"
+        },
+        "BLOB_DELTA.json": {
+          "bytes": 43101,
+          "sha256": "631317f19d8e6efdd9d5d05f939e9af401a96652c2a4f605e885ae74f24751af",
+          "gzip_bytes": 6005,
+          "gzip_sha256": "988640f3682fb6d2f3ac7a467137a3176cfa9239b7017bfd6d3574b8a0332b62"
+        },
+        "CODEX_DELTA.json": {
+          "bytes": 7274,
+          "sha256": "c3f679b0971b1ef7a5b1c24f850fd75aa76269516555f670a4c00970e293aeb6",
+          "gzip_bytes": 1298,
+          "gzip_sha256": "7606a59742f20005f83d918bdfb3b2cddd4d7c1ffbf700d6126a5148edec1d7f"
+        }
+      },
+      "repository_code_imports": 0,
+      "science_runs": 0,
+      "project_tests": 0,
+      "remote_mutations": 0
+    },
+    "latest_8849_review": {
+      "report": "R2/V18/audit/MAIN8849_FIXED_INCREMENT_REPORT_ZH.md",
+      "root_full_report_read": true,
+      "all_117_source_images_verified": true,
+      "new_phase_backend": "EXPLICIT_HIA; DEFAULT_RUST_RETAINED",
+      "abi_input_bytes": 200,
+      "abi_output_bytes": 72,
+      "workspace_bytes": 0,
+      "supported_link_target": "Linux x86_64 GNU 64-bit little-endian",
+      "new_native_qualification": "NOT_ESTABLISHED_BY_READ_EVIDENCE",
+      "new_seed_panel_scientific_runs": 0,
+      "pred_joint_original_fraction_checks": 21,
+      "pred_control_original_fraction_checks": 15,
+      "cfd_full82_contains_adam_updates": 2,
+      "bank_diagnostic_cohort2_passed": 6,
+      "bank_production_compose_failure_preserved": true,
+      "source_only_not_whole_repository_semantic_proof": true
     }
   },
   "chain": {
@@ -603,6 +779,10 @@
       "outcome": "durable inventory source time budget exceeded; no partial inventory returned",
       "launches": 0,
       "source": "R2/V18/audit/C32_UNKNOWN_READONLY_RECOVERY002.json"
+    },
+    "last_direct_ref_observation": {
+      "observed_utc": "2027-01-01 13:49:22 UTC",
+      "commit": "660e56ddb933c9a30740599d86ea932d07dc6f5e"
     }
   },
   "actual": {
@@ -761,9 +941,9 @@
       "remote_probe_state": "UNKNOWN_TIMEOUT",
       "github_ci_fallback": "PUBLISHED_DRAFT_PR8937_NORMAL_EVENT",
       "pr": 8937,
-      "head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "head": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795",
       "base": "c35d156a427628d229815809c625285c86841741",
-      "merge_commit": "c5385469cedb3799e292140c4ec5abbaac24042e",
+      "merge_commit": "2b266914156afbb2c6a6fbd4837d486e3c18ded9",
       "publication_blob": "751bfd91e5e05347ebdd4d54b8fa667c5a83bcb4",
       "current_main_path_conflicts": [
         "codex-rs/hepta-neuron/BUILD.bazel"
@@ -802,7 +982,9 @@
         "related_main_ledger_changed": true,
         "ordinary_merge_requires_fresh_full_preimage_comparison": true,
         "main_merge_performed": false
-      }
+      },
+      "historical_b38_merge_commit": "c5385469cedb3799e292140c4ec5abbaac24042e",
+      "final_repair": "engineering.pr8937_final_publication"
     },
     "ci8906": {
       "run": 53106882029,
@@ -921,7 +1103,7 @@
       "other_deny_sections": "bans, licenses, sources ok"
     },
     "root_timestamp_binding001": {
-      "state": "LOCAL_ORIGINAL_TESTS_PASS_PENDING_BATCH_PUBLICATION",
+      "state": "HISTORICAL_SINGLE_ROW_CANDIDATE_SUPERSEDED_BY_FINAL_ORIGINAL_GENERATOR",
       "candidate_blob": "daaa622e291ade820cc80472a87c0f5564911558",
       "changed_paths": 1,
       "changed_rows": 1,
@@ -931,10 +1113,11 @@
       "after_exit": 0,
       "wall_seconds": 1.67787326799953,
       "native_or_model_calls": 0,
-      "independent_review_blob": "e3a283f8c382fc81ad7f70356806dd0b3d4c5bde"
+      "independent_review_blob": "e3a283f8c382fc81ad7f70356806dd0b3d4c5bde",
+      "separate_overlay_applied": false
     },
     "root_ndu_exact_closure001": {
-      "state": "FIVE_LOCAL_GUARD_CONTROLS_PASS_PENDING_BATCH_PUBLICATION",
+      "state": "PUBLISHED_3B2D_FIVE_LOCAL_CONTROLS_PASS; FRESH_BRIDGE_CI_PENDING",
       "candidate_blob": "2beff01fbc8e666f128b7ff2fc419addcc6a1a17",
       "reviewed_added_features": 4,
       "controls": 5,
@@ -4084,7 +4267,7 @@
       "complete_job_success_claimed": false
     },
     "codespell_remaining001": {
-      "state": "SOURCE_REVIEW_AND_LIMITED_VALIDATION_PASS_PENDING_BATCH",
+      "state": "PUBLISHED_3B2D_LOCAL_35_PASS_AND_LIMITED_SCOPE_SCAN; FRESH_FULL_CI_PENDING",
       "handoff": "79d121740bac8dc41582295f9a2b5f64ac891b4d",
       "candidate": "aa3f1ac5a5f6dcc4706ee649a5acf7621b5da7c7",
       "new_paths": 8,
@@ -4126,7 +4309,9 @@
       "bazel_shutdown_exit": -9,
       "bazel_shutdown_timed_out": true,
       "bazel_shutdown_deadline_seconds": 120,
-      "bazel_download002_terminal_blob": "d53acc178949afad0767c0903fa248378951e654"
+      "bazel_download002_terminal_blob": "d53acc178949afad0767c0903fa248378951e654",
+      "observation_scope": "HISTORICAL_STAGE; current completion is engineering.current_final_gate",
+      "superseded_current_summary": "engineering.current_final_gate"
     },
     "pr8937_b38_architecture_source": {
       "source_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
@@ -4163,7 +4348,14 @@
       "historical_qualification_transferred": false,
       "original_23_input_direct_hits_estimate": 47,
       "original_23_input_transitive_estimate": 55,
-      "extended_input_impact_blob": "d5e01af563ef4a395b3751b6af1315cbfead4b1a"
+      "extended_input_impact_blob": "d5e01af563ef4a395b3751b6af1315cbfead4b1a",
+      "observation_scope": "PREEXECUTION_DEPENDENCY_REVIEW_ESTIMATES",
+      "final_observed": {
+        "paths": 62,
+        "fields": 321,
+        "tests_passed": 45,
+        "source": "engineering.hia_final_refresh001"
+      }
     },
     "pr8937_ci_original80bcd_observation": {
       "time": "2027-01-01 09:18:29 UTC",
@@ -4241,10 +4433,10 @@
           "codex_hepta_intelligence"
         ],
         "candidate_blob": "ef0533e2805bcf0567b35d86d7a021d1bff6d43d",
-        "candidate_state": "ROOT_AND_INDEPENDENT_REVIEW_ACCEPTED_SOURCE_ONLY_PENDING_NORMAL_FORMAT_AND_NEW_CI",
+        "candidate_state": "FINAL_FORMATTED_SOURCE_READY_PENDING_CAS_AND_NEW_WINDOWS_CI",
         "independent_review": "af4e93fc94df727ccebb6464f5b5c9be9929da86"
       },
-      "memory_failure": "243 distinct original Memory failure blocks preceded by existing SQLite ACL rejection: 242 shared layout fleet, 1 direct TempDir fleet. No offending SID asserted. Private Windows fixture helper candidate plus explicit dev dependency pending.",
+      "memory_failure": "243 distinct original Memory failure blocks preceded by existing SQLite ACL rejection: 242 shared layout fleet, 1 direct TempDir fleet. No offending SID asserted. Private Windows fixture helper candidate plus explicit dev dependency pending. Final private fixture source and explicit dependency now included in final33; new Windows qualification remains pending.",
       "original_log": {
         "job_id": 164502198412,
         "bytes": 8158499,
@@ -4256,7 +4448,7 @@
       "memory_candidate": {
         "candidate_blob": "5ab5eb191b5e0a263a4c4994e65e08e9e0836c14",
         "root_review_blob": "29c605914dde3f24b9a402d4e87a74dd2348dd9e",
-        "status": "ACCEPTED_SOURCE_ONLY_PENDING_FINAL_LOCKS_FORMAT_AND_WINDOWS_CI",
+        "status": "FINAL_LOCKS_AND_FORMAT_COMPLETE_PENDING_CAS_AND_NEW_WINDOWS_CI",
         "new_project_tests": 0
       }
     },
@@ -4278,7 +4470,7 @@
         "job": 164502198472,
         "hepta_agentd_failed": 6,
         "conclusion": "failure",
-        "cause": "Raw reads of owner-locked files return Windows Os33; source review ongoing."
+        "cause": "Raw reads of owner-locked files returned Windows Os33. Independent source review complete; new Windows CI pending."
       },
       "windows_shard4": {
         "job": 164502198392,
@@ -4310,7 +4502,7 @@
             "The empty owner.lock remains in the file map and is required to be a regular nonsymlink zero-byte file; no payload file is skipped.",
             "All six original failing methods and their negative/bounds/authority checks remain; a new actual Windows CI run is still needed."
           ],
-          "independent_peer": "pending"
+          "independent_peer": "e5141e2b80f5aa168173a8559ce0c2d942214323"
         },
         "independent_review": "e5141e2b80f5aa168173a8559ce0c2d942214323",
         "lifecycle_limit": "Fixture owner gaps and post-shutdown net-byte comparison; not a live atomic snapshot or production permission change."
@@ -4348,7 +4540,10 @@
       "bazel_lock_regeneration_complete": false,
       "native_project_tests": 0,
       "complete_blob": "767938a9ed5d3c1ce1fc9746793d9172e3dedc32",
-      "root_full_lock_byte_comparison": true
+      "root_full_lock_byte_comparison": true,
+      "observation_scope": "HISTORICAL_STAGE; current completion is engineering.current_final_gate",
+      "superseded_current_summary": "engineering.current_final_gate",
+      "bazel_successor": "engineering.bazel_lock023"
     },
     "bazel_official_tool003": {
       "job": "1a2d0f2d9bc-5600-548",
@@ -4586,7 +4781,9 @@
         "bytes": 426644,
         "sha256": "3ab866e472f55e7c7141e685f719379eb13de20f2b2f03a365e7f56fa7c23752",
         "git_blob": "45b81f181aeff697d6b35e8070ae0880f9a2cf36"
-      }
+      },
+      "observation_scope": "HISTORICAL_STAGE; current completion is engineering.current_final_gate",
+      "superseded_current_summary": "engineering.current_final_gate"
     },
     "hia_fixed_source_restoration": {
       "schema": "hepta.hia.fixed-source-restoration.actual-summary.v1",
@@ -4669,7 +4866,9 @@
         "source-object-import004",
         "source-checkout005",
         "source-checkout006"
-      ]
+      ],
+      "observation_scope": "HISTORICAL_STAGE; current completion is engineering.current_final_gate",
+      "superseded_current_summary": "engineering.current_final_gate"
     },
     "bazel_lock004": {
       "job_id": "1a2d0fd6df3-5600-5ee",
@@ -4771,7 +4970,9 @@
         "library_file_id": "libfile_fde3_f-60f036dd72f081919a29ee91d45945a7_8da960a3c0b48191a74898256d846263",
         "handoff_blob": "22f4eb189f5b251a246f180eacf259bbfbe85899",
         "new_generator_or_tests": 0
-      }
+      },
+      "observation_scope": "HISTORICAL_STAGE; current completion is engineering.current_final_gate",
+      "superseded_current_summary": "engineering.current_final_gate"
     },
     "runtime_weight_api_surface": {
       "observed_utc": "2027-01-01 12:17:22 UTC",
@@ -4848,7 +5049,9 @@
       "lock_qualification": false,
       "next_job": "1a2d13aa087-5600-90f",
       "next_state": "running_at_agent_report",
-      "source": "R2/V18/actual/PR8937_BAZEL_DISTDIR011_FAILED_COMPLETE.json"
+      "source": "R2/V18/actual/PR8937_BAZEL_DISTDIR011_FAILED_COMPLETE.json",
+      "observation_scope": "HISTORICAL_STAGE; current completion is engineering.current_final_gate",
+      "superseded_current_summary": "engineering.current_final_gate"
     },
     "pr8937_b38_last_job_observation": {
       "at": "2027-01-01 12:32:32 UTC",
@@ -4865,7 +5068,8 @@
       "latest_completed_at": "2027-01-01T11:26:00Z",
       "source": "R2/V18/audit/PR8937_B38_JOBS_OBSERVATION_1232.json",
       "head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
-      "qualification_transfer": false
+      "qualification_transfer": false,
+      "latest_successor_observation": "R2/V18/audit/PR8937_B38_JOBS_OBSERVATION_1303.json"
     },
     "bazel_distdir013": {
       "state": "failed",
@@ -4908,13 +5112,225 @@
       "source": "R2/V18/actual/PR8937_BAZEL_CACHE_SEED017_COMPLETE.json"
     },
     "bazel_lock018": {
-      "state": "RUNNING_AT_AGENT_REPORT",
+      "state": "CANCELLED_OWNED_PROCESS_CLEANUP_COMPLETE",
       "job": "1a2d145da02-5600-9c3",
       "command": "just bazel-lock-update",
       "source_blob": "93fe0b7ffd2c3eabed716f103e577df39182fa87",
       "uses_new_owned_repository_cache": true,
       "local_user_bazelrc_create_only": true,
-      "new_lock_qualified": false
+      "new_lock_qualified": false,
+      "previous_report_state": "RUNNING_AT_AGENT_REPORT",
+      "exit_code": -15,
+      "shutdown_exit": 0,
+      "shutdown_wall_seconds": 80.351,
+      "owned_processes_and_log_holders_absent": true,
+      "local_user_bazelrc_removed_by_exact_identity": true,
+      "frozen_input_count": 10,
+      "all_frozen_inputs_unchanged": true,
+      "complete_blob": "445053ec9f7525617a83fc39839b5eda4f79188b"
+    },
+    "bazel_lock023": {
+      "state": "SUCCEEDED",
+      "job": "1a2d153d0b1-5600-ab0",
+      "command": "just bazel-lock-update",
+      "command_exit": 0,
+      "command_wall_seconds": 720.273445,
+      "completed_utc": "2027-01-01 13:09:44.974 UTC",
+      "shutdown_exit": 0,
+      "cleanup_qualified": true,
+      "interruption_sent": false,
+      "redispatched": false,
+      "non_module_frozen_inputs": 9,
+      "all_cargo_manifests_unchanged": true,
+      "module_lock": {
+        "bytes": 1778500,
+        "sha": "fb7c41e3dcdfe872877c5355b66be4e1f9baee12",
+        "sha256": "1f1ba11b7a55032c91a6ca3426699a98d73ca30f52bfd6a7b88648a69eff8d69",
+        "root_full_readback": true
+      },
+      "json_leaf_changes": 7,
+      "result_blob": "99e8f0505f866f989ea9aae15b6e7a6d503d9d53",
+      "cpu_scope": "waited-child CPU excludes background Bazel server"
+    },
+    "format004": {
+      "state": "FAILED",
+      "command_exit": -9,
+      "outer_exit": 1,
+      "internal_timeout_seconds": 300.01256,
+      "cause": "fixed buildifier acquisition",
+      "owned_children_confirmed_absent": 6,
+      "original_ci20_rust_group_exit": 0,
+      "failure_preserved": true
+    },
+    "format036": {
+      "state": "SUCCEEDED",
+      "job": "1a2d16c7658-5600-c70",
+      "completed_utc": "2027-01-01 13:24:47.352 UTC",
+      "command": "just fmt",
+      "command_exit": 0,
+      "command_wall_seconds": 1.010725,
+      "independent_apfs_cow_worktree": true,
+      "selected_rust_files": 29,
+      "selected_build_files": 1,
+      "complete_format_diff_bytes": 36371,
+      "additional_diff_from_fmt004_afterimage_bytes": 0,
+      "wrapper_or_provider_changed": false,
+      "project_tests_after_format": 0,
+      "result_blob": "840916722d544ea6b7e7d855de7716f7caca28c2"
+    },
+    "final33": {
+      "state": "FROZEN_IDENTITY_VERIFIED",
+      "files": 33,
+      "formatted_source_payload_files": 32,
+      "module_lock_separate": true,
+      "index_blob": "85a829efab1c18f396ac22d79b6fe5d68ae855e9",
+      "payload_blob": "30e3478ecc4b880941c0d84a0afd1e9d74dcc9f1",
+      "original_logs_and_receipts": 83,
+      "original_logs_blob": "bece4e508297948c0ef8cbac384a80c5914ec875",
+      "handoff_blob": "e8f052bf236a7e30cfbf041e4ad2b42c0602049c",
+      "library_id": "libfile_fde3_f-24d2f909c8248191815d0b8f7ccb4258_8da960a3c0b48191a74898256d846263"
+    },
+    "hia_final_refresh001": {
+      "state": "SUCCEEDED_INDEPENDENT_METADATA_REVIEW_ACCEPTED",
+      "job": "1a2d172a9c6-5600-cda",
+      "source_commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "module_count": 189,
+      "input_payload_files": 32,
+      "actual_changed_inputs": 31,
+      "generated_paths": 62,
+      "current_contracts_changed": 54,
+      "projection_files_changed": 8,
+      "changed_current_fields": 321,
+      "metadata_tests_passed": 45,
+      "metadata_tests_skipped": 0,
+      "before_check_exit": 1,
+      "write_exit": 0,
+      "after_check_exit": 0,
+      "git_diff_check_exit": 0,
+      "wall_seconds": 19.398134458,
+      "child_cpu_seconds": 17.709031,
+      "native_project_qualification_executed": false,
+      "historical_qualification_transferred": false,
+      "actual_index_blob": "a77e985bb2a74686e420827e9ae510799c699f90",
+      "root_remote_trees_verified": 11,
+      "root_before_after_paths_verified": 62,
+      "independent_review_blob": "21aad1ec05b5dd934a3803d22d7b7eee809028b5"
+    },
+    "current_final_gate": {
+      "state": "SOURCE_PUBLISHED_LOCAL_GATES_COMPLETE_NEW_PLATFORM_CI_PENDING",
+      "observed_utc": "2027-01-01 13:46:09 UTC",
+      "bound_afterimages": 104,
+      "changed_afterimages": 103,
+      "lossless_stderr_replacement_deletions": 3,
+      "final33": "engineering.final33",
+      "hia": "engineering.hia_final_refresh001",
+      "formal_platform_qualification": "SIX_RUNS_TEN_VISIBLE_JOBS_QUEUED_CLA_STARTUP_FAILURE",
+      "historical_b38_failures_retained": true,
+      "all_required_ci_passed": false,
+      "code_head": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795",
+      "code_tree": "92d833a6829845ba36829cb331993303a077052c",
+      "published_utc": "2027-01-01 13:56:24 UTC",
+      "ordinary_cas_readback": true,
+      "all_changed_paths_and_payloads_verified": true,
+      "latest_ci_observation_utc": "2027-01-01 14:02:11 UTC"
+    },
+    "pr8937_final_publication": {
+      "schema": "hepta.pr8937.final-repair-normal-cas-publication.v1",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "branch": "audit/pr8935-c35-candidate002-ed6d",
+      "commit": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795",
+      "parent": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "tree": "92d833a6829845ba36829cb331993303a077052c",
+      "force": false,
+      "expected_sha": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+      "update_result": {
+        "success": true
+      },
+      "ref_readback": {
+        "ref": "refs/heads/audit/pr8935-c35-candidate002-ed6d",
+        "node_id": "REF_kwDOTrgxoNoALXJlZnMvaGVhZHMvYXVkaXQvcHI4OTM1LWMzNS1jYW5kaWRhdGUwMDItZWQ2ZA",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/audit/pr8935-c35-candidate002-ed6d",
+        "object": {
+          "sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795",
+          "type": "commit",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        }
+      },
+      "published_utc": "2027-01-01 13:56:24 UTC",
+      "bound_afterimages": 104,
+      "changed_afterimages": 103,
+      "lossless_stderr_replacement_deletions": 3,
+      "hia_peer": "21aad1ec05b5dd934a3803d22d7b7eee809028b5",
+      "new_commit_ci": "NORMAL_EVENT_TRIGGERED_6_QUEUED_CLA_STARTUP_FAILURE_AT_135930",
+      "full_changed_path_and_payload_readback": {
+        "all_106_paths_match": true,
+        "all_103_changed_afterimages_full_bytes_verified": true,
+        "source": "R2/V18/custody/PR8937_FINAL_PAYLOAD_FULL_READBACK.json"
+      }
+    },
+    "pr8937_final_ci": {
+      "observed_utc": "2027-01-01 14:02:11 UTC",
+      "head": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795",
+      "runs": [
+        {
+          "id": 53148203745,
+          "name": "Hepta architecture convergence",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        },
+        {
+          "id": 53148203688,
+          "name": "Hepta typed YAML lockfile reconciliation (research only)",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        },
+        {
+          "id": 53148203739,
+          "name": "HIA native NDU bridge",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        },
+        {
+          "id": 53148203705,
+          "name": "HIA native owners",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        },
+        {
+          "id": 53148203714,
+          "name": "v8-canary",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        },
+        {
+          "id": 53148203747,
+          "name": "blocking-ci",
+          "status": "queued",
+          "conclusion": null,
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        },
+        {
+          "id": 53148199079,
+          "name": "CLA Assistant",
+          "status": "completed",
+          "conclusion": "startup_failure",
+          "head_sha": "3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795"
+        }
+      ],
+      "visible_jobs": 10,
+      "all_visible_jobs_queued": true,
+      "all_runner_ids_zero": true,
+      "started_at_alone_is_not_execution": true,
+      "cla_jobs": 0,
+      "cla_workflow_active": true,
+      "cla_annotation_root_cause": "UNKNOWN; two check-suite/check-run endpoints rejected by connector allowlist",
+      "complete_api_blob": "a0a1d4d74cdae484ead7f73ef4cbca02d7f04852",
+      "readout_blob": "a105f167d232411c8ad17fbe9a1a0641b4e257fb"
     }
   },
   "general_bp_replacement_proved": false,
@@ -4922,11 +5338,11 @@
   "teacher_disabled_natural_task_qualification": false,
   "publication": {
     "branch": "feature/hepta-decentral-learning-20261231-ed6d",
-    "prior_head": "8c05df1736423d7e52765c4e13d1daae37eee80d",
+    "prior_head": "7d3bc363579a88061ee2c862d21ab458853101d5",
     "force": false,
     "main_or_hia_branches_modified": false,
-    "stage": "V18_PROGRESS_SUMMARY_CONDITIONS_AND_ORIGINAL_CACHE_RECOVERY",
-    "previous_progress_head": "8c05df1736423d7e52765c4e13d1daae37eee80d"
+    "stage": "SEALED_FINAL_PAYLOAD; actual research commit is bound by external publication receipt",
+    "previous_progress_head": "7d3bc363579a88061ee2c862d21ab458853101d5"
   },
   "new_theory": {
     "cell_budget": {
@@ -5073,5 +5489,12 @@
     "no_new_experiments": true,
     "prefinal_corrections_accepted_blob": "c895333043e3d8253d8bf59fdc29edd36a52f951"
   },
-  "elapsed_wall_seconds": 83481
+  "elapsed_wall_seconds": 88403,
+  "goal_classification": {
+    "decentralized_visible_trajectory_learning": "CONDITIONALLY_FEASIBLE; implemented components and finite qualifications, end-to-end multi-operator loop remains open",
+    "unconditional_user_or_cell_count_monotonic_improvement": "REFUTED_WITHIN_EXPLICIT_FIXED_BUDGET_CONTROLS; benefits require signal, coverage, stability, and cost conditions",
+    "universal_bp_replacement": "NOT_ESTABLISHED; no claim of impossibility of all future methods",
+    "new_foundation_model": "NOT_DEMONSTRATED; teacher-disabled natural tasks and consolidation required",
+    "hia_numeric_and_lifecycle_role": "IMPLEMENTED_LOCAL_KERNELS_AND_RUNTIME_BOUNDARIES; not universal full framework rewrite qualification"
+  }
 }

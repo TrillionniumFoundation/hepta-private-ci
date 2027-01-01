@@ -1,6 +1,6 @@
 # Hepta 去中心化轨迹学习、Neural Circuit 与 PoUW：双仓审计和实际推进
 
-R2 / V18。最新完整清单固定到 Hepta main b522bef4f0ada9ef69d2dd1d93fc8b44388cc7fc（2027-01-01 11:32:55 UTC观察）；当前集成候选的固定基线仍为 c35d156a427628d229815809c625285c86841741。Trillionnium-Chain main 为 660e56ddb933c9a30740599d86ea932d07dc6f5e。精确截点、审读范围和运行状态以 R2/CURRENT_STATUS.json 为准。
+R2 / V18。交付前最后固定观察并完成增量审计的 Hepta main 为 8849d1af11a157f8d8a7fb8965f1df3048d6e9c7（2027-01-01 13:49:22 UTC直接读取主干ref，提交时间为13:47:56Z）；没有把之后未读取的main纳入已审范围。最终集成修复已正常推送为3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795，固定基线仍为c35d156a427628d229815809c625285c86841741。Trillionnium-Chain main为660e56ddb933c9a30740599d86ea932d07dc6f5e。精确截点、审读范围和运行状态以R2/CURRENT_STATUS.json为准。
 
 ## 1. 结论
 
@@ -16,14 +16,14 @@ R2 / V18。最新完整清单固定到 Hepta main b522bef4f0ada9ef69d2dd1d93fc8b
 
 本轮依次闭合c35、7026，并继续重建2027-01-01 09:50:26 UTC固定观察到的main650全部路径与对象身份，未把GitHub compare的截断文件表当全仓。
 
-| 对象 | 固定 c35 | 完整 7026 | main650 | 最新固定 b522 |
-| --- | ---: | ---: | ---: | ---: |
-| 非根条目 | 60,945 | 62,436 | 62,640 | 63,106 |
-| blob 路径 | 52,348 | 53,538 | 53,707 | 54,112 |
-| tree 路径含根 | 8,598 | 8,899 | 8,934 | 8,995 |
-| 唯一 tree 对象 | 7,124 | 7,200 | 7,234 | 7,295 |
-| 逻辑 blob 总字节 | 1,250,580,076 | 1,292,231,137 | 1,294,571,039 | 1,309,235,730 |
-| 完整 tree 身份不匹配 | 0 | 0 | 0 | 0 |
+| 对象 | 固定 c35 | 完整 7026 | main650 | b522 | 完整 71deb |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 非根条目 | 60,945 | 62,436 | 62,640 | 63,106 | 63,612 |
+| blob 路径 | 52,348 | 53,538 | 53,707 | 54,112 | 54,546 |
+| tree 路径含根 | 8,598 | 8,899 | 8,934 | 8,995 | 9,067 |
+| 唯一 tree 对象 | 7,124 | 7,200 | 7,234 | 7,295 | 7,365 |
+| 逻辑 blob 总字节 | 1,250,580,076 | 1,292,231,137 | 1,294,571,039 | 1,309,235,730 | 1,326,521,209 |
+| 完整 tree 身份不匹配 | 0 | 0 | 0 | 0 | 0 |
 
 c35 相对 1510 的 blob 变化为 7,384（新增5,609、修改814、删除961）。7026 相对 c35 的完整变化为1,531条路径，其中blob变化1,208（新增1,190、修改18、删除0）；变更分布为codex-rs 14、docs 1、research 1,015、tools 178。99个新tree对象和8,598条既有tree路径重新计算身份；无truncation或未展开tree。
 
@@ -113,6 +113,44 @@ R19新修复保留精确物理时长，在每层先算E−n·h−z再转换一�
 已知模型下的计数势、配分函数与Doob控制有完整条件推导；一般部分观测问题仍受可见信息与可实施控制约束。隐藏环境参数的全混合Gibbs倾斜可能改变参数先验或依赖不可见模式；该反例针对不合法的策略捷径，不是“所有直接权重编辑不可能”的证明。
 
 新HIA renderer只完成context worker后即因客户端读取null结构结果失败，新增candidate/VM/native/adopt均0；thin caller完成四次材料加载，在首个adapter forward前被未声明模块变化拒绝，owner transaction0。失败费用和未知任务都保留。b522 Codespell ledger又引用旧12620B输入身份；实际旧scan用的是多一个末尾LF的12621B副本，原addendum保留，不能写成逐字同源；该LF未改变第147行或该URL诊断。
+
+### 2.2.4 71deb：五内核进入主干与最终固定增量
+
+这次直接读取主干ref固定到71deb，准确提交关系是相对b522 ahead61、behind0。完整差异为540条路径、446个blob（434新增、12修改、0删除）；旧8995条tree路径和93个新tree对象全部重新计算一致。8个codex变化均为Rust，其中3个新增；HIA两份，其余为proposals、qualification、research和tools。MODULE、两份依赖锁、workspace清单、CI和scripts均未在这段变化。原compare只返回300文件，未当成完整枚举。见[完整目录回执](R2/V18/audit/MAIN71DEB_COMPLETE_METADATA_RECEIPT.json)。
+
+446份后像及12份前像已完整取得；488成员原包14,278,276B保存Library。根逐项核验487个载荷成员的长度和SHA256，以及458份源码图像的Git身份，无缺失或额外成员。完整清单、字节保管和语义审阅仍分别记账，见[原包回读](R2/V18/custody/MAIN71DEB_COMPLETE_DELTA_ROOT_CUSTODY.json)。
+
+根全文审读10131B的cell_mixed.rs及相对b522的完整差分：主干现在实际加入Program和PhaseBelief，形成Sparse、Temporal、TemporalV2、Program、PhaseBelief五种类型化kernel。into_mixed保留原cell/bundle/state-schema、runtime、候选、输入上限、队列时限与resident预算；不同checkpoint变体立即拒绝，仍由原绑定分区表恢复内存分派类型。digest、sequence与wire字节计数继续委托实际状态，分区内不能随意切换kernel。这是异构Cell的实际代码接入，未由这一源码阅读推出新的训练、动态拓扑优化或端到端结算资格；该增量中的真实原门另按其源码身份审读。
+
+期间曾把PR8911显示的base SHA dbe48误当新的main；独立compare明确它是b522之前3039个提交的祖先。已经纠正，没有据此修改主干或借用其旧锁。实际主干由直接ref读取确认，Chain仍660e56d。相关原API和纠正均保留于[旧PR基线纠正](R2/V18/audit/PR_BASE_ANCESTOR_OBSERVATION_CORRECTION.json)及[真实主干ref](R2/V18/audit/DIRECT_MAIN_REFS_1305.json)。
+
+### 2.2.5 71deb：实际资格、研究边界与原件恢复
+
+这段增量已另行完成独立语义审阅，根取得完整审阅及25份嵌入原件，逐份核验2,130,636B载荷，并全文读审阅与关键生产差分。Mixed R6的原门为516 passed、0 failed、另1 ignored；其中六项是新增方法，原测试墙时50.981852708秒、外层53.997293583秒，scoped Clippy与fmt成功。八份后像与实际资格源码相同；27份外部fixture及八项依赖/配置身份亦核齐。原R3编译失败、R4的509 passed/1 failed/1 ignored及R5的510 passed/1 ignored均保留。这支持五类kernel的类型化混合和指定恢复路径，不能推成学习效果、跨平台全部通过或动态组织已经实现。新Phase混合恢复测试仍有第二句柄读取live owner文件的静态平台风险，当前没有据此声称新Windows失败。见[71deb独立审阅](R2/V18/audit/MAIN71DEB_INDEPENDENT_REVIEW_ZH.md)。
+
+主干Phase HIA实际完整构建新增到190模块、两个平台；V2将五个四返回值helper降低为17个至多单返回函数，算术保持。完整attempt01失败、独立B3成功和完整attempt02成功分别保留；后者builder墙时24.098386701秒、gate墙时26.545862683秒。此构建中的Phase数值入口、Rust安全桥和owner调用计数均为0，不能把编译成功记成这些运行成功。PR8937固定b38仍是189模块，两套身份及资格严格分开。
+
+Gaussian binary R2的实际设计为12条长度64的结构化轨迹：三个先验、常量/交替观测及两种极性。两算法各768步，共1536次forward、12次next-predict、1524次数值参考比较、48项拒绝和1560个状态帧；不是1536个独立自然任务。科学程序墙时8.244833270秒、CPU6.449431453秒，外层墙时8.691080秒另列。它没有新增随机任务、参数训练、native或owner调用，亦不能与旧450项codec检查或793 native/23 VM的旧包混为一组新资格。
+
+Gamma history95仍是源码候选；Active455普通门实际六项全部通过，三个测试SQLite不等于生产owner/model。另一个bank连续性诊断实际5/6失败，原因是JSON往返后的tuple/list身份差异，尚无修复验证。Serial2实际终态timeout124、stdout/stderr为空；没有证据确定VM/native调用次数，不能将计划中的24+24写成实际，也不能写成0。旧compose Work=20,470,936和四次model load/edit preparation继续计成本；forward=0不代表零开销。
+
+新理论的有效边界同样已逐项审阅：C4快速极限是快坐标均匀分布与传播后的慢边缘的乘积；连续Gaussian参数先验与离散求积在参数空间的总变差距离仍为1，有限未来可观测律的逼近不能换成无限历史或参数全分布收敛；proper-score改善可以伴随阈值决策效用下降；递归收益需要新鲜独立评价块、所有候选预算及实际成本。残差Itô比较需覆盖全部可达域、可积性和事件顺序；共享KL预算不得每步重置。负效用等待在折现下可能数值提高NDU而没有新增信息，最优值还可能只是未取得的上确界。
+
+原审阅中三份缺失归档随后全部从既有Library原版本恢复：Mixed R6原包1,964,710B、Gaussian CLOSED_RAW原包24,692,655B、固定c34 Full82原科学包2,222,340B。根已对三个选中原包及恢复附录完整读取成员，核对SHA和ZIP CRC/归档内容长度；科学字节未改，也没有重跑实验。Mixed原JUnit的516行无failure/error/skipped，另1 ignored仍保留在原命令摘要；原before/after的11,879来源路径逐字相同。Gaussian内层23,692,889B的STATES.f64b完整取得。c34的99份candidate inputs、四份外层合同及82方法恢复为原执行身份，不能转为当前71deb全仓复现。见[恢复附录](R2/V18/audit/MAIN71DEB_MISSING_ORIGINALS_ADDENDUM_ZH.md)、[九份完整保管原件](R2/V18/actual/MAIN71DEB_MISSING_ORIGINALS_COMPLETE.json)及[根逐件回读](R2/V18/custody/MAIN71DEB_MISSING_ORIGINALS_ROOT_READBACK.json)。
+
+### 2.2.6 最终8849：显式HIA后端、联合状态与控制参考
+
+交付前再固定的8849相对71deb为ahead15、behind0。完整树重建得到54,637个blob路径、9,087个含根tree路径、7,384个唯一tree、1,328,500,435B逻辑blob大小。旧9,067条tree路径与34个新tree对象均重算一致；最终138个全部路径变动，其中104个blob为91新增、13修改、0删除。18个codex-rs生产/配置路径含13个Rust文件，另有86个research路径。compare的104条只作事后交叉核对，未作为枚举来源。全部104后像及13前像2,624,888B已完整取得；根对157成员原包、156个manifest载荷和117份源图像全部核对身份。阅读范围按全文、hunk、结果结构、fixture头部和仅字节保全明确列出。见[完整增量审阅](R2/V18/audit/MAIN8849_FIXED_INCREMENT_REPORT_ZH.md)、[清单结果](R2/V18/audit/MAIN8849_COMPLETE_METADATA_RECEIPT.json)、[语义readset](R2/V18/audit/MAIN8849_SEMANTIC_READSET.json)及[根原包核对](R2/V18/custody/MAIN8849_ROOT_ARCHIVE_READBACK.json)。
+
+PhaseBelief新增显式HIA数值后端，默认parse_numeric仍为Rust，parse_numeric_hia才选择HIA。后端及实际验收的静态归档进入配置、clone和forecast身份，旧Rust checkpoint不能改名后复用。owner继续保存u64绝对时钟；新增ABI为200B输入、72B输出、空workspace，只传经界检查的elapsed/horizon，不把大于2^53的绝对时间转换为浮点。非法数值拒绝，没有静默Rust fallback。原链接准入仍限定Linux x86_64 GNU、64位、小端，不能推广到Darwin/Windows。
+
+数值、journal、dedup、clone及forecast测试源码已经接入；所读增量没有这些新后像自身的实际原生结果。旧Mixed 516方法、179行fixture数据、PR8937 final33及45项HIA元数据均不能借用。一个kernel step的一次调用也不等于完整owner commit只调用一次；新测试区分dispatch和验证调用，成本须按实际层级记录。主干这一步使HIA连接更具体，尚未闭合MCP轨迹到参数采用和真实收益的完整路径。
+
+PRED联合状态研究用两种合法八原子belief给出具体反例：全部二元边缘相同，下一观察概率仍分别为31/64和33/64，并导致相反最优动作；原件记录21项Fraction检查。固定八原子支持加入三阶矩可恢复完整质量，但未证明这两个belief均从当前固定连续先验可达，也没有证明现存完整joint-state实现错误。对Circuit接口的含义是必须保留任务所需的联合状态，不能把任意未来查询压成少量边缘摘要。
+
+同一固定终点、带观察成本的PRED→CTRL参考记录最终15项有理检查，并保存243个两步策略的完整比较：wait→observe值139/200；自适应三步净值637/800，高于始终取三次的627/800。这是明确有限任务与声明取样费用下的结果，尚未扣真实搜索、CPU和owner执行成本。此前14检查版仍保留，不能写成只运行过一次。新seed面板只冻结两个已知失败家族、每族16个seed及镜像；8,320帧和20,775,168个F64槽是计划数，实际科学执行仍为0。
+
+CFD/QPR的新复核确认保存的82方法中包含两次Adam/BP更新，formal_fits_started=0不能写成零优化；缺原回执的18次正式训练仍HOLD。NDU Bank cohort2的普通诊断已实际6/6、exit0，修复了tuple/list的JSON往返表达；原生产compose的module-name失败仍在，不是新学习收益通过。共享预算反馈文稿仍依赖完整观察、匹配成本、固定有限时域等假设。以上均按并发主干原件审读，未计作本轮重新执行，也不互借PR8937资格。
 
 ### 2.3 Trillionnium-Chain
 
@@ -459,7 +497,7 @@ model.py hash 改变 runtime ID，旧状态按原门拒绝。该功能通过不�
 
 ### 10.2 PR 8935 与 c35 的集成
 
-旧 48 源 566 passed、57 源失败、59 源修复分别有固定身份。Mac 59 源唯一原 job 现已取回权威终态：08:33:35.141 UTC failed/exit1，非 timeout。CLI、worker build 实际 exit0；五库执行 798 项，795 passed、3 failed，另 2 项跳过。三个失败均是普通CLI的readiness cancellation：authored、lattice、stopping。后续 capture/fix/fmt 未启动。原59源码测试前后逐字相同，17阶段均回收；完整外层耗时1846.2544秒。正在定位修复，不重派旧请求。见[完整终态与日志](R2/V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json)。完整原始归档随后由原custody job成功生成并取回：98份payload加manifest共99个ZIP成员，2833464B，44段固定version/SHA和全部成员CRC、原件长度/SHA核对通过，已保存Library。一次把payload数误当ZIP成员数的验收失败保留；没有修改原ZIP或重跑测试。见[归档与最终诊断状态](R2/V18/custody/N2B59_COMPLETE_ARCHIVE_LIBRARY_AND_FINAL_UNKNOWN.json)。
+旧 48 源 566 passed、57 源失败、59 源修复分别有固定身份。Mac 59 源唯一原 job 现已取回权威终态：08:33:35.141 UTC failed/exit1，非 timeout。CLI、worker build 实际 exit0；五库执行 798 项，795 passed、3 failed，另 2 项跳过。三个失败均是普通CLI的readiness cancellation：authored、lattice、stopping。后续 capture/fix/fmt 未启动。原59源码测试前后逐字相同，17阶段均回收；完整外层耗时1846.2544秒。已保全错误传播修复候选；原三方法诊断状态仍为UNKNOWN，不重派旧请求。见[完整终态与日志](R2/V17/actual/N2B59_GATE001_TERMINAL_COMPLETE.json)。完整原始归档随后由原custody job成功生成并取回：98份payload加manifest共99个ZIP成员，2833464B，44段固定version/SHA和全部成员CRC、原件长度/SHA核对通过，已保存Library。一次把payload数误当ZIP成员数的验收失败保留；没有修改原ZIP或重跑测试。见[归档与最终诊断状态](R2/V18/custody/N2B59_COMPLETE_ARCHIVE_LIBRARY_AND_FINAL_UNKNOWN.json)。
 
 c35 完整集成候选有 64 份源，保留 current Memory/Context/NDU、同一预算 permit 与原 deadline；selected Cells 不覆盖 current owner；真实 intuition request 在评分成功后才传给 State。native 侧补齐 source/objective/handoff 保留字节费用与 replay 比较，沿用真实 durable settle。
 
@@ -478,14 +516,14 @@ ROG、pocket4 的轻量只读 provider 探测超时且无 job ID；原 key 与�
 | d87eaa1322cce022c5a15dcdfe265c1d236f4b92 | 681997B完整源容器无损压缩至134918B；修正现有Codespell精确来源清单 | 7个树路径，64个Rust源不变；29项原测试通过；后续实际Blob size门成功 |
 | b38ef5db4647304d0163ad4d409d0e9b76a8cbdf | 修正Objective三个实际E0425表达式；按原生成器更新两份当前HIA绑定 | 3个树路径全文回读；原绑定刷新先失败、写入后通过，9项原测试通过 |
 
-当前b38正常事件包含HIA owners、blocking-ci、architecture、NDU bridge、typed YAML和v8-canary六个工作流，另有CLA启动失败。typed YAML、v8元数据、architecture base、canonical contract和三个原生分片已实际成功；两个v8 build跳过。source-head job164500088402已于10:40:43 UTC完成success，涵盖inference owner、持久操作恢复、模块生命周期、Objective/Prompt策略、权限语义、采用与显式回滚、compiled service lifecycle及真实进程重启。完整1413690B原日志与164674B、68成员原artifact均已取回，32份命令回执的日志长度/摘要及前后clean源码身份逐一核对；通过测试调用数合计1103、失败0，这不是去重后的测试名数量。该资格仅属于b38，不转记给下一次锁/格式/绑定修复。见[原始日志](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_LOG.json.gz)、[完整artifact](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_ARTIFACT.json)和[回读](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_READBACK.json)。其他构建在该回读截点仍有运行项。Codespell、cargo-deny、Rustfmt、NDU特征闭包和Objective时间戳当前绑定仍有真实失败；这些状态不被已通过的局部门覆盖。前一head的工作流由新PR事件自动取消，未手工重跑旧事件。最终job级截点以CURRENT_STATUS为准。
+此前b38正常事件包含HIA owners、blocking-ci、architecture、NDU bridge、typed YAML和v8-canary六个工作流，另有CLA启动失败。typed YAML、v8元数据、architecture base、canonical contract和三个原生分片已实际成功；两个v8 build跳过。source-head job164500088402已于10:40:43 UTC完成success，涵盖inference owner、持久操作恢复、模块生命周期、Objective/Prompt策略、权限语义、采用与显式回滚、compiled service lifecycle及真实进程重启。完整1413690B原日志与164674B、68成员原artifact均已取回，32份命令回执的日志长度/摘要及前后clean源码身份逐一核对；通过测试调用数合计1103、失败0，这不是去重后的测试名数量。该资格仅属于b38，不转记给下一次锁/格式/绑定修复。见[原始日志](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_LOG.json.gz)、[完整artifact](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_ORIGINAL_ARTIFACT.json)和[回读](R2/V18/PR8937_B38_ARCHITECTURE_SOURCE_READBACK.json)。其他构建在该回读截点仍有运行项。Codespell、cargo-deny、Rustfmt、NDU特征闭包和Objective时间戳当前绑定仍有真实失败；这些状态不被已通过的局部门覆盖。前一head的工作流由新PR事件自动取消，未手工重跑旧事件。最终job级截点以CURRENT_STATUS为准。
 
 Codespell剩余440条诊断和13对新增编码警告已经逐项审阅：426条UTF-8上下文与真实行匹配，另两条属于PDF压缩流；12条新日志诊断以三份原stderr无损压缩保存。现有29文件/130条/3对台账及11个旧校验函数不变，新115路径/428条/13对通过单独精确表绑定，不扩大词表或skip。实际35/35方法通过，135路径限定扫描原exit65并被严格核验为恰好428条/13对；缺失或注入诊断均拒绝。原just fmt exit0、两份Python后像AST相同，格式化后未补测。下次全仓严格期望558条/16对，仍须由真实CI观测，不能把限定扫描写成全仓通过。根已全文复核checker、新六方法、b38六份前像及三份日志解压等于原字节。见[完整审阅](R2/V18/audit/PR8937_CODESPELL_REMAINING001_REVIEW_ZH.md)、[候选后像](R2/V18/source/PR8937_CODESPELL_REMAINING001_CANDIDATE.json)和[实际验证原件](R2/V18/actual/PR8937_CODESPELL_REMAINING001_VALIDATION.json.gz)。
 
-cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，修复版本为^5.19.3或>=6.12.0；其他bans/licenses/sources部分通过。已在固定d87完整12715文件工作区执行原cargo update -p zbus --precise 6.12.0，实际exit0、520.470906秒，新Cargo.lock为1212ac72a4f6da511014c7b2ff6e643c6f2aa2c5、426623B，全部Cargo.toml不变。原生成同时升级zbus_macros/zbus_utils、去除旧zocket，并改变13个同版本包的依赖引用；Windows及tempfile的变化完整保留，未称只有单一版本号变化。原just bazel-lock-update在Bazel 9.2.0官方二进制下载阶段达到1800秒命令限时，returncode−9、timed_out=true，尚未得到mod deps或新Bazel锁。原finally中的bazel shutdown也在下载包装器中超时120秒，returncode−9；外层权威终态failed/exit1、output_complete=true，cleanup_qualified=false；新Windows测试依赖改变后，后继使用明确的新输入集合正常同步锁。随后独立取得同版本官方Bazel：原单次Range响应206、补8889312B，完整60465184B的SHA256与官方release一致，实际--version为bazel 9.2.0、exit0、外层succeeded/0。传输601.152秒，原600秒守卫在阻塞read前检查而非硬外墙上限；原720秒外门未超，实际费用保留。这只是工具取得，尚不是Bazel锁生成通过。见[完整工具原件](R2/V18/actual/PR8937_OFFICIAL_BAZEL003_TOOL_ACQUISITION.json)。无手写锁或忽略规则。见[原Cargo终态](R2/V18/actual/PR8937_CARGO_UPDATE002_CHECKPOINT.json)。
+cargo-deny完整原日志确认RUSTSEC-2026-0752：zbus 6.10.0的D-Bus死锁，修复版本为^5.19.3或>=6.12.0；其他bans/licenses/sources部分通过。已在固定d87完整12715文件工作区执行原cargo update -p zbus --precise 6.12.0，实际exit0、520.470906秒，新Cargo.lock为1212ac72a4f6da511014c7b2ff6e643c6f2aa2c5、426623B，全部Cargo.toml不变。原生成同时升级zbus_macros/zbus_utils、去除旧zocket，并改变13个同版本包的依赖引用；Windows及tempfile的变化完整保留，未称只有单一版本号变化。原just bazel-lock-update在Bazel 9.2.0官方二进制下载阶段达到1800秒命令限时，returncode−9、timed_out=true，尚未得到mod deps或新Bazel锁。原finally中的bazel shutdown也在下载包装器中超时120秒，returncode−9；外层权威终态failed/exit1、output_complete=true，cleanup_qualified=false；新Windows测试依赖改变后，后继使用明确的新输入集合正常同步锁。随后独立取得同版本官方Bazel：原单次Range响应206、补8889312B，完整60465184B的SHA256与官方release一致，实际--version为bazel 9.2.0、exit0、外层succeeded/0。传输601.152秒，原600秒守卫在阻塞read前检查而非硬外墙上限；原720秒外门未超，实际费用保留。这只是工具取得，截至该阶段尚不是Bazel锁生成通过。见[完整工具原件](R2/V18/actual/PR8937_OFFICIAL_BAZEL003_TOOL_ACQUISITION.json)。无手写锁或忽略规则。见[原Cargo终态](R2/V18/actual/PR8937_CARGO_UPDATE002_CHECKPOINT.json)。
 
 
-官方Bazel 9.2.0工具恢复后，原just bazel-lock-update的004运行实际于973.071秒后exit37，外层failed/1，原因是固定V8 15.0.245.2官方源码归档Premature EOF；并未触及1800秒上限。所属workspace的bazel shutdown实际exit0，cleanup_qualified=true。没有可接受的新MODULE.bazel.lock。原日志、完整终态与原输入身份保存在[004失败原件](R2/V18/actual/PR8937_BAZEL_LOCK004_FAILED_COMPLETE.json)。针对已定位的传输问题，后继005仅恢复同一官方URL和MODULE固定SHA256的完整归档；先核两个已知精确缓存，再限定一次600秒/128MiB传输，完整摘要相同才接受。原HEAD最终200没有Content-Length，未编造归档长度；新锁仍须由原Bazel流程生成。见[冻结恢复源码](R2/V18/source/PR8937_V8_OFFICIAL_RECOVERY005_SOURCE.json)及[原HEAD与缓存观测](R2/V18/actual/PR8937_V8_OFFICIAL_PREFLIGHT005.json)。恢复是否成功由后继真实终态记录，不能从下载计划推断依赖门通过。
+官方Bazel 9.2.0工具恢复后，原just bazel-lock-update的004运行实际于973.071秒后exit37，外层failed/1，原因是固定V8 15.0.245.2官方源码归档Premature EOF；并未触及1800秒上限。所属workspace的bazel shutdown实际exit0，cleanup_qualified=true。截至该阶段没有可接受的新MODULE.bazel.lock。原日志、完整终态与原输入身份保存在[004失败原件](R2/V18/actual/PR8937_BAZEL_LOCK004_FAILED_COMPLETE.json)。针对已定位的传输问题，后继005仅恢复同一官方URL和MODULE固定SHA256的完整归档；先核两个已知精确缓存，再限定一次600秒/128MiB传输，完整摘要相同才接受。原HEAD最终200没有Content-Length，未编造归档长度；新锁仍须由原Bazel流程生成。见[冻结恢复源码](R2/V18/source/PR8937_V8_OFFICIAL_RECOVERY005_SOURCE.json)及[原HEAD与缓存观测](R2/V18/actual/PR8937_V8_OFFICIAL_PREFLIGHT005.json)。恢复是否成功由后继真实终态记录，不能从下载计划推断依赖门通过。
 
 
 005完整传输随后真实失败：curl在600.059651秒返回28，外层exit1；wrapper未超时，子进程已回收。实际收到8,497,205B，原GET响应这次给出总长32,838,188B，均速约14,161B/s，部分文件SHA保存但不具备依赖资格，repo/cache写入均0。原005身份未重派；后继先核官方Range语义，支持则从已保留前缀续取，不支持则由其他已授权host取得同一固定摘要文件。见[005完整失败原件](R2/V18/actual/PR8937_V8_ARCHIVE_RECOVERY005_FAILED_COMPLETE.json)。
@@ -499,9 +537,9 @@ V8单distdir预取011随后达到原预算：fetch返回−9、timed_out=true、
 
 双distdir预取013随后实际exit2、58.734581秒、未超时；所属Bazel shutdown0，cleanup_qualified=true。阻断是固定BCR Protobuf的load.patch连接超时，完整13原件保留。按原MODULE锁盘点44份source.json全部身份匹配；32份归档94,198,730B已核，11缺失、1超原单件核验预算；53份patch/overlay已核、29缺失。实际失败的load.patch已在ROG找到463B同摘要原件。随后017将346个固定摘要对象与33个原canonical标记复制到Mac独立cache，379文件/128,199,007B逐件通过，0原cache写、0仓库写、0外网GET，实际新cache写为379件。新018通过原.bazelrc已有try-import挂载create-only局部配置，运行原just recipe；局部配置须在终态按摘要移除，锁和最终format结果另记。见[013失败](R2/V18/actual/PR8937_BAZEL_DISTDIR013_FAILED_COMPLETE.json)、[归档盘点](R2/V18/audit/PR8937_BAZEL_CACHE_INVENTORY014.json)、[补丁盘点](R2/V18/audit/PR8937_BAZEL_PATCH_INVENTORY015.json)、[缓存实际转运](R2/V18/actual/PR8937_BAZEL_CACHE_SEED017_COMPLETE.json)。
 
-HIA刷新工作树已按固定b38恢复4661路径、117639658B，含完整3883个HIA路径，源码身份错配0、tracked/untracked均clean、named refs不变。恢复过程完整346原件（原字节34812452B）已经固定version文件通道取回、逐件length/SHA/Git核对并存Library；一次缺块读取失败及此前网络失败均保留。该状态只表示最终输入准备完成，生成器与新native资格仍须等待最终33后像。见[完整源码交接](R2/V18/actual/PR8937_HIA_FIXED_SOURCE008_HANDOFF.json)及[346原件最终归档回执](R2/V18/custody/PR8937_HIA_FIXED_SOURCE346_COMPLETE_HANDOFF.json)。
+HIA刷新工作树已按固定b38恢复4661路径、117639658B，含完整3883个HIA路径，源码身份错配0、tracked/untracked均clean、named refs不变。恢复过程完整346原件（原字节34812452B）已经固定version文件通道取回、逐件length/SHA/Git核对并存Library；一次缺块读取失败及此前网络失败均保留。该阶段只表示最终输入准备完成；后继最终32后像及原生成器结果见10.3.1，新native资格仍单列。见[完整源码交接](R2/V18/actual/PR8937_HIA_FIXED_SOURCE008_HANDOFF.json)及[346原件最终归档回执](R2/V18/custody/PR8937_HIA_FIXED_SOURCE346_COMPLETE_HANDOFF.json)。
 
-Rustfmt完整日志明确列出20个文件；最终原格式过程将覆盖这些文件、Objective后像以及新增Memory源和Worker BUILD，目前该最终过程尚未执行。锁和原20源变化直接触及47份当前HIA合同，加入新Memory输入后直接影响估计为49份，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；实际changed数待生成。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](R2/V18/PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
+Rustfmt完整日志明确列出20个文件；最终原格式过程将覆盖这些文件、Objective后像以及新增Memory源和Worker BUILD，此前该最终过程尚未执行；后继实际fmt036结果见10.3.1。锁和原20源变化直接触及47份当前HIA合同，加入新Memory输入后直接影响估计为49份，依赖DAG涉及74份inventories及8份历史逆补丁，使用原生成器按最终源刷新；保持frozen/noncurrent和旧资格隔离。该步骤完成情况由最终交接及CURRENT_STATUS记录，不把更新源码摘要称作native资格。 独立只读审阅确认82派生节点无环，23拟输入的直接影响47、传递估计55；当时actual changed数待生成；最终原运行得到62个生成文件，见10.3.1。模块计数参数是189，不是74。原生成器逐文件原子替换但没有整组事务，故仅在独立静止候选树运行，失败状态保留，后验完成前不发布部分树。八份历史逆补丁只证明原字节可恢复，不证明新依赖图语义等价。见[完整独立审阅](R2/V18/PR8937_HIA_BINDING_DAG_PEER001_COMPLETE.json)。
 
 根代理另已完成两项有完整前后原件的候选修复。Objective时间戳仅将qualification_sources中objective_runtime.rs一行绑定到已发布b38的20472B后像；11个路径中的其他10行、原算法source_authority、历史资格隔离和校验器均不变。原24测试先复现3个错误，更新后24/24通过、exit0、wall1.677873268秒。NDU bridge仅在精确集合中加入已由现有依赖启用的四个模块：joint-action-table-owner、world-model-probabilities、neuron-multimodal-affine和ndu-coefficient-profile。来自实际失败job的460308B Cargo metadata保持原样；原检查失败、新检查通过、缺模块/额外模块/缺owner原生特性三项负控制均仍拒绝，五项结果符合预期。没有重算Cargo图，也没有把这些元数据控制写成Rust编译或HIA执行通过。见[时间戳完整原件](R2/V18/source/PR8937_TIMESTAMP_BINDING001_FULL_ORIGINALS.json.gz)、[NDU完整原件](R2/V18/source/PR8937_NDU_CLOSURE001_FULL_ORIGINALS.json.gz)及[五份失败日志](R2/V18/audit/PR8937_B38_CI_FAILURE_LOGS.json.gz)。它们与剩余已审阅修复的最终提交、独立审阅及实际门状态另列。
 
@@ -525,6 +563,24 @@ Windows Os33四文件候选已冻结：历史Cell owner退出后再读原文件�
 
 另发现Darwin共享fixture默认临时目录可能导致超过103字节的Unix socket路径。已保全fixed57/c35各自before/after，macOS改用短/tmp目录并断言实际长度，其余平台不变。这是尚待真实owner错误/实际路径支持的独立候选，未改UNKNOWN运行树，未宣称3项失败已修复。
 
+### 10.3.1 最终依赖、格式及HIA绑定的实际结果
+
+以上逐阶段记录保留原失败；本节给出最终后继结果。Bazel018已正式cancelled/−15，随后仅对其原client执行停止和普通shutdown；四个原PID及日志持有者确认消失，任务局部user.bazelrc按原摘要移除，十项源输入不变。它没有生成可采用的新锁，不能记为成功。合并缓存022共383文件、302,019,041B，实际一次scp为1.611秒；新Bazel023在独立、固定输入上使用原`just bazel-lock-update`，于2027-01-01 13:09:44.974 UTC自然成功，命令exit0、墙时720.273445秒，随后shutdown0、cleanup_qualified=true。023没有收到SIGINT，也没有重派。此命令墙时不是纯计算量，waited-child CPU不涵盖后台Bazel server。见[018完整终态](R2/V18/actual/PR8937_BAZEL_CANCEL018_COMPLETE.json)、[022实际转运](R2/V18/actual/PR8937_BAZEL_CACHE_COMBINED022_COMPLETE.json)及[023完整结果](R2/V18/actual/PR8937_BAZEL_LOCK023_RESULT.json)。
+
+最终MODULE.bazel.lock为1,778,500B，Git `fb7c41e3dcdfe872877c5355b66be4e1f9baee12`，已由根全文回读。与固定原锁相比仅七个JSON叶节点变化：zbus、zbus_macros、zbus_utils的版本键替换，以及移除zocket_0.2.3；其它MODULE元数据相同。九个非MODULE输入和全部Cargo manifest前后相同。Cargo005生成的426,644B锁仍为`45b81f181aeff697d6b35e8070ae0880f9a2cf36`。来源与结构比较见[33文件最终索引](R2/V18/actual/PR8937_FINAL33_INDEX.json)、[根回读](R2/V18/custody/PR8937_FINAL33_ROOT_READBACK.json)及[MODULE原字节](R2/V18/actual/PR8937_MODULE_BAZEL_LOCK023_FINAL.lock.gz)。
+
+首个fmt004在原Rust格式分组完成后，因固定buildifier取得阶段达到内部300秒预算而失败；六个自有子进程均已确认回收。官方v8.5.1 Mac arm64 buildifier按固定SHA取得，原DotSlash fetch与版本调用成功后，独立APFS COW工作区的原`just fmt`于13:24:47.352 UTC完成，fmt036实际exit0、命令墙时1.010725秒，选择29个Rust文件和一个BUILD文件。相对fmt004之后的源码没有新增差异；相对最初格式输入的36,371B完整差分仍保留，涉及原CI报告的20份Rust源。1.010725秒不代表整个格式修复总成本。没有修改wrapper、版本或provider，也没有把首次失败写成成功。ROG另行取得但最终未使用的六个Rust工具归档116,800,244B/73.268208633秒单列为额外成本。见[fmt036原结果](R2/V18/actual/PR8937_FINAL32_FORMAT036_RESULT.json)、[完整格式差分](R2/V18/actual/PR8937_FINAL32_FORMAT_COMPLETE.diff)和[83份原日志](R2/V18/actual/PR8937_ORIGINAL_LOGS_AND_RECEIPTS.json.gz)。
+
+最终32份源码及Cargo锁后像在独立b38工作树逐项覆盖后，运行原HIA生成器：before-check exit1，write exit0，after-check exit0，45项元数据测试全部通过、0 skipped，git diff检查通过。原操作墙时19.398134458秒、child CPU17.709031秒。最终实际变化为62文件：54份当前合同、8份历史逆投影，共321个current字段；此前47/49直接命中及55/57传递影响均为不同输入截面的估计，不再当作实际计数。当前74份inventories、8份inverse projections、189模块参数保持原合同。根从11个远端非递归tree独立核验全部62前像，再逐份核验62后像的长度、SHA256和Git身份。原四合同admission检查没有改动合同，没有执行新的native资格。见[HIA实际完整索引](R2/V18/actual/PR8937_HIA_FINAL_ACTUAL_INDEX.json)与[根前后像核对](R2/V18/custody/PR8937_HIA_ROOT_AFTERIMAGE_READBACK.json)。
+
+MODULE锁不是原生成器的输入，Cargo.lock是。完整静态依赖阅读与独立审阅确认，可在不修改Bazel活跃输入的条件下，于独立COW副本提前进行格式化及后继HIA刷新。本次实际执行时，Bazel023已先自然成功，随后fmt036完成，再按最终32份后像运行原HIA生成器；没有重跑Bazel锁，也没有修改运行中输入。旧Objective单行时间戳候选已由这次完整原生成器输出取代，不再单独叠加。八份逆投影仅保持历史输入可恢复，45项metadata检查不替代新Windows/Linux编译、实际owner或模型收益资格。见[依赖审阅](R2/V18/audit/PR8937_HIA_MODULE_LOCK_DEPENDENCY_REVIEW.json)、[独立确认](R2/V18/audit/PR8937_HIA_MODULE_LOCK_DEPENDENCY_PEER.json)和[调度条件](R2/V18/audit/PR8937_FINAL32_HIA_SCHEDULING_ADDENDUM.json)。
+
+最终独立审阅随后完成：全部241原件、74合同的5,953条来源及17,195个身份字段与固定清单及最终输入一致；321项变化严格为97个bytes、127个sha256和97个git_blob。非current的JSON类型、值、键和顺序保留，20份未改合同逐字不变；重写合同不冒称整文件字节不变。独立算法重放8逆补丁的75个投影出现项，均恢复原冻结身份，原45方法逐行全部ok。该审阅未重跑生成器、项目或native，结论仅接受此固定来源维护。见[完整最终独审](R2/V18/audit/PR8937_HIA_FINAL_AFTERIMAGE_PEER_ZH.md)及[241原件根核对](R2/V18/custody/PR8937_HIA_FINAL_241_ROOT_CUSTODY.json)。
+
+最终代码集含104份已绑定后像，其中103份相对b38改变，另有三份原stderr日志的无损压缩替换删除；唯一已相同的objective_runtime后像不重复改写。已于2027-01-01 13:56:24 UTC普通CAS发布为`3b2d0c82b5ca7c85303dcf84e29bdf4e368a9795`，父提交b38，完整tree为`92d833a6829845ba36829cb331993303a077052c`。远端完整compare的106路径逐项相同，全部103个改变后像已完整字节核验；MODULE使用此前全文远端回读并再次确认新提交内同一blob。一次误用仅支持UTF-8的fetch读取gzip被接口400拒绝，改用明示支持的固定ref/base64文件读取后核对相同；没有真实字节不符或修改原科学文件。见[最终普通推送回执](R2/V18/custody/PR8937_FINAL_REPAIR_PUBLICATION.json)、[完整远端内容回读](R2/V18/custody/PR8937_FINAL_PAYLOAD_FULL_READBACK.json)及[提交与全部路径原API](R2/V18/custody/PR8937_FINAL_COMMIT_COMPARE_READBACK.json.gz)。
+
+14:01:01–14:02:11 UTC的独立只读快照确认新head六条run及当时可见的10个job全部queued，runner_id=0、steps为空；不能由started_at字段推成已执行。CLA是startup_failure、0 job，workflow为active，具体annotation入口被连接器URL允许列表拒绝，原因仍UNKNOWN。没有重派、取消或改动工作流/权限，也不继承b38架构成绩。PR8937保持draft和原c35基线。见[完整17次原API](R2/V18/audit/PR8937_NEW_CI_READONLY_COMPLETE.json)与[有界CI结论](R2/V18/audit/PR8937_NEW_CI_READONLY_ZH.md)。
+
 ### 10.4 PR 8906 平台 required
 
 离线 37/37 已实际通过。平台 run 53106882029 的 base/source 两 job 成功；最终 required 在 08:13:59 UTC **失败**：事件 base 113ce6c，实际 main 已变为 e367716，freshness 正确拒绝。两个子 job 成功不能写成 PR 当前可合并。
@@ -543,8 +599,8 @@ Windows Os33四文件候选已冻结：历史Cell owner退出后再读原文件�
 | PoUW HIA | 37 VM + 37 native + 8 ABI，750比较全过 | fresh反馈、宿主owner及链状态接入 |
 | 组件信用 | 同父相加反例、串行采用规则 | 交互贡献试验、实际合同结算 |
 | Phase 概率域 | 19/19 功能修复 | 普通发布和新 runtime 任务资格 |
-| 最新 Rust 集成 | c35 64源、重复方法修复、draft PR8937发布 | 新平台实际build/test/fix/fmt/native及3项CLI诊断 |
-| CI 当前资格 | 已发布d87/b38修复；Blob size及多个实际门通过；两项新元数据修复有红绿控制 | 最终源码的build/test/format/dependency/owner门；运行或跳过不算通过 |
+| 最新 Rust 集成 | c35 64源、重复方法修复、draft PR8937发布 | 新平台实际build/test/native及3项CLI诊断；最终依赖锁、fmt与HIA当前绑定刷新已有原成功结果 |
+| CI 当前资格 | 已发布d87/b38修复；Blob size及多个实际门通过；两项新元数据修复有红绿控制 | 最终锁生成、fmt及45项HIA元数据已通过；新提交的build/test/owner等正式平台门仍须实际结果，运行或跳过不算通过 |
 | Chain C32 / 吞吐 | 局部门记录 | 原 UNKNOWN 请求终态、16 worker/4 秒 |
 | 多运营商闭环 | 接口与局部事实 | 保管/发现/加载/撤销/消费/结算连续原件 |
 | foundation model | 条件融合、精确成本分配与整数扩容定理 | 教师关闭后的自然任务、遗忘、总费用、长期增长 |
@@ -559,3 +615,5 @@ Windows Os33四文件候选已冻结：历史Cell owner退出后再读原文件�
 连续主动工作起点 2026-12-31 13:33:04 UTC，20 小时点 2027-01-01 09:33:04 UTC。本轮在2027-01-01 09:33:07 UTC实际读回时已跨72003秒，随后继续双仓原件核验、CI失败定位、整理与发布；最终截点由CURRENT_STATUS记录。工作包含持续的推导、独立审阅、源码修改与真实实验；未创建按小时续研任务，未用人为延长的单个实验代替研究。这个跨度不是20小时CPU计算量。
 
 发布采用普通父提交与预期 head 校验，保留其他分支、HIA 分支、原失败和历史证据。源码、证明、控制案、日志和 Library 索引V17由[原manifest](R2/V17/MANIFEST.json)和[发布回读](R2/V17/PUBLICATION_RECEIPT.json)绑定，新交付由V18 manifest绑定；[V16 报告](R2/V17/history/V16_REPORT_ZH.md)、[V16 状态](R2/V17/history/V16_CURRENT_STATUS.json)保留。推送与归档不计新增科学实验。
+
+最终证据截点为2027-01-01 14:06:27 UTC，距本轮起点88403秒。后续正常Git推送、逐字回读与Library保存由外部发布回执绑定，不添加科学执行次数。共享工作区写满后，仅迁移本任务交付目录并逐件核对字节、mode、xattrs及symlink目标，原逻辑路径保留；未删除或修改其他任务文件。

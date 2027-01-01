@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.v18.current-execution-checkpoint.v1",
+  "observed_utc": "2027-01-01 12:53:00 UTC",
+  "active_started_utc": "2026-12-31 13:33:04 UTC",
+  "twenty_hours_completed": true,
+  "all_blockers_closed": false,
+  "scheduled_continuations_created": 0,
+  "research": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "branch": "feature/hepta-decentral-learning-20261231-ed6d",
+    "head": "7d3bc363579a88061ee2c862d21ab458853101d5",
+    "tree": "564246574120b72e135d3b1ad23a3a0289d058ac",
+    "draft_pr": 8911,
+    "paths": 203
+  },
+  "integration": {
+    "branch": "audit/pr8935-c35-candidate002-ed6d",
+    "head": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+    "tree": "6c766a0311b3c8a532adee3293530fd3ddff79f0",
+    "draft_pr": 8937,
+    "base": "c35d156a427628d229815809c625285c86841741",
+    "final_source_publication_pending": true,
+    "final_formatter_pending": true,
+    "final_hia_generation_pending": true
+  },
+  "chain": {
+    "draft_pr": 1120,
+    "head": "720d318ed183b0fd8cc5da7d19731a9f8021a954",
+    "main": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "base": "7036395693dc3d8512d6fe15b41281c0254c8afe"
+  },
+  "original_dependency_operation": {
+    "job": "1a2d145da02-5600-9c3",
+    "command": "just bazel-lock-update",
+    "wrapper_observed": "cancelled/-15 at agent report",
+    "timeout_claimed": false,
+    "cleanup_complete": false,
+    "continuation": "Only after original owned-client and shutdown cleanup are confirmed; new cache inputs contain verified LLVM and rules_rust originals."
+  },
+  "runtime_recovery": {
+    "functions_store_replaced": true,
+    "workspace_preserved": true,
+    "tmp_recreated": true,
+    "all_203_published_payloads_recovered_and_hash_verified": true,
+    "all_19_extra_packages_recovered_and_hash_verified": true,
+    "no_remote_jobs_reissued": true
+  },
+  "local": {
+    "source_bundle": "/workspace/scratch/ed6d7ac40131/deliverables/V18_Final_Source_Bundle.json",
+    "source_bundle_sha256": "2e93871d18730ca77bafe196605ca1c7fc92148db117f1e67e1dd49611b4e58c",
+    "source_bundle_bytes": 15296584,
+    "extra_packages": "/workspace/scratch/ed6d7ac40131/deliverables/V18_Extra_Packages.json",
+    "library_custody": "/workspace/scratch/ed6d7ac40131/deliverables/Hepta_V18_Progress5_Library_Custody_20270101.json"
+  },
+  "library": {
+    "version": 2,
+    "files": {
+      "zip": "libfile_fde3_f-4c0cb5829f7081918657982add0a7f5c_8da960a3c0b48191a74898256d846263",
+      "report": "libfile_fde3_f-eea02120927c8191b426ebd8bc7def1f_8da960a3c0b48191a74898256d846263",
+      "publication_receipt": "libfile_fde3_f-348eb561ae24819195ddb12330b1d413_8da960a3c0b48191a74898256d846263",
+      "package_readback": "libfile_fde3_f-3f9cd8a856188191b17610e7fdc40adc_8da960a3c0b48191a74898256d846263"
+    },
+    "zip_bytes": 126282489,
+    "zip_sha256": "17f3f0b94d9cd6915d32e08b1455d9eee36739775193b967b04ed8acfe76d177",
+    "zip_members": 324,
+    "all_four_xattrs_verified": true
+  },
+  "next_authorized_sequence": [
+    "Finish owned dependency cleanup and generated Bazel lock using normal original recipe",
+    "Run final formatter once on the frozen 33 input/output paths",
+    "Refresh current HIA bindings with original generator and independent afterimage review",
+    "Publish integration source with ordinary expected-head update from b38",
+    "Observe actual new-head CI without transferring old results",
+    "Publish final research status and replace Library version 2 with final version"
+  ],
+  "source_publication_rules": {
+    "force": false,
+    "main_or_hia_branch_overwrite": false,
+    "original_failures_preserved": true,
+    "unknown_jobs_not_reissued": true
+  }
+}

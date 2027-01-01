@@ -1,0 +1,465 @@
+{
+  "schema": "hepta.pr8937.hia-final-refresh.handoff.v1",
+  "status": "COMPLETE_METADATA_REFRESH_AND_FULL_ORIGINALS_PRESERVED",
+  "source_commit": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "source_tree": "6c766a0311b3c8a532adee3293530fd3ddff79f0",
+  "generator_git_blob": "3d2e0a1b424d69d8c8e7dece55229d96d95877ee",
+  "execution_request_git_blob": "ef41241a289654e9ab23183303176004b7a5d86a",
+  "runner_git_blob": "d2ae7da107f1cd56833a38ab5949ed0bc5e62f66",
+  "final32_index_git_blob": "fdef81643c28953bbf590f0b2275e6d7056f9a0b",
+  "final32_payload_git_blob": "30e3478ecc4b880941c0d84a0afd1e9d74dcc9f1",
+  "execution": {
+    "host": "mac",
+    "job_id": "1a2d172a9c6-5600-cda",
+    "key": "hepta-hia-final-bindings-b38-refresh001-ed6d",
+    "authoritative_status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true
+  },
+  "actual_scope": {
+    "source_files_verified": 4661,
+    "input_payloads": 32,
+    "actual_overlay_differences": 31,
+    "toolchain_modules": 189,
+    "current_inventories": 74,
+    "inverse_projection_nodes": 8,
+    "total_derived_nodes": 82,
+    "actual_generated_paths": 62,
+    "actual_current_contracts_changed": 54,
+    "actual_projection_files_changed": 8,
+    "actual_current_fields_changed": 321,
+    "actual_tracked_paths_changed": 93,
+    "max_generated_source_bytes": 108533,
+    "metadata_methods_passed": 45,
+    "metadata_methods_skipped": 0,
+    "method_groups": {
+      "test_qualification_contract_refresh": 9,
+      "test_current_sources_contract_refresh": 8,
+      "test_qualification_source_bindings": 4,
+      "test_algorithm_input_provenance": 24
+    }
+  },
+  "preservation_guards": {
+    "all74_noncurrent_semantics_equal": true,
+    "all8_original_projections_passed": true,
+    "post_changed_paths_empty": true,
+    "four_original_contract_recheck_empty": true,
+    "all_non_derived_source_bytes_unchanged": true,
+    "source_head_unchanged": true,
+    "source_before_failure_retained": true,
+    "git_diff_check_passed": true
+  },
+  "module_lock": {
+    "not_read_by_this_generator": true,
+    "generator_repo_retained_base_module_lock": true,
+    "final_module_added_separately_by_root": true,
+    "final_module_git_blob": "fb7c41e3dcdfe872877c5355b66be4e1f9baee12",
+    "independent_proof_git_blob": "066d8374d48effa2783ae244c66aa28e8ee3dcf7",
+    "producer_proof_git_blob": "3beac3adc82af282e25e6e420f28406989b124d8"
+  },
+  "stage_commands": {
+    "before-check": {
+      "request": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "-E",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo/tools/refresh_hia_union_current_bindings_v2.py",
+          "--repo",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+          "--expect-module-count",
+          "189",
+          "--output-dir",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/refresh-run001/before-check-evidence",
+          "--check"
+        ],
+        "cwd": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+        "timeout_seconds": 600,
+        "expected_exit_codes": [
+          0,
+          1
+        ]
+      },
+      "result": {
+        "exit_code": 1,
+        "timed_out": false,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "pid": 9699,
+        "wall_ns": 5290742000,
+        "stdout": {
+          "bytes": 340,
+          "sha256": "3c4dbb0db2e851a0841122f626e1f78a466c1032b2f7da2ef8110b55fb207355",
+          "git_blob": "c5913308c51860c6c1e6d35bcdd5d2b930649940"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      }
+    },
+    "write": {
+      "request": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "-E",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo/tools/refresh_hia_union_current_bindings_v2.py",
+          "--repo",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+          "--expect-module-count",
+          "189",
+          "--output-dir",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/refresh-run001/write-evidence",
+          "--write"
+        ],
+        "cwd": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+        "timeout_seconds": 600,
+        "expected_exit_codes": [
+          0
+        ]
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "pid": 9791,
+        "wall_ns": 5858186292,
+        "stdout": {
+          "bytes": 1289,
+          "sha256": "bc0718f49d420fd952a5c65184e5e957da5a979a85b24a3ae3595b25d2f7de0d",
+          "git_blob": "52cfcbb96d903420b3caab0fae081653ad67bcf5"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      }
+    },
+    "after-check": {
+      "request": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "-E",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo/tools/refresh_hia_union_current_bindings_v2.py",
+          "--repo",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+          "--expect-module-count",
+          "189",
+          "--output-dir",
+          "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/refresh-run001/after-check-evidence",
+          "--check"
+        ],
+        "cwd": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+        "timeout_seconds": 600,
+        "expected_exit_codes": [
+          0
+        ]
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "pid": 9894,
+        "wall_ns": 5935236791,
+        "stdout": {
+          "bytes": 1292,
+          "sha256": "19276d4419d2595a6f581b8a09e5f259c8169f9cd9221005cdea85c6edd8ae3c",
+          "git_blob": "3e81c823ae76fd4ff4812e29001d4d84fd515712"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      }
+    },
+    "metadata-tests": {
+      "request": {
+        "argv": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "-B",
+          "-E",
+          "-m",
+          "unittest",
+          "-v",
+          "test_qualification_contract_refresh",
+          "test_current_sources_contract_refresh",
+          "test_qualification_source_bindings",
+          "test_algorithm_input_provenance"
+        ],
+        "cwd": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo/hia/tests",
+        "timeout_seconds": 180,
+        "expected_exit_codes": [
+          0
+        ]
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "pid": 10010,
+        "wall_ns": 802974625,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "stderr": {
+          "bytes": 8291,
+          "sha256": "1984e1440ed06b12f44811e21de5bd94d80be03445047947af01131dbaea4a92",
+          "git_blob": "13c5abb6a4d047468152d6534cf246be0269a772"
+        }
+      }
+    },
+    "git-diff-check": {
+      "request": {
+        "argv": [
+          "/usr/bin/git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "/Users/qianqi/hepta-hia-final-bindings-b38-ed6d/repo",
+        "timeout_seconds": 30,
+        "expected_exit_codes": [
+          0
+        ]
+      },
+      "result": {
+        "exit_code": 0,
+        "timed_out": false,
+        "signals_sent": [],
+        "direct_child_reaped": true,
+        "pid": 10019,
+        "wall_ns": 90221667,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      }
+    }
+  },
+  "cost": {
+    "wall_ns": 19398134458,
+    "self_cpu_seconds": 0.6082829999999999,
+    "child_cpu_seconds": 17.709031,
+    "self_maxrss_raw": 100859904,
+    "child_maxrss_raw": 253067264,
+    "platform": "darwin"
+  },
+  "resource_scope": "Darwin process rusage; no aggregate cgroup peak or OOM0 assertion",
+  "archive": {
+    "path": "/tmp/Hepta_HIA_Final_Bindings_Actual_001/ALL_ORIGINALS.json.gz",
+    "bytes": 2952839,
+    "sha256": "af0141c200a61be7e2a29dcd7a8efbf9adde710356b6cd71a4cebf1d4c15f5c0",
+    "git_blob": "284bd74b64903b45dee3fab9d45e77a10dae991d",
+    "decompressed": {
+      "bytes": 14287341,
+      "sha256": "6a0704fdd5c4bfd638b3f8bc77efc3c41062d7f8f8f59916235633ddf0aff0a7",
+      "git_blob": "a9e6410b683b123b71e171aef7f934653400b151"
+    },
+    "member_count": 241,
+    "member_bytes": 12901813,
+    "local_members_root": "/tmp/Hepta_HIA_Final_Bindings_Actual_001/files",
+    "library_file_id": "libfile_fde3_f-b351341cd7288191b6019854b8ebd399_8da960a3c0b48191a74898256d846263"
+  },
+  "afterimages": {
+    "path": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_hia_final_bindings001/GENERATED_AFTERIMAGES.json",
+    "json_bytes": 2809420,
+    "json_sha256": "33838491471f1432fee1038b2671bb7a5951886d131bde3728c61e7b38f83e31",
+    "local_source_root": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_hia_final_bindings001/actual-afterimages",
+    "gzip_bytes": 616598,
+    "gzip_sha256": "ad121d6103de46004c81367ae809a30f02955e839af3c560c13815103abbd778",
+    "library_file_id": "libfile_fde3_f-489d78ea8d4481918e59ed7c1f7cd585_8da960a3c0b48191a74898256d846263",
+    "git_evidence_not_uploaded_as_oversized_blob": true
+  },
+  "index": {
+    "path": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_hia_final_bindings001/ACTUAL_INDEX.json",
+    "git_blob": "a77e985bb2a74686e420827e9ae510799c699f90",
+    "bytes": 72436,
+    "sha256": "ae5ef43186ff26c6a6f4b6ba1611468c5069cf9989e943e6afc7ebacf081e169",
+    "git_full_readback": true
+  },
+  "local_verification": {
+    "path": "/workspace/scratch/ed6d7ac40131/recovery/pr8937_hia_final_bindings001/ACTUAL_LOCAL_VERIFICATION.json",
+    "git_blob": "276c3cf8804816d3675545958b07648f904cf923",
+    "bytes": 66954,
+    "sha256": "8907300c6a45f1408b0855dd172299f5e965aa18638852ed53f6055672e596f3",
+    "git_full_readback": true
+  },
+  "transport": {
+    "version": "16777232:915578350:2952839:1798810643928098594:1798810643928098594",
+    "accepted_chunks": 46,
+    "original_connection_failures": 4,
+    "failure_offsets": [
+      1441792,
+      1507328,
+      1638400,
+      1703936
+    ],
+    "failed_reads_recovered_same_version": true,
+    "source_or_test_restart_count": 0,
+    "failures": [
+      "transport/FAILURES001.json",
+      "transport/FAILURES002.json"
+    ]
+  },
+  "preservation_job": {
+    "request_git_blob": "8f8f1d61804969a257953eda767229a2a65ab8b6",
+    "host": "mac",
+    "job_id": "1a2d1782b3d-5600-d46",
+    "key": "hepta-hia-final-bindings-preservation001-ed6d",
+    "status": {
+      "at_unix_ms": 1798810644002,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2d1782b3d-5600-d46",
+      "launch_nonce": "dc6279e1267914e831a7473cb0e88071",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1271,
+          "stored": 1271
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "read_scope_and_limits": [
+    "Current source binding metadata only.",
+    "The 45 methods are the four existing Python metadata/provenance groups.",
+    "No compiler, native, VM, Rust, Bazel, model, training or scientific panel was rerun by this refresh.",
+    "No old native qualification was transferred to the new source state.",
+    "No ref was changed by this agent; root owns final CAS.",
+    "Old estimate 57 is not the actual changed-path count; the authoritative count is 62.",
+    "Final code-head CI remains an independent subsequent qualification."
+  ],
+  "library_receipts": [
+    {
+      "results": [
+        {
+          "operation": "create_library_file",
+          "status": "succeeded",
+          "path": "/GENERATED_AFTERIMAGES.json.gz",
+          "file_id": "file_00000000b2c092a78bb848c800fdc764",
+          "library_file_id": "libfile_fde3_f-489d78ea8d4481918e59ed7c1f7cd585_8da960a3c0b48191a74898256d846263",
+          "file_name": "GENERATED_AFTERIMAGES.json.gz",
+          "current_version_number": 0,
+          "restored_from_version_number": null,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "directory_id": "personal-root:v1",
+          "mime_type": "application/json",
+          "library_artifact_type": "report",
+          "file_size_bytes": 616598
+        },
+        {
+          "operation": "create_library_file",
+          "status": "succeeded",
+          "path": "/ACTUAL_INDEX.json",
+          "file_id": "file_000000009aa091f5bd9bdb0cbf8f24ce",
+          "library_file_id": "libfile_fde3_f-2fba1a8c50c08191871ab97a119044bf_8da960a3c0b48191a74898256d846263",
+          "file_name": "ACTUAL_INDEX.json",
+          "current_version_number": 0,
+          "restored_from_version_number": null,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "directory_id": "personal-root:v1",
+          "mime_type": "application/json",
+          "library_artifact_type": "report",
+          "file_size_bytes": 72436
+        }
+      ],
+      "warnings": [],
+      "external_connectors_accessed": false
+    },
+    {
+      "results": [
+        {
+          "operation": "create_library_file",
+          "status": "succeeded",
+          "path": "/ALL_ORIGINALS.json.gz",
+          "file_id": "file_000000000db891f59ad51599d4946f50",
+          "library_file_id": "libfile_fde3_f-b351341cd7288191b6019854b8ebd399_8da960a3c0b48191a74898256d846263",
+          "file_name": "ALL_ORIGINALS.json.gz",
+          "current_version_number": 0,
+          "restored_from_version_number": null,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "directory_id": "personal-root:v1",
+          "mime_type": "application/json",
+          "library_artifact_type": "report",
+          "file_size_bytes": 2952839
+        },
+        {
+          "operation": "create_library_file",
+          "status": "succeeded",
+          "path": "/ACTUAL_LOCAL_VERIFICATION.json",
+          "file_id": "file_000000004bb091f5b5524a1452513c05",
+          "library_file_id": "libfile_fde3_f-38e6b05ea2848191a1ed54b1a02f4098_8da960a3c0b48191a74898256d846263",
+          "file_name": "ACTUAL_LOCAL_VERIFICATION.json",
+          "current_version_number": 0,
+          "restored_from_version_number": null,
+          "xattrs": [
+            {
+              "name": "user.library-file-version",
+              "value": "0"
+            }
+          ],
+          "directory_id": "personal-root:v1",
+          "mime_type": "application/json",
+          "library_artifact_type": "report",
+          "file_size_bytes": 66954
+        }
+      ],
+      "warnings": [],
+      "external_connectors_accessed": false
+    }
+  ]
+}

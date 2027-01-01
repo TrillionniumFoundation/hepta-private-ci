@@ -1,0 +1,185 @@
+{
+  "schema": "pr8937-final33-actual-handoff-v1",
+  "baseline": "b38ef5db4647304d0163ad4d409d0e9b76a8cbdf",
+  "origin_checkout": "d87eaa1322cce022c5a15dcdfe265c1d236f4b92",
+  "published": [
+    {
+      "path": "FINAL32_PAYLOAD.json",
+      "blob": "30e3478ecc4b880941c0d84a0afd1e9d74dcc9f1",
+      "bytes": 875807,
+      "sha256": "cc3078d247235a0cafd0913bcde8aa67fa59e27211e3ea5feafcf80c5986a11f",
+      "git_blob": "30e3478ecc4b880941c0d84a0afd1e9d74dcc9f1"
+    },
+    {
+      "path": "FINAL33_INDEX.json",
+      "blob": "85a829efab1c18f396ac22d79b6fe5d68ae855e9",
+      "bytes": 10096,
+      "sha256": "b869d024853589ed9bd5e36dfc1b63dba0ae00256d11786472fbd7c6fd660cba",
+      "git_blob": "85a829efab1c18f396ac22d79b6fe5d68ae855e9"
+    },
+    {
+      "path": "ORIGINAL_LOGS_AND_RECEIPTS.json",
+      "blob": "bece4e508297948c0ef8cbac384a80c5914ec875",
+      "bytes": 681945,
+      "sha256": "c32a9fdf3d4c6b37b32e2df29423f5f7946c5bf0e47f08c264fe6655f82f5ebc",
+      "git_blob": "bece4e508297948c0ef8cbac384a80c5914ec875"
+    }
+  ],
+  "MODULE": {
+    "path": "MODULE.bazel.lock",
+    "bytes": 1778500,
+    "sha256": "1f1ba11b7a55032c91a6ca3426699a98d73ca30f52bfd6a7b88648a69eff8d69",
+    "git_blob": "fb7c41e3dcdfe872877c5355b66be4e1f9baee12"
+  },
+  "module_structural_delta": [
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zbus_6.10.0"
+      ],
+      "before_type": "string",
+      "after_type": "undefined",
+      "before_chars": 5098,
+      "after_chars": null
+    },
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zbus_6.12.0"
+      ],
+      "before_type": "undefined",
+      "after_type": "string",
+      "before_chars": null,
+      "after_chars": 5098
+    },
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zbus_macros_6.11.0"
+      ],
+      "before_type": "string",
+      "after_type": "undefined",
+      "before_chars": 520,
+      "after_chars": null
+    },
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zbus_macros_6.12.0"
+      ],
+      "before_type": "undefined",
+      "after_type": "string",
+      "before_chars": null,
+      "after_chars": 520
+    },
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zbus_utils_6.2.1"
+      ],
+      "before_type": "string",
+      "after_type": "undefined",
+      "before_chars": 389,
+      "after_chars": null
+    },
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zbus_utils_6.3.0"
+      ],
+      "before_type": "undefined",
+      "after_type": "string",
+      "before_chars": null,
+      "after_chars": 389
+    },
+    {
+      "path": [
+        "facts",
+        "@@rules_rs+//rs:extensions.bzl%crate",
+        "zocket_0.2.3"
+      ],
+      "before_type": "string",
+      "after_type": "undefined",
+      "before_chars": 248,
+      "after_chars": null
+    }
+  ],
+  "bazel": {
+    "job": "1a2d153d0b1-5600-ab0",
+    "state": "succeeded",
+    "exit_code": 0,
+    "result_blob": "99e8f0505f866f989ea9aae15b6e7a6d503d9d53",
+    "just_wall_seconds": 720.2734451293945,
+    "shutdown_exit": 0,
+    "cleanup": true,
+    "interruption_sent": false
+  },
+  "format_failed004": {
+    "job": "1a2d15de991-5600-b5c",
+    "outer_state": "failed",
+    "outer_exit": 1,
+    "inner_just_timeout": 300,
+    "inner_exit": -9,
+    "CI20_Rust_exit": 0,
+    "own_six_processes_absent": true
+  },
+  "format036": {
+    "job": "1a2d16c7658-5600-c70",
+    "state": "succeeded",
+    "exit_code": 0,
+    "just_wall_seconds": 1.0107250213623047,
+    "selected_Rust": 29,
+    "selected_BUILD": 1,
+    "result_blob": "840916722d544ea6b7e7d855de7716f7caca28c2",
+    "full_format_diff_blob": "9707e8d597f992fea1407d1092a7ed4d5b65a5e9",
+    "continuation_only_diff_bytes": 0
+  },
+  "extra_parallel_Rust_tool_acquisition": {
+    "bytes": 116800244,
+    "wall_seconds": 73.268208633,
+    "receipt": "9ea8a20c8027f79d52d59f398dfcbeb283785cab",
+    "adopted_by023": false,
+    "subsequent_Mac_transfer": false
+  },
+  "new_project_tests": 0,
+  "new_scientific_runs": 0,
+  "ref_updates": 0,
+  "scope": "Only actual Cargo/Bazel metadata generation and original formatting; does not qualify new Windows/Linux build/tests. Per-command waited-child CPU excludes any background Bazel server CPU.",
+  "frozen_after_directory": "/Users/qianqi/hepta-zbus0752-d87-ed6d/fmt-continuation036/after",
+  "peer_HIA": "32 exact afterimages transferred to independent b38; original refresh job1a2d172a9c6-5600-cda in progress, not qualified by this receipt",
+  "archive": {
+    "bytes": 559786,
+    "sha256": "3f064fc7535898d5e6aeef012db772d04801b3bcbfcc69b0213de2b2af2e127f",
+    "git_blob": "b1e37a7c557d417897a5e921745c1e8457c6ecee"
+  },
+  "archive_source_version": "16777232:915547090:559786:1798810168036975149:1798810168036975149",
+  "library": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/PR8937_Cargo_Bazel_Format_Final33_20270101.zip",
+    "file_id": "file_000000006af891f580ad194cd2f2aef1",
+    "library_file_id": "libfile_fde3_f-24d2f909c8248191815d0b8f7ccb4258_8da960a3c0b48191a74898256d846263",
+    "file_name": "PR8937_Cargo_Bazel_Format_Final33_20270101.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "personal-root:v1",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 559786,
+    "external_connectors_accessed": false
+  },
+  "local_directory": "/tmp/hepta-cargo-bazel-final33-ed6d",
+  "recovery": "9 fixed-version chunks; full SHA/CRC and four manifest members exact, source32 and original83 embedded identities verified"
+}
