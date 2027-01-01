@@ -3880,7 +3880,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "b529511e6eecd32d544bb21bebb2281a9f3b9a5132ef054875a9ddd2bf431cf1",
+      "current_sha256": "7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4",
       "changes": [
         {
           "current_start": 15,
@@ -3943,8 +3943,16 @@
           "original_lines": []
         },
         {
-          "current_start": 145,
-          "current_end": 149,
+          "current_start": 142,
+          "current_end": 143,
+          "current_lines": [
+            "gaussian-pairwise-frame = [\"hia-native\"]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 146,
+          "current_end": 150,
           "current_lines": [
             "native-turn-capture-state = [\"hia-native\"]\n",
             "knowledge-support-normalize = [\"hia-native\"]\n",
@@ -3957,12 +3965,17 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "6363e61bd80a8aa4332066e1875c2f8b2df7c8e292a49b69a9e8115d98bf15b7",
+      "current_sha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
       "changes": [
         {
           "current_start": 5,
-          "current_end": 55,
+          "current_end": 62,
           "current_lines": [
+            "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
+            "mod gaussian_owned {\n",
+            "    include!(\"../../../hia/cargo_owned_build.rs\");\n",
+            "}\n",
+            "\n",
             "fn main() -> Result<(), Box<dyn std::error::Error>> {\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_PHASE_BELIEF\").is_some() {\n",
             "        link_native(\"neuron_phase_belief\");\n",
@@ -3986,6 +3999,8 @@
             "            hia_sha256(&archive)\n",
             "        );\n",
             "    }\n",
+            "    #[cfg(feature = \"gaussian-pairwise-frame\")]\n",
+            "    gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
             "        link_native(\"native_turn_capture_state\");\n",
             "    }\n",
@@ -4019,8 +4034,8 @@
           ]
         },
         {
-          "current_start": 103,
-          "current_end": 106,
+          "current_start": 110,
+          "current_end": 113,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
@@ -4029,8 +4044,8 @@
           "original_lines": []
         },
         {
-          "current_start": 206,
-          "current_end": 215,
+          "current_start": 213,
+          "current_end": 222,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
@@ -4045,8 +4060,8 @@
           "original_lines": []
         },
         {
-          "current_start": 274,
-          "current_end": 283,
+          "current_start": 281,
+          "current_end": 290,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
@@ -4061,8 +4076,8 @@
           "original_lines": []
         },
         {
-          "current_start": 437,
-          "current_end": 440,
+          "current_start": 444,
+          "current_end": 447,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
             "        link_native(\"control_cart\");\n",
@@ -4071,8 +4086,8 @@
           "original_lines": []
         },
         {
-          "current_start": 449,
-          "current_end": 462,
+          "current_start": 456,
+          "current_end": 469,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -4094,7 +4109,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "32710ba02df654c383ed869dc6f1a789cc622459a707de964f4b17e9adcc39f3",
+      "current_sha256": "09497ce62709175b800b99c79a482c21662ea96965be375503209c1b95643ddf",
       "changes": [
         {
           "current_start": 53,
@@ -4157,15 +4172,16 @@
         },
         {
           "current_start": 177,
-          "current_end": 178,
+          "current_end": 179,
           "current_lines": [
-            "    feature = \"neuron-phase-belief\",\n"
+            "    feature = \"neuron-phase-belief\",\n",
+            "    feature = \"gaussian-pairwise-frame\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 190,
-          "current_end": 195,
+          "current_start": 191,
+          "current_end": 196,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"arg0-dispatch\")]\n",
@@ -4176,8 +4192,8 @@
           "original_lines": []
         },
         {
-          "current_start": 363,
-          "current_end": 388,
+          "current_start": 364,
+          "current_end": 389,
           "current_lines": [
             "#[cfg(feature = \"event-buffer-batch\")]\n",
             "mod event_buffer_batch;\n",
@@ -4208,10 +4224,9 @@
           "original_lines": []
         },
         {
-          "current_start": 512,
-          "current_end": 534,
+          "current_start": 514,
+          "current_end": 536,
           "current_lines": [
-            "\n",
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
             "mod neuron_f32_q24;\n",
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
@@ -4232,13 +4247,25 @@
             "#[cfg(feature = \"neuron-phase-belief\")]\n",
             "pub use neuron_phase_belief::NEURON_PHASE_BELIEF_ARCHIVE_SHA256;\n",
             "#[cfg(feature = \"neuron-phase-belief\")]\n",
-            "pub use neuron_phase_belief::neuron_phase_belief;\n"
+            "pub use neuron_phase_belief::neuron_phase_belief;\n",
+            "\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 698,
-          "current_end": 703,
+          "current_start": 540,
+          "current_end": 544,
+          "current_lines": [
+            "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
+            "mod gaussian_pairwise_frame;\n",
+            "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
+            "pub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 703,
+          "current_end": 708,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
@@ -4249,8 +4276,8 @@
           "original_lines": []
         },
         {
-          "current_start": 876,
-          "current_end": 881,
+          "current_start": 881,
+          "current_end": 886,
           "current_lines": [
             "#[cfg(feature = \"control-cart\")]\n",
             "mod control_cart;\n",
@@ -4261,8 +4288,8 @@
           "original_lines": []
         },
         {
-          "current_start": 885,
-          "current_end": 953,
+          "current_start": 890,
+          "current_end": 967,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -4331,7 +4358,16 @@
             "#[cfg(feature = \"memory-projection-canonicalize\")]\n",
             "pub use memory_projection_canonicalize::MemoryProjectionCanonicalizeAbiError;\n",
             "#[cfg(feature = \"memory-projection-canonicalize\")]\n",
-            "pub use memory_projection_canonicalize::memory_projection_canonicalize;\n"
+            "pub use memory_projection_canonicalize::memory_projection_canonicalize;\n",
+            "\n",
+            "#[cfg(all(\n",
+            "    test,\n",
+            "    feature = \"gaussian-pairwise-frame\",\n",
+            "    target_os = \"linux\",\n",
+            "    target_arch = \"x86_64\"\n",
+            "))]\n",
+            "#[path = \"owned_allocator_object_tests.rs\"]\n",
+            "mod owned_allocator_object_tests;\n"
           ],
           "original_lines": []
         }
@@ -4834,7 +4870,7 @@
     },
     "hia/build.py": {
       "original_sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
-      "current_sha256": "0e98dceacb4202534bd09946b4740b7382fada2d2ca8901d6b41daf9aceca55b",
+      "current_sha256": "ec6e355a7ae419e85950e8782e389fa522b68cf453eb23bedeaf6a3011a4af9a",
       "changes": [
         {
           "current_start": 4,
@@ -4850,16 +4886,17 @@
         },
         {
           "current_start": 23,
-          "current_end": 25,
+          "current_end": 26,
           "current_lines": [
             "import native_link_receipt_backend as receipt_backend\n",
-            "import native_fd_link_receipt_backend as fd_receipt_backend\n"
+            "import native_fd_link_receipt_backend as fd_receipt_backend\n",
+            "import owned_allocator_backend as owned_backend\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 68,
-          "current_end": 76,
+          "current_start": 69,
+          "current_end": 77,
           "current_lines": [
             "    if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
             "        expected[\"model_metadata_lookup\"] = \"model-metadata-owned-slice-extents-v1\"\n",
@@ -4873,8 +4910,8 @@
           "original_lines": []
         },
         {
-          "current_start": 77,
-          "current_end": 79,
+          "current_start": 78,
+          "current_end": 80,
           "current_lines": [
             "        if \"model_metadata_lookup\" in lock[\"modules\"]:\n",
             "            raise ValueError(\"memory profiles must exactly bind the admitted Candidate and model metadata modules\")\n"
@@ -4882,8 +4919,8 @@
           "original_lines": []
         },
         {
-          "current_start": 80,
-          "current_end": 81,
+          "current_start": 81,
+          "current_end": 82,
           "current_lines": [
             "    if \"control_candidate_digest\" in expected:\n"
           ],
@@ -4892,8 +4929,8 @@
           ]
         },
         {
-          "current_start": 88,
-          "current_end": 120,
+          "current_start": 89,
+          "current_end": 121,
           "current_lines": [
             "    if \"model_metadata_lookup\" in expected:\n",
             "        entries = lock.get(\"entry_profiles\", {})\n",
@@ -4931,8 +4968,8 @@
           "original_lines": []
         },
         {
-          "current_start": 238,
-          "current_end": 239,
+          "current_start": 239,
+          "current_end": 240,
           "current_lines": [
             "def write_link_receipt(output, name, row, record, report_hash, *, emitter=None):\n"
           ],
@@ -4941,8 +4978,8 @@
           ]
         },
         {
-          "current_start": 255,
-          "current_end": 258,
+          "current_start": 256,
+          "current_end": 259,
           "current_lines": [
             "    if emitter is not None:\n",
             "        emitter.emit(output, name, version, [(key, fields[key]) for key in (*LINK_FIELDS, *extra)], report_hash)\n",
@@ -4951,8 +4988,8 @@
           "original_lines": []
         },
         {
-          "current_start": 289,
-          "current_end": 293,
+          "current_start": 290,
+          "current_end": 294,
           "current_lines": [
             "    parser.add_argument(\"--native-link-receipt\", type=Path,\n",
             "                        help=\"explicit HIA canonical static-link receipt emission; retains original grammar\")\n",
@@ -4962,8 +4999,8 @@
           "original_lines": []
         },
         {
-          "current_start": 294,
-          "current_end": 298,
+          "current_start": 295,
+          "current_end": 299,
           "current_lines": [
             "    if args.seed_only and args.native_link_receipt:\n",
             "        parser.error(\"native link receipts require the actual native B1/B2/B3 build\")\n",
@@ -4973,8 +5010,8 @@
           "original_lines": []
         },
         {
-          "current_start": 305,
-          "current_end": 310,
+          "current_start": 306,
+          "current_end": 311,
           "current_lines": [
             "    if args.native_fd_link_receipt:\n",
             "        try:\n",
@@ -4985,8 +5022,31 @@
           "original_lines": []
         },
         {
-          "current_start": 318,
-          "current_end": 322,
+          "current_start": 313,
+          "current_end": 314,
+          "current_lines": [
+            "        owned_profile = owned_backend.admitted_profile(lock, seed_only=args.seed_only)\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 316,
+          "current_end": 324,
+          "current_lines": [
+            "    if owned_profile and any((args.native_source_producer, args.native_archive,\n",
+            "                              args.native_elf_naming, args.native_elf_shared,\n",
+            "                              args.native_source_layout, args.native_link_receipt,\n",
+            "                              args.native_fd_link_receipt)):\n",
+            "        parser.error(\"the allocator profile v1 requires native-selfhost and explicit GNU postprocessing\")\n",
+            "    owned_inputs = ({ROOT / name: (ROOT / name).read_bytes()\n",
+            "                     for name in (\"owned_allocator_backend.py\", \"cargo_owned_build.rs\", \"cargo_owned_object.rs\")}\n",
+            "                    if owned_profile else {})\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 328,
+          "current_end": 332,
           "current_lines": [
             "    receipt_helper_path = ROOT / \"cargo_native_link_receipt.rs\"\n",
             "    receipt_helper_bytes = receipt_helper_path.read_bytes()\n",
@@ -4996,8 +5056,8 @@
           "original_lines": []
         },
         {
-          "current_start": 326,
-          "current_end": 328,
+          "current_start": 336,
+          "current_end": 338,
           "current_lines": [
             "    producer_transport_helper_path = ROOT / \"cargo_native_source_transport.rs\"\n",
             "    producer_transport_helper_bytes = producer_transport_helper_path.read_bytes()\n"
@@ -5005,8 +5065,8 @@
           "original_lines": []
         },
         {
-          "current_start": 337,
-          "current_end": 340,
+          "current_start": 347,
+          "current_end": 350,
           "current_lines": [
             "    shared_fd_driver = ROOT / \"native_elf_shared_fd.py\"\n",
             "    shared_fd_helper = ROOT / \"cargo_native_elf_shared_fd.rs\"\n",
@@ -5017,8 +5077,16 @@
           ]
         },
         {
-          "current_start": 369,
-          "current_end": 371,
+          "current_start": 371,
+          "current_end": 372,
+          "current_lines": [
+            "    from tools.qualify_hia_selfhost_owned_elf import inspect_owned_object\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 380,
+          "current_end": 382,
           "current_lines": [
             "        \"receipt_cargo_helper_sha256\": hashlib.sha256(receipt_helper_bytes).hexdigest(),\n",
             "        \"fd_receipt_cargo_helper_sha256\": hashlib.sha256(fd_receipt_helper_bytes).hexdigest(),\n"
@@ -5026,16 +5094,16 @@
           "original_lines": []
         },
         {
-          "current_start": 373,
-          "current_end": 374,
+          "current_start": 384,
+          "current_end": 385,
           "current_lines": [
             "        \"producer_source_transport_cargo_helper_sha256\": hashlib.sha256(producer_transport_helper_bytes).hexdigest(),\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 381,
-          "current_end": 383,
+          "current_start": 392,
+          "current_end": 394,
           "current_lines": [
             "        \"shared_fd_driver_sha256\": hashlib.sha256(shared_inputs[shared_fd_driver]).hexdigest(),\n",
             "        \"shared_fd_cargo_helper_sha256\": hashlib.sha256(shared_inputs[shared_fd_helper]).hexdigest(),\n"
@@ -5043,25 +5111,38 @@
           "original_lines": []
         },
         {
-          "current_start": 419,
-          "current_end": 421,
+          "current_start": 401,
+          "current_end": 406,
           "current_lines": [
+            "    if owned_profile:\n",
+            "        record.update(gaussian_pairwise_allocator_profile=owned_profile,\n",
+            "                      owned_build_helper_sha256=hashlib.sha256(owned_inputs[ROOT / \"owned_allocator_backend.py\"]).hexdigest(),\n",
+            "                      owned_cargo_helper_sha256=hashlib.sha256(owned_inputs[ROOT / \"cargo_owned_build.rs\"]).hexdigest(),\n",
+            "                      owned_object_helper_sha256=hashlib.sha256(owned_inputs[ROOT / \"cargo_owned_object.rs\"]).hexdigest())\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 435,
+          "current_end": 438,
+          "current_lines": [
+            "        source_inputs.update(owned_inputs)\n",
             "        source_inputs[receipt_helper_path] = receipt_helper_bytes\n",
             "        source_inputs[fd_receipt_helper_path] = fd_receipt_helper_bytes\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 423,
-          "current_end": 424,
+          "current_start": 440,
+          "current_end": 441,
           "current_lines": [
             "        source_inputs[producer_transport_helper_path] = producer_transport_helper_bytes\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 452,
-          "current_end": 464,
+          "current_start": 469,
+          "current_end": 481,
           "current_lines": [
             "        receipt_engine = receipt_backend.NativeLinkReceipt(\n",
             "            ROOT, args.native_link_receipt, hepta, lock, assemble_program,\n",
@@ -5079,8 +5160,8 @@
           "original_lines": []
         },
         {
-          "current_start": 487,
-          "current_end": 491,
+          "current_start": 504,
+          "current_end": 508,
           "current_lines": [
             "            if receipt_engine is not None:\n",
             "                prepared[receipt_backend.AUXILIARY] = receipt_engine.prepared\n",
@@ -5090,8 +5171,8 @@
           "original_lines": []
         },
         {
-          "current_start": 516,
-          "current_end": 526,
+          "current_start": 533,
+          "current_end": 543,
           "current_lines": [
             "        if receipt_engine is not None:\n",
             "            receipt_engine.build(output, compiler, component_compile, inspect_selfhost_object,\n",
@@ -5107,8 +5188,16 @@
           "original_lines": []
         },
         {
-          "current_start": 537,
-          "current_end": 539,
+          "current_start": 549,
+          "current_end": 550,
+          "current_lines": [
+            "            owned = owned_profile and name == owned_backend.MODULE\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 555,
+          "current_end": 557,
           "current_lines": [
             "                    if name == \"model_metadata_lookup\":\n",
             "                        raise ValueError(\"Model metadata dynamic extents require the complete B3 borrowed-buffer path\")\n"
@@ -5116,8 +5205,81 @@
           "original_lines": []
         },
         {
-          "current_start": 651,
-          "current_end": 652,
+          "current_start": 570,
+          "current_end": 580,
+          "current_lines": [
+            "                if owned:\n",
+            "                    row[\"object_inventory\"] = inspect_owned_object(obj.read_bytes())\n",
+            "                    row[\"allocator_profile\"] = owned_profile\n",
+            "                    row[\"allocation_domain\"] = {\"maximum_live_payload_bytes\": 62984,\n",
+            "                        \"maximum_seed_allocations\": 3, \"maximum_step_allocations\": 4,\n",
+            "                        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\"}\n",
+            "                else:\n",
+            "                    row[\"object_inventory\"] = (inspect_scalar_object(obj.read_bytes())\n",
+            "                                               if profile == \"u64-pair-to-u64-v1\"\n",
+            "                                               else inspect_selfhost_object(obj.read_bytes()))\n"
+          ],
+          "original_lines": [
+            "                row[\"object_inventory\"] = (inspect_scalar_object(obj.read_bytes())\n",
+            "                                           if profile == \"u64-pair-to-u64-v1\"\n",
+            "                                           else inspect_selfhost_object(obj.read_bytes()))\n"
+          ]
+        },
+        {
+          "current_start": 582,
+          "current_end": 584,
+          "current_lines": [
+            "                               \"-z\", \"relro\", \"-z\", \"now\", \"--build-id=none\", \"--hash-style=gnu\",\n",
+            "                               str(obj), *([\"-lc\"] if owned else []), \"-o\", str(library)]\n"
+          ],
+          "original_lines": [
+            "                               \"-z\", \"relro\", \"-z\", \"now\", \"--build-id=none\", \"--hash-style=gnu\", str(obj), \"-o\", str(library)]\n"
+          ]
+        },
+        {
+          "current_start": 608,
+          "current_end": 610,
+          "current_lines": [
+            "                if symbols != {\"defined\": frozenset({public_symbol}),\n",
+            "                               \"undefined\": frozenset({\"calloc\", \"free\"}) if owned else frozenset()}:\n"
+          ],
+          "original_lines": [
+            "                if symbols != {\"defined\": frozenset({public_symbol}), \"undefined\": frozenset()}:\n"
+          ]
+        },
+        {
+          "current_start": 614,
+          "current_end": 617,
+          "current_lines": [
+            "                if owned:\n",
+            "                    row[\"named_owned_inventory\"] = owned_backend.inspect_named_object(named_bytes, public_symbol)\n",
+            "                    owned_backend.require_same_relocations(row[\"object_inventory\"], row[\"named_owned_inventory\"])\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 645,
+          "current_end": 646,
+          "current_lines": [
+            "                        *([\"-lc\"] if owned else []), \"-o\", str(named_library),\n"
+          ],
+          "original_lines": [
+            "                        \"-o\", str(named_library),\n"
+          ]
+        },
+        {
+          "current_start": 659,
+          "current_end": 660,
+          "current_lines": [
+            "                    \"defined_symbols\": sorted(symbols[\"defined\"]), \"undefined_symbols\": sorted(symbols[\"undefined\"]),\n"
+          ],
+          "original_lines": [
+            "                    \"defined_symbols\": sorted(symbols[\"defined\"]), \"undefined_symbols\": [],\n"
+          ]
+        },
+        {
+          "current_start": 681,
+          "current_end": 682,
           "current_lines": [
             "                naming_builder=naming_engine, shared_builder=shared_engine, module=name)\n"
           ],
@@ -5126,8 +5288,8 @@
           ]
         },
         {
-          "current_start": 662,
-          "current_end": 663,
+          "current_start": 692,
+          "current_end": 693,
           "current_lines": [
             "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish([*lock[\"modules\"], *lock.get(\"platform_components\", [])])\n"
           ],
@@ -5136,12 +5298,15 @@
           ]
         },
         {
-          "current_start": 684,
-          "current_end": 718,
+          "current_start": 714,
+          "current_end": 751,
           "current_lines": [
             "        try:\n",
             "            for name, row in record[\"modules\"].items():\n",
-            "                write_link_receipt(output, name, row, record, report_hash, emitter=receipt_engine)\n",
+            "                if row.get(\"allocator_profile\"):\n",
+            "                    owned_backend.write_receipt(output, name, row, record, report_hash, LINK_FIELDS)\n",
+            "                else:\n",
+            "                    write_link_receipt(output, name, row, record, report_hash, emitter=receipt_engine)\n",
             "            fd_build.write_receipt(output, record, report_hash, emitter=fd_receipt_engine)\n",
             "            if fd_receipt_engine is not None:\n",
             "                fd_receipt_engine.finish(lock.get(\"platform_components\", []), report_hash)\n",
@@ -5215,7 +5380,7 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "b7428f551ca9fe8022b9e2d7f0d3bf9e9b799ed4f0576805f133a7fa1aaa1bb7",
+      "current_sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6",
       "changes": [
         {
           "current_start": 173,
@@ -5227,7 +5392,7 @@
         },
         {
           "current_start": 175,
-          "current_end": 199,
+          "current_end": 200,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
@@ -5252,35 +5417,40 @@
             "    \"knowledge_support_normalize\",\n",
             "    \"memory_projection_digest\",\n",
             "    \"memory_projection_canonicalize\",\n",
-            "    \"neuron_phase_belief\"\n"
+            "    \"neuron_phase_belief\",\n",
+            "    \"gaussian_pairwise_frame\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 202,
-          "current_end": 204,
+          "current_start": 203,
+          "current_end": 206,
           "current_lines": [
             "    \"prefix_admission\": \"u64-pair-to-u64-v1\",\n",
-            "    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\"\n"
+            "    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\",\n",
+            "    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\"\n"
           ],
           "original_lines": [
             "    \"prefix_admission\": \"u64-pair-to-u64-v1\"\n"
           ]
         },
         {
-          "current_start": 213,
-          "current_end": 218,
+          "current_start": 215,
+          "current_end": 222,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\",\n",
             "    \"native_turn_capture_state\": \"worker-capture-state-owned-slice-extents-v1\",\n",
             "    \"knowledge_support_normalize\": \"knowledge-support-normalize-owned-slice-extents-v1\",\n",
-            "    \"memory_projection_canonicalize\": \"memory-projection-canonicalize-owned-slice-extents-v1\"\n"
+            "    \"memory_projection_canonicalize\": \"memory-projection-canonicalize-owned-slice-extents-v1\"\n",
+            "  },\n",
+            "  \"gaussian_pairwise_allocator_profile\": \"libc-calloc-free-v1\"\n"
           ],
           "original_lines": [
-            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\"\n"
+            "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\"\n",
+            "  }\n"
           ]
         }
       ]
