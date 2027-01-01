@@ -27,3 +27,17 @@ Newton 的按文件整合不改变来源分支仍可 ancestry-diverged 的事实
 以上第6–7项描述本轮独立v1/v2/v3参考的归档选择。在固定18c4d411，主干另有32位stored-Bellman任意先验研究实现及独立finite-utility扩展。三者的schema、wire、预算、State和source/runtime不同；64位loader实际重求解，另两种重建轨道并核保存Bellman行，不调用其策略求解器，但并非零计算。
 
 旧“相同schema”提醒只涉及64位规范头与已归档v3参考，新32位schema本来就不同。统一入口现在显式列出各profile，保持冻结源码和原资格；没有静默fallback、改wire或把源派生当资格继承。完整源码和计量依据见[接口核对](../cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)。随后d6c847e新增有限剩余额度扩展，与有限终端效用属于不同轴。
+
+## 20270101 状态合并与固定增量快照
+
+本次归并导航与状态索引，保留以上历史整合记录及主干并发成果。
+
+1. 将8774→7ef的完整路径/blob差量与选定语义审阅整理为[固定快照](audit_snapshot_8774_7ef/README_ZH.md)：294提交、3393变化、57原文身份；10源码全文、33报告/理论全文和12份Rust变化diff分别记录。上一轮37仓清点、273命名分支与本轮固定主干截面不合称所有证明已审。
+2. 建立[机器台账](BLOCKER_REGISTRY_20270101.json)和[说明](BLOCKER_REGISTRY_20270101_ZH.md)。B1/B2的固定域已有后续闭合成果，通用化、严格误差、真实owner与任务采用仍列出可验收下一步。
+3. R19在原目录承接解析核增加执行层。v4本地726项、独审20项通过；v1失败、v3反例和v3原724项Colab结果不改写。v4原726项云端资格已另行回取与核源，原自有资源释放确认，原724记录与v3逐项相等。
+4. phase补件给出平滑读出误差与不可替代反例，不另起生产传播入口；7文件已在6c5963c58cafc8aef3987d9c7fe20b0def02a717加法发布。
+5. Source02复用既有源/协议，在原managed V8执行一次：3头27行117Q、729参考、14拒绝、1579事件。28文件已在fbff98c487ae76baea5583a3044927de201980f0发布。H/M候选策略求解0；不改名包装为通用compiler。历史FROZEN与实际终态分开。
+6. 并发连续先验长流、计数核真实构建、57源Rust失败门及四相位belief的实际Python/HIA面板均保留原身份。构建不等于native数值；同一6000条任务的两条数值路径不计12000独立样本；Erlang-2隐藏标签模型不等于确定不应期。
+7. 旧任意先验v3原请求继续reconciliation；新云结果和本地恢复对照不关闭其allocate UNKNOWN，不授权释放无本任务归属的会话。
+
+冻结依赖和相同blob按源身份保留；状态归并不删除失败/源闭包，不将不同wire/runtime包装成静默fallback。DELIVERY_20261231.json原历史字段保持，新增continuation指向本台账。每个既有入口读取时的base commit/blob已记录；发布须对当前分支重新核对，不能覆盖并发内容。
