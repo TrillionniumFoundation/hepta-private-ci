@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.ndu-l2.source-bindings.v1",
+  "prior_derivation": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "41802cdabb403d2601a4bfed0506138ecca9ba2c",
+    "blob": "48480fcc289d2ac6e77eb8ebce48cf611df275f3",
+    "bytes": 13987,
+    "sha256": "83b0ce860b542a169b3d84c3170cfc98dc45f7155a135341f05e0c8ec03c8f8e"
+  },
+  "prior_full_text_read": true,
+  "relationship": "RESTATEMENT_AND_SCOPE_REFINEMENT_NOT_A_NEW_NDU_METHOD",
+  "formal_target": {
+    "mean": "E G",
+    "variance": "Var G",
+    "beta_domain": "finite beta>=0",
+    "delta_domain": "finite delta>0",
+    "return_domain": "real L2 complete net payoff",
+    "local_cap": "finite V>=0 for every compared endpoint"
+  },
+  "evidence_boundary": {
+    "actual_checkpoint": false,
+    "actual_model_inputs": false,
+    "actual_payoff_samples": false,
+    "negative_Brier_to_complete_return_bridge": false,
+    "digest_to_error_bridge": false
+  },
+  "externally_reviewed_message": "HIA peer confirmed lemma, sharpness, W2 scope, acceptance and adaptive qualifications before final source review; message-level math check is not an execution approval.",
+  "new_math_source": "THEOREM_AND_ACCEPTANCE_ZH.md",
+  "reference_source": "source/rational_acceptance.py",
+  "finite_test_protocol_only": true
+}

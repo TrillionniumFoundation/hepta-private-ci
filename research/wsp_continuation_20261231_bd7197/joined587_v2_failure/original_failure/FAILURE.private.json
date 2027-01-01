@@ -1,0 +1,69 @@
+{
+  "actual_cgroup_observation": {
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max": "1073741824",
+    "nice": 15,
+    "observed_not_inferred_from_H_request": true,
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2d28ce8b5-5600-18da.service"
+  },
+  "actual_cgroup_observation_file": {
+    "bytes": 1072,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2.DIRECT_RIDGE_once/phase/CGROUP_OBSERVATION.private.json",
+    "sha256": "541f62e5c4b0276bff395141c8128989098eb4e147936f65cae3d9b2d896d536"
+  },
+  "all_three_SQL_states_and_original_journal_require_observation": true,
+  "attempt_and_entry_counts_are_started_operations": true,
+  "boundary_initialization_completed": true,
+  "counts_finalized": false,
+  "exception": {
+    "message": "E_HIA_VERIFIED_SOURCE: registered source is unavailable",
+    "type": "VerifiedSourceRejected"
+  },
+  "local_unknown_marker": false,
+  "no_release_retry_inverse_guess_or_automatic_retirement": true,
+  "norm_counts_snapshot": {
+    "compile_entries": 0,
+    "complete_word_pairs": 0,
+    "effective_F32_image_files": 0,
+    "formal_image_path_captures": 0,
+    "merge_reference_calls": 0,
+    "native_calls_reported": 0,
+    "native_full_success_cases": 0,
+    "native_runner_entries": 0,
+    "native_runner_terminal_returns": 0,
+    "original_norm_calls": 0,
+    "page_reference_calls": 0,
+    "reference_runner_entries": 0,
+    "sdk_acquire_attempts": 0,
+    "sdk_acquire_completed": 0,
+    "sdk_release_attempts": 0,
+    "sdk_release_completed": 0,
+    "service_constructor_attempts": 0,
+    "service_constructor_completed": 0
+  },
+  "parameter_compile_entry_attempts": 0,
+  "parameter_counts_snapshot": {
+    "acquire_attempts": 0,
+    "acquire_completed": 0,
+    "constructor_attempts": 0,
+    "constructor_completed": 0,
+    "release_attempts": 0,
+    "release_completed": 0
+  },
+  "parameter_reported_calls": 0,
+  "parameter_runner_entries": 0,
+  "parameter_runner_terminal_returns": 0,
+  "production_adoption_count": 0,
+  "restoration_not_inferred_from_worker_exit": true,
+  "return_completed_counts_are_only_completed_lower_bounds": true,
+  "same_image_counts_snapshot": {},
+  "schema": "hepta.target-word.original-owner587.failure.v1",
+  "status": "failed_or_unknown_no_retry",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_loaded_source.py\", line 93, in _read_source\n    descriptor = _open_source_without_symlinks(path)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_loaded_source.py\", line 82, in _open_source_without_symlinks\n    following = _source_io.open(name, directory_flags, dir_fd=parent)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/source/owner587_guards.py\", line 32, in audit\n    return super().audit(event,args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/upstream_fullnorm/source/bound_open_guard.py\", line 375, in audit\n    self.reject(\"OPAQUE_RELATIVE_OPEN_NOT_AUTHORIZED\", relative=True)\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/upstream_fullnorm/source/bound_open_guard.py\", line 325, in reject\n    raise PermissionError(code)\nPermissionError: OPAQUE_RELATIVE_OPEN_NOT_AUTHORIZED\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/source/owner587_worker.py\", line 30, in main\n    result=run(b)\n           ^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/source/controller587.py\", line 164, in run\n    b.make_parameter_service()\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/source/owner587_boundary.py\", line 229, in make_parameter_service\n    self.due(50);selectors=self.ordinary_selectors()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-target-word-owner587-bd719729-v2/upstream_fullnorm/source/norm90_common.py\", line 281, in ordinary_selectors\n    observed[name]=getattr(importlib.import_module(\"hepta.\"+module),name)() is None\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1331, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_compiler_producer.py\", line 15, in <module>\n    from .hia_program_selfhost import (PROFILE, KEYWORD_SCHEMA, TARGET, _Selection,\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_program_selfhost.py\", line 31, in <module>\n    from .hia_json_preflight_native import _source_resource_path\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_json_preflight_native.py\", line 75, in <module>\n    SOURCE = _source_resource_path('examples/hia_bootstrap/json_preflight.hepta')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_json_preflight_native.py\", line 71, in _source_resource_path\n    from .hia_native_admission_io import source_resource_path\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_native_admission_io.py\", line 354, in <module>\n    from .hia_loaded_source import register_loaded_module as _register_loaded_source\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_loaded_source.py\", line 229, in <module>\n    register_loaded_module(__name__)\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_loaded_source.py\", line 164, in register_loaded_module\n    raw = _read_source(source)\n          ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f/hepta/hia_loaded_source.py\", line 115, in _read_source\n    raise VerifiedSourceRejected(\"E_HIA_VERIFIED_SOURCE: registered source is unavailable\") from exc\nhepta.hia_loaded_source.VerifiedSourceRejected: E_HIA_VERIFIED_SOURCE: registered source is unavailable\n",
+  "unconfirmed_norm_frames": [],
+  "unconfirmed_parameter_frames": [],
+  "zero_confirmed_calls_not_proof_of_zero_physical_work": true
+}

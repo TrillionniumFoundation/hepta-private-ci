@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.posterior-two-parameter.proposed-research.v1",
+  "status": "SOURCE_ONLY",
+  "scientific_execution_admitted": false,
+  "family": {
+    "formula": "a'_h=gamma+alpha*(a_h-mean(a))",
+    "mean": "unweighted exact arithmetic mean over the 12 decoded effective coefficients",
+    "alpha_domain": [
+      "0",
+      "1"
+    ],
+    "gamma_nonnegative": true,
+    "old24": "current primary words unchanged",
+    "parent": "original zero-q parent",
+    "budget": "original RMS effective-difference L1 <= 4"
+  },
+  "stage_A": {
+    "objective": "Only determine the protected alpha=0 slice and exact F32 half-word interval.",
+    "inputs": "7 original joint_positive.PINS TRAIN files, current primary/parent originals, original RMS and constraint identities.",
+    "train_rows": 384,
+    "protected_rows_per_stem": 354,
+    "stems": [
+      "hcsn",
+      "ewma"
+    ],
+    "halfspaces_per_stem": 370,
+    "derive_calls": 2,
+    "interval_calls": 2,
+    "grid_searches": 4,
+    "grid_iterations_per_search_max": 31,
+    "original_anchor": "(1,mean(a)) must pass for original stored-q. Otherwise stop SOURCE_OR_CONSTRUCTION_DISCREPANCY.",
+    "candidate_materializations": 0,
+    "score_calls": 0,
+    "solver_calls": 0,
+    "filter_calls": 0,
+    "RNG_calls": 0,
+    "planned_limits": {
+      "wall_s": 30,
+      "cpu_s": [
+        20,
+        22
+      ],
+      "AS_bytes": 268435456,
+      "one_CPU": true,
+      "file_bytes": 8388608,
+      "total_output_bytes": 33554432,
+      "retries": 0
+    },
+    "missing_before_actual": [
+      "Complete input descriptor freeze",
+      "Strict decoder/owner/counters/environment",
+      "Independent source review and Root one-shot admission"
+    ],
+    "outputs": "Complete exact rational halfspaces/anchor excesses/alpha=0 interval/F32 bounds and all source-byte identities."
+  },
+  "future_candidate": {
+    "admitted": false,
+    "if_alpha_zero_words_exist": "Sole predeclared minimum-gamma/cost half-word, common to all hypotheses. No diagnostic-label selection.",
+    "otherwise": "Report alpha=0 only. Any 2D solve needs separate freeze; proposed lexicographic minimum alpha then gamma.",
+    "stored_checks": "Redecode all target words, exact parent budget and original 354 guard; original two-dot actual consumer; preserve all old24 and non-target bytes; always restore on failure.",
+    "fresh_quality": "Existing64 streams are exposed. New evaluation source/seed namespace must be frozen before access."
+  },
+  "gaussian_extension": {
+    "admitted": false,
+    "old_q_not_substitutable": true,
+    "original_anchor_inherited": false,
+    "requires": "Separately frozen causal Gaussian TRAIN/protection state generation, all33x33 sign states, p-major/h-minor24 mapping, normalization/F64 model, observation/reset/terminal roles, fixed original parent/RMS."
+  },
+  "limits_of_claim": [
+    "No actual task payoff epsilon",
+    "No financial/continuation/NDU improvement claim",
+    "Alpha changes association and hypothesis-mass-weighted gain together",
+    "No positive-adoption authority"
+  ],
+  "actual_source_imports": 0,
+  "actual_array_decodes": 0,
+  "actual_numeric_calls": 0
+}

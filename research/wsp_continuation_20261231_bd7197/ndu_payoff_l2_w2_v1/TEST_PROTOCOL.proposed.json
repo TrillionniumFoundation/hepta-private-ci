@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.ndu-l2.proposed-test-protocol.v1",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "root_authorization_required": true,
+  "scope": "One future stdlib-only comparison of sixteen fixed literal cases; no real payoff estimation.",
+  "source_entry": "source/rational_acceptance.py:evaluate_conditional_bound",
+  "planned_component_function_calls": 16,
+  "planned_arithmetic_returns": 7,
+  "planned_expected_rejections": 9,
+  "future_independent_oracle": "fractions.Fraction formulas for kappa-square comparisons and the full lower bound; exact values and strict signs, without rounded decimals.",
+  "limits": {
+    "wall_seconds": 10,
+    "cpu_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "address_space_bytes": 268435456,
+    "max_output_file_bytes": 4194304,
+    "max_output_tree_bytes": 16777216,
+    "processes": 1,
+    "retries": 0
+  },
+  "requirements_before_dispatch": [
+    "Freeze an actual bounded runner and environment.",
+    "Independent review of that exact runner and this component.",
+    "Root create-only execution identity and admission.",
+    "Persist intent before cases and actual external exit after them; retain failure prefixes."
+  ],
+  "forbidden": [
+    "model",
+    "forward",
+    "gradient",
+    "training",
+    "RNG",
+    "sampling",
+    "optimizer",
+    "solver",
+    "SDK",
+    "HIA",
+    "native target",
+    "network",
+    "actual candidate or payoff data"
+  ],
+  "current_execution": {
+    "target_function_calls": 0,
+    "independent_fraction_evaluations": 0,
+    "model_calls": 0,
+    "HIA_calls": 0,
+    "SDK_calls": 0,
+    "native_calls": 0
+  },
+  "expectations_are_not_observed_results": true,
+  "actual_task_covered": false,
+  "production_adoption_admitted": false
+}
