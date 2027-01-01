@@ -1,0 +1,42 @@
+{
+  "schema": "ndu.repository.root-acceptance.v1",
+  "status": "PASS",
+  "fixed_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "packet": {
+    "bytes": 591657,
+    "sha256": "7edba323a6d8b8af4828da649f82784daa3942598fd2b9ba05f2e01020afdc88",
+    "git_blob": "3a8960775e0f9a29ce1773cf679052092ea62e09"
+  },
+  "all_members_checked": 27,
+  "source_git_objects_checked": 15,
+  "new_canonical_source_bytes": 70631,
+  "new_canonical_source_lines": 2025,
+  "review_basis": "Delegated complete seven canonical semantic reads; root complete notes and the source contexts below.",
+  "root_source_contexts": [
+    "exec_policy.rs 1-100,435-542",
+    "session/handlers.rs 190-232",
+    "session/mod.rs 2525-2675",
+    "request_disconnect.rs 1-45",
+    "network_approval.rs 231-355,850-870,922-951,1005-1028"
+  ],
+  "root_did_not_reread_all_canonical_source_lines": true,
+  "ordered_full_field_delta_checked": true,
+  "accepted_before": 1977,
+  "accepted_after": 1984,
+  "remaining_before": 1921,
+  "remaining_after": 1914,
+  "fixed_denominator": 3898,
+  "supporting_source_extra_credit": 0,
+  "current_identity_extra_credit": 0,
+  "source_finding": "Started blocking policy append can outlive its async caller, while that caller owns both the semaphore permit and the later ArcSwap publication.",
+  "counterevidence": "The live network proxy updates first; pending owner publishes its applied decision on Drop. No permission bypass or runtime incident is asserted.",
+  "api_contract_sources": [
+    "https://docs.rs/tokio/1.53.3/tokio/task/fn.spawn_blocking.html",
+    "https://docs.rs/tokio/1.53.3/tokio/task/struct.JoinHandle.html"
+  ],
+  "repair_status": "Inspect real blocking writer and construction/test contracts before a narrow lifetime patch.",
+  "rust_test_runs": 0,
+  "h_calls": 0,
+  "model_or_provider_calls": 0,
+  "library_file_id": "libfile_fde3_f-bcbba2e143548191a509d16ac3198b40_8da960a3c0b48191a74898256d846263"
+}
