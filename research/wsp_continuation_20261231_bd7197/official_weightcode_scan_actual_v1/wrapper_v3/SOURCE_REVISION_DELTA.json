@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.weightcode.scan.wrapper-source-revision.v1",
+  "revision": 3,
+  "previous_tree": "1d4649e9fcd7ba21f294f1b9b03256ccd14d4cd4",
+  "previous_freeze_sha256": "9737635bf35d61a9fdb110752559fa1958ff506ff522798f7b80bb69477f2d8d",
+  "changed_only": [
+    "source/once_common.py:preparation_costs",
+    "PROTOCOL_ZH.md:version_header_and_cost_section"
+  ],
+  "added": [
+    "PREPARATION_COSTS_TEMPLATE.json"
+  ],
+  "reason": "The legacy download receipt reports a prefix before final fsync. Cost schema v2 forbids inventing an end-to-end total and records unmeasured intervals.",
+  "source_only_delta_checks": {
+    "unchanged_common_prefix_before_preparation_costs": true,
+    "worker_original_bytes_unchanged": true,
+    "supervisor_original_bytes_unchanged": true,
+    "science_algorithms_and_resource_budget_changed": false,
+    "legacy_source_and_metadata_receipts_preserved": true,
+    "new_source_parse_compile_import_or_execution": 0
+  },
+  "execution_admitted": false,
+  "cost_contract": {
+    "schema": "hepta.weightcode.scan.preparation-costs.v2",
+    "coverage": "reported_measurements_only",
+    "cost_ledger_closed": false,
+    "end_to_end_total": null
+  }
+}

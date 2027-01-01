@@ -1,5 +1,23 @@
 # Hepta WSP：实际权重、解析修复与原生组件
 
+## 2027-01-01 04:49（America/New_York）：官方重放和解析组件取得实际结果
+
+[官方SCAN实际包](official_weightcode_scan_actual_v1/actual_once_v1/README_ZH.md)与[独立审查](official_weightcode_scan_actual_v1/independent_review/ACTUAL_INDEPENDENT_REVIEW.json)已完成。固定作者程序在803975个参数中改变257个，生成子模型canonical SHA与作者记录完全一致。新任务2568条的整句正确率从0提高到2563/2568（99.80529595%）；旧任务1000条保持996/1000，没有新增损坏。外部job正常exit0、完整日志持久化、worker与全部直接子进程回收。
+
+该结果定位出一个可复现的结构修复：将jump embedding移到已有primitive的中心，并联动I_JUMP输出行与bias。它有20次forward/22396行的成本，其中宿主10次是逐次事件记录，程序内部10次来自固定源码和成功控制流推定；梯度更新0。程序枚举完整20910条语法输入，对13203条旧命令做模型输出校准，并探测964条jump组合，因此不声称测试输入未见或完全不使用标签。64条旧经验标签只参与诊断；新任务测试标签未传给编辑程序。本次忠实重放没有重新运行作者GPT搜索，也没有证明Hepta收益。
+
+[WeightLoop官方组件](weightloop_reference_component_v1/README_ZH.md)的两条合成测试各执行一次，独审通过。解析分支用一次线性求解得到舍入后目标0.0018456309313993483，80步Adam得到0.0018456421547249904，起点均为0.1912186093145886。实际共2次fit、87次目标计算和87个梯度向量；解析分支没有梯度更新，但不能称零梯度计算。返回容器F64，只有授权坐标量化成F32。这两条测试重建相同seed的同一问题，不能扩大为四个完整checkpoint、整网原生编辑或端到端泛化。
+
+计时分别保留：SCAN作者update为22.066909522秒，owner终态fsync前为34.576240493秒，cgroup CPU前缀125.034699秒；WeightLoop外部工具wall为1.897638221秒。它们覆盖范围不同，不相加为端到端成本，也不据此跨模型宣布加速倍数。SCAN实际CPUQuota4核、MemoryMax2GiB，优先Colab/Kaggle的已有常规路线失败保留，使用ROG后备资源。
+
+Pocket原生SDK已进入真实metadata执行。旧源路径物化完成后，metadata暴露具体dir_fd审计兼容缺陷，目标compile/native/lease均在入口前停止，失败与退出证据保留。修复采用实际父fd的固定祖先身份及原loader代码对象校验，新v2源码独审中；不能把静审或封包记作原生资格成功。
+
+下一组已写成独立冻结草稿：E/H/B三组参数的完整8格消融，加同257坐标的两条原Adam轨迹及8个预设快照，全部报告、不用test择优。此组尚未运行。它将比较相同parent/参数位置/65条监督数据；输入探测与计算预算仍不相同，结论必须明确这个差别。
+
+生产采用0，真实下单0。Pocket小幅Brier改善仍没有变为收益改善；实际whole-A浮点后端、原生编辑事务、fresh金融监督和NDU完整收益耦合仍须闭合。没有将连续20小时研究或全部blocker完成标记为真。
+
+## 此前阶段记录（保留当时状态）
+
 当前结论见[完整报告](WSP_CONTINUATION_REPORT_ZH.md)和[接受状态](CURRENT_EVIDENCE_STATUS.json)。原件、失败与UNKNOWN保留。生产采用0，真实下单0，全部blocker尚未闭合。
 
 ## 最新源码与证明增量

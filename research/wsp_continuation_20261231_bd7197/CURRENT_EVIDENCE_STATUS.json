@@ -28,7 +28,8 @@
       "plan_calls": 0,
       "execute_calls": 0,
       "route": "ROG fallback executed once and independently reviewed; normal cloud profile findings preserved, no selector or resource-contract changes."
-    }
+    },
+    "latest_normal_control_plane_observation": "ROG durable process start/status/read and bounded file reads worked for the actual jobs listed above. Colab/Kaggle earlier normal-route failures remain recorded; no account rotation or policy change."
   },
   "preserved_science": {
     "decoder_arms": 10,
@@ -197,7 +198,7 @@
     "rng_calls": 0,
     "training_steps": 0
   },
-  "updated_at_utc": "2027-01-01T08:40:40Z",
+  "updated_at_utc": "2027-01-01T09:49:07Z",
   "upstream_last_pinned_main": "4a5867e73cb34d5ce532768e6c295c4739046b57",
   "upstream_latest_observed_main": "e367716b6b1edc02d3670bcdc9f52dfe51c1003d",
   "upstream_latest_deep_reviewed_main": "e9f798dd2d6d34872a6d1df0789c98d080e9c5a8",
@@ -934,16 +935,73 @@
     "new_scientific_calls": 0
   },
   "official_weightcode_scan": {
-    "path": "official_weightcode_scan_reproduction_v1",
-    "status": "METADATA_PREPARED_SCIENCE_NOT_RUN",
+    "status": "COMPLETED_EXACT_PUBLISHED_SESSION_REPLAY_AND_INDEPENDENT_SAVED_EVIDENCE_REVIEW",
+    "component_path": "official_weightcode_scan_actual_v1",
+    "component_tree": "116fe98168f4fa66d25fa0b710327387f8450761",
     "source_commit": "401fe225f9553156a6f34bfa723dc965ee33a096",
     "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
-    "metadata_job_id": "1a2d05794c9-17916-cc2",
-    "source_files": 242,
-    "data_files": 19,
-    "program_calls": 0,
-    "model_forwards": 0,
-    "control_read_status": "UNKNOWN_MCP_TIMEOUT"
+    "session": "s9be29c2c302e4daa",
+    "job_id": "1a2d096d056-5600-5b",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "worker_reaped": true,
+    "parent_canonical_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "child_canonical_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "exact_author_child": true,
+    "n_weights": 803975,
+    "n_changed": 257,
+    "new_test": {
+      "n": 2568,
+      "base_correct": 0,
+      "child_correct": 2563
+    },
+    "old_test": {
+      "n": 1000,
+      "base_correct": 996,
+      "child_correct": 996,
+      "fixed": 0,
+      "broken": 0
+    },
+    "observed_host_forward_calls": 10,
+    "observed_host_forward_rows": 7201,
+    "program_forward_calls_source_inferred": 10,
+    "program_forward_rows_source_inferred": 15195,
+    "successful_total_forward_calls": 20,
+    "successful_total_forward_rows": 22396,
+    "gradient_steps": 0,
+    "optimizer_steps": 0,
+    "new_LLM_search_calls": 0,
+    "held_out_inputs_unseen": false,
+    "editor_uses_old_experience_labels_for_diagnostics": true,
+    "original_driver_update_s": 22.06690952200006,
+    "owner_prefix_before_terminal_fsync_s": 34.57624049300284,
+    "cgroup_cpu_prefix_s": 125.034699,
+    "full_end_to_end_cost": null,
+    "actual_cgroup_cpu_quota_cores": 4,
+    "actual_cgroup_memory_max_bytes": 2147483648,
+    "local_text_files": 18,
+    "remote_only_binary_manifest_files": 7,
+    "independent_review_tree": "dd799d651c4bf182fd615ba93873f7ba579131e3",
+    "claims_not_established": [
+      "GPT search reproduced",
+      "prospective unseen-input generalization",
+      "matched training superiority",
+      "Hepta financial benefit",
+      "live same-buffer rollback"
+    ],
+    "earlier_metadata_only_observation": {
+      "path": "official_weightcode_scan_reproduction_v1",
+      "status": "METADATA_PREPARED_SCIENCE_NOT_RUN",
+      "source_commit": "401fe225f9553156a6f34bfa723dc965ee33a096",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "metadata_job_id": "1a2d05794c9-17916-cc2",
+      "source_files": 242,
+      "data_files": 19,
+      "program_calls": 0,
+      "model_forwards": 0,
+      "control_read_status": "UNKNOWN_MCP_TIMEOUT"
+    }
   },
   "threshold_planner": {
     "path": "experiments/weight/hmm_threshold_planner_v1",
@@ -952,5 +1010,69 @@
     "semantic_issuer_installed": false,
     "default": "NOT_COVERED",
     "published_runtime_commit": "b130e4b0cfbc5ff752bbaaad0416a51ba3029c2a"
+  },
+  "weightloop_official_reference_components": {
+    "status": "TWO_OFFICIAL_SYNTHETIC_TESTS_PASSED_WITH_INDEPENDENT_REVIEW",
+    "upstream_commit": "cbd76b57e6ecfc0be0fda3c797146cb06e82f7be",
+    "component_tree": "c472e8e9bc5f3567039ba7a14eb4d38f60a3c5f7",
+    "review_tree": "7ff1d84a4095c5304acafc38ad15c0253606d244",
+    "component_path": "weightloop_reference_component_v1",
+    "review_path": "weightloop_reference_component_review_v1",
+    "tests": 2,
+    "fit_calls": 2,
+    "linear_solves": 1,
+    "adam_updates": 80,
+    "objective_evaluations": 87,
+    "gradient_vectors_computed": 87,
+    "analytic_native_rounded_objective": 0.0018456309313993483,
+    "adam_native_rounded_objective": 0.0018456421547249904,
+    "initial_objective": 0.1912186093145886,
+    "returned_container": "float64; only authorized coordinate state quantized to float32",
+    "external_tool_chunk": "06c8ba",
+    "external_exit_code": 0,
+    "external_tool_wall_s": 1.897638221,
+    "scope": "Two deterministic constructions of the same synthetic fixture, not four scientific checkpoints, new independent data, a general lifecycle qualification or Hepta quality."
+  },
+  "latest_sdk_execution": {
+    "scope": "Pocket ordinary SDK metadata, target-native cap 0",
+    "source_stage_original_key_reconciliation": {
+      "job": "1a2d0909595-5600-2f",
+      "reused": false,
+      "exit_code": 0,
+      "files": 10,
+      "AST_parses": 6,
+      "earlier_unknown_transport_record_preserved": true
+    },
+    "first_metadata_input_preparation": {
+      "job": "1a2d08a34c8-5600-5",
+      "exit_code": 1,
+      "reason": "Original source-root binding failed before writes"
+    },
+    "metadata_input_preparation_v2": {
+      "job": "1a2d095d0a7-5600-4d",
+      "exit_code": 0,
+      "metadata_files_created": 3
+    },
+    "phase_job": "1a2d096ada9-5600-58",
+    "phase_exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "worker_reaped": true,
+    "failure": "UNBOUND_TASK_FILE_ACCESS rejected original hia_loaded_source dir_fd-relative component open; propagated VerifiedSourceRejected before service construction",
+    "target_native_confirmed": 0,
+    "compile_entry_snapshot": 0,
+    "counts_finalized": false,
+    "fix_status": "New v2 fixed-fd-ancestor source prepared and undergoing independent review; no v2 phase result yet",
+    "old_failed_source_retained": true,
+    "automatic_phase_retry": false
+  },
+  "scan_factorial_adam_followup": {
+    "status": "SOURCE_PROTOCOL_DRAFT_UNEXECUTED_INDEPENDENT_REVIEW_PENDING",
+    "factorial_arms": 8,
+    "adam_trajectories": 2,
+    "adam_snapshots": 8,
+    "coordinates": 257,
+    "source_freeze_sha256": "b56c90e3d7b9a6d133ad38474ae9e3f8376b1000cd99e684c99c6650165948c7",
+    "new_scientific_calls": 0
   }
 }

@@ -1,0 +1,32 @@
+{
+  "authorization": "Root explicitly authorized the two official synthetic tests once.",
+  "automatic_retries": 0,
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "19.93555133799964s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/bd719729a748/weightloop_reference_component_v1/source/run_official_once.py"
+  ],
+  "cpu_affinity": [
+    0
+  ],
+  "dispatch_count": 1,
+  "kill_grace_s": 2,
+  "schema": "weightloop.official-static-component-execution-intent.v1",
+  "single_use_id": "weightloop_reference_component_v1/run_once",
+  "source_freeze": {
+    "bytes": 1200,
+    "sha256": "b3c5ef4bc32d0d8d19b17a7b6c7c0dc2109f66adaafb5a25c786968c0f82e278"
+  },
+  "success_wall_s": 20,
+  "threads": 1,
+  "worker_rlimit_as": 1073741824,
+  "worker_rlimit_cpu": [
+    15,
+    16
+  ]
+}

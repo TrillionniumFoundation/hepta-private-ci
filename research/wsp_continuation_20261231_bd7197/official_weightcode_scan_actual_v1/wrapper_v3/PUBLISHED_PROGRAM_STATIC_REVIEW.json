@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.weightcode-scan.published-program-static-review.v1",
+  "reviewer": "shadow_resume",
+  "program_static_review_pass": true,
+  "scientific_execution_admitted": false,
+  "inputs": [
+    {
+      "name": "centroid_meanrow_floor.py",
+      "bytes": 6851,
+      "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320"
+    },
+    {
+      "name": "forward.py",
+      "bytes": 5919,
+      "sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0"
+    }
+  ],
+  "readback": {
+    "method": "Full local source read; independent sha256sum/wc; base64 raw read recovered exact bytes because exec stdout adds a presentation newline.",
+    "whole_files_read": true,
+    "target_python_imported": false
+  },
+  "program": {
+    "edit": "Jump embedding becomes mean of walk/look/run. I_JUMP head row becomes mean of old primitive-action rows; bias adds0.9 times minimum model-predicted old identity margin.",
+    "program_invocations": 1,
+    "final_patch": 1,
+    "gradient_steps": 0,
+    "optimizer_steps": 0,
+    "extra_subprocesses": 0,
+    "network_operations": 0,
+    "extra_file_reads": 0,
+    "new_llm_calls": 0,
+    "model_output_calibration": true,
+    "parameter_states": [
+      "base",
+      "embedding-centroid-only probe",
+      "final published child"
+    ],
+    "label_access": "Uses y_old from64 training-replay rows for diagnostics. No gold test labels loaded. Public full-grammar unlabeled inputs include held-out input space.",
+    "diagnostic_computation": "Jump asymmetry/label-conditioned percentiles are printed but do not determine deltas. Their forward calls remain part of exact replay."
+  },
+  "counts_proof": {
+    "grammar_v": 34,
+    "grammar_s": 102,
+    "all_commands": "102+2*102^2=20910",
+    "old_v": 27,
+    "old_s": 81,
+    "old_commands": "81+2*81^2=13203",
+    "composed_jump": "20910-13203-1=7706",
+    "stride8_count": "ceil(7706/8)=964",
+    "program_batches": [
+      64,
+      964,
+      964,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      915
+    ],
+    "program_forward_calls": 10,
+    "program_rows": 15195,
+    "program_chunks512": 31,
+    "host_forward_calls": 10,
+    "host_rows": 7201,
+    "host_chunks512": 18,
+    "total_forward_calls": 20,
+    "total_rows": 22396,
+    "total_chunks512": 49,
+    "proof_not_runtime_observation": true
+  },
+  "floating_semantics": {
+    "forward": "NumPy F64 layernorm/attention/linear, F32 logits; each forward internally chunks at512 rows.",
+    "edit": "Three F64 delta arrays; original patch adds inF64 and casts once toF32; exact identity gates retained.",
+    "no_extra_reference_or_enumeration": "Counts follow loop-bound algebra only; neither _commands nor forward was run."
+  },
+  "limitations": [
+    "No fresh unseen-input experiment: full public grammar is enumerated.",
+    "No original GPT synthesis/session-selection cost reproduced.",
+    "Margin floor covers only baseline-winning W/L/R positions; it does not prove all turn/END retention or finite-precision decisions.",
+    "This is forward-calibrated gradient-free editing, not zero-inference editing.",
+    "Whole wrapper/runtime/input closure and unique root identity remain unadmitted."
+  ],
+  "execution_counters_this_review": {
+    "program_executions": 0,
+    "forward_calls": 0,
+    "model_rows": 0,
+    "grammar_generator_invocations": 0,
+    "optimizer_steps": 0,
+    "new_samples": 0,
+    "ref_mutations": 0
+  }
+}

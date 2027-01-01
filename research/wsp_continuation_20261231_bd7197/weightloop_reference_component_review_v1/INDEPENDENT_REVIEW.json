@@ -1,0 +1,453 @@
+{
+  "schema": "hepta.weightloop.official-static-components.independent-review.v1",
+  "reviewer": "/root/pocket_resume",
+  "verdict": "PASS_NARROW_COMPONENT_EVIDENCE_WITH_EXPLICIT_LIMITATIONS",
+  "review_pass": true,
+  "scope": "Independent static source and saved-artifact audit of the existing one execution; not a second numerical reproduction.",
+  "science_authorization": false,
+  "production_authorization": false,
+  "original_evidence": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "c472e8e9bc5f3567039ba7a14eb4d38f60a3c5f7",
+    "source_freeze_sha256": "b3c5ef4bc32d0d8d19b17a7b6c7c0dc2109f66adaafb5a25c786968c0f82e278",
+    "manifest_sha256": "5f4ce1386665a337d37bbaf227d0c313f3b4f663a4b3bac2076a2531cac92442",
+    "archive": {
+      "path": "WEIGHTLOOP_REFERENCE_COMPONENT_V1_EVIDENCE.zip",
+      "bytes": 29254,
+      "sha256": "27bf3123fd86518bc5e420a6074391ab1be2a8d387b93903ce61ed4251cfb3b8"
+    }
+  },
+  "author_identity": {
+    "repository": "limengran98/WeightLoop",
+    "commit": "cbd76b57e6ecfc0be0fda3c797146cb06e82f7be",
+    "independent_upstream_fetch": true,
+    "files": [
+      {
+        "path": "official/LICENSE",
+        "bytes": 1075,
+        "sha256": "49ec668a70d71356bb8c836367082988dbbc63846f53e5dafeae8d2e502bcf17",
+        "git_blob": "7b89ce8d3567e109d4df7be4af6c0e063c749f73"
+      },
+      {
+        "path": "official/programs/static_reference.py",
+        "bytes": 10850,
+        "sha256": "3511d6783444f44f603fa722329f8be6d6d6ac59a663a30d30e1235161c91630",
+        "git_blob": "9ecba8162777002f2e1efab532528660670f067f"
+      },
+      {
+        "path": "official/tests/test_static_reference.py",
+        "bytes": 1716,
+        "sha256": "6694bb13fdd0cf54188735d5ee7b15c77bacd17e4efec5c97eea184541f04307",
+        "git_blob": "213830ecbac43c114864f383651b7316c9a0907c"
+      }
+    ],
+    "finding": "All three pinned author files match upstream bytes and Git blob IDs exactly. This does not claim a byte audit of the entire upstream repository."
+  },
+  "integrity": {
+    "manifest_files_checked": 22,
+    "git_blob_ids_checked": 23,
+    "source_freeze_files_checked": 7,
+    "zip_members_checked": 23,
+    "zip_crc_checked": true,
+    "zip_local_git_member_set_identical": true,
+    "historical_saved_readback_files_checked": 11,
+    "all_checks_pass": true,
+    "original_evidence_modified": false
+  },
+  "observed_execution": {
+    "single_namespace": "weightloop_reference_component_v1/run_once",
+    "stored_tool_chunk": "06c8ba",
+    "stored_tool_exit_code": 0,
+    "external_returncode": 0,
+    "worker_exit_code": 0,
+    "tests": 2,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "fit_attempts": 2,
+    "fit_returns": 2,
+    "dispatches": 1,
+    "automatic_retries": 0,
+    "timeout_observed": false,
+    "emergency_kill": false,
+    "child_reaped": true,
+    "evidence_level": "Complete saved returned tool object, external/worker terminals, two intent/return pairs and unchanged source. Serialized tool object is not claimed to be original network wire bytes."
+  },
+  "invocation_semantics": {
+    "test_methods_unchanged": true,
+    "original_setUpClass_called_once": true,
+    "observer_changes": "After original setUpClass, one identity observation wrapper replaces the module.fit binding. It calls the saved original callable once with the same args/kwargs and returns the original returned value object; it only records intent/result metadata.",
+    "original_function_body_unchanged": true,
+    "test_fixture": "Each of the two original tests initializes default_rng(11) and draws one 12x1x3 normal Jacobian. These are two constructions of the same deterministic fixture, not two independent datasets.",
+    "source_derived_rng_accounting": {
+      "generator_initializations": 2,
+      "normal_api_calls": 2,
+      "normal_output_values": 72,
+      "raw_engine_draws": "not instrumented / unknown"
+    },
+    "reference_subset": "jac[:3] is from the same synthetic fixture; no independent retention or generalization set."
+  },
+  "accounting": {
+    "derivation_type": "Saved upstream counters plus successful control-flow analysis of the independently byte-matched original source; no new fit/objective/gradient instrumentation or replay.",
+    "analytic": {
+      "argument": "lbfgs",
+      "executed_branch": "loss=mse and optimizer!=adam: numpy.linalg.solve",
+      "linear_solves": 1,
+      "reported_optimizer_steps": 1,
+      "iterative_gradient_updates": 0,
+      "objective_evaluations": 3,
+      "gradient_vectors_computed": 3,
+      "derivation": "initial + optimized + final native-rounded evaluation"
+    },
+    "adam": {
+      "executed_branch": "fixed_adam_budget",
+      "linear_solves": 0,
+      "reported_optimizer_steps": 80,
+      "iterative_gradient_updates": 80,
+      "objective_evaluations": 84,
+      "gradient_vectors_computed": 84,
+      "derivation": "initial + 80 loop evaluations + post-loop + optimized + final native-rounded evaluation"
+    },
+    "total": {
+      "fits": 2,
+      "objective_evaluations": 87,
+      "gradient_vectors_computed": 87,
+      "linear_solves": 1,
+      "adam_updates": 80
+    },
+    "restrictions": [
+      "The analytic branch is not an executed L-BFGS benchmark.",
+      "optimizer_steps=1 on the analytic branch denotes a linear solve, not one gradient update.",
+      "The analytic branch still computes three gradient vectors. It must not be described as zero gradient computation.",
+      "These affine-array gradient calculations are not 87 full neural-network backpropagation passes.",
+      "No exact count of every BLAS/scalar operation is asserted."
+    ]
+  },
+  "f32_scope": {
+    "original_w0": [
+      0.2,
+      -0.1,
+      0.3
+    ],
+    "authorized_indices": [
+      1
+    ],
+    "returned_container": "float64",
+    "state_operation": "result=w0.copy(); update result[ix]; quantize result[ix] to float32 and widen to float64",
+    "stored_byte_checks": [
+      {
+        "index": 0,
+        "stored_parameters_f64_bits_match": true,
+        "untouched_coordinates_bit_equal": [
+          0,
+          2
+        ],
+        "edited_coordinate_f32_exact": 1,
+        "input_w0_bit_equal": true,
+        "objective_evaluations": 3,
+        "status": "analytic"
+      },
+      {
+        "index": 1,
+        "stored_parameters_f64_bits_match": true,
+        "untouched_coordinates_bit_equal": [
+          0,
+          2
+        ],
+        "edited_coordinate_f32_exact": 1,
+        "input_w0_bit_equal": true,
+        "objective_evaluations": 84,
+        "status": "fixed_adam_budget"
+      }
+    ],
+    "diagnostic_cast_caveat": "The native_changed_parameters diagnostic casts the complete result and w0 to float32 for comparison. Those read-only casts do not quantize or modify the unedited returned coordinates. Therefore only state mutation/quantization is coordinate-local, not every F32 conversion.",
+    "claim_boundary": "No whole-model native F32 installation, checkpoint transaction or rollback has been qualified. w0 immutability is a two-fixture assertion, not a general rollback test."
+  },
+  "saved_metrics": [
+    {
+      "call_index": 0,
+      "branch": "analytic",
+      "parameters": [
+        0.2,
+        0.3951740264892578,
+        0.3
+      ],
+      "objective_before": 0.1912186093145886,
+      "objective_optimized": 0.0018456309313993433,
+      "objective_after_native_rounding": 0.0018456309313993483,
+      "cost": {
+        "linear_solves": 1,
+        "objective_evaluations": 3,
+        "optimizer_steps": 1,
+        "seconds": 0.003827908998573548
+      }
+    },
+    {
+      "call_index": 1,
+      "branch": "fixed_adam_budget",
+      "parameters": [
+        0.2,
+        0.39529457688331604,
+        0.3
+      ],
+      "objective_before": 0.1912186093145886,
+      "objective_optimized": 0.0018456421520179711,
+      "objective_after_native_rounding": 0.0018456421547249904,
+      "cost": {
+        "linear_solves": 0,
+        "objective_evaluations": 84,
+        "optimizer_steps": 80,
+        "seconds": 0.0044200699994689785
+      }
+    }
+  ],
+  "timing": {
+    "analytic_fit_reported_s": 0.003827908998573548,
+    "adam_fit_reported_s": 0.0044200699994689785,
+    "unittest_log_s": 1.157,
+    "worker_before_result_write_s": 1.2911757440015208,
+    "worker_after_result_fsync_s": 1.2975227440001618,
+    "process_and_log_fsync_s": 1.5813265340002545,
+    "supervisor_before_terminal_s": 1.652819045000797,
+    "external_tool_wall_s": 1.897638221,
+    "resource": {
+      "cpu_affinity": [
+        0
+      ],
+      "rlimit_as": [
+        1073741824,
+        1073741824
+      ],
+      "rlimit_cpu": [
+        15,
+        16
+      ],
+      "ru_maxrss_kib": 60088,
+      "system_cpu_s": 0.300633,
+      "threads_environment": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "user_cpu_s": 0.9782099999999999
+    },
+    "boundaries": [
+      "Per-fit seconds include original fit preparation and computation but exclude module import, test construction/fixture setup, wrapper I/O and process startup.",
+      "Unittest time includes class setup executed within the runner; it does not cover all worker startup.",
+      "Worker resource counters are RESOURCE_SELF at capture time; they are not aggregate CPU/RSS of the supervisor and all descendants.",
+      "The supervisor clock starts after its stdlib imports. The before-terminal value excludes final terminal serialization/fsync/print.",
+      "The stored external tool wall includes the launcher and completed supervisor; it is not an isolated solver benchmark.",
+      "Thread environment values and CPU affinity are recorded; actual numerical-library worker thread count was not separately inspected."
+    ]
+  },
+  "failures_retries": {
+    "reviewed_history": {
+      "metadata": {
+        "chunk": "36a688",
+        "exit_code": 0
+      },
+      "materialization": {
+        "chunk": "6f1dd8",
+        "exit_code": 0
+      },
+      "science": {
+        "chunk": "06c8ba",
+        "exit_code": 0
+      },
+      "saved_readback": {
+        "chunk": "5ebaf5",
+        "exit_code": 0
+      }
+    },
+    "scientific_failures_in_recorded_namespace": 0,
+    "scientific_retries_in_recorded_namespace": 0,
+    "source_controls": "Existing run directory rejects entry; files use create-only writes; one Popen; wrapper rejects a third fit attempt.",
+    "limits": "No claim is made about unrecorded executions outside this namespace. No failure injection or retry-recovery experiment was run. Pre-execution status fields remain historical and are not rewritten."
+  },
+  "limitations": [
+    {
+      "id": "L1_SCOPE",
+      "severity": "claim_boundary",
+      "text": "Two optional synthetic MSE fitting tests only. No four-benchmark/checkpoint reproduction, hosted GPT/LLM proposal, Hepta end-to-end benefit, fresh generalization, task-level NDU or HIA-native evidence."
+    },
+    {
+      "id": "L2_TIMING_LIFECYCLE",
+      "severity": "future_supervisor_design",
+      "text": "GNU timeout duration is computed before intent fsync; success is checked against 20s before the final terminal write. Final fsync/printing is not independently bounded. process.wait reaps the leader and no successful-path PGID-emptiness proof is saved. The actual 1.897638221s exit-0 run passes its narrow success condition, but this owner is not qualified as a general absolute-deadline/no-orphan supervisor."
+    },
+    {
+      "id": "L3_DEPENDENCIES",
+      "severity": "reproducibility_limit",
+      "text": "Python/timeout executable hashes and package versions are recorded. The full NumPy/SciPy/BLAS loaded-binary dependency closure is not SHA-bound by the seven-file source freeze."
+    },
+    {
+      "id": "L4_COUNTER_EVIDENCE",
+      "severity": "measurement_boundary",
+      "text": "87 gradient calculations are established by unchanged source branch structure plus saved upstream counters; there was no independent per-gradient trace. This audit did not recalculate objective or gradient values."
+    },
+    {
+      "id": "L5_PERFORMANCE",
+      "severity": "claim_boundary",
+      "text": "One small fixed affine fixture per branch and no repetitions/held-out tasks do not establish general solver speed, quality superiority or WeightLoop end-to-end ability."
+    }
+  ],
+  "independent_review_operations": {
+    "new_fit_calls": 0,
+    "new_objective_evaluations": 0,
+    "new_gradient_evaluations": 0,
+    "new_training": 0,
+    "new_model_forward": 0,
+    "new_rng_calls": 0,
+    "private_array_reads": 0,
+    "H_calls": 0,
+    "author_imports": 0,
+    "numerical_library_imports": 0,
+    "stdlib_saved_byte_verification_processes": 1,
+    "source_read_only": true,
+    "refs_changed": 0
+  },
+  "evidence_bindings": [
+    {
+      "path": "ACTUAL_COMPONENT_REVIEW.json",
+      "bytes": 3535,
+      "sha256": "487fdcbb46bb10f67f5206d01824c76322c1dfc6d4da6a6703ee5a305d96bb64",
+      "git_blob": "5bb6235d4db6839d603c06848eb4a7916cfb4220"
+    },
+    {
+      "path": "ENVIRONMENT_METADATA.json",
+      "bytes": 999,
+      "sha256": "532f778750a7d216a079930d5487522c0d470685a9658084f73164a7780c8d24",
+      "git_blob": "17fcbf398742febace0e2283dd77e2d58b350682"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 3675,
+      "sha256": "5f4ce1386665a337d37bbaf227d0c313f3b4f663a4b3bac2076a2531cac92442",
+      "git_blob": "0ac662894b261077eff43db625747fb63e9818fd"
+    },
+    {
+      "path": "MATERIALIZATION_RECEIPT.json",
+      "bytes": 1651,
+      "sha256": "767eed9bfc17b64ce9d492d70dcd18902d13ec224b7296b3498dca3ed1c690a8",
+      "git_blob": "582ceb89da16cbcbf3c8aacef29fabc5830aefdd"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 2010,
+      "sha256": "a7cd8a83a0b65bfc8e67e7f75070fa56894d6149ab46a0969a7bc354867d3628",
+      "git_blob": "9196a942dfe4436c37aefb99536a05f88114af0f"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 2956,
+      "sha256": "823c4b713441ba10295a1a0432a13af6ccbd067c492dfd2ed0dba06d4a20b6ce",
+      "git_blob": "3f7f6ab447d56289d47da6c56730e71cabaf677c"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 1200,
+      "sha256": "b3c5ef4bc32d0d8d19b17a7b6c7c0dc2109f66adaafb5a25c786968c0f82e278",
+      "git_blob": "5b19e24f6d5225841bdedacdc41bed2e03ff2420"
+    },
+    {
+      "path": "TOOL_OBSERVATIONS.json",
+      "bytes": 20661,
+      "sha256": "e3a88eff5e555fdec96ddc31193e1beaf09698f890b42e9ecadf344af220fd91",
+      "git_blob": "7dec8a15caa89cb9a9b246ab220f51beeb176ce2"
+    },
+    {
+      "path": "official/LICENSE",
+      "bytes": 1075,
+      "sha256": "49ec668a70d71356bb8c836367082988dbbc63846f53e5dafeae8d2e502bcf17",
+      "git_blob": "7b89ce8d3567e109d4df7be4af6c0e063c749f73"
+    },
+    {
+      "path": "official/programs/static_reference.py",
+      "bytes": 10850,
+      "sha256": "3511d6783444f44f603fa722329f8be6d6d6ac59a663a30d30e1235161c91630",
+      "git_blob": "9ecba8162777002f2e1efab532528660670f067f"
+    },
+    {
+      "path": "official/tests/test_static_reference.py",
+      "bytes": 1716,
+      "sha256": "6694bb13fdd0cf54188735d5ee7b15c77bacd17e4efec5c97eea184541f04307",
+      "git_blob": "213830ecbac43c114864f383651b7316c9a0907c"
+    },
+    {
+      "path": "run_once/EXECUTION_INTENT.json",
+      "bytes": 889,
+      "sha256": "ca7c83a7850f286d5c7ad2da6a31a470345fa401f7d41e1bcdbe6f9303cc3e79",
+      "git_blob": "7f85d5069737ef1b25508dbce15c128d480c080e"
+    },
+    {
+      "path": "run_once/EXTERNAL_TERMINAL.json",
+      "bytes": 790,
+      "sha256": "63147b728cf5a7f1727ee80e282974924285ca31a1cc1d7a1aae8bd4fcc73b57",
+      "git_blob": "7875c0f6f87fd435a94122532e4374ea71782485"
+    },
+    {
+      "path": "run_once/FIT_00_INTENT.json",
+      "bytes": 403,
+      "sha256": "486e4137cd075d29d6cbebf1f3307bd808784c407cc7b2e39bf9f01d4ebaf354",
+      "git_blob": "5fe354b424562c67ef42a20bf507edec98773ea0"
+    },
+    {
+      "path": "run_once/FIT_00_RETURN.json",
+      "bytes": 938,
+      "sha256": "ff5492c43dbda8bf116ae9c2e5dcb7e90576df5695c02368b97612a352c04e95",
+      "git_blob": "7bb87d94b7c84878ac05b18393ae0b690110896f"
+    },
+    {
+      "path": "run_once/FIT_01_INTENT.json",
+      "bytes": 402,
+      "sha256": "c8eca5c5021950eaebdf4742b24337da2a9fb828f43dd17803ee6d2c58feb4ba",
+      "git_blob": "e9afeec1e363f6642c0ee39870a869c03b7b4d17"
+    },
+    {
+      "path": "run_once/FIT_01_RETURN.json",
+      "bytes": 949,
+      "sha256": "0f2e3d8547b48a8aab7250ed84c60775a766ec654cf42bbe75324b5b74cdc674",
+      "git_blob": "440c22866d8255deaf46ded9d3762d5a8a900232"
+    },
+    {
+      "path": "run_once/RESULT.json",
+      "bytes": 4223,
+      "sha256": "cecc4a6e2c98852258b8ab739e5a39f9486a2945ecc8e37861ceec17f13731ec",
+      "git_blob": "2bc2f310a6dcc6a22f09eef2abc5449f75a8653a"
+    },
+    {
+      "path": "run_once/WORKER_TERMINAL.json",
+      "bytes": 301,
+      "sha256": "bad1b4d8511c82f913f2b8ff7309f7347783073579efba8e5fd32ba8cd148eab",
+      "git_blob": "2bc1603a32a4780f8d36a1d54d0ab64c970a17d8"
+    },
+    {
+      "path": "run_once/stderr.log",
+      "bytes": 444,
+      "sha256": "09dc4f8ea3651f104b3ade5bf4da61466d2bcb7466d9c2d0f390ead421d46f4e",
+      "git_blob": "e156068659e0400bdb772b025ec4267d0c6d8a12"
+    },
+    {
+      "path": "run_once/stdout.log",
+      "bytes": 275,
+      "sha256": "699e74f6a904368dac733a503aedd13c3cf0e42f2868b506eecc9ef32f8a2533",
+      "git_blob": "9d8e338659a6b737e41b0cdb029fcf78d63dd385"
+    },
+    {
+      "path": "source/run_official_once.py",
+      "bytes": 6274,
+      "sha256": "5a021236bb54537f409917660aab4a1797a7dc4e4df14c9df9eb6e07a96e309d",
+      "git_blob": "0677be076b3a73fe7a3d913af0a40139c01eed30"
+    },
+    {
+      "path": "source/supervise_once.py",
+      "bytes": 5112,
+      "sha256": "c4f092c85e1ce0e21c53a3f2de604a7c98224b92e4230b0fc5cdd560905a0ee4",
+      "git_blob": "0df97053a8b112563a87966f626e34fdc7f2535d"
+    }
+  ],
+  "disposition": "Accept the recorded two-test component result and corrected accounting at the stated scope. Preserve all original files, clocks and pre-run statuses. Do not rerun the tests to address the nonblocking claim/design limitations."
+}

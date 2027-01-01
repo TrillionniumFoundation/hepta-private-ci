@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.weightcode.scan.input-freeze.v1",
+  "complete_input_closure": false,
+  "official_source_commit": "401fe225f9553156a6f34bfa723dc965ee33a096",
+  "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+  "layout": {
+    "repository_root": null,
+    "hf_root": null,
+    "scan_raw_root": null
+  },
+  "files": [],
+  "required_roles": [
+    "base_npz",
+    "forward",
+    "final_program"
+  ],
+  "instructions": "Root binds all official source/task-data files and only the92 published runtime_key_files from the existing environment binding. complete_input_closure means this task's source/data closure, not allstdlib/imported libraries. Do not use copied_outputs containing Pocket tensors orlabels.",
+  "runtime_scope": "92 key files /509530546 bytes, Python3.12.3 NumPy2.3.5; not complete stdlib closure"
+}

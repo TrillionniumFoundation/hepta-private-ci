@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.weightcode.scan.preparation-costs.v2",
+  "coverage": "reported_measurements_only",
+  "cost_ledger_closed": false,
+  "end_to_end_total": null,
+  "entries": [
+    {
+      "phase": "initial_official_download",
+      "elapsed_s": null,
+      "elapsed_kind": "prefix",
+      "measurement_start": "producer_timer_start",
+      "measurement_end": "before_final_fsync",
+      "source_bytes": null,
+      "source_sha256": null,
+      "source_elapsed_field": "elapsed_seconds_before_final_fsync",
+      "basis": "producer_reported_measurement"
+    }
+  ],
+  "unmeasured": [
+    {
+      "phase": "initial_official_download",
+      "interval": "after_reported_prefix_to_phase_end",
+      "reason": "partial_timer_excludes_tail"
+    },
+    {
+      "phase": "all_preparation",
+      "interval": "complete_preparation_workflow",
+      "reason": "overlap_or_gaps_not_resolved"
+    },
+    {
+      "phase": "other_preparation",
+      "interval": "outside_reported_intervals",
+      "reason": "not_measured"
+    }
+  ]
+}

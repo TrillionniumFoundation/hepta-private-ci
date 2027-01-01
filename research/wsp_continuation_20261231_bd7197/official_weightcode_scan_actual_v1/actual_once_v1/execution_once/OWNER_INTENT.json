@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.weightcode.scan.owner-intent.v1",
+  "execution_id": "wsp-bd719729-weightcode-scan-official-once-v1",
+  "science_key": "wsp-bd719729-weightcode-scan-official-once-v1",
+  "config": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-once-bd719729-v1/RUN_CONFIG.json",
+    "bytes": 2668,
+    "sha256": "437d0020799dd6410e83efc3eb0aa14b993f539187525209ef0d00a1ee028365"
+  },
+  "source_freeze": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-once-bd719729-v1/SOURCE_FREEZE.json",
+    "bytes": 1941,
+    "sha256": "bbbe41d6a9ecb6bf1211cf78f3fe42f6401989ff6bf563d8124d8fb90934ae62"
+  },
+  "input_freeze": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-once-bd719729-v1/INPUT_FREEZE.json",
+    "bytes": 110830,
+    "sha256": "f4fd36cf3b8da98c9a7623c60782dccf173716037ee004213940aa376c026017"
+  },
+  "final_review": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-once-bd719729-v1/FINAL_SOURCE_REVIEW.json",
+    "bytes": 2288,
+    "sha256": "d3340daca6fcf51e2eb2b5fee10e9bdc64789f92797245dcffd7d00ac2209e65"
+  },
+  "argv": [
+    "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-once-bd719729-v1/source/scan_worker.py",
+    "--config",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-weightcode-scan-once-bd719729-v1/RUN_CONFIG.json",
+    "--config-sha256",
+    "437d0020799dd6410e83efc3eb0aa14b993f539187525209ef0d00a1ee028365",
+    "--deadline",
+    "32465.319820954"
+  ],
+  "resources": {
+    "success_wall_s": 600,
+    "hard_wall_s": 604,
+    "provider_wall_s": 605,
+    "aggregate_cgroup_cpu_s": 2400,
+    "cpu_quota_cores": 4,
+    "physical_memory_max_bytes": 2147483648,
+    "program_address_space_bytes": 8589934592,
+    "numpy_threads": 4,
+    "worker_cpu_soft_hard_s": [
+      2400,
+      2401
+    ],
+    "supervisor_cpu_soft_hard_s": [
+      20,
+      21
+    ]
+  },
+  "actual_cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2d096d056-5600-5b.service",
+    "cpu_max": "400000 100000",
+    "memory_max": 2147483648
+  },
+  "cgroup_cpu_baseline_usec": 52276,
+  "monotonic_start": 31867.319820954,
+  "success_deadline": 32467.319820954,
+  "hard_deadline": 32471.319820954,
+  "worker_spawn_limit": 1,
+  "program_spawn_count_is_not_instrumented_by_supervisor": true
+}
